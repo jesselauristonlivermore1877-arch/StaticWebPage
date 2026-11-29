@@ -4,17 +4,24 @@
 #   mode=off：把 names 列出的套餐（例 A,C2,E,G：比對名稱裡的「套餐 X：」或代號）設成下架 on=false，寫回前先印舊值當備份；
 #            下架不影響已訂閱者（訂閱記的是策略代碼，照常服務到到期日，worker.js 11-12 註）。後台沒存過時，用 defaults 輸入（JSON）建立。
 #   mode=on：同上，改成上架（復原用）。
+#   mode=rename（11-29 Evans「沒有命名你幫我重新命名」）：data＝{"BASE1":{"name":…,"desc":…},…}；價格若用舊名稱存，一併改掛代號。
+#   mode=lab_add（11-29 Evans「套餐的組合放到原型研究區的我的組合」）：names＝會員 id；data＝[{"name":…,"ids":[…]}]，
+#            加進該會員 prefs k=lab 的 saved（同名覆蓋、最多 20 組；寫前印舊值當備份）。
 name: 會員區套餐
 
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "export＝只讀印出；off＝下架；on＝上架（復原）"
+        description: "export＝只讀印出；off＝下架；on＝上架（復原）；rename＝改名；lab_add＝加進我的組合"
         required: false
         default: "export"
       names:
-        description: "off／on 用：套餐字母或代號，逗號分隔，例 A,C2,E,G"
+        description: "off／on 用：套餐字母或代號，逗號分隔，例 A,C2,E,G；lab_add 用：會員 id"
+        required: false
+        default: ""
+      data:
+        description: "rename／lab_add 用的 JSON"
         required: false
         default: ""
       defaults:
@@ -40,6 +47,7 @@ jobs:
       MODE: ${{ inputs.mode }}
       NAMES: ${{ inputs.names }}
       DEFAULTS: ${{ inputs.defaults }}
+      DATA: ${{ inputs.data }}
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -102,3 +110,74 @@ jobs:
           wrangler d1 execute "$DB" --remote --json --command "SELECT value FROM conf WHERE name='packages'" | python3 -c "
           import json,sys; v=json.loads(json.load(sys.stdin)[0]['results'][0]['value'])
           print('寫入後：'); [print('  %-10s %s  %s' % (p.get('id'), '上架' if p.get('on', True) is not False else '下架', p.get('name'))) for p in v]"
+      - name: 價格與管理者研究組合（只讀）
+        run: |
+          set -o pipefail
+          wrangler d1 execute "$DB" --remote --json --command "SELECT value FROM conf WHERE name='prices'" > pr.json
+          wrangler d1 execute "$DB" --remote --json --command "SELECT m.id, m.name, p.v, p.ts FROM members m LEFT JOIN prefs p ON p.member_id = m.id AND p.k = 'lab' WHERE m.admin = 1" > lab.json
+          python3 - <<'PY'
+          import json
+          r = json.load(open("pr.json"))[0]["results"]
+          pr = json.loads(r[0]["value"]) if r else None; json.dump(pr, open("prices.json", "w"), ensure_ascii=False)
+          print("價格 pack：", json.dumps((pr or {}).get("pack"), ensure_ascii=False))
+          for x in json.load(open("lab.json"))[0]["results"]:
+              v = json.loads(x["v"]) if x["v"] else None
+              print("管理者 %s：研究組合 %s" % (x["id"], "沒存過" if not v else "last %d 支、saved %d 組：%s" % (len(v.get("last") or []), len(v.get("saved") or []), "、".join(s["name"] for s in v.get("saved") or []))))
+          PY
+      - name: 改名
+        if: inputs.mode == 'rename'
+        run: |
+          set -o pipefail
+          python3 - <<'PY'
+          import json, os, datetime as dt
+          v = json.load(open("pk.json")); pr = json.load(open("prices.json")); d = json.loads(os.environ["DATA"])
+          if v is None: raise SystemExit("::error::後台沒存過套餐")
+          now = int(dt.datetime.now(dt.timezone.utc).timestamp()); sql = []
+          for p in v:
+              if p["id"] not in d: continue
+              n = d[p["id"]]; old = p["name"]
+              assert n["name"].strip() and len(n["name"]) <= 60 and len(n.get("desc", p["desc"])) <= 400, n
+              p["name"] = n["name"].strip(); p["desc"] = n.get("desc", p["desc"]).strip()
+              print("改名 %s：%s → %s" % (p["id"], old, p["name"]))
+              if pr and old in (pr.get("pack") or {}):
+                  pr["pack"].setdefault(p["id"], pr["pack"][old]); del pr["pack"][old]; print("   價格改掛代號", p["id"])
+          miss = set(d) - {p["id"] for p in v}
+          if miss: raise SystemExit("::error::沒有這些代號：%s" % miss)
+          q = lambda o: json.dumps(o, ensure_ascii=False).replace("'", "''")
+          sql.append("UPDATE conf SET value='%s', updated=%d WHERE name='packages';" % (q(v), now))
+          if pr: sql.append("UPDATE conf SET value='%s', updated=%d WHERE name='prices';" % (q(pr), now))
+          open("w.sql", "w").write("\n".join(sql) + "\n")
+          PY
+          wrangler d1 execute "$DB" --remote --yes --file w.sql > /dev/null
+          wrangler d1 execute "$DB" --remote --json --command "SELECT value FROM conf WHERE name='packages'" | python3 -c "
+          import json,sys; v=json.loads(json.load(sys.stdin)[0]['results'][0]['value'])
+          print('寫入後：'); [print('  %-7s %s  %s｜%s' % (p['id'], '上架' if p.get('on', True) is not False else '下架', p['name'], p['desc'])) for p in v]"
+      - name: 加進我的組合
+        if: inputs.mode == 'lab_add'
+        run: |
+          set -o pipefail
+          python3 - <<'PY'
+          import json, os, re, time
+          mid = os.environ["NAMES"].strip(); add = json.loads(os.environ["DATA"])
+          assert re.fullmatch(r"[A-Za-z0-9_-]{1,64}", mid), "會員 id 格式不對"
+          rows = {x["id"]: x for x in json.load(open("lab.json"))[0]["results"]}
+          if mid not in rows: raise SystemExit("::error::%s 不是管理者" % mid)
+          old = rows[mid]["v"]; print("=== 舊值（備份）==="); print(old)
+          v = json.loads(old) if old else None
+          now = int(time.time() * 1000)
+          if not v or not isinstance(v.get("saved"), list): v = {"v": 1, "ts": now, "last": add[0]["ids"], "saved": []}
+          for a in add:
+              assert a["name"].strip() and len(a["name"]) <= 30 and a["ids"], a
+              hit = next((s for s in v["saved"] if s["name"] == a["name"]), None)
+              if hit: hit["ids"] = a["ids"]; hit["ts"] = now; print("覆蓋", a["name"])
+              else: v["saved"].append({"name": a["name"], "ids": a["ids"], "ts": now}); print("新增", a["name"], len(a["ids"]), "支")
+          if len(v["saved"]) > 20: raise SystemExit("::error::超過 20 組（%d），沒寫入" % len(v["saved"]))
+          v["ts"] = now
+          t = json.dumps(v, ensure_ascii=False)
+          assert len(t.encode()) <= 64 * 1024
+          open("w.sql", "w").write("INSERT INTO prefs(member_id, k, v, ts) VALUES('%s', 'lab', '%s', %d) ON CONFLICT(member_id, k) DO UPDATE SET v = excluded.v, ts = excluded.ts;\n" % (mid, t.replace("'", "''"), now))
+          PY
+          wrangler d1 execute "$DB" --remote --yes --file w.sql > /dev/null
+          wrangler d1 execute "$DB" --remote --json --command "SELECT v FROM prefs WHERE member_id='$NAMES' AND k='lab'" | python3 -c "
+          import json,sys; v=json.loads(json.load(sys.stdin)[0]['results'][0]['v'])
+          print('寫入後 saved %d 組：' % len(v['saved'])); [print('  ', s['name'], len(s['ids']), '支', ','.join(s['ids'])) for s in v['saved']]"
