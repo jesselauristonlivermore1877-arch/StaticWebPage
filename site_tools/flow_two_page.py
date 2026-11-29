@@ -112,7 +112,7 @@ TPL = r"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta 
   <dt>怎麼算</dt><dd>個股成交金額佔名單總額的比重，減掉前 20 個交易日的平均比重（單位 pp）；<b>比重增加但當天收跌，改記為流出</b>（量增價跌＝流出）。子產業＝成員相加。</dd>
   <dt>正負號</dt><dd><span class="fl2-up">正＝流入</span>：量能比平常集中且沒收跌。<span class="fl2-dn">負＝流出</span>：量能比平常少，或量增但收跌。</dd>
   <dt>更新</dt><dd>每個交易日收盤後；基準期 <span id="fl2-base"></span>。</dd>
-  <dt>核對</dt><dd>另抓證交所、櫃買官方日收盤行情重算同一公式，差 ≤ 0.02pp 且正負號相同才顯示。</dd>
+  <dt>核對</dt><dd>另抓證交所、櫃買官方日收盤行情（成交金額扣掉鉅額、盤後、零股，跟日K 同口徑）重算同一公式，差 ≤ 0.02pp（或 10%，取大者）且正負號相同才顯示。</dd>
   <dt>限制</dt><dd>這是用日K 量價<b>推估</b>的「量能往哪裡集中」，<b>不是真實資金進出</b>；pp 是佔我們名單的比重，跟其他名單不能直接比大小；漲跌很小（±0.3% 內）時正負號容易翻。</dd>
  </dl></section>
  <section class="fl2-box fl2-b"><h2><span class="fl2-dot fl2-b"></span> ②主動買賣流向<span class="fl2-tag">我們的做法</span></h2><dl>
@@ -176,7 +176,7 @@ def main(argv):
     D = F.load_daily()
     days = [a for a in argv if not a.startswith("--")] or [D["dates"][-1]]
     data = [build_day(d, D) for d in days]
-    made = (dt.datetime.utcnow() + dt.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M")
+    made = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     html = TPL.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":"))).replace("__MADE__", made)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w", encoding="utf-8").write(html)
