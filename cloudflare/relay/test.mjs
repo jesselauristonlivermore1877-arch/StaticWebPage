@@ -42,6 +42,7 @@ const sig = (seq, extra = {}) => JSON.stringify({ Seq: seq, TsMs: Date.now(), St
   Qty: 1, Effect: "O", PriceType: "MKT", Price: 0, Sig: "f".repeat(64), ...extra });
 // 被中繼關閉：收到關閉框就算（本機 wrangler dev 會停在 CLOSING、不觸發 close 事件；ws 8 收到關閉框會記 _closeCode）
 const kickedCode = c => c.closed ? c.closed[0] : (c.ws._closeFrameReceived ? c.ws._closeCode : null);
+const tgUntil = async (n, ms) => { const t0 = Date.now(); let v; while (Date.now() - t0 < ms) { v = (await admin("state", "GET")).j.tg_test; if (v > n) return v; await sleep(2e3); } return v; };   // P37：等 tg_test 計數變大
 const until = async (fn, ms = 5000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (fn()) return true; await sleep(20); } return fn(); };
 
 console.log("頻道", CH, "｜", BASE);
@@ -526,6 +527,7 @@ n1b.ws.close();
   sb.ws.send(JSON.stringify({ hello: { ver: "20261126a" } }));
   await until(() => sa.ctl.some(c => c.ctl === "author"));
   ok(sa.ctl.some(c => c.ctl === "author" && c.on === true), "hello 帶 caps:author → 先收到作者現況（在線）", JSON.stringify(sa.ctl.filter(c => c.ctl === "author")));
+  const tg0 = (await admin("state", "GET")).j.tg_test;
   pub.ws.close(); const t0 = Date.now();
   await sleep(30e3);
   ok(!sa.ctl.some(c => c.ctl === "author" && c.on === false), "pub 斷線 30 秒（< 60 秒寬限）→ 還不通知");
@@ -535,8 +537,16 @@ n1b.ws.close();
   ok(!sb.ctl.some(c => c.ctl === "author"), "舊版接收端（hello 沒帶 caps）不收 ctl:author");
   const h = await (await fetch(`${BASE}/health?ch=${CH}`)).json();
   ok(h.author && h.author.on === false, "/health 帶作者狀態", JSON.stringify(h.author));
+  ok((await admin("state", "GET")).j.tg_test === tg0, "作者離線約 60 秒（< 測試頻道 90 秒）→ 還沒發 TG 給 Evans");
+  // P37：離線連續超過門檻（正式 5 分鐘；測試頻道 90 秒）→ TG 給 Evans 一則；恢復再一則
+  const tg1 = await tgUntil(tg0, 60e3);
+  ok(tg1 === tg0 + 1, "作者離線超過門檻 → 中繼發 TG 給 Evans 一則", `${Math.round((Date.now() - t0) / 1000)} 秒、tg_test ${tg0}→${tg1}`);
+  await sleep(5e3);
+  ok((await admin("state", "GET")).j.tg_test === tg1, "同一次離線不重複發");
   pub = await connect("pub", "sender", PUB);
   await until(() => sa.ctl.some(c => c.ctl === "author" && c.on === true && sa.ctl.indexOf(c) > sa.ctl.indexOf(off)));
+  const tg2 = await tgUntil(tg1, 15e3);
+  ok(tg2 === tg1 + 1, "作者恢復 → 再發一則 TG 給 Evans", `tg_test ${tg1}→${tg2}`);
   ok(sa.ctl.slice(sa.ctl.indexOf(off) + 1).some(c => c.ctl === "author" && c.on === true), "pub 重新連上 → 立刻收到作者恢復");
   sa.ws.close(); sb.ws.close();
 }

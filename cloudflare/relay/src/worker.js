@@ -72,6 +72,7 @@ const WHEN_RE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/;
 const INVITE_ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";   // 排除 0、O、1、I
 const INV_KEEP = 7 * 86400e3;   // 11-02 08:00 二、2：用過（used_at）、過期的開通碼留 7 天，重填時才分得出「已經用過／已過期／不對」
 const today = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);   // 台北日期
+const tpe = ms => new Date(ms + 8 * 3600e3).toISOString().slice(5, 16).replace("T", " ");                 // 台北 MM-DD HH:MM（P37 作者離線 TG）
 // 台北時間字串 → UTC 毫秒；日期（沒有時分）：end=true 取那天結束（隔天 00:00），否則那天 00:00
 function tpMs(s, end) {
   if (!s) return null;
@@ -374,6 +375,9 @@ const STALE_S = 150;   // 用戶端每 30 秒 ping；150 秒＝連漏 4 次以�
 //   只送給 hello 帶 caps:["author"] 的接收端（20261127a 起）；舊版收到不認得的 ctl 會發 TG，所以不送。接收端送 hello 時中繼回一則現況。
 //   偵測靠 DO alarm：pub 在線時每 60 秒醒一次看心跳；最後一條 pub 斷線時排在 60 秒後確認。
 const AUTHOR_GRACE_S = 60;
+// P37（【舊】總指揮 11-29 裁示）：作者離線「連續」超過 AUTHOR_TG_S（300 秒，從最後一條 pub 斷線算）→ 中繼發 TG 給 Evans（只給 Evans、一次離線只發一則）；
+//   之後 pub 重新連上 → 再發一則「恢復」（附離線多久）。60～300 秒內就回來的不發。自動測試頻道 t<時間> 用 90 秒（tg() 只計數、不真的發）。
+const AUTHOR_TG_S = 300, AUTHOR_TG_TEST_S = 90;
 
 export class Relay extends DurableObject {
   constructor(ctx, env) {
@@ -949,6 +953,11 @@ export class Relay extends DurableObject {
   async pubUp() {
     this.meta("pub_gone_at", "");
     if (this.meta("author_off") === "1") { this.meta("author_off", "0"); this.authorSend(); }
+    if (this.meta("author_tg") === "1") {                                      // P37：已經發過「離線 5 分鐘」→ 補一則恢復
+      const at = Number(this.meta("author_off_at") || 0), mins = at ? Math.round((Date.now() - at) / 60e3) : 0;
+      this.meta("author_tg", "0");
+      await this.evans(`頻道 ${this.chName || this.meta("ch") || "?"}：作者（傳送端）已恢復連線` + (at ? `，離線約 ${mins} 分鐘（${tpe(at)} 起）` : ""));
+    }
     await this.ctx.storage.setAlarm(Date.now() + AUTHOR_GRACE_S * 1e3);       // 在線期間每 60 秒醒來看心跳
   }
   async alarm() {
@@ -959,6 +968,14 @@ export class Relay extends DurableObject {
     if (!gone) { gone = now; this.meta("pub_gone_at", gone); }               // 被 sweep 清掉的殭屍 pub：從現在起算 60 秒
     if (now - gone < AUTHOR_GRACE_S * 1e3 - 1e3) { await this.ctx.storage.setAlarm(gone + AUTHOR_GRACE_S * 1e3); return; }
     if (this.meta("author_off") !== "1") { this.meta("author_off", "1"); this.meta("author_off_at", gone); this.authorSend(); }
+    // P37：離線連續 > 5 分鐘 → TG 給 Evans 一次；還沒到就把鬧鐘排到 5 分鐘那一刻
+    const at = Number(this.meta("author_off_at") || gone), lim = (/^t\d+$/.test(this.chName || this.meta("ch") || "") ? AUTHOR_TG_TEST_S : AUTHOR_TG_S) * 1e3;
+    if (this.meta("author_tg") !== "1") {
+      if (now - at >= lim - 1e3) {
+        this.meta("author_tg", "1");
+        await this.evans(`頻道 ${this.chName || this.meta("ch") || "?"}：作者（傳送端）離線已超過 ${Math.round(lim / 60e3)} 分鐘（${tpe(at)} 起），這段時間客戶收不到新訊號、部位不動。恢復時會再通知。`);
+      } else await this.ctx.storage.setAlarm(at + lim);
+    }
   }
 
   send(ws, o) { try { ws.send(typeof o === "string" ? o : JSON.stringify(o)); } catch (e) { /* 已斷線 */ } }
