@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "export＝只讀印出；off＝下架；on＝上架（復原）；rename＝改名；lab_add＝加進我的組合"
+        description: "export＝只讀印出；off＝下架；on＝上架（復原）；rename＝改名；lab_add＝加進我的組合；lab_rename＝我的組合改名"
         required: false
         default: "export"
       names:
@@ -181,3 +181,30 @@ jobs:
           wrangler d1 execute "$DB" --remote --json --command "SELECT v FROM prefs WHERE member_id='$NAMES' AND k='lab'" | python3 -c "
           import json,sys; v=json.loads(json.load(sys.stdin)[0]['results'][0]['v'])
           print('寫入後 saved %d 組：' % len(v['saved'])); [print('  ', s['name'], len(s['ids']), '支', ','.join(s['ids'])) for s in v['saved']]"
+      - name: 我的組合改名
+        if: inputs.mode == 'lab_rename'
+        run: |
+          set -o pipefail
+          python3 - <<'PY'
+          import json, os, re, time
+          mid = os.environ["NAMES"].strip(); ren = json.loads(os.environ["DATA"])
+          assert re.fullmatch(r"[A-Za-z0-9_-]{1,64}", mid), "會員 id 格式不對"
+          rows = {x["id"]: x for x in json.load(open("lab.json"))[0]["results"]}
+          if mid not in rows or not rows[mid]["v"]: raise SystemExit("::error::%s 沒有研究組合" % mid)
+          print("=== 舊值（備份）==="); print(rows[mid]["v"])
+          v = json.loads(rows[mid]["v"]); names = [s["name"] for s in v["saved"]]
+          miss = [o for o in ren if o not in names]
+          if miss: raise SystemExit("::error::找不到這些組合：%s" % miss)
+          for s in v["saved"]:
+              if s["name"] in ren:
+                  n = ren[s["name"]].strip(); assert n and len(n) <= 30 and n not in names, n
+                  print("改名", s["name"], "→", n); s["name"] = n
+          now = int(time.time() * 1000); v["ts"] = now
+          t = json.dumps(v, ensure_ascii=False)
+          open("w.sql", "w").write("UPDATE prefs SET v='%s', ts=%d WHERE member_id='%s' AND k='lab';\n" % (t.replace("'", "''"), now, mid))
+          PY
+          wrangler d1 execute "$DB" --remote --yes --file w.sql > /dev/null
+          wrangler d1 execute "$DB" --remote --json --command "SELECT v FROM prefs WHERE member_id='$NAMES' AND k='lab'" | python3 -c "
+          import json,sys; v=json.loads(json.load(sys.stdin)[0]['results'][0]['v'])
+          print('寫入後 saved %d 組：' % len(v['saved'])); [print('  ', s['name'], len(s['ids']), '支') for s in v['saved']]"
+
