@@ -78,9 +78,9 @@ jobs:
           miss = [w for w in want if not any(w in {(i or "").upper()} or re.search(r"套餐\s*%s\s*[：:]" % re.escape(w), n or "") for i, n in hit)]
           for i, n in hit: print(("上架" if on else "下架"), i, n)
           if miss: raise SystemExit("::error::找不到這些套餐，沒寫入：%s" % ",".join(miss))
-          now = dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+          now = int(dt.datetime.now(dt.timezone.utc).timestamp())  # worker.js now()＝epoch 秒
           s = json.dumps(v, ensure_ascii=False).replace("'", "''")
-          open("w.sql", "w").write("UPDATE conf SET value='%s', updated='%s' WHERE name='packages';\n" % (s, now))
+          open("w.sql", "w").write("UPDATE conf SET value='%s', updated=%d WHERE name='packages';\n" % (s, now))
           PY
           wrangler d1 execute "$DB" --remote --yes --file w.sql
           wrangler d1 execute "$DB" --remote --json --command "SELECT value FROM conf WHERE name='packages'" | python3 -c "
