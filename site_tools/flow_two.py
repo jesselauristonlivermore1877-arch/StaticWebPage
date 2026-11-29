@@ -24,7 +24,11 @@
            （證交所 MI_INDEX 成交金額，含盤後定價、零股、鉅額）→ 核對改用總量版、不再扣鉅額／盤後／零股；
            上櫃照日K 來源（櫃買每日收盤行情〔不含定價〕）。舊快取 data/flow_two/official/（扣過的一般交易版）不再讀。
            證交所收盤後先發一般交易版、約 14:35 後才換總量版 → 抓到一般交易版（整千股比例 > 90%）不寫快取、下一班再抓。
-    ② → 每檔逐筆總量必須等於日K 成交量（確認整天都有錄到）；
+    ② → 每檔逐筆總量必須等於官方「一般交易」成交量（確認整天都有錄到）；
+        🔴 11-29 晚（【舊】總指揮驗收）：日K 改成總量版（含盤後定價、零股、鉅額）後，逐筆（只有盤中一般交易）不能再比日K 量 →
+           一般交易量＝上市 MI_INDEX 成交股數 − 鉅額（BFIAUU 單一證券；股票組合見 fetch_regular 註解）− 盤後定價（BFT41U）− 盤後零股（TWT53U）− 盤中零股（TWTC7U）；
+           上櫃＝櫃買每日收盤行情（不含定價）成交股數。快取 data/flow_two/official_reg/<日>.json（張）；拿不到的那天整欄「核對未過」。
+           淨主動金額照舊乘日K（總量版）成交金額。
         再用另一份逐筆留底 data/intraday/<日>/flow_final.json（外盤、內盤金額）算同一批成員，子產業淨額正負號要相同。
 
     python site_tools/flow_two.py 2026-11-27            印兩種口徑與核對結果
@@ -282,21 +286,132 @@ def verify_trail(res, D, fetch=False):
     return out
 
 
-# ───────────────────────── 核對：另一份逐筆 ─────────────────────────
-def verify_active(res, D):
-    """② 逐筆總量＝日K 成交量；另一份逐筆留底同成員淨額正負號相同。回傳 {子產業: (留底淨額億, 通過與否, 原因)}"""
+# ───────────────────────── 核對：官方一般交易量＋另一份逐筆 ─────────────────────────
+REG = os.path.join(DATA, "flow_two", "official_reg")
+
+
+def _shares(rows, fl, want, key="證券代號"):
+    # 盤後定價（BFT41U）的量欄叫「成交數量」、單位是「張」（11-27 台積電 39 張：總量 − 鉅額 − 零股 − 39,000 股＝逐筆 37,646 張，實證）
+    vk, mul = ("成交股數", 1) if "成交股數" in fl else ("成交數量", 1000)
+    if key not in fl or vk not in fl:
+        raise RuntimeError("欄位缺 %s／成交股數：%s" % (key, fl))
+    a, v = fl.index(key), fl.index(vk)
+    o = {}
+    for r in rows:
+        c = str(r[a]).strip()
+        if c in want:
+            o[c] = o.get(c, 0.0) + _num(r[v]) * mul
+    return o
+
+
+def fetch_regular(day, codes):
+    """官方「一般交易」成交量（張）{代號: 張}，只留 codes；已有快取就不抓。
+    上市＝MI_INDEX 成交股數 − 鉅額 BFIAUU（單一證券＋股票組合）− 盤後定價 BFT41U − 盤後零股 TWT53U − 盤中零股 TWTC7U；
+    上櫃＝櫃買每日收盤行情（不含定價）成交股數。任何一份拿不到就丟例外、不寫快取。"""
+    os.makedirs(REG, exist_ok=True)
+    f = os.path.join(REG, day + ".json")
+    if os.path.exists(f):
+        return json.load(open(f, encoding="utf-8"))
+    want = set(codes)
+    y, m, d = day.split("-")
+    ymd = y + m + d
+    j = _get("https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=%s&type=ALLBUT0999" % ymd)
+    if not _date_ok(j, day):
+        raise RuntimeError("%s 上市行情日期不符" % day)
+    tw = {}
+    for tb in j.get("tables", []):
+        fl = tb.get("fields") or []
+        if "證券代號" in fl and "成交股數" in fl and "收盤價" in fl:
+            tw = _shares(tb["data"], fl, want)
+    if not tw:
+        raise RuntimeError("%s 上市行情沒有個股表" % day)
+    # 鉅額有兩類：單一證券（S，逐檔）、股票組合（M，只有每籃總股數，個股要另開明細頁）。
+    #   11-27 只扣 S 時聯電、鴻海等 13 檔官方量仍比逐筆多（差合計約 2 萬張，當天組合 2 籃共 27,014,000 股）→ 就是組合。
+    #   組合的個股明細網址還沒查到（11-29 本機被證交所安全阻擋）→ 先記當天籃數與總股數，不符的個股照樣「核對未過」並寫明原因（不放寬）。
+    mb = {"n": 0, "shares": 0.0}
+    time.sleep(10)
+    k = _get("https://www.twse.com.tw/rwd/zh/block/BFIAUU?date=%s&selectType=M&response=json" % ymd)
+    if "沒有符合" not in str(k.get("stat", "")):
+        if k.get("stat") != "OK" or not _date_ok(k, day):
+            raise RuntimeError("%s 鉅額股票組合回應異常：%s" % (day, k.get("stat")))
+        fl = k.get("fields") or []
+        if "成交總股數" not in fl:
+            raise RuntimeError("%s 鉅額股票組合欄位變了：%s" % (day, fl))
+        v = fl.index("成交總股數")
+        for r in k.get("data", []):
+            if not isinstance(r[0], int) and not str(r[0]).isdigit():   # 「總計」列
+                continue
+            mb["n"] += 1
+            mb["shares"] += _num(r[v])
+    print("  %s 鉅額股票組合：%d 籃、%.0f 股" % (day, mb["n"], mb["shares"]), flush=True)
+    for path, q in (("block/BFIAUU", "&selectType=S"),
+                    ("afterTrading/BFT41U", "&selectType=ALL"), ("afterTrading/TWT53U", ""), ("afterTrading/TWTC7U", "")):
+        time.sleep(10)
+        # 11-29 實測：盤後定價（BFT41U）不帶 selectType 只回「01 水泥類」→ 一定要 ALL；
+        #   零股兩表不帶也是全部（回應 type＝ALL）。回應的類別不是全部就當失敗（不可安靜少扣）。
+        k = _get("https://www.twse.com.tw/rwd/zh/%s?date=%s%s&response=json" % (path, ymd, q))
+        if "沒有符合" in str(k.get("stat", "")):            # 當天沒有這類交易
+            continue
+        if k.get("stat") != "OK" or not _date_ok(k, day):
+            raise RuntimeError("%s %s 回應異常：%s" % (day, path, k.get("stat")))
+        kind = str(k.get("selectType") or k.get("type") or "")
+        if not path.startswith("block") and kind and kind.upper() != "ALL":
+            raise RuntimeError("%s %s 回的不是全部類別（%s），不寫快取" % (day, path, kind))
+        sub = _shares(k.get("data", []), k.get("fields") or [], want)
+        print("  %s %s%s：扣 %d 檔（台積電 %.0f 股、聯電 %.0f 股）" % (day, path, q, len(sub), sub.get("2330", 0), sub.get("2303", 0)), flush=True)
+        for c, v in sub.items():
+            if c in tw:
+                tw[c] -= v
+    time.sleep(10)
+    j = _get("https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date=%s%%2F%s%%2F%s&type=EW&response=json" % (y, m, d))
+    if not _date_ok(j, day):
+        raise RuntimeError("%s 上櫃行情日期不符" % day)
+    ot = {}
+    for tb in j.get("tables", []):
+        fl = [x.strip() for x in (tb.get("fields") or [])]
+        if "代號" in fl and "成交股數" in fl and "收盤" in fl:
+            ot = _shares(tb["data"], fl, want, key="代號")
+    res = {c: round(v / 1000, 3) for c, v in ot.items()}
+    res.update({c: round(v / 1000, 3) for c, v in tw.items()})
+    n_codes = len(res)
+    res["_basket"] = mb
+    if n_codes < len(want) * 0.9:
+        raise RuntimeError("%s 一般交易量只對到 %d／%d 檔，不寫快取" % (day, n_codes, len(want)))
+    json.dump(res, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    return res
+
+
+def verify_active(res, D, fetch=False):
+    """② 逐筆總量＝官方一般交易成交量；另一份逐筆留底同成員淨額正負號相同。回傳 {子產業: (留底淨額億, 通過與否, 原因)}"""
     day = res["day"]
-    ci = {c: i for i, c in enumerate(D["codes"])}
-    t = D["dates"].index(day)
+    if not any(r["act"] is not None for r in res["rows"]):
+        return {}
+    reg, why = None, ""
+    f = os.path.join(REG, day + ".json")
+    if os.path.exists(f) or fetch:
+        try:
+            reg = fetch_regular(day, sorted(res["stock_af"]))
+        except Exception as e:                     # 抓不到就整欄「核對未過」，下一班再抓（不放寬）
+            print("  ! 官方一般交易量 %s 抓取失敗：%s" % (day, str(e)[:120]), flush=True)
+            why = "官方一般交易成交量 %s 未取得" % day
+    else:
+        why = "官方一般交易成交量 %s 未取得" % day
     ff_path = os.path.join(DATA, "intraday", day, "flow_final.json")
     ff = json.load(open(ff_path, encoding="utf-8"))["stocks"] if os.path.exists(ff_path) else {}
     out = {}
     for r in res["rows"]:
         if r["act"] is None:
             continue
-        bad = [c for c in r["act_codes"] if abs(res["stock_af"][c]["tot"] - D["vol"][t, ci[c]] / 1000) > 1]
+        if reg is None:
+            out[r["sub"]] = (None, False, why)
+            continue
+        bad = [c for c in r["act_codes"] if c not in reg or abs(res["stock_af"][c]["tot"] - reg[c]) > 1]
         if bad:
-            out[r["sub"]] = (None, False, "逐筆總量與日K 成交量不符：" + "、".join(bad))
+            mb = reg.get("_basket") or {}
+            note = ("；當天有鉅額股票組合 %d 籃、共 %.0f 張，個股明細未取得，官方量可能還含組合交易" % (mb["n"], mb["shares"] / 1000)
+                    if mb.get("n") and all(c in reg and reg[c] > res["stock_af"][c]["tot"] for c in bad) else "")
+            out[r["sub"]] = (None, False, "逐筆總量與官方一般交易成交量不符：" + "、".join(
+                "%s（逐筆 %.0f／官方 %s 張）" % (c, res["stock_af"][c]["tot"], ("%.0f" % reg[c]) if c in reg else "缺") for c in bad) + note)
             continue
         miss = [c for c in r["act_codes"] if c not in ff]
         if miss:
@@ -313,7 +428,7 @@ def build_day(day, D, fetch=False):
     """compute()＋兩個核對 → 頁面要的資料；核對沒過的數字不放（只留原因）。預覽頁、正式 JSON 都呼叫這一段。"""
     res = compute(day, D)
     vt = verify_trail(res, D, fetch=fetch)
-    va = verify_active(res, D)
+    va = verify_active(res, D, fetch=fetch)
     rows = []
     stat = {"tf_ok": 0, "tf_bad": 0, "af_ok": 0, "af_bad": 0, "af_none": 0}
     for r in res["rows"]:
@@ -375,7 +490,7 @@ def main(argv):
     for day in days:
         res = compute(day, D)
         vt = verify_trail(res, D, fetch=fetch)
-        va = verify_active(res, D)
+        va = verify_active(res, D, fetch=fetch)
         print("== %s 名單 %d 檔，基準 %s～%s" % (day, res["n_uni"], res["base_from"], res["base_to"]))
         for r in res["rows"]:
             if len(r["codes"]) < 2:
