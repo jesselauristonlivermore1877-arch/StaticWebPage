@@ -310,6 +310,18 @@ jobs:
           python site_tools/margin_total_backfill.py --mkt twse --forward || echo "::warning::上市官方融資總額往後接沒完成（下一班再補）"
           python site_tools/margin_total_backfill.py --mkt otc --forward || echo "::warning::上櫃官方融資總額往後接沒完成（下一班再補）"
 
+      # 🟢 11-29（雲端舊35，E54；Evans 11-29 核准預覽 preview/flow_two/）：子產業兩種流向 → docs/data/flow_two.json
+      #    讀 build_web 剛寫好的 data/bars/daily.npz、W 14:00 推的 data/l2_sum、data/intraday/<日>/flow_final.json；
+      #    核對用官方日收盤行情（總量版）缺的先抓（快取 data/flow_two/official_total/，一天兩個請求）。
+      #    每班重新核對、通過才有數字；官方還沒發總量版就標「核對未過」下一班再抓。失敗不擋上線（網站沿用上一份）。
+      - name: 子產業兩種流向
+        working-directory: site
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python site_tools/flow_two.py --json docs/data/flow_two.json --days 5 || { echo "::warning::子產業兩種流向沒產出（網站沿用上一份）"; echo "子產業兩種流向沒產出（網站沿用上一份）" >> "$RUNNER_TEMP/soft_fail.txt"; }
+
       # 🟢 11-05 晚（雲端A，總指揮 A3）：疊圖三張（融資維持率 × 指數、委買委賣每筆張數＋電金比、市場結構轉變）→ docs/data/mkt_overlay.json
       #    只讀上面各步寫好的檔、不打網路；失敗不擋（網站沿用上一份）
       - name: 疊圖三張（市場動態）

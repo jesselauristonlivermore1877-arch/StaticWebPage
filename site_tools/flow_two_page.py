@@ -18,41 +18,8 @@ import flow_two as F  # noqa: E402
 OUT = os.path.join(F.ROOT, "docs", "preview", "flow_two", "index.html")
 
 
-def build_day(day, D):
-    res = F.compute(day, D)
-    vt = F.verify_trail(res, D, fetch=False)
-    va = F.verify_active(res, D)
-    rows = []
-    stat = {"tf_ok": 0, "tf_bad": 0, "af_ok": 0, "af_bad": 0, "af_none": 0}
-    for r in res["rows"]:
-        v = vt.get(r["sub"], (None, False, "未核對"))
-        tf = {"v": round(r["h8b"], 3), "h4b": round(r["h4b"], 3)} if v[1] else {"err": v[2]}
-        stat["tf_ok" if v[1] else "tf_bad"] += 1
-        if r["act"] is None:
-            af = {"none": "逐筆涵蓋 %d／%d 檔（成交金額 %.0f%%）" % (r["act_cov"][0], r["act_cov"][1], r["act_cov"][2] * 100)}
-            stat["af_none"] += 1
-        else:
-            a = va.get(r["sub"], (None, False, "未核對"))
-            if a[1]:
-                af = {"net": round(r["act"]["net"], 2), "ratio": round(r["act"]["ratio"] * 100, 1),
-                      "cov": "%d／%d 檔" % tuple(r["act_cov"][:2])}
-                stat["af_ok"] += 1
-            else:
-                af = {"err": a[2]}
-                stat["af_bad"] += 1
-        mem = []
-        for c, n in zip(r["codes"], r["names"]):
-            s = res["stock_tf"][c]
-            m = {"c": c, "n": n, "ret": round(s[2], 2)}
-            if v[1]:
-                m["tf"] = round(s[1], 3)
-            if "net" in af and c in res["stock_af"]:
-                m["af"] = round(res["stock_af"][c]["ratio"] * 100, 1)
-            mem.append(m)
-        rows.append({"sub": r["sub"], "big": r["big"], "n": len(r["codes"]), "ret": round(r["ret"], 2),
-                     "amt": round(r["amt"], 1), "tf": tf, "af": af, "mem": mem})
-    return {"day": day, "base": "%s～%s" % (res["base_from"], res["base_to"]), "n_uni": res["n_uni"],
-            "n_l2": len(res["stock_af"]), "rows": rows, "stat": stat}
+# 11-29 雲端舊35：build_day 搬進 flow_two.py（正式 JSON 與預覽頁共用同一段）
+build_day = F.build_day
 
 
 TPL = r"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -112,7 +79,7 @@ TPL = r"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta 
   <dt>怎麼算</dt><dd>個股成交金額佔名單總額的比重，減掉前 20 個交易日的平均比重（單位 pp）；<b>比重增加但當天收跌，改記為流出</b>（量增價跌＝流出）。子產業＝成員相加。</dd>
   <dt>正負號</dt><dd><span class="fl2-up">正＝流入</span>：量能比平常集中且沒收跌。<span class="fl2-dn">負＝流出</span>：量能比平常少，或量增但收跌。</dd>
   <dt>更新</dt><dd>每個交易日收盤後；基準期 <span id="fl2-base"></span>。</dd>
-  <dt>核對</dt><dd>另抓證交所、櫃買官方日收盤行情（成交金額扣掉鉅額、盤後、零股，跟日K 同口徑）重算同一公式，差 ≤ 0.02pp（或 10%，取大者）且正負號相同才顯示。</dd>
+  <dt>核對</dt><dd>另抓證交所、櫃買官方日收盤行情（跟日K 同口徑＝總量版：上市成交金額含盤後定價、零股、鉅額，上櫃用不含定價的收盤行情）重算同一公式，差 ≤ 0.02pp（或 10%，取大者）且正負號相同才顯示。</dd>
   <dt>限制</dt><dd>這是用日K 量價<b>推估</b>的「量能往哪裡集中」，<b>不是真實資金進出</b>；pp 是佔我們名單的比重，跟其他名單不能直接比大小；漲跌很小（±0.3% 內）時正負號容易翻。</dd>
  </dl></section>
  <section class="fl2-box fl2-b"><h2><span class="fl2-dot fl2-b"></span> ②主動買賣流向<span class="fl2-tag">我們的做法</span></h2><dl>

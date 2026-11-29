@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""site_tools/flow_two.py ── 子產業兩種流向（E54；雲端舊33 2026-11-29）
+"""site_tools/flow_two.py ── 子產業兩種流向（E54；雲端舊33 2026-11-29 預覽；雲端舊35 2026-11-29 套正式）
 
 同一個子產業並排兩種「流向」，兩種都是我們自己用公開資料算的：
 
@@ -18,13 +18,19 @@
     涵蓋不到 70%（以成交金額計）的子產業標「資料不足」。正＝外盤（主動買）多；負＝內盤（主動賣）多。
 
 核對（verify_*）：用另一份原始資料重算，核對不過的不顯示。
-    ① → 證交所、櫃買官方日收盤行情（收盤價；成交金額扣掉鉅額、盤後、零股，跟日K 同口徑）重算同一公式，
-        子產業值差 ≤ 0.02pp（或 10%，取大者）且正負號相同才算過。官方檔快取在 data/flow_two/official/<日>.json。
+    ① → 證交所、櫃買官方日收盤行情（收盤價、成交金額，跟日K 同口徑＝總量版）重算同一公式，
+        子產業值差 ≤ 0.02pp（或 10%，取大者）且正負號相同才算過。官方檔快取在 data/flow_two/official_total/<日>.json。
+        🔴 11-29 口徑更正（【舊】總指揮裁示）：日K 除 10-29、11-06、11-17～11-27 共 11 天外都是「總量版」
+           （證交所 MI_INDEX 成交金額，含盤後定價、零股、鉅額）→ 核對改用總量版、不再扣鉅額／盤後／零股；
+           上櫃照日K 來源（櫃買每日收盤行情〔不含定價〕）。舊快取 data/flow_two/official/（扣過的一般交易版）不再讀。
+           證交所收盤後先發一般交易版、約 14:35 後才換總量版 → 抓到一般交易版（整千股比例 > 90%）不寫快取、下一班再抓。
     ② → 每檔逐筆總量必須等於日K 成交量（確認整天都有錄到）；
         再用另一份逐筆留底 data/intraday/<日>/flow_final.json（外盤、內盤金額）算同一批成員，子產業淨額正負號要相同。
 
     python site_tools/flow_two.py 2026-11-27            印兩種口徑與核對結果
     python site_tools/flow_two.py --fetch 2026-11-27    先抓官方日資料（核對用）再印
+    python site_tools/flow_two.py --json docs/data/flow_two.json [--days 5]
+                                                        正式版：最近 N 個交易日（缺的官方日資料先抓）寫成網站要讀的 JSON
 本檔只算，不產頁；預覽頁由 site_tools/flow_two_page.py 呼叫同一個 compute()。
 """
 import csv
@@ -40,7 +46,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
-OFF = os.path.join(DATA, "flow_two", "official")
+OFF = os.path.join(DATA, "flow_two", "official_total")   # 總量版（11-29 起；舊 official/ 是扣過的一般交易版）
 NBASE = 20            # 量能軌跡基準：前 20 個交易日
 COVER_MIN = 0.70      # 主動買賣：成員成交金額涵蓋率門檻
 TOL_PP = 0.02         # 量能軌跡核對容許差（pp）
@@ -169,7 +175,8 @@ def _get(url):
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.loads(r.read().decode("utf-8"))
-        except Exception:
+        except Exception as e:
+            print("  · 官方站第 %d 次失敗：%s %s　%s" % (k + 1, type(e).__name__, str(e)[:100], url[:90]), flush=True)
             if k == 5:
                 raise
             time.sleep(45 * (k + 1))
@@ -183,19 +190,12 @@ def _date_ok(j, day, roc=False):
     return bool(want & got)
 
 
-def _sum_by_code(rows, ci, cv, want):
-    o = {}
-    for r in rows:
-        if r[ci] in want:
-            o[r[ci]] = o.get(r[ci], 0.0) + _num(r[cv])
-    return o
-
-
 def fetch_official(day, codes):
-    """抓官方收盤行情，只留名單代號 {代號: [收盤, 一般交易成交金額]}；已有快取就不抓。
-    一般交易＝跟日K 同口徑（只算 09:00～13:30 整股）：
-      上市＝MI_INDEX 成交金額 − 鉅額（BFIAUU）− 盤後定價（BFT41U）− 盤後零股（TWT53U）− 盤中零股（TWTC7U）
-      上櫃＝櫃買「每日收盤行情（不含定價）」成交金額"""
+    """抓官方收盤行情，只留名單代號 {代號: [收盤, 成交金額]}；已有快取就不抓。
+    跟日K 同口徑（總量版）：
+      上市＝MI_INDEX（ALLBUT0999）成交金額原值（含盤後定價、零股、鉅額；不扣）
+      上櫃＝櫃買「每日收盤行情（不含定價）」成交金額（日K 也是讀這份）
+    證交所剛收盤時先發一般交易版（成交股數幾乎都是整千股），抓到就丟出例外、不寫快取。"""
     os.makedirs(OFF, exist_ok=True)
     f = os.path.join(OFF, day + ".json")
     if os.path.exists(f):
@@ -207,25 +207,24 @@ def fetch_official(day, codes):
     j = _get("https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=%s&type=ALLBUT0999" % ymd)
     if not _date_ok(j, day):
         raise RuntimeError("%s 上市行情日期不符" % day)
+    n_all = n_k = 0
     for tb in j.get("tables", []):
         fl = tb.get("fields") or []
         if "證券代號" in fl and "成交金額" in fl and "收盤價" in fl:
             a, b, c = fl.index("證券代號"), fl.index("收盤價"), fl.index("成交金額")
+            sv = fl.index("成交股數") if "成交股數" in fl else None
             for r in tb["data"]:
+                if sv is not None:
+                    q = _num(r[sv])
+                    if q == q and q > 0:
+                        n_all += 1
+                        n_k += (q % 1000 == 0)
                 if r[a] in want:
                     res[r[a]] = [_num(r[b]), _num(r[c])]
-    for path in ("block/BFIAUU", "afterTrading/BFT41U", "afterTrading/TWT53U", "afterTrading/TWTC7U"):
-        time.sleep(10)
-        sel = "S" if path.startswith("block") else "ALL"
-        k = _get("https://www.twse.com.tw/rwd/zh/%s?date=%s&selectType=%s&response=json" % (path, ymd, sel))
-        if k.get("stat") != "OK" or not _date_ok(k, day):
-            if "沒有符合" in str(k.get("stat", "")):            # 當天沒有這類交易
-                continue
-            raise RuntimeError("%s %s 回應異常：%s" % (day, path, k.get("stat")))
-        fl = k.get("fields") or []
-        for c, v in _sum_by_code(k.get("data", []), fl.index("證券代號"), fl.index("成交金額"), want).items():
-            if c in res:
-                res[c][1] -= v
+    kr = n_k / n_all if n_all else 1.0
+    print("  %s 上市 MI_INDEX：%d 檔有量，整千股比例 %.1f%%" % (day, n_all, kr * 100), flush=True)
+    if kr > 0.9:
+        raise RuntimeError("%s 上市行情還是一般交易版（整千股 %.0f%%），總量版還沒發布，不寫快取" % (day, kr * 100))
     time.sleep(10)
     j = _get("https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date=%s%%2F%s%%2F%s&type=EW&response=json" % (y, m, d))
     if not _date_ok(j, day):
@@ -254,8 +253,12 @@ def verify_trail(res, D, fetch=False):
     for d in days:
         f = os.path.join(OFF, d + ".json")
         if not os.path.exists(f) and not fetch:
-            return {r["sub"]: (None, False, "官方日資料未取得") for r in res["rows"]}
-        offs.append(fetch_official(d, codes))
+            return {r["sub"]: (None, False, "官方日資料未取得（%s）" % d) for r in res["rows"]}
+        try:
+            offs.append(fetch_official(d, codes))
+        except Exception as e:                     # 抓不到就整天標「核對未過」，下一班再抓（不手動放行）
+            print("  ! 官方日資料 %s 抓取失敗：%s" % (d, str(e)[:120]), flush=True)
+            return {r["sub"]: (None, False, "官方日資料 %s 未取得" % d) for r in res["rows"]}
     prev_day = D["dates"][t - 1]
     ci = {c: i for i, c in enumerate(codes)}
     amt = np.full((len(days), len(codes)), np.nan)
@@ -305,7 +308,67 @@ def verify_active(res, D):
     return out
 
 
+# ───────────────────────── 輸出（預覽頁與正式網站共用） ─────────────────────────
+def build_day(day, D, fetch=False):
+    """compute()＋兩個核對 → 頁面要的資料；核對沒過的數字不放（只留原因）。預覽頁、正式 JSON 都呼叫這一段。"""
+    res = compute(day, D)
+    vt = verify_trail(res, D, fetch=fetch)
+    va = verify_active(res, D)
+    rows = []
+    stat = {"tf_ok": 0, "tf_bad": 0, "af_ok": 0, "af_bad": 0, "af_none": 0}
+    for r in res["rows"]:
+        v = vt.get(r["sub"], (None, False, "未核對"))
+        tf = {"v": round(r["h8b"], 3), "h4b": round(r["h4b"], 3)} if v[1] else {"err": v[2]}
+        stat["tf_ok" if v[1] else "tf_bad"] += 1
+        if r["act"] is None:
+            af = {"none": "逐筆涵蓋 %d／%d 檔（成交金額 %.0f%%）" % (r["act_cov"][0], r["act_cov"][1], r["act_cov"][2] * 100)}
+            stat["af_none"] += 1
+        else:
+            a = va.get(r["sub"], (None, False, "未核對"))
+            if a[1]:
+                af = {"net": round(r["act"]["net"], 2), "ratio": round(r["act"]["ratio"] * 100, 1),
+                      "cov": "%d／%d 檔" % tuple(r["act_cov"][:2])}
+                stat["af_ok"] += 1
+            else:
+                af = {"err": a[2]}
+                stat["af_bad"] += 1
+        mem = []
+        for c, n in zip(r["codes"], r["names"]):
+            s = res["stock_tf"][c]
+            m = {"c": c, "n": n, "ret": round(s[2], 2)}
+            if v[1]:
+                m["tf"] = round(s[1], 3)
+            if "net" in af and c in res["stock_af"]:
+                m["af"] = round(res["stock_af"][c]["ratio"] * 100, 1)
+            mem.append(m)
+        rows.append({"sub": r["sub"], "big": r["big"], "n": len(r["codes"]), "ret": round(r["ret"], 2),
+                     "amt": round(r["amt"], 1), "tf": tf, "af": af, "mem": mem})
+    return {"day": day, "base": "%s～%s" % (res["base_from"], res["base_to"]), "n_uni": res["n_uni"],
+            "n_l2": len(res["stock_af"]), "rows": rows, "stat": stat}
+
+
+def write_json(out, ndays=5):
+    """正式版：最近 ndays 個交易日（新→舊）寫成 docs/data/flow_two.json。每班重新核對（官方日資料缺的先抓），通過才有數字。"""
+    import datetime as dt
+    D = load_daily()
+    days = D["dates"][-ndays:][::-1]
+    data = [build_day(d, D, fetch=True) for d in days]
+    made = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    tmp = out + ".tmp"
+    json.dump({"made": made, "days": data}, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, out)
+    for d in data:
+        print(d["day"], d["stat"], flush=True)
+    print("寫出", out, "%.0f KB" % (os.path.getsize(out) / 1024), flush=True)
+
+
 def main(argv):
+    if "--json" in argv:
+        k = argv.index("--json")
+        nd = int(argv[argv.index("--days") + 1]) if "--days" in argv else 5
+        write_json(argv[k + 1], nd)
+        return
     fetch = "--fetch" in argv
     days = [a for a in argv if not a.startswith("--")] or [load_daily()["dates"][-1]]
     D = load_daily()
