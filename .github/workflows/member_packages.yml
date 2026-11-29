@@ -17,6 +17,10 @@ on:
         description: "off／on 用：套餐字母或代號，逗號分隔，例 A,C2,E,G"
         required: false
         default: ""
+      defaults:
+        description: "後台沒存過時用：預設套餐 JSON 陣列（id、name、desc、codes、year；格式同前台 packageLoad 的預設）"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -35,6 +39,7 @@ jobs:
       DB: gea-member
       MODE: ${{ inputs.mode }}
       NAMES: ${{ inputs.names }}
+      DEFAULTS: ${{ inputs.defaults }}
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -67,7 +72,17 @@ jobs:
           python3 - <<'PY'
           import json, os, re, datetime as dt
           v = json.load(open("pk.json"))
-          if v is None: raise SystemExit("::error::後台沒存過套餐，沒有東西可以上下架（請先在後台按一次儲存，或改 worker 預設）")
+          fresh = v is None
+          if fresh:
+              if not os.environ.get("DEFAULTS", "").strip(): raise SystemExit("::error::後台沒存過套餐，要給 defaults（預設套餐 JSON）")
+              v = json.loads(os.environ["DEFAULTS"])
+              for p in v:   # 同 worker.js PUT /api/admin/packages 的檢查
+                  assert re.fullmatch(r"[A-Za-z0-9_]{1,40}", p["id"]) and p["name"].strip() and len(p["name"]) <= 60 and len(p["desc"]) <= 400, p
+                  assert p["codes"] and len(set(p["codes"])) == len(p["codes"]) and all(re.fullmatch(r"[A-Za-z0-9_]{1,40}", c) for c in p["codes"]), p
+                  assert isinstance(p["year"], int) and 0 <= p["year"] <= 1e8, p
+                  p.setdefault("on", True)
+              assert len({p["id"] for p in v}) == len(v)
+              print("後台沒存過 → 用預設 %d 套建立" % len(v))
           want = [x.strip().upper() for x in os.environ["NAMES"].split(",") if x.strip()]
           assert want, "names 不可空白"
           on = os.environ["MODE"] == "on"; hit = []
@@ -80,7 +95,8 @@ jobs:
           if miss: raise SystemExit("::error::找不到這些套餐，沒寫入：%s" % ",".join(miss))
           now = int(dt.datetime.now(dt.timezone.utc).timestamp())  # worker.js now()＝epoch 秒
           s = json.dumps(v, ensure_ascii=False).replace("'", "''")
-          open("w.sql", "w").write("UPDATE conf SET value='%s', updated=%d WHERE name='packages';\n" % (s, now))
+          sql = ("INSERT INTO conf(name, value, updated) VALUES('packages', '%s', %d);\n" if fresh else "UPDATE conf SET value='%s', updated=%d WHERE name='packages';\n") % (s, now)
+          open("w.sql", "w").write(sql)
           PY
           wrangler d1 execute "$DB" --remote --yes --file w.sql
           wrangler d1 execute "$DB" --remote --json --command "SELECT value FROM conf WHERE name='packages'" | python3 -c "
