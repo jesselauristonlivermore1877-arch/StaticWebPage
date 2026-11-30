@@ -284,7 +284,7 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--acc)}
 .wsp-it{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:none;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:9px 6px;min-height:40px}
 .wsp-it span{color:var(--mut);font-size:12px;flex:none}.wsp-it.on{background:var(--panel2);box-shadow:inset 3px 0 0 var(--acc)}
 .wsp-none{color:var(--mut);padding:12px 4px}
-
+/* ==FX2_CSS 開始（research/flow_stock/fx2.css 原樣）== */
 /* 11-30 雲端舊40：即時資金流「大盤＋產業｜大盤＋個股」切換（fx2- 前綴，不碰既有 fx-） */
 .fx2-sw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}.fx2-sw button{padding:4px 14px;font-size:13px}.fx2-sw .note{margin-left:4px}
 .fx2{background:transparent;white-space:normal}
@@ -294,6 +294,10 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--acc)}
 .fx2-sum>div{background:#0b0f14;border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
 .fx2-sum span{display:block;font-size:11px;color:var(--mut)}.fx2-sum b{display:block;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}.fx2-sum em{display:block;font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fx2-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:4px 0 6px;font-size:12px}.fx2-ctl button{padding:1px 10px;font-size:12px}
+/* 11-30 雲端舊41：檔數拉霸 5～10、刻度標示 */
+.fx2-nl{display:inline-flex;align-items:center;gap:6px;margin-right:10px}.fx2-nl input[type=range]{width:120px;accent-color:#c9e265;padding:0;border:none;background:none}
+.fx2-nv{font-size:13px;color:#e6edf3;white-space:nowrap;font-variant-numeric:tabular-nums}.fx2-scb{display:inline-flex;align-items:center;gap:4px;margin-right:10px}
+.fx2-scl{font-size:11.5px;color:#9fb0c2;border:1px solid #2d3846;border-radius:10px;padding:0 8px}.fx2-scl.sq{color:#c9e265;border-color:#4d5a24}
 .fx2-ch{background:#0b0f14;border:1px solid var(--line);border-radius:8px;padding:6px 10px 4px}
 .fx2-chh{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;font-size:12px}.fx2-chh b{font-size:14px;font-variant-numeric:tabular-nums}
 .fx2-ch svg{display:block;width:100%;touch-action:pan-y}.fx2-ch svg text{font-size:10.5px;paint-order:stroke;stroke:#0b0f14;stroke-width:3px}
@@ -316,7 +320,8 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--acc)}
 .fx2-ft{font-size:11px;color:var(--mut);margin-top:6px}
 .fx2 .fx-u{color:#ff5a5f}.fx2 .fx-d{color:#2fd27a}
 @media (max-width:900px){.fx2-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.fx2-tb{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.fx2-clk{font-size:24px}.fx2-sum{gap:5px}.fx2-sum>div{padding:6px 7px}.fx2-sum b{font-size:16px}.fx2-tb td{font-size:12px}}
+@media (max-width:600px){.fx2-nl input[type=range]{width:96px}.fx2-clk{font-size:24px}.fx2-sum{gap:5px}.fx2-sum>div{padding:6px 7px}.fx2-sum b{font-size:16px}.fx2-tb td{font-size:12px}}
+/* ==FX2_CSS 結束== */
 
 .fx2-main{max-width:1600px;margin:0 auto;padding:10px 16px 40px}
 .fx2-pv{background:#2e2715;border:1px solid #a67c2c;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:10px;white-space:normal}
@@ -324,8 +329,9 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--acc)}
 </style></head><body><main class="fx2-main">
 <div class="fx2-pv"><b>預覽（Evans 看）</b>：會員站看盤區「盤中資金 → 即時資金流」上面加一組切換——<b>大盤＋產業</b>（現在的樣子，預設，一行都沒改）｜<b>大盤＋個股</b>（新）。
 資料＝<span id="fx2At"></span> 盤中留底，用正式 dash_live 同一段程式重算（正式版每分鐘更新）。
-<ol><li>切到「大盤＋個股」：粗白線＝大盤（估）＝全部訂閱股的點數貢獻合計，細彩線＝當下往上拉／往下拖最多的各 5 檔（可切 10 檔）累計貢獻走勢，粗黃線＝台指期。</li>
-<li>拉下面的時間滑桿或按 ▶ 重播：排名、圖例、表格都跟著那個時間換。</li>
+<ol><li>切到「大盤＋個股」：粗白線＝大盤（估）＝全部訂閱股的點數貢獻合計，細彩線＝當下往上拉／往下拖最多的正負各 5 檔（拉霸 5～10 檔可調）累計貢獻走勢，粗黃線＝台指期；<b>每 1 分鐘一點</b>（11-30 改）。</li>
+<li>刻度預設<b>開根號</b>（圖上標明「大的壓縮、小的放大，數字照實際點數」），可切等比例。</li>
+<li>拉下面的時間滑桿或按 ▶ 重播：排名、圖例、表格都跟著那一分鐘換。</li>
 <li>點圖上的線、圖例或表格的個股 → 開當日 1 分走勢（同正式的彈窗）。</li></ol></div>
 <div class="pf-pane pf-cur" id="pfWrap"><div id="fx2Sw"></div><div id="pfFx">載入中…</div><div id="fx2Box" style="display:none"></div></div>
 </main>
@@ -887,6 +893,157 @@ function pvFlowGrid(root, F) {
   root.innerHTML = `<div class="fx-hd"><div><h4>各產業今天走勢</h4><div class="note">每格＝一個產業當天每分鐘的累計主動淨額（億元）；虛線＝0，每格各自的比例尺，看形狀（一路流入、先流入後流出…）</div></div></div>
     <div class="fx-grid">${S.map(s => `<div class="fx-cell"><div class="fx-ch"><span>${esc(s.sector)} <span class="note">${s.n} 檔</span></span><b class="${s.net >= 0 ? "fx-u" : "fx-d"}">${fmt(s.net, 2)}</b></div>${svg(s.s5)}</div>`).join("")}</div>`;
 }
+/* ==FX2_JS 開始（research/flow_stock/fx2.js 原樣，改 fx2.js 後跑 build_page.py --sync）== */
+/* ═════ 11-30 雲端舊40：即時資金流「大盤＋產業｜大盤＋個股」切換（Evans 11-30 09:3x：「再做一個按鈕可以切換成大盤與個股走勢 才知道當天是誰影響大盤上下」） ═════
+   原本的「大盤＋產業」（pvFlowMount，#pfFx）一行都不動，只在上面加切換鈕；切到「大盤＋個股」時藏起 #pfFx、顯示 #fx2Box。
+   資料＝dash_live.live_calc 的 DASH.lc（盤中每分鐘就有，跟子標籤「點數貢獻」同一份）：
+     contrib.up／down＝正／負貢獻各前 50 檔 [代號, 名稱, 目前貢獻點數, 漲跌%, 每格貢獻點數走勢]；grid＝走勢的時間格（每 5 分＋最後一格＝現在）；
+     contrib.est_s＝每格「全部訂閱股合計」；沒有時退回正負各前 50 檔加總，並標明。
+   11-30 雲端舊41（Evans：「開根號但標示清楚就好／改一分鐘／先各五檔 然後可以自己增加 你設一個也是拉霸 5-10檔都可以切換」）：
+     lc.grid1＝每 1 分鐘時間格（09:01 起、最後＝現在），contrib.est_s 跟它對齊；contrib.s1＝當下正負各前 10 檔每分鐘累計貢獻 {代號: [...]}；
+     其他（第 11～50 檔）用每 5 分走勢、在兩格之間往前帶。舊 dash 沒有 grid1 → 整張退回每 5 分（頁面照常）。
+     檔數改拉霸 5～10（fx2N）；刻度預設開根號、圖上標明；fx2N／fx2Sc／fx2Mode／fx2At 都是全域，正式頁每分鐘重畫照舊還原。
+   貢獻點數＝前一日加權指數 × 前一日市值權重 × 當下漲跌幅（同 contrib.py 盤後、盤中復盤的算法；沒訂閱的股票算 0）。
+   主動淨買＝DASH.flow.stocks[].s1（每 1 分累計，億元），跟左邊「大盤＋產業」同一份。 */
+let fx2Mode = "sec", fx2N = 5, fx2Sc = "sqrt", fx2Show = {est: true, fut: true}, fx2At = null;   // fx2At：使用者把時間滑桿拉離「現在」時記那個時間（null＝跟著最新）   // fx2Sc：左刻度開根號（台積電一檔常上百點，等比例時其他個股被壓成平線）｜lin 等比例
+function fx2Sw() {
+  return `<div class="fx2-sw" id="fx2Sw"><button data-m="sec" class="${fx2Mode === "sec" ? "on" : ""}">大盤＋產業</button><button data-m="stk" class="${fx2Mode === "stk" ? "on" : ""}">大盤＋個股</button>` +
+    `<span class="note">${fx2Mode === "stk" ? "看今天是誰把大盤拉上去、拖下來（點數貢獻）" : "看資金往哪個產業流（主動買賣）"}</span></div>`;
+}
+/* 切換：root＝放切換鈕、#pfFx、#fx2Box 的外框；D＝DASH。正式頁每分鐘重畫時照 fx2Mode 還原，不跳回預設 */
+function fx2Bind(root, D) {
+  const fx = root.querySelector("#pfFx"), bx = root.querySelector("#fx2Box");
+  const apply = first => { fx.style.display = fx2Mode === "stk" ? "none" : ""; bx.style.display = fx2Mode === "stk" ? "" : "none";
+    root.querySelector("#fx2Sw").outerHTML = fx2Sw();
+    root.querySelector("#fx2Sw").onclick = e => { const b = e.target.closest("button[data-m]"); if (!b || b.dataset.m === fx2Mode) return; fx2Mode = b.dataset.m; if (window._fx2Stop) window._fx2Stop(); apply(false); };
+    if (fx2Mode === "stk") { try { fx2Mount(bx, D); } catch (e) { console.error("大盤＋個股", e); bx.innerHTML = `<div class="note">大盤＋個股畫不出來：${e.message}</div>`; } }
+    else if (!first) window.dispatchEvent(new Event("resize")); };   // 使用者切回產業：原本的疊圖照新寬度重畫（pvFlowMount 的 _fxRs）；每分鐘重畫時不發，免得別張圖多畫一次
+  apply(true);
+}
+function fx2Mount(root, D, opt) {
+  opt = opt || {}; if (window._fx2Stop) { try { window._fx2Stop(); } catch (e) { } }
+  const LC = D && D.lc, C = LC && LC.contrib;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const fmt = (v, d) => v == null || !isFinite(v) ? "—" : (v > 0 ? "+" : "") + Number(v).toLocaleString("zh-TW", {minimumFractionDigits: d, maximumFractionDigits: d});
+  const cl = v => v > 0 ? "fx-u" : v < 0 ? "fx-d" : "";
+  if (!C || !LC.grid || !LC.grid.length) { root.innerHTML = `<div class="note">還沒有點數貢獻資料（現貨 09:00 開盤後每分鐘更新）。</div>`; return; }
+  const hm = t => +t.slice(0, 2) * 60 + +t.slice(3, 5), G5 = LC.grid.map(hm), n5 = G5.length;
+  const one = Array.isArray(LC.grid1) && LC.grid1.length > 0 && Array.isArray(C.est_s) && C.est_s.length === LC.grid1.length;   // 每 1 分鐘（新 dash）
+  const TL = one ? LC.grid1 : LC.grid, G = TL.map(hm), n = G.length;
+  const k5 = G.map(m => { let r = -1; for (let i = 0; i < n5; i++) if (G5[i] <= m) r = i; return r; });   // 每分鐘對到「最近一個 5 分格」（09:01～09:04 還沒有 → 0）
+  const S1 = (one && C.s1) || {};
+  const pool = [...(C.up || []), ...(C.down || [])].filter(u => Array.isArray(u[4]) && u[4].length === n5).map(u => {
+    const s5 = u[4].map(v => v == null ? 0 : v), s1 = Array.isArray(S1[u[0]]) && S1[u[0]].length === n ? S1[u[0]] : null;
+    return {code: u[0], name: u[1], pts: u[2], r: u[3], s5, s1, s: one ? (s1 || k5.map(i => i < 0 ? 0 : s5[i])) : s5}; });
+  const hasEst = Array.isArray(C.est_s) && C.est_s.length === n;
+  const est = hasEst ? C.est_s : G.map((_, k) => pool.reduce((a, x) => a + x.s[k], 0));
+  const scTxt = () => fx2Sc === "sqrt" ? "刻度：開根號（大的壓縮、小的放大，數字照實際點數）" : "刻度：等比例（線的高低＝實際點數）";
+  const L = D.live || {}, dk = String((D.flow && D.flow.day) || "").replace(/-/g, "") || L.date, fut = [];
+  if (L.date && L.date === dk) { if (Array.isArray(L.fut) && L.fut.length) L.fut.forEach(q => { const m = hm(q[0]); if (m >= 525 && m <= 825 && isFinite(q[1])) fut.push([m, +q[1]]); });
+    else { const i = (L.cols || []).indexOf("fut_close"), it = (L.cols || []).indexOf("time"); if (i >= 0) (L.rows || []).forEach(r => { if (r[i] != null && isFinite(r[i])) fut.push([hm(r[it]), +r[i]]); }); } }
+  const FS = new Map(((D.flow && D.flow.stocks) || []).map(t => [String(t.code), t]));
+  const netAt = (code, m) => { const t = FS.get(String(code)); if (!t) return null; if (t.s1 && t.s1.length) return t.s1[Math.max(0, Math.min(t.s1.length - 1, m - 541))]; return t.net; };
+  const tsmc = pool.find(x => x.code === "2330");
+  const UPC = ["#ff4d4f", "#ff8c1a", "#fde047", "#f472b6", "#e879f9", "#fb7185", "#fdba74", "#c084fc", "#f59e0b", "#fca5a5"];
+  const DNC = ["#22c55e", "#22d3ee", "#60a5fa", "#a78bfa", "#4ade80", "#2dd4bf", "#93c5fd", "#34d399", "#818cf8", "#67e8f9"];
+  const day = String((D.flow && D.flow.day) || "").replace(/-/g, "/");
+  root.innerHTML = `<div class="fx2"><div class="fx2-hd"><div><h4>大盤與個股走勢</h4><div class="note">${esc(day)}・誰把加權指數拉上去、拖下來（點數貢獻，盤中估算；涵蓋上市市值 ${LC.cover != null ? LC.cover + "%" : "—"}，沒訂閱的算 0）</div></div><div class="fx2-clk"></div></div>
+    <div class="fx2-sum"><div><span>大盤（估）・點數貢獻合計</span><b class="fx2-s-est"></b><em class="fx2-s-fut"></em></div><div><span>台積電</span><b class="fx2-s-tsmc"></b><em class="fx2-s-oth"></em></div>
+      <div><span class="fx2-s-uph"></span><b class="fx2-s-up fx-u"></b><em class="fx2-s-upn"></em></div><div><span class="fx2-s-dnh"></span><b class="fx2-s-dn fx-d"></b><em class="fx2-s-dnn"></em></div></div>
+    <div class="fx2-ctl"><label class="fx2-nl"><span class="note">檔數</span><input type="range" class="fx2-n" min="5" max="10" step="1" value="${fx2N}"><b class="fx2-nv">正負各 ${fx2N} 檔</b></label>
+      <span class="fx2-scb"><span class="note">刻度</span><button data-sc="sqrt">開根號</button><button data-sc="lin">等比例</button></span><span class="note">排名依時間滑桿那一分鐘的貢獻點數</span></div>
+    <div class="fx2-ch"></div>
+    <div class="fx2-tl"><button class="fx2-play" title="從 09:00 重播">▶</button><span>09:00</span><input type="range" class="fx2-t" min="0" max="${n - 1}" value="${n - 1}"><span>${esc(TL[n - 1])}</span></div>
+    <div class="fx2-tb"><div><div class="fx2-tbh"><b class="fx-u">往上拉（正貢獻）</b><span class="note fx2-tbn-u"></span></div><table class="fx2-tu"></table></div>
+      <div><div class="fx2-tbh"><b class="fx-d">往下拖（負貢獻）</b><span class="note fx2-tbn-d"></span></div><table class="fx2-td"></table></div></div>
+    <div class="fx2-ft">貢獻點數＝前一日加權指數 × 前一日市值權重 × 當下漲跌幅（同「點數貢獻」子標籤、盤中復盤的算法；盤中用訂閱中的上市股即時價估算，沒訂閱的算 0，盤後以證交所為準）。
+      細彩線＝各檔開盤到現在的累計貢獻點數（暖色＝往上拉、冷色＝往下拖），粗白線＝大盤（估）＝全部訂閱股貢獻合計${hasEst ? "" : "（這份資料沒有每格合計，暫用正負各前 50 檔加總，會跟實際差幾點）"}；兩者同一把左刻度（點；預設開根號：大的壓縮、小的放大，台積電一檔上百點時其他個股也看得出起伏，可切等比例；淡橫線與數字都是實際點數）。
+      ${one ? "走勢每 1 分鐘一點（跟「大盤＋產業」同步）；當下正負各前 10 檔是每分鐘，重播時排進來的其他個股用每 5 分鐘的值。" : "走勢每 5 分鐘一點（這份資料還沒有每分鐘序列）。"}粗黃線＝台指期一分鐘收盤（右刻度，跟「大盤＋產業」同一條）。
+      主動淨買＝外盤 − 內盤成交金額（億元，同「大盤＋產業」）。點圖上的線、圖例或表格的個股，開當日 1 分走勢。</div></div>`;
+  const $q = s => root.querySelector(s), rng = $q(".fx2-t"), nr = $q(".fx2-n");
+  let cur = n - 1, hov = null, hi = null, timer = null, down = null;
+  const lab = k => TL[k];
+  const rank = k => { const a = pool.slice().sort((p, q) => q.s[k] - p.s[k]);
+    return {up: a.filter(x => x.s[k] > 0).slice(0, fx2N), dn: a.filter(x => x.s[k] < 0).reverse().slice(0, fx2N), nu: a.filter(x => x.s[k] > 0).length, nd: a.filter(x => x.s[k] < 0).length}; };
+  const at = (a, m) => { let r = null; for (const q of a) { if (q[0] > m) break; r = q[1]; } return r; };
+  const kOf = m => { let k = 0; for (let i = 0; i < n; i++) if (G[i] <= m) k = i; return k; };
+  function chart(R, k, cm) {
+    const box = $q(".fx2-ch"), mob = matchMedia("(max-width:900px)").matches, W = Math.max(280, Math.round(box.clientWidth - 20 || 900)), PL = 4, PR = 50, PB = 15, MH = mob ? 280 : 380;
+    const T0 = fut.length && fut[0][0] < 540 ? 525 : 540, T1 = fut.length ? 825 : 810, X = m => PL + (Math.min(T1, Math.max(T0, m)) - T0) / (T1 - T0) * (W - PL - PR);
+    const vis = [...R.up.map((x, i) => [x, UPC[i]]), ...R.dn.map((x, i) => [x, DNC[i]])];
+    const ser = x => [[540, 0], ...(x.s1 || !one ? G.map((m, i) => [m, x.s[i]]) : G5.map((m, i) => [m, x.s5[i]]))], es = [[540, 0], ...G.map((m, i) => [m, est[i]])];
+    const mx = Math.max(1, ...vis.map(([x]) => Math.max(...x.s.map(Math.abs))), ...(fx2Show.est ? est.map(Math.abs) : [0])) * 1.06, sq = fx2Sc === "sqrt";
+    const sf = v => fx2Sc === "sqrt" ? Math.sqrt(Math.abs(v)) : Math.abs(v), y = v => (MH - PB) / 2 - Math.sign(v) * sf(v) / sf(mx) * ((MH - PB) / 2 - 6), pts = (a, f) => a.map(q => X(q[0]).toFixed(1) + "," + f(q[1]).toFixed(1)).join(" ");
+    let g = `<line x1="${PL}" x2="${W - PR}" y1="${y(0)}" y2="${y(0)}" stroke="#2d3846" stroke-dasharray="3 3"/>`;
+    let lt = 0; [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].filter(t => t < mx * 0.95).forEach(t => { const f = sf(t) / sf(mx); if (f - lt < 0.16 || f > 0.9) return; lt = f;   // 刻度線：開根號時間距不等，標實際點數
+      [t, -t].forEach(u => g += `<line x1="${PL}" x2="${W - PR}" y1="${y(u).toFixed(1)}" y2="${y(u).toFixed(1)}" stroke="#18202a"/><text x="${PL + 2}" y="${(y(u) - 2).toFixed(1)}" fill="#56606e">${u > 0 ? "+" : "−"}${t}</text>`); });
+    for (let h = 9; h <= 13; h++) g += `<line x1="${X(h * 60)}" x2="${X(h * 60)}" y1="0" y2="${MH - PB}" stroke="#1b232e"/><text x="${X(h * 60)}" y="${MH - 3}" fill="#6b7a8c" text-anchor="${X(h * 60) < 20 ? "start" : "middle"}">${h}:00</text>`;
+    if (T0 === 525 && X(540) - X(525) > 44) g += `<text x="${X(525) + 1}" y="${MH - 3}" fill="#6b7a8c" text-anchor="start">8:45</text>`;
+    const r0 = v => v >= 10 ? Math.round(v) : v.toFixed(1);
+    g += `<text x="${PL + 2}" y="12" fill="#c9d1db">+${r0(mx)} 點</text><text x="${PL + 2}" y="${MH - PB - 4}" fill="#c9d1db">−${r0(mx)} 點</text>` +
+      (mob ? "" : `<text x="${PL + 2}" y="26" fill="${sq ? "#c9e265" : "#9fb0c2"}">${sq ? "√ 開根號刻度・數字＝實際點數" : "等比例刻度"}</text>`);   // 手機只留圖上方的刻度標籤（圖內會跟刻度數字疊在一起）
+    if (fut.length && fx2Show.fut) { const v = fut.map(q => q[1]), lo = Math.min(...v), hi2 = Math.max(...v), yX = u => 6 + (hi2 - u) / ((hi2 - lo) || 1) * (MH - PB - 12);
+      g += `<polyline fill="none" stroke="#f0d000" stroke-width="2.6" opacity=".85" stroke-linejoin="round" points="${pts(fut, yX)}"/>`; [hi2, (hi2 + lo) / 2, lo].forEach(u => g += `<text x="${W - PR + 4}" y="${(yX(u) + 3.5).toFixed(1)}" fill="#f0d000">${Math.round(u)}</text>`); }
+    else if (!fut.length) g += `<text x="${W - PR - 4}" y="14" fill="#6b7a8c" text-anchor="end">台指期：還沒有一分鐘資料</text>`;
+    if (fx2Show.est) g += `<polyline fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round" points="${pts(es, y)}"><title>大盤（估）</title></polyline>`;
+    vis.slice().sort((a, b) => (hi === a[0].code) - (hi === b[0].code)).forEach(([x, c]) => { const p = pts(ser(x), y), on = hi === x.code;
+      g += `<polyline data-c="${esc(x.code)}" fill="none" stroke="${c}" stroke-width="${on ? 3 : 1.7}" opacity="${hi && !on ? .35 : .95}" stroke-linejoin="round" points="${p}"><title>${esc(x.name)}</title></polyline><polyline data-c="${esc(x.code)}" fill="none" stroke="transparent" stroke-width="${mob ? 16 : 10}" points="${p}"/>`; });
+    const cx = X(cm); g += `<line x1="${cx}" x2="${cx}" y1="0" y2="${MH - PB}" stroke="#9fb0c2" stroke-dasharray="2 3"/>`;
+    const kk = kOf(cm), mm = String(Math.floor(cm / 60)).padStart(2, "0") + ":" + String(cm % 60).padStart(2, "0"), fv = at(fut, cm), f0 = fut.length ? fut[0][1] : null;
+    const chip = (key, nm, c, v, off, cls) => `<button data-g="${esc(key)}" class="${off ? "off" : ""}${cls || ""}"><i style="background:${c}${key[0] === "_" ? ";height:4px" : ""}"></i>${esc(nm)}${v == null ? "" : " " + v}</button>`;
+    const lgd = chip("_est", "大盤（估）", "#ffffff", fmt(est[kk], 1), !fx2Show.est) + chip("_fut", "台指期", "#f0d000", fv == null ? null : Math.round(fv), !fx2Show.fut) + `<span class="fx2-sep"></span>` +
+      vis.map(([x, c]) => chip(x.code, x.name, c, fmt(x.s[kk], 1), false, hi === x.code ? " hi" : "")).join("");
+    box.innerHTML = `<div class="fx2-chh"><span><b>大盤與個股走勢</b>　<span class="note">${mm}（滑鼠移上去看每一分鐘）</span></span><span class="fx2-scl${sq ? " sq" : ""}">${scTxt()}</span><span>大盤（估）<b class="${cl(est[kk])}">${fmt(est[kk], 1)} 點</b></span>` +
+      `<span style="color:#f0d000">台指期 <b>${fv == null ? "—" : Math.round(fv)}</b>${fv != null && f0 != null ? ` <small>${fmt(fv - f0, 0)}</small>` : ""}</span></div>` +
+      `<svg viewBox="0 0 ${W} ${MH}" style="height:${MH}px">${g}</svg><div class="fx2-lgd">${lgd}</div>`;
+    box.querySelectorAll(".fx2-lgd button").forEach(b => { const key = b.dataset.g;
+      b.onclick = () => { if (key === "_est" || key === "_fut") { fx2Show[key.slice(1)] = !fx2Show[key.slice(1)]; draw(cur); } else { try { dhPop(key); } catch (e) { } } };
+      if (key[0] !== "_") { b.onmouseenter = () => { hi = key; chart(R, k, cm); }; b.onmouseleave = () => { hi = null; chart(R, k, cm); }; } });
+    const sv = box.querySelector("svg"), mv = e => { const r = sv.getBoundingClientRect(), p = e.touches ? e.touches[0] : e, m = Math.round(T0 + ((p.clientX - r.left) / r.width * W - PL) / (W - PL - PR) * (T1 - T0));
+      hov = Math.min(T1, Math.max(T0, m)); chart(R, k, hov); };
+    sv.onmousemove = mv; sv.ontouchmove = mv; sv.onmouseleave = () => { hov = null; chart(R, k, G[k]); };
+    /* 同 pvFlowMount 11-18 的作法：滑鼠一動整張重畫，按下的線放開前已被換掉 → 在外框記「按下時壓到哪條線」，放開位移 < 10px 才算點 */
+    box.onpointerdown = e => { const pl = e.target.closest && e.target.closest("polyline[data-c]"); down = pl ? {c: pl.dataset.c, x: e.clientX, y: e.clientY} : null; };
+    box.onpointerup = e => { const d = down; down = null; if (!d || Math.abs(e.clientX - d.x) > 10 || Math.abs(e.clientY - d.y) > 10) return; try { dhPop(d.c); } catch (er) { } };
+  }
+  function table(R, k) {
+    const m = G[k], last = k === n - 1;
+    const rr = x => last ? x.r : x.pts && Math.abs(x.pts) >= 0.5 ? x.r * x.s[k] / x.pts : null;   // 漲跌% 跟貢獻點數成正比（同一檔權重固定）；點數太小時比例不準就不寫
+    const row = (x, i, c) => { const nb = netAt(x.code, m); return `<tr class="ck" data-c="${esc(x.code)}"><td class="note">${i + 1}</td><td><i class="fx2-dot" style="background:${c}"></i>${esc(x.name)}<span class="note"> ${esc(x.code)}</span></td>` +
+      `<td class="${cl(x.s[k])}">${fmt(x.s[k], 1)}</td><td class="${cl(rr(x))}">${rr(x) == null ? "—" : fmt(rr(x), 2) + "%"}</td><td class="${cl(nb)}">${nb == null ? "—" : fmt(nb, 2)}</td></tr>`; };
+    const head = `<colgroup><col class="c1"><col><col class="c3"><col class="c4"><col class="c5"></colgroup><tr><th></th><th>個股</th><th>貢獻（點）</th><th>漲跌</th><th>主動淨買（億）</th></tr>`;
+    $q(".fx2-tu").innerHTML = head + (R.up.map((x, i) => row(x, i, UPC[i])).join("") || `<tr><td colspan="5" class="note">沒有</td></tr>`);
+    $q(".fx2-td").innerHTML = head + (R.dn.map((x, i) => row(x, i, DNC[i])).join("") || `<tr><td colspan="5" class="note">沒有</td></tr>`);
+    $q(".fx2-tbn-u").textContent = `正貢獻 ${R.nu} 檔`; $q(".fx2-tbn-d").textContent = `負貢獻 ${R.nd} 檔`;
+    root.querySelectorAll(".fx2-tb tr.ck").forEach(tr => tr.onclick = () => { try { dhPop(tr.dataset.c); } catch (e) { } });
+  }
+  function draw(k) {
+    cur = k; rng.value = k; const R = rank(k), su = R.up.reduce((a, x) => a + x.s[k], 0), sd = R.dn.reduce((a, x) => a + x.s[k], 0);
+    $q(".fx2-clk").textContent = lab(k);
+    const e = $q(".fx2-s-est"); e.className = "fx2-s-est " + cl(est[k]); e.textContent = fmt(est[k], 1) + " 點";
+    const fv = at(fut, G[k]), f0 = fut.length ? fut[0][1] : null; $q(".fx2-s-fut").textContent = fv == null ? "台指期 —" : `台指期 ${Math.round(fv)}（${fmt(fv - f0, 0)}）`;
+    const t = $q(".fx2-s-tsmc"); t.className = "fx2-s-tsmc " + cl(tsmc ? tsmc.s[k] : 0); t.textContent = tsmc ? fmt(tsmc.s[k], 1) + " 點" : "—";
+    $q(".fx2-s-oth").textContent = tsmc ? `其他 ${fmt(est[k] - tsmc.s[k], 1)} 點` : "";
+    $q(".fx2-s-uph").textContent = `往上拉前 ${fx2N} 檔合計`; $q(".fx2-s-up").textContent = fmt(su, 1) + " 點"; $q(".fx2-s-upn").textContent = R.up.map(x => x.name).join("、") || "—";
+    $q(".fx2-s-dnh").textContent = `往下拖前 ${fx2N} 檔合計`; $q(".fx2-s-dn").textContent = fmt(sd, 1) + " 點"; $q(".fx2-s-dnn").textContent = R.dn.map(x => x.name).join("、") || "—";
+    root.querySelectorAll(".fx2-ctl button").forEach(b => b.classList.toggle("on", b.dataset.sc === fx2Sc)); nr.value = fx2N; $q(".fx2-nv").textContent = `正負各 ${fx2N} 檔`;
+    chart(R, k, hov != null ? hov : G[k]); table(R, k);
+  }
+  root.querySelector(".fx2-ctl").onclick = e => { const b = e.target.closest("button[data-sc]"); if (!b) return; fx2Sc = b.dataset.sc; draw(cur); };
+  nr.oninput = () => { fx2N = Math.max(5, Math.min(10, +nr.value || 5)); draw(cur); };   // 拉霸 5～10 檔，每格 1 檔
+  const stop = () => { if (timer) clearInterval(timer); timer = null; const p = $q(".fx2-play"); if (p) p.textContent = "▶"; };
+  window._fx2Stop = () => { if (timer) clearInterval(timer); timer = null; };
+  const keep = k => { fx2At = k >= n - 1 ? null : TL[k]; };   // 正式頁每分鐘重畫時回到使用者拉到的那一分鐘
+  rng.oninput = () => { stop(); draw(+rng.value); keep(cur); };
+  $q(".fx2-play").onclick = () => { if (timer) return stop(); let k = cur >= n - 1 ? 0 : cur; draw(k); $q(".fx2-play").textContent = "❚❚";
+    const st = one ? 2 : 1, ms = one ? 120 : 500;   // 每分鐘資料：每 0.12 秒走 2 分鐘（整天約 16 秒）
+    timer = setInterval(() => { if (k >= n - 1) { keep(k); return stop(); } k = Math.min(n - 1, k + st); draw(k); keep(k); }, ms); };
+  if (window._fx2Rs) removeEventListener("resize", window._fx2Rs);
+  window._fx2Rs = () => { if (root.isConnected && root.offsetParent) try { draw(cur); } catch (e) { } }; addEventListener("resize", window._fx2Rs);
+  const at0 = opt.at || fx2At, a0 = at0 ? TL.findIndex(t => t >= at0) : -1;
+  draw(a0 >= 0 ? a0 : n - 1);
+}
+/* ==FX2_JS 結束== */
 
 const dhToday = () => { const d = new Date(); return "" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0"); };
 function dhList(k) {
@@ -951,143 +1108,9 @@ function candleOpts() {
 /* ───── 以上正式段落結束 ───── */
 </script>
 <script>
-/* ═════ 11-30 雲端舊40：即時資金流「大盤＋產業｜大盤＋個股」切換（Evans 11-30 09:3x：「再做一個按鈕可以切換成大盤與個股走勢 才知道當天是誰影響大盤上下」） ═════
-   原本的「大盤＋產業」（pvFlowMount，#pfFx）一行都不動，只在上面加切換鈕；切到「大盤＋個股」時藏起 #pfFx、顯示 #fx2Box。
-   資料＝dash_live.live_calc 的 DASH.lc（盤中每分鐘就有，跟子標籤「點數貢獻」同一份）：
-     contrib.up／down＝正／負貢獻各前 50 檔 [代號, 名稱, 目前貢獻點數, 漲跌%, 每格貢獻點數走勢]；grid＝走勢的時間格（每 5 分＋最後一格＝現在）；
-     contrib.est_s＝每格「全部訂閱股合計」（套正式要在 dash_live 加；沒有時退回正負各前 50 檔加總，並標明）。
-   貢獻點數＝前一日加權指數 × 前一日市值權重 × 當下漲跌幅（同 contrib.py 盤後、盤中復盤的算法；沒訂閱的股票算 0）。
-   主動淨買＝DASH.flow.stocks[].s1（每 1 分累計，億元），跟左邊「大盤＋產業」同一份。 */
-let fx2Mode = "sec", fx2N = 5, fx2Sc = "sqrt", fx2Show = {est: true, fut: true};   // fx2Sc：左刻度開根號（台積電一檔常上百點，等比例時其他個股被壓成平線）｜lin 等比例
-function fx2Sw() {
-  return `<div class="fx2-sw" id="fx2Sw"><button data-m="sec" class="${fx2Mode === "sec" ? "on" : ""}">大盤＋產業</button><button data-m="stk" class="${fx2Mode === "stk" ? "on" : ""}">大盤＋個股</button>` +
-    `<span class="note">${fx2Mode === "stk" ? "看今天是誰把大盤拉上去、拖下來（點數貢獻）" : "看資金往哪個產業流（主動買賣）"}</span></div>`;
-}
-/* 切換：root＝放切換鈕、#pfFx、#fx2Box 的外框；D＝DASH。正式頁每分鐘重畫時照 fx2Mode 還原，不跳回預設 */
-function fx2Bind(root, D) {
-  const fx = root.querySelector("#pfFx"), bx = root.querySelector("#fx2Box");
-  const apply = () => { fx.style.display = fx2Mode === "stk" ? "none" : ""; bx.style.display = fx2Mode === "stk" ? "" : "none";
-    root.querySelector("#fx2Sw").outerHTML = fx2Sw();
-    root.querySelector("#fx2Sw").onclick = e => { const b = e.target.closest("button[data-m]"); if (!b || b.dataset.m === fx2Mode) return; fx2Mode = b.dataset.m; if (window._fx2Stop) window._fx2Stop(); apply(); };
-    if (fx2Mode === "stk") { try { fx2Mount(bx, D); } catch (e) { console.error("大盤＋個股", e); bx.innerHTML = `<div class="note">大盤＋個股畫不出來：${e.message}</div>`; } }
-    else window.dispatchEvent(new Event("resize")); };   // 切回產業：原本的疊圖照新寬度重畫（pvFlowMount 的 _fxRs）
-  apply();
-}
-function fx2Mount(root, D, opt) {
-  opt = opt || {}; if (window._fx2Stop) { try { window._fx2Stop(); } catch (e) { } }
-  const LC = D && D.lc, C = LC && LC.contrib;
-  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-  const fmt = (v, d) => v == null || !isFinite(v) ? "—" : (v > 0 ? "+" : "") + Number(v).toLocaleString("zh-TW", {minimumFractionDigits: d, maximumFractionDigits: d});
-  const cl = v => v > 0 ? "fx-u" : v < 0 ? "fx-d" : "";
-  if (!C || !LC.grid || !LC.grid.length) { root.innerHTML = `<div class="note">還沒有點數貢獻資料（現貨 09:00 開盤後每分鐘更新）。</div>`; return; }
-  const hm = t => +t.slice(0, 2) * 60 + +t.slice(3, 5), G = LC.grid.map(hm), n = G.length;
-  const pool = [...(C.up || []), ...(C.down || [])].filter(u => Array.isArray(u[4]) && u[4].length === n).map(u => ({code: u[0], name: u[1], pts: u[2], r: u[3], s: u[4].map(v => v == null ? 0 : v)}));
-  const hasEst = Array.isArray(C.est_s) && C.est_s.length === n;
-  const est = hasEst ? C.est_s : G.map((_, k) => pool.reduce((a, x) => a + x.s[k], 0));
-  const L = D.live || {}, dk = String((D.flow && D.flow.day) || "").replace(/-/g, "") || L.date, fut = [];
-  if (L.date && L.date === dk) { if (Array.isArray(L.fut) && L.fut.length) L.fut.forEach(q => { const m = hm(q[0]); if (m >= 525 && m <= 825 && isFinite(q[1])) fut.push([m, +q[1]]); });
-    else { const i = (L.cols || []).indexOf("fut_close"), it = (L.cols || []).indexOf("time"); if (i >= 0) (L.rows || []).forEach(r => { if (r[i] != null && isFinite(r[i])) fut.push([hm(r[it]), +r[i]]); }); } }
-  const FS = new Map(((D.flow && D.flow.stocks) || []).map(t => [String(t.code), t]));
-  const netAt = (code, m) => { const t = FS.get(String(code)); if (!t) return null; if (t.s1 && t.s1.length) return t.s1[Math.max(0, Math.min(t.s1.length - 1, m - 541))]; return t.net; };
-  const tsmc = pool.find(x => x.code === "2330");
-  const UPC = ["#ff4d4f", "#ff8c1a", "#fde047", "#f472b6", "#e879f9", "#fb7185", "#fdba74", "#c084fc", "#f59e0b", "#fca5a5"];
-  const DNC = ["#22c55e", "#22d3ee", "#60a5fa", "#a78bfa", "#4ade80", "#2dd4bf", "#93c5fd", "#34d399", "#818cf8", "#67e8f9"];
-  const day = String((D.flow && D.flow.day) || "").replace(/-/g, "/");
-  root.innerHTML = `<div class="fx2"><div class="fx2-hd"><div><h4>大盤與個股走勢</h4><div class="note">${esc(day)}・誰把加權指數拉上去、拖下來（點數貢獻，盤中估算；涵蓋上市市值 ${LC.cover != null ? LC.cover + "%" : "—"}，沒訂閱的算 0）</div></div><div class="fx2-clk"></div></div>
-    <div class="fx2-sum"><div><span>大盤（估）・點數貢獻合計</span><b class="fx2-s-est"></b><em class="fx2-s-fut"></em></div><div><span>台積電</span><b class="fx2-s-tsmc"></b><em class="fx2-s-oth"></em></div>
-      <div><span class="fx2-s-uph"></span><b class="fx2-s-up fx-u"></b><em class="fx2-s-upn"></em></div><div><span class="fx2-s-dnh"></span><b class="fx2-s-dn fx-d"></b><em class="fx2-s-dnn"></em></div></div>
-    <div class="fx2-ctl"><span class="note">檔數</span><button data-n="5">正負各 5</button><button data-n="10">正負各 10</button><span class="note">　刻度</span><button data-sc="sqrt">開根號</button><button data-sc="lin">等比例</button><span class="note">　排名依滑桿那個時間的貢獻點數</span></div>
-    <div class="fx2-ch"></div>
-    <div class="fx2-tl"><button class="fx2-play" title="從 09:00 重播">▶</button><span>09:00</span><input type="range" min="0" max="${n - 1}" value="${n - 1}"><span>${esc(LC.grid[n - 1])}</span></div>
-    <div class="fx2-tb"><div><div class="fx2-tbh"><b class="fx-u">往上拉（正貢獻）</b><span class="note fx2-tbn-u"></span></div><table class="fx2-tu"></table></div>
-      <div><div class="fx2-tbh"><b class="fx-d">往下拖（負貢獻）</b><span class="note fx2-tbn-d"></span></div><table class="fx2-td"></table></div></div>
-    <div class="fx2-ft">貢獻點數＝前一日加權指數 × 前一日市值權重 × 當下漲跌幅（同「點數貢獻」子標籤、盤中復盤的算法；盤中用訂閱中的上市股即時價估算，沒訂閱的算 0，盤後以證交所為準）。
-      細彩線＝各檔開盤到現在的累計貢獻點數（暖色＝往上拉、冷色＝往下拖），粗白線＝大盤（估）＝全部訂閱股貢獻合計${hasEst ? "" : "（這份資料沒有每格合計，暫用正負各前 50 檔加總，會跟實際差幾點）"}；兩者同一把左刻度（點；預設開根號，台積電一檔上百點時其他個股也看得出起伏，可切等比例；淡橫線標實際點數）。粗黃線＝台指期一分鐘收盤（右刻度，跟「大盤＋產業」同一條）。
-      主動淨買＝外盤 − 內盤成交金額（億元，同「大盤＋產業」）。點圖上的線、圖例或表格的個股，開當日 1 分走勢。</div></div>`;
-  const $q = s => root.querySelector(s), rng = $q(".fx2-tl input");
-  let cur = n - 1, hov = null, hi = null, timer = null, down = null;
-  const lab = k => LC.grid[k];
-  const rank = k => { const a = pool.slice().sort((p, q) => q.s[k] - p.s[k]);
-    return {up: a.filter(x => x.s[k] > 0).slice(0, fx2N), dn: a.filter(x => x.s[k] < 0).reverse().slice(0, fx2N), nu: a.filter(x => x.s[k] > 0).length, nd: a.filter(x => x.s[k] < 0).length}; };
-  const at = (a, m) => { let r = null; for (const q of a) { if (q[0] > m) break; r = q[1]; } return r; };
-  const kOf = m => { let k = 0; for (let i = 0; i < n; i++) if (G[i] <= m) k = i; return k; };
-  function chart(R, k, cm) {
-    const box = $q(".fx2-ch"), mob = matchMedia("(max-width:900px)").matches, W = Math.max(280, Math.round(box.clientWidth - 20 || 900)), PL = 4, PR = 50, PB = 15, MH = mob ? 280 : 380;
-    const T0 = fut.length && fut[0][0] < 540 ? 525 : 540, T1 = fut.length ? 825 : 810, X = m => PL + (Math.min(T1, Math.max(T0, m)) - T0) / (T1 - T0) * (W - PL - PR);
-    const vis = [...R.up.map((x, i) => [x, UPC[i]]), ...R.dn.map((x, i) => [x, DNC[i]])];
-    const ser = x => [[540, 0], ...G.map((m, i) => [m, x.s[i]])], es = [[540, 0], ...G.map((m, i) => [m, est[i]])];
-    const mx = Math.max(1, ...vis.map(([x]) => Math.max(...x.s.map(Math.abs))), ...(fx2Show.est ? est.map(Math.abs) : [0])) * 1.06;
-    const sf = v => fx2Sc === "sqrt" ? Math.sqrt(Math.abs(v)) : Math.abs(v), y = v => (MH - PB) / 2 - Math.sign(v) * sf(v) / sf(mx) * ((MH - PB) / 2 - 6), pts = (a, f) => a.map(q => X(q[0]).toFixed(1) + "," + f(q[1]).toFixed(1)).join(" ");
-    let g = `<line x1="${PL}" x2="${W - PR}" y1="${y(0)}" y2="${y(0)}" stroke="#2d3846" stroke-dasharray="3 3"/>`;
-    let lt = 0; [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].filter(t => t < mx * 0.95).forEach(t => { const f = sf(t) / sf(mx); if (f - lt < 0.16 || f > 0.9) return; lt = f;   // 刻度線：開根號時間距不等，標實際點數
-      [t, -t].forEach(u => g += `<line x1="${PL}" x2="${W - PR}" y1="${y(u).toFixed(1)}" y2="${y(u).toFixed(1)}" stroke="#18202a"/><text x="${PL + 2}" y="${(y(u) - 2).toFixed(1)}" fill="#56606e">${u > 0 ? "+" : "−"}${t}</text>`); });
-    for (let h = 9; h <= 13; h++) g += `<line x1="${X(h * 60)}" x2="${X(h * 60)}" y1="0" y2="${MH - PB}" stroke="#1b232e"/><text x="${X(h * 60)}" y="${MH - 3}" fill="#6b7a8c" text-anchor="${X(h * 60) < 20 ? "start" : "middle"}">${h}:00</text>`;
-    if (T0 === 525 && X(540) - X(525) > 44) g += `<text x="${X(525) + 1}" y="${MH - 3}" fill="#6b7a8c" text-anchor="start">8:45</text>`;
-    const r0 = v => v >= 10 ? Math.round(v) : v.toFixed(1);
-    g += `<text x="${PL + 2}" y="12" fill="#c9d1db">+${r0(mx)} 點</text><text x="${PL + 2}" y="${MH - PB - 4}" fill="#c9d1db">−${r0(mx)} 點</text>`;
-    if (fut.length && fx2Show.fut) { const v = fut.map(q => q[1]), lo = Math.min(...v), hi2 = Math.max(...v), yX = u => 6 + (hi2 - u) / ((hi2 - lo) || 1) * (MH - PB - 12);
-      g += `<polyline fill="none" stroke="#f0d000" stroke-width="2.6" opacity=".85" stroke-linejoin="round" points="${pts(fut, yX)}"/>`; [hi2, (hi2 + lo) / 2, lo].forEach(u => g += `<text x="${W - PR + 4}" y="${(yX(u) + 3.5).toFixed(1)}" fill="#f0d000">${Math.round(u)}</text>`); }
-    else if (!fut.length) g += `<text x="${W - PR - 4}" y="14" fill="#6b7a8c" text-anchor="end">台指期：還沒有一分鐘資料</text>`;
-    if (fx2Show.est) g += `<polyline fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round" points="${pts(es, y)}"><title>大盤（估）</title></polyline>`;
-    vis.slice().sort((a, b) => (hi === a[0].code) - (hi === b[0].code)).forEach(([x, c]) => { const p = pts(ser(x), y), on = hi === x.code;
-      g += `<polyline data-c="${esc(x.code)}" fill="none" stroke="${c}" stroke-width="${on ? 3 : 1.7}" opacity="${hi && !on ? .35 : .95}" stroke-linejoin="round" points="${p}"><title>${esc(x.name)}</title></polyline><polyline data-c="${esc(x.code)}" fill="none" stroke="transparent" stroke-width="${mob ? 16 : 10}" points="${p}"/>`; });
-    const cx = X(cm); g += `<line x1="${cx}" x2="${cx}" y1="0" y2="${MH - PB}" stroke="#9fb0c2" stroke-dasharray="2 3"/>`;
-    const kk = kOf(cm), mm = String(Math.floor(cm / 60)).padStart(2, "0") + ":" + String(cm % 60).padStart(2, "0"), fv = at(fut, cm), f0 = fut.length ? fut[0][1] : null;
-    const chip = (key, nm, c, v, off, cls) => `<button data-g="${esc(key)}" class="${off ? "off" : ""}${cls || ""}"><i style="background:${c}${key[0] === "_" ? ";height:4px" : ""}"></i>${esc(nm)}${v == null ? "" : " " + v}</button>`;
-    const lgd = chip("_est", "大盤（估）", "#ffffff", fmt(est[kk], 1), !fx2Show.est) + chip("_fut", "台指期", "#f0d000", fv == null ? null : Math.round(fv), !fx2Show.fut) + `<span class="fx2-sep"></span>` +
-      vis.map(([x, c]) => chip(x.code, x.name, c, fmt(x.s[kk], 1), false, hi === x.code ? " hi" : "")).join("");
-    box.innerHTML = `<div class="fx2-chh"><span><b>大盤與個股走勢</b>　<span class="note">${mm}（滑鼠移上去看每一格）</span></span><span>大盤（估）<b class="${cl(est[kk])}">${fmt(est[kk], 1)} 點</b></span>` +
-      `<span style="color:#f0d000">台指期 <b>${fv == null ? "—" : Math.round(fv)}</b>${fv != null && f0 != null ? ` <small>${fmt(fv - f0, 0)}</small>` : ""}</span></div>` +
-      `<svg viewBox="0 0 ${W} ${MH}" style="height:${MH}px">${g}</svg><div class="fx2-lgd">${lgd}</div>`;
-    box.querySelectorAll(".fx2-lgd button").forEach(b => { const key = b.dataset.g;
-      b.onclick = () => { if (key === "_est" || key === "_fut") { fx2Show[key.slice(1)] = !fx2Show[key.slice(1)]; draw(cur); } else { try { dhPop(key); } catch (e) { } } };
-      if (key[0] !== "_") { b.onmouseenter = () => { hi = key; chart(R, k, cm); }; b.onmouseleave = () => { hi = null; chart(R, k, cm); }; } });
-    const sv = box.querySelector("svg"), mv = e => { const r = sv.getBoundingClientRect(), p = e.touches ? e.touches[0] : e, m = Math.round(T0 + ((p.clientX - r.left) / r.width * W - PL) / (W - PL - PR) * (T1 - T0));
-      hov = Math.min(T1, Math.max(T0, m)); chart(R, k, hov); };
-    sv.onmousemove = mv; sv.ontouchmove = mv; sv.onmouseleave = () => { hov = null; chart(R, k, G[k]); };
-    /* 同 pvFlowMount 11-18 的作法：滑鼠一動整張重畫，按下的線放開前已被換掉 → 在外框記「按下時壓到哪條線」，放開位移 < 10px 才算點 */
-    box.onpointerdown = e => { const pl = e.target.closest && e.target.closest("polyline[data-c]"); down = pl ? {c: pl.dataset.c, x: e.clientX, y: e.clientY} : null; };
-    box.onpointerup = e => { const d = down; down = null; if (!d || Math.abs(e.clientX - d.x) > 10 || Math.abs(e.clientY - d.y) > 10) return; try { dhPop(d.c); } catch (er) { } };
-  }
-  function table(R, k) {
-    const m = G[k], last = k === n - 1;
-    const rr = x => last ? x.r : x.pts && Math.abs(x.pts) >= 0.5 ? x.r * x.s[k] / x.pts : null;   // 漲跌% 跟貢獻點數成正比（同一檔權重固定）；點數太小時比例不準就不寫
-    const row = (x, i, c) => { const nb = netAt(x.code, m); return `<tr class="ck" data-c="${esc(x.code)}"><td class="note">${i + 1}</td><td><i class="fx2-dot" style="background:${c}"></i>${esc(x.name)}<span class="note"> ${esc(x.code)}</span></td>` +
-      `<td class="${cl(x.s[k])}">${fmt(x.s[k], 1)}</td><td class="${cl(rr(x))}">${rr(x) == null ? "—" : fmt(rr(x), 2) + "%"}</td><td class="${cl(nb)}">${nb == null ? "—" : fmt(nb, 2)}</td></tr>`; };
-    const head = `<colgroup><col class="c1"><col><col class="c3"><col class="c4"><col class="c5"></colgroup><tr><th></th><th>個股</th><th>貢獻（點）</th><th>漲跌</th><th>主動淨買（億）</th></tr>`;
-    $q(".fx2-tu").innerHTML = head + (R.up.map((x, i) => row(x, i, UPC[i])).join("") || `<tr><td colspan="5" class="note">沒有</td></tr>`);
-    $q(".fx2-td").innerHTML = head + (R.dn.map((x, i) => row(x, i, DNC[i])).join("") || `<tr><td colspan="5" class="note">沒有</td></tr>`);
-    $q(".fx2-tbn-u").textContent = `正貢獻 ${R.nu} 檔`; $q(".fx2-tbn-d").textContent = `負貢獻 ${R.nd} 檔`;
-    root.querySelectorAll(".fx2-tb tr.ck").forEach(tr => tr.onclick = () => { try { dhPop(tr.dataset.c); } catch (e) { } });
-  }
-  function draw(k) {
-    cur = k; rng.value = k; const R = rank(k), su = R.up.reduce((a, x) => a + x.s[k], 0), sd = R.dn.reduce((a, x) => a + x.s[k], 0);
-    $q(".fx2-clk").textContent = lab(k);
-    const e = $q(".fx2-s-est"); e.className = "fx2-s-est " + cl(est[k]); e.textContent = fmt(est[k], 1) + " 點";
-    const fv = at(fut, G[k]), f0 = fut.length ? fut[0][1] : null; $q(".fx2-s-fut").textContent = fv == null ? "台指期 —" : `台指期 ${Math.round(fv)}（${fmt(fv - f0, 0)}）`;
-    const t = $q(".fx2-s-tsmc"); t.className = "fx2-s-tsmc " + cl(tsmc ? tsmc.s[k] : 0); t.textContent = tsmc ? fmt(tsmc.s[k], 1) + " 點" : "—";
-    $q(".fx2-s-oth").textContent = tsmc ? `其他 ${fmt(est[k] - tsmc.s[k], 1)} 點` : "";
-    $q(".fx2-s-uph").textContent = `往上拉前 ${fx2N} 檔合計`; $q(".fx2-s-up").textContent = fmt(su, 1) + " 點"; $q(".fx2-s-upn").textContent = R.up.map(x => x.name).join("、") || "—";
-    $q(".fx2-s-dnh").textContent = `往下拖前 ${fx2N} 檔合計`; $q(".fx2-s-dn").textContent = fmt(sd, 1) + " 點"; $q(".fx2-s-dnn").textContent = R.dn.map(x => x.name).join("、") || "—";
-    root.querySelectorAll(".fx2-ctl button").forEach(b => b.classList.toggle("on", b.dataset.n ? +b.dataset.n === fx2N : b.dataset.sc === fx2Sc));
-    chart(R, k, hov != null ? hov : G[k]); table(R, k);
-  }
-  root.querySelector(".fx2-ctl").onclick = e => { const b = e.target.closest("button[data-n],button[data-sc]"); if (!b) return; if (b.dataset.n) fx2N = +b.dataset.n; else fx2Sc = b.dataset.sc; draw(cur); };
-  const stop = () => { if (timer) clearInterval(timer); timer = null; const p = $q(".fx2-play"); if (p) p.textContent = "▶"; };
-  window._fx2Stop = () => { if (timer) clearInterval(timer); timer = null; };
-  rng.oninput = () => { stop(); draw(+rng.value); };
-  $q(".fx2-play").onclick = () => { if (timer) return stop(); let k = cur >= n - 1 ? 0 : cur; draw(k); $q(".fx2-play").textContent = "❚❚"; timer = setInterval(() => { if (k >= n - 1) return stop(); draw(++k); }, 500); };
-  if (window._fx2Rs) removeEventListener("resize", window._fx2Rs);
-  window._fx2Rs = () => { if (root.isConnected && root.offsetParent) try { draw(cur); } catch (e) { } }; addEventListener("resize", window._fx2Rs);
-  const a0 = opt.at ? LC.grid.findIndex(t => t >= opt.at) : -1;
-  draw(a0 >= 0 ? a0 : n - 1);
-}
-
-</script>
-<script>
 (async () => {
   try { const g = await dhGet("dash", ""); DASH = g.o; } catch (e) { $("#pfFx").innerHTML = `<div class="note">資料載入失敗：${e.message}</div>`; return; }
-  const q = new URLSearchParams(location.search); if (q.get("m") === "stk") fx2Mode = "stk"; if (q.get("n") === "10") fx2N = 10;
+  const q = new URLSearchParams(location.search); if (q.get("m") === "stk") fx2Mode = "stk"; if (+q.get("n") >= 5 && +q.get("n") <= 10) fx2N = +q.get("n"); if (q.get("sc") === "lin") fx2Sc = "lin";
   $("#fx2At").textContent = (DASH.flow && DASH.flow.day || "") + " 收盤";
   pvFlowMount($("#pfFx"), DASH.flow, {live: true});
   fx2Bind($("#pfWrap"), DASH);
