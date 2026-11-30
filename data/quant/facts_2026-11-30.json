@@ -1,74 +1,31 @@
 {
  "date": "2026-11-30",
  "data_date": "2026-11-30",
- "made": "2026-11-30T21:39+08:00",
- "built_at": "2026-11-30T21:21:53+08:00",
- "run": "46427390258",
+ "made": "2026-12-01T05:37+08:00",
+ "built_at": "2026-12-01T05:19:23+08:00",
+ "run": "46514102707",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
-  "web_data.market.taiex": "2026-11-30",
+  "web_data.market.taiex": null,
   "web_data.market.otc": "2026-11-30",
-  "web_data.market.tsmc": "2026-11-30",
+  "web_data.market.tsmc": "2026-11-27",
   "web_data.breadth": "2026-11-30",
   "web_data.orders": "2026-11-30",
   "web_data.inst.summary": "2026-11-30",
   "web_data.market.margin_balance": "2026-11-30",
   "web_data.elecfin": "2026-11-30",
-  "web_data.screen.sector_score": "2026-11-30",
+  "web_data.screen.sector_score": "2026-11-27",
   "docs/data/rrg.json": "2026-11-30",
-  "docs/data/chips.json": "2026-11-27",
+  "docs/data/chips.json": "2026-11-30",
   "docs/data/disposal.json": "2026-11-30",
   "docs/data/etf_flow.json": "2026-11-27"
  },
  "skipped": {
-  "docs/data/chips.json": "來源資料日 2026-11-27 ≠ 資料日 2026-11-30"
+  "web_data.market.taiex": "來源資料日 None ≠ 資料日 2026-11-30",
+  "web_data.market.tsmc": "來源資料日 2026-11-27 ≠ 資料日 2026-11-30",
+  "web_data.screen.sector_score": "來源資料日 2026-11-27 ≠ 資料日 2026-11-30"
  },
  "facts": [
-  {
-   "id": "taiex_close",
-   "sec": "大盤",
-   "label": "加權指數收盤",
-   "value": 41119.55,
-   "unit": " 點",
-   "text": "41119.55 點",
-   "src": "web_data.market.taiex"
-  },
-  {
-   "id": "taiex_chg",
-   "sec": "大盤",
-   "label": "加權指數漲跌點",
-   "value": 1811.47,
-   "unit": " 點",
-   "text": "+1811.47 點",
-   "src": "web_data.market.taiex"
-  },
-  {
-   "id": "taiex_r1",
-   "sec": "大盤",
-   "label": "加權指數漲跌幅",
-   "value": 4.61,
-   "unit": "%",
-   "text": "+4.61%",
-   "src": "web_data.market.taiex"
-  },
-  {
-   "id": "taiex_dd52",
-   "sec": "大盤",
-   "label": "加權指數距 52 週高點",
-   "value": -17.71,
-   "unit": "%",
-   "text": "-17.71%",
-   "src": "web_data.market.taiex"
-  },
-  {
-   "id": "taiex_ma20",
-   "sec": "大盤",
-   "label": "加權指數距 20 日均線",
-   "value": 1.1,
-   "unit": "%",
-   "text": "+1.10%",
-   "src": "web_data.market.taiex"
-  },
   {
    "id": "otc_close",
    "sec": "大盤",
@@ -86,24 +43,6 @@
    "unit": "%",
    "text": "+6.06%",
    "src": "web_data.market.otc"
-  },
-  {
-   "id": "tsmc_close",
-   "sec": "大盤",
-   "label": "台積電收盤",
-   "value": 2280.0,
-   "unit": " 元",
-   "text": "2280.00 元",
-   "src": "web_data.market.tsmc"
-  },
-  {
-   "id": "tsmc_r1",
-   "sec": "大盤",
-   "label": "台積電漲跌幅",
-   "value": 4.59,
-   "unit": "%",
-   "text": "+4.59%",
-   "src": "web_data.market.tsmc"
   },
   {
    "id": "br_tw_0",
@@ -241,60 +180,6 @@
    "src": "web_data.elecfin"
   },
   {
-   "id": "sec_top1",
-   "sec": "族群",
-   "label": "族群評分第 1 名：電信與雲端服務",
-   "value": 57.3,
-   "unit": " 分",
-   "text": "57.3 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_top2",
-   "sec": "族群",
-   "label": "族群評分第 2 名：網通與衛星",
-   "value": 53.2,
-   "unit": " 分",
-   "text": "53.2 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_top3",
-   "sec": "族群",
-   "label": "族群評分第 3 名：晶圓代工與製造",
-   "value": 39.5,
-   "unit": " 分",
-   "text": "39.5 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot1",
-   "sec": "族群",
-   "label": "族群評分倒數第 1 名：電源管理IC",
-   "value": 18.6,
-   "unit": " 分",
-   "text": "18.6 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot2",
-   "sec": "族群",
-   "label": "族群評分倒數第 2 名：功率元件",
-   "value": 18.9,
-   "unit": " 分",
-   "text": "18.9 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot3",
-   "sec": "族群",
-   "label": "族群評分倒數第 3 名：生技醫療",
-   "value": 20.6,
-   "unit": " 分",
-   "text": "20.6 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
    "id": "rrg_領先",
    "sec": "族群",
    "label": "RRG 週線「領先」象限族群數",
@@ -347,6 +232,24 @@
    "unit": " 億元",
    "text": "+59.5 億元",
    "src": "docs/data/etf_flow.json"
+  },
+  {
+   "id": "dl_self",
+   "sec": "法人籌碼",
+   "label": "自營商自行買賣（個股加總估算）",
+   "value": 8.0,
+   "unit": " 億元",
+   "text": "+8.0 億元",
+   "src": "docs/data/chips.json"
+  },
+  {
+   "id": "dl_hedge",
+   "sec": "法人籌碼",
+   "label": "自營商避險（個股加總估算）",
+   "value": 73.2,
+   "unit": " 億元",
+   "text": "+73.2 億元",
+   "src": "docs/data/chips.json"
   },
   {
    "id": "disp_hot",
