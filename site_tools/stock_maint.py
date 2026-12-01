@@ -505,14 +505,24 @@ def add_mcap_turnover(site, daily, out):
     amt = daily['amt']
     for mkt, res in out['mkts'].items():
         n_cap = n_to = 0
+        # 🔴 P32（雲端新34 12-01）：20 日均成交值的窗口結束在「這個市場的維持率資料日」，不是日K檔最後一列。
+        #    以前取 amt[-20:]：融資資料比日K晚一天進來時（例 11-30 班上市資料日 11-27、日K已到 11-30），
+        #    成交值跟核對端（tools/pick_edm_maint.py Raw.to20，到資料日的 20 個交易日）對不上 → 5 張 EDM 不出。
+        #    口徑：daily.npz 成交金額（元）÷1e8＝億；20 個交易日＝日K檔的列（不是日曆日）；缺值或 0 的日子不算、照剩下的平均。
+        dd = res['date']
+        t_end = max((t for t, x in enumerate(daily['dates']) if x <= dd), default=None)
+        if t_end is None:
+            print(f'  ⚠ {mkt} 資料日 {dd} 早於日K第一天，成交值欄全部寫 —')
+        else:
+            print(f'  {mkt} 成交值窗口 {daily["dates"][max(0, t_end - 19)]}～{daily["dates"][t_end]}（資料日 {dd}，日K最後 {daily["dates"][-1]}）')
         for key in ('rows', 'etf_rows'):
             for r in res[key]:
                 sh = (co.get(r[0]) or {}).get('shares') if key == 'rows' else None
                 cap = round(sh * r[9] / 1e8, 1) if (sh and r[9]) else None
                 i = daily['ci'].get(r[0])
                 to = None
-                if i is not None:
-                    a = amt[-20:, i]
+                if i is not None and t_end is not None:
+                    a = amt[max(0, t_end - 19):t_end + 1, i].astype(np.float64)
                     a = a[np.isfinite(a) & (a > 0)]
                     to = round(float(a.mean()) / 1e8, 2) if len(a) else None
                 r.append(cap); r.append(to)
