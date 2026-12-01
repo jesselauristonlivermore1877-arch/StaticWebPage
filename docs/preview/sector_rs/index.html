@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>族群相對強度預覽</title><style>
+:root{--bg:#f6f5f1;--ink:#1d1d1b;--ink2:#5c5b57;--line:#dcd9d0;--acc:#b0842f;--card:#fff;--up:#c0392b;--down:#1d9e75;
+--srs-on:#a5281b;--srs-on-bg:#f7e1dd;--srs-new:#8a5a00;--srs-new-bg:#fbefd6;--srs-out:#17785a;--srs-out-bg:#dcf1e8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--ink:#ecebe7;--ink2:#a4a29c;--line:#34363b;--acc:#d6a54a;--card:#1f2125;--up:#ff6b5b;--down:#3fcf9a;
+--srs-on:#ff9d90;--srs-on-bg:#43211d;--srs-new:#f3c46b;--srs-new-bg:#3d3018;--srs-out:#7fe0bb;--srs-out-bg:#173a2e}}
+:root[data-theme="dark"]{--bg:#16171a;--ink:#ecebe7;--ink2:#a4a29c;--line:#34363b;--acc:#d6a54a;--card:#1f2125;--up:#ff6b5b;--down:#3fcf9a;
+--srs-on:#ff9d90;--srs-on-bg:#43211d;--srs-new:#f3c46b;--srs-new-bg:#3d3018;--srs-out:#7fe0bb;--srs-out-bg:#173a2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:21px;margin:0 0 4px} .m{color:var(--ink2);font-size:13px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 6px}
+.note{font-size:13px;color:var(--ink2);margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th{font-size:12.5px;color:var(--ink2);font-weight:700;white-space:nowrap}
+td.g,th.g{text-align:left} td.s,th.s{text-align:left}
+th.new{color:var(--acc)}
+.num{font-variant-numeric:tabular-nums} .sc{font-size:16px;font-weight:800}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--ink2)}
+.rk{color:var(--ink2);font-size:12px;margin-right:4px}
+.fx{display:none;font-size:11.5px;color:var(--ink2)}
+@media (max-width:700px){
+  th.f,td.f,th.n,td.n{display:none}
+  .fx{display:block}
+  th,td{padding:7px 4px}
+}
+
+.srs-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.srs-on{background:var(--srs-on-bg);color:var(--srs-on)}
+.srs-new{background:var(--srs-new-bg);color:var(--srs-new);border-color:var(--srs-new)}
+.srs-out{background:var(--srs-out-bg);color:var(--srs-out)}
+.srs-off{color:var(--ink2);border-color:var(--line)}
+.srs-na{color:var(--ink2);opacity:.7}
+.srs-sub{display:block;font-size:11.5px;color:var(--ink2);white-space:nowrap;margin-top:1px}
+
+</style></head><body><main>
+<h1>族群評分＋相對強度狀態（預覽）</h1>
+<p class="m" id="meta"></p>
+<div class="card">
+<h2>族群評分</h2>
+<div id="tbl"></div>
+<p class="note">評分、名次、五因子＝網頁「族群總覽」評分表同一份數字（同一把量尺，排序照評分由高到低，不變）。
+<b>右邊「相對強度狀態」是新加的觀察欄，不進評分、不改名次。</b></p>
+</div>
+<div class="card">
+<h2>「相對強度狀態」怎麼算</h2>
+<p class="note" style="color:var(--ink)">族群＝產業分類「大類」成員等權指數；5／10 日相對強度＝族群指數近 5／10 個交易日報酬減 0050 同期報酬。每天把成員至少 3 檔的大類依 5 日、10 日相對強度各排百分位：兩個都在前 20% 進榜，任一掉到中位數以下掉榜，其餘維持前一天狀態。不進評分、不改名次；只描述過去，不是買賣建議。</p>
+<ul class="note">
+<li><b>在榜・第 N 天</b>：目前在榜，連續 N 個交易日。</li>
+<li><b>新進榜</b>：今天剛符合進榜條件。</li>
+<li><b>今日掉出</b>：昨天在榜、今天任一百分位掉到中位數以下。</li>
+<li><b>未在榜</b>：不在榜上。<b>不評估</b>：大類成員不到 3 檔。</li>
+<li>下面小字＝族群指數近 5／10 個交易日報酬減 0050 同期報酬。</li>
+</ul>
+<p class="note">歷史統計（研究 M38 第三輪，2026-08-26～11-30 共 64 天）：這份族群榜跟評分前段的族群平均表現差不多，差距不顯著；樣本少，僅供參考。量化統計結果，非投資建議。</p>
+</div>
+</main>
+<script>
+const DATA = {"rows": [{"rank": 1, "sector": "網通與衛星", "score": 82.7009, "n": 3, "rs": 0.847902, "trend": 0.87087, "pull": 0.63131, "vol": 0.993455, "mom": 0.786262, "srs": {"state": "在榜", "days": 13, "members": 3, "ex5": 0.125157, "ex10": 0.178658, "p5": 0.961538, "p10": 1.0}}, {"rank": 2, "sector": "電信與雲端服務", "score": 73.3857, "n": 3, "rs": 0.75109, "trend": 0.818939, "pull": 0.874582, "vol": 0.702329, "mom": 0.139459, "srs": {"state": "未在榜", "days": 0, "members": 5, "ex5": -0.085969, "ex10": -0.043179, "p5": 0.0, "p10": 0.5}}, {"rank": 3, "sector": "晶圓代工與製造", "score": 67.6327, "n": 3, "rs": 0.656442, "trend": 0.732251, "pull": 0.549228, "vol": 0.627325, "mom": 0.461244, "srs": {"state": "未在榜", "days": 0, "members": 3, "ex5": -0.004795, "ex10": 0.004433, "p5": 0.307692, "p10": 0.884615}}, {"rank": 4, "sector": "廠務工程", "score": 66.6449, "n": 4, "rs": 0.744151, "trend": 0.762304, "pull": 0.631314, "vol": 0.65147, "mom": 0.601618, "srs": {"state": "在榜", "days": 5, "members": 7, "ex5": 0.038652, "ex10": 0.04131, "p5": 0.692308, "p10": 0.961538}}, {"rank": 5, "sector": "傳產石化", "score": 59.9889, "n": 3, "rs": 0.632416, "trend": 0.824339, "pull": 0.687609, "vol": 0.374754, "mom": 0.386887, "srs": {"state": "未在榜", "days": 0, "members": 20, "ex5": -0.044987, "ex10": -0.042248, "p5": 0.153846, "p10": 0.538462}}, {"rank": 6, "sector": "連接器與機構件", "score": 59.8557, "n": 9, "rs": 0.481229, "trend": 0.739303, "pull": 0.4852, "vol": 0.507159, "mom": 0.549189, "srs": {"state": "未在榜", "days": 0, "members": 13, "ex5": 0.032691, "ex10": -0.029751, "p5": 0.576923, "p10": 0.692308}}, {"rank": 7, "sector": "伺服器與品牌組裝", "score": 59.3268, "n": 12, "rs": 0.678243, "trend": 0.654811, "pull": 0.739505, "vol": 0.654377, "mom": 0.330403, "srs": {"state": "未在榜", "days": 0, "members": 16, "ex5": -0.012459, "ex10": -0.010955, "p5": 0.230769, "p10": 0.846154}}, {"rank": 8, "sector": "伺服器電源與儲能", "score": 58.0999, "n": 6, "rs": 0.59998, "trend": 0.708621, "pull": 0.449069, "vol": 0.599887, "mom": 0.582254, "srs": {"state": "未在榜", "days": 0, "members": 7, "ex5": 0.031014, "ex10": -0.02647, "p5": 0.538462, "p10": 0.730769}}, {"rank": 9, "sector": "金融", "score": 58.0743, "n": 15, "rs": 0.651895, "trend": 0.563598, "pull": 0.831173, "vol": 0.727447, "mom": 0.170176, "srs": {"state": "未在榜", "days": 0, "members": 19, "ex5": -0.080526, "ex10": -0.091027, "p5": 0.038462, "p10": 0.269231}}, {"rank": 10, "sector": "航運", "score": 56.5774, "n": 4, "rs": 0.622901, "trend": 0.563207, "pull": 0.815306, "vol": 0.603881, "mom": 0.206543, "srs": {"state": "未在榜", "days": 0, "members": 7, "ex5": -0.056913, "ex10": -0.036302, "p5": 0.115385, "p10": 0.576923}}, {"rank": 11, "sector": "記憶體", "score": 55.0341, "n": 8, "rs": 0.515644, "trend": 0.636483, "pull": 0.555964, "vol": 0.52452, "mom": 0.496114, "srs": {"state": "未在榜", "days": 0, "members": 9, "ex5": 0.018195, "ex10": 0.020358, "p5": 0.423077, "p10": 0.923077}}, {"rank": 12, "sector": "晶圓耗材／設備", "score": 54.6914, "n": 6, "rs": 0.535934, "trend": 0.728155, "pull": 0.554286, "vol": 0.404219, "mom": 0.569119, "srs": {"state": "未在榜", "days": 0, "members": 16, "ex5": 0.037861, "ex10": -0.033954, "p5": 0.653846, "p10": 0.615385}}, {"rank": 13, "sector": "載板與PCB", "score": 50.7615, "n": 6, "rs": 0.424584, "trend": 0.635391, "pull": 0.533471, "vol": 0.486405, "mom": 0.889291, "srs": {"state": "未在榜", "days": 0, "members": 10, "ex5": 0.083812, "ex10": -0.026264, "p5": 0.884615, "p10": 0.769231}}, {"rank": 14, "sector": "面板", "score": 50.5156, "n": 4, "rs": 0.582836, "trend": 0.498605, "pull": 0.448793, "vol": 0.624843, "mom": 0.485865, "srs": {"state": "未在榜", "days": 0, "members": 8, "ex5": -0.003126, "ex10": -0.110775, "p5": 0.346154, "p10": 0.115385}}, {"rank": 15, "sector": "封裝測試", "score": 50.2502, "n": 12, "rs": 0.506609, "trend": 0.4936, "pull": 0.512482, "vol": 0.553219, "mom": 0.510708, "srs": {"state": "未在榜", "days": 0, "members": 14, "ex5": 0.028206, "ex10": -0.058997, "p5": 0.5, "p10": 0.423077}}, {"rank": 16, "sector": "矽晶圓與化合物半導體", "score": 47.6659, "n": 6, "rs": 0.332551, "trend": 0.460093, "pull": 0.403024, "vol": 0.666038, "mom": 0.685881, "srs": {"state": "未在榜", "days": 0, "members": 6, "ex5": 0.055824, "ex10": -0.105872, "p5": 0.807692, "p10": 0.192308}}, {"rank": 17, "sector": "電源管理IC", "score": 47.136, "n": 5, "rs": 0.580858, "trend": 0.455956, "pull": 0.470945, "vol": 0.482827, "mom": 0.23818, "srs": {"state": "未在榜", "days": 0, "members": 5, "ex5": -0.031443, "ex10": -0.019663, "p5": 0.192308, "p10": 0.807692}}, {"rank": 18, "sector": "IC設計", "score": 46.5027, "n": 11, "rs": 0.513516, "trend": 0.625435, "pull": 0.614405, "vol": 0.422495, "mom": 0.322832, "srs": {"state": "未在榜", "days": 0, "members": 14, "ex5": -0.012391, "ex10": -0.032476, "p5": 0.269231, "p10": 0.653846}}, {"rank": 19, "sector": "CCL與電子材料", "score": 46.4271, "n": 12, "rs": 0.497499, "trend": 0.479742, "pull": 0.447135, "vol": 0.411236, "mom": 0.536368, "srs": {"state": "未在榜", "days": 0, "members": 14, "ex5": 0.02734, "ex10": -0.108499, "p5": 0.461538, "p10": 0.153846}}, {"rank": 20, "sector": "光學鏡頭與元件", "score": 46.129, "n": 5, "rs": 0.359223, "trend": 0.645575, "pull": 0.516513, "vol": 0.553167, "mom": 0.614784, "srs": {"state": "未在榜", "days": 0, "members": 5, "ex5": 0.09283, "ex10": -0.100933, "p5": 0.923077, "p10": 0.230769}}, {"rank": 21, "sector": "生技醫療", "score": 45.2785, "n": 3, "rs": 0.824604, "trend": 0.454664, "pull": 0.35868, "vol": 0.158188, "mom": 0.137581, "srs": {"state": "未在榜", "days": 0, "members": 4, "ex5": -0.059673, "ex10": -0.114638, "p5": 0.076923, "p10": 0.076923}}, {"rank": 22, "sector": "被動元件", "score": 43.7144, "n": 14, "rs": 0.400561, "trend": 0.46335, "pull": 0.281693, "vol": 0.56545, "mom": 0.686765, "srs": {"state": "未在榜", "days": 0, "members": 14, "ex5": 0.06158, "ex10": -0.078819, "p5": 0.846154, "p10": 0.384615}}, {"rank": 23, "sector": "測試設備與介面", "score": 43.2403, "n": 7, "rs": 0.31955, "trend": 0.449566, "pull": 0.305818, "vol": 0.389419, "mom": 0.57859, "srs": {"state": "未在榜", "days": 0, "members": 8, "ex5": 0.037723, "ex10": -0.115028, "p5": 0.615385, "p10": 0.038462}}, {"rank": 24, "sector": "光通訊中下游", "score": 42.5046, "n": 10, "rs": 0.410362, "trend": 0.441571, "pull": 0.372928, "vol": 0.454733, "mom": 0.628433, "srs": {"state": "未在榜", "days": 0, "members": 10, "ex5": 0.050243, "ex10": -0.081209, "p5": 0.769231, "p10": 0.346154}}, {"rank": 25, "sector": "散熱與液冷", "score": 41.4608, "n": 5, "rs": 0.347549, "trend": 0.459939, "pull": 0.510458, "vol": 0.342952, "mom": 0.832385, "srs": {"state": "未在榜", "days": 0, "members": 5, "ex5": 0.130915, "ex10": -0.058858, "p5": 1.0, "p10": 0.461538}}, {"rank": 26, "sector": "光通訊上游", "score": 40.7928, "n": 7, "rs": 0.328812, "trend": 0.465357, "pull": 0.435626, "vol": 0.405861, "mom": 0.605479, "srs": {"state": "未在榜", "days": 0, "members": 7, "ex5": 0.040156, "ex10": -0.115265, "p5": 0.730769, "p10": 0.0}}, {"rank": 27, "sector": "功率元件", "score": 40.7692, "n": 4, "rs": 0.418871, "trend": 0.455047, "pull": 0.357688, "vol": 0.36824, "mom": 0.429719, "srs": {"state": "未在榜", "days": 0, "members": 4, "ex5": 0.003902, "ex10": -0.081481, "p5": 0.384615, "p10": 0.307692}}], "fe_asof": "11-30", "rs_date": "2026-11-30", "build": "2026-12-01"};
+
+function srsCell(r) {
+  // r＝sector_rs.compute() 的一列：{state, days, ex5, ex10, p5, p10, members}
+  const pc = x => (x === null || x === undefined) ? "—" : (x >= 0 ? "+" : "") + (x * 100).toFixed(1) + "%";
+  if (!r) return '<span class="srs-chip srs-na">無資料</span>';
+  const cls = {"在榜": "srs-on", "新進榜": "srs-new", "今日掉出": "srs-out", "未在榜": "srs-off", "不評估": "srs-na"}[r.state] || "srs-na";
+  const lab = r.state === "在榜" ? `在榜・第 ${r.days} 天` : r.state;
+  const sub = r.state === "不評估" ? `成員 ${r.members} 檔（< 3）` : `5日 ${pc(r.ex5)}・10日 ${pc(r.ex10)}`;
+  return `<span class="srs-chip ${cls}">${lab}</span><span class="srs-sub">${sub}</span>`;
+}
+
+(function () {
+  const pct = v => (v === null || v === undefined) ? "—" : Math.round(v * 100);
+  const cls = v => v === null || v === undefined ? "flat" : v >= .6 ? "up" : v <= .3 ? "down" : "flat";
+  const F = [["rs", "相對強弱"], ["trend", "趨勢"], ["pull", "回檔"], ["vol", "量能"], ["mom", "動能"]];
+  let h = '<table><thead><tr><th class="g">族群</th><th>評分</th><th class="n">檔數</th>'
+    + F.map(([, l]) => `<th class="f">${l}</th>`).join("")
+    + '<th class="s new">相對強度狀態</th></tr></thead><tbody>';
+  DATA.rows.forEach(r => {
+    const fx = F.map(([k, l]) => `${l} ${pct(r[k])}`).join("・");
+    h += `<tr><td class="g"><span class="rk">${r.rank}</span>${r.sector}<span class="fx">${fx}</span></td>`
+      + `<td class="num sc">${r.score.toFixed(1)}</td><td class="num n flat">${r.n}</td>`
+      + F.map(([k]) => `<td class="num f ${cls(r[k])}">${pct(r[k])}</td>`).join("")
+      + `<td class="s">${srsCell(r.srs)}</td></tr>`;
+  });
+  document.getElementById("tbl").innerHTML = h + "</tbody></table>";
+  const on = DATA.rows.filter(r => r.srs && (r.srs.state === "在榜" || r.srs.state === "新進榜")).length;
+  document.getElementById("meta").textContent =
+    `評分資料日 ${DATA.fe_asof}・相對強度資料日 ${DATA.rs_date}・${DATA.rows.length} 個大類，目前在榜 ${on} 個・網站資料產出 ${DATA.build}`;
+})();
+</script></body></html>
