@@ -229,7 +229,7 @@ def core_cpi(M, B, react, nq):
     tw0 = tw_time(L["date"])
     tw_open = (datetime(*map(int, L["date"].split("-")), 9, 30, tzinfo=ET).astimezone(TW))
     five = [
-        ("事件", f"美國 {pm} 月核心 CPI 月增 {r1(act, 2):.2f}%（前值 {r1(prior, 2):.2f}%；四捨五入到 0.1 為 {r1(act):.1f}% 對 {r1(prior):.1f}%），"
+        ("事件", f"美國 {pm} 月核心 CPI 月增 {r1(act, 3):.3f}%（前值 {r1(prior, 3):.3f}%；四捨五入到 0.1 為 {r1(act):.1f}% 對 {r1(prior):.1f}%），"
                + (f"年增 {yoy_at(o, period):.2f}%；" if yoy_at(o, period) is not None else "年增：—（去年同月官方沒有公布，例 2025-10 美國政府停擺）；")
                + f"{last_rel} 台灣 {tw0:%H:%M} 公布。"),
         ("意外", "沒有免費的市場預期值，用兩種代理："
@@ -250,13 +250,13 @@ def core_cpi(M, B, react, nq):
     concl = (f"月增率{d_raw}，但第一分鐘 NQ 與台指夜盤同步{eq_word}，市場第一時間解讀{nd}；信心{conf}。"
              if nd in ("偏熱", "偏冷") and ((d_raw == "加速") != (nd == "偏熱")) else
              f"月增率{d_raw}，第一分鐘 NQ{eq_word or '方向不明'}，市場第一時間解讀{nd or '待補'}；信心{conf}。")
-    hist = [dict(date=r["date"], t_tw=r["t_tw"][11:], actual=round(r["actual"], 3), prior=round(r["prior"], 3), dir=r["dir"], dir_r1=r["dir_r1"],
+    hist = [dict(date=r["date"], t_tw=r["t_tw"][11:], actual=r1(r["actual"], 3), prior=r1(r["prior"], 3), dir=r["dir"], dir_r1=r["dir_r1"],
                  nq1=(r["nq"] or {}).get("r1"), nq_dir=r["nq_dir"], **{f"bp{h}": r[f"bp{h}"] for h in react.HORIZONS})
             for r in rows[-HIST_N:]][::-1]
     return dict(
         key="CORE_CPI", name="核心 CPI", sid="CPILFESL", head=head, conclusion=concl, five=five,
         confidence=conf, conf_why=why, post=post,
-        latest=dict(period=period, mom=round(act, 3), prior=round(prior, 3), mom_r1=r1(act), prior_r1=r1(prior),
+        latest=dict(period=period, mom=r1(act, 3), prior=r1(prior, 3), mom_raw=round(act, 3), prior_raw=round(prior, 3), mom_r1=r1(act), prior_r1=r1(prior),
                     yoy=None if yoy_at(o, period) is None else round(yoy_at(o, period), 2), dir=d_raw, dir_r1=d_r1, release=last_rel, t_tw=tw0.strftime("%H:%M")),
         first=dict(nq=nqL, nq_dir=nd, us2y="待補", dxy="待補", us2y_day=us2y_day, dxy_day=dxy_day),
         tx=dict(base=L["base"], **{f"p{h}": L[f"p{h}"] for h in react.HORIZONS}, **{f"bp{h}": L[f"bp{h}"] for h in react.HORIZONS},

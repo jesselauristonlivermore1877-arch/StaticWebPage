@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>總經事件卡</title>
+<style>
+:root{--bg:#fafaf7;--card:#fff;--ink:#1d1d1f;--sub:#6b6b70;--line:#e3e3e0;--pos:#c0392b;--neg:#1e7d4f;--acc:#b0842f;--hl:#f4f2ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--card:#1f2024;--ink:#ececec;--sub:#a0a0a8;--line:#33343a;--pos:#ff7b6b;--neg:#5fd39a;--acc:#d6a54a;--hl:#26272c}}
+:root[data-theme="dark"]{--bg:#16171a;--card:#1f2024;--ink:#ececec;--sub:#a0a0a8;--line:#33343a;--pos:#ff7b6b;--neg:#5fd39a;--acc:#d6a54a;--hl:#26272c}
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Noto Sans TC","PingFang TC",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}h1{font-size:22px;margin:0 0 4px}
+h2{font-size:18px;margin:30px 0 6px;border-left:4px solid var(--acc);padding-left:8px}.sub{color:var(--sub);font-size:13px;margin:4px 0}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px}.note ul{margin:4px 0;padding-left:20px}
+.layer{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:13.5px}
+.layer span{padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}.layer span.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.layer i{color:var(--sub);font-style:normal}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.tabs button{font:inherit;font-size:14px;padding:5px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ph{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;color:var(--sub);font-size:14px}
+.ph b{color:var(--ink)}
+.tw{overflow-x:auto;max-width:100%}table.cmp{border-collapse:collapse;width:100%;font-size:13.5px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}table.cmp thead th{color:var(--sub);font-weight:500}
+.ind{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.ind .crumb{font-size:13px;color:var(--sub);margin-bottom:8px}
+code{font-size:12.5px;background:var(--hl);padding:0 4px;border-radius:4px;overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>總經政治：事件卡＋連續風險（M36 第二階段預覽）</h1>
+<p class="sub" id="gen">研究預覽，不構成預測或買賣建議。只在預覽區，不從正式網站連過來；正式頁（template.html）沒有改。</p>
+<div class="note"><ul>
+<li><b>核心 CPI 先做</b>（Evans 12-01：Fed 最看重核心 CPI、市場反應最直接）。其他指標用同一個版型，依序 CPI／PPI／PCE／非農 → FOMC。</li>
+<li><b>意外方向</b>沒有免費市場預期值 → 以<b>公布後第一分鐘 NQ</b> 方向代理（NQ 1 分K 時區已驗證＝美國中部時間、K棒結束分鐘）；美債 2 年（US2Y）與美元沒有 1 分資料，標「待補」。</li>
+<li><b>判讀句</b>照 G-M36b 五要素（事件、意外、第一反應、要確認的訊號、推翻條件），一律條件句＋信心分級；台指期夜盤 5／15／30／60 分反應＝M36 第一階段基準。</li>
+<li><b>預覽與正式版同一段程式</b>：資料 <code>research/m36_macro/build_m36_macro.py</code>（分組統計直接 import 第一階段 react.py），畫面 <code>m36_macro.js</code>；沒有任何強制參數。</li>
+</ul></div>
+
+<h2>資訊分層：總經是「輔」</h2>
+<div class="layer"><span>產業（主）</span><i>→</i><span class="on">總經（輔）＝本頁</span><i>→</i><span>消息與情緒</span><i>→</i><span>籌碼</span><i>→</i><span>價格技術</span></div>
+<p class="sub">總經頁內部也照同一個順序排：先放「現在有沒有事」（事件卡、連續風險），再放數據（指標、利率），然後才是新聞與政治、政策干預，行事曆放最後。</p>
+
+<h2>總經政治（重排後示範）</h2>
+<div class="tabs" id="tabs"></div>
+<div id="pane"><div class="ph">載入中…</div></div>
+
+<h2>現在 vs 重排後</h2>
+<div class="tw"><table class="cmp"><thead><tr><th>順序</th><th>重排後頁籤</th><th>內容</th><th>現在在哪</th></tr></thead><tbody>
+<tr><td>1</td><td><b>事件與風險</b>（新、預設）</td><td>事件卡（核心 CPI 先做）＋連續風險（高收益債利差、VIX）</td><td>事件卡：無（只有預覽 m36_events）；利差：產業信息 › 產業與科技 › 公司債利差；VIX：只在利率頁小框</td></tr>
+<tr><td>2</td><td><b>經濟指標</b></td><td>指標總表（多一欄「事件卡」＋台指 30 分振幅）、長期走勢、自由疊圖</td><td>金融經濟 › 經濟指標（第三層）</td></tr>
+<tr><td>3</td><td><b>利率、央行與匯率</b></td><td>原內容不動</td><td>金融經濟 › 利率、央行與匯率（第三層）</td></tr>
+<tr><td>4</td><td><b>政治與地緣</b></td><td>原「政治 › 地緣政治」</td><td>政治（第二層）</td></tr>
+<tr><td>5</td><td><b>即時訊息</b></td><td>金融經濟＋政治兩個即時訊息合成一個，來源篩選照舊</td><td>金融經濟 › 即時訊息、政治 › 即時訊息（兩處）</td></tr>
+<tr><td>6</td><td><b>台股大盤與政策・政策干預・根因追蹤</b></td><td>原三頁合成一組（都是「台灣這邊的政策與因果」）</td><td>分散在三個位置</td></tr>
+<tr><td>7</td><td><b>總經行事曆</b></td><td>原內容不動</td><td>最後一格（不變）</td></tr>
+</tbody></table></div>
+<p class="sub">重點：從「金融經濟／政治」兩層巢狀，改成一層 7 格；最常看的「現在有沒有事」放第一格。2～7 格只搬位置、程式不改（預覽裡用灰框代表）。</p>
+
+<h2>產業頁那邊：只留一個連結</h2>
+<div class="ind"><div class="crumb">產業信息 › 產業與科技 › <b>公司債利差</b>（重排後：原本整頁卡片換成這一行連結）</div><div id="indlink"></div></div>
+
+<h2>怎麼跑</h2>
+<div class="note"><ul>
+<li><code>python research/m36_macro/build_m36_macro.py --code ../CustomerServiceANDSales</code> → <code>docs/preview/m36_macro/m36_macro.json</code>（讀 docs/data/macro.json、world_idx.json，第一階段 m36_baseline.json、data/nq）。</li>
+<li>FRED 數字來自 macro.yml 每天用 FRED_API_KEY 抓好的 macro.json，容器不需要金鑰；正式版接 macro.yml 跑同一支程式即可（公布日晚上那兩班也會跟著重算）。</li>
+</ul></div>
+<p class="sub">資料：FRED（BLS、ICE BofA、Cboe）、聖路易聯準銀行 ALFRED、CME NQ 與台指期 1 分K。僅供參考，不具任何臆測，非投資建議。</p>
+</main>
+<script src="m36_macro.js"></script>
+<script>
+(function () {
+  const pane = document.getElementById("pane"), tabs = document.getElementById("tabs");
+  const ph = (t, b) => { const d = document.createElement("div"); d.className = "ph"; d.innerHTML = `<b>${t}</b><br>${b}`; return d; };
+  let J = null, cur = 0;
+  const TABS = [
+    ["事件與風險", () => M36.render(J)],
+    ["經濟指標", () => { const w = document.createElement("div"); w.appendChild(M36.indTable(J.indicators || []));
+      w.appendChild(ph("長期走勢、自由疊圖", "正式版原本的 ifLong、ifOverlay 照搬，程式不改。")); return w; }],
+    ["利率、央行與匯率", () => ph("利率、央行與匯率", "正式版原本的 ifRates（殖利率、利差標籤、央行利率、FedWatch、匯率）照搬，程式不改。")],
+    ["政治與地緣", () => ph("政治與地緣", "正式版原本的 ifGeo（各戰線新聞）照搬，程式不改。")],
+    ["即時訊息", () => ph("即時訊息", "正式版原本兩個 nlLayerCard 合成一個（利率、央行與匯率／經濟指標／台股大盤與政策／地緣政治／政治），來源篩選照舊。")],
+    ["台灣政策與根因", () => ph("台股大盤與政策・政策干預・根因追蹤", "正式版原本 nlL2('台股大盤與政策')、tabNsf、tabRootCause 三頁放同一格的子頁籤，程式不改。")],
+    ["總經行事曆", () => ph("總經行事曆", "正式版原本的 macroCal 照搬，程式不改。")]];
+  function show(i, hash) {
+    cur = i;
+    [...tabs.children].forEach((b, k) => b.className = k === i ? "on" : "");
+    pane.innerHTML = "";
+    pane.appendChild(TABS[i][1]());
+    if (hash) { const t = document.getElementById(hash); if (t) t.scrollIntoView({behavior: "smooth", block: "start"}); }
+  }
+  TABS.forEach(([n], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => show(i); tabs.appendChild(b); });
+  // 指標總表的「看事件卡」→ 切回第一格再捲過去
+  pane.addEventListener("click", ev => { const a = ev.target.closest('a[href^="#m36-ev-"]'); if (!a) return; ev.preventDefault(); show(0, a.getAttribute("href").slice(1)); });
+  fetch("m36_macro.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
+    J = j;
+    document.getElementById("gen").textContent += `　資料產生 ${j.generated}（macro.json ${j.macro_asof}；第一階段基準 ${j.baseline}）。`;
+    show(0);
+    document.getElementById("indlink").appendChild(M36.industryLink(j.risk, () => show(0, "m36-risk")));
+  }).catch(e => { pane.innerHTML = ""; pane.appendChild(ph("資料載入失敗", "m36_macro.json 讀不到（" + e + "）")); });
+})();
+</script>
+</body></html>
