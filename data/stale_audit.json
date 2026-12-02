@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-02 09:26",
+ "asof": "2026-12-02 14:22",
  "first_stale": {
   "data/registry/officials_src.json|名單查證": "2026-11-24",
   "docs/data/pcf/00996A|主動 ETF 持股 00996A": "2026-12-02",
@@ -23,11 +23,11 @@
   {
    "name": "庫藏股新公告（最新董事會決議日）",
    "path": "docs/data/buyback.json",
-   "date": "2026-11-30",
+   "date": "2026-12-02",
    "freq": "ev",
    "allow": 5,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） buyback.py",
    "note": "官方 t35sc09 彙總表；沒有新公告不會變"
@@ -299,11 +299,11 @@
   {
    "name": "權證",
    "path": "docs/data/warrant.json",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） warrant.py",
    "note": ""
@@ -335,11 +335,11 @@
   {
    "name": "國安基金／限空令歷史",
    "path": "docs/data/nsf_history.json",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/nsf_history.py",
    "note": ""
@@ -2405,11 +2405,11 @@
   {
    "name": "EDM 庫藏股・庫藏股新公告〔ev_buyback〕",
    "path": "docs/data/pick_edm.json#ev_buyback",
-   "date": "2026-11-27",
+   "date": "2026-12-01",
    "freq": "ev",
    "allow": 5,
-   "lag_td": 2,
-   "days": 5,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_event）",
@@ -2861,7 +2861,7 @@
    "stale": false,
    "blocked": true,
    "owner": "雲端 root_cause.yml＋雲端 daily.yml（每日戰情更新） tools/pick_edm.py（root_cause_edm）",
-   "note": "今天核對沒過被擋下（上次通過 11-16）：載板與PCB 漲跌中位數：卡上 7.52／重算 8.42",
+   "note": "今天核對沒過被擋下（上次通過 11-16）：測試設備與介面 外資（億）：卡上 -11.45／重算 -10.21；載板與PCB 外資（億）：卡上 -34.73／重算 -43.69",
    "edm": true
   },
   {
@@ -2875,7 +2875,7 @@
    "stale": false,
    "blocked": true,
    "owner": "雲端 root_cause.yml＋雲端 daily.yml（每日戰情更新） tools/pick_edm.py（root_cause_edm）",
-   "note": "今天核對沒過被擋下（上次通過 11-27）：2026-12-02 加權漲跌：日K庫與 root_cause 都沒有，標題方向無法判斷；那斯達克 100 期貨 2026-12-01 漲跌：卡上 1.42／重算 1.5470194276858251",
+   "note": "今天核對沒過被擋下（上次通過 11-27）：2026-12-02 加權漲跌：日K庫與 root_cause 都沒有，標題方向無法判斷",
    "edm": true
   },
   {
@@ -2909,11 +2909,11 @@
   {
    "name": "EDM 極端情緒之後・極端情緒〔senti_ext〕",
    "path": "docs/data/pick_edm.json#senti_ext",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_sentiment）",
@@ -3077,15 +3077,15 @@
   {
    "name": "EDM 本週市場主軸・AI 燒錢，〔theme_week〕",
    "path": "docs/data/pick_edm.json#theme_week",
-   "date": "2026-12-02",
+   "date": "2026-11-30",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 0,
-   "days": 0,
+   "lag_td": 1,
+   "days": 2,
    "stale": false,
-   "blocked": false,
+   "blocked": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（theme_edm）",
-   "note": "",
+   "note": "今天核對沒過被擋下（上次通過 11-30）：加權指數 2026-11-25 38195.43 → 2026-12-02 41252.01：market_series ✗ 不一致",
    "edm": true
   },
   {

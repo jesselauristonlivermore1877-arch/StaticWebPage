@@ -1,22 +1,22 @@
 {
  "version": 1,
  "date": "2026-12-02",
- "built_at": "2026-12-02T09:26:06+08:00",
+ "built_at": "2026-12-02T14:22:21+08:00",
  "builder": "CustomerServiceANDSales/tools/factor_snapshot.py",
- "run": "46781387985",
+ "run": "46820211265",
  "rule": "只存當天看得到的值；回測一律用 tools/factor_pit.py load(date, factors) 讀，不讀現在的 docs/data。",
  "files": {
   "stocks.json.gz": {
-   "bytes": 124560,
-   "raw": 1085509,
-   "sha256": "6f12fc32ade48bcce6dd7ff73db64cbd153b8cbd00d10fe5783bb9a9f95fb6f9",
+   "bytes": 125077,
+   "raw": 1085825,
+   "sha256": "72bf39252ba9a49405f2f2e751638d61189bbb093842b53ebc612c9f6a09d44c",
    "n_rows": 3364,
    "n_cols": 59
   },
   "sectors.json.gz": {
-   "bytes": 1859,
-   "raw": 3661,
-   "sha256": "aaa14009dbd720248d740608ce7054308cb6060bebf3808da6f95e00931b4a98",
+   "bytes": 1871,
+   "raw": 3654,
+   "sha256": "74569ca155e21e4b71369980d2190cb4819db52ed33e225a3357083b4cefe104",
    "n_rows": 27,
    "n_cols": 20
   }
@@ -111,9 +111,9 @@
    "name": "量化評分",
    "file": "data/web_data.json",
    "ok": true,
-   "bytes": 1604144,
-   "sha256": "04785dd732d8f9dc630d772654b69bf2fe67880988e2182c8ff26f41af3a0297",
-   "asof": "2026-12-01",
+   "bytes": 1597112,
+   "sha256": "6ae2f7769b2b536ce00ea173a1a57cfda6151fddf656d821ae108f8fe47f8d48",
+   "asof": "2026-12-02",
    "cols": null,
    "n": 253,
    "n_sec": 27
@@ -123,7 +123,7 @@
    "file": "docs/data/river.json",
    "ok": true,
    "bytes": 602440,
-   "sha256": "15c44ec0ca708314f15f062fb2bff6cb2d4ae8891f41193f8b05df6f1185f04c",
+   "sha256": "18a6767dbab3168015a71bc7182c2ce1ec7b2582c60d8e4ca858f6acb5cce055",
    "asof": "2026-12-01",
    "cols": null,
    "n": 253,
@@ -166,11 +166,11 @@
    "name": "分析師共識",
    "file": "docs/data/analyst.json",
    "ok": true,
-   "bytes": 1454570,
-   "sha256": "41fffdb5d240cd09a57ac935ee4bb4c16c44494bcd61f575146f960251b0d349",
+   "bytes": 1454874,
+   "sha256": "844a2c3cf95b593714285f66ebb01c4328714c4b6a73cfe49c14e6d64737c029",
    "asof": "2026-12-02",
    "cols": null,
-   "n": 1982,
+   "n": 1983,
    "n_sec": 0
   },
   {
@@ -188,8 +188,8 @@
    "name": "外資持股融資",
    "file": "data/stock_extra.json",
    "ok": true,
-   "bytes": 1859277,
-   "sha256": "732ddcc23eccce92878bfdb0fb0d763bf9e5c25d69e856b29418fc400fb6a2f3",
+   "bytes": 1859408,
+   "sha256": "d975a7950406767edb674e68c203061421b5d801ee46db6f7ade59f19ba854b2",
    "asof": "2026-12-01",
    "cols": null,
    "n": 1992,
@@ -199,11 +199,11 @@
    "name": "AI研究報告",
    "file": "docs/data/company_reports.json",
    "ok": true,
-   "bytes": 3313525,
-   "sha256": "0c865c809732a5bd28d73d6971f99cbbab661b6d4982376034c7d9f8b717d588",
+   "bytes": 3291931,
+   "sha256": "f6be0ec7532e7b93b2eea8c6a907b48eeeb5d247969d131c5c995904f8775296",
    "asof": "2026-11-30",
    "cols": null,
-   "n": 111,
+   "n": 110,
    "n_sec": 0
   }
  ]
