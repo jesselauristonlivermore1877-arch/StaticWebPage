@@ -1,0 +1,71 @@
+# rc_live.yml ─ 根因追蹤「官方行程」當天加密更新（雲端舊45 12-02；【舊】總指揮派工，Evans 12-02：「黃仁勳昨天聽證會全文有抓嗎？當下有更新嗎？」）
+#   平常 threads.json 只跟著根因追蹤班更新（W 07:25、16:10 等）。這支每 30 分鐘問一次 tools/rc_thread.py --live-gate：
+#   已發布 threads.json 裡有「官方行程」里程碑時間在 [現在−6 小時, 現在] 之間 → 只重算 threads.json（rc_thread.py，不跑整個根因、不打 Gemini），
+#   重開該場官網頁找證詞 PDF、影片、委員會／公司會後聲明；找不到就在該列照實標「閉門，無公開逐字稿」或「已舉行，官方尚未公布內容」。
+#   沒有行程的時段閘門直接結束（約 15 秒，不裝套件、不 commit）。
+#   GitHub 排程常延遲（11-16 實測 07:30 班晚 3～4.5 小時）→ 分鐘錯開 :07／:37；延遲時可手動觸發（force=1 不看閘門）。
+name: 根因追蹤官方行程加密更新
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "1＝不看閘門，直接重算 threads.json（官方行程以外的時間也跑）"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rc-live
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+      - name: 閘門：官方行程後 6 小時內才跑
+        working-directory: CustomerServiceANDSales
+        run: |
+          tw=$(python3 tools/rc_thread.py --site ../StaticWebPage --live-gate)
+          if [ "${{ inputs.force }}" = "1" ]; then tw=live; echo "手動 force=1：不看閘門"; fi
+          echo "台北 $(TZ=Asia/Taipei date '+%F %H:%M')　閘門結果：[${tw}]"
+          echo "RC_TW=$tw" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        if: env.RC_TW != ''
+        with:
+          python-version: "3.12.14"
+      - name: 安裝套件
+        if: env.RC_TW != ''
+        run: pip install -c "$GITHUB_WORKSPACE/CustomerServiceANDSales/requirements-lock.txt" requests certifi numpy feedparser yfinance curl_cffi googlenewsdecoder pypdf
+      - name: 重算持續事件（threads.json）
+        if: env.RC_TW != ''
+        working-directory: CustomerServiceANDSales
+        run: python tools/rc_thread.py --site ../StaticWebPage --tw "$RC_TW" --no-gemini
+      - name: 提交
+        if: env.RC_TW != ''
+        working-directory: StaticWebPage
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/root_cause/threads docs/data/root_cause/threads.json 2>/dev/null || true
+          if git diff --staged --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -qm "data: 根因追蹤官方行程加密更新 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3 4; do
+            if git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((2 ** i))
+          done
+          exit 1
