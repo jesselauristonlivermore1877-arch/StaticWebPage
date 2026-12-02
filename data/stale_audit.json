@@ -1,10 +1,12 @@
 {
- "asof": "2026-12-02 20:55",
+ "asof": "2026-12-02 21:52",
  "first_stale": {
   "data/registry/officials_src.json|名單查證": "2026-11-24",
   "docs/data/pick_edm.json#res|EDM 產業動向・AI 研究報告・產業研究〔res〕": "2026-12-02",
   "data/live_watch.json|盤中資金（會員站，盤中每小時檢查）": "2026-12-02",
-  "docs/data/pick_edm.json#senti_mf|EDM 融資 × 指數 × 體感・市場體感〔senti_mf〕": "2026-12-02"
+  "docs/data/pick_edm.json#maint_big|EDM maint_big〔maint_big〕": "2026-12-02",
+  "docs/data/pick_edm.json#maint_board|EDM maint_board〔maint_board〕": "2026-12-02",
+  "docs/data/pick_edm.json#maint_sec|EDM maint_sec〔maint_sec〕": "2026-12-02"
  },
  "rows": [
   {
@@ -2528,31 +2530,31 @@
    "edm": true
   },
   {
-   "name": "EDM 權值股維持率〔maint_big〕",
+   "name": "EDM maint_big〔maint_big〕",
    "path": "docs/data/pick_edm.json#maint_big",
    "date": "2026-12-01",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
    "days": 1,
-   "stale": false,
-   "blocked": true,
+   "stale": true,
+   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_maint）",
-   "note": "今天核對沒過被擋下（上次通過 12-01）：上櫃 官方融資總金額 2026-12-02 找不到；上櫃 大盤 board 日期 2026-12-01 ≠ 個股表 2026-12-02",
+   "note": "今天產生失敗：maint_big 產生失敗：TypeError: must be real number, not NoneType",
    "edm": true
   },
   {
-   "name": "EDM 大盤維持率〔maint_board〕",
+   "name": "EDM maint_board〔maint_board〕",
    "path": "docs/data/pick_edm.json#maint_board",
    "date": "2026-12-01",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
    "days": 1,
-   "stale": false,
-   "blocked": true,
+   "stale": true,
+   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_maint）",
-   "note": "今天核對沒過被擋下（上次通過 12-01）：上櫃 官方融資總金額 2026-12-02 找不到；上櫃 大盤 board 日期 2026-12-01 ≠ 個股表 2026-12-02",
+   "note": "今天產生失敗：maint_board 產生失敗：TypeError: must be real number, not NoneType",
    "edm": true
   },
   {
@@ -2566,7 +2568,7 @@
    "stale": false,
    "blocked": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_maint）",
-   "note": "今天核對沒過被擋下（上次通過 12-01）：上櫃 官方融資總金額 2026-12-02 找不到；上櫃 大盤 board 日期 2026-12-01 ≠ 個股表 2026-12-02",
+   "note": "今天核對沒過被擋下（上次通過 12-01）：大盤核對失敗：IndexError: list index out of range",
    "edm": true
   },
   {
@@ -2580,7 +2582,7 @@
    "stale": false,
    "blocked": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_maint）",
-   "note": "今天核對沒過被擋下（上次通過 12-01）：上櫃 官方融資總金額 2026-12-02 找不到；上櫃 大盤 board 日期 2026-12-01 ≠ 個股表 2026-12-02",
+   "note": "今天核對沒過被擋下（上次通過 12-01）：大盤核對失敗：IndexError: list index out of range；maint_hot 2330：margin_full 2026-12-02 沒有這檔",
    "edm": true
   },
   {
@@ -2594,7 +2596,7 @@
    "stale": false,
    "blocked": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_maint）",
-   "note": "今天核對沒過被擋下（上次通過 12-01）：上櫃 官方融資總金額 2026-12-02 找不到；上櫃 大盤 board 日期 2026-12-01 ≠ 個股表 2026-12-02",
+   "note": "今天核對沒過被擋下（上次通過 12-01）：大盤核對失敗：IndexError: list index out of range；maint_legal 2330：margin_full 2026-12-02 沒有這檔",
    "edm": true
   },
   {
@@ -2608,21 +2610,21 @@
    "stale": false,
    "blocked": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_maint）",
-   "note": "今天核對沒過被擋下（上次通過 12-01）：上櫃 官方融資總金額 2026-12-02 找不到；上櫃 大盤 board 日期 2026-12-01 ≠ 個股表 2026-12-02",
+   "note": "今天核對沒過被擋下（上次通過 12-01）：大盤核對失敗：IndexError: list index out of range；maint_near 2486：margin_full 2026-12-02 沒有這檔",
    "edm": true
   },
   {
-   "name": "EDM 族群維持率〔maint_sec〕",
+   "name": "EDM maint_sec〔maint_sec〕",
    "path": "docs/data/pick_edm.json#maint_sec",
    "date": "2026-12-01",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
    "days": 1,
-   "stale": false,
-   "blocked": true,
+   "stale": true,
+   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_maint）",
-   "note": "今天核對沒過被擋下（上次通過 12-01）：上櫃 官方融資總金額 2026-12-02 找不到；上櫃 大盤 board 日期 2026-12-01 ≠ 個股表 2026-12-02",
+   "note": "今天產生失敗：maint_sec 產生失敗：TypeError: must be real number, not NoneType",
    "edm": true
   },
   {
@@ -2656,11 +2658,11 @@
   {
    "name": "EDM 信用交易・信用交易〔mcred〕",
    "path": "docs/data/pick_edm.json#mcred",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
@@ -2684,11 +2686,11 @@
   {
    "name": "EDM 信用交易・上市・上市融資〔mcred_tw〕",
    "path": "docs/data/pick_edm.json#mcred_tw",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
@@ -2740,11 +2742,11 @@
   {
    "name": "EDM 融資流向・族群融資流向〔msec〕",
    "path": "docs/data/pick_edm.json#msec",
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
@@ -2922,12 +2924,12 @@
   {
    "name": "EDM 融資 × 指數 × 體感・市場體感〔senti_mf〕",
    "path": "docs/data/pick_edm.json#senti_mf",
-   "date": "2026-11-30",
+   "date": "2026-12-02",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
-   "stale": true,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
    "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_sentiment）",
    "note": "",
@@ -3324,6 +3326,6 @@
    "note": "最後檢查 2026-12-02 00:41：停 資料日 20261201 不是今天"
   }
  ],
- "n_stale": 4,
+ "n_stale": 6,
  "tg_day": "2026-12-02"
 }
