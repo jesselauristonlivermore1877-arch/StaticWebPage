@@ -118,6 +118,13 @@ jobs:
             # 🟢 10-04 v2 合進 main：常駐人物（官方職位表＋各國市值名單負責人）、擴充查詢、人物歷史發言、量化統計日報
             python tools/preview_macro.py ../site --formal
           fi
+      # 🟢 12-03（雲端新39；Evans 12-03「融合推上站」）：總經政治「事件與風險」頁籤的資料（M36 核心 CPI 事件卡＋連續風險＋夜間事件卡 13 項）。
+      #    放 macro.yml 不放 daily.yml：吃的是本班剛抓的 macro.json（FRED）與 world_idx.json，公布日晚上 20:35／21:35 那兩班也會跟著重算；
+      #    跟預覽同一支程式（research/m36_macro/build_m36_macro.py），只換輸出位置。失敗不擋世界趨勢（沿用上一份）。
+      - name: 總經事件卡（M36）
+        if: steps.mode.outputs.mode != 'skip'
+        working-directory: site
+        run: python research/m36_macro/build_m36_macro.py --code ../code --out docs/data/m36_macro.json || echo "::warning::總經事件卡沒產成（沿用上一份 docs/data/m36_macro.json）"
       - name: 提交
         if: steps.mode.outputs.mode != 'skip'
         working-directory: site
@@ -126,6 +133,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/gemini_quota data/macro_flow.json docs/data/macro.json docs/data/releases.json data/weekly data/central_banks.json data/news_pool.json data/people_roles.json data/macro_v2_state.json data/registry/geo_ai.json
           git add docs/data/world_idx.json data/credit_hist.json 2>/dev/null || true
+          git add docs/data/m36_macro.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "沒有變動，不提交。"
           else

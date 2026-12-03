@@ -20,7 +20,10 @@
   - 信心分級（G-M36b）：高＝US2Y、美元、NQ、台指夜盤四項同向；中＝可得的同向但有待補，或彼此分歧；
     低＝第一分鐘資料待補，或前 15 分鐘劇烈洗刷（+5 與 +15 分反向且都超過 WHIP_BP）。
   - 判讀句只用條件句（若…則…），不寫預測、不給買賣建議。
-用法：python research/m36_macro/build_m36_macro.py [--code ../customerserviceandsales] [--out docs/preview/m36_macro/m36_macro.json]
+用法：python research/m36_macro/build_m36_macro.py [--code ../customerserviceandsales] [--out docs/data/m36_macro.json]
+正式版（12-03 雲端新39）：macro.yml「總經事件卡（M36）」每班跑 → docs/data/m36_macro.json；畫面在 CustomerServiceANDSales template.html
+（M36 IIFE＋tabMacroPol「事件與風險」）。另含：FRED 已公布但基準沒收的那一場 → 用 data/txf 當場補算，1 分K 還沒到就標「待補」；
+夜間經濟數據事件卡 13 項（night()，卡片表＝research/m36/build_preview.py 同一份）。
 """
 import argparse, bisect, glob, json, math, os, sys
 from datetime import datetime, timedelta, date
@@ -206,11 +209,43 @@ def core_cpi(M, B, react, nq):
     prior = mom[-2][1]
     R = (M.get("releases") or {}).get("CPI") or {}
     last_rel, next_rel = R.get("last"), R.get("next")
+    # 🟢 12-03（雲端新39，正式化）：FRED 已公布、但第一階段基準（m36_baseline.json）還沒收這一場 →
+    #    當場用 data/txf 台指期 1 分K 補算這一場（react.reaction 同一段）；1 分K 還沒推上（本機每週推）就標「待補」，
+    #    事件卡照舊顯示上一場，另掛一張「已公布、反應待補」提示。不拿上一場的反應冒充這一場。
+    pending = None
+    if last_rel and last_rel > rows[-1]["date"] and not any(r["date"] == last_rel for r in rows):
+        rx = None
+        try:
+            t0 = react.tw_time(last_rel, "08:30")
+            bars = react.load_txf()
+            if min(bars) <= t0 <= max(bars):
+                rx = react.reaction(bars, t0)
+        except Exception as e:          # 沒有 data/txf 或讀檔失敗 → 待補
+            print(f"  ! 補算 {last_rel} 台指反應失敗：{type(e).__name__} {e}")
+        sur = round(act - prior, 6)
+        if rx:
+            rx.update(date=last_rel, actual=round(act, 6), prior=round(prior, 6), surprise=sur, period=period,
+                      dir="月增率加速" if sur > 0 else "月增率放緩" if sur < 0 else "持平")
+            x = nq_react(nq, last_rel)
+            rx["nq"], rx["nq_dir"] = x, nq_dir(x)
+            a_, p_ = r1(rx["actual"]), r1(rx["prior"])
+            rx["dir_r1"] = "月增率加速" if a_ > p_ else "月增率放緩" if a_ < p_ else "持平"
+            rows.append(rx)
+            print(f"  · {last_rel} 不在第一階段基準 → 用 data/txf 當場補算台指反應（+5 分 {rx['bp5']:+.1f} bp）")
+        else:
+            pending = dict(date=last_rel, t_tw=tw_time(last_rel).strftime("%H:%M"), period=period, mom=r1(act, 3), prior=r1(prior, 3),
+                           why="台指期 1 分K（data/txf，本機每週推上）還沒涵蓋這一晚；推上後下一班自動補算")
+            print(f"  · {last_rel} 已公布但台指 1 分K 還沒到 → 事件卡標「反應待補」")
     L = next((r for r in rows if r["date"] == last_rel), rows[-1])   # 最新公布那場的台指反應（第一階段基準）
     nqL = L.get("nq")
     us2y_day = day_chg(obs(M, "DGS2"), last_rel) if last_rel else None
     dxy_day = day_chg(obs(M, "DTWEXBGS"), last_rel) if last_rel else None
     conf, why = confidence(L["nq_dir"], L["bp5"], L["bp15"])
+    if pending:                                      # 事件卡顯示的是上一場 → 數字一律用上一場的
+        period, act, prior = L.get("period") or period, L["actual"], L["prior"]
+        last_rel = L["date"]
+        us2y_day = day_chg(obs(M, "DGS2"), last_rel)
+        dxy_day = day_chg(obs(M, "DTWEXBGS"), last_rel)
     pm = int(period[5:7])
     d_raw = "加速" if act - prior > 1e-9 else "放緩" if act - prior < -1e-9 else "持平"
     d_r1 = "加速" if r1(act) > r1(prior) else "放緩" if r1(act) < r1(prior) else "持平"
@@ -255,7 +290,7 @@ def core_cpi(M, B, react, nq):
             for r in rows[-HIST_N:]][::-1]
     return dict(
         key="CORE_CPI", name="核心 CPI", sid="CPILFESL", head=head, conclusion=concl, five=five,
-        confidence=conf, conf_why=why, post=post,
+        confidence=conf, conf_why=why, post=post, pending=pending,
         latest=dict(period=period, mom=r1(act, 3), prior=r1(prior, 3), mom_raw=round(act, 3), prior_raw=round(prior, 3), mom_r1=r1(act), prior_r1=r1(prior),
                     yoy=None if yoy_at(o, period) is None else round(yoy_at(o, period), 2), dir=d_raw, dir_r1=d_r1, release=last_rel, t_tw=tw0.strftime("%H:%M")),
         first=dict(nq=nqL, nq_dir=nd, us2y="待補", dxy="待補", us2y_day=us2y_day, dxy_day=dxy_day),
@@ -332,6 +367,37 @@ def indicators(M, B, done):
     return out
 
 
+# ───────────── 夜間經濟數據事件卡（第一階段 13 項基準；畫面資料用 research/m36/build_preview.py 同一份卡片表） ─────────────
+REL_OF = {"CPI": "CPI", "CORE_CPI": "CPI", "PPI": "PPI", "PCE": "個人所得與支出（PCE）", "CORE_PCE": "個人所得與支出（PCE）",
+          "NFP": "就業報告（非農、失業率）", "UNRATE": "就業報告（非農、失業率）"}
+
+
+def night(M, B, react):
+    import build_preview as BP                       # 第一階段預覽同一份：卡片順序、機關、台灣時間、三個即時數字、常見誤判
+    R = M.get("releases") or {}
+    keep = ("n", "med_rng30_bp", "small") + tuple(f"{a}{h}" for h in react.HORIZONS for a in ("med_bp", "med_p", "up"))
+    out = []
+    for key, cat, org, freq, et in BP.CARDS:
+        ev = B["events"].get(key)
+        if not ev or not ev.get("rows"):
+            continue
+        pri = [react.LABEL[key][1], react.LABEL[key][2], "持平", "不變"]
+        order = sorted([g for g in ev["groups"] if g != "全部"], key=lambda g: pri.index(g) if g in pri else 9) + ["全部"]
+        last, sc = ev.get("last"), ev.get("last_score")
+        rel = R.get(REL_OF.get(key, "")) or {}
+        out.append(dict(
+            key=key, name=B["meta"][key]["name"], cat=cat, org=org, freq=freq, tw=BP.TWT[et], unit=BP.UNIT.get(key, ""),
+            live=BP.LIVE[cat], trap=BP.TRAP[cat], surprise=B["meta"][key].get("surprise"),
+            span=f'{ev["rows"][0]["date"]}～{ev["rows"][-1]["date"]}', skipped=len(ev.get("skipped") or []),
+            groups=[dict(g=g, **{k: ev["groups"][g].get(k) for k in keep}) for g in order],
+            last=None if not last else dict(date=last["date"], t_tw=last["t_tw"], base=last["base"], actual=last.get("actual"),
+                                            prior=last.get("prior"), surprise=last.get("surprise"), dir=last.get("dir"),
+                                            rng30_bp=last.get("rng30_bp"), **{f"{a}{h}": last.get(f"{a}{h}") for h in react.HORIZONS for a in ("p", "bp")}),
+            score=None if not sc else {k: sc.get(k) for k in ["dir", "n_same", "small", "pct_rng30"] + [f"pct{h}" for h in react.HORIZONS]},
+            next=rel.get("next"), card="已做" if key == "CORE_CPI" else None))
+    return out
+
+
 def build(macro_path, world_path, code):
     sys.path.insert(0, os.path.join(code, "research", "m36"))
     import react                                     # 第一階段同一段 stats()
@@ -347,6 +413,8 @@ def build(macro_path, world_path, code):
     return dict(generated=datetime.now(TW).strftime("%Y-%m-%d %H:%M"), macro_asof=M.get("asof"), baseline=B.get("generated"),
                 nq_tz="美國中部時間（芝加哥）、K棒結束分鐘；已用 CPI 公布分鐘的成交量暴增驗證",
                 nq_flat=NQ_FLAT, whip_bp=WHIP_BP, events=[cc], risk=risk(M, W), indicators=indicators(M, B, {"CORE_CPI"}),
+                night=night(M, B, react), horizons=list(react.HORIZONS), small=react.SMALL,
+                pending_note="US2Y、美元 1 分資料：待補；公布當晚即時 NQ：待補（NQ 1 分K 由本機每週推上，推上後下一班自動補算）",
                 todo=["CPI", "PPI", "PCE", "核心 PCE", "非農", "失業率", "FOMC"])
 
 
@@ -355,7 +423,8 @@ if __name__ == "__main__":
     ap.add_argument("--code", default=None)
     ap.add_argument("--macro", default=os.path.join(SITE, "docs", "data", "macro.json"))
     ap.add_argument("--world", default=os.path.join(SITE, "docs", "data", "world_idx.json"))
-    ap.add_argument("--out", default=os.path.join(SITE, "docs", "preview", "m36_macro", "m36_macro.json"))
+    # 12-03（雲端新39）正式化：預設輸出改正式位置 docs/data/m36_macro.json（macro.yml 每班跑；預覽資料夾套版後刪除）
+    ap.add_argument("--out", default=os.path.join(SITE, "docs", "data", "m36_macro.json"))
     a = ap.parse_args()
     res = build(a.macro, a.world, find_code(a.code))
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
