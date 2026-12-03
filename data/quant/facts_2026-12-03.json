@@ -1,34 +1,75 @@
 {
  "date": "2026-12-03",
  "data_date": "2026-12-03",
- "made": "2026-12-03T14:28+08:00",
- "built_at": "2026-12-03T14:19:15+08:00",
- "run": "47047065394",
+ "made": "2026-12-03T15:51+08:00",
+ "built_at": "2026-12-03T15:42:01+08:00",
+ "run": "47059851061",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
-  "web_data.market.taiex": "2026-12-02",
+  "web_data.market.taiex": "2026-12-03",
   "web_data.market.otc": "2026-12-03",
   "web_data.market.tsmc": "2026-12-03",
   "web_data.breadth": "2026-12-03",
   "web_data.orders": "2026-12-03",
-  "web_data.inst.summary": "2026-12-02",
+  "web_data.inst.summary": "2026-12-03",
   "web_data.market.margin_balance": "2026-12-02",
   "web_data.elecfin": "2026-12-03",
   "web_data.screen.sector_score": "2026-12-03",
-  "docs/data/rrg.json": "2026-12-02",
+  "docs/data/rrg.json": "2026-12-03",
   "docs/data/chips.json": "2026-12-02",
-  "docs/data/disposal.json": "2026-12-02",
+  "docs/data/disposal.json": "2026-12-03",
   "docs/data/etf_flow.json": "2026-12-01"
  },
  "skipped": {
-  "web_data.market.taiex": "來源資料日 2026-12-02 ≠ 資料日 2026-12-03",
-  "web_data.inst.summary": "來源資料日 2026-12-02 ≠ 資料日 2026-12-03",
   "web_data.market.margin_balance": "來源資料日 2026-12-02 ≠ 資料日 2026-12-03",
-  "docs/data/rrg.json": "來源資料日 2026-12-02 ≠ 資料日 2026-12-03",
-  "docs/data/chips.json": "來源資料日 2026-12-02 ≠ 資料日 2026-12-03",
-  "docs/data/disposal.json": "來源資料日 2026-12-02 ≠ 資料日 2026-12-03"
+  "docs/data/chips.json": "來源資料日 2026-12-02 ≠ 資料日 2026-12-03"
  },
  "facts": [
+  {
+   "id": "taiex_close",
+   "sec": "大盤",
+   "label": "加權指數收盤",
+   "value": 42043.09,
+   "unit": " 點",
+   "text": "42043.09 點",
+   "src": "web_data.market.taiex"
+  },
+  {
+   "id": "taiex_chg",
+   "sec": "大盤",
+   "label": "加權指數漲跌點",
+   "value": 791.08,
+   "unit": " 點",
+   "text": "+791.08 點",
+   "src": "web_data.market.taiex"
+  },
+  {
+   "id": "taiex_r1",
+   "sec": "大盤",
+   "label": "加權指數漲跌幅",
+   "value": 1.92,
+   "unit": "%",
+   "text": "+1.92%",
+   "src": "web_data.market.taiex"
+  },
+  {
+   "id": "taiex_dd52",
+   "sec": "大盤",
+   "label": "加權指數距 52 週高點",
+   "value": -15.86,
+   "unit": "%",
+   "text": "-15.86%",
+   "src": "web_data.market.taiex"
+  },
+  {
+   "id": "taiex_ma20",
+   "sec": "大盤",
+   "label": "加權指數距 20 日均線",
+   "value": 3.75,
+   "unit": "%",
+   "text": "+3.75%",
+   "src": "web_data.market.taiex"
+  },
   {
    "id": "otc_close",
    "sec": "大盤",
@@ -120,6 +161,33 @@
    "src": "web_data.orders"
   },
   {
+   "id": "inst_外資",
+   "sec": "法人籌碼",
+   "label": "外資買賣超",
+   "value": 363.2,
+   "unit": " 億元",
+   "text": "+363.2 億元",
+   "src": "web_data.inst.summary"
+  },
+  {
+   "id": "inst_投信",
+   "sec": "法人籌碼",
+   "label": "投信買賣超",
+   "value": 91.0,
+   "unit": " 億元",
+   "text": "+91.0 億元",
+   "src": "web_data.inst.summary"
+  },
+  {
+   "id": "inst_自營",
+   "sec": "法人籌碼",
+   "label": "自營買賣超",
+   "value": 72.3,
+   "unit": " 億元",
+   "text": "+72.3 億元",
+   "src": "web_data.inst.summary"
+  },
+  {
    "id": "elecfin",
    "sec": "族群",
    "label": "電金比（電子÷金融）",
@@ -141,18 +209,18 @@
    "id": "sec_top2",
    "sec": "族群",
    "label": "族群評分第 2 名：載板與PCB",
-   "value": 46.4,
+   "value": 47.1,
    "unit": " 分",
-   "text": "46.4 分",
+   "text": "47.1 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_top3",
    "sec": "族群",
    "label": "族群評分第 3 名：伺服器電源與儲能",
-   "value": 39.4,
+   "value": 40.8,
    "unit": " 分",
-   "text": "39.4 分",
+   "text": "40.8 分",
    "src": "web_data.screen.sector_score"
   },
   {
@@ -183,6 +251,42 @@
    "src": "web_data.screen.sector_score"
   },
   {
+   "id": "rrg_領先",
+   "sec": "族群",
+   "label": "RRG 週線「領先」象限族群數",
+   "value": 4,
+   "unit": " 個",
+   "text": "4 個",
+   "src": "docs/data/rrg.json"
+  },
+  {
+   "id": "rrg_轉弱",
+   "sec": "族群",
+   "label": "RRG 週線「轉弱」象限族群數",
+   "value": 5,
+   "unit": " 個",
+   "text": "5 個",
+   "src": "docs/data/rrg.json"
+  },
+  {
+   "id": "rrg_落後",
+   "sec": "族群",
+   "label": "RRG 週線「落後」象限族群數",
+   "value": 3,
+   "unit": " 個",
+   "text": "3 個",
+   "src": "docs/data/rrg.json"
+  },
+  {
+   "id": "rrg_改善",
+   "sec": "族群",
+   "label": "RRG 週線「改善」象限族群數",
+   "value": 15,
+   "unit": " 個",
+   "text": "15 個",
+   "src": "docs/data/rrg.json"
+  },
+  {
    "id": "etf_net",
    "sec": "主動式 ETF",
    "label": "主動式 ETF 合計淨買賣（含申購贖回）（最近一個有資料的交易日）",
@@ -199,6 +303,24 @@
    "unit": " 億元",
    "text": "-17.0 億元",
    "src": "docs/data/etf_flow.json"
+  },
+  {
+   "id": "disp_hot",
+   "sec": "處置股",
+   "label": "再一次注意就處置的個股數",
+   "value": 5,
+   "unit": " 檔",
+   "text": "5 檔",
+   "src": "docs/data/disposal.json"
+  },
+  {
+   "id": "disp_now",
+   "sec": "處置股",
+   "label": "處置中的個股數",
+   "value": 8,
+   "unit": " 檔",
+   "text": "8 檔",
+   "src": "docs/data/disposal.json"
   }
  ],
  "ids_unique": true
