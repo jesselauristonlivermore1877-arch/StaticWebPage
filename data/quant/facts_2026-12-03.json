@@ -1,12 +1,12 @@
 {
  "date": "2026-12-03",
  "data_date": "2026-12-03",
- "made": "2026-12-03T21:29+08:00",
- "built_at": "2026-12-03T21:22:20+08:00",
- "run": "47114647973",
+ "made": "2026-12-04T00:41+08:00",
+ "built_at": "2026-12-04T00:31:40+08:00",
+ "run": "47151053234",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
-  "web_data.market.taiex": null,
+  "web_data.market.taiex": "2026-12-03",
   "web_data.market.otc": "2026-12-03",
   "web_data.market.tsmc": "2026-12-03",
   "web_data.breadth": "2026-12-03",
@@ -20,10 +20,53 @@
   "docs/data/disposal.json": "2026-12-03",
   "docs/data/etf_flow.json": "2026-12-02"
  },
- "skipped": {
-  "web_data.market.taiex": "來源資料日 None ≠ 資料日 2026-12-03"
- },
+ "skipped": {},
  "facts": [
+  {
+   "id": "taiex_close",
+   "sec": "大盤",
+   "label": "加權指數收盤",
+   "value": 42043.09,
+   "unit": " 點",
+   "text": "42043.09 點",
+   "src": "web_data.market.taiex"
+  },
+  {
+   "id": "taiex_chg",
+   "sec": "大盤",
+   "label": "加權指數漲跌點",
+   "value": 791.08,
+   "unit": " 點",
+   "text": "+791.08 點",
+   "src": "web_data.market.taiex"
+  },
+  {
+   "id": "taiex_r1",
+   "sec": "大盤",
+   "label": "加權指數漲跌幅",
+   "value": 1.92,
+   "unit": "%",
+   "text": "+1.92%",
+   "src": "web_data.market.taiex"
+  },
+  {
+   "id": "taiex_dd52",
+   "sec": "大盤",
+   "label": "加權指數距 52 週高點",
+   "value": -15.86,
+   "unit": "%",
+   "text": "-15.86%",
+   "src": "web_data.market.taiex"
+  },
+  {
+   "id": "taiex_ma20",
+   "sec": "大盤",
+   "label": "加權指數距 20 日均線",
+   "value": 3.75,
+   "unit": "%",
+   "text": "+3.75%",
+   "src": "web_data.market.taiex"
+  },
   {
    "id": "otc_close",
    "sec": "大盤",
@@ -334,9 +377,9 @@
    "id": "disp_now",
    "sec": "處置股",
    "label": "處置中的個股數",
-   "value": 9,
+   "value": 6,
    "unit": " 檔",
-   "text": "9 檔",
+   "text": "6 檔",
    "src": "docs/data/disposal.json"
   }
  ],
