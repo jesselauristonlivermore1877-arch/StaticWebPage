@@ -541,11 +541,19 @@ jobs:
       #    但以前整個 run 還是綠的、沒人知道。這一步在資料提交之後檢查，有任何一項失敗就讓這次 run 標成失敗 → GitHub 寄信。
       - name: 失敗通報
         if: always()
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: |
           F=0
           if [ -s "$RUNNER_TEMP/soft_fail.txt" ]; then echo "::error::這幾項失敗（資料已用上一份）："; cat "$RUNNER_TEMP/soft_fail.txt"; F=1; fi
           for s in "corp:${{ steps.corp.outcome }}" "quant:${{ steps.quant.outcome }}" "world:${{ steps.world.outcome }}" "pickedm:${{ steps.pickedm.outcome }}"; do
             case "$s" in *:failure) echo "::error::步驟 ${s%%:*} 失敗（處置股行事曆＝corp、量化數字檔＝quant、職位表全球資料＝world、選股 EDM＝pickedm）"; F=1;; esac
           done
+          # 🟢 12-04【新】總指揮（Evans：「平台太多很難一項一項追蹤有沒有壞掉」）：有失敗就發 TG 一則（每班一則、列出哪幾項），不再只寫在 log
+          if [ "$F" = 1 ] && [ -n "$TG_BOT_TOKEN" ]; then
+            M=$( { echo "⚠️ 每日戰情更新 $(TZ=Asia/Taipei date +%m-%d\ %H:%M)：這幾項沒更新（網站沿用上一份）"; cat "$RUNNER_TEMP/soft_fail.txt" 2>/dev/null; for s in "corp:${{ steps.corp.outcome }}" "quant:${{ steps.quant.outcome }}" "world:${{ steps.world.outcome }}" "pickedm:${{ steps.pickedm.outcome }}"; do case "$s" in *:failure) echo "步驟 ${s%%:*} 失敗";; esac; done; echo "log：$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } )
+            curl -s -m 20 "https://api.telegram.org/bot$TG_BOT_TOKEN/sendMessage" --data-urlencode "chat_id=$TG_CHAT_ID" --data-urlencode "text=$M" >/dev/null || true
+          fi
           if [ "$F" = 1 ]; then exit 1; fi
           echo "✓ 這一班沒有被吞掉的失敗"

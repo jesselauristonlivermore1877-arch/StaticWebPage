@@ -36,7 +36,8 @@ permissions:
 
 jobs:
   smoke:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    # 🟢 12-04【新】：每日戰情更新只要有一項小失敗整班就標 failure（網站照樣發布），以前巡檢因此被跳過 → 改成成功或失敗都巡（取消的才不巡）
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
