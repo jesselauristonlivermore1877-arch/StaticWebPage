@@ -10,10 +10,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 h2{font-size:17px;margin:0 0 6px} .u{margin:0 0 4px;overflow-wrap:anywhere} .u a{color:var(--acc);font-weight:700}
 .b{margin:0 0 6px;color:var(--ink2);font-size:13px} ul{margin:6px 0 0;padding-left:20px} li{margin:3px 0;overflow-wrap:anywhere}
 </style></head><body><main><h1>待審預覽</h1>
-<section><h2>【12-03 晚】雲端新41：族群動態子標籤＋個股期熱門（E84-3 第二輪）</h2><ul><li><a href="sector_sub/">sector_sub</a>（12-03 晚 雲端新41，E84-3 第二輪）：產業 → 族群動態 →「強弱輪動」「量價象限」「軌跡流向」三張圖頂端子標籤「族群｜個股｜個股期｜小型個股期」。要看：① 個股＝sector_map 全部 253 檔（187 檔 stock_bars＋66 檔 daily.npz 補）；② 個股期、小型個股期各自一組排名（近 20 日均量前 40 ∪ 未平倉前 40；一般 48 檔、小型 42 檔），預設列 15 檔、按「更多」看其餘；③ 原本的排序照舊，「熱門度」是另一個排序鈕，不取代。</li>
-<li><a href="pick_edm_stock/">pick_edm_stock</a>（12-03 晚更新，E84-3 第二輪）：EDM 18 張，個股期、小型個股期各 4 張（15 檔、原排序，每檔列期貨均量｜未平倉），另加「熱門個股期」「熱門小型個股期」兩張熱門度排行卡。</li></ul></section>
 <section><h2>【12-03】雲端新37：盤中即時復盤（E83-A）</h2><p class="b">程式＝CustomerServiceANDSales research/e83a/rp_build.py（資料，核對 flow_final s1 vs flow_min、期指 breadth vs replay_build）＋docs/preview/intraday_replay_live/index.html（畫面，rp- 前綴）。用 2026-12-02 盤中留底真實資料；量化整理，非投資建議。</p><ul><li><a href="intraday_replay_live/">盤中即時復盤</a>：左欄＝大盤狀態（台指期、張力〔待 W 推〕、量能預估、廣度、200 檔與領先股籃子主動淨買、台指期走勢＋已確認轉折段、資金流累計線）；右欄子標籤＝族群（產業）→ 事件鏈（消息情緒）→ 領先股（籌碼）→ 個股期 vs 現貨量（籌碼，待 W 推）→ 轉折段（價格技術）。上方切「盤中進行中／收盤後」，盤中可拉截點或按重播（只用截點以前資料）；收盤後多出洗盤拆解與收復一半先後。看：① 左右分欄與子標籤順序；② 事件鏈收哪些事件；③ 手機 390 上下排、子標籤列固定在頂端、頁面不橫捲。</li></ul></section>
-<section><h2>【12-03】雲端新36：E84 選股 EDM 個股版＋個股期版（價量四象限、循環圖、動能軌跡、量能軌跡）</h2><p class="b">程式＝CustomerServiceANDSales tools/pick_edm_stock.py build()＋template.html 同一段畫卡函式（peCardQ／peCard1／peCardT 加 lv="S"／"F"，沒有 force 參數）；還沒接每日戰情更新。</p><ul><li><a href="pick_edm_stock/">pick_edm_stock/</a>：左＝族群版、中＝個股版（追蹤池 187 檔）、右＝個股期版（期交所現行個股期標的 251 檔，名稱旁標「個股期／小型」），資料日 12/02。看：三版的圖、小走勢圖、象限底色、KPI、頁尾一致；狀態膠囊字看得見；圖上標籤不壓角落象限字。</li></ul></section>
 
 
 <section><h2>【12-01】雲端舊43：持續事件里程碑（黃仁勳 辭職→回任→聽證）</h2><ul><li><a href="rc_milestone/">持續事件里程碑（雲端舊43 12-01）</a>：根因追蹤持續事件卡打開就看到「事件鏈」——起點官方公告 → 回任官方公告（↓ 11 天後）→ 三場國會行程（官網日期，美東＋台灣時間，未到標「未到」）；沒有里程碑的卡不顯示。看：順序、間隔天數、手機 390 不橫捲。</li></ul></section>
