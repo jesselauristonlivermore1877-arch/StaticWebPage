@@ -390,7 +390,7 @@ jobs:
         id: pickedm
         working-directory: code
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 7   # 12-04 雲端新41：加熱門個股期（期交所抓 20 日約 45 秒）5→7
         env:
           PYTHONUNBUFFERED: "1"
           # 11-09（【舊】總指揮代推，雲端G2（六）2）：edm_fit_check 過半判超出＝檢查異常時要發 TG
@@ -405,6 +405,18 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: python tools/trail_flow.py ../site ../site/docs/data/trail_flow.json
+
+      # 🟢 12-04（雲端新41，【新】總指揮轉 Evans「可以推上去」）：族群動態三圖子標籤「族群｜個股｜個股期｜小型個股期」→ docs/data/sector_sub.json
+      #    讀上面剛寫好的 radar、trail、rrg、stock_bars、web_data、daily.npz（個股＝sector_map 253 檔），另抓期交所 futDataDown＋OpenAPI 核對熱門個股期；
+      #    預覽同一支 tools/sector_sub.py；任一項核對沒過就不寫檔（exit 1）→ 網站沿用上一份
+      - name: 族群動態子標籤（個股／個股期）
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python tools/sector_sub.py ../site ../site/docs/data/sector_sub.json || { echo "::warning::族群動態子標籤（個股／個股期）核對沒過或失敗（網站沿用上一份）"; echo "族群動態子標籤（個股／個股期）核對沒過或失敗（網站沿用上一份）" >> "$RUNNER_TEMP/soft_fail.txt"; }
 
       # 🟢 11-09（雲端O，Evans 11-09 核准法說逐字稿預覽「照做」）：法說目標帳本 → docs/data/ir/targets.json（累積）＋data/ir/targets_hist/<日期>.json（當天快照）
       #    預覽與正式版同一個 ir_targets.ledger()（沒有 force 類參數）；只讀逐字稿、月營收、綜合損益表、日K，不打網路；失敗不擋（網站沿用上一份）
