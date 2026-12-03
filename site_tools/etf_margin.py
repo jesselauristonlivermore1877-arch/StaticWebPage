@@ -107,6 +107,9 @@ def land(site):
         print(f'  · 上市 {zd} 已落地，不再打 OpenAPI')
     else:
         land_twse(site)
+        if not os.path.exists(os.path.join(etf_dir(site), f'twse_{zd}.json')):
+            # 🟢 12-04【新】總指揮：OpenAPI 常到隔天才換日（12-03 半夜還回 12-02）→ 改打證交所網站指定日期（backfill 同一支），落地 margin.npz 最新那天
+            land_twse_rwd(site, zd)
     try:
         z = np.load(os.path.join(site, 'data', 'bars', 'margin_otc.npz'), allow_pickle=True)
         d = str(z['dates'][-1])
@@ -131,6 +134,18 @@ def land_twse(site):
             write_full(site, 'twse', d, 'openapi.twse.com.tw/v1/exchangeReport/MI_MARGN', rows)
     except Exception as e:  # noqa: BLE001
         print('  ⚠ 上市 ETF 融資落地失敗：', e)
+
+
+def land_twse_rwd(site, d):
+    try:
+        js = get_json(f'https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date={d.replace("-", "")}&selectType=ALL&response=json', tries=2)
+        if js.get('stat') != 'OK' or len(js.get('tables', [])) < 2 or str(js.get('date', '')) != d.replace('-', ''):
+            print(f'  ⚠ 上市網站 {d} 還沒有逐檔融資（stat={js.get("stat")}、date={js.get("date")}），不落地'); return
+        write(site, 'twse', d, 'www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN', twse_rows_rwd(js))
+        write_full(site, 'twse', d, 'www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN', twse_rows_rwd(js, False))
+        print(f'  ✓ OpenAPI 還沒換日，改用證交所網站落地上市 {d}')
+    except Exception as e:  # noqa: BLE001
+        print('  ⚠ 上市網站逐檔融資落地失敗：', e)
 
 
 def tpex_land(site, d):
