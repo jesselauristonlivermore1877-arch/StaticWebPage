@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>盤中即時復盤（預覽）</title>
+<style>
+:root{--rp-bg:#f6f7f9;--rp-card:#fff;--rp-ink:#1d2330;--rp-ink2:#5d6677;--rp-line:#e2e5ea;--rp-up:#d6343a;--rp-dn:#14935a;--rp-acc:#2f6fdb;--rp-ema:#d98a00;--rp-seg:rgba(47,111,219,.07);--rp-warn:#b26a00;--rp-chip:#eef1f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rp-bg:#11151c;--rp-card:#1a2029;--rp-ink:#e6e9ef;--rp-ink2:#9aa3b2;--rp-line:#2b3340;--rp-up:#ff6b6f;--rp-dn:#3ccf8e;--rp-acc:#6ea0ff;--rp-ema:#f0b040;--rp-seg:rgba(110,160,255,.09);--rp-warn:#f0b040;--rp-chip:#242c38}}
+:root[data-theme="dark"]{--rp-bg:#11151c;--rp-card:#1a2029;--rp-ink:#e6e9ef;--rp-ink2:#9aa3b2;--rp-line:#2b3340;--rp-up:#ff6b6f;--rp-dn:#3ccf8e;--rp-acc:#6ea0ff;--rp-ema:#f0b040;--rp-seg:rgba(110,160,255,.09);--rp-warn:#f0b040;--rp-chip:#242c38}
+*{box-sizing:border-box}
+body{margin:0;background:var(--rp-bg);color:var(--rp-ink);font:14px/1.5 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.rp-wrap{max-width:1360px;margin:0 auto;padding:12px 16px 40px}
+.rp-h1{font-size:19px;margin:0 0 2px}
+.rp-sub{color:var(--rp-ink2);font-size:12.5px}
+.rp-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0;padding:8px 10px;background:var(--rp-card);border:1px solid var(--rp-line);border-radius:10px}
+.rp-seg2{display:inline-flex;border:1px solid var(--rp-line);border-radius:8px;overflow:hidden}
+.rp-seg2 button{border:0;background:transparent;color:var(--rp-ink);padding:5px 12px;font:inherit;cursor:pointer}
+.rp-seg2 button.on{background:var(--rp-acc);color:#fff}
+.rp-bar input[type=range]{flex:1 1 180px;min-width:140px}
+.rp-pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.rp-live{background:rgba(214,52,58,.12);color:var(--rp-up)}
+.rp-done{background:var(--rp-chip);color:var(--rp-ink2)}
+.rp-btn{border:1px solid var(--rp-line);background:var(--rp-card);color:var(--rp-ink);border-radius:8px;padding:4px 10px;font:inherit;cursor:pointer}
+.rp-grid{display:grid;grid-template-columns:clamp(280px,30vw,380px) minmax(0,1fr);gap:12px;align-items:start}
+.rp-left{position:sticky;top:8px}
+.rp-card{background:var(--rp-card);border:1px solid var(--rp-line);border-radius:10px;padding:10px 12px;margin-bottom:12px;min-width:0}
+.rp-card h2{font-size:14.5px;margin:0 0 6px}
+.rp-card h3{font-size:13.5px;margin:10px 0 4px}
+.rp-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rp-kpi{border:1px solid var(--rp-line);border-radius:8px;padding:6px 8px;min-width:0}
+.rp-kpi .k{font-size:11.5px;color:var(--rp-ink2)}
+.rp-kpi .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-kpi .s{font-size:11.5px;color:var(--rp-ink2)}
+.rp-kpi.rp-wait{border-style:dashed}
+.rp-svg{width:100%;height:auto;display:block}
+.rp-svg text{font-size:11px;fill:var(--rp-ink2)}
+.rp-note{color:var(--rp-ink2);font-size:12px;margin:6px 0 0}
+.rp-up{color:var(--rp-up)}.rp-dn{color:var(--rp-dn)}.rp-mut{color:var(--rp-ink2)}
+.rp-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rp-tab{border:1px solid var(--rp-line);background:var(--rp-card);color:var(--rp-ink);border-radius:999px;padding:5px 12px;font:inherit;cursor:pointer;white-space:nowrap}
+.rp-tab small{color:var(--rp-ink2);margin-left:4px;font-size:11px}
+.rp-tab.on{background:var(--rp-acc);border-color:var(--rp-acc);color:#fff}
+.rp-tab.on small{color:rgba(255,255,255,.85)}
+.rp-tw{overflow-x:auto;max-width:100%}
+.rp-tbl{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.rp-tbl th,.rp-tbl td{padding:4px 6px;border-bottom:1px solid var(--rp-line);text-align:right;white-space:nowrap}
+.rp-tbl th{color:var(--rp-ink2);font-weight:600;font-size:12px}
+.rp-tbl td:first-child,.rp-tbl th:first-child{text-align:left}
+.rp-tbl tr.rp-click{cursor:pointer}
+.rp-tbl tr.rp-click:hover td{background:var(--rp-seg)}
+.rp-tbl td.rp-wrapc{white-space:normal;text-align:left}
+.rp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.rp-chip{border:1px solid var(--rp-line);background:var(--rp-chip);color:var(--rp-ink);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.rp-chip.on{border-color:var(--rp-acc);background:var(--rp-acc);color:#fff}
+.rp-ev{list-style:none;margin:0;padding:0}
+.rp-ev li{display:grid;grid-template-columns:48px 70px minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px solid var(--rp-line);font-size:13px}
+.rp-ev .t{font-variant-numeric:tabular-nums;color:var(--rp-ink2)}
+.rp-ev .ty{font-size:11.5px;border-radius:6px;padding:1px 6px;text-align:center;align-self:start;background:var(--rp-chip)}
+.rp-ev .d{white-space:normal;min-width:0}
+.rp-wait-box{border:1px dashed var(--rp-warn);border-radius:8px;padding:10px;color:var(--rp-ink);background:rgba(178,106,0,.06)}
+.rp-wait-box b{color:var(--rp-warn)}
+.rp-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--rp-ink2);margin-top:4px}
+.rp-legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+.rp-flag{font-size:11.5px;color:var(--rp-warn)}
+@media (max-width:1000px){
+  .rp-two{grid-template-columns:minmax(0,1fr)}
+  .rp-kpi .v{font-size:16px}
+}
+@media (max-width:759px){
+  .rp-grid{grid-template-columns:minmax(0,1fr)}
+  .rp-left{position:static}
+  .rp-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rp-svg{max-width:560px;margin:0 auto}
+  .rp-tabs{position:sticky;top:0;z-index:5;background:var(--rp-bg);padding:6px 0}
+}
+@media (max-width:560px){
+  .rp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rp-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .rp-wrap{padding:10px 12px 32px}
+  .rp-ev li{grid-template-columns:44px 64px minmax(0,1fr)}
+  .rp-hm{display:none}
+  .rp-tbl{font-size:12.5px}
+  .rp-tbl th,.rp-tbl td{padding:4px 4px}
+}
+</style>
+</head>
+<body>
+<div class="rp-wrap">
+  <h1 class="rp-h1">盤中即時復盤（預覽）</h1>
+  <div class="rp-sub">E83-A｜一個畫面：左＝大盤狀態、右＝子標籤（依 產業 → 消息情緒 → 籌碼 → 價格技術 排序）。預覽用 <span id="rpDayTxt"></span> 盤中留底真實資料；「盤中」＝只用截點以前的資料（跟正式版每分鐘長一列一樣），「收盤後」＝全天＋盤後才有的段落。</div>
+  <div class="rp-bar">
+    <label>日期 <select id="rpDay"></select></label>
+    <div class="rp-seg2" role="tablist" aria-label="狀態"><button id="rpModeLive" type="button">盤中進行中</button><button id="rpModePost" type="button">收盤後</button></div>
+    <span id="rpCutWrap" style="display:contents"><input id="rpCut" type="range" min="0" max="1" value="0" aria-label="盤中截點"><button class="rp-btn" id="rpPlay" type="button">▶ 重播</button></span>
+    <span id="rpStatus" class="rp-pill rp-live"></span>
+  </div>
+
+  <div class="rp-grid">
+    <aside class="rp-left">
+      <section class="rp-card">
+        <h2>大盤狀態</h2>
+        <div class="rp-kpis" id="rpKpis"></div>
+      </section>
+      <section class="rp-card">
+        <h2>台指期 1 分走勢</h2>
+        <svg id="rpFut" class="rp-svg" viewBox="0 0 400 200" role="img" aria-label="台指期 1 分走勢"></svg>
+        <div class="rp-legend"><span><i style="background:var(--rp-ink)"></i>台指期近月</span><span id="rpLgE"><i style="background:var(--rp-ema)"></i>1 分 EMA271</span><span>底色＝已確認轉折段</span></div>
+        <p class="rp-note" id="rpFutNote"></p>
+      </section>
+      <section class="rp-card">
+        <h2>資金流：權值 200 檔主動淨買累計</h2>
+        <svg id="rpFlow" class="rp-svg" viewBox="0 0 400 150" role="img" aria-label="主動淨買累計"></svg>
+        <div class="rp-legend"><span><i style="background:var(--rp-acc)"></i>200 檔合計</span><span><i style="background:var(--rp-ema)"></i>領先股籃子</span></div>
+        <p class="rp-note">單位億元；主動淨買＝外盤成交金額 − 內盤成交金額（逐筆 tick_type）。</p>
+      </section>
+    </aside>
+
+    <main style="min-width:0">
+      <div class="rp-tabs" id="rpTabs" role="tablist"></div>
+      <div id="rpPane"></div>
+    </main>
+  </div>
+  <p class="rp-note" id="rpFoot"></p>
+  <p class="rp-note">量化整理，非投資建議。不含目標價、評等或買賣建議。</p>
+</div>
+<script>
+(function(){
+'use strict';
+var TABS=[
+  {id:'sec',nm:'族群',lv:'產業'},
+  {id:'ev',nm:'事件鏈',lv:'消息情緒'},
+  {id:'lead',nm:'領先股',lv:'籌碼'},
+  {id:'fut',nm:'個股期 vs 現貨量',lv:'籌碼'},
+  {id:'seg',nm:'轉折段',lv:'價格技術'}
+];
+var ZZ=0.005, MINSEG=8;
+var D=null, mode='post', cut=0, tab='sec', secPick=null, playT=null;
+function $(id){return document.getElementById(id);}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function f(x,n){return (x===null||x===undefined||!isFinite(x))?'—':Number(x).toFixed(n===undefined?1:n);}
+function sg(x,n){if(x===null||x===undefined||!isFinite(x))return '—';var s=Number(x).toFixed(n===undefined?1:n);return (x>0?'+':'')+s;}
+function cl(x){return !isFinite(x)||x===null?'rp-mut':(x>0?'rp-up':(x<0?'rp-dn':'rp-mut'));}
+function esc(s){return String(s===null||s===undefined?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function at(a,i){return (a&&i<a.length)?a[i]:null;}
+function lastNN(a,i){for(var j=Math.min(i,a.length-1);j>=0;j--){if(a[j]!==null&&a[j]!==undefined)return a[j];}return null;}
+
+// 轉折段：台指期 1 分收盤 zigzag（同 replay_build.zigzag_idx，反向 ≥ 0.5% 確認、每段 ≥ 8 分鐘），只用截點以前的資料
+function zigzag(v){
+  var pts=[0],hi=0,lo=0,trend=0,i;
+  for(i=1;i<v.length;i++){
+    if(trend>=0&&v[i]>v[hi])hi=i;
+    if(trend<=0&&v[i]<v[lo])lo=i;
+    if(trend>=0&&v[i]<=v[hi]*(1-ZZ)&&hi>pts[pts.length-1]){pts.push(hi);trend=-1;lo=i;}
+    else if(trend<=0&&v[i]>=v[lo]*(1+ZZ)&&lo>pts[pts.length-1]){pts.push(lo);trend=1;hi=i;}
+  }
+  if(pts[pts.length-1]!==v.length-1)pts.push(v.length-1);
+  var out=[pts[0]];
+  for(i=1;i<pts.length;i++){var p=pts[i];if(p-out[out.length-1]<MINSEG&&out.length>1&&p!==v.length-1)continue;out.push(p);}
+  if(out.length>=3&&out[out.length-1]-out[out.length-2]<MINSEG)out.splice(out.length-2,1);
+  return out;
+}
+
+function line(vals,x0,x1,y0,y1,lo,hi,n){
+  var p=[],i;for(i=0;i<vals.length;i++){var v=vals[i];if(v===null||!isFinite(v))continue;
+    p.push((x0+(x1-x0)*i/Math.max(1,n-1)).toFixed(1)+','+(y1-(y1-y0)*(v-lo)/((hi-lo)||1)).toFixed(1));}
+  return p.join(' ');
+}
+function rng(arrs){var lo=Infinity,hi=-Infinity;arrs.forEach(function(a){a.forEach(function(v){if(v!==null&&isFinite(v)){if(v<lo)lo=v;if(v>hi)hi=v;}});});if(lo===Infinity){lo=0;hi=1;}var pad=(hi-lo)*0.06||1;return [lo-pad,hi+pad];}
+
+function drawFut(){
+  var n=D.t.length,c=cut,fut=D.fut.slice(0,c+1),useE=emaOK(),ema=useE?(D.ema||[]).slice(0,c+1):[];
+  var r=rng([D.fut,useE?(D.ema||[]):[]]),X0=44,X1=394,Y0=8,Y1=178,h='';
+  var z=zigzag(fut),k;
+  for(k=0;k<z.length-1;k++){
+    var xa=X0+(X1-X0)*z[k]/(n-1),xb=X0+(X1-X0)*z[k+1]/(n-1);
+    var conf=(k<z.length-2);
+    h+='<rect x="'+xa.toFixed(1)+'" y="'+Y0+'" width="'+Math.max(0,xb-xa).toFixed(1)+'" height="'+(Y1-Y0)+'" fill="'+(conf?'var(--rp-seg)':'transparent')+'" stroke="var(--rp-line)" stroke-width="0.5"/>';
+  }
+  [0,0.5,1].forEach(function(q){var v=r[0]+(r[1]-r[0])*q,y=Y1-(Y1-Y0)*q;h+='<line x1="'+X0+'" x2="'+X1+'" y1="'+y+'" y2="'+y+'" stroke="var(--rp-line)"/><text x="'+(X0-4)+'" y="'+(y+4)+'" text-anchor="end">'+Math.round(v)+'</text>';});
+  ['09:01','11:00','13:25'].forEach(function(t){var i=D.t.indexOf(t);if(i<0)i=(t==='13:25'?n-1:0);h+='<text x="'+(X0+(X1-X0)*i/(n-1))+'" y="196" text-anchor="'+(i===n-1?'end':(i===0?'start':'middle'))+'">'+D.t[i]+'</text>';});
+  if(ema.length)h+='<polyline fill="none" stroke="var(--rp-ema)" stroke-width="1.4" points="'+line(ema,X0,X1,Y0,Y1,r[0],r[1],n)+'"/>';
+  h+='<polyline fill="none" stroke="var(--rp-ink)" stroke-width="1.5" points="'+line(fut,X0,X1,Y0,Y1,r[0],r[1],n)+'"/>';
+  if(mode==='live'&&c<n-1){var xc=X0+(X1-X0)*c/(n-1);h+='<line x1="'+xc+'" x2="'+xc+'" y1="'+Y0+'" y2="'+Y1+'" stroke="var(--rp-up)" stroke-dasharray="3 3"/>';}
+  $('rpFut').innerHTML=h;$('rpLgE').style.display=useE?'':'none';
+  var nConf=Math.max(0,z.length-2);
+  $('rpFutNote').textContent='已確認轉折 '+nConf+' 個；最後一段'+(mode==='live'&&c<n-1?'尚未確認（進行中）':'到收盤')+'。'+(useE?'EMA271 口徑：'+(D.ema_src||'—'):'EMA271 這份預覽不畫：雲端台指期 1 分歷史只到 2026-11-28 05:00，接不上當天、算出來偏離 '+f(Math.abs(D.ema[0]/D.fut[0]-1)*100,1)+'%；正式版由 W 用 TXF_SJ（含夜盤）每分鐘算好推上。');
+}
+
+function emaOK(){return D.ema&&D.ema.length&&isFinite(D.ema[0])&&Math.abs(D.ema[0]/D.fut[0]-1)<0.01;}
+function cumAll(i){var s=0;for(var k in D.stocks){var v=at(D.stocks[k].nb,i);if(v!==null)s+=v;}return s;}
+var CUM=null;
+function drawFlow(){
+  var n=D.t.length,c=cut;
+  if(!CUM){CUM=[];for(var i=0;i<n;i++)CUM.push(cumAll(i));}
+  var a=CUM.slice(0,c+1),b=D.lead.net.slice(0,c+1),r=rng([CUM,D.lead.net,[0]]),X0=44,X1=394,Y0=8,Y1=128,h='';
+  var y0=Y1-(Y1-Y0)*(0-r[0])/(r[1]-r[0]);
+  h+='<line x1="'+X0+'" x2="'+X1+'" y1="'+y0+'" y2="'+y0+'" stroke="var(--rp-ink2)" stroke-dasharray="2 3"/><text x="'+(X0-4)+'" y="'+(y0+4)+'" text-anchor="end">0</text>';
+  if(Y1-y0>16)h+='<text x="'+(X0-4)+'" y="'+Y1+'" text-anchor="end">'+Math.round(r[0])+'</text>';
+  if(y0-Y0>16)h+='<text x="'+(X0-4)+'" y="'+(Y0+8)+'" text-anchor="end">'+Math.round(r[1])+'</text>';
+  h+='<polyline fill="none" stroke="var(--rp-ema)" stroke-width="1.4" points="'+line(b,X0,X1,Y0,Y1,r[0],r[1],n)+'"/>';
+  h+='<polyline fill="none" stroke="var(--rp-acc)" stroke-width="1.6" points="'+line(a,X0,X1,Y0,Y1,r[0],r[1],n)+'"/>';
+  ['09:01','11:00','13:25'].forEach(function(t){var i=D.t.indexOf(t);if(i<0)i=(t==='13:25'?n-1:0);h+='<text x="'+(X0+(X1-X0)*i/(n-1))+'" y="146" text-anchor="'+(i===n-1?'end':(i===0?'start':'middle'))+'">'+D.t[i]+'</text>';});
+  $('rpFlow').innerHTML=h;
+}
+
+function kpis(){
+  var c=cut,n=D.t.length,f0=D.fut[0],fc=D.fut[c],h='';
+  var hi=Math.max.apply(null,D.fut.slice(0,c+1)),lo=Math.min.apply(null,D.fut.slice(0,c+1));
+  var e=D.est['加權']||{},ec=lastNN(e.est||[],c),r20=lastNN(e.r20||[],c);
+  var B=D.breadth,up=at(B.up,c),dn=at(B.down,c),lu=at(B.limit_up,c),ld=at(B.limit_down,c);
+  var cum=cumAll(c),lead=D.lead.net[c];
+  h+=kp('台指期','<span class="'+cl(fc-f0)+'">'+Math.round(fc)+'</span>','相對 09:01 '+sg(fc-f0,0)+' 點｜高 '+Math.round(hi)+'／低 '+Math.round(lo));
+  h+='<div class="rp-kpi rp-wait"><div class="k">張力 Tension_Pct</div><div class="v rp-mut">'+f(D.tension.tp,3)+'</div><div class="s"><span class="rp-flag">待 W 推</span>｜最後可算 '+esc(D.tension.last)+'</div></div>';
+  h+=kp('量能預估（加權）',f(ec/1,0)+' 億','近 20 日同時段 ×'+f(r20,2)+(e.avg20?'｜20 日均 '+f(e.avg20,0):''));
+  h+=kp('廣度（權值 200）','<span class="rp-up">'+f(up,0)+'</span>／<span class="rp-dn">'+f(dn,0)+'</span>','漲停 '+f(lu,0)+'｜跌停 '+f(ld,0)+'｜廣度 '+f(at(B.breadth_net,c),2));
+  h+=kp('200 檔主動淨買','<span class="'+cl(cum)+'">'+sg(cum,1)+'</span> 億','累計到 '+D.t[c]);
+  h+=kp('領先股籃子淨買','<span class="'+cl(lead)+'">'+sg(lead,1)+'</span> 億',D.lead.codes.length+' 檔｜籃子指數 '+f(D.lead.idx[c],2));
+  $('rpKpis').innerHTML=h;
+}
+function kp(k,v,s){return '<div class="rp-kpi"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>';}
+
+// ── 族群（產業）
+function secAgg(i,j){
+  // 截點 i 的累計淨買、相對開盤等權漲跌、近 15 分淨買（i−15 → i）
+  var G={},k,s;
+  for(k in D.stocks){s=D.stocks[k];var g=s.g||'其他';if(!G[g])G[g]={g:g,net:0,d15:0,r:0,n:0,mem:[]};
+    var nb=at(s.nb,i)||0,nb15=at(s.nb,Math.max(0,i-15))||0,r=lastNN(s.r,i);
+    G[g].net+=nb;G[g].d15+=nb-nb15;if(r!==null){G[g].r+=r;G[g].n++;}G[g].mem.push({c:k,n:s.n,nb:nb,r:r,d15:nb-nb15});}
+  var a=[];for(k in G){G[k].r=G[k].n?G[k].r/G[k].n:null;G[k].mem.sort(function(x,y){return y.nb-x.nb;});a.push(G[k]);}
+  return a;
+}
+function paneSec(){
+  var a=secAgg(cut).sort(function(x,y){return y.net-x.net;}),h='';
+  h+='<section class="rp-card"><h2>族群資金（截至 '+D.t[cut]+'）</h2><p class="rp-note" style="margin:0 0 6px">族群＝sector_map 大類；淨買＝成員主動淨買加總（億）、漲跌＝成員相對開盤等權平均。點一列看成員。</p>';
+  h+='<div class="rp-tw"><table class="rp-tbl"><thead><tr><th>族群</th><th>淨買</th><th>近 15 分</th><th>漲跌%</th><th>檔數</th><th>主導</th></tr></thead><tbody>';
+  a.forEach(function(g){var lead=Math.abs(g.mem[0].nb)>=Math.abs(g.mem[g.mem.length-1].nb)?g.mem[0]:g.mem[g.mem.length-1];
+    h+='<tr class="rp-click" data-g="'+esc(g.g)+'"><td>'+esc(g.g)+'</td><td class="'+cl(g.net)+'">'+sg(g.net,1)+'</td><td class="'+cl(g.d15)+'">'+sg(g.d15,1)+'</td><td class="'+cl(g.r)+'">'+sg(g.r,2)+'</td><td>'+g.mem.length+'</td><td>'+esc(lead.n)+'</td></tr>';});
+  h+='</tbody></table></div></section>';
+  var pick=secPick&&a.filter(function(g){return g.g===secPick;})[0];
+  if(!pick)pick=a[0];
+  h+='<section class="rp-card"><h2>'+esc(pick.g)+'：成員</h2><div class="rp-tw"><table class="rp-tbl"><thead><tr><th>個股</th><th>淨買</th><th>近 15 分</th><th>漲跌%</th></tr></thead><tbody>';
+  pick.mem.forEach(function(m){h+='<tr><td>'+esc(m.c)+' '+esc(m.n)+'</td><td class="'+cl(m.nb)+'">'+sg(m.nb,2)+'</td><td class="'+cl(m.d15)+'">'+sg(m.d15,2)+'</td><td class="'+cl(m.r)+'">'+sg(m.r,2)+'</td></tr>';});
+  h+='</tbody></table></div></section>';
+  return h;
+}
+
+// ── 事件鏈（消息情緒）：權證追價／連拉、期指轉折確認、跌停家數門檻、領先股新高訊號、廣度翻負
+function events(){
+  var L=[],c=cut,i;
+  D.events.forEach(function(e){var idx=D.t.indexOf(e.m);if(idx<0||idx>c)return;
+    if(e.type==='chase')L.push({m:e.m,ty:'權證追價',tx:esc(e.uname||e.code)+'：大單連續追買 '+e.n+' 檔權證（發生 '+esc(e.at||e.m)+'）'});
+    else L.push({m:e.m,ty:'權證連拉',tx:esc(e.uname||'')+' '+esc(e.name||e.code)+(e.kind?'（'+e.kind+'）':'')+' 連拉第 '+e.n+' 次'});});
+  // 轉折確認：逐分重算 zigzag，新確認的轉折點記在「確認那一分鐘」（盤中看得到的時間）
+  var seen={},prev=0;
+  for(i=MINSEG;i<=c;i++){var z=zigzag(D.fut.slice(0,i+1));var conf=z.slice(1,z.length-1);
+    conf.forEach(function(p){if(!seen[p]){seen[p]=1;var d=D.fut[p]-D.fut[prev];L.push({m:D.t[i],ty:'期指轉折',tx:'確認 '+D.t[p]+' 為'+(d>0?'高點':'低點')+' '+Math.round(D.fut[p])+'（前一段 '+sg(d,0)+' 點）'});prev=p;}});}
+  var LD=D.breadth.limit_down,LU=D.breadth.limit_up,th=[3,5,10,20],hit={};
+  for(i=0;i<=c;i++){th.forEach(function(t){if(!hit['d'+t]&&(LD[i]||0)>=t){hit['d'+t]=1;L.push({m:D.t[i],ty:'跌停家數',tx:'權值 200 跌停家數達 '+t+' 家'});}
+    if(!hit['u'+t]&&(LU[i]||0)>=t){hit['u'+t]=1;L.push({m:D.t[i],ty:'漲停家數',tx:'權值 200 漲停家數達 '+t+' 家'});}});}
+  var bn=D.breadth.breadth_net,last=null;
+  for(i=1;i<=c;i++){var s=bn[i]>=0.1?1:(bn[i]<=-0.1?-1:0);   // 廣度 ≥ +0.1／≤ −0.1 才算翻（避免在 0 附近來回）
+if(last!==null&&s!==0&&s!==last)L.push({m:D.t[i],ty:'廣度翻'+(s>0?'正':'負'),tx:'權值 200 廣度'+(s>0?'升到 +0.1 以上':'跌到 −0.1 以下')+'（'+f(bn[i],2)+'）'});if(s!==0)last=s;}
+  D.lead.hi_ev.forEach(function(e){var idx=D.t.indexOf(e.m);if(idx<0||idx>c)return;L.push({m:e.m,ty:'期指新高',tx:'領先股 A '+(e.A?'成立':'不成立')+'、B '+(e.B?'成立':'不成立')+'（近 15 分籃子淨買 '+sg(e.dflow15,1)+' 億）'});});
+  L.sort(function(a,b){return a.m<b.m?-1:a.m>b.m?1:0;});
+  return L;
+}
+function paneEv(){
+  var L=events(),h='<section class="rp-card"><h2>事件鏈（截至 '+D.t[cut]+'，共 '+L.length+' 則）</h2>';
+  h+='<p class="rp-note" style="margin:0 0 6px">時間＝盤中「看得到」的那一分鐘（轉折用確認時間、權證用偵測時間），不是事後回填。新聞即時流尚未接（待【舊】定奪）。</p>';
+  if(!D.lead.hi_ev.length)h+='<p class="rp-note">本日期指 09:15～13:00 沒有創盤中新高 → 沒有「領先股鈍化」訊號事件。</p>';
+  h+='<ul class="rp-ev">';
+  L.slice().reverse().forEach(function(e){h+='<li><span class="t">'+e.m+'</span><span class="ty">'+e.ty+'</span><span class="d">'+e.tx+'</span></li>';});
+  h+='</ul></section>';
+  return h;
+}
+
+// ── 領先股（籌碼）
+function paneLead(){
+  var c=cut,L=D.lead,rows=L.codes.map(function(k){var s=D.stocks[k]||{};var nb=at(s.nb,c)||0,nb15=at(s.nb,Math.max(0,c-15))||0;return {c:k,n:s.n,g:s.g,rs:L.rs[k],r:lastNN(s.r||[],c),nb:nb,d15:nb-nb15};});
+  rows.sort(function(a,b){return b.nb-a.nb;});
+  var nbuy=rows.filter(function(r){return r.d15>0;}).length;
+  var h='<section class="rp-card"><h2>領先股籃子 '+rows.length+' 檔（截至 '+D.t[c]+'）</h2>';
+  h+='<p class="rp-note" style="margin:0 0 6px">'+esc(L.rule)+'。近 15 分淨買為正 '+nbuy+' 檔、為負 '+(rows.length-nbuy)+' 檔。</p>';
+  h+='<div class="rp-tw"><table class="rp-tbl"><thead><tr><th>個股</th><th class="rp-hm">族群</th><th>20 日強度%</th><th>漲跌%</th><th>淨買</th><th>近 15 分</th></tr></thead><tbody>';
+  rows.forEach(function(r){h+='<tr><td>'+esc(r.c)+' '+esc(r.n)+'</td><td class="rp-wrapc rp-hm" style="font-size:12px">'+esc(r.g)+'</td><td>'+sg(r.rs,1)+'</td><td class="'+cl(r.r)+'">'+sg(r.r,2)+'</td><td class="'+cl(r.nb)+'">'+sg(r.nb,2)+'</td><td class="'+cl(r.d15)+'">'+sg(r.d15,2)+'</td></tr>';});
+  h+='</tbody></table></div></section>';
+  return h;
+}
+
+// ── 個股期 vs 現貨量（籌碼）：雲端沒有當天資料 → 只放規格，不放假資料
+function paneFut(){
+  var h='<section class="rp-card"><h2>個股期 vs 現貨量（15 分K）</h2><div class="rp-wait-box"><b>待 W 推資料</b>：'+esc(D.stkfut.note)+'。<br>上線後這一頁每 5 分更新一次，欄位：個股｜個股期 15 分量 ÷ 前 5 日同時段｜現貨 15 分量 ÷ 前 5 日同時段｜兩者差（期 − 現）｜期貨主動方向（外盤−內盤口數）。<br>排序：期貨放量倍數高、現貨沒同步放大的排前面（Evans 12-02「個股期的量 15 分K 明顯出量、現貨倒是還好」那種）。門檻由 E83-B 研究寫死後套用，這頁只揭露、不下結論。</div></section>';
+  return h;
+}
+
+// ── 轉折段（價格技術）
+function paneSeg(){
+  var c=cut,fut=D.fut.slice(0,c+1),z=zigzag(fut),h='<section class="rp-card"><h2>轉折段（截至 '+D.t[c]+'，'+(z.length-1)+' 段）</h2>';
+  h+='<p class="rp-note" style="margin:0 0 6px">台指期 1 分收盤 zigzag：反向走 ≥ 0.5% 才確認轉折、每段 ≥ 8 分鐘（同盤後復盤 replay_build 口徑）。最後一段'+(mode==='live'&&c<D.t.length-1?'未確認、會跟著變':'到收盤')+'。點段落看段內資金。</p>';
+  var ix=+(ls('rp_seg')||-1);if(!(ix>=0&&ix<z.length-1))ix=z.length-2;
+  h+='<div class="rp-chips">';
+  for(var k=0;k<z.length-1;k++){var a=z[k],b=z[k+1],p=(D.fut[b]/D.fut[a]-1)*100;
+    h+='<button type="button" class="rp-chip'+(k===ix?' on':'')+'" data-seg="'+k+'">'+D.t[a]+'–'+D.t[b]+' <span class="'+cl(p)+'">'+sg(p,2)+'%</span>'+(k===z.length-2&&mode==='live'&&c<D.t.length-1?'＊':'')+'</button>';}
+  h+='</div>';
+  var a=z[ix],b=z[ix+1],rows=[];
+  for(var s in D.stocks){var o=D.stocks[s];var nb=(at(o.nb,b)||0)-(a>0?(at(o.nb,a)||0):0);var r0=lastNN(o.r,a),r1=lastNN(o.r,b);
+    rows.push({c:s,n:o.n,g:o.g,nb:nb,rt:(r0!==null&&r1!==null)?((100+r1)/(100+(a>0?r0:0))-1)*100:null});}
+  rows.sort(function(x,y){return y.nb-x.nb;});
+  var G={};rows.forEach(function(r){var g=r.g||'其他';if(!G[g])G[g]={g:g,nb:0};G[g].nb+=r.nb;});
+  var ga=Object.keys(G).map(function(k){return G[k];}).sort(function(x,y){return y.nb-x.nb;});
+  h+='<div class="rp-two"><div><h3>段內族群：流入前 5</h3>'+tbl(ga.slice(0,5),'g')+'</div><div><h3>段內族群：流出前 5</h3>'+tbl(ga.slice(-5).reverse(),'g')+'</div>';
+  h+='<div><h3>段內個股：主動淨買前 8</h3>'+tbl(rows.slice(0,8),'s')+'</div><div><h3>段內個股：主動淨賣前 8</h3>'+tbl(rows.slice(-8).reverse(),'s')+'</div></div></section>';
+  if(mode==='post'&&D.post&&D.post.wash){
+    var W=D.post.wash;
+    h+='<section class="rp-card"><h2>盤後：洗盤拆解（依當天最高、最低點自動切）</h2><div class="rp-tw"><table class="rp-tbl"><thead><tr><th>段</th><th>時間</th><th>台指期</th><th>200 檔淨買</th><th>台積電</th></tr></thead><tbody>';
+    W.segs.forEach(function(x){h+='<tr><td>'+esc(x.nm)+'</td><td>'+esc(x.ta)+'–'+esc(x.tb)+'</td><td class="'+cl(x.pct)+'">'+sg(x.pct,2)+'%</td><td class="'+cl(x.tot)+'">'+sg(x.tot,1)+'</td><td class="'+cl(x.tsmc)+'">'+sg(x.tsmc,1)+'</td></tr>';});
+    h+='</tbody></table></div>';
+    if(W.rec&&W.rec.length){h+='<h3>收復殺段一半的先後（前 10）</h3><div class="rp-tw"><table class="rp-tbl"><thead><tr><th>個股</th><th>收復時間</th><th>殺段跌幅%</th><th>殺段淨買</th></tr></thead><tbody>';
+      W.rec.slice(0,10).forEach(function(r){h+='<tr><td>'+esc(r[1])+' '+esc(r[2])+'</td><td>'+esc(r[0]||'未收復')+'</td><td class="rp-dn">-'+f(r[3],2)+'</td><td class="'+cl(r[5])+'">'+sg(r[5],1)+'</td></tr>';});
+      h+='</tbody></table></div>';}
+    var C=D.post.check||{};
+    h+='<p class="rp-note">核對：全日淨買 '+(C.full_n||'—')+' 檔最大差 '+f(C.full_max,3)+' 億（flow_final）；盤後完整版（蹺蹺板配對、8 檔 EMA23、個股軌跡）仍在會員站「盤中復盤」頁。</p></section>';
+  }
+  return h;
+}
+function tbl(a,kind){
+  var h='<div class="rp-tw"><table class="rp-tbl"><thead><tr><th>'+(kind==='g'?'族群':'個股')+'</th><th>淨買</th>'+(kind==='s'?'<th>段內漲跌%</th>':'')+'</tr></thead><tbody>';
+  a.forEach(function(r){h+='<tr><td>'+(kind==='g'?esc(r.g):esc(r.c)+' '+esc(r.n))+'</td><td class="'+cl(r.nb)+'">'+sg(r.nb,kind==='g'?1:2)+'</td>'+(kind==='s'?'<td class="'+cl(r.rt)+'">'+sg(r.rt,2)+'</td>':'')+'</tr>';});
+  return h+'</tbody></table></div>';
+}
+
+function renderTabs(){
+  $('rpTabs').innerHTML=TABS.map(function(t){return '<button type="button" role="tab" class="rp-tab'+(t.id===tab?' on':'')+'" data-tab="'+t.id+'" aria-selected="'+(t.id===tab)+'">'+t.nm+'<small>'+t.lv+'</small></button>';}).join('');
+}
+function renderPane(){
+  var h={sec:paneSec,ev:paneEv,lead:paneLead,fut:paneFut,seg:paneSeg}[tab]();
+  $('rpPane').innerHTML=h;
+}
+function render(){
+  var n=D.t.length;if(mode==='post')cut=n-1;
+  $('rpModeLive').className=mode==='live'?'on':'';$('rpModePost').className=mode==='post'?'on':'';
+  $('rpCutWrap').style.display=mode==='live'?'contents':'none';
+  $('rpCut').max=n-1;$('rpCut').value=cut;
+  var st=$('rpStatus');
+  if(mode==='live'){st.className='rp-pill rp-live';st.textContent='● 盤中（模擬）資料到 '+D.t[cut];}
+  else{st.className='rp-pill rp-done';st.textContent='收盤後｜'+D.t[n-1]+' 定稿';}
+  kpis();drawFut();drawFlow();renderTabs();renderPane();
+}
+
+function load(day){
+  fetch('data/'+day+'.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+    D=j;CUM=null;$('rpDayTxt').textContent=j.day;
+    if(mode==='live'){var i=j.t.indexOf('10:30');cut=i>=0?i:Math.floor(j.t.length/2);}
+    $('rpFoot').textContent='資料：StaticWebPage data/intraday/'+j.day+'（breadth、flow_final、est_vol、events、wflow_final）＋daily.npz（領先股籃子）＋replay_build 盤後產出；預覽產出 '+j.made+'。';
+    render();
+  }).catch(function(e){$('rpPane').innerHTML='<div class="rp-card">資料讀取失敗：'+esc(e)+'</div>';});
+}
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');ls('rp_tab',tab);renderTabs();renderPane();return;}
+  var g=e.target.closest('[data-g]');if(g){secPick=g.getAttribute('data-g');renderPane();return;}
+  var s=e.target.closest('[data-seg]');if(s){ls('rp_seg',s.getAttribute('data-seg'));renderPane();return;}
+});
+$('rpModeLive').onclick=function(){if(mode!=='live'){mode='live';var i=D.t.indexOf('10:30');cut=i>=0?i:0;render();}};
+$('rpModePost').onclick=function(){stop();mode='post';render();};
+$('rpCut').oninput=function(){cut=+this.value;ls('rp_seg','-1');render();};
+function stop(){if(playT){clearInterval(playT);playT=null;$('rpPlay').textContent='▶ 重播';}}
+$('rpPlay').onclick=function(){if(playT){stop();return;}if(cut>=D.t.length-1)cut=0;this.textContent='❚❚ 暫停';
+  playT=setInterval(function(){cut=Math.min(D.t.length-1,cut+3);ls('rp_seg','-1');render();if(cut>=D.t.length-1)stop();},250);};
+$('rpDay').onchange=function(){load(this.value);};
+
+var sv=ls('rp_tab');if(sv&&TABS.some(function(t){return t.id===sv;}))tab=sv;
+mode='live';
+fetch('data/days.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(days){
+  $('rpDay').innerHTML=days.slice().reverse().map(function(d){return '<option>'+d+'</option>';}).join('');
+  load(days[days.length-1]);
+});
+})();
+</script>
+</body>
+</html>

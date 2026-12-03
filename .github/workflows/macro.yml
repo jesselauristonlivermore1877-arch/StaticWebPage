@@ -130,15 +130,31 @@ jobs:
             echo "沒有變動，不提交。"
           else
             git commit -m "data: 世界趨勢 $(TZ=Asia/Taipei date '+%F %H:%M')（${{ steps.mode.outputs.mode }}）"
+            # 🟢 10-11：geo_ai.json 跟「即時信息流」同時寫會衝突（10-11 10:48 那班就是這樣失敗）→ 用遠端那份（即時信息流每小時重算）
+            # 🟢 12-03（雲端新35，【新】總指揮 E85）：docs/data/world_idx.json、data/credit_hist.json「每日戰情更新」也會寫（daily.yml world_idx.py），
+            #    12-02 18:52Z 那班 world_idx.json 衝突、4 次都一樣 → 整班失敗（run 46936121670）。
+            #    改成：衝突的檔全部在下面名單裡 → 逐檔自動解（world_idx／credit_hist 用本班剛抓的＝rebase 的 --theirs，同 daily.yml -X theirs；
+            #    geo_ai 照舊用遠端＝--ours），繼續 rebase；有名單外的檔衝突才放棄、等一下重來。
+            resolve() {
+              U=$(git diff --name-only --diff-filter=U)
+              [ -z "$U" ] && return 1
+              for f in $U; do
+                case "$f" in
+                  docs/data/world_idx.json|data/credit_hist.json) echo "$f 衝突 → 用本班剛產出的"; git checkout --theirs -- "$f" ;;
+                  data/registry/geo_ai.json) echo "$f 衝突 → 用遠端版本"; git checkout --ours -- "$f" ;;
+                  *) echo "名單外的檔衝突：$f → 放棄這次、重來"; return 1 ;;
+                esac
+                git add -- "$f"
+              done
+              GIT_EDITOR=true git rebase --continue
+            }
+            in_rebase() { [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ]; }
             for i in 1 2 3 4; do
               git pull --rebase origin main && git push origin HEAD:main && exit 0
-              # 🟢 10-11：geo_ai.json 跟「即時信息流」同時寫會衝突（10-11 10:48 那班就是這樣失敗）→ 只有它衝突時用遠端那份（即時信息流每小時重算）
-              U=$(git diff --name-only --diff-filter=U)
-              if [ "$U" = "data/registry/geo_ai.json" ]; then
-                echo "geo_ai.json 衝突 → 用遠端版本"
-                git checkout --ours data/registry/geo_ai.json && git add data/registry/geo_ai.json && GIT_EDITOR=true git rebase --continue && git push origin HEAD:main && exit 0
-              fi
+              while in_rebase; do resolve || break; done      # 一次 rebase 可能多個 commit 各自衝突 → 逐個解
+              if ! in_rebase; then git push origin HEAD:main && exit 0; fi
               git rebase --abort 2>/dev/null || true
+              echo "推送第 $i 次沒成功，$((2 ** i)) 秒後重試"
               sleep $((2 ** i))
             done
             exit 1
