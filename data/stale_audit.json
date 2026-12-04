@@ -1,13 +1,12 @@
 {
- "asof": "2026-12-05 05:26",
+ "asof": "2026-12-05 05:42",
  "first_stale": {
   "docs/data/pcf/00984A|主動 ETF 持股 00984A": "2026-12-05",
   "docs/data/pcf/00993A|主動 ETF 持股 00993A": "2026-12-05",
   "docs/data/pick_edm.json#aetf_f_00984A|EDM 主動式 ETF・00984A・安聯台灣高息〔aetf_f_00984A〕": "2026-12-05",
   "docs/data/pick_edm.json#aetf_f_00993A|EDM 主動式 ETF・00993A・安聯台灣〔aetf_f_00993A〕": "2026-12-05",
   "docs/data/pick_edm.json#aetf_h_00984A|EDM 主動式 ETF 依基金・00984A・安聯台灣高息〔aetf_h_00984A〕": "2026-12-05",
-  "docs/data/pick_edm.json#aetf_h_00993A|EDM 主動式 ETF 依基金・00993A・安聯台灣〔aetf_h_00993A〕": "2026-12-05",
-  "docs/data/sector_sub.json|子產業四象限／輪動": "2026-12-05"
+  "docs/data/pick_edm.json#aetf_h_00993A|EDM 主動式 ETF 依基金・00993A・安聯台灣〔aetf_h_00993A〕": "2026-12-05"
  },
  "rows": [
   {
@@ -4099,9 +4098,9 @@
    "stale": false,
    "owner": "W 本機「GEA 權證盤後」warrant_flow.py → 雲端 daily.yml（每日戰情更新） tools/pick_edm.py（warrant_chip）",
    "who": "W",
-   "note": "",
+   "note": "今天核對沒過被擋下（上次通過 12-04）：基本資料只對到 811／4652 檔（< 90%）",
    "why": [],
-   "blocked": false,
+   "blocked": true,
    "edm": true,
    "cid": "pick_edm"
   },
@@ -4167,9 +4166,9 @@
    "stale": false,
    "owner": "W 本機「GEA 權證盤後」warrant_flow.py → 雲端 daily.yml（每日戰情更新） tools/pick_edm.py（warrant_chip）",
    "who": "W",
-   "note": "",
+   "note": "今天核對沒過被擋下（上次通過 12-04）：基本資料只對到 811／4652 檔（< 90%）",
    "why": [],
-   "blocked": false,
+   "blocked": true,
    "edm": true,
    "cid": "pick_edm"
   },
@@ -4184,9 +4183,9 @@
    "stale": false,
    "owner": "W 本機「GEA 權證盤後」warrant_flow.py → 雲端 daily.yml（每日戰情更新） tools/pick_edm.py（warrant_chip）",
    "who": "W",
-   "note": "",
+   "note": "今天核對沒過被擋下（上次通過 12-04）：基本資料只對到 811／4652 檔（< 90%）",
    "why": [],
-   "blocked": false,
+   "blocked": true,
    "edm": true,
    "cid": "pick_edm"
   },
@@ -4364,18 +4363,16 @@
   {
    "name": "子產業四象限／輪動",
    "path": "docs/data/sector_sub.json",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 daily.yml tools/sector_sub.py",
    "who": "雲端",
    "note": "",
-   "why": [
-    "內容停在 12-03（每交易日，落後 1 個交易日）"
-   ],
+   "why": [],
    "cid": "sector_sub"
   },
   {
@@ -4816,7 +4813,7 @@
    "cid": "intraday"
   }
  ],
- "n_stale": 7,
+ "n_stale": 6,
  "tg_day": "2026-12-04",
  "fp": {
   "insider_mp": {
