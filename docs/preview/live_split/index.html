@@ -140,12 +140,55 @@ body{margin:0;background:var(--rp-bg);color:var(--rp-ink);font:14px/1.5 -apple-s
   .rp-tbl{font-size:12.5px}
   .rp-tbl th,.rp-tbl td{padding:4px 4px}
 }
+
+/* E83 版面二版（Evans 12-04 深夜：大盤數字壓成頂端一橫列、其餘給事件鏈、族群放大、左右塞滿，參照盤中資金） */
+.rp-kstrip{background:var(--rp-card);border:1px solid var(--rp-line);border-radius:10px;padding:6px;margin-bottom:10px}
+.rp-kstrip .rp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.rp-kstrip .rp-kpi{padding:3px 8px}
+.rp-kstrip .rp-kpi .v{font-size:17px;line-height:1.3}
+.rp-kstrip .rp-kpi .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-main{display:flex;flex-direction:column;min-width:0}
+.rp-main .rp-multi{order:0}.rp-main .rp-tabs{order:1}.rp-main #rpPane{order:2}.rp-main #rpFutBox{order:3}
+.rp-multi,.rp-multi.lr,.rp-multi.tb{display:grid;gap:10px;height:calc(100vh - 168px);min-height:640px;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"sec ch lead" "sec ev lead" "sec ev seg"}
+.rp-ch{grid-area:ch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.rp-ch .rp-card{margin:0;padding:6px 8px}
+.rp-ch .rp-card h2{font-size:13px;margin:0 0 2px}
+.rp-ch .rp-note,.rp-ch .rp-hint{display:none}
+.rp-ch .rp-legend{font-size:11px;gap:2px 10px}
+.rp-ch .rp-svg{max-height:190px}
+.rp-pnb .rp-tbl{font-size:13.5px}
+.rp-lay{display:none}
+.rp-pnb .rp-hm{display:none}
+.rp-sub{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.rp-sub.open{display:block}
+@media (min-width:1700px){
+  .rp-pnb .rp-hm{display:table-cell}
+  .rp-wrap{max-width:none}
+  .rp-multi,.rp-multi.lr,.rp-multi.tb{grid-template-columns:minmax(0,1.1fr) minmax(0,1.45fr) minmax(0,1.1fr)}
+  .rp-pnb .rp-tbl{font-size:14.5px}
+  .rp-ev li{font-size:14px}
+}
+@media (max-width:1180px){
+  .rp-multi,.rp-multi.lr,.rp-multi.tb{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;grid-template-areas:"ch ch" "ev ev" "sec lead" "sec seg";height:auto;min-height:0}
+  .rp-multi .rp-pn{max-height:560px}
+  .rp-multi .rp-pn[data-pn=ev]{max-height:480px}
+}
+@media (max-width:759px){
+  .rp-multi,.rp-multi.lr,.rp-multi.tb{grid-template-columns:minmax(0,1fr);grid-template-areas:"ch" "ev" "sec" "lead" "seg"}
+  .rp-ch{grid-template-columns:minmax(0,1fr)}
+  .rp-multi.tabsm .rp-pn{display:none}
+  .rp-multi .rp-pn,.rp-multi .rp-pn[data-pn=ev]{max-height:70vh}
+  .rp-kstrip .rp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rp-lay{display:inline-flex}
+}
 </style>
 </head>
 <body>
 <div class="rp-wrap">
   <h1 class="rp-h1" id="rpH1">盤中即時復盤：四個子標籤同畫面（預覽）</h1>
-  <div class="rp-sub" id="rpSub">E83 新需求（12-04）｜族群、事件鏈、領先股、轉折段<b>同一個畫面同時看</b>，共用一條時間軸：拉上方滑桿、點事件鏈任一則、或點左邊台指期走勢圖的任一分鐘，四塊一起跳到那一分鐘；滑鼠在走勢圖上移動，兩張圖與事件鏈同步標出同一分鐘。桌機可切「左右」「上下」，手機可切「分頁」「堆疊」。預覽用 <span id="rpDayTxt"></span> 盤中留底真實資料；「盤中」＝只用截點以前的資料（跟正式版每分鐘長一列一樣），「收盤後」＝全天＋盤後才有的段落。</div>
+  <div class="rp-sub" id="rpSub">E83（12-04 深夜 Evans 裁示改版）｜大盤數字壓成頂端一橫列；族群（左）、走勢＋事件鏈（中）、領先股＋轉折段（右）<b>同一個畫面同時看</b>，共用一條時間軸：拉上方滑桿、點事件鏈任一則、或點左邊台指期走勢圖的任一分鐘，四塊一起跳到那一分鐘；滑鼠在走勢圖上移動，兩張圖與事件鏈同步標出同一分鐘。桌機可切「左右」「上下」，手機可切「分頁」「堆疊」。預覽用 <span id="rpDayTxt"></span> 盤中留底真實資料；「盤中」＝只用截點以前的資料（跟正式版每分鐘長一列一樣），「收盤後」＝全天＋盤後才有的段落。</div>
   <div class="rp-bar">
     <label>日期 <select id="rpDay"></select></label>
     <div class="rp-seg2" role="tablist" aria-label="狀態"><button id="rpModeLive" type="button">盤中進行中</button><button id="rpModePost" type="button">收盤後</button></div>
@@ -154,37 +197,31 @@ body{margin:0;background:var(--rp-bg);color:var(--rp-ink);font:14px/1.5 -apple-s
     <span class="rp-seg2 rp-lay" aria-label="版面"><button id="rpLayA" type="button"></button><button id="rpLayB" type="button"></button></span>
   </div>
 
-  <div class="rp-grid">
-    <aside class="rp-left">
-      <section class="rp-card">
-        <h2>大盤狀態</h2>
-        <div class="rp-kpis" id="rpKpis"></div>
-      </section>
-      <section class="rp-card">
+  <section class="rp-kstrip" aria-label="大盤狀態"><div class="rp-kpis" id="rpKpis"></div></section>
+  <div class="rp-main">
+      <div class="rp-tabs" id="rpTabs" role="tablist"></div>
+      <div id="rpPane"></div>
+      <div class="rp-multi" id="rpMulti">
+        <section class="rp-pn" data-pn="sec"><div class="rp-pnh"><span data-nm="sec">族群</span><small data-lv="sec">產業</small><span class="rp-pnt" id="rpT_sec"></span></div><div class="rp-pnb" id="rpP_sec"></div></section>
+        <div class="rp-ch">
+        <section class="rp-card">
         <h2 id="rpFutH">台指期 1 分走勢</h2>
         <svg id="rpFut" class="rp-svg rp-tm" viewBox="0 0 400 200" role="img" aria-label="台指期 1 分走勢"></svg>
         <div class="rp-legend" id="rpFutLg"><span><i style="background:var(--rp-ink)"></i>台指期近月</span><span id="rpLgE"><i style="background:var(--rp-ema)"></i>1 分 EMA271</span><span>底色＝已確認轉折段</span></div>
         <p class="rp-note" id="rpFutNote"></p><p class="rp-hint">滑鼠移過＝同步標出同一分鐘；點一下＝四塊跳到那一分鐘。</p>
       </section>
-      <section class="rp-card">
+        <section class="rp-card">
         <h2 id="rpFlowH">資金流：權值 200 檔主動淨買累計</h2>
         <svg id="rpFlow" class="rp-svg rp-tm" viewBox="0 0 400 150" role="img" aria-label="主動淨買累計"></svg>
         <div class="rp-legend" id="rpFlowLg"><span><i style="background:var(--rp-acc)"></i>200 檔合計</span><span><i style="background:var(--rp-ema)"></i>領先股籃子</span></div>
         <p class="rp-note" id="rpFlowNote">單位億元；主動淨買＝外盤成交金額 − 內盤成交金額（逐筆 tick_type）。</p>
       </section>
-    </aside>
-
-    <main style="min-width:0">
-      <div class="rp-tabs" id="rpTabs" role="tablist"></div>
-      <div id="rpPane"></div>
-      <div class="rp-multi lr" id="rpMulti">
+        </div>
         <section class="rp-pn" data-pn="ev"><div class="rp-pnh"><span data-nm="ev">事件鏈</span><small data-lv="ev">消息情緒｜主軸</small><span class="rp-pnt" id="rpT_ev"></span></div><div class="rp-pnb" id="rpP_ev"></div></section>
-        <section class="rp-pn" data-pn="sec"><div class="rp-pnh"><span data-nm="sec">族群</span><small data-lv="sec">產業</small><span class="rp-pnt" id="rpT_sec"></span></div><div class="rp-pnb" id="rpP_sec"></div></section>
         <section class="rp-pn" data-pn="lead"><div class="rp-pnh"><span data-nm="lead">領先股</span><small data-lv="lead">籌碼</small><span class="rp-pnt" id="rpT_lead"></span></div><div class="rp-pnb" id="rpP_lead"></div></section>
         <section class="rp-pn" data-pn="seg"><div class="rp-pnh"><span data-nm="seg">轉折段</span><small data-lv="seg">價格技術</small><span class="rp-pnt" id="rpT_seg"></span></div><div class="rp-pnb" id="rpP_seg"></div></section>
       </div>
       <details class="rp-card" id="rpFutBox"><summary>個股期 vs 現貨量（籌碼）｜待 W 推資料（E83-B）</summary><div id="rpP_fut"></div></details>
-    </main>
   </div>
   <p class="rp-note" id="rpFoot"></p>
   <p class="rp-note">量化整理，非投資建議。不含目標價、評等或買賣建議。</p>
@@ -427,8 +464,8 @@ function renderPane(){
   PANE=isN()?PANEN:PANE0;
   var T=isTabs();
   $('rpTabs').style.display=T?'':'none';$('rpPane').style.display=T?'':'none';
-  $('rpMulti').style.display=T?'none':'';$('rpFutBox').style.display=(T||isN())?'none':'';
-  $('rpMulti').className='rp-multi '+lay;
+  $('rpMulti').style.display='';$('rpFutBox').style.display=(T||isN())?'none':'';
+  $('rpMulti').className='rp-multi'+(T?' tabsm':'');
   if(T){if(isN()&&tab==='fut')tab='seg';$('rpPane').innerHTML=PANE[tab]();
     var on=$('rpTabs').querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'});   // 手機：選中的子標籤捲進畫面（12-04 驗收②）
     return;}
@@ -536,6 +573,8 @@ function nEvents(){
     L.push({i:e.i,ty:'總經公布',k:'mac',tx:'<b>'+esc(e.nm)+' '+(e.actual===null?'待 FRED 更新':(e.key==='NFP'?sg(e.actual,0):f(e.actual,e.unit==='%'&&e.key!=='UNRATE'?3:1)))+esc(e.unit)+'</b>（前值 '+(e.prior===null?'—':(e.key==='NFP'?sg(e.prior,0):f(e.prior,e.key==='UNRATE'?1:3)))+esc(e.unit)+(e.dir?'，'+esc(e.dir):'')+'）'+(rx.length?'<br><span class="src">台指期夜盤 '+rx.join('、')+nq+'</span>':'')+(d>=15?aiBox(e.ai,D.t[e.i+15]):(e.ai?'<div class="rp-note">AI 判讀等 +15 分資料到（'+D.t[Math.min(D.t.length-1,e.i+15)]+'）</div>':''))});});
   (D.talk||[]).forEach(function(e){if(e.i>c)return;var d=c-e.i;
     L.push({i:e.i,ty:'逐字稿',k:'talk',tx:'<b>'+esc(e.who)+'</b>（'+esc(e.title)+' '+esc(e.at)+'）「'+esc(e.en)+'」<br>'+esc(e.zh)+(d>=15?aiBox(e.ai,D.t[e.i+15]):'')});});
+  (D.fed||[]).forEach(function(e){if(e.i>c)return;var u=/^https:\/\/www\.federalreserve\.gov\//.test(e.u||'')?e.u:'';
+    L.push({i:e.i,ty:'Fed '+e.kind,k:'talk',tx:(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(e.t)+'</a>':esc(e.t))+'<br><span class="src">federalreserve.gov 官方發布時間</span>'});});
   (D.turns||[]).forEach(function(u){if(u.conf===null||u.conf===undefined||u.conf>c)return;
     var who=nWho(u.p);
     L.push({i:u.conf,ty:'期指轉折',k:'px',tx:'確認 '+D.t[u.p]+' 為'+(u.hi?'高點':'低點')+' '+Math.round(u.px)+'（前一段 '+sg(u.d,0)+' 點'+(u.nq!==null?'、同段 NQ '+sg(u.nq,2)+'%':'')+'）'+(who?'<br><span class="src">轉折當下：'+who+'</span>':'<br><span class="src">轉折前後 15 分鐘沒有收到事件（價格自己走出來的）</span>')+aiBox(u.ai)});});
@@ -652,6 +691,7 @@ function opt(days){$('rpDay').innerHTML=days.slice().reverse().map(function(d){r
 
 document.addEventListener('click',function(e){
   if(e.target.closest('a'))return;
+  if(e.target.closest('.rp-sub')){$('rpSub').classList.toggle('open');return;}
   var nt=e.target.closest('.rp-pnb .rp-card>p.rp-note');if(nt){nt.classList.toggle('open');return;}   // 同畫面：說明預設收成 2 行，點開
   var mi=e.target.closest('li[data-m]');if(mi&&D){jump(D.t.indexOf(mi.getAttribute('data-m')));return;}
   var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');ls('rp_tab',tab);renderTabs();renderPane();return;}
