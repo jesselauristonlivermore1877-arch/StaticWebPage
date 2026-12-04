@@ -234,6 +234,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           BLS_KEY: ${{ secrets.BLS_KEY }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}   # 12-04（E93）：公布那分鐘派「重大數據自產報告」用
         run: |
           set -o pipefail
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
@@ -253,6 +254,8 @@ jobs:
           wrangler deploy 2>&1 | tee deploy.log
           # 10-18（D4）：BLS 免費 key（Evans 註冊後放 StaticWebPage secret BLS_KEY）；沒有就用 BLS v1 無 key（每天 25 次）
           if [ -n "$BLS_KEY" ]; then echo "$BLS_KEY" | wrangler secret put BLS_KEY >/dev/null && echo "✓ BLS_KEY 已設"; else echo "（沒有 BLS_KEY：用 BLS v1 無 key）"; fi
+          # 12-04（E93，雲端新44）：GitHub fine-grained PAT（只給 StaticWebPage、Contents 讀寫），Worker 抓到新一期就打 repository_dispatch
+          if [ -n "$GH_DISPATCH_TOKEN" ]; then echo "$GH_DISPATCH_TOKEN" | wrangler secret put GH_DISPATCH_TOKEN >/dev/null && echo "✓ GH_DISPATCH_TOKEN 已設"; else echo "（沒有 GH_DISPATCH_TOKEN：自產報告只靠 Actions 備援班次）"; fi
           W=$(grep -o 'https://[a-z0-9.-]*workers.dev' deploy.log | head -1)
           echo "▶ Worker 網址（填進 template.html 的 NL_WORKER）：$W"
           echo "W=$W" >> "$GITHUB_ENV"

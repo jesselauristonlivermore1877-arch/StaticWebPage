@@ -1,0 +1,99 @@
+# macro_report.yml ─ 重大數據自產報告（E93，雲端新44 12-04；【新】總指揮派工，Evans 12-04 深夜：「E92 93可以」
+#   「3~5分鐘都可以其實15分鐘內有做出來也沒差如果你要做詳細就15分鐘內 不然3-5分鐘大家還知道當下在反映哪邊 15鐘內大概就是廝殺完定調了」）
+#   主觸發：Worker（gea-live）公布那分鐘抓到新一期 → repository_dispatch「macro_release」（client_payload.kind）→ 先出快報、再出詳細版。
+#   備援：GitHub 排程（常延遲；美東 08:30＝台北 21:30 冬令／20:30 夏令）→ tools/macro_report.py --gate 看公布日曆（docs/data/releases.json）
+#         與已出的報告，該做的才做；沒有公布的日子約 15 秒結束（不裝套件、不 commit）。
+#   程式：CustomerServiceANDSales tools/macro_report.py（只用 Python 標準庫）。數字全部取自官方（BLS／BEA；FRED 轉載退路），第二來源核對通過才出檔。
+#   產出：docs/data/macro_report/<kind>_<期別>.json、index.json（網頁浮層讀）；data/macro_report/raw/（不對外，下個月算前值修正）。
+#   secrets：BLS_KEY（已有）、BEA_KEY（Evans 自己申請 BEA UserID 後存；沒有就跳過 PCE／GDP）、CODE_REPO_TOKEN（已有）。
+name: 重大數據自產報告
+
+on:
+  repository_dispatch:
+    types: [macro_release]
+  schedule:
+    - cron: "33,38,45,55 12,13 * * 1-5"     # 公布後幾分鐘（12 點＝夏令、13 點＝冬令；閘門自己判斷美東 08:30 以後）
+    - cron: "25 14,15,17,21 * * 1-5"        # 補核 FRED、補漏
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "empsit／cpi／ppi／pce／gdp（可多個、空白分隔）；空白＝看閘門"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: macro-report
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BLS_KEY: ${{ secrets.BLS_KEY }}
+      BEA_KEY: ${{ secrets.BEA_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+      - name: 決定要做哪幾個
+        working-directory: CustomerServiceANDSales
+        env:
+          RAW_KIND: ${{ github.event.client_payload.kind }} ${{ inputs.kind }}
+        run: |
+          # 12-05【新】：kind 只收白名單字（防外部 payload 夾帶指令）
+          k=$(echo "$RAW_KIND" | tr -cs 'a-z' ' ' | tr ' ' '\n' | grep -xE 'empsit|cpi|ppi|pce|gdp' | tr '\n' ' ' | sed 's/ *$//')
+          src="Worker 派工／手動"
+          # 12-05（Evans 已存 BEA_KEY）：金鑰只印末 4 碼與長度，不印完整值
+          for v in BLS_KEY BEA_KEY; do x="${!v}"; if [ -n "$x" ]; then echo "$v 末 4 碼 ${x: -4}、長度 ${#x}"; else echo "$v 沒設"; fi; done
+          if [ -z "$k" ]; then k=$(python3 tools/macro_report.py --site ../StaticWebPage --gate); src="閘門（排程備援）"; fi
+          echo "台北 $(TZ=Asia/Taipei date '+%F %H:%M')　美東 $(TZ=America/New_York date '+%F %H:%M')　來源：$src　要做：[${k}]"
+          echo "MR_KINDS=$k" >> "$GITHUB_ENV"
+          cat > /tmp/push.sh <<'SH'
+          cd "$GITHUB_WORKSPACE/StaticWebPage"
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/macro_report data/macro_report 2>/dev/null || true
+          if git diff --staged --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -qm "data: 重大數據自產報告 $1 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3 4; do
+            if git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; then echo "✓ 已推上"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((2 ** i))
+          done
+          exit 1
+          SH
+      - name: 快報（核心數字＋前值修正＋第二來源核對）
+        if: env.MR_KINDS != ''
+        working-directory: CustomerServiceANDSales
+        run: |
+          fail=0
+          for k in $MR_KINDS; do
+            for i in 1 2 3 4 5; do                       # 官方或第二來源還沒到（結束碼 3）→ 每分鐘再試，最多 5 次
+              rc=0; python3 tools/macro_report.py --site ../StaticWebPage --kind "$k" --stage flash || rc=$?
+              if [ $rc -ne 3 ] || [ "${{ github.event_name }}" = "schedule" ]; then break; fi
+              sleep 60
+            done
+            if [ $rc -eq 1 ]; then fail=1; fi
+          done
+          bash /tmp/push.sh "快報 $MR_KINDS"
+          if [ $fail = 1 ]; then echo "::error::有一項核對沒過（不出檔），看上面核對表"; fi
+      - name: 詳細版（行業、家戶、時薪、工時、細項全套；等 FRED 最多 8 分鐘）
+        if: env.MR_KINDS != ''
+        working-directory: CustomerServiceANDSales
+        run: |
+          fail=0
+          for k in $MR_KINDS; do
+            rc=0; python3 tools/macro_report.py --site ../StaticWebPage --kind "$k" --stage full --fred-wait 480 || rc=$?
+            if [ $rc -eq 1 ]; then fail=1; fi
+          done
+          bash /tmp/push.sh "詳細版 $MR_KINDS"
+          exit $fail
