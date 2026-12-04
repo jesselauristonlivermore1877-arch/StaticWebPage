@@ -1,0 +1,141 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨日事件鏈</title>
+<style>
+/* 預覽：根因追蹤「跨日事件鏈」（雲端新45 12-04，E94）。資料＝同資料夾 chain_*.json，由 CustomerServiceANDSales research/rc_chain/build_chain.py 產生。前綴 rch- */
+:root{--bg:#EDE7DA;--card:#fff;--ink:#1B2A4A;--ink2:#5d5a50;--line:#DDD4BF;--acc:#B8862B;--up:#C8361E;--dn:#1F7A4D;
+  --g1:#1F5FA8;--g1b:#E3EEFA;--g2:#8A6A2B;--g2b:#F6EBD3;--g3:#7A4A9C;--g3b:#F0E6F7;--bad:#9A2E1F;--badb:#FBE6E2;--mute:#6b6b6b;--muteb:#ECECEC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--card:#1f2228;--ink:#ecebe7;--ink2:#a9a69e;--line:#363a42;--acc:#d6a54a;--up:#ff6b57;--dn:#4cc38a;
+  --g1:#8cbcf5;--g1b:#1d2d42;--g2:#e0bf7a;--g2b:#3a3020;--g3:#cfa6ee;--g3b:#33263f;--bad:#ff9d8f;--badb:#43231f;--mute:#b5b5b5;--muteb:#2c2f35}}
+:root[data-theme="dark"]{--bg:#15171b;--card:#1f2228;--ink:#ecebe7;--ink2:#a9a69e;--line:#363a42;--acc:#d6a54a;--up:#ff6b57;--dn:#4cc38a;
+  --g1:#8cbcf5;--g1b:#1d2d42;--g2:#e0bf7a;--g2b:#3a3020;--g3:#cfa6ee;--g3b:#33263f;--bad:#ff9d8f;--badb:#43231f;--mute:#b5b5b5;--muteb:#2c2f35}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+.rch-wrap{max-width:1000px;margin:0 auto;padding:16px 16px 60px}
+.rch-hd{background:linear-gradient(135deg,#1B2A4A 0%,#26406e 70%,#B8862B 140%);color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.rch-hd small{display:inline-block;background:#F3E3C0;color:#1B2A4A;font-weight:900;border-radius:6px;padding:1px 10px;font-size:13px}
+.rch-hd h1{font-size:21px;line-height:1.4;margin:8px 0 4px}
+.rch-hd p{margin:0;font-size:13px;opacity:.92}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px;min-width:0}
+h2{font-size:17px;margin:0 0 8px;border-left:4px solid var(--acc);padding-left:8px}
+h2 small{font-size:12px;color:var(--ink2);font-weight:400;margin-left:6px}
+.rch-g{display:inline-block;font-size:12px;font-weight:900;border-radius:5px;padding:0 6px;margin-right:6px;white-space:nowrap;vertical-align:1px}
+.g-off{color:var(--dn);background:#E2F3EA}.g-a{color:var(--g1);background:var(--g1b)}.g-ah{color:var(--g2);background:var(--g2b)}
+.g-x{color:var(--mute);background:var(--muteb)}.g-r{color:var(--bad);background:var(--badb)}.g-k{color:var(--g3);background:var(--g3b)}
+.rch-read ol{margin:0;padding-left:20px}.rch-read li{margin:4px 0}
+.rch-node{position:relative;border-left:3px solid var(--line);margin-left:8px;padding:4px 0 10px 16px}
+.rch-node:before{content:"";position:absolute;left:-8px;top:10px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--acc)}
+.rch-node.k-傳聞:before{border-color:var(--bad)}.rch-node.k-並行因素:before{border-color:var(--g3)}.rch-node.k-背景:before{border-color:var(--line)}
+.rch-time{font-size:13px;color:var(--ink2);font-weight:700}
+.rch-lab{font-size:15px;font-weight:800;margin:2px 0}
+.rch-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.rch-chip{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.rch-src{font-size:12.5px;color:var(--ink2);margin:2px 0;overflow-wrap:anywhere}.rch-src a{color:var(--acc)}
+details{font-size:12.5px;color:var(--ink2);margin-top:2px}summary{cursor:pointer}
+.rch-off{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0;font-size:13px;background:linear-gradient(90deg,#E2F3EA22,transparent)}
+.rch-note{font-size:12.5px;color:var(--g3);margin-top:2px}
+.rch-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;font-size:13px;width:100%;min-width:max-content}
+th,td{padding:3px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--ink2);font-weight:700}th:first-child,td:first-child{text-align:left}
+.rch-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rch-gap li,.rch-spec li{margin:3px 0}.rch-gap ul,.rch-spec ul{margin:2px 0 6px;padding-left:18px;font-size:14px}
+code{font-size:12px;background:var(--muteb);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.rch-foot{font-size:12px;color:var(--ink2);text-align:center;margin-top:10px}
+@media (max-width:700px){.rch-two{grid-template-columns:1fr}.rch-hd h1{font-size:18px}}
+</style></head><body><div class="rch-wrap">
+<div class="rch-hd"><small>預覽・未上線</small><h1 id="rch-title">跨日事件鏈</h1>
+<p id="rch-meta">載入中…</p></div>
+
+<section class="rch-read"><h2>這條鏈怎麼讀<small>只陳述事件與市場反應；每句附節點編號，數字都來自本頁資料</small></h2><ol id="rch-read"></ol></section>
+
+<section><h2>價格先動<small>先找價格在哪一分鐘動，再對最近的消息；跌幅不倒過來算給剛好同時段的節點</small></h2>
+<div class="rch-x"><table id="rch-jump"></table></div>
+<div class="rch-src">偵測規則：5 分鐘內漲跌 ≥ 1.5%，或休市跳空 ≥ 1.5%。「附近的節點」＝價格動之前 15 小時內、之後 15 分鐘內出現的節點（Google News 列表時間有幾分鐘誤差）。</div></section>
+
+<section><h2>事件鏈<small>依時間排序；等級由程式判，不信任何一家自己的說法</small></h2><div id="rch-nodes"></div></section>
+
+<section><h2>收盤對照<small>美股＝Yahoo 1 分K 正規時段最後一筆；台指期＝期交所官方日行情（近月）</small></h2>
+<div class="rch-two"><div class="rch-x"><table id="rch-us"></table></div><div class="rch-x"><table id="rch-tx"></table></div></div>
+<div class="rch-src">期交所「盤後」列＝前一日 15:00～當日 05:00 的夜盤（12-04 盤後＝12-03 晚上，含聽證時段）。</div></section>
+
+<section class="rch-gap"><h2>我們現在做不做得到？<small>E94 第 1 題，證據＝12-01～12-04 實際產出</small></h2>
+<p><b>做得到一半。</b>同一件事跨天（rc_thread）已經有；<b>同一主體的不同事件串成一條鏈</b>還沒有。差在五處：</p>
+<ul>
+<li><b>只會併「同一件事」</b>：<code>rc_thread.same()</code> 用關鍵字 Jaccard／主體名＋共同關鍵字 ≥ 2 併同一件事。10-Q 延後、出貨停擺、川普表態跟聽證的關鍵字幾乎不重疊，接不進同一條。threads.json 目前兩條：<code>t20261116_黃仁勳</code>（11-16～12-04 共 10 天）、<code>t20261118_輝達</code>（只有 11-18、11-26）。</li>
+<li><b>每日根因只看當天第一名</b>：12-02 頭條「費城半導體指數大漲4.71%」、12-03「外資與機構法人在亞股全面回補買超」，出貨停擺（12-02～12-03 已有 Rti、Yahoo股市、TechNews、digitimes）沒進候選；12-04 盤前班只有「黃仁勳出席美國國會公開聽證會面臨質詢」。</li>
+<li><b>傳聞整個看不到</b>：<code>root_cause.is_ugc</code> 把鉅亨號、PTT、部落格直接排除（為了不讓傳聞變成根因，這是對的），但結果是 Evans 看到的「立即暫停全球所有伺服器出貨」在我們這邊完全沒出現；應該「顯示但標傳聞、附權威版本對照」，而不是消失。</li>
+<li><b>沒有分鐘級價格對齊</b>：<code>rc_thread.quant_test()</code> 只用台股日資料判「大跌是不是這件事驅動」；看不出 12-04 輝達盤前 17:00 已跳空 −3.46%（10-Q 傳聞之前）、21:53 才是 10-Q 那一刀。</li>
+<li><b>沒有官方申報查核</b>：10-Q 延後這種事可以直接查 SEC EDGAR；現行流程只核對媒體頁。</li>
+<li>小問題：12-04 盤前班候選帶的 thread id 是 <code>t20261113_黃仁勳</code>，threads.json 現在是 <code>t20261116_黃仁勳</code>（重建後起點日變了，id 跟著變），正式版要改成穩定 id。</li>
+</ul></section>
+
+<section class="rch-spec"><h2>併進根因模組的規格（提案，Evans 點頭才做）</h2>
+<ul>
+<li><b>資料</b>：<code>docs/data/root_cause/chains.json</code>：<code>{key, subject[], born, last, nodes[{id, t_ref, t_ref_from, label, kind(事件／表態／傳聞／並行因素／背景), grade, verified[], rumor[], official{}, react{商品:{t0,p0,d30,d60}}}], jumps{商品:[]}, us_daily, taifex_tx}</code>。設定只寫查詢字與標題篩選，不寫結論（同 rc_dossier）。</li>
+<li><b>何時長出一條鏈</b>：rc_thread 的持續事件（主體名）＋當天出現「主體名＋新動詞類別」（申報／出貨／表態／調查／聽證…）且有權威報導 → 新節點掛到該主體的鏈；連續 5 個交易日沒有新節點就收合。</li>
+<li><b>何時更新</b>：跟根因同班（07:30 盤前、盤後完整班）；另加美股盤中一班（台灣 23:30）——今天這種 22:00 前後的消息，盤前班要隔天才看得到。</li>
+<li><b>分級顯示</b>：官方證實（綠）＞權威媒體（藍）＞權威媒體轉述（棕，標題有「傳／據報導／on report」過半）＞名單外媒體（灰）＞傳聞（紅，只有社群）。傳聞照樣列，但一定並排「權威能證實的範圍」。</li>
+<li><b>價格對齊</b>：NVDA（含盤前盤後）、NQ、費半 1 分K；台指期日盤用本站 breadth.csv，夜盤先用期交所日行情（分鐘夜盤要 W 的 TXF_SJ 鏡像，雲端讀不到，待定奪）。一律先列「價格先動」，節點只顯示 +30／+60 分，不寫「因為」。</li>
+<li><b>官方查核外掛</b>：<code>sec_10q</code>（EDGAR submissions：季末、40 天期限、10-Q／NT 10-Q 是否已送、歷年同日比例）；之後可加 8-K、Form 4、白宮逐字稿。</li>
+</ul></section>
+
+<div class="rch-foot" id="rch-foot"></div>
+</div>
+<script>
+(function(){
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var G={'官方證實':'g-off','權威媒體':'g-a','權威媒體轉述':'g-ah','名單外媒體':'g-x','傳聞':'g-r','查無':'g-x'};
+var pc=function(v){if(v==null)return'—';return '<span class="'+(v>0?'up':(v<0?'dn':''))+'">'+(v>0?'+':'')+v.toFixed(2)+'%</span>';};
+var tm=function(s){return s?s.slice(5):'';};
+function T(s){return new Date(s.replace(' ','T')+':00+08:00');}
+fetch('chain_nvda_20261204.json').then(function(r){return r.json();}).then(function(j){
+  document.getElementById('rch-title').textContent=j.title;
+  document.getElementById('rch-meta').textContent='建檔 '+j.built+'（台灣時間）｜主體：'+j.subject.join('、')+'｜'+j.nodes.length+' 個節點｜'+j.disclaimer;
+  var N={};j.nodes.forEach(function(n){N[n.id]=n;});
+  var o=j.official.sec_10q||{};
+  var ud=function(s,d){var r=(j.us_daily[s]||[]).filter(function(x){return x.date==d;})[0];return r||{};};
+  var tx=function(d,s){return (j.taifex_tx||[]).filter(function(x){return x.date==d&&x.session==s;})[0]||{};};
+  var jp=function(s,t){return (j.jumps[s]||[]).filter(function(x){return x.t==t;})[0]||{};};
+  var sox3=ud('^SOX','2026-12-03'),nv3=ud('NVDA','2026-12-03'),nv4=ud('NVDA','2026-12-04'),sox4=ud('^SOX','2026-12-04'),nq4=ud('NQ=F','2026-12-04');
+  var n4=tx('2026-12-04','盤後'),d4=tx('2026-12-04','一般');
+  var g17=jp('NVDA','12-04 17:00'),g2153=jp('NVDA','12-04 21:53');
+  var R=[
+   '【背景】11-26 起權威媒體轉述金融時報：輝達暫停對東南亞四國出貨伺服器（N0）；12-03 白天再有「出口管制新規下出貨合規重審、供應鏈出貨停擺」的權威報導（N1）。PTT／鉅亨號流傳的「立即暫停<b>全球所有</b>伺服器出貨」只見於社群與名單外媒體（N2），權威出處能證實的範圍是東南亞四國與合規重審，不是全球。',
+   '【聽證當晚】12-03 23:00 聽證開始（N3）；當晚費半 '+pc(sox3.pct)+'、輝達 '+pc(nv3.pct)+'；台指期夜盤（期交所 12-04 盤後時段）收 '+(n4.close||'')+'、'+(n4.chg>0?'+':'')+(n4.chg||'')+' 點。三立 12-04 06:39 標題「台指期夜盤也跌逾700點」與期交所官方行情不符，以官方為準。',
+   '【12-04 台股日盤】10:09 起權威媒體報導川普「支持有底線、很容易改變心意」（N4，紐時 04:48 原報導不在權威名單內），+60 分台指期 '+pc((N.N4.react['台指期日盤']||{}).d60)+'、NQ '+pc((N.N4.react['NQ=F']||{}).d60)+'；11:05 起權威媒體報導 OpenAI 營收低於內部目標、韓股盤中翻黑（N5）。兩則消息落在同一個小時，台指期整天一路走低、沒有單一急跌點，日盤收 '+(d4.close||'')+'（'+(d4.pct||'')+'）——<b>分不出哪一則是主因</b>，兩則都列。',
+   '【美股盤前】輝達 12-04 早上 08:59 盤後最後一筆 '+(g17.from||'')+' → 17:00 盤前開出 '+(g17.to||'')+'（'+pc(g17.pct)+'），這段跳空發生在 N4、N5 之後、10-Q 傳聞之前。',
+   '【10-Q】21:37 CNBC 報川普「聽證沒看到犯罪、要國會結束聽證」（N6）；21:53～21:58 輝達再跌 '+pc(g2153.pct)+'，比我們抓到的最早權威報導（22:11，N7）早，與 Semafor 記者在 X 的貼文時間相符與否<b>未驗證</b>（X 原文雲端打不開）。官方面：EDGAR 到最新一筆申報（'+esc(o.latest_filing)+'）<b>沒有 10-Q、也沒有 NT 10-Q</b>；本季季末 '+esc(o.quarter_end)+'、40 天期限 '+esc(o.due_40d)+'；近 12 份季報 '+esc(o.hist_same_day)+' 跟財報 8-K 同一天送，這次財報 8-K 是 '+esc((o.er_8k||{}).filed)+'。所以「到期限當天還沒送」是官方事實，「延後」與原因仍是轉述。',
+   '【美股開盤】費半開盤跳空 '+pc(jp('^SOX','12-04 22:30').pct)+'，建檔時費半 '+pc(sox4.pct)+'、輝達 '+pc(nv4.pct)+'、NQ '+pc(nq4.pct)+'（盤中、未收盤）。'
+  ];
+  document.getElementById('rch-read').innerHTML=R.map(function(x){return '<li>'+x+'</li>';}).join('');
+  // 價格先動 → 附近節點
+  var rows=['<tr><th>商品</th><th>開始</th><th>到</th><th>變化</th><th>附近的節點（之前 15 小時內／之後 15 分內）</th></tr>'];
+  Object.keys(j.jumps).forEach(function(s){(j.jumps[s]||[]).forEach(function(x){
+    var t=T('2026-'+x.t);var near=j.nodes.filter(function(n){if(!n.t_ref)return false;var d=(t-T(n.t_ref))/60000;return d>=-15&&d<=900;}).map(function(n){return n.id+' '+tm(n.t_ref);});
+    rows.push('<tr><td>'+esc(s)+'</td><td>'+esc(x.gap_from?('跳空：'+x.gap_from+' → '+x.t):x.t)+'</td><td>'+esc(x.t_end)+'</td><td>'+pc(x.pct)+'</td><td style="text-align:left">'+esc(near.join('、')||'—')+'</td></tr>');});});
+  document.getElementById('rch-jump').innerHTML=rows.join('');
+  // 節點
+  var ns=j.nodes.slice().sort(function(a,b){return (a.t_ref||'')<(b.t_ref||'')?-1:1;});
+  document.getElementById('rch-nodes').innerHTML=ns.map(function(n){
+    var ch=Object.keys(n.react||{}).map(function(s){var r=n.react[s];if(!r)return'';return '<span class="rch-chip">'+esc(s)+' '+esc(r.p0)+(r.d30!=null?' ｜+30分 '+pc(r.d30):'')+(r.d60!=null?' ｜+60分 '+pc(r.d60):'')+'</span>';}).join('');
+    var v=(n.verified||[]).map(function(e){return '<div class="rch-src">✓ '+esc(tm(e.pub))+' <a href="'+esc(e.u)+'" target="_blank" rel="noopener">'+esc(e.src)+'</a>（'+esc(e.auth)+(e.hedged?'・轉述語氣':'')+'）：'+esc(e.t)+' <span>〔'+esc(e.check)+'〕</span></div>';}).join('');
+    var ru=(n.rumor||[]).length?'<details><summary>社群與名單外（'+n.n['社群']+'＋'+n.n['名單外']+' 則，列前 '+n.rumor.length+'）</summary>'+n.rumor.map(function(e){return '<div>'+esc(tm(e.pub))+' '+esc(e.src)+'（'+esc(e.tier)+'）：'+esc(e.t)+'</div>';}).join('')+'</details>':'';
+    var off='';if(n.official){var o=n.official;off='<div class="rch-off"><span class="rch-g g-off">官方查核</span>'+esc(o.src)+'｜查核 '+esc(o.checked)+'：季末 '+esc(o.quarter_end)+'、40 天期限 '+esc(o.due_40d)+'；10-Q '+(o.q_filed?('已送 '+esc(o.q_filed)):'<b>未送</b>')+'；NT 10-Q（12b-25）'+(o.nt_filed?('已送 '+esc(o.nt_filed)):'<b>未送</b>')+'；近 12 季與財報 8-K 同日 '+esc(o.hist_same_day)+'。<a href="'+esc(o.u)+'" target="_blank" rel="noopener">EDGAR</a></div>';}
+    var rej=(n.rejected||[]).length?'<details><summary>核對沒過 '+n.rejected.length+' 則（不採用）</summary>'+n.rejected.map(function(e){return '<div>'+esc(e.src)+'：'+esc(e.t)+'（'+esc(e.why)+'）</div>';}).join('')+'</details>':'';
+    return '<div class="rch-node k-'+esc(n.kind)+'"><div class="rch-time">'+esc(n.id)+'｜'+esc(n.t_ref)+' <span style="font-weight:400">（'+esc(n.t_ref_from)+'）</span></div>'+
+      '<div class="rch-lab"><span class="rch-g '+(G[n.grade]||'g-x')+'">'+esc(n.grade)+'</span><span class="rch-g g-k">'+esc(n.kind)+'</span>'+esc(n.label)+'</div>'+
+      '<div class="rch-chips">'+ch+'</div>'+off+v+(n.note?'<div class="rch-note">註：'+esc(n.note)+'</div>':'')+ru+rej+'</div>';}).join('');
+  // 收盤
+  var ds=['2026-12-01','2026-12-02','2026-12-03','2026-12-04'];
+  var us=['<tr><th>美股日</th><th>輝達</th><th>費半</th><th>NQ 期貨</th></tr>'];
+  ds.forEach(function(d){us.push('<tr><td>'+d.slice(5)+(d=='2026-12-04'?'（盤中）':'')+'</td>'+['NVDA','^SOX','NQ=F'].map(function(s){var r=ud(s,d);return '<td>'+(r.last||'—')+' '+pc(r.pct)+'</td>';}).join('')+'</tr>');});
+  document.getElementById('rch-us').innerHTML=us.join('');
+  var t=['<tr><th>期交所日期</th><th>時段</th><th>開</th><th>收</th><th>漲跌</th></tr>'];
+  (j.taifex_tx||[]).filter(function(x){return x.date>='2026-12-01';}).forEach(function(x){t.push('<tr><td>'+x.date.slice(5)+'</td><td>'+esc(x.session)+'</td><td>'+x.open+'</td><td>'+x.close+'</td><td class="'+(x.chg>0?'up':'dn')+'">'+(x.chg>0?'+':'')+x.chg+'（'+esc(x.pct)+'）</td></tr>');});
+  document.getElementById('rch-tx').innerHTML=t.join('');
+  document.getElementById('rch-foot').textContent='整理自官方申報、期交所、公開媒體報導與本站資料；只陳述事件與市場反應，不構成投資建議。預覽頁，未接進正式網站。';
+}).catch(function(e){document.getElementById('rch-meta').textContent='資料載入失敗：'+e;});
+})();
+</script></body></html>
