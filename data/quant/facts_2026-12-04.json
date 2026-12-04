@@ -1,15 +1,15 @@
 {
  "date": "2026-12-04",
  "data_date": "2026-12-04",
- "made": "2026-12-04T14:01+08:00",
- "built_at": "2026-12-04T13:53:22+08:00",
- "run": "47276965913",
+ "made": "2026-12-04T14:23+08:00",
+ "built_at": "2026-12-04T14:16:46+08:00",
+ "run": "47278423543",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
   "web_data.market.taiex": "2026-12-03",
   "web_data.market.otc": "2026-12-04",
   "web_data.market.tsmc": "2026-12-04",
-  "web_data.breadth": "2026-12-03",
+  "web_data.breadth": "2026-12-04",
   "web_data.orders": "2026-12-04",
   "web_data.inst.summary": "2026-12-03",
   "web_data.market.margin_balance": "2026-12-03",
@@ -22,7 +22,6 @@
  },
  "skipped": {
   "web_data.market.taiex": "來源資料日 2026-12-03 ≠ 資料日 2026-12-04",
-  "web_data.breadth": "來源資料日 2026-12-03 ≠ 資料日 2026-12-04",
   "web_data.inst.summary": "來源資料日 2026-12-03 ≠ 資料日 2026-12-04",
   "web_data.market.margin_balance": "來源資料日 2026-12-03 ≠ 資料日 2026-12-04",
   "docs/data/rrg.json": "來源資料日 2026-12-03 ≠ 資料日 2026-12-04",
@@ -52,19 +51,55 @@
    "id": "tsmc_close",
    "sec": "大盤",
    "label": "台積電收盤",
-   "value": 2315.0,
+   "value": 2260.0,
    "unit": " 元",
-   "text": "2315.00 元",
+   "text": "2260.00 元",
    "src": "web_data.market.tsmc"
   },
   {
    "id": "tsmc_r1",
    "sec": "大盤",
    "label": "台積電漲跌幅",
-   "value": 0.0,
+   "value": -2.38,
    "unit": "%",
-   "text": "+0.00%",
+   "text": "-2.38%",
    "src": "web_data.market.tsmc"
+  },
+  {
+   "id": "br_tw_0",
+   "sec": "市場廣度",
+   "label": "上市上漲家數",
+   "value": 275,
+   "unit": " 家",
+   "text": "275 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tw_1",
+   "sec": "市場廣度",
+   "label": "上市下跌家數",
+   "value": 715,
+   "unit": " 家",
+   "text": "715 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tw_3",
+   "sec": "市場廣度",
+   "label": "上市漲停家數",
+   "value": 17,
+   "unit": " 家",
+   "text": "17 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tw_4",
+   "sec": "市場廣度",
+   "label": "上市跌停家數",
+   "value": 0,
+   "unit": " 家",
+   "text": "0 家",
+   "src": "web_data.breadth"
   },
   {
    "id": "ord_ratio_n",
@@ -96,55 +131,55 @@
   {
    "id": "sec_top1",
    "sec": "族群",
-   "label": "族群評分第 1 名：網通與衛星",
-   "value": 63.0,
+   "label": "族群評分第 1 名：航運",
+   "value": 53.9,
    "unit": " 分",
-   "text": "63.0 分",
+   "text": "53.9 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_top2",
    "sec": "族群",
    "label": "族群評分第 2 名：CCL與電子材料",
-   "value": 48.9,
+   "value": 41.8,
    "unit": " 分",
-   "text": "48.9 分",
+   "text": "41.8 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_top3",
    "sec": "族群",
-   "label": "族群評分第 3 名：載板與PCB",
-   "value": 47.6,
+   "label": "族群評分第 3 名：伺服器電源與儲能",
+   "value": 41.6,
    "unit": " 分",
-   "text": "47.6 分",
+   "text": "41.6 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_bot1",
    "sec": "族群",
-   "label": "族群評分倒數第 1 名：金融",
-   "value": 21.5,
+   "label": "族群評分倒數第 1 名：伺服器與品牌組裝",
+   "value": 11.4,
    "unit": " 分",
-   "text": "21.5 分",
+   "text": "11.4 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_bot2",
    "sec": "族群",
    "label": "族群評分倒數第 2 名：電源管理IC",
-   "value": 21.8,
+   "value": 14.8,
    "unit": " 分",
-   "text": "21.8 分",
+   "text": "14.8 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_bot3",
    "sec": "族群",
-   "label": "族群評分倒數第 3 名：伺服器與品牌組裝",
-   "value": 23.5,
+   "label": "族群評分倒數第 3 名：傳產石化",
+   "value": 15.1,
    "unit": " 分",
-   "text": "23.5 分",
+   "text": "15.1 分",
    "src": "web_data.screen.sector_score"
   },
   {
