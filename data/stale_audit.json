@@ -1,434 +1,211 @@
 {
- "asof": "2026-12-04 05:45",
- "first_stale": {
-  "data/registry/officials_src.json|名單查證": "2026-11-24",
-  "data/live_watch.json|盤中資金（會員站，盤中每小時檢查）": "2026-12-02",
-  "docs/data/pcf/00989A|主動 ETF 持股 00989A": "2026-12-04",
-  "docs/data/pcf/00996A|主動 ETF 持股 00996A": "2026-12-04",
-  "docs/data/pick_edm.json#aetf_f_00989A|EDM 主動式 ETF・00989A・摩根美國科技〔aetf_f_00989A〕": "2026-12-04",
-  "docs/data/pick_edm.json#aetf_f_00996A|EDM 主動式 ETF・00996A・兆豐台灣〔aetf_f_00996A〕": "2026-12-04",
-  "docs/data/pick_edm.json#aetf_h_00989A|EDM 主動式 ETF 依基金・00989A・摩根美國科技〔aetf_h_00989A〕": "2026-12-04"
- },
+ "asof": "2026-12-04 14:14",
+ "first_stale": {},
  "rows": [
   {
-   "name": "庫藏股（日K／事件研究）",
-   "path": "docs/data/buyback.json",
-   "date": "2026-12-03",
+   "name": "法說與報告擷取（簡報／法說清單）",
+   "path": "data/guidance.json",
+   "date": "2026-12-04",
    "freq": "td",
-   "allow": 0,
+   "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新） buyback.py",
-   "note": ""
+   "owner": "雲端 guidance.yml（法說與報告擷取，每天 10:00）",
+   "who": "雲端",
+   "note": "法說簡報原料；ir_slides 的上游",
+   "why": [],
+   "cid": "guidance"
   },
   {
-   "name": "庫藏股新公告（最新董事會決議日）",
-   "path": "docs/data/buyback.json",
+   "name": "法說會一覽（簡報場次）",
+   "path": "docs/data/ir/index.json",
+   "date": "2026-12-04",
+   "freq": "ev",
+   "allow": 5,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml（ir_hist／法說會一覽）",
+   "who": "雲端",
+   "note": "上游：MOPS 法說會一覽；AI 研究報告、產業動向、逐字稿的上游",
+   "why": [],
+   "cid": "ir_slides"
+  },
+  {
+   "name": "法說會個股頁",
+   "path": "docs/data/ir/[0-9]*.json",
+   "date": null,
+   "freq": "static",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "每家公司一檔，跟著一覽更新；日期看 ir_slides",
+   "why": [],
+   "cid": "ir_pages"
+  },
+  {
+   "name": "法說逐字稿",
+   "path": "docs/data/ir/tr/*_20??-??-??.json",
    "date": "2026-12-03",
    "freq": "ev",
    "allow": 5,
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新） buyback.py",
-   "note": "官方 t35sc09 彙總表；沒有新公告不會變"
+   "owner": "W 本機排程 gemini_watch／ir_transcribe_one",
+   "who": "W",
+   "note": "有官方錄音才有",
+   "why": [],
+   "cid": "ir_tr",
+   "up_info": [
+    {
+     "up": "ir_slides",
+     "first_newer": "2026-12-04",
+     "up_last": "2026-12-04",
+     "lag_td": 0
+    }
+   ]
   },
   {
-   "name": "主動 ETF 每日",
-   "path": "docs/data/aetf_daily.json",
+   "name": "AI 研究報告（公司產業報告）",
+   "path": "data/company_report/*.md",
    "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
+   "freq": "ev",
+   "allow": 5,
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
+   "owner": "W 本機排程 GEA 法說報告（ir_report_watch）→ 雲端 company_reports.yml 上架",
+   "who": "W",
+   "note": "規則：有官方逐字稿才產（11-09 C）→ 上游看逐字稿",
+   "why": [],
+   "cid": "company_report"
   },
   {
-   "name": "籌碼總覽",
-   "path": "docs/data/chips.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
-  },
-  {
-   "name": "逐日籌碼",
-   "path": "docs/data/chips_daily.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
-  },
-  {
-   "name": "大盤點數貢獻",
-   "path": "docs/data/contrib.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新） contrib.py",
-   "note": ""
-  },
-  {
-   "name": "處置股",
-   "path": "docs/data/disposal.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
-  },
-  {
-   "name": "選股 EDM 適配",
-   "path": "docs/data/edm_fit.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
-  },
-  {
-   "name": "選股 EDM 歷史",
-   "path": "docs/data/edm_hist",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
-  },
-  {
-   "name": "獲利流向",
-   "path": "docs/data/eps_flow.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新） eps_flow.py",
-   "note": ""
-  },
-  {
-   "name": "ETF 成本",
-   "path": "docs/data/etf_cost.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
-  },
-  {
-   "name": "ETF 資金流",
-   "path": "docs/data/etf_flow.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
-  },
-  {
-   "name": "總經",
-   "path": "docs/data/macro.json",
+   "name": "產業動向",
+   "path": "data/industry_notes/*.md",
    "date": "2026-12-04",
-   "freq": "td",
-   "allow": 0,
+   "freq": "ev",
+   "allow": 5,
    "lag_td": 0,
    "days": 0,
    "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
+   "owner": "W 本機排程 GEA 法說報告（ir_report_watch）／gemini_watch",
+   "who": "W",
+   "note": "上游：法說簡報",
+   "why": [],
+   "cid": "industry_notes"
   },
   {
-   "name": "股價營收比河流",
-   "path": "docs/data/ps_river.json",
+   "name": "產業動向（網站檔）",
+   "path": "docs/data/industry_notes.json",
+   "date": "2026-12-04",
+   "freq": "ev",
+   "allow": 5,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml industry_notes.py",
+   "who": "雲端",
+   "note": "W 推上 .md 後下一班帶上網站",
+   "why": [],
+   "cid": "industry_notes_web"
+  },
+  {
+   "name": "AI 研究報告（網站檔）",
+   "path": "docs/data/company_reports.json",
    "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
+   "freq": "ev",
+   "allow": 5,
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新） ps_river.py",
-   "note": ""
+   "owner": "雲端 company_reports.yml",
+   "who": "雲端",
+   "note": "W 推上 .md 後上架",
+   "why": [],
+   "cid": "company_report_web"
   },
   {
-   "name": "本益比河流",
-   "path": "docs/data/river.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
+   "name": "法說目標帳本",
+   "path": "docs/data/ir/targets.json",
+   "date": "2026-11-30",
+   "freq": "ev",
+   "allow": 15,
+   "lag_td": 3,
+   "days": 4,
    "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新） river.py",
-   "note": ""
+   "owner": "雲端 daily.yml ir_targets.py（原料：W 逐字稿）",
+   "who": "雲端",
+   "note": "只有原話含數字目標的逐字稿才進帳本；at 每天動、內容日期看條目法說日",
+   "why": [],
+   "cid": "ir_targets",
+   "at": "2026-12-04",
+   "up_info": [
+    {
+     "up": "ir_tr",
+     "first_newer": "2026-12-02",
+     "up_last": "2026-12-03",
+     "lag_td": 2
+    }
+   ]
   },
   {
-   "name": "RRG 輪動",
-   "path": "docs/data/rrg.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
-  },
-  {
-   "name": "產業本益比分位",
-   "path": "docs/data/sector_pe.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新） sector_pe.py",
-   "note": ""
-  },
-  {
-   "name": "個股日K",
-   "path": "docs/data/stock_bars.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
-  },
-  {
-   "name": "個股融資維持率排行",
-   "path": "docs/data/stock_keep_rank.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新） tools/stock_keep_rank.py",
-   "note": ""
-  },
-  {
-   "name": "集保股權分散",
-   "path": "docs/data/tdcc.json",
+   "name": "法說重磅",
+   "path": "docs/data/ir_alert.json",
    "date": "2026-11-27",
-   "freq": "wk",
+   "freq": "evx",
    "allow": 0,
    "lag_td": 4,
    "days": 7,
    "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新） tdcc.py",
-   "note": "集保每週五更新"
+   "owner": "雲端 news_live.yml ir_alert.py",
+   "who": "雲端",
+   "note": "有重磅才出",
+   "why": [],
+   "cid": "ir_alert"
   },
   {
-   "name": "資金軌跡",
-   "path": "docs/data/trail.json",
+   "name": "法說後股價反應",
+   "path": "docs/data/ir_react.json",
    "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
+   "freq": "ev",
+   "allow": 5,
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
+   "owner": "雲端 backfill_is.yml ir_hist.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "ir_react",
+   "up_info": [
+    {
+     "up": "ir_slides",
+     "first_newer": "2026-12-04",
+     "up_last": "2026-12-04",
+     "lag_td": 0
+    }
+   ]
   },
   {
-   "name": "資金軌跡（流向）",
-   "path": "docs/data/trail_flow.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
-  },
-  {
-   "name": "族群題材",
-   "path": "docs/data/topic_industry.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
-  },
-  {
-   "name": "估值拆解",
-   "path": "docs/data/val_decomp.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
-  },
-  {
-   "name": "權證",
-   "path": "docs/data/warrant.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新） warrant.py",
-   "note": ""
-  },
-  {
-   "name": "權證資金流",
-   "path": "docs/data/warrant_flow.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "W 本機 tools/warrant_flow.py（盤後）",
-   "note": ""
-  },
-  {
-   "name": "財報公告",
-   "path": "docs/data/releases.json",
+   "name": "名單查證",
+   "path": "data/registry/officials_src.json",
    "date": "2026-12-04",
-   "freq": "td",
+   "freq": "wk",
    "allow": 0,
    "lag_td": 0,
    "days": 0,
    "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": ""
-  },
-  {
-   "name": "國安基金／限空令歷史",
-   "path": "docs/data/nsf_history.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新） tools/nsf_history.py",
-   "note": ""
-  },
-  {
-   "name": "即時信息流",
-   "path": "docs/data/news_live.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 news_live.yml",
-   "note": ""
-  },
-  {
-   "name": "國際指數",
-   "path": "docs/data/world_idx.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 macro.yml（世界趨勢）＋daily.yml world_idx.py",
-   "note": ""
-  },
-  {
-   "name": "盤勢緊急通知",
-   "path": "docs/data/market_alert.json",
-   "date": "2026-12-04",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 0,
-   "stale": false,
-   "owner": "W 本機排程 market_alert",
-   "note": ""
-  },
-  {
-   "name": "正式站巡檢",
-   "path": "docs/data/site_smoke.json",
-   "date": "2026-12-04",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 0,
-   "stale": false,
-   "owner": "雲端 site_smoke.yml",
-   "note": ""
-  },
-  {
-   "name": "13F 機構持股",
-   "path": "docs/data/f13.json",
-   "date": "2026-11-30",
-   "freq": "q",
-   "allow": 0,
-   "lag_td": 3,
-   "days": 4,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新） thirteenf.py",
-   "note": "季報；asof 是建置日"
-  },
-  {
-   "name": "AI 自由現金流（GEA AI FCF）",
-   "path": "docs/data/fcf_ai.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "W 本機排程 fcf_ai.bat",
-   "note": ""
-  },
-  {
-   "name": "意見領袖",
-   "path": "docs/data/kol.json",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 kol.yml",
-   "note": ""
+   "owner": "W 本機排程 GEA 名單查證（registry_check，週日 09:00）",
+   "who": "W",
+   "note": "",
+   "why": [],
+   "cid": "registry"
   },
   {
    "name": "現任官員名單（查核日）",
@@ -439,92 +216,41 @@
    "lag_td": 0,
    "days": 0,
    "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新）",
-   "note": "每週重查"
-  },
-  {
-   "name": "根因追蹤",
-   "path": "docs/data/root_cause",
-   "date": "2026-12-03",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "雲端 root_cause.yml＋W 07:25 盤前班",
-   "note": ""
-  },
-  {
-   "name": "法說逐字稿",
-   "path": "docs/data/ir/tr",
-   "date": "2026-12-03",
-   "freq": "ev",
-   "allow": 5,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "W 本機排程 ir_transcribe_one",
-   "note": "有法說才有"
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "每週重查",
+   "why": [],
+   "cid": "officials"
   },
   {
    "name": "新聞分類",
    "path": "data/macro_tags.json",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 macro_tags_daily",
-   "note": ""
-  },
-  {
-   "name": "名單查證",
-   "path": "data/registry/officials_src.json",
-   "date": "2026-11-15",
-   "freq": "wk",
-   "allow": 0,
-   "lag_td": 14,
-   "days": 19,
-   "stale": true,
-   "owner": "W 本機排程 registry",
-   "note": ""
-  },
-  {
-   "name": "AI 研究報告（公司產業報告）",
-   "path": "data/company_report",
-   "date": "2026-11-30",
-   "freq": "ev",
-   "allow": 5,
-   "lag_td": 3,
-   "days": 4,
-   "stale": false,
-   "owner": "W 本機排程 ir_report_watch",
-   "note": ""
-  },
-  {
-   "name": "產業動向",
-   "path": "data/industry_notes",
-   "date": "2026-12-03",
-   "freq": "ev",
-   "allow": 5,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
-   "owner": "W 本機排程 ir_report_watch",
-   "note": ""
+   "who": "W",
+   "note": "",
+   "why": [],
+   "cid": "macro_tags"
   },
   {
    "name": "世界趨勢日報",
    "path": "data/daily/gemini_daily_*.md",
-   "date": "2026-12-02",
+   "date": "2026-12-04",
    "freq": "off",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 daily_news",
-   "note": "11-15 總指揮裁示日報停掉（text_health 不再催）"
+   "who": "W",
+   "note": "11-15 總指揮裁示日報停掉",
+   "why": [],
+   "cid": "daily_news"
   },
   {
    "name": "量化統計日報",
@@ -536,7 +262,526 @@
    "days": 24,
    "stale": false,
    "owner": "W 本機排程 quant_daily",
-   "note": "11-15 裁示停掉"
+   "who": "W",
+   "note": "11-15 裁示停掉",
+   "why": [],
+   "cid": "quant_daily"
+  },
+  {
+   "name": "意見領袖",
+   "path": "docs/data/kol.json",
+   "date": "2026-12-02",
+   "freq": "td",
+   "allow": 2,
+   "lag_td": 1,
+   "days": 2,
+   "stale": false,
+   "owner": "雲端 kol.yml",
+   "who": "雲端",
+   "note": "內容日期＝最新一集；週末無新集",
+   "why": [],
+   "cid": "kol",
+   "at": "2026-12-04"
+  },
+  {
+   "name": "即時信息流",
+   "path": "docs/data/news_live.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 news_live.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "news_live"
+  },
+  {
+   "name": "新聞熱度",
+   "path": "docs/data/news_heat.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml news_heat.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "news_heat"
+  },
+  {
+   "name": "總經",
+   "path": "docs/data/macro.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml／macro.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "macro"
+  },
+  {
+   "name": "總經 M36（事件／指標）",
+   "path": "docs/data/m36_macro.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 macro.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "m36_macro"
+  },
+  {
+   "name": "經濟數據公布",
+   "path": "docs/data/releases.json",
+   "date": "2026-11-25",
+   "freq": "ev",
+   "allow": 25,
+   "lag_td": 6,
+   "days": 9,
+   "stale": false,
+   "owner": "雲端 macro.yml macro_flow.py",
+   "who": "雲端",
+   "note": "月資料",
+   "why": [],
+   "cid": "releases"
+  },
+  {
+   "name": "全球利率匯率",
+   "path": "docs/data/world.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 2,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml world_data.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "world",
+   "at": "2026-12-04"
+  },
+  {
+   "name": "國際指數",
+   "path": "docs/data/world_idx.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 macro.yml＋daily.yml world_idx.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "world_idx"
+  },
+  {
+   "name": "風險警示",
+   "path": "docs/data/risk_alert.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml risk_alert.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "risk_alert"
+  },
+  {
+   "name": "盤勢緊急通知",
+   "path": "docs/data/market_alert.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "W 本機排程 market_alert",
+   "who": "W",
+   "note": "",
+   "why": [],
+   "cid": "market_alert"
+  },
+  {
+   "name": "根因追蹤",
+   "path": "docs/data/root_cause/20*.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 root_cause.yml＋W 07:25 盤前班",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "root_cause"
+  },
+  {
+   "name": "根因追蹤（主線）",
+   "path": "docs/data/root_cause/threads.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 rc_live.yml rc_thread.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "rc_threads"
+  },
+  {
+   "name": "根因專題",
+   "path": "docs/data/rc_topic/index.json",
+   "date": "2026-11-15",
+   "freq": "evx",
+   "allow": 0,
+   "lag_td": 14,
+   "days": 19,
+   "stale": false,
+   "owner": "雲端 root_cause_deep.yml",
+   "who": "雲端",
+   "note": "專題有才出",
+   "why": [],
+   "cid": "rc_topic"
+  },
+  {
+   "name": "行事曆",
+   "path": "docs/data/calendar.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml corp_events.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "calendar"
+  },
+  {
+   "name": "公司基本資料",
+   "path": "docs/data/company.json",
+   "date": null,
+   "freq": "static",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "雲端 daily.yml／backfill_extra.yml",
+   "who": "雲端",
+   "note": "基本資料不常變",
+   "why": [],
+   "cid": "company"
+  },
+  {
+   "name": "代號名稱表",
+   "path": "docs/data/names.json",
+   "date": null,
+   "freq": "static",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "雲端 daily.yml build_web.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "names"
+  },
+  {
+   "name": "個股查詢索引",
+   "path": "docs/data/lookup/*",
+   "date": null,
+   "freq": "static",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "雲端 daily.yml stock_lookup.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "lookup"
+  },
+  {
+   "name": "分析師共識",
+   "path": "docs/data/analyst.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml／backfill_extra.yml broker.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "analyst"
+  },
+  {
+   "name": "券商報告與目標價整理",
+   "path": "docs/data/broker.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 2,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml broker.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "broker"
+  },
+  {
+   "name": "注意股",
+   "path": "docs/data/attention.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml attention.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "attention"
+  },
+  {
+   "name": "籌資動態",
+   "path": "docs/data/capital.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml capital.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "capital"
+  },
+  {
+   "name": "可轉債事件",
+   "path": "docs/data/capital.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml capital.py",
+   "who": "雲端",
+   "note": "可轉債資料晚一天",
+   "why": [],
+   "cid": "cb"
+  },
+  {
+   "name": "內部人申報",
+   "path": "docs/data/insider.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml／backfill_insider.yml insider.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "insider"
+  },
+  {
+   "name": "內部人最新申報",
+   "path": "docs/data/insider_new.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml insider.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "insider_new"
+  },
+  {
+   "name": "內部人每人月異動",
+   "path": "docs/data/insider_mp.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml insider.py",
+   "who": "雲端",
+   "note": "只有建置日，靠內容指紋（月資料，25 交易日沒變才判停）",
+   "why": [],
+   "cid": "insider_mp",
+   "fp_since": "2026-12-04"
+  },
+  {
+   "name": "內部人持股增減排行",
+   "path": "docs/data/insider_rank.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml insider.py",
+   "who": "雲端",
+   "note": "只有建置日，靠內容指紋",
+   "why": [],
+   "cid": "insider_rank",
+   "fp_since": "2026-12-04"
+  },
+  {
+   "name": "季報損益",
+   "path": "docs/data/is_q.json",
+   "date": "2026-11-16",
+   "freq": "q",
+   "allow": 0,
+   "lag_td": 13,
+   "days": 18,
+   "stale": false,
+   "owner": "雲端 backfill_is.yml is_hist.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "is_q"
+  },
+  {
+   "name": "重大訊息股價反應",
+   "path": "docs/data/mi_react.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml mi_react.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "mi_react"
+  },
+  {
+   "name": "AI 自由現金流（GEA AI FCF）",
+   "path": "docs/data/fcf_ai.json",
+   "date": "2026-10-30",
+   "freq": "q",
+   "allow": 0,
+   "lag_td": 24,
+   "days": 35,
+   "stale": false,
+   "owner": "W 本機排程 fcf_ai.bat",
+   "who": "W",
+   "note": "季報申報日",
+   "why": [],
+   "cid": "fcf_ai",
+   "at": "2026-12-04"
+  },
+  {
+   "name": "13F 機構持股",
+   "path": "docs/data/f13.json",
+   "date": "2026-11-30",
+   "freq": "q",
+   "allow": 0,
+   "lag_td": 3,
+   "days": 4,
+   "stale": false,
+   "owner": "雲端 daily.yml thirteenf.py",
+   "who": "雲端",
+   "note": "季報；asof 是建置日",
+   "why": [],
+   "cid": "f13"
+  },
+  {
+   "name": "EDM 13F 機構持股〔f13_edm 2026Q3〕",
+   "path": "docs/data/f13_edm/latest.json",
+   "date": "2026-11-14",
+   "freq": "q",
+   "allow": 0,
+   "lag_td": 14,
+   "days": 20,
+   "stale": false,
+   "owner": "雲端 daily.yml tools/f13_edm.py",
+   "who": "雲端",
+   "note": "資料日＝季底＋45 天（13F 申報期限）",
+   "why": [],
+   "edm": true,
+   "cid": "f13_edm"
+  },
+  {
+   "name": "庫藏股（日K／事件研究）",
+   "path": "docs/data/buyback.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml buyback.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "buyback"
+  },
+  {
+   "name": "庫藏股新公告（最新董事會決議日）",
+   "path": "docs/data/buyback.json",
+   "date": "2026-12-04",
+   "freq": "ev",
+   "allow": 5,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml buyback.py",
+   "who": "雲端",
+   "note": "官方 t35sc09 彙總表；沒有新公告不會變",
+   "why": [],
+   "cid": "buyback_new"
+  },
+  {
+   "name": "主動 ETF 每日",
+   "path": "docs/data/aetf_daily.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "aetf_daily"
   },
   {
    "name": "主動 ETF 持股 00400A",
@@ -548,7 +793,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00401A",
@@ -560,7 +808,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00402A",
@@ -572,7 +823,10 @@
    "days": 2,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日"
+   "who": "雲端",
+   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00403A",
@@ -584,7 +838,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00404A",
@@ -596,7 +853,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00405A",
@@ -608,7 +868,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00406A",
@@ -620,7 +883,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00407A",
@@ -632,7 +898,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00408A",
@@ -644,7 +913,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00411A",
@@ -656,7 +928,10 @@
    "days": 2,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日"
+   "who": "雲端",
+   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00412A",
@@ -668,7 +943,10 @@
    "days": 2,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日"
+   "who": "雲端",
+   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00415A",
@@ -680,7 +958,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00980A",
@@ -692,7 +973,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00981A",
@@ -704,7 +988,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00981D",
@@ -716,7 +1003,10 @@
    "days": 2,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日"
+   "who": "雲端",
+   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00982A",
@@ -728,7 +1018,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00983A",
@@ -740,7 +1033,10 @@
    "days": 2,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日"
+   "who": "雲端",
+   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00984A",
@@ -752,7 +1048,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00985A",
@@ -764,19 +1063,25 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00986A",
    "path": "docs/data/pcf/00986A",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00987A",
@@ -788,7 +1093,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00988A",
@@ -800,19 +1108,25 @@
    "days": 2,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日"
+   "who": "雲端",
+   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00989A",
    "path": "docs/data/pcf/00989A",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "freq": "td",
-   "allow": 0,
-   "lag_td": 1,
-   "days": 2,
-   "stale": true,
+   "allow": 2,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00990A",
@@ -824,7 +1138,10 @@
    "days": 2,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日"
+   "who": "雲端",
+   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00991A",
@@ -836,7 +1153,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00992A",
@@ -848,7 +1168,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00993A",
@@ -860,7 +1183,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00994A",
@@ -872,7 +1198,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00995A",
@@ -884,19 +1213,25 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00996A",
    "path": "docs/data/pcf/00996A",
    "date": "2026-12-02",
    "freq": "td",
-   "allow": 0,
+   "allow": 1,
    "lag_td": 1,
    "days": 2,
-   "stale": true,
+   "stale": false,
    "owner": "W 本機排程 tools/pcf_local.py（兆豐官網擋雲端 IP）",
-   "note": ""
+   "who": "W",
+   "note": "官網隔天才給前一交易日",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00997A",
@@ -908,7 +1243,10 @@
    "days": 2,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日"
+   "who": "雲端",
+   "note": "海外持股／美債：官網揭露本來就晚 2 個交易日",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 00999A",
@@ -920,7 +1258,10 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
   },
   {
    "name": "主動 ETF 持股 ETF27",
@@ -932,7 +1273,100 @@
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
-   "note": ""
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "pcf"
+  },
+  {
+   "name": "籌碼總覽",
+   "path": "docs/data/chips.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "chips"
+  },
+  {
+   "name": "逐日籌碼",
+   "path": "docs/data/chips_daily.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "chips_daily"
+  },
+  {
+   "name": "大盤點數貢獻",
+   "path": "docs/data/contrib.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml contrib.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "contrib"
+  },
+  {
+   "name": "處置股",
+   "path": "docs/data/disposal.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "disposal"
+  },
+  {
+   "name": "選股 EDM 適配",
+   "path": "docs/data/edm_fit.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "edm_fit"
+  },
+  {
+   "name": "選股 EDM 歷史",
+   "path": "docs/data/edm_hist/20*.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "edm_hist"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00400A・國泰動能高息〔aetf_c_00400A〕",
@@ -943,10 +1377,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00401A・摩根台灣鑫收益〔aetf_c_00401A〕",
@@ -957,10 +1394,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00403A・統一升級50〔aetf_c_00403A〕",
@@ -971,10 +1411,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00404A・聯博動能50〔aetf_c_00404A〕",
@@ -985,10 +1428,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00405A・富邦台灣龍耀〔aetf_c_00405A〕",
@@ -999,10 +1445,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00406A・中信台灣收益〔aetf_c_00406A〕",
@@ -1013,10 +1462,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00407A・凱基台灣〔aetf_c_00407A〕",
@@ -1027,10 +1479,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00408A・第一金優股息〔aetf_c_00408A〕",
@@ -1041,10 +1496,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00411A・統一前沿科技〔aetf_c_00411A〕",
@@ -1055,10 +1513,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00412A・安聯亞半導體〔aetf_c_00412A〕",
@@ -1069,10 +1530,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00415A・群益核心50〔aetf_c_00415A〕",
@@ -1083,10 +1547,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00980A・野村臺灣優選〔aetf_c_00980A〕",
@@ -1097,10 +1564,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00981A・統一台股增長〔aetf_c_00981A〕",
@@ -1111,10 +1581,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00982A・群益台灣強棒〔aetf_c_00982A〕",
@@ -1125,10 +1598,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00984A・安聯台灣高息〔aetf_c_00984A〕",
@@ -1139,10 +1615,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00985A・野村臺灣50〔aetf_c_00985A〕",
@@ -1153,10 +1632,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00986A・台新龍頭成長〔aetf_c_00986A〕",
@@ -1167,10 +1649,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00987A・台新優勢成長〔aetf_c_00987A〕",
@@ -1181,10 +1666,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00988A・統一全球創新〔aetf_c_00988A〕",
@@ -1195,10 +1683,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00990A・元大AI新經濟〔aetf_c_00990A〕",
@@ -1209,10 +1700,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00991A・復華未來50〔aetf_c_00991A〕",
@@ -1223,10 +1717,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00992A・群益科技創新〔aetf_c_00992A〕",
@@ -1237,10 +1734,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00993A・安聯台灣〔aetf_c_00993A〕",
@@ -1251,10 +1751,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00994A・第一金台股優〔aetf_c_00994A〕",
@@ -1265,10 +1768,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00995A・中信台灣卓越〔aetf_c_00995A〕",
@@ -1279,24 +1785,30 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00996A・兆豐台灣豐收〔aetf_c_00996A〕",
    "path": "docs/data/pick_edm.json#aetf_c_00996A",
    "date": "2026-12-03",
    "freq": "td",
-   "allow": 0,
+   "allow": 1,
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
-   "note": "",
-   "edm": true
+   "who": "雲端",
+   "note": "官網隔天才給前一交易日",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00997A・群益美國增長〔aetf_c_00997A〕",
@@ -1307,10 +1819,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・00999A・野村臺灣高息〔aetf_c_00999A〕",
@@ -1321,10 +1836,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・ETF27・復華台灣新星式ETF基金〔aetf_c_ETF27〕",
@@ -1335,10 +1853,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00400A・國泰動能高息〔aetf_f_00400A〕",
@@ -1349,10 +1870,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00401A・摩根台灣鑫收〔aetf_f_00401A〕",
@@ -1363,10 +1887,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00402A・安聯美國科技〔aetf_f_00402A〕",
@@ -1377,10 +1904,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00403A・統一升級50〔aetf_f_00403A〕",
@@ -1391,10 +1921,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00404A・聯博動能50〔aetf_f_00404A〕",
@@ -1405,10 +1938,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00405A・富邦台灣龍耀〔aetf_f_00405A〕",
@@ -1419,10 +1955,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00406A・中信台灣收益〔aetf_f_00406A〕",
@@ -1433,10 +1972,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00407A・凱基台灣〔aetf_f_00407A〕",
@@ -1447,10 +1989,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00408A・第一金優股息〔aetf_f_00408A〕",
@@ -1461,10 +2006,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00411A・統一前沿科技〔aetf_f_00411A〕",
@@ -1475,10 +2023,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00412A・安聯亞半導體〔aetf_f_00412A〕",
@@ -1489,10 +2040,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00415A・群益核心50〔aetf_f_00415A〕",
@@ -1503,10 +2057,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00980A・野村臺灣優選〔aetf_f_00980A〕",
@@ -1517,10 +2074,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00981A・統一台股增長〔aetf_f_00981A〕",
@@ -1531,10 +2091,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00982A・群益台灣強棒〔aetf_f_00982A〕",
@@ -1545,10 +2108,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00983A・中信ARK基因〔aetf_f_00983A〕",
@@ -1559,10 +2125,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00984A・安聯台灣高息〔aetf_f_00984A〕",
@@ -1573,10 +2142,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00985A・野村臺灣50〔aetf_f_00985A〕",
@@ -1587,24 +2159,30 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00986A・台新龍頭成長〔aetf_f_00986A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00986A",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00987A・台新優勢成長〔aetf_f_00987A〕",
@@ -1615,10 +2193,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00988A・統一全球創新〔aetf_f_00988A〕",
@@ -1629,24 +2210,30 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00989A・摩根美國科技〔aetf_f_00989A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00989A",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "freq": "td",
-   "allow": 0,
-   "lag_td": 1,
-   "days": 2,
-   "stale": true,
-   "blocked": false,
+   "allow": 2,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
-   "note": "",
-   "edm": true
+   "who": "雲端",
+   "note": "海外持股：官網揭露晚 2 個交易日",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00990A・元大AI新經濟〔aetf_f_00990A〕",
@@ -1657,10 +2244,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00991A・復華成長〔aetf_f_00991A〕",
@@ -1671,10 +2261,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00992A・群益科技創新〔aetf_f_00992A〕",
@@ -1685,10 +2278,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00993A・安聯台灣〔aetf_f_00993A〕",
@@ -1699,10 +2295,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00994A・第一金台股優〔aetf_f_00994A〕",
@@ -1713,10 +2312,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00995A・中信ARK創新〔aetf_f_00995A〕",
@@ -1727,24 +2329,30 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00996A・兆豐台灣〔aetf_f_00996A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00996A",
    "date": "2026-12-02",
    "freq": "td",
-   "allow": 0,
+   "allow": 1,
    "lag_td": 1,
    "days": 2,
-   "stale": true,
-   "blocked": false,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
-   "note": "",
-   "edm": true
+   "who": "雲端",
+   "note": "官網隔天才給前一交易日",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00997A・群益美國增長〔aetf_f_00997A〕",
@@ -1755,10 +2363,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF・00999A・野村臺灣高息〔aetf_f_00999A〕",
@@ -1769,10 +2380,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00400A・國泰動能高息〔aetf_h_00400A〕",
@@ -1783,10 +2397,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00401A・摩根台灣鑫收益〔aetf_h_00401A〕",
@@ -1797,10 +2414,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00402A・安聯美國科技〔aetf_h_00402A〕",
@@ -1811,10 +2431,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00403A・統一升級50〔aetf_h_00403A〕",
@@ -1825,10 +2448,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00404A・聯博動能50〔aetf_h_00404A〕",
@@ -1839,10 +2465,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00405A・富邦台灣龍耀〔aetf_h_00405A〕",
@@ -1853,10 +2482,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00406A・中信台灣收益〔aetf_h_00406A〕",
@@ -1867,10 +2499,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00407A・凱基台灣〔aetf_h_00407A〕",
@@ -1881,10 +2516,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00408A・第一金優股息〔aetf_h_00408A〕",
@@ -1895,10 +2533,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00411A・統一前沿科技〔aetf_h_00411A〕",
@@ -1909,10 +2550,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00412A・安聯亞半導體〔aetf_h_00412A〕",
@@ -1923,10 +2567,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕",
@@ -1937,10 +2584,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00980A・野村臺灣優選〔aetf_h_00980A〕",
@@ -1951,10 +2601,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00981A・統一台股增長〔aetf_h_00981A〕",
@@ -1965,10 +2618,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00981D・中信非投等債〔aetf_h_00981D〕",
@@ -1979,10 +2635,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00982A・群益台灣強棒〔aetf_h_00982A〕",
@@ -1993,10 +2652,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00983A・中信ARK創新〔aetf_h_00983A〕",
@@ -2007,10 +2669,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00984A・安聯台灣高息〔aetf_h_00984A〕",
@@ -2021,10 +2686,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00985A・野村臺灣50〔aetf_h_00985A〕",
@@ -2035,24 +2703,30 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00986A・台新龍頭成長〔aetf_h_00986A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00986A",
-   "date": "2026-11-26",
+   "date": "2026-12-03",
    "freq": "td",
    "allow": 0,
-   "lag_td": 5,
-   "days": 8,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
-   "blocked": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
-   "note": "今天核對沒過被擋下（上次通過 11-26）：00986A 2330：網站權重 8.9435 ≠ PCF 2026-12-03 權重 8.8416；00986A 2454：網站權重 1.6885 ≠ PCF 2026-12-03 權重 1.7924",
-   "edm": true
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00987A・台新優勢成長〔aetf_h_00987A〕",
@@ -2063,10 +2737,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00988A・統一全球創新〔aetf_h_00988A〕",
@@ -2077,24 +2754,30 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00989A・摩根美國科技〔aetf_h_00989A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00989A",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "freq": "td",
-   "allow": 0,
-   "lag_td": 1,
-   "days": 2,
-   "stale": true,
-   "blocked": false,
+   "allow": 2,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
-   "note": "",
-   "edm": true
+   "who": "雲端",
+   "note": "海外持股：官網揭露晚 2 個交易日",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00990A・元大AI新經濟〔aetf_h_00990A〕",
@@ -2105,10 +2788,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00991A・復華未來50〔aetf_h_00991A〕",
@@ -2119,10 +2805,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00992A・群益科技創新〔aetf_h_00992A〕",
@@ -2133,10 +2822,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00993A・安聯台灣〔aetf_h_00993A〕",
@@ -2147,10 +2839,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00994A・第一金台股優〔aetf_h_00994A〕",
@@ -2161,10 +2856,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00995A・中信台灣卓越〔aetf_h_00995A〕",
@@ -2175,10 +2873,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00997A・群益美國增長〔aetf_h_00997A〕",
@@ -2189,10 +2890,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "海外持股：官網揭露晚 2 個交易日",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・00999A・野村臺灣高息〔aetf_h_00999A〕",
@@ -2203,10 +2907,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 依基金・ETF27・復華台灣新星式ETF基金〔aetf_h_ETF27〕",
@@ -2217,38 +2924,47 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 每日操作・主動式 ETF〔aetf_ops〕",
    "path": "docs/data/pick_edm.json#aetf_ops",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 關注度排行・關注度排行〔attn〕",
    "path": "docs/data/pick_edm.json#attn",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 可轉債・可轉債〔cb_fl〕",
@@ -2259,10 +2975,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（cb_edm）",
+   "who": "雲端",
    "note": "可轉債資料晚一天",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 可轉債・可轉債〔cb_new〕",
@@ -2273,10 +2992,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（cb_edm）",
+   "who": "雲端",
    "note": "可轉債資料晚一天",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 可轉債・可轉債〔cb_px〕",
@@ -2287,10 +3009,13 @@
    "lag_td": null,
    "days": null,
    "stale": false,
-   "blocked": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（cb_edm）",
+   "who": "雲端",
    "note": "可轉債資料晚一天；今天核對沒過被擋下（上次通過 無）：轉換價只有發行時：外部報價範本比對 99 檔裡 73 檔轉換價已調整，Parity／溢價率失真，暫停顯示",
-   "edm": true
+   "why": [],
+   "blocked": true,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 每日籌碼・籌碼異動〔chips_ins〕",
@@ -2301,10 +3026,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 高點回檔・高點回檔〔dd〕",
@@ -2315,10 +3043,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 自營商・避險・自營避險〔dealer_hedge〕",
@@ -2329,10 +3060,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 自營商・自行買賣・自行買賣〔dealer_self〕",
@@ -2343,10 +3077,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 處置股・處置股〔disp〕",
@@ -2357,10 +3094,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・主動式 ETF〔etfc_f〕",
@@ -2371,10 +3111,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 推估成本・主動式 ETF〔etfc_s〕",
@@ -2385,10 +3128,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 主動式 ETF 資金流・主動式 ETF〔etff〕",
@@ -2399,10 +3145,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 庫藏股・庫藏股新公告〔ev_buyback〕",
@@ -2413,10 +3162,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_event）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM AI 大廠現金流・財報事件〔ev_fcf〕",
@@ -2427,10 +3179,13 @@
    "lag_td": 14,
    "days": 21,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_event）",
+   "who": "雲端",
    "note": "有事件才出；",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 地緣政治・地緣政治〔ev_geo〕",
@@ -2441,10 +3196,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_event）",
+   "who": "雲端",
    "note": "有事件才出；",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 內部人申報・內部人申報〔ev_ins〕",
@@ -2455,10 +3213,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_event）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 總經事件・總經數據公布〔ev_macro〕",
@@ -2469,10 +3230,13 @@
    "lag_td": 6,
    "days": 9,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_event）",
+   "who": "雲端",
    "note": "有事件才出；",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 風險警示・風險警示〔ev_risk〕",
@@ -2483,24 +3247,30 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_event）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 市場主軸・市場主軸〔fcf〕",
    "path": "docs/data/pick_edm.json#fcf",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 財務面選股・財務面〔fin〕",
@@ -2511,10 +3281,13 @@
    "lag_td": 0,
    "days": 0,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 法說會選股・法說會〔ir〕",
@@ -2525,10 +3298,13 @@
    "lag_td": 0,
    "days": 0,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 權值股維持率・權值股維持率〔maint_big〕",
@@ -2539,10 +3315,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_maint）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 大盤維持率・大盤融資維持率〔maint_board〕",
@@ -2553,10 +3332,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_maint）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM ETF 維持率・ETF 融資維持率〔maint_etf〕",
@@ -2567,10 +3349,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_maint）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 熱門股維持率・熱門股維持率〔maint_hot〕",
@@ -2581,10 +3366,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_maint）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 口徑對照・維持率口徑對照〔maint_legal〕",
@@ -2595,10 +3383,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_maint）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 逼近 120%・逼近追繳門檻 120%〔maint_near〕",
@@ -2609,10 +3400,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_maint）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 族群維持率・族群維持率〔maint_sec〕",
@@ -2623,10 +3417,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_maint）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 融資融券・融資融券〔margin〕",
@@ -2637,10 +3434,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 盤勢・最新盤勢〔market〕",
@@ -2651,10 +3451,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 信用交易・信用交易〔mcred〕",
@@ -2665,10 +3468,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 信用交易・上櫃・上櫃融資〔mcred_tp〕",
@@ -2679,10 +3485,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 信用交易・上市・上市融資〔mcred_tw〕",
@@ -2693,10 +3502,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 融資大減・融資大減〔mf_cut〕",
@@ -2707,10 +3519,13 @@
    "lag_td": null,
    "days": null,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_1116）",
+   "who": "雲端",
    "note": "11-22 起由 mf_rank／mf_rank_otc 取代",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 歷史排行・融資大減〔mf_rank〕",
@@ -2721,10 +3536,13 @@
    "lag_td": 3,
    "days": 4,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_1116 歷史排行）",
+   "who": "雲端",
    "note": "今天進歷史前十才出；",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 個股融資流向・個股融資流向〔mflow〕",
@@ -2735,10 +3553,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 融資流向・族群融資流向〔msec〕",
@@ -2749,38 +3570,47 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "今天核對沒過被擋下（上次通過 12-02）：面板 d20：margin.json -4897548577 ≠ 重算 -5804829401",
-   "edm": true
+   "why": [],
+   "blocked": true,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 每日新聞・台股新聞〔news_tw〕",
    "path": "docs/data/pick_edm.json#news_tw",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 每日新聞・美股新聞〔news_us〕",
    "path": "docs/data/pick_edm.json#news_us",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 政策干預・國安基金決議後〔nsf_after〕",
@@ -2791,10 +3621,13 @@
    "lag_td": 13,
    "days": 18,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（nsf_edm 國安基金事件）",
+   "who": "雲端",
    "note": "國安基金進場／限空令事件才出；",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 政策干預・歷次國安基金〔nsf_hold〕",
@@ -2805,10 +3638,13 @@
    "lag_td": 13,
    "days": 18,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（nsf_edm 國安基金事件）",
+   "who": "雲端",
    "note": "國安基金進場／限空令事件才出；",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 政策干預・國安基金第 10 次進場〔nsf_pos〕",
@@ -2819,10 +3655,13 @@
    "lag_td": 13,
    "days": 18,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（nsf_edm 國安基金事件）",
+   "who": "雲端",
    "note": "國安基金進場／限空令事件才出；",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 政策干預・限空令 vs 國安基金〔nsf_short〕",
@@ -2833,10 +3672,13 @@
    "lag_td": 13,
    "days": 18,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（nsf_edm 國安基金事件）",
+   "who": "雲端",
    "note": "國安基金進場／限空令事件才出；",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 政策干預・金管會二度限空〔nsf_short2〕",
@@ -2847,10 +3689,13 @@
    "lag_td": 10,
    "days": 15,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（nsf_edm 國安基金事件）",
+   "who": "雲端",
    "note": "國安基金進場／限空令事件才出；",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 根因追蹤〔rc_flow〕",
@@ -2861,13 +3706,16 @@
    "lag_td": 13,
    "days": 18,
    "stale": false,
-   "blocked": true,
    "owner": "雲端 root_cause.yml＋雲端 daily.yml（每日戰情更新） tools/pick_edm.py（root_cause_edm）",
+   "who": "雲端",
    "note": "今天核對沒過被擋下（上次通過 11-16）：測試設備與介面 漲跌中位數：卡上 8.9／重算 9.8；CCL與電子材料 漲跌中位數：卡上 7.12／重算 7.35",
-   "edm": true
+   "why": [],
+   "blocked": true,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
-   "name": "EDM 根因追蹤・12/03 台股上漲〔rc_root〕",
+   "name": "EDM 根因追蹤〔rc_root〕",
    "path": "docs/data/pick_edm.json#rc_root",
    "date": "2026-12-03",
    "freq": "td",
@@ -2875,24 +3723,30 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 root_cause.yml＋雲端 daily.yml（每日戰情更新） tools/pick_edm.py（root_cause_edm）",
-   "note": "",
-   "edm": true
+   "who": "雲端",
+   "note": "今天核對沒過被擋下（上次通過 12-03）：2026-12-04 加權漲跌：日K庫與 root_cause 都沒有，標題方向無法判斷",
+   "why": [],
+   "blocked": true,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 產業動向・AI 研究報告・產業研究〔res〕",
    "path": "docs/data/pick_edm.json#res",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 上櫃借券・上櫃借券〔sbl_otc〕",
@@ -2903,24 +3757,30 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 極端情緒之後・極端情緒〔senti_ext〕",
    "path": "docs/data/pick_edm.json#senti_ext",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_sentiment）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 融資 × 指數 × 體感・市場體感〔senti_mf〕",
@@ -2931,10 +3791,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_sentiment）",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 短期價格轉強雷達・短期轉強〔str〕",
@@ -2945,10 +3808,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 集保大戶・集保大戶〔t1000〕",
@@ -2959,10 +3825,13 @@
    "lag_td": 4,
    "days": 7,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_ext；集保週資料）",
+   "who": "雲端",
    "note": "集保每週五資料、隔週公布",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 集保大戶・集保大戶〔t400〕",
@@ -2973,10 +3842,13 @@
    "lag_td": 4,
    "days": 7,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_ext；集保週資料）",
+   "who": "雲端",
    "note": "集保每週五資料、隔週公布",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 標籤・法人籌碼〔chips〕",
@@ -2987,10 +3859,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 標籤・ETF 資金流〔etf〕",
@@ -3001,10 +3876,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 標籤・價量四象限〔quad〕",
@@ -3015,10 +3893,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 標籤・族群輪動〔rot〕",
@@ -3029,10 +3910,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 標籤・資金軌跡 A〔trail_A〕",
@@ -3043,10 +3927,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 標籤・資金軌跡 B〔trail_B〕",
@@ -3057,10 +3944,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 標籤・資金軌跡 C〔trail_C〕",
@@ -3071,10 +3961,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 本週市場主軸・AI 燒錢，〔theme_week〕",
@@ -3085,10 +3978,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（theme_edm）",
-   "note": "",
-   "edm": true
+   "who": "雲端",
+   "note": "今天核對沒過被擋下（上次通過 12-03）：加權指數 2026-11-27 39308.08 → 2026-12-04 40963.46：market_series ✗ 不一致",
+   "why": [],
+   "blocked": true,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 落點分析・落點分析〔tp〕",
@@ -3099,10 +3995,13 @@
    "lag_td": 0,
    "days": 0,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 歷史排行・加權大跌〔tx_rank〕",
@@ -3113,10 +4012,13 @@
    "lag_td": 9,
    "days": 14,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_1116 歷史排行）",
+   "who": "雲端",
    "note": "今天進歷史前十才出；",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 歷史排行・加權大漲〔tx_rank_up〕",
@@ -3127,10 +4029,13 @@
    "lag_td": 3,
    "days": 4,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_1116 歷史排行）",
+   "who": "雲端",
    "note": "今天進歷史前十才出；",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 河流圖價值篩選・價值篩選〔val〕",
@@ -3141,10 +4046,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 估值拆解・估值拆解〔vd_grp〕",
@@ -3155,10 +4063,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_1116 估值拆解）",
+   "who": "雲端",
    "note": "族群卡＋個股卡同一組，每交易日出",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 估值拆解・估值拆解〔vd_stk〕",
@@ -3169,10 +4080,13 @@
    "lag_td": 0,
    "days": 1,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_1116 估值拆解）",
+   "who": "雲端",
    "note": "族群卡＋個股卡同一組，每交易日出",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 權證籌碼・認購・認購權證〔wcall〕",
@@ -3183,10 +4097,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": true,
    "owner": "W 本機「GEA 權證盤後」warrant_flow.py → 雲端 daily.yml（每日戰情更新） tools/pick_edm.py（warrant_chip）",
+   "who": "W",
    "note": "今天核對沒過被擋下（上次通過 12-02）：038420 外盤＋內盤 98.1 萬 > 官方成交 95.0 萬",
-   "edm": true
+   "why": [],
+   "blocked": true,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 權證籌碼・認購・認購權證〔wcall_eq〕",
@@ -3197,10 +4114,13 @@
    "lag_td": 13,
    "days": 18,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "11-14 權證瘦身成 wchip／wcall／wput",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 權證籌碼・認購・認購權證〔wcall_flow〕",
@@ -3211,10 +4131,13 @@
    "lag_td": 13,
    "days": 18,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "11-14 權證瘦身成 wchip／wcall／wput",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 權證籌碼・認購・認購權證〔wcall_heat〕",
@@ -3225,10 +4148,13 @@
    "lag_td": 13,
    "days": 18,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "11-14 權證瘦身成 wchip／wcall／wput",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 權證籌碼・權證籌碼〔wchip〕",
@@ -3239,10 +4165,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": true,
    "owner": "W 本機「GEA 權證盤後」warrant_flow.py → 雲端 daily.yml（每日戰情更新） tools/pick_edm.py（warrant_chip）",
+   "who": "W",
    "note": "今天核對沒過被擋下（上次通過 12-02）：038420 外盤＋內盤 98.1 萬 > 官方成交 95.0 萬",
-   "edm": true
+   "why": [],
+   "blocked": true,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 權證籌碼・認售・認售權證〔wput〕",
@@ -3253,10 +4182,13 @@
    "lag_td": 1,
    "days": 2,
    "stale": false,
-   "blocked": true,
    "owner": "W 本機「GEA 權證盤後」warrant_flow.py → 雲端 daily.yml（每日戰情更新） tools/pick_edm.py（warrant_chip）",
+   "who": "W",
    "note": "今天核對沒過被擋下（上次通過 12-02）：038420 外盤＋內盤 98.1 萬 > 官方成交 95.0 萬",
-   "edm": true
+   "why": [],
+   "blocked": true,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 權證籌碼・認售・認售權證〔wput_eq〕",
@@ -3267,10 +4199,13 @@
    "lag_td": 13,
    "days": 18,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "11-14 權證瘦身成 wchip／wcall／wput",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 權證籌碼・認售・認售權證〔wput_flow〕",
@@ -3281,10 +4216,13 @@
    "lag_td": 13,
    "days": 18,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "11-14 權證瘦身成 wchip／wcall／wput",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
    "name": "EDM 權證籌碼・認售・認售權證〔wput_heat〕",
@@ -3295,38 +4233,598 @@
    "lag_td": 13,
    "days": 18,
    "stale": false,
-   "blocked": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
    "note": "11-14 權證瘦身成 wchip／wcall／wput",
-   "edm": true
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
   },
   {
-   "name": "EDM 13F 機構持股〔f13_edm 2026Q3〕",
-   "path": "docs/data/f13_edm/latest.json",
-   "date": "2026-11-14",
-   "freq": "q",
+   "name": "獲利流向",
+   "path": "docs/data/eps_flow.json",
+   "date": "2026-12-03",
+   "freq": "td",
    "allow": 0,
-   "lag_td": 14,
-   "days": 20,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
-   "blocked": false,
-   "owner": "雲端 daily.yml（每日戰情更新） tools/f13_edm.py",
-   "note": "資料日＝季底＋45 天（13F 申報期限）",
-   "edm": true
+   "owner": "雲端 daily.yml eps_flow.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "eps_flow"
+  },
+  {
+   "name": "ETF 成本",
+   "path": "docs/data/etf_cost.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "etf_cost"
+  },
+  {
+   "name": "ETF 資金流",
+   "path": "docs/data/etf_flow.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "etf_flow"
+  },
+  {
+   "name": "股價營收比河流",
+   "path": "docs/data/ps_river.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml ps_river.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "ps_river"
+  },
+  {
+   "name": "本益比河流",
+   "path": "docs/data/river.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml river.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "river"
+  },
+  {
+   "name": "RRG 輪動",
+   "path": "docs/data/rrg.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "rrg"
+  },
+  {
+   "name": "價量四象限（族群雷達）",
+   "path": "docs/data/radar.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml sector_radar.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "radar"
+  },
+  {
+   "name": "產業本益比分位",
+   "path": "docs/data/sector_pe.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml sector_pe.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "sector_pe"
+  },
+  {
+   "name": "子產業四象限／輪動",
+   "path": "docs/data/sector_sub.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml tools/sector_sub.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "sector_sub"
+  },
+  {
+   "name": "子產業兩種流向",
+   "path": "docs/data/flow_two.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml site_tools/flow_two.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "flow_two",
+   "at": "2026-12-04"
+  },
+  {
+   "name": "個股日K",
+   "path": "docs/data/stock_bars.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "stock_bars"
+  },
+  {
+   "name": "個股融資維持率排行",
+   "path": "docs/data/stock_keep_rank.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml tools/stock_keep_rank.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "stock_keep_rank"
+  },
+  {
+   "name": "融資維持率（族群／ETF）",
+   "path": "docs/data/stock_maint.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml site_tools/stock_maint.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "stock_maint"
+  },
+  {
+   "name": "融資餘額（族群）",
+   "path": "docs/data/margin.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml margin_flow.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "margin"
+  },
+  {
+   "name": "大盤疊圖（維持率／委買賣／極值）",
+   "path": "docs/data/mkt_overlay.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "mkt_overlay"
+  },
+  {
+   "name": "研究文：維持率 120／斷頭賣壓／換月價差",
+   "path": "docs/data/art/maint_120.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml tools/maint_120.py",
+   "who": "雲端",
+   "note": "forced_sell、roll_article 是固定期間研究文（靜態）",
+   "why": [],
+   "cid": "maint_art"
+  },
+  {
+   "name": "台指換月價差",
+   "path": "docs/data/roll_tx.csv",
+   "date": null,
+   "freq": "static",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "雲端 daily.yml tools/roll_publish.py",
+   "who": "雲端",
+   "note": "換月才變",
+   "why": [],
+   "cid": "roll_tx"
+  },
+  {
+   "name": "集保股權分散",
+   "path": "docs/data/tdcc.json",
+   "date": "2026-11-27",
+   "freq": "wk",
+   "allow": 0,
+   "lag_td": 4,
+   "days": 7,
+   "stale": false,
+   "owner": "雲端 daily.yml tdcc.py",
+   "who": "雲端",
+   "note": "集保每週五更新",
+   "why": [],
+   "cid": "tdcc"
+  },
+  {
+   "name": "資金軌跡",
+   "path": "docs/data/trail.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "trail"
+  },
+  {
+   "name": "資金軌跡（流向）",
+   "path": "docs/data/trail_flow.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "trail_flow"
+  },
+  {
+   "name": "產業議題",
+   "path": "docs/data/topic_industry.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml tools/topic_industry.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "topic_industry"
+  },
+  {
+   "name": "估值拆解",
+   "path": "docs/data/val_decomp.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml tools/val_decomp.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "val_decomp"
+  },
+  {
+   "name": "權證",
+   "path": "docs/data/warrant.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml warrant.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "warrant"
+  },
+  {
+   "name": "權證資金流",
+   "path": "docs/data/warrant_flow.json",
+   "date": "2026-12-03",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "W 本機排程 GEA 權證盤後（tools/warrant_flow.py）",
+   "who": "W",
+   "note": "",
+   "why": [],
+   "cid": "warrant_flow",
+   "at": "2026-12-03"
+  },
+  {
+   "name": "國安基金／限空令歷史",
+   "path": "docs/data/nsf_history.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml tools/nsf_history.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "nsf_history"
+  },
+  {
+   "name": "國安基金持股",
+   "path": "docs/data/nsf_holdings.json",
+   "date": "2026-11-06",
+   "freq": "evx",
+   "allow": 0,
+   "lag_td": 19,
+   "days": 28,
+   "stale": false,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "有進場才變",
+   "why": [],
+   "cid": "nsf_holdings"
+  },
+  {
+   "name": "尾部相依現行組合（程式績效）",
+   "path": "docs/data/tail_combo.json",
+   "date": "2026-12-04",
+   "freq": "wk",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "W 每週 tools/tail_combo.py（perf_legs）→ 雲端 build_web 複製",
+   "who": "W",
+   "note": "",
+   "why": [],
+   "cid": "tail_combo"
+  },
+  {
+   "name": "程式策略圖",
+   "path": "docs/data/strategy/*",
+   "date": null,
+   "freq": "static",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "W 本機週度預烘（weekly_bake）",
+   "who": "W",
+   "note": "",
+   "why": [],
+   "cid": "strategy_pub"
+  },
+  {
+   "name": "正式站巡檢",
+   "path": "docs/data/site_smoke.json",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 site_smoke.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "site_smoke"
+  },
+  {
+   "name": "停更總表（本表）",
+   "path": "docs/data/freshness.json",
+   "date": null,
+   "freq": "static",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "雲端 daily.yml tools/stale_audit.py",
+   "who": "雲端",
+   "note": "本表自己；每班 stale_audit 寫",
+   "why": [],
+   "cid": "freshness"
   },
   {
    "name": "盤中資金（會員站，盤中每小時檢查）",
    "path": "data/live_watch.json",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "freq": "td",
    "allow": 0,
    "lag_td": null,
    "days": null,
-   "stale": true,
+   "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
-   "note": "最後檢查 2026-12-03 06:06：停 資料日 20261202 不是今天"
+   "who": "W",
+   "note": "最後檢查 2026-12-04 09:31：正常 資料到 09:32",
+   "why": [],
+   "cid": "live_watch"
+  },
+  {
+   "name": "訊號主機 台指期 1 分K（TXF_SJ，正式下單報價）",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "S datafeed（feed.py／sjclient）",
+   "who": "S",
+   "note": "本機檔（C:\\GEA_feed\\TXF_SJ.csv（S）；W 讀 C:\\GEA_feed_mirror\\TXF_SJ.csv；盤中每分鐘），雲端讀不到，由 S 本機健康檢查判停；盤中檔尾超過 5 分鐘沒長＝停；週度預烘、會員站盤中資金、W 影子比對都吃這份",
+   "why": [],
+   "cid": "s_txf_sj"
+  },
+  {
+   "name": "訊號主機 形成中K（TXF_SJ.live.json）",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "S datafeed",
+   "who": "S",
+   "note": "本機檔（\\\\192.168.60.190\\GEA_feed\\TXF_SJ.live.json；盤中每秒），雲端讀不到，由 S 本機健康檢查判停；會員站逐筆跳用（live_push 讀）",
+   "why": [],
+   "cid": "s_txf_live"
+  },
+  {
+   "name": "訊號主機 換月狀態（TXF_SJ.state.json rolls）",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "S datafeed roll.py",
+   "who": "S",
+   "note": "本機檔（C:\\GEA_feed\\TXF_SJ.state.json（S）；每月換月），雲端讀不到，由 S 本機健康檢查判停；換月後 rolls 要多一筆",
+   "why": [],
+   "cid": "s_roll_state"
+  },
+  {
+   "name": "MC K 棒跳號檢查",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "S 排程 tools/mc_bar_check.py（13:50、05:05）",
+   "who": "S",
+   "note": "本機檔（%LOCALAPPDATA%\\TS Support\\MultiCharts64\\…\\Logs；每交易日兩次），雲端讀不到，由 S 本機健康檢查判停；有跳號發 TG；這裡登記它有沒有在跑",
+   "why": [],
+   "cid": "s_mc_bar"
+  },
+  {
+   "name": "CT PRO 訊號檔",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "S MultiCharts 寫檔指標",
+   "who": "S",
+   "note": "本機檔（Z:\\CT\\<策略>.txt；盤中有訊號就寫），雲端讀不到，由 S 本機健康檢查判停；一行 9 欄，第 5 欄＝部位",
+   "why": [],
+   "cid": "s_ct_signal"
+  },
+  {
+   "name": "S 排程健康（GEA* 排程連 2 天沒成功）",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "S 本機 tools/task_health.py（07:00）",
+   "who": "S",
+   "note": "本機檔（C:\\GEA_bake\\task_health.json（S）；每天），雲端讀不到，由 S 本機健康檢查判停；S 本機排程的總守門",
+   "why": [],
+   "cid": "s_task_health"
+  },
+  {
+   "name": "盤中資金流落地（data/intraday）",
+   "path": "data/intraday/*",
+   "date": "2026-12-04",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "W 本機 dash_live／intraday_flow（讀 S 的 TXF_SJ 共用檔）",
+   "who": "W",
+   "note": "每交易日收盤後一個資料夾",
+   "why": [],
+   "cid": "intraday"
   }
  ],
- "n_stale": 7,
- "tg_day": "2026-12-03"
+ "n_stale": 0,
+ "tg_day": "2026-12-04",
+ "fp": {
+  "insider_mp": {
+   "h": "4a3e938fec179f68",
+   "since": "2026-12-04"
+  },
+  "insider_rank": {
+   "h": "e59b1cbb0d14a8c6",
+   "since": "2026-12-04"
+  }
+ },
+ "unmanaged": []
 }
