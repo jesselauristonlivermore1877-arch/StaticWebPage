@@ -71,8 +71,13 @@ jobs:
               print("休市表：%s" % (hit or "今天不在表上"))
           except Exception as e:
               print("休市表查不到（當開市）：%r" % e)
+          # 12-04 W（E89）：GitHub 排程常延遲到收盤後甚至隔天清晨（12-02 00:41、12-03 06:06 才跑）→ 開盤前檢查必然「資料日不是今天」、誤報停更。
+          #   08:46 以前、或 14:30 以後已經有當天正常紀錄的，不判停（盤後資料不再更新是正常的）。
+          pre = now.hour * 60 + now.minute < 8 * 60 + 46
           if closed:
               out["status"] = "休市"; print("今天休市，不檢查")
+          elif pre:
+              out["status"] = "盤前"; print("台北 %s 還沒開盤（GitHub 排程延遲），不檢查" % now.strftime("%H:%M"))
           else:
               R = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "dash.json")))
               rows = (R[0].get("results") if isinstance(R, list) and R else []) or []
