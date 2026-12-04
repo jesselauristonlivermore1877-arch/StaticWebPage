@@ -1,9 +1,9 @@
 {
  "date": "2026-12-04",
  "data_date": "2026-12-04",
- "made": "2026-12-04T15:51+08:00",
- "built_at": "2026-12-04T15:42:03+08:00",
- "run": "47291099251",
+ "made": "2026-12-04T18:49+08:00",
+ "built_at": "2026-12-04T18:42:13+08:00",
+ "run": "47318109635",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
   "web_data.market.taiex": "2026-12-04",
@@ -16,13 +16,12 @@
   "web_data.elecfin": "2026-12-04",
   "web_data.screen.sector_score": "2026-12-04",
   "docs/data/rrg.json": "2026-12-04",
-  "docs/data/chips.json": "2026-12-03",
+  "docs/data/chips.json": "2026-12-04",
   "docs/data/disposal.json": "2026-12-04",
-  "docs/data/etf_flow.json": "2026-12-02"
+  "docs/data/etf_flow.json": "2026-12-03"
  },
  "skipped": {
-  "web_data.market.margin_balance": "來源資料日 2026-12-03 ≠ 資料日 2026-12-04",
-  "docs/data/chips.json": "來源資料日 2026-12-03 ≠ 資料日 2026-12-04"
+  "web_data.market.margin_balance": "來源資料日 2026-12-03 ≠ 資料日 2026-12-04"
  },
  "facts": [
   {
@@ -143,6 +142,42 @@
    "src": "web_data.breadth"
   },
   {
+   "id": "br_tp_0",
+   "sec": "市場廣度",
+   "label": "上櫃上漲家數",
+   "value": 274,
+   "unit": " 家",
+   "text": "274 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tp_1",
+   "sec": "市場廣度",
+   "label": "上櫃下跌家數",
+   "value": 526,
+   "unit": " 家",
+   "text": "526 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tp_3",
+   "sec": "市場廣度",
+   "label": "上櫃漲停家數",
+   "value": 24,
+   "unit": " 家",
+   "text": "24 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tp_4",
+   "sec": "市場廣度",
+   "label": "上櫃跌停家數",
+   "value": 3,
+   "unit": " 家",
+   "text": "3 家",
+   "src": "web_data.breadth"
+  },
+  {
    "id": "ord_ratio_n",
    "sec": "市場廣度",
    "label": "委賣筆÷委買筆",
@@ -208,46 +243,46 @@
   {
    "id": "sec_top2",
    "sec": "族群",
-   "label": "族群評分第 2 名：CCL與電子材料",
-   "value": 41.8,
+   "label": "族群評分第 2 名：測試設備與介面",
+   "value": 41.4,
    "unit": " 分",
-   "text": "41.8 分",
+   "text": "41.4 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_top3",
    "sec": "族群",
-   "label": "族群評分第 3 名：伺服器電源與儲能",
-   "value": 41.6,
+   "label": "族群評分第 3 名：CCL與電子材料",
+   "value": 40.0,
    "unit": " 分",
-   "text": "41.6 分",
+   "text": "40.0 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_bot1",
    "sec": "族群",
-   "label": "族群評分倒數第 1 名：伺服器與品牌組裝",
-   "value": 11.4,
+   "label": "族群評分倒數第 1 名：電源管理IC",
+   "value": 7.9,
    "unit": " 分",
-   "text": "11.4 分",
+   "text": "7.9 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_bot2",
    "sec": "族群",
-   "label": "族群評分倒數第 2 名：電源管理IC",
-   "value": 14.8,
+   "label": "族群評分倒數第 2 名：晶圓代工與製造",
+   "value": 9.6,
    "unit": " 分",
-   "text": "14.8 分",
+   "text": "9.6 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_bot3",
    "sec": "族群",
-   "label": "族群評分倒數第 3 名：傳產石化",
-   "value": 15.1,
+   "label": "族群評分倒數第 3 名：伺服器與品牌組裝",
+   "value": 11.4,
    "unit": " 分",
-   "text": "15.1 分",
+   "text": "11.4 分",
    "src": "web_data.screen.sector_score"
   },
   {
@@ -290,36 +325,54 @@
    "id": "etf_net",
    "sec": "主動式 ETF",
    "label": "主動式 ETF 合計淨買賣（含申購贖回）（最近一個有資料的交易日）",
-   "value": 22.5,
+   "value": 14.6,
    "unit": " 億元",
-   "text": "+22.5 億元",
+   "text": "+14.6 億元",
    "src": "docs/data/etf_flow.json"
   },
   {
    "id": "etf_xnet",
    "sec": "主動式 ETF",
    "label": "主動式 ETF 經理人自己調整持股的淨額（扣申購贖回）（最近一個有資料的交易日）",
-   "value": 26.2,
+   "value": 15.9,
    "unit": " 億元",
-   "text": "+26.2 億元",
+   "text": "+15.9 億元",
    "src": "docs/data/etf_flow.json"
+  },
+  {
+   "id": "dl_self",
+   "sec": "法人籌碼",
+   "label": "自營商自行買賣（個股加總估算）",
+   "value": -27.9,
+   "unit": " 億元",
+   "text": "-27.9 億元",
+   "src": "docs/data/chips.json"
+  },
+  {
+   "id": "dl_hedge",
+   "sec": "法人籌碼",
+   "label": "自營商避險（個股加總估算）",
+   "value": -102.0,
+   "unit": " 億元",
+   "text": "-102.0 億元",
+   "src": "docs/data/chips.json"
   },
   {
    "id": "disp_hot",
    "sec": "處置股",
    "label": "再一次注意就處置的個股數",
-   "value": 6,
+   "value": 7,
    "unit": " 檔",
-   "text": "6 檔",
+   "text": "7 檔",
    "src": "docs/data/disposal.json"
   },
   {
    "id": "disp_now",
    "sec": "處置股",
    "label": "處置中的個股數",
-   "value": 9,
+   "value": 11,
    "unit": " 檔",
-   "text": "9 檔",
+   "text": "11 檔",
    "src": "docs/data/disposal.json"
   }
  ],
