@@ -1,12 +1,13 @@
 {
- "asof": "2026-12-05 05:42",
+ "asof": "2026-12-05 19:08",
  "first_stale": {
   "docs/data/pcf/00984A|主動 ETF 持股 00984A": "2026-12-05",
   "docs/data/pcf/00993A|主動 ETF 持股 00993A": "2026-12-05",
   "docs/data/pick_edm.json#aetf_f_00984A|EDM 主動式 ETF・00984A・安聯台灣高息〔aetf_f_00984A〕": "2026-12-05",
   "docs/data/pick_edm.json#aetf_f_00993A|EDM 主動式 ETF・00993A・安聯台灣〔aetf_f_00993A〕": "2026-12-05",
   "docs/data/pick_edm.json#aetf_h_00984A|EDM 主動式 ETF 依基金・00984A・安聯台灣高息〔aetf_h_00984A〕": "2026-12-05",
-  "docs/data/pick_edm.json#aetf_h_00993A|EDM 主動式 ETF 依基金・00993A・安聯台灣〔aetf_h_00993A〕": "2026-12-05"
+  "docs/data/pick_edm.json#aetf_h_00993A|EDM 主動式 ETF 依基金・00993A・安聯台灣〔aetf_h_00993A〕": "2026-12-05",
+  "docs/data/ops_wall.json|維運監控牆（E97）": "2026-12-05"
  },
  "rows": [
   {
@@ -57,25 +58,17 @@
   {
    "name": "法說逐字稿",
    "path": "docs/data/ir/tr/*_20??-??-??.json",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "freq": "ev",
    "allow": 5,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "W 本機排程 gemini_watch／ir_transcribe_one",
    "who": "W",
    "note": "有官方錄音才有",
    "why": [],
-   "cid": "ir_tr",
-   "up_info": [
-    {
-     "up": "ir_slides",
-     "first_newer": "2026-12-04",
-     "up_last": "2026-12-04",
-     "lag_td": 1
-    }
-   ]
+   "cid": "ir_tr"
   },
   {
    "name": "AI 研究報告（公司產業報告）",
@@ -156,7 +149,7 @@
     {
      "up": "ir_tr",
      "first_newer": "2026-12-02",
-     "up_last": "2026-12-03",
+     "up_last": "2026-12-04",
      "lag_td": 3
     }
    ]
@@ -224,11 +217,11 @@
   {
    "name": "新聞分類",
    "path": "data/macro_tags.json",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 macro_tags_daily",
    "who": "W",
@@ -239,11 +232,11 @@
   {
    "name": "世界趨勢日報",
    "path": "data/daily/gemini_daily_*.md",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "freq": "off",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 daily_news",
    "who": "W",
@@ -269,27 +262,27 @@
   {
    "name": "意見領袖",
    "path": "docs/data/kol.json",
-   "date": "2026-12-02",
+   "date": "2026-12-05",
    "freq": "td",
    "allow": 2,
-   "lag_td": 2,
-   "days": 3,
+   "lag_td": 0,
+   "days": 0,
    "stale": false,
    "owner": "雲端 kol.yml",
    "who": "雲端",
    "note": "內容日期＝最新一集；週末無新集",
    "why": [],
    "cid": "kol",
-   "at": "2026-12-04"
+   "at": "2026-12-05"
   },
   {
    "name": "即時信息流",
    "path": "docs/data/news_live.json",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 news_live.yml",
    "who": "雲端",
@@ -315,11 +308,11 @@
   {
    "name": "總經",
    "path": "docs/data/macro.json",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml／macro.yml",
    "who": "雲端",
@@ -330,11 +323,11 @@
   {
    "name": "總經 M36（事件／指標）",
    "path": "docs/data/m36_macro.json",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 macro.yml",
    "who": "雲端",
@@ -345,11 +338,11 @@
   {
    "name": "經濟數據公布",
    "path": "docs/data/releases.json",
-   "date": "2026-11-25",
+   "date": "2026-12-04",
    "freq": "ev",
    "allow": 25,
-   "lag_td": 7,
-   "days": 10,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 macro.yml macro_flow.py",
    "who": "雲端",
@@ -360,11 +353,11 @@
   {
    "name": "全球利率匯率",
    "path": "docs/data/world.json",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml world_data.py",
    "who": "雲端",
@@ -376,11 +369,11 @@
   {
    "name": "國際指數",
    "path": "docs/data/world_idx.json",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 macro.yml＋daily.yml world_idx.py",
    "who": "雲端",
@@ -526,11 +519,11 @@
   {
    "name": "分析師共識",
    "path": "docs/data/analyst.json",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml／backfill_extra.yml broker.py",
    "who": "雲端",
@@ -556,11 +549,11 @@
   {
    "name": "注意股",
    "path": "docs/data/attention.json",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml attention.py",
    "who": "雲端",
@@ -704,7 +697,7 @@
    "note": "季報申報日",
    "why": [],
    "cid": "fcf_ai",
-   "at": "2026-12-04"
+   "at": "2026-12-05"
   },
   {
    "name": "13F 機構持股",
@@ -2951,11 +2944,11 @@
   {
    "name": "EDM 關注度排行・關注度排行〔attn〕",
    "path": "docs/data/pick_edm.json#attn",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -3257,11 +3250,11 @@
   {
    "name": "EDM 市場主軸・市場主軸〔fcf〕",
    "path": "docs/data/pick_edm.json#fcf",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -3580,11 +3573,11 @@
   {
    "name": "EDM 每日新聞・台股新聞〔news_tw〕",
    "path": "docs/data/pick_edm.json#news_tw",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -3597,11 +3590,11 @@
   {
    "name": "EDM 每日新聞・美股新聞〔news_us〕",
    "path": "docs/data/pick_edm.json#news_us",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -3971,11 +3964,11 @@
   {
    "name": "EDM 本週市場主軸・AI 燒錢，〔theme_week〕",
    "path": "docs/data/pick_edm.json#theme_week",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（theme_edm）",
    "who": "雲端",
@@ -4098,9 +4091,9 @@
    "stale": false,
    "owner": "W 本機「GEA 權證盤後」warrant_flow.py → 雲端 daily.yml（每日戰情更新） tools/pick_edm.py（warrant_chip）",
    "who": "W",
-   "note": "今天核對沒過被擋下（上次通過 12-04）：基本資料只對到 811／4652 檔（< 90%）",
+   "note": "",
    "why": [],
-   "blocked": true,
+   "blocked": false,
    "edm": true,
    "cid": "pick_edm"
   },
@@ -4166,9 +4159,9 @@
    "stale": false,
    "owner": "W 本機「GEA 權證盤後」warrant_flow.py → 雲端 daily.yml（每日戰情更新） tools/pick_edm.py（warrant_chip）",
    "who": "W",
-   "note": "今天核對沒過被擋下（上次通過 12-04）：基本資料只對到 811／4652 檔（< 90%）",
+   "note": "",
    "why": [],
-   "blocked": true,
+   "blocked": false,
    "edm": true,
    "cid": "pick_edm"
   },
@@ -4183,9 +4176,9 @@
    "stale": false,
    "owner": "W 本機「GEA 權證盤後」warrant_flow.py → 雲端 daily.yml（每日戰情更新） tools/pick_edm.py（warrant_chip）",
    "who": "W",
-   "note": "今天核對沒過被擋下（上次通過 12-04）：基本資料只對到 811／4652 檔（< 90%）",
+   "note": "",
    "why": [],
-   "blocked": true,
+   "blocked": false,
    "edm": true,
    "cid": "pick_edm"
   },
@@ -4693,6 +4686,38 @@
    "cid": "freshness"
   },
   {
+   "name": "重大數據自產報告（E93）",
+   "path": "docs/data/macro_report/index.json",
+   "date": "2026-12-04",
+   "freq": "evx",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 macro_report.yml tools/macro_report.py",
+   "who": "雲端",
+   "note": "美國非農／CPI／PPI（PCE／GDP 等 BEA_KEY）公布後由 Worker 派工產；純事件，只登記不判停",
+   "why": [],
+   "cid": "macro_report"
+  },
+  {
+   "name": "維運監控牆（E97）",
+   "path": "docs/data/ops_wall.json",
+   "date": null,
+   "freq": "td",
+   "allow": 1,
+   "lag_td": null,
+   "days": null,
+   "stale": true,
+   "owner": "雲端 ops_wall.yml tools/ops_wall.py",
+   "who": "雲端",
+   "note": "每小時＋每日戰情更新後產；docs/data/ops/local_W|S.json＝W／S 本機心跳（W／S 推）",
+   "why": [
+    "讀不到內容日期（docs/data/ops_wall.json key:asof）"
+   ],
+   "cid": "ops_wall"
+  },
+  {
    "name": "盤中資金（會員站，盤中每小時檢查）",
    "path": "data/live_watch.json",
    "date": "2026-12-04",
@@ -4706,6 +4731,21 @@
    "note": "最後檢查 2026-12-04 21:38：正常 資料到 13:45",
    "why": [],
    "cid": "live_watch"
+  },
+  {
+   "name": "個股位階（只在本機完整版，線上沒有這個頁籤）",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "W 本機 build_web.py（wave.stocks 烤進 _private/index_full.html）",
+   "who": "W",
+   "note": "本機檔（_private/index_full.html（repo 之外、不推、不上 GitHub Pages）；跟著本機 build_web 每次建置），雲端讀不到，由 W 本機健康檢查判停；build_web.py：線上 web_data 沒有 wave.stocks，頁籤不會長出來；本機完整版有資料才出現。雲端讀不到，狀態看 W 心跳（docs/data/ops/local_W.json）",
+   "why": [],
+   "cid": "wave_stocks"
   },
   {
    "name": "訊號主機 台指期 1 分K（TXF_SJ，正式下單報價）",
@@ -4813,39 +4853,17 @@
    "cid": "intraday"
   }
  ],
- "n_stale": 6,
- "tg_day": "2026-12-04",
+ "n_stale": 7,
+ "tg_day": "2026-12-05",
  "fp": {
   "insider_mp": {
    "h": "16f267204dadae95",
    "since": "2026-12-04"
   },
   "insider_rank": {
-   "h": "adf5c0a39984c113",
+   "h": "49c973bf2af5c11c",
    "since": "2026-12-05"
   }
  },
- "unmanaged": [
-  {
-   "kind": "檔案",
-   "item": "docs/data/macro_report/*",
-   "n": 2,
-   "ex": [
-    "docs/data/macro_report/empsit_2026-11.json",
-    "docs/data/macro_report/index.json"
-   ]
-  },
-  {
-   "kind": "網頁讀取路徑",
-   "item": "docs/data/macro_report/",
-   "n": 1,
-   "ex": []
-  },
-  {
-   "kind": "網頁讀取路徑",
-   "item": "docs/data/macro_report/index.json",
-   "n": 1,
-   "ex": []
-  }
- ]
+ "unmanaged": []
 }
