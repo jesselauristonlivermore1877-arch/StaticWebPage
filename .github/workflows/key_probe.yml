@@ -1,0 +1,33 @@
+# 一次性金鑰探針（雲端舊48，2026-12-06）：只印 HTTP 狀態、金鑰長度與末 4 碼，不印完整金鑰、不寫檔。驗完刪掉。
+name: 金鑰探針（一次性）
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 三把金鑰探針
+        env:
+          YT: ${{ secrets.YOUTUBE_API_KEY }}
+          CG: ${{ secrets.CONGRESS_API_KEY }}
+          EIA: ${{ secrets.EIA_KEY }}
+        run: |
+          tail4() { if [ -z "$1" ]; then echo "（未設定）"; else echo "長度 ${#1}、末4碼 ${1: -4}"; fi; }
+          probe() {  # $1=名稱 $2..=curl 參數；印 HTTP 狀態與回應前 200 字（回應不含金鑰）
+            name="$1"; shift
+            code=$(curl -s -o /tmp/body.txt -w '%{http_code}' --max-time 30 "$@")
+            echo "[$name] HTTP $code"
+            head -c 200 /tmp/body.txt | tr '\n' ' '; echo; echo
+          }
+          echo "YOUTUBE_API_KEY：$(tail4 "$YT")"
+          [ -n "$YT" ] && probe "YouTube channels.list" -H "x-goog-api-key: $YT" \
+            "https://www.googleapis.com/youtube/v3/channels?part=id&forHandle=@GoogleDevelopers"
+          echo "CONGRESS_API_KEY：$(tail4 "$CG")"
+          [ -n "$CG" ] && probe "congress.gov hearing" -H "X-Api-Key: $CG" \
+            "https://api.congress.gov/v3/hearing?format=json&limit=1"
+          echo "EIA_KEY：$(tail4 "$EIA")"
+          [ -n "$EIA" ] && probe "EIA v2 根目錄" "https://api.eia.gov/v2/?api_key=$EIA"
+          true
