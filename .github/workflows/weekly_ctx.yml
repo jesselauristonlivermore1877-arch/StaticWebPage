@@ -1,0 +1,75 @@
+# weekly_ctx.yml ─ 市場脈絡週報「每週脈絡」（E101；雲端舊53 12-06，Evans：「脈絡週報可以我都有看過」、【舊】總指揮裁示正式化）
+#   每週六 08:00 台北（週五美股收盤＝台北週六清晨之後；rc_chain 每小時 :23 已更新事件鏈）：
+#   tools/weekly_ctx.py → docs/data/weekly_ctx/<週五>.json＋index.json（留 12 週）＋把最新週報塞進 docs/data/pick_edm.json（量化 EDM › 政策 5 張）。
+#   正文由程式從已核對資料組成、不打 Gemini；價格每個數字雙來源核對，能核對的少於 4 個或程式句子有禁用字 → 不寫檔、整班失敗＋TG。
+#   手動觸發可帶 end（週五日期，例 2026-12-04）補出指定那週。
+name: 市場脈絡週報
+
+on:
+  schedule:
+    - cron: "0 0 * * 6"      # 週六 00:00 UTC＝台北週六 08:00
+  workflow_dispatch:
+    inputs:
+      end:
+        description: "週五日期（YYYY-MM-DD；空白＝最近一個已過的週五）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-ctx
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - name: 安裝套件
+        run: pip install -c "$GITHUB_WORKSPACE/CustomerServiceANDSales/requirements-lock.txt" requests certifi numpy
+      - name: 產出週報
+        working-directory: CustomerServiceANDSales
+        env:
+          END: ${{ inputs.end }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          if [ -n "$END" ]; then E="--end $END"; else E=""; fi
+          python tools/weekly_ctx.py --site ../StaticWebPage $E --patch-edm --tg "$RUNNER_TEMP/tg.txt"
+      - name: 提交
+        working-directory: StaticWebPage
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/weekly_ctx docs/data/pick_edm.json
+          if git diff --staged --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -qm "data: 市場脈絡週報 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3 4; do
+            if git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((2 ** i))
+          done
+          exit 1
+      - name: TG
+        if: always()
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          OK: ${{ job.status }}
+        run: |
+          [ -n "$TG_BOT_TOKEN" ] || exit 0
+          if [ "$OK" = "success" ] && [ -s "$RUNNER_TEMP/tg.txt" ]; then M=$(cat "$RUNNER_TEMP/tg.txt")
+          else M="⚠️ 市場脈絡週報這班沒產出（網站沿用上一週）。log：$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; fi
+          curl -s -m 20 "https://api.telegram.org/bot$TG_BOT_TOKEN/sendMessage" --data-urlencode "chat_id=$TG_CHAT_ID" --data-urlencode "text=$M" >/dev/null || true
