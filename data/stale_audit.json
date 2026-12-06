@@ -1,8 +1,6 @@
 {
- "asof": "2026-12-07 01:36",
- "first_stale": {
-  "docs/data/fcf_tw.json|台灣企業負自由現金流（產業研究 › 現金流監測、EDM 台企負現金流）": "2026-12-06"
- },
+ "asof": "2026-12-07 02:19",
+ "first_stale": {},
  "rows": [
   {
    "name": "法說與報告擷取（簡報／法說清單）",
@@ -90,34 +88,26 @@
   {
    "name": "產業動向",
    "path": "data/industry_notes/*.md",
-   "date": "2026-12-06",
+   "date": "2026-12-07",
    "freq": "ev",
    "allow": 5,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 GEA 法說報告（ir_report_watch）／gemini_watch",
    "who": "W",
    "note": "上游：法說簡報",
    "why": [],
-   "cid": "industry_notes",
-   "up_info": [
-    {
-     "up": "ir_slides",
-     "first_newer": "2026-12-07",
-     "up_last": "2026-12-07",
-     "lag_td": 0
-    }
-   ]
+   "cid": "industry_notes"
   },
   {
    "name": "產業動向（網站檔）",
    "path": "docs/data/industry_notes.json",
-   "date": "2026-12-06",
+   "date": "2026-12-07",
    "freq": "ev",
    "allow": 5,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml industry_notes.py",
    "who": "雲端",
@@ -750,20 +740,18 @@
   {
    "name": "台灣企業負自由現金流（產業研究 › 現金流監測、EDM 台企負現金流）",
    "path": "docs/data/fcf_tw.json",
-   "date": null,
+   "date": "2026-12-06",
    "freq": "wk",
    "allow": 0,
-   "lag_td": null,
-   "days": null,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 fcf_tw.yml（每週六 02:10）tools/fcf_tw.py",
    "who": "雲端",
    "note": "E105 12-06 雲端舊54；財報季頻、每週重跑核對；mopsov 擋就下週接著抓",
-   "why": [
-    "讀不到內容日期（docs/data/fcf_tw.json key:asof）"
-   ],
+   "why": [],
    "cid": "fcf_tw",
-   "at": null
+   "at": "2026-12-06"
   },
   {
    "name": "13F 機構持股",
@@ -3331,6 +3319,23 @@
    "cid": "pick_edm"
   },
   {
+   "name": "EDM 市場主軸・現金流監測〔fcftw〕",
+   "path": "docs/data/pick_edm.json#fcftw",
+   "date": "2026-12-06",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm"
+  },
+  {
    "name": "EDM 財務面選股・財務面〔fin〕",
    "path": "docs/data/pick_edm.json#fin",
    "date": "2026-12-07",
@@ -3792,11 +3797,11 @@
   {
    "name": "EDM 產業動向・AI 研究報告・產業研究〔res〕",
    "path": "docs/data/pick_edm.json#res",
-   "date": "2026-12-06",
+   "date": "2026-12-07",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -4741,11 +4746,11 @@
   {
    "name": "正式站巡檢",
    "path": "docs/data/site_smoke.json",
-   "date": "2026-12-06",
+   "date": "2026-12-07",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 site_smoke.yml",
    "who": "雲端",
@@ -4786,11 +4791,11 @@
   {
    "name": "維運監控牆（E97）",
    "path": "docs/data/ops_wall.json",
-   "date": "2026-12-06",
+   "date": "2026-12-07",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 ops_wall.yml tools/ops_wall.py",
    "who": "雲端",
@@ -5129,7 +5134,7 @@
    "cid": "wd_strategy"
   }
  ],
- "n_stale": 1,
+ "n_stale": 0,
  "tg_day": "2026-12-06",
  "fp": {
   "insider_mp": {
@@ -5142,6 +5147,14 @@
   }
  },
  "unmanaged": [
+  {
+   "kind": "檔案",
+   "item": "docs/data/btc.json",
+   "n": 1,
+   "ex": [
+    "docs/data/btc.json"
+   ]
+  },
   {
    "kind": "網頁讀取路徑",
    "item": "docs/data/btc.json",
