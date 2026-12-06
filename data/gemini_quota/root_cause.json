@@ -129,18 +129,33 @@
   },
   "2026-12-06": {
    "gemini-3.5-flash-lite": {
-    "req": 1,
-    "tok": 1439
+    "req": 5,
+    "tok": 15573
+   },
+   "gemini-3.6-flash": {
+    "req": 2,
+    "tok": 72175,
+    "e429_web": 1
    }
   }
  },
  "tpm": [
   [
-   1796552211.734189,
-   1439
+   1796600671.8878381,
+   494
+  ],
+  [
+   1796600685.0828865,
+   1454
   ]
  ],
- "search_dead": {},
+ "search_dead": {
+  "2026-12-06": {
+   "at": "12-06 23:29",
+   "model": "gemini-3.6-flash",
+   "why": "quotaId= { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, "
+  }
+ },
  "gone": {
   "gemini-2.5-flash": {
    "at": "2026-12-03 07:49",
