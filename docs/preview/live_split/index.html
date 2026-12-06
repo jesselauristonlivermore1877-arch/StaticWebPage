@@ -249,6 +249,7 @@ function sg(x,n){if(x===null||x===undefined||!isFinite(x))return '—';var s=Num
 function cl(x){return !isFinite(x)||x===null?'rp-mut':(x>0?'rp-up':(x<0?'rp-dn':'rp-mut'));}
 function esc(s){return String(s===null||s===undefined?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function isN(){return !!(D&&D.session==='night');}
+function dk(j){return j?(j.session==='night'?'N:':'')+j.day:'';}   // 日期鍵：夜盤＝"N:<日>"（日盤、夜盤共用 /api/live?k=rp，靠 session 分）
 function isTabs(){return MQ.matches&&mlay==='tab';}
 function at(a,i){return (a&&i<a.length)?a[i]:null;}
 function lastNN(a,i){for(var j=Math.min(i,a.length-1);j>=0;j--){if(a[j]!==null&&a[j]!==undefined)return a[j];}return null;}
@@ -516,7 +517,7 @@ function render(){
 // ═════════ 夜盤（E83 追加：【新】總指揮 12-04 深夜；Evans「夜盤也有…搭配逐字稿和台指期走勢…AI 在旁邊輔助判讀」） ═════════
 var TABSN=[{id:'sec',nm:'總經事件卡',lv:'總經'},{id:'ev',nm:'事件鏈',lv:'消息情緒'},{id:'lead',nm:'外盤對照',lv:'籌碼'},{id:'seg',nm:'轉折段',lv:'價格技術'}];
 function nightTitles(on){
-  var A=on?{ev:['事件鏈','總經・逐字稿・新聞｜主軸'],sec:['總經事件卡','總經'],lead:['外盤對照','NQ・ES・YM・費半'],seg:['轉折段','價格技術｜誰在轉折當下']}
+  var A=on?{ev:['事件鏈','總經・逐字稿・新聞｜主軸'],sec:['總經事件卡','總經'],lead:['外盤對照','期指・個股・比特幣'],seg:['轉折段','價格技術｜誰在轉折當下']}
           :{ev:['事件鏈','消息情緒｜主軸'],sec:['族群','產業'],lead:['領先股','籌碼'],seg:['轉折段','價格技術']};
   for(var k in A){var a=document.querySelector('[data-nm="'+k+'"]'),b=document.querySelector('[data-lv="'+k+'"]');if(a)a.textContent=A[k][0];if(b)b.textContent=A[k][1];}
   $('rpFutH').textContent=on?'台指期夜盤 1 分走勢':'台指期 1 分走勢';
@@ -617,12 +618,25 @@ function nMacro(){
   return h;
 }
 function nExt(){
-  var c=cut,R=[['台指期夜盤',null],['NQ','NQ'],['ES','ES'],['YM','YM'],['費半','SOX']],h='<section class="rp-card"><h2>外盤對照（截至 '+D.t[c]+'）</h2><div class="rp-tw"><table class="rp-tbl"><thead><tr><th>商品</th><th>最新</th><th>相對 15:01</th><th>近 15 分</th><th>近 60 分</th></tr></thead><tbody>';
+  var c=cut,R=[['台指期夜盤',null],['NQ','NQ'],['ES','ES'],['YM','YM'],['費半','SOX'],['比特幣','BTC']],h='<section class="rp-card"><h2>外盤對照（截至 '+D.t[c]+'）</h2><div class="rp-tw"><table class="rp-tbl"><thead><tr><th>商品</th><th>最新</th><th>相對 15:01</th><th>近 15 分</th><th>近 60 分</th></tr></thead><tbody>';
   R.forEach(function(r){var v,p,a,b;
     if(!r[1]){v=D.fut[c];p=(v/D.fut[0]-1)*100;a=(v/D.fut[Math.max(0,c-15)]-1)*100;b=(v/D.fut[Math.max(0,c-60)]-1)*100;}
-    else{var q=px(r[1],c);if(!q){h+='<tr><td>'+r[0]+'</td><td colspan="4" class="rp-mut">'+(r[1]==='SOX'?'美股 22:30 開盤後才有':'沒有資料')+'</td></tr>';return;}v=q.v;p=q.p;a=chg(r[1],c,15);b=chg(r[1],c,60);}
+    else{var q=px(r[1],c);if(!q){if(r[1]==='BTC'&&!D.ext.BTC)return;h+='<tr><td>'+r[0]+'</td><td colspan="4" class="rp-mut">'+(r[1]==='SOX'?'美股 22:30 開盤後才有':'沒有資料')+'</td></tr>';return;}v=q.v;p=q.p;a=chg(r[1],c,15);b=chg(r[1],c,60);}
     h+='<tr><td>'+r[0]+'</td><td>'+f(v,r[1]?2:0)+'</td><td class="'+cl(p)+'">'+sg(p,2)+'%</td><td class="'+cl(a)+'">'+sg(a,2)+'%</td><td class="'+cl(b)+'">'+sg(b,2)+'%</td></tr>';});
   h+='</tbody></table></div><p class="rp-note">費半是現貨，「相對」以它開盤第一根為基準。外盤 Yahoo Finance 1 分K（期貨約延遲 10 分），K 棒時間已換成結束分鐘、跟台指期對齊。</p>';
+  var B=D.btc;if(B&&B.last)h+='<p class="rp-note">比特幣報價檔（本站首頁同一份，'+esc(B.asof||'')+'）：'+f(B.last,2)+' 美元，24 小時 <span class="'+cl(B.pct24)+'">'+sg(B.pct24,2)+'%</span>（高 '+f(B.high24,0)+'／低 '+f(B.low24,0)+'）。</p>';
+  // 美股個股：台積電 ADR、七大巨頭、SpaceX、Anthropic（代號每天用交易所清單查證，查到才放）
+  var S=Object.keys(D.ext).filter(function(k){return D.ext[k].grp==='stk';});
+  if(S.length){
+    h+='<h3>美股個股（相對前一交易日收盤）</h3><div class="rp-tw"><table class="rp-tbl"><thead><tr><th>個股</th><th>最新</th><th>漲跌</th><th>近 15 分</th><th>近 60 分</th></tr></thead><tbody>';
+    S.forEach(function(k){var e=D.ext[k],q=px(k,c),nm=esc(e.nm)+' <span class="rp-mut">'+esc(e.sym)+'</span>';
+      if(!q){h+='<tr><td>'+nm+'</td><td>'+(e.pc?f(e.pc,2):'—')+'</td><td colspan="3" class="rp-mut">22:30 開盤後才有（左邊是前收）</td></tr>';return;}
+      var a=chg(k,c,15),b=chg(k,c,60);
+      h+='<tr><td>'+nm+'</td><td>'+f(q.v,2)+'</td><td class="'+cl(q.p)+'">'+sg(q.p,2)+'%</td><td class="'+cl(a)+'">'+sg(a,2)+'%</td><td class="'+cl(b)+'">'+sg(b,2)+'%</td></tr>';});
+    h+='</tbody></table></div>';
+  }
+  var V=D.verify;
+  if(V)h+='<p class="rp-note">個股代號與上市狀態：'+esc(V.src)+'（'+esc((V.file_time||[])[0]||V.at)+' 版）逐檔核對，查到才放'+((V.miss||[]).length?'；這晚查不到、未放：'+esc(V.miss.join('、')):'')+'。報價 Yahoo Finance 1 分K（美股約延遲 15 分內），僅供對照，非投資建議。</p>';
   // 同向程度：近 60 分台指 vs NQ 每分鐘漲跌同號比例
   var n=0,s=0;if(D.ext.NQ)for(var i=Math.max(1,c-59);i<=c;i++){var x=D.ext.NQ.px[i],y=D.ext.NQ.px[i-1];if(x===null||y===null)continue;var u=D.fut[i]-D.fut[i-1],w=x-y;if(!u||!w)continue;n++;if((u>0)===(w>0))s++;}
   if(n)h+='<p class="rp-note">近 60 分鐘台指期與 NQ 每分鐘漲跌同向 '+s+'／'+n+'（'+Math.round(s/n*100)+'%）。</p>';
@@ -649,7 +663,7 @@ function renderNight(){
   $('rpModeLive').textContent='夜盤進行中';$('rpModePost').textContent=D.live?'到目前':'收盤後';
   $('rpCutWrap').style.display=mode==='live'?'contents':'none';$('rpCut').max=n-1;$('rpCut').value=cut;
   var st=$('rpStatus');
-  if(mode==='live'){st.className='rp-pill rp-live';st.textContent='● 夜盤（模擬）資料到 '+D.t[cut];}
+  if(mode==='live'){st.className='rp-pill rp-live';st.textContent='● 夜盤（'+(LV.on&&dk(D)===LV.day?(LV.follow?'即時':'回看'):'模擬')+'）資料到 '+D.t[cut]+(LV.err?'｜'+LV.err:'');}
   else{st.className='rp-pill '+(D.live?'rp-live':'rp-done');st.textContent=D.live?'● 夜盤進行中｜資料到 '+D.upto:'夜盤收盤｜'+D.t[n-1]+' 定稿';}
   nKpis();nDrawFut();nDrawExt();renderTabs();renderLay();renderPane();
 }
@@ -660,17 +674,18 @@ function getDays(){return RP_MEMBER?fetch('data_rpl_days.bin',{cache:'no-cache',
   :Promise.all([fetch('../intraday_replay_live/data/days.json',{cache:'no-store'}).then(function(r){return r.json();}),
     fetch('data/nights.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})])
     .then(function(r){return r[0].concat(r[1].map(function(d){return 'N:'+d;})).sort(function(a,b){return a.replace('N:','')+(a[0]==='N'?'n':'d')<b.replace('N:','')+(b[0]==='N'?'n':'d')?-1:1;});});}
-function getDay(d){if(d.indexOf('N:')===0)return fetch('data/night_'+d.slice(2)+'.json',{cache:'no-store'}).then(function(r){return r.json();});
+function getDay(d){if(d.indexOf('N:')===0)return RP_MEMBER?fetch('data_rpn_'+d.slice(2)+'.bin',{cache:'no-cache',credentials:'same-origin'}).then(gz)
+    :fetch('data/night_'+d.slice(2)+'.json',{cache:'no-store'}).then(function(r){return r.json();});
   return RP_MEMBER?fetch('data_rpl_'+d+'.bin',{cache:'no-cache',credentials:'same-origin'}).then(gz)
   :fetch('../intraday_replay_live/data/'+d+'.json',{cache:'no-store'}).then(function(r){return r.json();});}
 function getLive(){return fetch('/api/live?k=rp&v='+encodeURIComponent(LV.ts),{cache:'no-store',credentials:'same-origin'}).then(function(r){
   if(r.status===204)return null;if(r.status!==200)throw new Error('HTTP '+r.status);LV.ts=r.headers.get('x-live-ts')||'';return gz(r);});}
 function show(j,keepCut){
-  var was=D&&D.day===j.day?cut:null;D=j;CUM=null;if($('rpDayTxt'))$('rpDayTxt').textContent=j.day;
-  if(LV.on&&j.day===LV.day){mode=j.live?'live':'post';cut=(LV.follow||was===null)?j.t.length-1:Math.min(was,j.t.length-1);}
+  var was=D&&dk(D)===dk(j)?cut:null;D=j;CUM=null;if($('rpDayTxt'))$('rpDayTxt').textContent=j.day;
+  if(LV.on&&dk(j)===LV.day){mode=j.live?'live':'post';cut=(LV.follow||was===null)?j.t.length-1:Math.min(was,j.t.length-1);}
   else if(mode==='live'&&!keepCut){var i=j.t.indexOf(j.session==='night'?'22:00':'10:30');cut=i>=0?i:Math.floor(j.t.length/2);}
-  if(j.session==='night'){$('rpFoot').textContent='資料：台指期夜盤 TXF_SJ 1 分K；外盤 Yahoo Finance 1 分K（NQ=F、ES=F、YM=F、^SOX，期貨約延遲 10 分）；總經公布值 FRED（BLS 官方數字）＋M36 判讀規則；新聞 news_live（權威來源）；逐字稿＝有時間戳、經字幕比對的句子；AI 判讀＝Gemini Flash Lite，數字經程式核對。組資料程式 tools/rp_night.py；產出 '+j.made+'。';render();return;}
-  $('rpFoot').textContent=(LV.on&&j.day===LV.day?'資料：W 盤中每分鐘推（tools/replay_live.py：breadth、flow、est_vol、權證事件、news_fast、TXF_SJ）；':(RP_MEMBER?'資料：收盤後全天版（tools/replay_live.py --pack）；':'資料：StaticWebPage data/intraday/'+j.day+'（breadth、flow_final、est_vol、events、wflow_final）＋daily.npz＋news_live＋replay_build 盤後段落；'))+'組資料程式 tools/rp_core.py（預覽與正式同一段）；產出 '+j.made+'。';
+  if(j.session==='night'){$('rpFoot').textContent=(LV.on&&dk(j)===LV.day?'資料：W 夜盤每 2 分鐘推（tools/rp_night.py --live）；':'')+'資料：台指期夜盤 TXF_SJ 1 分K；外盤 Yahoo Finance 1 分K（NQ=F、ES=F、YM=F、^SOX、BTC-USD、美股個股，期貨約延遲 10 分）；總經公布值 FRED（BLS 官方數字）＋M36 判讀規則；新聞 news_live（權威來源）；逐字稿＝有時間戳、經字幕比對的句子；AI 判讀＝Gemini Flash Lite，數字經程式核對。組資料程式 tools/rp_night.py；產出 '+j.made+'。';render();return;}
+  $('rpFoot').textContent=(LV.on&&dk(j)===LV.day?'資料：W 盤中每分鐘推（tools/replay_live.py：breadth、flow、est_vol、權證事件、news_fast、TXF_SJ）；':(RP_MEMBER?'資料：收盤後全天版（tools/replay_live.py --pack）；':'資料：StaticWebPage data/intraday/'+j.day+'（breadth、flow_final、est_vol、events、wflow_final）＋daily.npz＋news_live＋replay_build 盤後段落；'))+'組資料程式 tools/rp_core.py（預覽與正式同一段）；產出 '+j.made+'。';
   render();
 }
 function load(day){
@@ -683,8 +698,8 @@ function poll(){
   clearTimeout(LV.timer);
   if(!LV.on)return;
   if(document.hidden){LV.timer=setTimeout(poll,30000);return;}
-  getLive().then(function(j){LV.err='';if(j&&j.day===LV.day)show(j);else if(D&&D.day===LV.day)render();
-    if(D&&D.day===LV.day&&D.live&&D.upto<'13:25')LV.timer=setTimeout(poll,30000);})
+  getLive().then(function(j){LV.err='';if(j&&dk(j)===LV.day)show(j);else if(D&&dk(D)===LV.day)render();
+    if(D&&dk(D)===LV.day&&D.live&&(isN()||D.upto<'13:25'))LV.timer=setTimeout(poll,isN()?60000:30000);})
   .catch(function(e){LV.err='即時讀取失敗，30 秒後重試';if(D)render();LV.timer=setTimeout(poll,30000);});
 }
 function opt(days){$('rpDay').innerHTML=days.slice().reverse().map(function(d){return '<option value="'+d+'">'+(d.indexOf('N:')===0?d.slice(2)+' 夜盤':d+' 日盤')+'</option>';}).join('');}
@@ -718,13 +733,14 @@ if(MQ.addEventListener)MQ.addEventListener('change',function(){if(D)render();});
 var sv=ls('rp_tab');if(sv&&TABS.some(function(t){return t.id===sv;}))tab=sv;
 if(RP_MEMBER){
   document.title='盤中即時復盤';$('rpH1').textContent='盤中即時復盤';
-  $('rpSub').textContent='一個畫面：左＝大盤狀態、右＝子標籤（依 產業 → 消息情緒 → 籌碼 → 價格技術 排序）。盤中每分鐘更新（停在最新時自動跟著前進；拉滑桿可回看當天任一分鐘）；收盤後換成全天定稿版。';
+  $('rpSub').textContent='一個畫面同時看：大盤數字在頂端，子標籤依 產業 → 消息情緒 → 籌碼 → 價格技術 排序。日盤 09:01 起每分鐘更新、夜盤 15:01 起每 2 分鐘更新（停在最新時自動跟著前進；拉滑桿可回看任一分鐘）；收盤後換成定稿版。日期選單可切日盤／夜盤。';
   mode='post';
   Promise.all([getDays(),getLive().catch(function(){return null;})]).then(function(r){
     var days=r[0]||[],j=r[1];
-    if(j&&days.indexOf(j.day)<0&&(!days.length||j.day>days[days.length-1])){   // 今天還沒包進收盤後全天版（13:40 前）→ 顯示即時那份
-      LV.day=j.day;LV.on=true;days=days.concat([j.day]);opt(days);$('rpDay').value=j.day;show(j);
-      if(j.live&&j.upto<'13:25')LV.timer=setTimeout(poll,30000);return;}
+    var K=dk(j),srt=function(a){return a.slice().sort(function(x,y){var p=x.replace('N:','')+(x[0]==='N'?'n':'d'),q=y.replace('N:','')+(y[0]==='N'?'n':'d');return p<q?-1:1;});};
+    if(j&&days.indexOf(K)<0&&(!days.length||srt(days.concat([K])).pop()===K)){   // 今天（或今晚）還沒包進收盤後定稿版 → 顯示即時那份；日盤 09:00～13:36、夜盤 15:00～05:00 共用 k=rp
+      LV.day=K;LV.on=true;days=srt(days.concat([K]));opt(days);$('rpDay').value=K;show(j);
+      if(j.live&&(j.session==='night'||j.upto<'13:25'))LV.timer=setTimeout(poll,j.session==='night'?60000:30000);return;}
     if(!days.length){$('rpPane').innerHTML='<div class="rp-card">還沒有資料（盤中 09:01 起每分鐘更新）。</div>';return;}
     opt(days);load(days[days.length-1]);
   });
