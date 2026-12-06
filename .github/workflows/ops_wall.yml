@@ -1,0 +1,61 @@
+# ops_wall.yml ─ 維運監控牆資料（E97，雲端新44 12-05；【新】總指揮派工）
+#   Evans 12-05：「這個維運頁就很像保全監控頁面一樣…發生問題他亮起紅燈綠燈或是警示黃燈 我就知道出了甚麼問題我們就安排維修工(視窗)去維修」
+#   程式：CustomerServiceANDSales tools/ops_wall.py（只用標準庫）。讀 docs/data/freshness.json（每日戰情更新寫）、contracts.json 的 expects（交辦驗收）、
+#         GitHub Actions 每支 workflow 最近一班、每日戰情更新最近一班 log（soft_fail／check_web 警告）、docs/data/ops/local_W|S.json（本機心跳）、Worker /health。
+#   產出：docs/data/ops_wall.json（監控牆）、ops_wall_dot.json（頁首小鈕燈色）。網站 #ops／頁首「維運」小鈕讀。
+#   觸發：每小時＋每日戰情更新跑完（成功或失敗都跑）＋手動。
+name: 維運監控牆
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_run:
+    workflows: ["每日戰情更新"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: ops-wall
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+          sparse-checkout: |
+            tools/ops_wall.py
+            research/freshness
+            template.html
+          sparse-checkout-cone-mode: false
+      - name: 產生監控牆
+        working-directory: CustomerServiceANDSales
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/ops_wall.py ../StaticWebPage --write
+      - name: 推上
+        working-directory: StaticWebPage
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/ops_wall.json docs/data/ops_wall_dot.json
+          if git diff --staged --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -qm "data: 維運監控牆 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3 4; do
+            if git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; then echo "✓ 已推上"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((2 ** i))
+          done
+          exit 1

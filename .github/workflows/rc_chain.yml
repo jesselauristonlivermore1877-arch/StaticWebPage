@@ -1,0 +1,59 @@
+# rc_chain.yml ─ 根因「跨日事件鏈」＋美國官方來源每小時更新（雲端新45 12-05；【新】總指揮派工 E94／E96，Evans 12-05：預覽「可以」、美國官方來源「有API就串API」）
+#   ① tools/us_official.py：SEC EDGAR 觀察名單（tools/us_watch.json）申報、Federal Register（BIS／USTR／OFAC／行政命令）、Fed 新聞稿與演講、白宮總統行動
+#      → docs/data/us_official/latest.json（最近 3 天）。全部免費、免金鑰、通用 User-Agent（不帶個資）。
+#   ② tools/rc_chain.py：持續事件（threads.json）＋EDGAR 官方節點（NT 10-Q 附原文要點）＋主體名新查（Google News，權威出處開頁核對）＋傳聞分級＋價格先動
+#      → docs/data/root_cause/chains.json。不打 Gemini。
+#   根因追蹤班（root_cause.yml）每班結尾也會重算 chains.json；這支補「兩班之間」的官方申報（例：NT 10-Q 美東 16:45＝台灣 05:45 申報，下一班根因要 07:30）。
+#   GitHub 排程常延遲 → 分鐘錯開 :23。
+name: 根因事件鏈與美國官方來源
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rc-chain
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - name: 安裝套件
+        run: pip install -c "$GITHUB_WORKSPACE/CustomerServiceANDSales/requirements-lock.txt" requests certifi numpy feedparser googlenewsdecoder beautifulsoup4
+      - name: 美國官方來源
+        working-directory: CustomerServiceANDSales
+        run: python tools/us_official.py --site ../StaticWebPage --days 3 || echo "✗ 美國官方來源失敗（繼續事件鏈）"
+      - name: 跨日事件鏈
+        working-directory: CustomerServiceANDSales
+        run: python tools/rc_chain.py --site ../StaticWebPage
+      - name: 提交
+        working-directory: StaticWebPage
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/us_official docs/data/root_cause/chains.json 2>/dev/null || true
+          if git diff --staged --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -qm "data: 根因事件鏈與美國官方來源 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3 4; do
+            if git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((2 ** i))
+          done
+          exit 1

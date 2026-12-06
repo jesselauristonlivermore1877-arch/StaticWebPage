@@ -1,7 +1,7 @@
 {
- "version": "2026-10-11",
+ "version": "2026-12-05",
  "owner": "雲端（StaticWebPage）擁有；本機 tools/registry_check.py 只讀不改",
- "rule": "收錄標準（Evans 2026-10-04）：有權威性、有市場影響力。「現在的狀態」（誰在任、上市與否、公司結構）以官方發布為準；權威媒體有一個核對通過就算通過；維基不拿來判斷誰現任。新聞量多不代表有參考性。 2026-10-11（Evans v6-2）：正規新聞媒體一律收（國內 20 家以上＋美股主要財經科技媒體），內容農場、匿名轉貼站不收；條款禁止的照舊不收；免費原則不變。",
+ "rule": "收錄標準（Evans 2026-10-04）：有權威性、有市場影響力。「現在的狀態」（誰在任、上市與否、公司結構）以官方發布為準；權威媒體有一個核對通過就算通過；維基不拿來判斷誰現任。新聞量多不代表有參考性。 2026-10-11（Evans v6-2）：正規新聞媒體一律收（國內 20 家以上＋美股主要財經科技媒體），內容農場、匿名轉貼站不收；條款禁止的照舊不收；免費原則不變。 2026-12-05（Evans E96）：加紐約時報、BBC、華盛頓郵報、衛報、ABC News、NPR、Semafor、Forbes（Forbes 撰稿人專欄 /sites/ 不算）。",
  "fields": "name＝顯示名；kind＝official／agency（國家通訊社）／media（財經媒體）；cty＝國家；src_rx＝比對 Google News 來源名稱的正規式（不分大小寫）；domains＝網域（registry_check 核對出處網址用）；scope＝限定用途（有寫才限制）；domains＝把 sources 的網域攤平（本機 registry_check 讀這個；only_cty＝cn 表示只收中國官方宣布）",
  "sources": [
   {
@@ -538,6 +538,98 @@
    ],
    "since": "2026-10-11",
    "why": "Evans 10-11 v6-2：正規新聞媒體一律收（內容農場、匿名轉貼站不收）"
+  },
+  {
+   "name": "紐約時報",
+   "kind": "media",
+   "cty": "us",
+   "src_rx": "new york times|^nytimes|紐約時報",
+   "domains": [
+    "nytimes.com",
+    "cn.nytimes.com"
+   ],
+   "since": "2026-12-05",
+   "why": "Evans 12-05（E96）：擴大美國與國際權威媒體"
+  },
+  {
+   "name": "BBC",
+   "kind": "media",
+   "cty": "gb",
+   "src_rx": "^bbc|英國廣播",
+   "domains": [
+    "bbc.com",
+    "bbc.co.uk"
+   ],
+   "since": "2026-12-05",
+   "why": "Evans 12-05（E96）：擴大美國與國際權威媒體"
+  },
+  {
+   "name": "華盛頓郵報",
+   "kind": "media",
+   "cty": "us",
+   "src_rx": "washington post|華盛頓郵報",
+   "domains": [
+    "washingtonpost.com"
+   ],
+   "since": "2026-12-05",
+   "why": "Evans 12-05（E96）：擴大美國與國際權威媒體"
+  },
+  {
+   "name": "衛報",
+   "kind": "media",
+   "cty": "gb",
+   "src_rx": "^the guardian|^guardian|衛報",
+   "domains": [
+    "theguardian.com"
+   ],
+   "since": "2026-12-05",
+   "why": "Evans 12-05（E96）：擴大美國與國際權威媒體"
+  },
+  {
+   "name": "ABC News",
+   "kind": "media",
+   "cty": "us",
+   "src_rx": "^abc news",
+   "domains": [
+    "abcnews.go.com",
+    "abc.net.au"
+   ],
+   "since": "2026-12-05",
+   "why": "Evans 12-05（E96）：擴大美國與國際權威媒體"
+  },
+  {
+   "name": "NPR",
+   "kind": "media",
+   "cty": "us",
+   "src_rx": "^npr$|national public radio",
+   "domains": [
+    "npr.org"
+   ],
+   "since": "2026-12-05",
+   "why": "Evans 12-05（E96）：擴大美國與國際權威媒體"
+  },
+  {
+   "name": "Semafor",
+   "kind": "media",
+   "cty": "us",
+   "src_rx": "^semafor",
+   "domains": [
+    "semafor.com"
+   ],
+   "since": "2026-12-05",
+   "why": "Evans 12-05（E96）：擴大美國與國際權威媒體"
+  },
+  {
+   "name": "Forbes",
+   "kind": "media",
+   "cty": "us",
+   "src_rx": "^forbes",
+   "domains": [
+    "forbes.com"
+   ],
+   "since": "2026-12-05",
+   "why": "Evans 12-05（E96）：擴大美國與國際權威媒體",
+   "scope": "forbes.com/sites/ 是撰稿人專欄（投稿性質），不算權威（root_cause.is_ugc 擋）"
   }
  ],
  "not_accepted": "維基百科（不判斷現任）；內容農場、聚合轉貼站（LINE TODAY、BigGo；Yahoo 轉載別家的以原媒體判斷，Yahoo 股市自製新聞收）；toalpha.tw、alphamemo（不可抓）",
@@ -811,6 +903,50 @@
   {
    "domain": "theinformation.com",
    "name": "The Information"
+  },
+  {
+   "domain": "nytimes.com",
+   "name": "紐約時報"
+  },
+  {
+   "domain": "cn.nytimes.com",
+   "name": "紐約時報"
+  },
+  {
+   "domain": "bbc.com",
+   "name": "BBC"
+  },
+  {
+   "domain": "bbc.co.uk",
+   "name": "BBC"
+  },
+  {
+   "domain": "washingtonpost.com",
+   "name": "華盛頓郵報"
+  },
+  {
+   "domain": "theguardian.com",
+   "name": "衛報"
+  },
+  {
+   "domain": "abcnews.go.com",
+   "name": "ABC News"
+  },
+  {
+   "domain": "abc.net.au",
+   "name": "ABC News"
+  },
+  {
+   "domain": "npr.org",
+   "name": "NPR"
+  },
+  {
+   "domain": "semafor.com",
+   "name": "Semafor"
+  },
+  {
+   "domain": "forbes.com",
+   "name": "Forbes"
   }
  ]
 }
