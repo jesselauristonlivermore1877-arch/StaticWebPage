@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>比特幣首頁小卡</title>
+<style>
+/* 站上色票（template.html 同一組），預覽頁自帶 */
+:root{--up:#E5484D;--down:#12A366;--acc:#D9A441;--sans:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+[data-theme="dark"]{--bg:#000;--surface:#111;--raise:#1E1E1E;--chip:#2B2B2B;--ink-1:#F5F5F5;--ink-2:#A3A3A3;--ink-3:#666;--line:#2A2A2A}
+[data-theme="light"]{--bg:#F4F6F4;--surface:#FFF;--raise:#EDF0EE;--chip:#E4E9E6;--ink-1:#0F161D;--ink-2:#44515E;--ink-3:#68757F;--line:#DDE3E0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink-1);font:14px/1.6 var(--sans)}
+main{max-width:1280px;margin:0 auto;padding:14px 16px 60px}
+h1{font-size:19px;margin:4px 0 2px} h2{font-size:15.5px;margin:22px 0 6px}
+.pv-m{color:var(--ink-2);font-size:12.5px;margin:0 0 6px} .pv-m b{color:var(--ink-1)}
+.pv-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pv-top button{border:1px solid var(--line);background:var(--surface);color:var(--ink-1);border-radius:6px;padding:2px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.pv-box{border:1px dashed var(--line);border-radius:10px;padding:8px;margin:6px 0}
+.pv-ul{margin:4px 0 0;padding-left:20px;color:var(--ink-2);font-size:13px} .pv-ul li{margin:2px 0}
+/* 示意：既有首頁指數列（只畫外框，不放數字） */
+.pv-wi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.pv-wi>div{border:1px solid var(--line);border-radius:10px;background:var(--surface);height:96px;padding:5px 9px;color:var(--ink-3);font-size:11.5px}
+@media (max-width:900px){.pv-wi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.pv-wi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ══ 比特幣小卡（bc- 前綴；套版時整段搬進 template.html，不碰既有 wi- 樣式） ══ */
+.bc-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 0;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:13px;white-space:normal;min-width:0}
+.bc-nm{color:var(--ink-3);font-size:12px;flex:none}
+.bc-v{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;flex:none}
+.bc-pc{font-size:12.5px;font-variant-numeric:tabular-nums;flex:none}
+.bc-up{color:var(--up)} .bc-dn{color:var(--down)}
+.bc-ch{position:relative;flex:1 1 220px;min-width:160px;height:34px;cursor:crosshair;touch-action:pan-y}
+.bc-ch svg{width:100%;height:100%;display:block}
+.bc-tp{display:none;position:absolute;top:-30px;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:2px 7px;font-size:11.5px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.15);pointer-events:none}
+.bc-vx{display:none;position:absolute;top:0;bottom:0;border-left:1px dashed var(--ink-3);pointer-events:none}
+.bc-lb{font-size:10.5px;color:var(--ink-3);flex:none}
+.bc-src{color:var(--ink-3);font-size:11px;flex:1 1 100%;line-height:1.4}
+.bc-stale{opacity:.6}
+@media (min-width:901px){.bc-src{flex:0 1 auto;margin-left:auto;text-align:right}}
+@media (max-width:520px){.bc-row{gap:6px 8px} .bc-ch{flex-basis:100%;order:5} .bc-src{order:6}}
+</style></head>
+<body><main>
+<div class="pv-top"><h1>比特幣首頁小卡（預覽）</h1><button type="button" id="pv-th">切換深淺色</button></div>
+<p class="pv-m">雲端舊50・E104（Evans 12-06：「我們好像沒有接比特幣報價把它接上去首頁可以放」）。資料＝<b>Coinbase Exchange 公開行情</b>（BTC-USD），每一份都用 <b>Kraken 公開行情</b>核對：現價差 ≤ 0.5%、24 小時漲跌差 ≤ 0.6 個百分點、近 30 日每日收盤逐日差 ≤ 1%，沒過就不更新（程式 tools/btc_quote.py）。正式版跟根因事件鏈同一支排程每小時更新。</p>
+
+<h2>建議擺法：首頁指數列下面一條細列</h2>
+<p class="pv-m">指數列是 6 格（桌機 6 欄、平板 3 欄、手機 2 欄），直接塞第 7 格會多出一排只剩 1 格；所以另開一條細列，三種寬度都整齊。只寫價格，不寫解讀。</p>
+<div class="pv-box">
+  <div class="pv-wi"><div>加權（既有）</div><div>費半（既有）</div><div>NQ（既有）</div><div>YM（既有）</div><div>KOSPI／夜間焦點（既有）</div><div>日經／夜間焦點（既有）</div></div>
+  <div id="bc-home"></div>
+</div>
+<p class="pv-m">上面讀正式資料 <b>data/btc.json</b>（每小時更新；排程上線前這格是空的＝「讀不到就整列不出現」的樣子）。下面讀本頁存的 <span id="pv-asof">—</span> 快照，超過 3 小時就是「資料較舊」變淡的樣子：</p>
+<div class="pv-box"><div id="bc-snap"></div></div>
+
+<h2>規格</h2>
+<ul class="pv-ul">
+<li>第一排：名稱｜現價（美元）｜24 小時漲跌（點數＋百分比，現價對 24 小時前；紅漲綠跌同全站）。</li>
+<li>走勢：近 30 個每日收盤（UTC 日界，最後一點是現價）；滑鼠移過去或手指點一下顯示當天收盤與當日漲跌。</li>
+<li>出處列：來源、核對結果、資料時間（台北）。資料超過 3 小時沒更新 → 整列變淡、標「資料較舊」。</li>
+<li>資料檔 docs/data/btc.json；讀不到就整列不出現，不影響指數列。</li>
+<li>每日收盤用 Coinbase 1 小時K 算：12-06 實測 Coinbase 日K 11-13 那根收盤 64,113.26＝當日最低價，跟它自己的 1 小時K（68,236.54）與 Kraken（68,235.9）都對不上，所以日K 只對照不採用。</li>
+<li>不用 Binance：對美國 IP 回 HTTP 451（GitHub Actions 機房在美國，12-06 探針實測）。</li>
+</ul>
+<p class="pv-m">只陳述價格，非投資建議。</p>
+</main>
+<script>
+/* ══ 比特幣小卡：套版時 btcMount 整段搬進 template.html（網址改 data/btc.json），預覽與正式同一段 ══ */
+function btcMount(box, url) {
+  if (!box) return;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const F = (v, d) => v == null ? "—" : Number(v).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+  fetch(url, {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null).then(J => {
+    if (!J || !J.last || !(J.d30 || []).length) { box.innerHTML = ""; return; }
+    const up = J.pct24 >= 0, cls = up ? "bc-up" : "bc-dn", ar = up ? "▲" : "▼";
+    const age = (Date.now() - new Date(String(J.asof).replace(" ", "T") + ":00+08:00").getTime()) / 3600e3;
+    const P = J.d30, v = P.map(p => p[1]), a = Math.min(...v), b = Math.max(...v), W = 300, H = 34;
+    const X = i => (i / (v.length - 1)) * W, Y = c => 2 + (H - 4) * (1 - (c - a) / ((b - a) || 1));
+    const up30 = v[v.length - 1] >= v[0];
+    box.innerHTML = `<div class="bc-row${age > 3 ? " bc-stale" : ""}" title="BTC-USD｜${E(J.src)}｜${E(J.src_check)}核對">` +
+      `<span class="bc-nm">比特幣 BTC</span><span class="bc-v">$${F(J.last, 0)}</span>` +
+      `<span class="bc-pc ${cls}">${ar}${F(Math.abs(J.chg24), 0)} ${ar}${F(Math.abs(J.pct24), 2)}%<small style="color:var(--ink-3)">（24 小時）</small></span>` +
+      `<span class="bc-lb">30 日</span><div class="bc-ch"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="比特幣近 30 日每日收盤走勢">` +
+      `<polyline fill="none" stroke="${up30 ? "var(--up)" : "var(--down)"}" stroke-width="1.6" vector-effect="non-scaling-stroke" points="${v.map((c, i) => X(i).toFixed(1) + "," + Y(c).toFixed(1)).join(" ")}"/></svg>` +
+      `<i class="bc-vx"></i><div class="bc-tp"></div></div>` +
+      `<span class="bc-src">${E(J.src.replace(/（.*?）/, ""))}・Kraken 核對${J.check && J.check.ok ? "通過" : "未過"}・${E(String(J.asof).slice(5).replace("-", "/"))}（台北）${age > 3 ? "・資料較舊" : ""}</span></div>`;
+    const ch = box.querySelector(".bc-ch"), vx = ch.querySelector(".bc-vx"), tp = ch.querySelector(".bc-tp");
+    const show = ev => { const r = ch.getBoundingClientRect(), f = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)), i = Math.round(f * (v.length - 1)), fx = i / (v.length - 1);
+      const d = i ? (v[i] / v[i - 1] - 1) * 100 : null, last = i === v.length - 1;
+      vx.style.left = tp.style.left = (fx * 100) + "%"; vx.style.display = tp.style.display = "block";
+      tp.style.transform = fx > .5 ? "translateX(calc(-100% - 6px))" : "translateX(6px)";
+      tp.innerHTML = `${E(P[i][0].slice(5).replace("-", "/"))}${last ? " 現價" : " 收盤"} <b>$${F(v[i], 0)}</b>${d == null ? "" : ` <span class="${d >= 0 ? "bc-up" : "bc-dn"}">${d >= 0 ? "+" : ""}${F(d, 2)}%</span>`}`; };
+    const hide = () => { vx.style.display = tp.style.display = "none"; };
+    ch.addEventListener("pointermove", ev => { if (ev.pointerType === "mouse") show(ev); });
+    ch.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") hide(); });
+    ch.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse") { show(ev); clearTimeout(ch._t); ch._t = setTimeout(hide, 4000); } });
+  });
+}
+/* 預覽頁：上＝正式資料、下＝本資料夾的快照 */
+btcMount(document.getElementById("bc-home"), "../../data/btc.json");
+btcMount(document.getElementById("bc-snap"), "btc.json");
+fetch("btc.json").then(r => r.json()).then(J => { document.getElementById("pv-asof").textContent = J.asof + "（台北）"; }).catch(() => {});
+document.getElementById("pv-th").onclick = () => { const h = document.documentElement; h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark"; };
+</script>
+</body></html>

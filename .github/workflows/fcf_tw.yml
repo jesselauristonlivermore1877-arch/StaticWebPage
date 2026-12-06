@@ -1,0 +1,73 @@
+# ============================================================================
+# fcf_tw.yml ─ E105 台灣企業負自由現金流（產業研究 › 現金流監測、量化 EDM「台企負現金流」）（12-06 雲端舊54）
+#   tools/fcf_tw.py：公開資訊觀測站個別公司現金流量表 t164sb05、資產負債表 t164sb03（追蹤池、金融業除外、近 8 季），
+#   營業現金流與存貨逐季跟 Yahoo 核對，通過的才寫 docs/data/fcf_tw.json；核對通過少於上一份一半就不覆蓋。
+#   原始頁存 actions/cache（每份報表一檔、依季別命名，抓過不再抓；新一季財報出來自動多抓那一季）。
+#   每週六 02:10 台北跑一次（財報季頻；每週跑順便讓快取不被 7 天清掉）；被 mopsov 擋（307）就整班停、下週接著抓。
+# ============================================================================
+name: 台灣企業現金流監測
+
+on:
+  schedule:
+    - cron: "10 18 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fcf-tw
+  cancel-in-progress: false
+
+jobs:
+  fcf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      - name: checkout 程式 repo
+        uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+          cache: pip
+      - run: pip install -c "$GITHUB_WORKSPACE/code/requirements-lock.txt" requests
+      - name: 還原原始頁快取
+        uses: actions/cache/restore@v4
+        with:
+          path: fcf_cache
+          key: fcf-tw-swp-${{ github.run_id }}
+          restore-keys: fcf-tw-swp-
+      - name: 抓取（公開資訊觀測站）
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python code/tools/fcf_tw.py fetch fcf_cache --max 3000 || echo "::warning::抓取中斷（可能被 mopsov 擋），用已抓到的解析"
+      - name: 存原始頁快取
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: fcf_cache
+          key: fcf-tw-swp-${{ github.run_id }}
+      - name: 解析＋第二來源核對
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python code/tools/fcf_tw.py parse fcf_cache site/docs/data/fcf_tw.json
+      - name: commit
+        working-directory: site
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/fcf_tw.json
+          if git diff --staged --quiet; then
+            echo "沒有變動，不提交。"
+          else
+            git commit -m "data: 台灣企業現金流監測 $(TZ=Asia/Taipei date '+%F %H:%M')"
+            for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((2 ** i)); done
+            exit 1
+          fi
