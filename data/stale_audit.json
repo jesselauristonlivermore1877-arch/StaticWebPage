@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-07 02:19",
+ "asof": "2026-12-07 06:04",
  "first_stale": {},
  "rows": [
   {
@@ -557,11 +557,11 @@
   {
    "name": "分析師共識",
    "path": "docs/data/analyst.json",
-   "date": "2026-12-06",
+   "date": "2026-12-07",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml／backfill_extra.yml broker.py",
    "who": "雲端",
@@ -4969,6 +4969,21 @@
    "cid": "rc_chain"
   },
   {
+   "name": "比特幣報價（首頁細列／會員站外盤）",
+   "path": "docs/data/btc.json",
+   "date": "2026-12-07",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 rc_chain.yml tools/btc_quote.py（每小時，跟事件鏈同一班）",
+   "who": "雲端",
+   "note": "E104（12-06 雲端舊50）；Coinbase 公開行情＋Kraken 核對，沒過不更新；asof 為台北時間；網頁超過 3 小時沒更新整列變淡",
+   "why": [],
+   "cid": "btc"
+  },
+  {
    "name": "可轉債每日行情（CB EDM 市價來源）",
    "path": "data/cb/cb_daily.json",
    "date": "2026-12-04",
@@ -5146,20 +5161,5 @@
    "since": "2026-12-06"
   }
  },
- "unmanaged": [
-  {
-   "kind": "檔案",
-   "item": "docs/data/btc.json",
-   "n": 1,
-   "ex": [
-    "docs/data/btc.json"
-   ]
-  },
-  {
-   "kind": "網頁讀取路徑",
-   "item": "docs/data/btc.json",
-   "n": 1,
-   "ex": []
-  }
- ]
+ "unmanaged": []
 }
