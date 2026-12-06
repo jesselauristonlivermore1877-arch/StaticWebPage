@@ -1,0 +1,164 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>極端情緒個股族群版</title>
+<style>
+:root{--pg-bg:#F4F1EA;--pg-ink:#1B2A4A;--pg-ink2:#5B6472;--pg-line:#E3DED2;--pg-card:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg-bg:#131824;--pg-ink:#E8E6E1;--pg-ink2:#A9AFB8;--pg-line:#343C4C;--pg-card:#1C2230}}
+:root[data-theme="dark"]{--pg-bg:#131824;--pg-ink:#E8E6E1;--pg-ink2:#A9AFB8;--pg-line:#343C4C;--pg-card:#1C2230}
+body{margin:0;background:var(--pg-bg);color:var(--pg-ink);font:15px/1.6 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 8px}h2{font-size:18px;margin:22px 0 8px;border-left:5px solid #C8963E;padding-left:8px}
+.box{background:var(--pg-card);border:1px solid var(--pg-line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.sc{overflow-x:auto}table.t{border-collapse:collapse;width:100%;min-width:820px;font-size:13px}table.t td{white-space:nowrap}table.t td:last-child{white-space:normal;min-width:220px}table.t th,table.t td{border-bottom:1px solid var(--pg-line);padding:5px 8px;text-align:left;vertical-align:top}
+table.t th{color:var(--pg-ink2)}.mute{color:var(--pg-ink2);font-size:13px}
+.sw button{font:inherit;padding:5px 12px;border-radius:999px;border:1px solid var(--pg-line);background:var(--pg-card);color:var(--pg-ink);margin:0 6px 6px 0;cursor:pointer;min-height:32px}
+.sw button.on{background:var(--pg-ink);color:var(--pg-card)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.g img{width:100%;border:1px solid var(--pg-line);border-radius:8px}
+.g figure{margin:0}.g figcaption{font-size:13px;color:var(--pg-ink2)}
+/* senti_lv_panel.css — 極端情緒之後・個股／族群／個股期面板（se- 前綴；E98 預覽，套版時原樣併進 template.html） */
+.se-wrap{--se-ink:var(--ink-1,#1B2A4A);--se-ink2:var(--ink-2,#5B6472);--se-bg:var(--card,#FFFFFF);--se-line:var(--line,#E3DED2);
+  --se-soft:var(--bg-2,#F6F3EC);--se-up:var(--up,#C8361E);--se-dn:var(--down,#1E7B4F);--se-acc:#8A5A2B;
+  color:var(--se-ink);font-size:14px;line-height:1.55;white-space:normal;max-width:1100px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .se-wrap{--se-ink:#E8E6E1;--se-ink2:#A9AFB8;--se-bg:#1C2230;--se-line:#343C4C;--se-soft:#242B3A;--se-up:#FF6B57;--se-dn:#4CC38A;--se-acc:#D9A066}}
+:root[data-theme="dark"] .se-wrap{--se-ink:#E8E6E1;--se-ink2:#A9AFB8;--se-bg:#1C2230;--se-line:#343C4C;--se-soft:#242B3A;--se-up:#FF6B57;--se-dn:#4CC38A;--se-acc:#D9A066}
+.se-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.se-sep{color:var(--se-ink2);margin:0 2px}
+.se-pill{font:inherit;padding:5px 12px;border-radius:999px;border:1px solid var(--se-line);background:var(--se-bg);color:var(--se-ink);cursor:pointer;min-height:32px}
+.se-pill.on{background:var(--se-ink);color:var(--se-bg);border-color:var(--se-ink)}
+.se-hero{background:var(--se-soft);border:1px solid var(--se-line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.se-hl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:17px}
+.se-badge{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid currentColor}
+.se-b-up{color:var(--se-up)}.se-b-dn{color:var(--se-dn)}.se-b-0{color:var(--se-ink2)}
+.se-def{margin-top:4px}.se-why{margin-top:4px;color:var(--se-ink2);font-size:13px}
+.se-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}
+.se-kpi{background:var(--se-bg);border:1px solid var(--se-line);border-radius:10px;padding:8px 12px}
+.se-kpi small{display:block;color:var(--se-ink2);font-size:12px}.se-kpi b{font-size:24px;font-variant-numeric:tabular-nums}.se-kpi u{text-decoration:none;font-size:13px;margin-left:2px}
+.se-card{background:var(--se-bg);border:1px solid var(--se-line);border-radius:12px;padding:10px 12px;margin-bottom:10px;min-width:0}
+.se-h{font-weight:700;font-size:15px;margin-bottom:6px}.se-h small{font-weight:400;color:var(--se-ink2);font-size:12px;margin-left:8px}
+.se-sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.se-tb{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.se-tb th,.se-tb td{padding:5px 8px;border-bottom:1px solid var(--se-line);text-align:right;white-space:nowrap}
+.se-tb th:first-child,.se-tb td:first-child,.se-tb td:nth-child(2),.se-tb th:nth-child(2){text-align:left}
+.se-tb th{color:var(--se-ink2);font-weight:600}
+.se-wrapc{white-space:normal!important;text-align:left!important;min-width:140px}
+.se-up{color:var(--se-up)}.se-dn{color:var(--se-dn)}.se-mute{color:var(--se-ink2);font-size:12px}
+.se-note,.se-foot{color:var(--se-ink2);font-size:12px;margin-top:6px}.se-foot{margin:4px 2px 0}
+.se-empty{color:var(--se-ink2);padding:8px 2px}
+.se-svg{width:100%;height:140px;display:block;min-width:300px}
+.se-rect{fill:var(--se-acc)}.se-axis{stroke:var(--se-line)}.se-tx{fill:var(--se-ink2);font-size:11px}
+
+</style></head><body><main>
+<h1>極端情緒之後：個股／族群／個股期版（E98 預覽）</h1>
+<div class="mute">資料日 2026-12-04｜預覽＝正式同一段程式（tools/senti_lv.py build()、面板 tools/senti_lv_panel.js）；不從網站連過來。量化篩選結果，非投資建議。</div>
+<h2>要看的重點</h2><div class="box"><ul>
+<li>三版各兩種事件，門檻在 tools/senti_lv.py 檔頭（12-06 跑之前定、結果出來不回頭改）。</li>
+<li>網頁版：上方切換 個股／族群／個股期 × 兩種事件；「最近 5 個交易日觸發」是條件式，切換「今天這班／另一個資料日」看有、沒有兩種樣子。</li>
+<li>EDM：每版一張 1080×1350（今天＋另一個資料日共 6 張），核對結果寫在 edm/index.html。</li>
+<li>做不到的部分（個股期自己的情緒指標）列在最下面，給 Evans 討論。</li></ul></div>
+<h2>可行性結論（數字由程式從這份資料產生）</h2><div class="box sc"><table class="t"><thead><tr><th>版本</th><th>事件</th><th>次數／不同日期</th><th>之後 20 日 平均（全部）</th><th>中位（全部）</th><th>隨機分位</th><th>兩段</th><th>結論</th></tr></thead><tbody><tr><td>個股</td><td>急跌爆量</td><td>390／150</td><td>+3.66%（+3.83%）</td><td>+2.04%（+1.12%）</td><td>67</td><td>不一致</td><td><b>沒有優勢</b><br><span class=mute>兩段方向不一致；20 日隨機分位 67（要 ≥ 90 或 ≤ 10）</span></td></tr><tr><td></td><td>融資急減</td><td>1316／357</td><td>+7.07%（+3.83%）</td><td>+3.10%（+1.12%）</td><td>100</td><td>一致</td><td><b>事件後較強</b></td></tr><tr><td>族群</td><td>族群體感急跌</td><td>515／154</td><td>+0.53%（+0.38%）</td><td>+0.18%（−0.36%）</td><td>42</td><td>不一致</td><td><b>沒有優勢</b><br><span class=mute>兩段方向不一致；20 日隨機分位 42（要 ≥ 90 或 ≤ 10）</span></td></tr><tr><td></td><td>族群融資急減</td><td>482／189</td><td>+2.09%（+0.38%）</td><td>+0.72%（−0.36%）</td><td>92</td><td>一致</td><td><b>事件後較強</b></td></tr><tr><td>個股期</td><td>急跌爆量</td><td>35／24</td><td>+5.17%（+6.45%）</td><td>+4.58%（+3.10%）</td><td>55</td><td>不一致</td><td><b>沒有優勢</b><br><span class=mute>兩段方向不一致；20 日隨機分位 55（要 ≥ 90 或 ≤ 10）</span></td></tr><tr><td></td><td>融資急減</td><td>173／100</td><td>+13.07%（+6.45%）</td><td>+10.48%（+3.10%）</td><td>100</td><td>一致</td><td><b>事件後較強</b></td></tr></tbody></table>
+<p class="mute">「站得住」四項都要過：不同日期 ≥ 20、前後兩段各 ≥ 8 個日期、20 日隨機分位 ≥ 90 或 ≤ 10、兩段方向一致。每檔自己的事件太少（見面板「各檔自己的歷史」），所以三版都用「整批合併」統計，不做每檔各自的結論。</p></div>
+<h2>網頁版（面板）</h2><div class="sw" id="sw"></div><div id="pv"></div>
+<h2>EDM 圖卡</h2><p class="mute"><a href="edm/index.html">EDM 預覽頁（含每張核對結果、下載 PNG）</a></p><div class="g"><figure><a href="edm/senti_ext_s.png"><img src="edm/senti_ext_s.png" alt="極端情緒之後・個股" loading="lazy"></a><figcaption>極端情緒之後・個股（資料日 2026-12-04）</figcaption></figure><figure><a href="edm/senti_ext_g.png"><img src="edm/senti_ext_g.png" alt="極端情緒之後・族群" loading="lazy"></a><figcaption>極端情緒之後・族群（資料日 2026-12-04）</figcaption></figure><figure><a href="edm/senti_ext_f.png"><img src="edm/senti_ext_f.png" alt="極端情緒之後・個股期" loading="lazy"></a><figcaption>極端情緒之後・個股期（資料日 2026-12-04）</figcaption></figure><figure><a href="edm/senti_ext_s_alt.png"><img src="edm/senti_ext_s_alt.png" alt="極端情緒之後・個股" loading="lazy"></a><figcaption>極端情緒之後・個股（另一個資料日 2026-12-03：示範條件成立）</figcaption></figure><figure><a href="edm/senti_ext_g_alt.png"><img src="edm/senti_ext_g_alt.png" alt="極端情緒之後・族群" loading="lazy"></a><figcaption>極端情緒之後・族群（另一個資料日 2026-12-03：示範條件成立）</figcaption></figure><figure><a href="edm/senti_ext_f_alt.png"><img src="edm/senti_ext_f_alt.png" alt="極端情緒之後・個股期" loading="lazy"></a><figcaption>極端情緒之後・個股期（另一個資料日 2026-12-03：示範條件成立）</figcaption></figure></div>
+<h2>做不到的（給 Evans 討論）</h2><div class="box"><ol>
+<li><b>個股期「自己的」情緒（未平倉暴增、正逆價差擴大、期貨成交量爆量）——現在做不到。</b>原因：平台沒有存個股期歷史日K、未平倉與基差；ssf_hot 每天只即時抓近 20 個交易日算熱門度、不落地。
+現在的個股期版是「熱門個股期的標的現股」口徑，等於個股版換一批名單。<br>替代方案（擇一，都免費、期交所官方）：
+① 從今天起每天把 futDataDown 那份（ssf_hot 本來就抓）落地存檔，累積 1 年後再做期貨口徑；
+② 一次回補期交所「期貨每日交易行情」近 2 年（一次最多約 1 個月，約 24 次請求），存進 data/ 後就能做「未平倉單日增加 ≥ X% 且價跌」「逆價差擴大到歷史 5%」這類定義，熱門名單也能改成「當時的熱門」消掉選樣偏誤。</li>
+<li><b>大盤版的「市場結構指標」（台指期 1 分K）不能下放</b>：個股、族群、個股期都沒有 1 分K 歷史。替代＝個股用自己的波動標準化急跌、族群用成員中位數（跟大盤「體感急跌」同口徑），已做在這版。</li>
+<li><b>每檔自己的統計站不住</b>：日K庫只有 543 個交易日（約 2.2 年），個股急跌爆量每檔中位數 1.0 次、融資急減 5.0 次，大多數不到 5 次。替代＝整批合併統計＋今天觸發名單（已做）；要做每檔各自的，要先把日K庫往前補（例如補到 2015 年，證交所／櫃買官方日成交可回補）。</li>
+<li><b>選樣偏誤</b>：追蹤池、熱門個股期都是「現在的名單」回看歷史，數字會偏樂觀（卡上已註明）。根治要有「每天當時的名單」歷史（sector_map 有變動記錄 data/sector_map_changes.csv 可重建追蹤池；熱門個股期要先做第 1 項的落地）。</li>
+</ol></div>
+</main>
+<script>/* senti_lv_panel.js — 「極端情緒之後」個股／族群／個股期版的網頁面板（E98；雲端舊46 12-06）。
+   🟡 預覽階段：docs/preview/senti_ext_v2/index.html 直接載入這一份；Evans 點頭後原樣貼進 template.html
+      （掛在「市場結構轉變」子列，資料 docs/data/senti_lv.json，由 tools/senti_lv.py build() 產生＝EDM 同一段程式）。
+   樣式一律 se- 前綴，不碰既有樣式；顏色用網站變數、沒有時用後備色。 */
+function seLvPanel(J, opt) {
+  opt = opt || {};
+  const LVS = [["S", "個股"], ["G", "族群"], ["F", "個股期"]].filter(([k]) => J[k]);
+  let LV = (LVS[0] || [])[0], EV = "B", ALL = false;
+  const h = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.innerHTML = x; return e; };
+  const es = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const sg = (v, d = 2, u = "%") => v == null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d) + u;
+  const cl = v => v == null ? "" : v > 0 ? "se-up" : v < 0 ? "se-dn" : "";
+  const pc = v => v == null ? "—" : Math.round(v) + "%";
+  const root = h("div", "se-wrap");
+  if (!LVS.length) { root.appendChild(h("div", "se-empty", "這班的資料核對沒有通過，三版都不顯示。")); return root; }
+  const VC = {"事件後較強": "se-b-up", "事件後較弱": "se-b-dn", "沒有優勢": "se-b-0", "樣本不足": "se-b-0", "沒有事件": "se-b-0"};
+  const DEF = {
+    S: {A: "單日跌幅超過自己近 60 日波動的 2.5 倍，且成交金額是前 20 日均額 2 倍以上", B: "融資一天少 10% 以上（前一天 ≥ 1,000 張），且當天收跌"},
+    F: {A: "（標的現股）單日跌幅超過自己近 60 日波動的 2.5 倍，且成交金額 2 倍以上", B: "（標的現股）融資一天少 10% 以上（前一天 ≥ 1,000 張），且當天收跌"},
+    G: {A: "族群成員當天漲跌幅中位數 ≤ −3%（跟大盤「體感急跌」同一個門檻）", B: "族群成員融資合計一天少 3% 以上，且族群當天收跌"}};
+  const draw = () => {
+    root.innerHTML = "";
+    const R = J[LV], E = R.ev[EV], st = E.stats, unit = LV === "G" ? "個" : "檔";
+    const bar = h("div", "se-bar");
+    LVS.forEach(([k, t]) => { const b = h("button", "se-pill" + (k === LV ? " on" : ""), t); b.onclick = () => { LV = k; ALL = false; draw(); }; bar.appendChild(b); });
+    bar.appendChild(h("span", "se-sep", "｜"));
+    ["A", "B"].forEach(k => { const b = h("button", "se-pill" + (k === EV ? " on" : ""), es(R.ev[k].name)); b.onclick = () => { EV = k; draw(); }; bar.appendChild(b); });
+    root.appendChild(bar);
+    // ① 結論
+    const hero = h("div", "se-hero");
+    hero.innerHTML = `<div class="se-hl"><span class="se-badge ${VC[E.verdict] || "se-b-0"}">${es(E.verdict)}</span>` +
+      `<b>${es(R.name)}・${es(E.name)}</b></div><div class="se-def">${es(DEF[LV][EV])}；同一檔${LV === "G" ? "（族群）" : ""} 5 個交易日內只算第一天。</div>` +
+      (st.why.length ? `<div class="se-why">沒有過的條件：${st.why.map(es).join("；")}</div>` :
+        `<div class="se-why">四項條件都過（日期數、前後兩段樣本、隨機分位、兩段方向一致）。</div>`);
+    root.appendChild(hero);
+    // ② KPI
+    const f20 = st["全期"]["20"], kp = h("div", "se-kpis");
+    [["今天觸發", E.today, unit, E.today ? "se-dn" : ""], ["歷史事件", E.n_ev, "次", ""], ["不同日期", f20.nd, "天", ""],
+     ["20 日隨機分位", f20.pct == null ? "—" : Math.round(f20.pct), "", ""]].forEach(([l, n, u, c]) =>
+      kp.appendChild(h("div", "se-kpi", `<small>${l}</small><b class="${c}">${es(n)}<u>${u}</u></b>`)));
+    root.appendChild(kp);
+    // ③ 統計表
+    const sec = (t, sub) => { const c = h("div", "se-card"); c.appendChild(h("div", "se-h", `${t}${sub ? `<small>${sub}</small>` : ""}`)); root.appendChild(c); return c; };
+    const c1 = sec("事件之後的表現", `樣本 ${es(R.dates[0])}～${es(R.dates[1])}（${R.dates[2]} 天）；前後兩段以 ${es(st.mid)} 切`);
+    let tb = `<table class="se-tb"><thead><tr><th>樣本</th><th>之後</th><th>日期數</th><th>次數</th><th>事件平均</th><th>事件中位</th><th>上漲比例</th><th>全部平均</th><th>全部中位</th><th>全部上漲</th><th>隨機分位</th></tr></thead><tbody>`;
+    ["全期", "前段", "後段"].forEach(sk => ["5", "20"].forEach(hh => {
+      const x = st[sk][hh], e = x.ev, b = x.base;
+      tb += `<tr><td>${hh === "5" ? sk : ""}</td><td>${hh} 日</td><td>${x.nd}</td><td>${e ? e.n : 0}</td>` +
+        `<td class="${cl(e && e.mean)}">${sg(e && e.mean)}</td><td class="${cl(e && e.med)}">${sg(e && e.med)}</td><td>${pc(e && e.up)}</td>` +
+        `<td>${sg(b && b.mean)}</td><td>${sg(b && b.med)}</td><td>${pc(b && b.up)}</td><td>${x.pct == null ? "—" : Math.round(x.pct)}</td></tr>`; }));
+    c1.appendChild(h("div", "se-sc", tb + "</tbody></table>"));
+    c1.appendChild(h("div", "se-note", "全部＝同一批" + es(R.name) + "所有能算的日子。隨機分位＝把事件日期換成隨機交易日（同一天的事件一起換）2,000 次，事件平均排在第幾百分位；50 附近＝跟隨便哪天差不多，≥ 90 或 ≤ 10 才算明顯。平均會被少數大漲拉動，請一起看中位數。"));
+    // ④ 每天觸發數（近 120 日）
+    const c2 = sec("每天觸發的" + es(R.name) + "數", "近 " + E.daily.length + " 個交易日");
+    const W = 600, H = 120, n = E.daily.length, mx = Math.max(1, ...E.daily), bw = W / n;
+    c2.appendChild(h("div", "se-sc", `<svg class="se-svg" viewBox="0 0 ${W} ${H + 18}" preserveAspectRatio="none" role="img" aria-label="每天觸發數">` +
+      E.daily.map((v, i) => v ? `<rect x="${(i * bw).toFixed(1)}" y="${(H - v / mx * H).toFixed(1)}" width="${Math.max(1, bw - 1).toFixed(1)}" height="${(v / mx * H).toFixed(1)}" class="se-rect"><title>${es(R.chart_dates[i])}：${v} ${unit}</title></rect>` : "").join("") +
+      `<line x1="0" x2="${W}" y1="${H}" y2="${H}" class="se-axis"/><text x="0" y="${H + 15}" class="se-tx">${es(R.chart_dates[0])}</text>` +
+      `<text x="${W}" y="${H + 15}" text-anchor="end" class="se-tx">${es(R.chart_dates[n - 1])}</text><text x="2" y="12" class="se-tx">最多 ${mx} ${unit}</text></svg>`));
+    // ⑤ 最近 5 個交易日觸發（條件式）
+    const c3 = sec("最近 5 個交易日觸發", "同一檔連續幾天都符合時，只有第一天（標「這波第一天」）算進統計");
+    if (!E.recent.length) c3.appendChild(h("div", "se-empty", `最近 5 個交易日沒有${es(R.name)}觸發「${es(E.name)}」。`));
+    else {
+      const xl = LV === "G" ? "融資減幅" : EV === "A" ? "成交 ÷ 均額" : "融資減幅";
+      c3.appendChild(h("div", "se-sc", `<table class="se-tb"><thead><tr><th>日期</th><th>${es(R.name)}</th><th>${LV === "G" ? "成員" : "族群"}</th><th>當日漲跌</th><th>${xl}</th><th></th></tr></thead><tbody>` +
+        E.recent.map(x => `<tr><td>${es(x.d.slice(5))}</td><td>${LV === "G" ? es(x.nm) : es(x.e + " " + x.nm)}</td><td>${es(x.g)}</td><td class="${cl(x.r)}">${sg(x.r)}</td>` +
+          `<td>${x.x == null ? "—" : xl === "成交 ÷ 均額" ? x.x.toFixed(1) + " 倍" : sg(-x.x, 1)}</td><td>${x.new ? "這波第一天" : ""}</td></tr>`).join("") + `</tbody></table>`));
+    }
+    // ⑥ 最近幾次事件
+    const c4 = sec("最近幾次事件", "還沒滿 5／20 日的寫 —");
+    c4.appendChild(h("div", "se-sc", `<table class="se-tb"><thead><tr><th>日期</th><th>${unit}數</th><th>有誰</th><th>之後 5 日</th><th>之後 20 日</th></tr></thead><tbody>` +
+      E.last.map(x => `<tr><td>${es(x.d)}</td><td>${x.n}</td><td class="se-wrapc">${es(x.who.join("、"))}${x.n > x.who.length ? "…" : ""}</td><td class="${cl(x.r5)}">${sg(x.r5)}</td><td class="${cl(x.r20)}">${sg(x.r20)}</td></tr>`).join("") + `</tbody></table>`));
+    // ⑦ 各檔自己的歷史（樣本不足照標）
+    const per = R.per.slice().sort((a, b) => b[EV].n - a[EV].n), show = ALL ? per : per.slice(0, 15);
+    const p = E.per, c5 = sec(`各${es(R.name)}自己的歷史`, `${es(E.name)}：每${unit}中位數 ${p.med} 次、最多 ${p.max} 次、≥ 5 次的 ${p.n_ge5} ${unit}、從沒發生 ${p.zero} ${unit}；不到 5 次不寫平均`);
+    c5.appendChild(h("div", "se-sc", `<table class="se-tb"><thead><tr><th>${es(R.name)}</th><th>${LV === "G" ? "成員" : "族群"}</th>${LV === "F" ? "<th>期貨</th>" : ""}<th>次數</th><th>最近一次</th><th>之後 20 日平均</th></tr></thead><tbody>` +
+      show.map(x => { const y = x[EV]; return `<tr><td>${LV === "G" ? es(x.nm) : es(x.e + " " + x.nm)}</td><td>${es(x.g)}</td>${LV === "F" ? `<td>${es(x.fut)}</td>` : ""}<td>${y.n}</td><td>${es(y.last || "—")}</td>` +
+        `<td class="${cl(y.m20)}">${y.m20 == null ? (y.n ? `<span class="se-mute">樣本不足（${y.n20} 次）</span>` : "—") : sg(y.m20)}</td></tr>`; }).join("") + `</tbody></table>`));
+    if (per.length > 15) { const b = h("button", "se-pill", ALL ? "收起" : `顯示全部 ${per.length} ${unit}`); b.onclick = () => { ALL = !ALL; draw(); }; c5.appendChild(b); }
+    root.appendChild(h("div", "se-foot", (LV === "F" ? "個股期版用標的現股價格與融資算（平台沒有個股期歷史價與未平倉）；名單是今天的熱門個股期，回看歷史有選樣偏誤、數字偏樂觀。" :
+      LV === "S" ? "追蹤池是現在的名單，回看歷史有選樣偏誤，數字可能偏樂觀。" : "族群成員用現在的分類回算。") +
+      `資料日 ${es(J.asof)}；事件日由程式依固定門檻判定（門檻在跑之前寫定）。<b>歷史統計，非預測。量化篩選結果，非投資建議。</b>`));
+  };
+  draw();
+  return root;
+}
+</script>
+<script>
+const SRC=[["今天這班（資料日 2026-12-04）","senti_lv.json"],["另一個資料日（2026-12-03）","senti_lv_alt.json"]];
+let cur=0;const sw=document.getElementById("sw"),pv=document.getElementById("pv");
+function go(i){cur=i;sw.innerHTML="";SRC.forEach(([t],k)=>{const b=document.createElement("button");b.textContent=t;if(k===i)b.className="on";b.onclick=()=>go(k);sw.appendChild(b);});
+fetch(SRC[i][1],{cache:"no-cache"}).then(r=>r.json()).then(J=>{pv.innerHTML="";pv.appendChild(seLvPanel(J));}).catch(e=>{pv.textContent="資料讀取失敗："+e;});}
+go(0);
+</script></body></html>
