@@ -171,7 +171,7 @@ jobs:
               hit = next((s for s in v["saved"] if s["name"] == a["name"]), None)
               if hit: hit["ids"] = a["ids"]; hit["ts"] = now; print("覆蓋", a["name"])
               else: v["saved"].append({"name": a["name"], "ids": a["ids"], "ts": now}); print("新增", a["name"], len(a["ids"]), "支")
-          if len(v["saved"]) > 40: raise SystemExit("::error::超過 40 組（%d），沒寫入" % len(v["saved"]))
+          if len(v["saved"]) > 60: raise SystemExit("::error::超過 60 組（%d），沒寫入" % len(v["saved"]))
           v["ts"] = now
           t = json.dumps(v, ensure_ascii=False)
           assert len(t.encode()) <= 64 * 1024
