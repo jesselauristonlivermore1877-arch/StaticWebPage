@@ -38,6 +38,10 @@ body{margin:0;background:var(--rp-bg);color:var(--rp-ink);font:14px/1.5 -apple-s
 .rp-svg text{font-size:11px;fill:var(--rp-ink2)}
 .rp-note{color:var(--rp-ink2);font-size:12px;margin:6px 0 0}
 .rp-up{color:var(--rp-up)}.rp-dn{color:var(--rp-dn)}.rp-mut{color:var(--rp-ink2)}
+/* 12-07 W：盤中當下連動卡（台指期全段＋策略訊號／部位＋外盤），前綴 rp-lk */
+.rp-lk{margin:10px 0}.rp-lk h2{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}.rp-lk h2 small{font-size:12px;font-weight:400;color:var(--rp-ink2)}
+.rp-lkg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px}@media (max-width:759px){.rp-lkg{grid-template-columns:1fr}}
+.rp-lk .rp-tbl{width:100%}.rp-lkst{font-variant-numeric:tabular-nums}
 .rp-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .rp-tab{border:1px solid var(--rp-line);background:var(--rp-card);color:var(--rp-ink);border-radius:999px;padding:5px 12px;font:inherit;cursor:pointer;white-space:nowrap}
 .rp-tab small{color:var(--rp-ink2);margin-left:4px;font-size:11px}
@@ -197,6 +201,11 @@ body{margin:0;background:var(--rp-bg);color:var(--rp-ink);font:14px/1.5 -apple-s
     <span class="rp-seg2 rp-lay" aria-label="版面"><button id="rpLayA" type="button"></button><button id="rpLayB" type="button"></button></span>
   </div>
 
+  <section class="rp-card rp-lk" id="rpLk" aria-label="盤中當下連動"><h2><span id="rpLkH">台指期＋策略訊號／部位（即時）</span><small class="rp-lkst" id="rpLkUp"></small></h2>
+    <div class="rp-lkg"><div><svg id="rpLkSvg" class="rp-svg" viewBox="0 0 400 170" role="img" aria-label="台指期 1 分走勢與策略訊號"></svg>
+      <div class="rp-legend"><span><i style="background:var(--rp-ink)"></i>台指期（TXF_SJ 連續月，跟策略同口徑）</span><span><b class="rp-up">▲</b>多單進場</span><span><b class="rp-dn">▼</b>空單進場</span><span>○ 出場</span></div></div>
+      <div><table class="rp-tbl" id="rpLkPos"></table><table class="rp-tbl" id="rpLkExt" style="margin-top:8px"></table></div></div>
+    <p class="rp-note" id="rpLkNote"></p></section>
   <section class="rp-kstrip" aria-label="大盤狀態"><div class="rp-kpis" id="rpKpis"></div></section>
   <div class="rp-main">
       <div class="rp-tabs" id="rpTabs" role="tablist"></div>
@@ -510,7 +519,7 @@ function render(){
   if(D.live&&LV.on){st.className='rp-pill rp-live';st.textContent='● 盤中 資料到 '+D.upto+(cut<n-1?'｜看 '+D.t[cut]:'')+(LV.err?'｜'+LV.err:'');}
   else if(mode==='live'){st.className='rp-pill rp-live';st.textContent='● 盤中（'+(RP_MEMBER?'回放':'模擬')+'）資料到 '+D.t[cut];}
   else{st.className='rp-pill rp-done';st.textContent='收盤後｜'+D.t[n-1]+' 定稿';}
-  kpis();drawFut();drawFlow();renderTabs();renderLay();renderPane();
+  kpis();drawFut();drawFlow();renderTabs();renderLay();renderPane();lkRender();
 }
 
 
@@ -665,8 +674,76 @@ function renderNight(){
   var st=$('rpStatus');
   if(mode==='live'){st.className='rp-pill rp-live';st.textContent='● 夜盤（'+(LV.on&&dk(D)===LV.day?(LV.follow?'即時':'回看'):'模擬')+'）資料到 '+D.t[cut]+(LV.err?'｜'+LV.err:'');}
   else{st.className='rp-pill '+(D.live?'rp-live':'rp-done');st.textContent=D.live?'● 夜盤進行中｜資料到 '+D.upto:'夜盤收盤｜'+D.t[n-1]+' 定稿';}
-  nKpis();nDrawFut();nDrawExt();renderTabs();renderLay();renderPane();
+  nKpis();nDrawFut();nDrawExt();renderTabs();renderLay();renderPane();lkRender();
 }
+
+// ═════════ 盤中當下連動（12-07 W，【舊】派工一；Evans：「現在這個時候盤中的時候也要一起連動」）═════════
+// 台指期全段（日盤 D.fk＝TXF_SJ 08:46～13:45；夜盤 D.t／D.fut）＋策略訊號／部位（/api/live?k=s_GEA5、s_GEA6，照訂閱；live_push 每分鐘推）＋外盤
+var SGK=['GEA5','GEA6'],SG={},SGT=null;
+function twNow(){return new Date(Date.now()+8*3600e3).toISOString().slice(0,16).replace('T',' ');}
+function tsKey(sec){return new Date(sec*1000).toISOString().slice(0,16).replace('T',' ');}   // live_push 的時間＝台北時間當成 UTC 編碼
+function minDiff(a,b){return Math.round((Date.parse(a.replace(' ','T')+':00Z')-Date.parse(b.replace(' ','T')+':00Z'))/60000);}
+function nextDay(d){return new Date(Date.parse(d+'T00:00:00Z')+864e5).toISOString().slice(0,10);}
+function lkSer(){   // → {t:[HH:MM], k:[YYYY-MM-DD HH:MM], c:[價], n:全段格數, x:{外盤}, xt:[外盤時間格]}
+  if(isN()){var nd=nextDay(D.day);return {t:D.t,c:D.fut,n:NGN,k:D.t.map(function(t){return (t>='15:00'?D.day:nd)+' '+t;}),x:D.ext||{},xt:D.t};}
+  if(D.fk&&D.fk.t&&D.fk.t.length)return {t:D.fk.t,c:D.fk.c,n:300,k:D.fk.t.map(function(t){return D.day+' '+t;}),x:(D.fext||{}).x||{},xt:(D.fext||{}).t||[]};
+  return {t:D.t,c:D.fut,n:NG,k:D.t.map(function(t){return D.day+' '+t;}),x:(D.fext||{}).x||{},xt:(D.fext||{}).t||[],near:true};
+}
+function sgPoll(){
+  clearTimeout(SGT);if(!RP_MEMBER)return;
+  if(document.hidden){SGT=setTimeout(sgPoll,30000);return;}
+  Promise.all(SGK.map(function(k){var o=SG[k]||(SG[k]={ts:'',d:null,err:''});
+    return fetch('/api/live?k=s_'+k+'&v='+encodeURIComponent(o.ts),{cache:'no-store',credentials:'same-origin'}).then(function(r){
+      if(r.status===204)return;if(r.status===403){o.err='沒有訂閱';return;}if(r.status===404){o.err='還沒有即時訊號';return;}
+      if(r.status!==200)throw new Error('HTTP '+r.status);o.ts=r.headers.get('x-live-ts')||'';return gz(r).then(function(j){o.d=j;o.err='';});
+    }).catch(function(e){o.err='讀取失敗（'+(e.message||e)+'）';});})).then(function(){if(D)lkRender();SGT=setTimeout(sgPoll,60000);});
+}
+function lkRender(){
+  if(!D||!$('rpLk'))return;
+  var S=lkSer(),n=Math.max(S.n,S.t.length),last=S.t.length-1,now=twNow();
+  $('rpLkH').textContent=(isN()?'台指期夜盤':'台指期日盤')+'＋策略訊號／部位'+(D.live?'（即時）':'（定稿）');
+  var lagD=last>=0?minDiff(now,S.k[last]):null,mk=String(D.made||'').slice(0,16);
+  $('rpLkUp').innerHTML='最後更新 '+esc(mk.slice(11)||'—')+'｜K 到 '+esc(last>=0?S.t[last]:'—')+(D.live&&lagD!==null?'｜<span class="'+(lagD>3?'rp-up':'rp-mut')+'">落後 '+lagD+' 分</span>':'');
+  // 走勢＋訊號
+  var X0=44,X1=394,Y0=8,Y1=150,h='',r=rng([S.c]);
+  var xi=function(i){return X0+(X1-X0)*i/Math.max(1,n-1);},yv=function(v){return Y1-(Y1-Y0)*(v-r[0])/((r[1]-r[0])||1);};
+  [0,0.5,1].forEach(function(q){var v=r[0]+(r[1]-r[0])*q,y=Y1-(Y1-Y0)*q;h+='<line x1="'+X0+'" x2="'+X1+'" y1="'+y+'" y2="'+y+'" stroke="var(--rp-line)"/><text x="'+(X0-4)+'" y="'+(y+4)+'" text-anchor="end">'+Math.round(v)+'</text>';});
+  h+='<polyline fill="none" stroke="var(--rp-ink)" stroke-width="1.3" points="'+line(S.c,X0,X1,Y0,Y1,r[0],r[1],n)+'"/>';
+  var ix={};S.k.forEach(function(k,i){ix[k]=i;});
+  var rows='<tr><th>策略</th><th>'+(D.live?'目前部位':'收盤時部位')+'</th><th>進場</th><th>未實現</th><th>這盤訊號</th></tr>',note=[];
+  SGK.forEach(function(k){
+    var o=SG[k]||{},tr=o.d&&o.d.s&&o.d.s[k]||null;
+    if(!tr){rows+='<tr><td>'+k+'</td><td colspan="4" class="rp-mut">'+esc(RP_MEMBER?(o.err||'讀取中…'):'預覽不讀會員訂閱訊號')+'</td></tr>';return;}
+    var nIn=0,open=null;
+    tr.forEach(function(t){
+      var ek=tsKey(t[0]),xk=t[2]?tsKey(t[2]):null;
+      var lk=last>=0?S.k[last]:'';if(ek<=lk&&(!xk||xk>lk))open=t;   // 這盤最後一根 K 當下的部位（即時盤＝現在；定稿盤＝收盤時）
+      if(ix[ek]!==undefined){nIn++;var x=xi(ix[ek]),y=yv(S.c[ix[ek]]);
+        h+=t[4]>0?'<path d="M'+x.toFixed(1)+' '+(y+4).toFixed(1)+'l-5 9h10z" fill="var(--rp-up)"><title>'+k+' 多單進場 '+ek.slice(11)+' '+t[1]+'</title></path>'
+                 :'<path d="M'+x.toFixed(1)+' '+(y-4).toFixed(1)+'l-5 -9h10z" fill="var(--rp-dn)"><title>'+k+' 空單進場 '+ek.slice(11)+' '+t[1]+'</title></path>';}
+      if(xk&&ix[xk]!==undefined){nIn++;h+='<circle cx="'+xi(ix[xk]).toFixed(1)+'" cy="'+yv(S.c[ix[xk]]).toFixed(1)+'" r="4" fill="none" stroke="var(--rp-ink)" stroke-width="1.4"><title>'+k+' 出場 '+xk.slice(11)+' '+t[3]+'（'+(t[5]>0?'+':'')+t[5]+' 點）</title></circle>';}
+    });
+    var lc=last>=0?S.c[last]:null,u=open&&lc!==null&&!S.near?(lc-open[1])*open[4]:null;
+    rows+='<tr><td>'+k+'</td><td class="'+(open?(open[4]>0?'rp-up':'rp-dn'):'rp-mut')+'">'+(open?(open[4]>0?'多單':'空單')+' '+Math.abs(open[4])+' 口':'空手')+'</td><td>'+(open?esc(tsKey(open[0]).slice(5))+'｜'+open[1]:'—')+'</td><td class="'+cl(u)+'">'+(u===null?'—':sg(u,0)+' 點')+'</td><td>'+nIn+'</td></tr>';
+    if(o.d&&o.d.made)note.push(k+' 訊號算到 '+tsKey(o.d.end).slice(11));
+  });
+  var tk=isN()?[['15:01',0,'start'],['00:00',539,'middle'],['05:00',839,'end']]:(S.near?[['09:01',0,'start'],['13:25',NG-1,'end']]:[['08:46',0,'start'],['11:00',134,'middle'],['13:45',299,'end']]);
+  tk.forEach(function(a){h+='<text x="'+xi(a[1]).toFixed(1)+'" y="166" text-anchor="'+a[2]+'">'+a[0]+'</text>';});
+  $('rpLkSvg').innerHTML=h;$('rpLkPos').innerHTML=rows;
+  // 外盤
+  var er='<tr><th>外盤</th><th>最新</th><th>本盤%</th><th>近 15 分</th><th>時間</th></tr>',ek=Object.keys(S.x).filter(function(k){return k[0]!=='_'&&S.x[k].grp!=='stk';});
+  var cap=isN()?last:Math.max(0,S.xt.indexOf(S.t[last]));
+  ek.forEach(function(k){var e=S.x[k],j=-1;for(var i=Math.min(cap,e.px.length-1);i>=0;i--){if(e.px[i]!==null){j=i;break;}}
+    if(j<0){er+='<tr><td>'+esc(e.nm)+'</td><td colspan="4" class="rp-mut">還沒有資料</td></tr>';return;}
+    var q=-1;for(var i2=j-15;i2>=0;i2--){if(e.px[i2]!==null){q=i2;break;}}
+    var c15=q>=0?(e.px[j]/e.px[q]-1)*100:null;
+    er+='<tr><td>'+esc(e.nm)+'</td><td>'+e.px[j]+'</td><td class="'+cl(e.pct[j])+'">'+sg(e.pct[j],2)+'%</td><td class="'+cl(c15)+'">'+sg(c15,2)+'%</td><td>'+esc(S.xt[j]||'')+'</td></tr>';});
+  $('rpLkExt').innerHTML=ek.length?er:'<tr><td class="rp-mut">外盤：這份資料沒有（日盤 12-07 起才有）</td></tr>';
+  $('rpLkNote').textContent=(D.live?'盤中每 1～2 分鐘自動更新（資料由 W 推：日盤每分鐘、夜盤每 2 分鐘；策略訊號每分鐘），停在本頁就會跟著跳，不用重新整理。':'收盤後定稿。')+
+    (S.near?'這份沒有期貨全段，走勢用現貨時段近月價、不算未實現。':'')+(note.length?'｜'+note.join('、'):'')+'｜外盤來源 Yahoo Finance 1 分K（期貨約延遲 10 分）。訊號為策略程式即時計算結果，非投資建議。';
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&RP_MEMBER)sgPoll();});
+setInterval(function(){if(D)lkRender();},30000);   // 「落後 N 分」每 30 秒重算（資料沒變也更新顯示）
 
 // ── 讀資料：預覽＝data/<日>.json；會員＝data_rpl_<日>.bin（收盤後全天版）＋/api/live?k=rp（盤中每分鐘，gzip，沒變回 204）
 function gz(r){if(!r.ok)throw new Error('HTTP '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text().then(JSON.parse);}
@@ -699,7 +776,7 @@ function poll(){
   if(!LV.on)return;
   if(document.hidden){LV.timer=setTimeout(poll,30000);return;}
   getLive().then(function(j){LV.err='';if(j&&dk(j)===LV.day)show(j);else if(D&&dk(D)===LV.day)render();
-    if(D&&dk(D)===LV.day&&D.live&&(isN()||D.upto<'13:25'))LV.timer=setTimeout(poll,isN()?60000:30000);})
+    if(D&&dk(D)===LV.day&&D.live)LV.timer=setTimeout(poll,isN()?60000:30000);})
   .catch(function(e){LV.err='即時讀取失敗，30 秒後重試';if(D)render();LV.timer=setTimeout(poll,30000);});
 }
 function opt(days){$('rpDay').innerHTML=days.slice().reverse().map(function(d){return '<option value="'+d+'">'+(d.indexOf('N:')===0?d.slice(2)+' 夜盤':d+' 日盤')+'</option>';}).join('');}
@@ -740,9 +817,9 @@ if(RP_MEMBER){
     var K=dk(j),srt=function(a){return a.slice().sort(function(x,y){var p=x.replace('N:','')+(x[0]==='N'?'n':'d'),q=y.replace('N:','')+(y[0]==='N'?'n':'d');return p<q?-1:1;});};
     if(j&&days.indexOf(K)<0&&(!days.length||srt(days.concat([K])).pop()===K)){   // 今天（或今晚）還沒包進收盤後定稿版 → 顯示即時那份；日盤 09:00～13:36、夜盤 15:00～05:00 共用 k=rp
       LV.day=K;LV.on=true;days=srt(days.concat([K]));opt(days);$('rpDay').value=K;show(j);
-      if(j.live&&(j.session==='night'||j.upto<'13:25'))LV.timer=setTimeout(poll,j.session==='night'?60000:30000);return;}
+      if(j.live)LV.timer=setTimeout(poll,j.session==='night'?60000:30000);sgPoll();return;}
     if(!days.length){$('rpPane').innerHTML='<div class="rp-card">還沒有資料（盤中 09:01 起每分鐘更新）。</div>';return;}
-    opt(days);load(days[days.length-1]);
+    opt(days);load(days[days.length-1]);sgPoll();
   });
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&LV.on){LV.ts=LV.ts;poll();}});
 }else{
