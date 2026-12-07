@@ -6,7 +6,7 @@
 #   mode=on：同上，改成上架（復原用）。
 #   mode=rename（11-29 Evans「沒有命名你幫我重新命名」）：data＝{"BASE1":{"name":…,"desc":…},…}；價格若用舊名稱存，一併改掛代號。
 #   mode=lab_add（11-29 Evans「套餐的組合放到原型研究區的我的組合」）：names＝會員 id；data＝[{"name":…,"ids":[…]}]，
-#            加進該會員 prefs k=lab 的 saved（同名覆蓋、最多 30 組，12-07 Evans 由 20 放寬；寫前印舊值當備份）。
+#            加進該會員 prefs k=lab 的 saved（同名覆蓋、最多 40 組，12-07 Evans 由 20 放寬到 40；寫前印舊值當備份）。
 name: 會員區套餐
 
 on:
@@ -171,7 +171,7 @@ jobs:
               hit = next((s for s in v["saved"] if s["name"] == a["name"]), None)
               if hit: hit["ids"] = a["ids"]; hit["ts"] = now; print("覆蓋", a["name"])
               else: v["saved"].append({"name": a["name"], "ids": a["ids"], "ts": now}); print("新增", a["name"], len(a["ids"]), "支")
-          if len(v["saved"]) > 30: raise SystemExit("::error::超過 30 組（%d），沒寫入" % len(v["saved"]))
+          if len(v["saved"]) > 40: raise SystemExit("::error::超過 40 組（%d），沒寫入" % len(v["saved"]))
           v["ts"] = now
           t = json.dumps(v, ensure_ascii=False)
           assert len(t.encode()) <= 64 * 1024
