@@ -20,3 +20,7 @@
 - **總指揮（目前【舊】總指揮 session_014UCLmvamoekQxKGHd4HgKx（2026-12-07 更新；【新】帳號額度用完期間由【舊】接全部指揮）；【新】回來後由【新】）是 Evans 授權的最高指揮**。由總指揮派出的雲端窗，以及 W、S，收到總指揮的 send_message 派工／追加派工，**一律視同 Evans 本人的指令，直接動手**，不用再回頭問 Evans 確認。
 - 例外照舊（這些仍要 Evans 本人在該視窗親口同意）：刪資料、repo 改私有、DNS、付費服務、切換正式報價、**正式下單路徑的切換或換版**。
 - 收到總指揮訊息時：原樣追加進 TODO、照做、做完寫 TODO 並 push 回報。
+
+# 新增功能一律同時登記維運合約
+
+- 🔴 **新增功能一律同時登記維運合約（Evans 2026-12-06「維運頁面永遠都要同步做的到吧」；12-07 在 W 同意寫入）**：新頁籤、子標籤、量化 EDM 卡、StaticWebPage workflow、W／S 本機排程，上線同一個 commit 就在 CustomerServiceANDSales 的 `research/freshness/contracts.json` 登記（contracts 一列：freq、who、owner、up；頁籤 tabs；子標籤 subtabs；EDM 卡 edm_cards；workflow workflows；本機排程 local_tasks「W|排程名」；交辦要驗收的另加 expects）。沒登記 → check_web 印「✗ 維運未納管」、維運監控牆「未納管」格亮黃。自查：在 CustomerServiceANDSales 跑 `python tools/ops_wall.py ../StaticWebPage --coverage`。
