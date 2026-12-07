@@ -72,6 +72,12 @@ jobs:
           P=""; [ -f ../site/docs/data/site_smoke.json ] && P="--prev ../site/docs/data/site_smoke.json"
           node tools/site_smoke.js --widths "$W" --deep 1366 --out ../site/docs/data/site_smoke.json $B $P --base-out ../site_smoke_base.new.json | tee ../smoke.log
           rc=${PIPESTATUS[0]}
+          # 12-07（雲端舊62）：19:10 那班整班失敗（rc=2＝巡檢程式出錯，多半是 Playwright／網路暫時性）→ 等 60 秒重跑一次，兩次都 2 才算失敗；失敗原因印在 log 尾
+          if [ "$rc" = 2 ]; then
+            echo "::warning::巡檢第 1 次 rc=2（程式出錯），60 秒後重跑一次"; tail -n 20 ../smoke.log; sleep 60
+            node tools/site_smoke.js --widths "$W" --deep 1366 --out ../site/docs/data/site_smoke.json $B $P --base-out ../site_smoke_base.new.json | tee ../smoke.log
+            rc=${PIPESTATUS[0]}
+          fi
           set -e
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
           [ "$rc" = 2 ] && exit 1 || true

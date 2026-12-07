@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>EDM 預覽：主動式 ETF 依基金（當天增減）＋依基金 vs 推估成本（每檔各一張，正式版同一段程式）</title><style>
+body{margin:0;background:#EDE7DA;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1B2A4A}
+.w{max-width:1120px;margin:0 auto;padding:16px}
+.n{font-size:15px;line-height:1.7;background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:12px 16px;margin-bottom:14px}
+.n ul{margin:4px 0 0;padding-left:20px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr));gap:14px}
+.i{background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:10px;min-width:0}
+.i h2{font-size:17px;margin:2px 4px 8px}.i h2 a{font-size:13px;margin-left:8px;color:#8A6A2B}
+.i img{width:100%;height:auto;display:block;border-radius:8px}
+.c{font-size:13px;color:#6B6452;margin:6px 4px 0;overflow-wrap:anywhere}.c b.ok{color:#1E7B4F}.c b.ng{color:#C8361E}
+.c ul{margin:2px 0 0;padding-left:18px}
+</style></head><body><div class="w"><h1 style="font-size:22px">EDM 預覽：主動式 ETF 依基金（當天增減）＋依基金 vs 推估成本（每檔各一張，正式版同一段程式）</h1>
+<div class="n"><b>要看的重點</b><ul><li>依基金（前 32 張）：網站「被最多主動式 ETF 持有的標的 › 依基金 › 單日」每檔基金卡的 EDM 版；每檔持股右邊＝當天增減張數、金額、操作（新進／加碼／減碼／出清）</li><li>持股與權重＝web_data.json etf.cross、金額＝etf_flow.json（網站同一份），張數＝PCF 原檔股數差；每筆金額都用 PCF 原檔 × daily.npz 收盤重算核對</li><li>依基金 vs 推估成本（後 29 張）：etf_cost.json 每檔基金：持股前 7 大距推估成本、套牢最深／獲利最多各 5 檔；標明「依申購買回清單回推，非基金公司公布數字」</li><li>推估成本核對：用 PCF 原檔＋daily.npz 成交均價另寫一段從頭重走，股數與成本逐檔比（差 ≤ 0.5%）</li><li>揭露落後的基金在日期旁標「揭露落後 N 日」（同 ETF 各檔日報）；核對沒過的那張不出</li><li>要 Evans 決定：放在量化 EDM 哪個子標籤（建議新開「ETF 依基金」「ETF 成本」兩個，理由見 TODO 舊33 段）</li><li>核對通過 61／61 張；Evans 點頭才接進每日戰情更新</li></ul></div><div class="g"><div class="i"><h2>主動式 ETF 依基金・00981A 統一台股增長（資料日 2026-12-07）<a href="aetf_h_00981A.png" download>下載 PNG</a></h2><a href="aetf_h_00981A.png"><img src="aetf_h_00981A.png" alt="主動式 ETF 依基金・00981A" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　00981A：1 筆金額用 PCF 原檔股數差 × daily.npz 收盤重算、標的集合比對、加總＝基金淨額；8 檔權重對 PCF 原檔<br>・正式版同一段 build()</div></div><div class="i"><h2>主動式 ETF 依基金・00406A 中信台灣收益（資料日 2026-12-07）<a href="aetf_h_00406A.png" download>下載 PNG</a></h2><a href="aetf_h_00406A.png"><img src="aetf_h_00406A.png" alt="主動式 ETF 依基金・00406A" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　00406A：3 筆金額用 PCF 原檔股數差 × daily.npz 收盤重算、標的集合比對、加總＝基金淨額；8 檔權重對 PCF 原檔<br>・正式版同一段 build()</div></div><div class="i"><h2>主動式 ETF 依基金・00991A 復華未來50（資料日 2026-12-07）<a href="aetf_h_00991A.png" download>下載 PNG</a></h2><a href="aetf_h_00991A.png"><img src="aetf_h_00991A.png" alt="主動式 ETF 依基金・00991A" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　00991A：14 筆金額用 PCF 原檔股數差 × daily.npz 收盤重算、標的集合比對、加總＝基金淨額；8 檔權重對 PCF 原檔<br>・正式版同一段 build()</div></div></body></html>
