@@ -1,8 +1,6 @@
 {
- "asof": "2026-12-07 13:43",
- "first_stale": {
-  "docs/data/pick_edm.json#aetf_h_00415A|EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕": "2026-12-07"
- },
+ "asof": "2026-12-07 14:14",
+ "first_stale": {},
  "rows": [
   {
    "name": "法說與報告擷取（簡報／法說清單）",
@@ -2626,12 +2624,12 @@
   {
    "name": "EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00415A",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 4,
-   "stale": true,
+   "lag_td": 0,
+   "days": 3,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
    "note": "",
@@ -3833,11 +3831,11 @@
   {
    "name": "EDM 極端情緒之後・極端情緒〔senti_ext〕",
    "path": "docs/data/pick_edm.json#senti_ext",
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_sentiment）",
    "who": "雲端",
@@ -4054,17 +4052,17 @@
   {
    "name": "EDM 本週市場主軸・AI 燒錢，〔theme_week〕",
    "path": "docs/data/pick_edm.json#theme_week",
-   "date": "2026-12-07",
+   "date": "2026-12-04",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 0,
+   "days": 3,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（theme_edm）",
    "who": "雲端",
-   "note": "",
+   "note": "今天核對沒過被擋下（上次通過 12-04）：加權指數 2026-11-30 41119.55 → 2026-12-07 38886.28：market_series ✗ 不一致",
    "why": [],
-   "blocked": false,
+   "blocked": true,
    "edm": true,
    "cid": "pick_edm"
   },
@@ -4537,11 +4535,11 @@
   {
    "name": "大盤疊圖（維持率／委買賣／極值）",
    "path": "docs/data/mkt_overlay.json",
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml",
    "who": "雲端",
@@ -4657,11 +4655,11 @@
   {
    "name": "權證",
    "path": "docs/data/warrant.json",
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml warrant.py",
    "who": "雲端",
@@ -4688,11 +4686,11 @@
   {
    "name": "國安基金／限空令歷史",
    "path": "docs/data/nsf_history.json",
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml tools/nsf_history.py",
    "who": "雲端",
@@ -4928,11 +4926,11 @@
   {
    "name": "盤中資金流落地（data/intraday）",
    "path": "data/intraday/*",
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "W 本機 dash_live／intraday_flow（讀 S 的 TXF_SJ 共用檔）",
    "who": "W",
@@ -4973,11 +4971,11 @@
   {
    "name": "投資經典（散戶心聲 27 站對照台股）",
    "path": "docs/data/retail_cycle.json",
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml research/retail_cycle/build.py（每班重算）",
    "who": "雲端",
@@ -5048,11 +5046,11 @@
   {
    "name": "大盤（web_data.market／series／breadth）",
    "path": "data/web_data.json",
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "雲端",
@@ -5108,11 +5106,11 @@
   {
    "name": "委買委賣（web_data.orders）",
    "path": "data/web_data.json",
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "雲端",
@@ -5123,11 +5121,11 @@
   {
    "name": "電金比（web_data.elecfin）",
    "path": "data/web_data.json",
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "雲端",
@@ -5181,7 +5179,7 @@
    "cid": "wd_strategy"
   }
  ],
- "n_stale": 1,
+ "n_stale": 0,
  "tg_day": "2026-12-07",
  "fp": {
   "insider_mp": {
@@ -5189,7 +5187,7 @@
    "since": "2026-12-04"
   },
   "insider_rank": {
-   "h": "56da1d3f207f68d8",
+   "h": "365e06211d3906d3",
    "since": "2026-12-07"
   }
  },
