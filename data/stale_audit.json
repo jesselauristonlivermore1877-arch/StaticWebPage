@@ -1,8 +1,7 @@
 {
- "asof": "2026-12-09 05:06",
+ "asof": "2026-12-09 05:27",
  "first_stale": {
   "docs/data/pick_edm.json#fcftw|EDM 市場主軸・現金流監測〔fcftw〕": "2026-12-08",
-  "docs/data/pick_edm.json#aetf_h_00415A|EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕": "2026-12-09",
   "docs/data/site_smoke.json|正式站巡檢": "2026-12-09"
  },
  "rows": [
@@ -701,7 +700,7 @@
    "note": "只有建置日，靠內容指紋",
    "why": [],
    "cid": "insider_rank",
-   "fp_since": "2026-12-08"
+   "fp_since": "2026-12-09"
   },
   {
    "name": "季報損益",
@@ -2636,12 +2635,12 @@
   {
    "name": "EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00415A",
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
    "note": "",
@@ -4728,11 +4727,11 @@
   {
    "name": "尾部相依現行組合（程式績效）",
    "path": "docs/data/tail_combo.json",
-   "date": "2026-12-08",
+   "date": "2026-12-09",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 每週 tools/tail_combo.py（perf_legs）→ 雲端 build_web 複製",
    "who": "W",
@@ -4805,11 +4804,11 @@
   {
    "name": "維運監控牆（E97）",
    "path": "docs/data/ops_wall.json",
-   "date": "2026-12-08",
+   "date": "2026-12-09",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 ops_wall.yml tools/ops_wall.py",
    "who": "雲端",
@@ -5193,7 +5192,7 @@
    "cid": "wd_strategy"
   }
  ],
- "n_stale": 3,
+ "n_stale": 2,
  "tg_day": "2026-12-08",
  "fp": {
   "insider_mp": {
@@ -5201,8 +5200,8 @@
    "since": "2026-12-08"
   },
   "insider_rank": {
-   "h": "43b868baae264924",
-   "since": "2026-12-08"
+   "h": "ae89799b1777a87f",
+   "since": "2026-12-09"
   }
  },
  "unmanaged": []
