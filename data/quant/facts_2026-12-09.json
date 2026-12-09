@@ -1,15 +1,15 @@
 {
  "date": "2026-12-09",
  "data_date": "2026-12-09",
- "made": "2026-12-09T14:01+08:00",
- "built_at": "2026-12-09T13:53:51+08:00",
- "run": "48239231970",
+ "made": "2026-12-09T14:21+08:00",
+ "built_at": "2026-12-09T14:14:17+08:00",
+ "run": "48240681515",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
   "web_data.market.taiex": "2026-12-08",
   "web_data.market.otc": "2026-12-09",
   "web_data.market.tsmc": "2026-12-09",
-  "web_data.breadth": "2026-12-08",
+  "web_data.breadth": "2026-12-09",
   "web_data.orders": "2026-12-09",
   "web_data.inst.summary": "2026-12-08",
   "web_data.market.margin_balance": "2026-12-08",
@@ -22,7 +22,6 @@
  },
  "skipped": {
   "web_data.market.taiex": "來源資料日 2026-12-08 ≠ 資料日 2026-12-09",
-  "web_data.breadth": "來源資料日 2026-12-08 ≠ 資料日 2026-12-09",
   "web_data.inst.summary": "來源資料日 2026-12-08 ≠ 資料日 2026-12-09",
   "web_data.market.margin_balance": "來源資料日 2026-12-08 ≠ 資料日 2026-12-09",
   "docs/data/rrg.json": "來源資料日 2026-12-08 ≠ 資料日 2026-12-09",
@@ -52,19 +51,55 @@
    "id": "tsmc_close",
    "sec": "大盤",
    "label": "台積電收盤",
-   "value": 2130.0,
+   "value": 2120.0,
    "unit": " 元",
-   "text": "2130.00 元",
+   "text": "2120.00 元",
    "src": "web_data.market.tsmc"
   },
   {
    "id": "tsmc_r1",
    "sec": "大盤",
    "label": "台積電漲跌幅",
-   "value": 0.0,
+   "value": -0.47,
    "unit": "%",
-   "text": "+0.00%",
+   "text": "-0.47%",
    "src": "web_data.market.tsmc"
+  },
+  {
+   "id": "br_tw_0",
+   "sec": "市場廣度",
+   "label": "上市上漲家數",
+   "value": 293,
+   "unit": " 家",
+   "text": "293 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tw_1",
+   "sec": "市場廣度",
+   "label": "上市下跌家數",
+   "value": 702,
+   "unit": " 家",
+   "text": "702 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tw_3",
+   "sec": "市場廣度",
+   "label": "上市漲停家數",
+   "value": 8,
+   "unit": " 家",
+   "text": "8 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tw_4",
+   "sec": "市場廣度",
+   "label": "上市跌停家數",
+   "value": 2,
+   "unit": " 家",
+   "text": "2 家",
+   "src": "web_data.breadth"
   },
   {
    "id": "ord_ratio_n",
@@ -96,28 +131,28 @@
   {
    "id": "sec_top1",
    "sec": "族群",
-   "label": "族群評分第 1 名：生技醫療",
-   "value": 65.9,
+   "label": "族群評分第 1 名：電信與雲端服務",
+   "value": 61.3,
    "unit": " 分",
-   "text": "65.9 分",
+   "text": "61.3 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_top2",
    "sec": "族群",
-   "label": "族群評分第 2 名：航運",
-   "value": 55.2,
+   "label": "族群評分第 2 名：網通與衛星",
+   "value": 54.3,
    "unit": " 分",
-   "text": "55.2 分",
+   "text": "54.3 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_top3",
    "sec": "族群",
-   "label": "族群評分第 3 名：電信與雲端服務",
-   "value": 46.2,
+   "label": "族群評分第 3 名：生技醫療",
+   "value": 50.7,
    "unit": " 分",
-   "text": "46.2 分",
+   "text": "50.7 分",
    "src": "web_data.screen.sector_score"
   },
   {
