@@ -1,0 +1,756 @@
+{
+ "trig": [],
+ "moves": {
+  "TWII": {
+   "date": "2026-12-09",
+   "prev": "2026-12-08",
+   "close": 38633.2891,
+   "prev_close": 38976.8086,
+   "pct": -0.88,
+   "sd": 2.07,
+   "z": -0.43,
+   "n": 250,
+   "key": "TWII",
+   "name": "加權指數",
+   "sym": "^TWII"
+  },
+  "SOX": {
+   "date": "2026-12-08",
+   "prev": "2026-12-07",
+   "close": 8933.8203,
+   "prev_close": 8991.8496,
+   "pct": -0.65,
+   "sd": 3.354,
+   "z": -0.19,
+   "n": 250,
+   "key": "SOX",
+   "name": "費城半導體",
+   "sym": "^SOX"
+  },
+  "NQ": {
+   "date": "2026-12-08",
+   "prev": "2026-12-07",
+   "close": 26713.0,
+   "prev_close": 26490.75,
+   "pct": 0.84,
+   "sd": 1.481,
+   "z": 0.57,
+   "n": 250,
+   "key": "NQ",
+   "name": "那斯達克 100 期貨",
+   "sym": "NQ=F"
+  },
+  "SPX": {
+   "date": "2026-12-08",
+   "prev": "2026-12-07",
+   "close": 7257.0801,
+   "prev_close": 7222.54,
+   "pct": 0.48,
+   "sd": 0.955,
+   "z": 0.5,
+   "n": 250,
+   "key": "SPX",
+   "name": "S&P 500",
+   "sym": "^GSPC"
+  },
+  "N225": {
+   "date": "2026-12-09",
+   "prev": "2026-12-08",
+   "close": 59354.9883,
+   "prev_close": 60012.3281,
+   "pct": -1.1,
+   "sd": 1.905,
+   "z": -0.57,
+   "n": 250,
+   "key": "N225",
+   "name": "日經 225",
+   "sym": "^N225"
+  },
+  "KOSPI": {
+   "date": "2026-12-09",
+   "prev": "2026-12-08",
+   "close": 5260.8799,
+   "prev_close": 5328.4102,
+   "pct": -1.27,
+   "sd": 3.648,
+   "z": -0.35,
+   "n": 250,
+   "key": "KOSPI",
+   "name": "韓國綜合",
+   "sym": "^KS11"
+  }
+ },
+ "sec": {
+  "src": "yfinance（各族群成交值前 5 大成員；daily.npz 沒有這天）",
+  "date": "2026-12-09",
+  "sectors": [
+   {
+    "sec": "晶圓耗材／設備",
+    "n": 1,
+    "pct": -3.61,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "3583",
+      "pct": -3.61
+     }
+    ]
+   },
+   {
+    "sec": "伺服器電源與儲能",
+    "n": 5,
+    "pct": -3.24,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "1519",
+      "pct": -3.24
+     },
+     {
+      "code": "2308",
+      "pct": -3.26
+     },
+     {
+      "code": "2301",
+      "pct": -0.95
+     },
+     {
+      "code": "6409",
+      "pct": 3.12
+     },
+     {
+      "code": "6781",
+      "pct": -3.44
+     }
+    ]
+   },
+   {
+    "sec": "載板與PCB",
+    "n": 5,
+    "pct": -3.14,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "3037",
+      "pct": -1.03
+     },
+     {
+      "code": "3715",
+      "pct": 2.42
+     },
+     {
+      "code": "2313",
+      "pct": -4.24
+     },
+     {
+      "code": "3189",
+      "pct": -3.4
+     },
+     {
+      "code": "4958",
+      "pct": -3.14
+     }
+    ]
+   },
+   {
+    "sec": "面板",
+    "n": 4,
+    "pct": -2.98,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "3481",
+      "pct": -3.38
+     },
+     {
+      "code": "2409",
+      "pct": -3.23
+     },
+     {
+      "code": "3714",
+      "pct": -2.72
+     },
+     {
+      "code": "6278",
+      "pct": 1.12
+     }
+    ]
+   },
+   {
+    "sec": "廠務工程",
+    "n": 3,
+    "pct": -2.89,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "6139",
+      "pct": -0.86
+     },
+     {
+      "code": "2404",
+      "pct": -4.61
+     },
+     {
+      "code": "6691",
+      "pct": -2.89
+     }
+    ]
+   },
+   {
+    "sec": "光通訊上游",
+    "n": 1,
+    "pct": -2.56,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "2455",
+      "pct": -2.56
+     }
+    ]
+   },
+   {
+    "sec": "IC設計",
+    "n": 3,
+    "pct": -2.41,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "2454",
+      "pct": -4.5
+     },
+     {
+      "code": "3661",
+      "pct": -2.41
+     },
+     {
+      "code": "3443",
+      "pct": 4.77
+     }
+    ]
+   },
+   {
+    "sec": "連接器與機構件",
+    "n": 5,
+    "pct": -2.33,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "6805",
+      "pct": -3.7
+     },
+     {
+      "code": "3533",
+      "pct": -0.98
+     },
+     {
+      "code": "3665",
+      "pct": 0.35
+     },
+     {
+      "code": "2059",
+      "pct": -2.37
+     },
+     {
+      "code": "3376",
+      "pct": -2.33
+     }
+    ]
+   },
+   {
+    "sec": "記憶體",
+    "n": 3,
+    "pct": -2.15,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "2408",
+      "pct": -4.26
+     },
+     {
+      "code": "2344",
+      "pct": -1.8
+     },
+     {
+      "code": "6770",
+      "pct": -2.15
+     }
+    ]
+   },
+   {
+    "sec": "測試設備與介面",
+    "n": 2,
+    "pct": -1.88,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "2360",
+      "pct": -1.75
+     },
+     {
+      "code": "6515",
+      "pct": -2.01
+     }
+    ]
+   },
+   {
+    "sec": "金融",
+    "n": 5,
+    "pct": -1.78,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "2891",
+      "pct": -2.11
+     },
+     {
+      "code": "5871",
+      "pct": -0.21
+     },
+     {
+      "code": "2881",
+      "pct": -1.99
+     },
+     {
+      "code": "2882",
+      "pct": -1.78
+     },
+     {
+      "code": "2887",
+      "pct": -0.78
+     }
+    ]
+   },
+   {
+    "sec": "被動元件",
+    "n": 5,
+    "pct": -1.76,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "2327",
+      "pct": -0.56
+     },
+     {
+      "code": "6449",
+      "pct": -3.6
+     },
+     {
+      "code": "3042",
+      "pct": -2.77
+     },
+     {
+      "code": "2492",
+      "pct": -1.08
+     },
+     {
+      "code": "2472",
+      "pct": -1.76
+     }
+    ]
+   },
+   {
+    "sec": "CCL與電子材料",
+    "n": 3,
+    "pct": -1.63,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "2383",
+      "pct": -1.63
+     },
+     {
+      "code": "8039",
+      "pct": -2.0
+     },
+     {
+      "code": "1303",
+      "pct": 2.36
+     }
+    ]
+   },
+   {
+    "sec": "矽晶圓與化合物半導體",
+    "n": 1,
+    "pct": -1.63,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "3532",
+      "pct": -1.63
+     }
+    ]
+   },
+   {
+    "sec": "電源管理IC",
+    "n": 4,
+    "pct": -1.6,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "6415",
+      "pct": -1.76
+     },
+     {
+      "code": "3588",
+      "pct": -1.44
+     },
+     {
+      "code": "6719",
+      "pct": 0.0
+     },
+     {
+      "code": "8081",
+      "pct": -2.06
+     }
+    ]
+   },
+   {
+    "sec": "晶圓代工與製造",
+    "n": 2,
+    "pct": -1.58,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "2330",
+      "pct": -0.47
+     },
+     {
+      "code": "2303",
+      "pct": -2.7
+     }
+    ]
+   },
+   {
+    "sec": "散熱與液冷",
+    "n": 4,
+    "pct": -1.34,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "3017",
+      "pct": -2.68
+     },
+     {
+      "code": "2486",
+      "pct": 0.0
+     },
+     {
+      "code": "8996",
+      "pct": 1.24
+     },
+     {
+      "code": "3653",
+      "pct": -4.92
+     }
+    ]
+   },
+   {
+    "sec": "功率元件",
+    "n": 2,
+    "pct": -1.32,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "2481",
+      "pct": -1.18
+     },
+     {
+      "code": "8261",
+      "pct": -1.46
+     }
+    ]
+   },
+   {
+    "sec": "封裝測試",
+    "n": 4,
+    "pct": -1.28,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "3711",
+      "pct": -2.04
+     },
+     {
+      "code": "2449",
+      "pct": 0.0
+     },
+     {
+      "code": "2351",
+      "pct": -0.85
+     },
+     {
+      "code": "6239",
+      "pct": -1.7
+     }
+    ]
+   },
+   {
+    "sec": "光學鏡頭與元件",
+    "n": 3,
+    "pct": -0.87,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "3008",
+      "pct": 1.42
+     },
+     {
+      "code": "3406",
+      "pct": -0.87
+     },
+     {
+      "code": "6209",
+      "pct": -3.15
+     }
+    ]
+   },
+   {
+    "sec": "傳產石化",
+    "n": 5,
+    "pct": -0.82,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "1301",
+      "pct": -1.98
+     },
+     {
+      "code": "1590",
+      "pct": -0.82
+     },
+     {
+      "code": "2002",
+      "pct": 0.29
+     },
+     {
+      "code": "1216",
+      "pct": 0.26
+     },
+     {
+      "code": "1503",
+      "pct": -1.23
+     }
+    ]
+   },
+   {
+    "sec": "光通訊中下游",
+    "n": 3,
+    "pct": -0.69,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "3450",
+      "pct": -0.69
+     },
+     {
+      "code": "6442",
+      "pct": 1.01
+     },
+     {
+      "code": "4977",
+      "pct": -0.78
+     }
+    ]
+   },
+   {
+    "sec": "伺服器與品牌組裝",
+    "n": 5,
+    "pct": -0.69,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "2317",
+      "pct": -0.69
+     },
+     {
+      "code": "2382",
+      "pct": 0.75
+     },
+     {
+      "code": "6669",
+      "pct": -1.33
+     },
+     {
+      "code": "2357",
+      "pct": -0.39
+     },
+     {
+      "code": "3231",
+      "pct": -2.2
+     }
+    ]
+   },
+   {
+    "sec": "航運",
+    "n": 5,
+    "pct": -0.17,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "2603",
+      "pct": 1.35
+     },
+     {
+      "code": "2615",
+      "pct": 0.49
+     },
+     {
+      "code": "2609",
+      "pct": -0.17
+     },
+     {
+      "code": "2618",
+      "pct": -2.26
+     },
+     {
+      "code": "2637",
+      "pct": -1.42
+     }
+    ]
+   },
+   {
+    "sec": "電信與雲端服務",
+    "n": 4,
+    "pct": 2.38,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "3045",
+      "pct": 3.24
+     },
+     {
+      "code": "2412",
+      "pct": 1.52
+     },
+     {
+      "code": "4904",
+      "pct": 0.96
+     },
+     {
+      "code": "2468",
+      "pct": 3.23
+     }
+    ]
+   },
+   {
+    "sec": "網通與衛星",
+    "n": 2,
+    "pct": 3.85,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "2345",
+      "pct": 9.93
+     },
+     {
+      "code": "6285",
+      "pct": -2.23
+     }
+    ]
+   },
+   {
+    "sec": "生技醫療",
+    "n": 3,
+    "pct": 5.53,
+    "z": null,
+    "foreign": null,
+    "c_sox": null,
+    "c_nq": null,
+    "members": [
+     {
+      "code": "6446",
+      "pct": -2.66
+     },
+     {
+      "code": "6472",
+      "pct": 7.47
+     },
+     {
+      "code": "6919",
+      "pct": 5.53
+     }
+    ]
+   }
+  ],
+  "heavy": [],
+  "foreign_unit": "（外資資料庫沒有這天，不算）"
+ }
+}
