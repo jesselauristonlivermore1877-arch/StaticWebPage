@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-10 05:57",
+ "asof": "2026-12-10 07:48",
  "first_stale": {
   "docs/data/pick_edm.json#fcftw|EDM 市場主軸・現金流監測〔fcftw〕": "2026-12-08",
   "docs/data/site_smoke.json|正式站巡檢": "2026-12-09"
@@ -727,18 +727,18 @@
   {
    "name": "AI 自由現金流（GEA AI FCF）",
    "path": "docs/data/fcf_ai.json",
-   "date": "2026-10-30",
+   "date": "2026-12-09",
    "freq": "q",
    "allow": 0,
-   "lag_td": 28,
-   "days": 41,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "W 本機排程 fcf_ai.bat",
    "who": "W",
    "note": "季報申報日；12-06 E106 加 ipo 區（SpaceX、Anthropic：SEC 查證＋Nasdaq／Yahoo 市值核對）",
    "why": [],
    "cid": "fcf_ai",
-   "at": "2026-12-09"
+   "at": "2026-12-10"
   },
   {
    "name": "台灣企業負自由現金流（產業研究 › 現金流監測、EDM 台企負現金流）",
@@ -3307,11 +3307,11 @@
   {
    "name": "EDM 市場主軸・市場主軸〔fcf〕",
    "path": "docs/data/pick_edm.json#fcf",
-   "date": "2026-12-09",
+   "date": "2026-12-10",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -4796,11 +4796,11 @@
   {
    "name": "維運監控牆（E97）",
    "path": "docs/data/ops_wall.json",
-   "date": "2026-12-09",
+   "date": "2026-12-10",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 ops_wall.yml tools/ops_wall.py",
    "who": "雲端",
@@ -5175,7 +5175,7 @@
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 GEA 週度K棒（weekly_bake 預烘 apply）→ 雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "W",
