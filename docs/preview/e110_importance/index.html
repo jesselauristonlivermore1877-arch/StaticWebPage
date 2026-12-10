@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>事件重要度預覽</title><style>
+:root{--bg:#fff;--fg:#1d2330;--mut:#667085;--line:#e4e7ec;--card:#f7f8fa;--acc:#0b5cad;--hi:#b42318;--ok:#067647;--warn:#b54708}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1218;--fg:#e6e9ef;--mut:#98a2b3;--line:#2a303b;--card:#171b23;--acc:#6aa9ff;--hi:#ff6b5e;--ok:#4ade80;--warn:#fdb022}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0 6px}h2{font-size:18px;margin:26px 0 8px;border-left:4px solid var(--acc);padding-left:8px}
+.sub{color:var(--mut);font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;white-space:nowrap}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{color:var(--warn);font-weight:700;white-space:nowrap}.ok{color:var(--ok)}.bad{color:var(--hi)}.pend{color:var(--mut)}
+.bar{height:8px;background:var(--acc);border-radius:4px;display:inline-block;vertical-align:middle}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--acc)}.ev{font-weight:700}.q{color:var(--mut);font-size:13px}
+@media (max-width:600px){main{padding:12px 16px}table{font-size:13px}.hide-s{display:none}}
+</style></head><body><main>
+<h1>事件重要度（E110 預覽）</h1>
+<div class="sub">算出時間 2026-12-10 09:14（台北）・程式 CustomerServiceANDSales research/e110/event_score.py・預覽頁不從網站連過來・排序的是市場關注度，不是方向判斷；整理公開資訊，非投資建議</div>
+
+<div class="card"><b>Evans 12-10 問：</b>「如果抓不到市場正在關注誰那就沒意義了…FOMC 跟輝達財報還有博通、台積電 11 月營收、晚上 CPI…信邦法說會相比之下重要性低…是否要用市值或是影響力或是哪個因子來判斷？」<br>
+<b>答：</b>用兩個分數。<b>事前分</b>＝100 × 類別權重 × 影響範圍（公司事件用市值）；事件還沒發生就能算，給行事曆、下週行程排序。<b>事後分</b>＝事件後 60 分鐘（台股用隔日收盤）相關資產漲跌 ÷ 平常同長度漲跌的標準差（z 值）；事件發生後才有，給每週脈絡排序。<b>綜合分</b>＝事前分 × (z÷2，最少 0.5 倍、最多 2 倍)。</div>
+
+<h2>本週實際事件排序（12-08～12-10）</h2>
+<div class="tbl"><table><thead><tr><th>#</th><th>事件</th><th>類別權重</th><th>影響範圍</th><th>事前分</th><th>事後 z</th><th>綜合</th><th class=hide-s>事件窗反應</th><th>出處</th></tr></thead><tbody>
+<tr><td class=n>1</td><td><span class=ev>美國 11 月 CPI</span><div class=q>台北 12-10 21:30・美國CPI</div></td><td class=n>0.90</td><td class=n>1.000</td><td class=n><span class=bar style='width:54px'></span> 90.0 <span class=st>★★★</span></td><td class=n>—</td><td class=n><b>90.0</b></td><td class=hide-s style='font-size:13px'>NQ=F：事件還沒發生或事件窗還沒結束</td><td><span class="ok">✓</span> <a href="https://www.bls.gov/schedule/news_release/cpi.htm">平台 releases.json（BLS 發布行事曆；bls.gov 擋程式 403）</a><div class=q>總體事件，影響範圍＝1</div></td></tr><tr><td class=n>2</td><td><span class=ev>博通 FY26 Q4 財報（8-K，盤後）</span><div class=q>台北 12-10 05:17・權值股財報</div></td><td class=n>0.70</td><td class=n>1.000</td><td class=n><span class=bar style='width:42px'></span> 70.0 <span class=st>★★</span></td><td class=n>2.05</td><td class=n><b>71.8</b></td><td class=hide-s style='font-size:13px'>AVGO +2.04%（21:15→22:20，z 2.05）<br>NQ=F：事件窗內沒有成交（例：NQ 美東 17:00～18:00 每日休市；台股事件後還沒收盤）</td><td><span class="ok">✓</span> <a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-20261209.htm">SEC EDGAR 8-K</a><div class=q>SEC dei 股數 4,773,629,865（2026-08-28，2026-09-10 申報）× 收盤 312.04</div></td></tr><tr><td class=n>3</td><td><span class=ev>聯準會 FOMC 利率決議（升息 1/4 碼至 4～4-1/4%）</span><div class=q>台北 12-10 03:00・央行利率決議</div></td><td class=n>1.00</td><td class=n>1.000</td><td class=n><span class=bar style='width:60px'></span> 100.0 <span class=st>★★★</span></td><td class=n>0.67</td><td class=n><b>50.0</b></td><td class=hide-s style='font-size:13px'>NQ=F -0.28%（19:00→20:00，z 0.67）<br>^SOX -0.36%（19:00→20:00，z 0.34）</td><td><span class="ok">✓</span> <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">federalreserve.gov FOMC 聲明</a><div class=q>總體事件，影響範圍＝1</div></td></tr><tr><td class=n>4</td><td><span class=ev>台積電 11 月營收</span><div class=q>台北 12-10 13:30・權值股月營收</div></td><td class=n>0.50</td><td class=n>1.000</td><td class=n><span class=bar style='width:30px'></span> 50.0 <span class=st>★★</span></td><td class=n>—</td><td class=n><b>50.0</b></td><td class=hide-s style='font-size:13px'>2330.TW：事件還沒發生或事件窗還沒結束</td><td><span class="pend">待</span> <a href="https://investor.tsmc.com/chinese/monthly-revenue">公開資訊觀測站／台積電投資人關係（公布後補核對）</a><div class=q>證交所 t187ap03_L 股數 25,932,364,970 × 收盤 2120.00 ÷ USD/TWD 33.015</div></td></tr><tr><td class=n>5</td><td><span class=ev>輝達補交延後的 Q3 FY27 10-Q（12-04 申報 NT 10-Q；財報本身 11-17 已公布）</span><div class=q>台北 12-10 05:41・延後季報補交</div></td><td class=n>0.50</td><td class=n>1.000</td><td class=n><span class=bar style='width:30px'></span> 50.0 <span class=st>★★</span></td><td class=n>1.52</td><td class=n><b>38.0</b></td><td class=hide-s style='font-size:13px'>NVDA +2.59%（21:40→22:45，z 1.52）<br>NQ=F：事件窗內沒有成交（例：NQ 美東 17:00～18:00 每日休市；台股事件後還沒收盤）</td><td><span class="ok">✓</span> <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">SEC EDGAR 10-Q</a><div class=q>SEC dei 股數 24,000,000,000（2026-12-07，2026-12-09 申報）× 收盤 129.86</div></td></tr><tr><td class=n>6</td><td><span class=ev>信邦法說會</span><div class=q>台北 12-09 13:30・法說會</div></td><td class=n>0.40</td><td class=n>0.045</td><td class=n><span class=bar style='width:1px'></span> 1.8 <span class=st>—</span></td><td class=n>—</td><td class=n><b>1.8</b></td><td class=hide-s style='font-size:13px'>3023.TW：事件窗內沒有成交（例：NQ 美東 17:00～18:00 每日休市；台股事件後還沒收盤）</td><td><span class="ok">✓</span> 平台 ir/index.json（公開資訊觀測站法說會）<div class=q>證交所 t187ap03_L 股數 240,069,014 × 收盤 279.00 ÷ USD/TWD 33.015</div></td></tr></tbody></table></div>
+<div class="sub">★★★＝事前分 ≥ 80、★★＝40～79、★＝10～39。CPI 台北 12-10 21:30 公布、台積電 11 月營收今天公布，事後分等資料出來由同一支程式重跑；信邦法說的隔日收盤也還沒出來。</div>
+<div class="card"><b>本週看到的三件事</b><ul>
+<li><b>輝達這週不是財報</b>：財報 11-17 已公布（SEC 8-K）；這週是 12-04 申報延後季報（NT 10-Q）後，12-09 美東盤後補交 10-Q（SEC 收件 台北 12-10 05:41）。分類成「延後季報補交」，權重 0.5。</li>
+<li><b>FOMC 事前最重要、但事後反應小</b>：升息 1/4 碼到 4～4-1/4%（federalreserve.gov 原文核對），NQ 事件後 60 分鐘只動 −0.28%（z 0.67）→ 市場大致已預期。綜合分因此從 100 降到 50；如果 Evans 認為央行決議不論反應都應排第一，可以把綜合分的下限從 0.5 倍改成 1 倍。</li>
+<li><b>博通財報反應最大</b>：盤後 60 分鐘 AVGO +2.04%（z 2.05），綜合分第一（CPI 還沒公布）。</li></ul></div>
+
+<h2>現行做法（為什麼會漏）</h2>
+<div class="card"><ul>
+<li><b>每週脈絡「本週一句話」</b>（tools/weekly_ctx.py）排序＝出處等級 → 節點數 → 跨幾天。重大事件幾乎都是「官方證實」，同級時就看節點數，<b>新聞多、持續久的事件鏈（例：輝達內控 44 個節點）會壓過單日大事件（FOMC、CPI 只有 1 個節點）</b>；跟市場關注度、市值都無關。</li>
+<li><b>下週行程</b>只有 tier 0／1／2（總經＝0、央行與營收期限＝1、法說＝2），同 tier 依日期；<b>沒有美股權值股財報來源</b>（博通 12-09 財報不在 12-04 那週的下週行程裡）；台積電月營收只寫成「台股上月營收公布期限」。</li>
+<li><b>產業行事曆</b>的 ★＝指數權重 ≥ 0.5% 或成交金額前 30 名（二分法，沒有分數）；<b>總經行事曆</b>只有利率決策加粗。</li></ul></div>
+<div class="tbl"><table><thead><tr><th>#</th><th>上週（11/30～12/04）主線（現行排序）</th><th>等級</th><th>節點</th></tr></thead><tbody><tr><td class=n>1</td><td>黃仁勳／輝達：輝達向 SEC 申報延後提交季報通知 NT 10-Q（Form 12b-25）</td><td>官方證實</td><td class=n>44</td></tr><tr><td class=n>2</td><td>美國國家安全局(NSA)與科技巨頭發布警告敦促加速向後量子密碼遷移</td><td>官方證實</td><td class=n>1</td></tr><tr><td class=n>3</td><td>美國 11 月非農就業 −6 千人；失業率 4.0%（前值 4.1%）</td><td>官方證實</td><td class=n>1</td></tr><tr><td class=n>4</td><td>證券交易所、金融監督管理委員會／金管會：官方穩定市場措施（11/16 起，8 項）</td><td>權威媒體</td><td class=n>5</td></tr><tr><td class=n>5</td><td>台灣九合一選舉落幕與MSCI季度調整生效帶動外資回補</td><td>權威媒體</td><td class=n>2</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>日期</th><th>tier</th><th>上週產出的「下週行程」（現行）</th></tr></thead><tbody><tr><td>2026-12-07</td><td class=n>2</td><td>台股法說會 8 家（含 富邦金、欣興）</td></tr><tr><td>2026-12-08</td><td class=n>2</td><td>台股法說會 5 家</td></tr><tr><td>2026-12-09</td><td class=n>0</td><td>聯準會 FOMC 利率決策</td></tr><tr><td>2026-12-09</td><td class=n>0</td><td>NVDA 10-Q 延長期限（依 12b-25(b)：NT 10-Q 後 5 個曆日內補交）</td></tr><tr><td>2026-12-09</td><td class=n>2</td><td>台股法說會 12 家（含 台達電、國巨、廣達、矽力-KY）</td></tr><tr><td>2026-12-10</td><td class=n>0</td><td>美國 CPI 公布</td></tr><tr><td>2026-12-10</td><td class=n>1</td><td>台股上月營收公布期限</td></tr><tr><td>2026-12-10</td><td class=n>2</td><td>台股法說會 2 家</td></tr><tr><td>2026-12-11</td><td class=n>2</td><td>台股法說會 1 家</td></tr><tr><td>2026-12-15</td><td class=n>0</td><td>美國 PPI 公布</td></tr><tr><td>2026-12-16</td><td class=n>1</td><td>歐洲央行 利率決策</td></tr><tr><td>2026-12-17</td><td class=n>1</td><td>台灣央行 利率決策</td></tr><tr><td>2026-12-17</td><td class=n>1</td><td>英國央行 利率決策</td></tr><tr><td>2026-12-18</td><td class=n>1</td><td>日本央行 利率決策</td></tr></tbody></table></div>
+
+<h2>建議改法（Evans 點頭才改正式程式）</h2>
+<div class="card"><ol>
+<li><b>每週脈絡主線排序</b>改成：綜合分（同一套公式，事件鏈用最高的那個節點時間算事件窗）→ 出處等級 → 節點數。「本週一句話」取綜合分前 3。等級仍標在每條旁邊（可信度不變）。</li>
+<li><b>下週行程</b>：tier 換成事前分＋★；補美股市值前 30 大財報（Nasdaq 官方財報行事曆 api.nasdaq.com/api/calendar/earnings，附市值、盤前／盤後；公布後用 SEC 8-K 核對）；台積電、鴻海、聯發科等權值股月營收單獨列一行（不只寫「公布期限」）。</li>
+<li><b>總經行事曆、產業行事曆</b>：加一欄「重要度」（★★★／★★／★，滑過看分數算式），同一天依事前分排序；產業行事曆原本的權重 ★ 改用同一套分數（公司事件＝類別權重×√(市值／1 兆美元)）。</li>
+<li>類別權重放設定檔（research/e110 → 正式版放 tools/event_imp.json），可以調；美國數據權重每週用 m36 歷史反應重算。</li></ol></div>
+
+<h2>類別權重（目前設定）</h2>
+<div class="tbl"><table><thead><tr><th>類別</th><th>權重</th></tr></thead><tbody><tr><td>央行利率決議</td><td class=n>1.00</td></tr><tr><td>美國CPI</td><td class=n>0.90</td></tr><tr><td>美國非農</td><td class=n>0.75</td></tr><tr><td>美國PPI</td><td class=n>0.53</td></tr><tr><td>美國PCE</td><td class=n>0.50</td></tr><tr><td>權值股財報</td><td class=n>0.70</td></tr><tr><td>權值股月營收</td><td class=n>0.50</td></tr><tr><td>延後季報補交</td><td class=n>0.50</td></tr><tr><td>法說會</td><td class=n>0.40</td></tr><tr><td>政策會議（無決議）</td><td class=n>0.30</td></tr><tr><td>一般公司公告</td><td class=n>0.20</td></tr></tbody></table></div>
+<div class="sub">央行利率決議＝1（錨）；美國 CPI＝0.9；非農、PPI、PCE＝0.9 × 平台 m36 歷史「公布後 30 分鐘台指期振幅中位數」對 CPI 的比例（CPI 40.5 bp、非農 33.9、PPI 23.8、PCE 22.7）。其他類別先用人訂，等累積事後分再校準。</div>
+
+<h2>核對</h2>
+<div class="card"><ul>
+<li>出處：FOMC＝federalreserve.gov 聲明頁（頁面有 “raise the target range … by 1/4 percentage point”、“4 to 4-1/4 percent”）；博通＝SEC 8-K（Item 2.02 Results of Operations）；輝達＝SEC 10-Q；CPI＝平台 releases.json（BLS 發布行事曆；bls.gov 擋程式）；信邦＝平台 ir/index.json（公開資訊觀測站）。全部由程式打開核對。</li>
+<li>市值：博通＝SEC 股數 × 收盤 ＝ 約 1.49 兆美元，跟 Nasdaq 財報行事曆的市值 $1,489,563,420,000 一致。</li>
+<li>NQ=F 2026-12-07 收盤：Yahoo 26490.75／chains.json us_daily 26488.5 <span class="ok">✓</span></li><li>NQ=F 2026-12-08 收盤：Yahoo 26713.0／chains.json us_daily 26716.5 <span class="ok">✓</span></li></ul></div>
+<div class="sub">排序的是市場關注度，不是方向判斷；整理公開資訊，非投資建議。</div>
+</main></body></html>
