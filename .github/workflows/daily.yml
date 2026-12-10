@@ -187,6 +187,14 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python corp_events.py ../site/data
 
+      # 🟢 12-10（E110 正式，雲端新48；【新】總指揮裁示）：事件重要度的類別權重＋上市公司市值 → 總經／產業行事曆「重要度」欄。
+      #    失敗不擋（網頁沿用上一份 docs/data/event_imp.json；整份載不到就不顯示那一欄）。
+      - name: 事件重要度（行事曆）
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python tools/event_imp.py --site ../site --out ../site/docs/data/event_imp.json || echo "::warning::事件重要度沒更新（沿用上一份 docs/data/event_imp.json）"
+
       # 🟢 量化統計日報（10-04 Evans）：數字檔一定要在 build_web 寫完 web_data.json、corp_events 寫完 disposal.json 之後才產
       #    （以前在 build_web 裡面跑，讀到上一班的 web_data，把別天的數字檔蓋掉）。已有日報的數字檔凍結不覆寫。
       - name: 量化統計日報數字檔

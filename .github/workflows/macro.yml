@@ -125,6 +125,13 @@ jobs:
         if: steps.mode.outputs.mode != 'skip'
         working-directory: site
         run: python research/m36_macro/build_m36_macro.py --code ../code --out docs/data/m36_macro.json || echo "::warning::總經事件卡沒產成（沿用上一份 docs/data/m36_macro.json）"
+      # 🟢 12-10（E112，雲端新48；Evans 從 48 預覽看過 OK）：期交所夜盤三大法人（約每天 06:00 公布）→ 早上 07:15 這班順便抓。
+      #    下載版逐日＋網頁版核對最新一天；對不上或抓不到就沿用上一份（不擋本 workflow）。
+      - name: 夜盤三大法人
+        if: steps.mode.outputs.mode != 'skip'
+        working-directory: code
+        timeout-minutes: 6
+        run: python tools/night_inst.py --days 10 --prev ../site/docs/data/night_inst.json --out ../site/docs/data/night_inst.json || echo "::warning::夜盤三大法人沒更新（沿用上一份 docs/data/night_inst.json）"
       - name: 提交
         if: steps.mode.outputs.mode != 'skip'
         working-directory: site
@@ -134,6 +141,7 @@ jobs:
           git add data/gemini_quota data/macro_flow.json docs/data/macro.json docs/data/releases.json data/weekly data/central_banks.json data/news_pool.json data/people_roles.json data/macro_v2_state.json data/registry/geo_ai.json
           git add docs/data/world_idx.json data/credit_hist.json 2>/dev/null || true
           git add docs/data/m36_macro.json 2>/dev/null || true
+          git add docs/data/night_inst.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "沒有變動，不提交。"
           else
@@ -148,7 +156,7 @@ jobs:
               [ -z "$U" ] && return 1
               for f in $U; do
                 case "$f" in
-                  docs/data/world_idx.json|data/credit_hist.json) echo "$f 衝突 → 用本班剛產出的"; git checkout --theirs -- "$f" ;;
+                  docs/data/world_idx.json|data/credit_hist.json|docs/data/night_inst.json) echo "$f 衝突 → 用本班剛產出的"; git checkout --theirs -- "$f" ;;
                   data/registry/geo_ai.json) echo "$f 衝突 → 用遠端版本"; git checkout --ours -- "$f" ;;
                   *) echo "名單外的檔衝突：$f → 放棄這次、重來"; return 1 ;;
                 esac
