@@ -1,0 +1,139 @@
+{
+ "kind": "cpi",
+ "rel": "CPI",
+ "title": "美國 11 月 消費者物價指數（CPI）",
+ "period": "2026-11",
+ "stage": "flash",
+ "src": "BLS 官方 API v2",
+ "news_url": "https://www.bls.gov/news.release/cpi.nr0.htm",
+ "news_t": "BLS Consumer Price Index",
+ "old_src": "上次公布時存的快照（2026-10）",
+ "generated_utc": "2026-12-10T13:33Z",
+ "next": null,
+ "lead": "美國 11 月 CPI 年增 +3.7%、月增 −0.1%；核心 CPI 年增 +2.9%、月增 +0.2%。",
+ "kpi": [
+  {
+   "k": "CPI 年增",
+   "s": "+3.7",
+   "u": "%",
+   "note": "前值 —%"
+  },
+  {
+   "k": "CPI 月增",
+   "s": "−0.1",
+   "u": "%",
+   "c": "dn",
+   "note": "前值 +0.4%"
+  },
+  {
+   "k": "核心 CPI 年增",
+   "s": "+2.9",
+   "u": "%",
+   "note": "前值 —%"
+  },
+  {
+   "k": "核心 CPI 月增",
+   "s": "+0.2",
+   "u": "%",
+   "c": "up",
+   "note": "前值 +0.3%"
+  }
+ ],
+ "secs": [
+  {
+   "h": "前值修正（月增 %，季調）",
+   "t": "table",
+   "head": [
+    "月份",
+    "上次公布",
+    "這次修正後",
+    "修正"
+   ],
+   "rows": [
+    [
+     "2026-10",
+     "+0.4",
+     "+0.4",
+     {
+      "s": "0.0",
+      "c": ""
+     }
+    ]
+   ]
+  }
+ ],
+ "text": [
+  "美國 11 月 CPI 年增 +3.7%、月增 −0.1%；核心 CPI 年增 +2.9%、月增 +0.2%。",
+  "前值：CPI 年增 無法計算（去年同月官方無資料）、月增 +0.4%；核心 CPI 年增 無法計算（去年同月官方無資料）、月增 +0.3%。",
+  "前值修正（CPI 月增，季調）：10 月 +0.4% → +0.4%。"
+ ],
+ "series": {
+  "CUUR0000SA0": "CPIAUCNS",
+  "CUSR0000SA0": "CPIAUCSL",
+  "CUUR0000SA0L1E": "CPILFENS",
+  "CUSR0000SA0L1E": "CPILFESL",
+  "CUUR0000SAF1": "CPIUFDNS",
+  "CUSR0000SAF1": "CPIUFDSL",
+  "CUUR0000SA0E": "CPIENGNS",
+  "CUSR0000SA0E": "CPIENGSL",
+  "CUUR0000SAH1": "CUUR0000SAH1",
+  "CUSR0000SAH1": "CUSR0000SAH1",
+  "CUUR0000SACL1E": "CUUR0000SACL1E",
+  "CUSR0000SACL1E": "CUSR0000SACL1E",
+  "CUUR0000SASLE": "CUUR0000SASLE",
+  "CUSR0000SASLE": "CUSR0000SASLE"
+ },
+ "first_utc": "2026-12-10T13:33Z",
+ "verify": [
+  {
+   "k": "CPI 年增",
+   "v": 3.7,
+   "ref": 3.7,
+   "src": "Worker（公布當下 BLS API）",
+   "ok": true
+  },
+  {
+   "k": "CPI 月增",
+   "v": -0.1,
+   "ref": -0.1,
+   "src": "Worker（公布當下 BLS API）",
+   "ok": true
+  },
+  {
+   "k": "CPI 月增·前值",
+   "v": 0.4,
+   "ref": 0.4,
+   "src": "Worker（公布當下 BLS API）",
+   "ok": true
+  },
+  {
+   "k": "核心 CPI 年增",
+   "v": 2.9,
+   "ref": 2.9,
+   "src": "Worker（公布當下 BLS API）",
+   "ok": true
+  },
+  {
+   "k": "核心 CPI 月增",
+   "v": 0.2,
+   "ref": 0.2,
+   "src": "Worker（公布當下 BLS API）",
+   "ok": true
+  },
+  {
+   "k": "核心 CPI 月增·前值",
+   "v": 0.3,
+   "ref": 0.3,
+   "src": "Worker（公布當下 BLS API）",
+   "ok": true
+  },
+  {
+   "k": "FRED 轉載",
+   "v": null,
+   "ref": null,
+   "src": "尚未更新到這一期，下一個備援班次補核",
+   "ok": null
+  }
+ ],
+ "fred_pending": true
+}
