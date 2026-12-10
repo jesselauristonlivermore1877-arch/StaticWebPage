@@ -81,6 +81,8 @@ const PREF_K = /^[a-z0-9_]{1,30}$/;
 const LIVE_K = /^(adm|tick|dash|dbars|rp|s_[A-Za-z0-9_]{1,40})$/;   // tick＝形成中那根（逐筆跳，10-19；所有會員）；dash＝看盤區盤勢儀表側欄、dbars＝側欄個股當日 1 分線（10-28；所有會員）；rp＝盤中即時復盤（12-04 E83；所有會員）
 const SUB_RE = /^(\*|[A-Za-z0-9_]{1,40}(,[A-Za-z0-9_]{1,40}){0,49})?$/;
 const subsOf = s => s.admin === 1 ? ["*"] : String(s.subs || "").split(",").filter(Boolean);
+const ROLE = a => a === 1 ? "admin" : a === 2 ? "advisor" : "member";            // 12-10 E116：顧問＝admin 2（isAdmin／canFile 只認 1 → 沒有管理權、拿不到 data_adm_*）
+const adminVal = v => Number(v) === 2 ? 2 : v ? 1 : 0;
 function canFile(s, name) {                                                       // 依訂閱擋檔：策略資料看訂閱、原型研究完整版只給管理者
   if (s.admin === 1) return true;
   if (name.startsWith("data_adm_")) return false;
@@ -249,7 +251,7 @@ async function adminApi(req, env, url, path, s) {
       if (!b.name || !/^\d{4}-\d{2}-\d{2}$/.test(b.exp || "")) return json({error: "姓名、到期日（YYYY-MM-DD）必填"}, 400);
       if (b.subs != null && !SUB_RE.test(String(b.subs))) return json({error: "訂閱格式：策略代碼用逗號分隔，或 *＝全部"}, 400);
       const id = rand(6), key = rand(24);
-      await db.prepare("INSERT INTO members(id, name, contact, exp, on_, admin, key_hash, created, subs) VALUES(?,?,?,?,1,?,?,?,?)").bind(id, String(b.name).slice(0, 60), String(b.contact || "").slice(0, 120), b.exp, b.admin ? 1 : 0, await sha(key), now(), String(b.subs || "")).run();
+      await db.prepare("INSERT INTO members(id, name, contact, exp, on_, admin, key_hash, created, subs) VALUES(?,?,?,?,1,?,?,?,?)").bind(id, String(b.name).slice(0, 60), String(b.contact || "").slice(0, 120), b.exp, adminVal(b.admin), await sha(key), now(), String(b.subs || (adminVal(b.admin) === 2 ? "*" : ""))).run();   // 顧問沒填訂閱＝*（26 支全看）
       return json({id, link: url.origin + "/login?k=" + key});
     }
     if (req.method === "PATCH") {
@@ -261,13 +263,13 @@ async function adminApi(req, env, url, path, s) {
         return json({id: m.id, restored: true});
       }
       if (m.deleted) return json({error: "這個會員在回收桶裡，請先還原再修改"}, 409);
-      const ch = {off: b.on != null && !b.on || b.exp != null && String(b.exp) < today(), unadmin: b.admin != null && !b.admin && m.admin === 1};
+      const ch = {off: b.on != null && !b.on || b.exp != null && String(b.exp) < today(), unadmin: b.admin != null && adminVal(b.admin) !== 1 && m.admin === 1};   // 管理者改成會員或顧問都算降級，走保護檢查
       if (ch.off || ch.unadmin) { const why = await guard(db, me, m, ch); if (why) return json({error: why, blocked: true}, 403); }
       if (b.name != null) st.push(db.prepare("UPDATE members SET name = ? WHERE id = ?").bind(String(b.name).slice(0, 60), m.id));
       if (b.contact != null) st.push(db.prepare("UPDATE members SET contact = ? WHERE id = ?").bind(String(b.contact).slice(0, 120), m.id));
       if (b.exp != null) { if (!/^\d{4}-\d{2}-\d{2}$/.test(b.exp)) return json({error: "到期日格式 YYYY-MM-DD"}, 400); st.push(db.prepare("UPDATE members SET exp = ? WHERE id = ?").bind(b.exp, m.id)); }
       if (b.on != null) st.push(db.prepare("UPDATE members SET on_ = ? WHERE id = ?").bind(b.on ? 1 : 0, m.id));
-      if (b.admin != null) st.push(db.prepare("UPDATE members SET admin = ? WHERE id = ?").bind(b.admin ? 1 : 0, m.id));
+      if (b.admin != null) st.push(db.prepare("UPDATE members SET admin = ? WHERE id = ?").bind(adminVal(b.admin), m.id));
       if (b.subs != null) { if (!SUB_RE.test(String(b.subs))) return json({error: "訂閱格式：策略代碼用逗號分隔，或 *＝全部"}, 400); st.push(db.prepare("UPDATE members SET subs = ? WHERE id = ?").bind(String(b.subs), m.id)); }
       if (b.unbindLine) st.push(db.prepare("UPDATE members SET line_sub = NULL WHERE id = ?").bind(m.id));
       if (b.rotate) { const key = rand(24); st.push(db.prepare("UPDATE members SET key_hash = ? WHERE id = ?").bind(await sha(key), m.id)); out.link = url.origin + "/login?k=" + key; }
@@ -363,7 +365,7 @@ async function serveFile(req, env, s, name) {
   const m = r.meta;
   if (name === "index.html") {
     const pr = {}; for (const x of (await env.DB.prepare("SELECT k, v FROM prefs WHERE member_id = ?").bind(s.id).all()).results) { try { pr[x.k] = JSON.parse(x.v); } catch (e) {} }
-    const me = JSON.stringify({id: s.id, name: s.name, exp: s.exp, admin: s.admin === 1, subs: subsOf(s), line: !!s.line_sub, lineOn: !!(env.LINE_CHANNEL_ID && env.LINE_CHANNEL_SECRET), prefs: pr}).replace(/</g, "\\u003c");
+    const me = JSON.stringify({id: s.id, name: s.name, exp: s.exp, admin: s.admin === 1, role: ROLE(s.admin), subs: subsOf(s), line: !!s.line_sub, lineOn: !!(env.LINE_CHANNEL_ID && env.LINE_CHANNEL_SECRET), prefs: pr}).replace(/</g, "\\u003c");
     return new Response(r.body.replace("<!--GEA_ME-->", `<script>window.GEA_ME=${me};</script>`), {headers: {"content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...SEC}});
   }
   const etag = m.sha ? `"${m.sha}"` : null;
@@ -424,7 +426,7 @@ export default {
       if (path.startsWith("/api/")) {
         if (!s) return json({error: "請先登入"}, 401);
         if (!valid(s)) return json({error: "會員已到期或停用", exp: s.exp}, 403);
-        if (path === "/api/me") return json({name: s.name, exp: s.exp, admin: s.admin === 1, subs: subsOf(s), line: !!s.line_sub});
+        if (path === "/api/me") return json({name: s.name, exp: s.exp, admin: s.admin === 1, role: ROLE(s.admin), subs: subsOf(s), line: !!s.line_sub});
         if (path === "/api/prefs") {                                                // 會員自己的版面：GET 讀、PUT 存（JSON、≤ 64 KB）、DELETE 刪
           const k = url.searchParams.get("k") || "";
           if (!PREF_K.test(k)) return json({error: "k 不合法"}, 400);

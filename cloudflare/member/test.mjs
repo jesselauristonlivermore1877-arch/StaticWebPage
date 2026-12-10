@@ -179,6 +179,25 @@ r = await go("/api/admin/members", {headers: A});
 t("會員列表帶訂閱欄", ((await r.json()).members.find(m => m.id === mem.id) || {}).subs === "*");
 r = await go("/api/admin/members", {method: "PATCH", headers: {...A, "content-type": "application/json"}, body: JSON.stringify({id: mem.id, admin: true})});
 t("管理者拿得到原型研究完整版", (await st("data_adm_zz.js")) === 200);
+// 12-10 E116 顧問角色（members.admin＝2）：沒填訂閱＝*、/api/me role＝advisor、策略檔拿得到、原型研究完整版與所有 /api/admin/* 都擋、不能自己升管理者
+r = await go("/api/admin/members", {method: "POST", headers: {...A, "content-type": "application/json"}, body: JSON.stringify({name: "自動測試顧問", contact: "test", exp: day(1), admin: 2})});
+const adv = await r.json(), sv = await login(adv.link || "https://x/?k=0");
+t("新增顧問、登入", r.status === 200 && sv.st === 302 && !!sv.cookie, "HTTP " + r.status);
+const sta = async n => (await go("/" + n, {headers: {cookie: sv.cookie}})).status;
+r = await go("/api/me", {headers: {cookie: sv.cookie}}); const am = await r.json();
+t("顧問 /api/me：role advisor、admin false、訂閱 *", am.role === "advisor" && am.admin === false && JSON.stringify(am.subs) === '["*"]', JSON.stringify(am));
+t("顧問拿得到策略資料", (await sta("data_s_ZZA.js")) === 200 && (await sta("data_s_ZZB.js")) === 200);
+t("顧問拿不到原型研究完整版", (await sta("data_adm_zz.js")) === 403);
+let advAdm = [];
+for (const p of ["/api/admin/members", "/api/admin/packages", "/api/admin/prices", "/api/admin/strategies"]) advAdm.push((await go(p, {headers: {cookie: sv.cookie, ...PJ}})).status);
+t("顧問打 /api/admin/* 全部擋", advAdm.every(x => x === 401 || x === 403), advAdm.join(","));
+r = await go("/api/admin/members", {method: "PATCH", headers: {cookie: sv.cookie, ...PJ}, body: JSON.stringify({id: adv.id, admin: 1})});
+t("顧問不能自己升管理者", r.status === 401 || r.status === 403, "HTTP " + r.status);
+r = await go("/api/admin/members", {headers: A});
+t("會員列表顧問 admin＝2", ((await r.json()).members.find(m => m.id === adv.id) || {}).admin === 2);
+await go("/api/admin/members?id=" + adv.id, {method: "DELETE", headers: A});
+r = await go("/api/admin/members?purge=1&id=" + adv.id, {method: "DELETE", headers: A});
+t("刪測試顧問（含回收桶永久刪除）", r.status === 200, "HTTP " + r.status);
 
 // 套餐上下架 B（雲端P 11-12）：on／src 存得進去；管理者看全部、一般會員只看上架的；最後還原成測試前
 //   這時測試會員已是管理者 → 先用管理者讀完整原資料（含已下架的，還原才不會漏），驗一般會員時暫時取消管理員再改回來
