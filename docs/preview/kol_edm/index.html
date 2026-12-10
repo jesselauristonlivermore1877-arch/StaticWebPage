@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>預覽：意見領袖 EDM</title><style>
+body{margin:0;background:#EDE7DA;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1B2A4A}
+.ev-wrap{max-width:1120px;margin:0 auto;padding:16px}
+.ev-note{font-size:15px;line-height:1.7;background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:12px 16px;margin-bottom:14px}
+.ev-note ul{margin:4px 0 0;padding-left:20px}
+.ev-item{background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:10px;margin-bottom:14px}
+.ev-item h2{font-size:18px;margin:2px 4px 8px}.ev-item h2 a{font-size:14px;margin-left:8px;color:#8A6A2B}
+.ev-frame{width:100%;overflow:hidden;border-radius:8px}.ev-frame>.pe-card{transform-origin:0 0}
+.ev-chk{font-size:13px;color:#6B6452;margin:6px 4px 0;overflow-wrap:anywhere}
+.pe-card{--k:1;width:1080px;height:1350px;box-sizing:border-box;overflow:hidden;background:#F6F2E8;color:#1B2A4A;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;display:flex;flex-direction:column;gap:16px;padding:0 0 18px}
+.pe-top{position:relative;background:linear-gradient(135deg,#1B2A4A 0%,#26406e 70%,#B8862B 140%);color:#fff;padding:30px 48px 26px 220px;min-height:150px}
+.pe-date{position:absolute;left:44px;top:30px;width:148px;background:#fff;color:#1B2A4A;border-radius:14px;text-align:center;overflow:hidden;border:3px solid #F3E3C0}
+.pe-date small{display:block;background:#C8361E;color:#fff;font-size:20px;font-weight:900;padding:3px 0}
+.pe-date b{display:block;font-size:44px;font-weight:900;line-height:1.15;margin-top:4px}
+.pe-date em{display:block;font-style:normal;font-size:22px;font-weight:900;padding-bottom:6px}
+.pe-tag{display:inline-block;background:#F3E3C0;color:#1B2A4A;font-weight:900;border-radius:8px;padding:3px 14px;font-size:22px}
+.pe-brand{position:absolute;right:48px;top:30px;text-align:right;font-weight:900;font-size:26px;color:#F3E3C0;line-height:1.1}.pe-brand small{display:block;font-size:15px;font-weight:700;opacity:.85}
+.pe-title{font-size:54px;font-weight:900;line-height:1.2;margin-top:10px}
+.pe-title span{color:#FFC35A}
+.pe-subt{font-size:23px;line-height:1.5;margin-top:8px;opacity:.95}
+.pe-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0 36px}
+.pe-kpi div{background:#fff;border-radius:14px;border:1px solid #E7DFCC;padding:12px 10px;text-align:center}
+.pe-kpi small{display:block;white-space:nowrap;font-size:20px;font-weight:700;color:#4A4636}
+.pe-kpi b{display:block;font-size:46px;font-weight:900;color:#1B2A4A;line-height:1.2;margin:2px 0;white-space:nowrap}.pe-kpi b u{text-decoration:none;font-size:.48em;margin-left:4px}
+.pe-kpi em{display:block;font-style:normal;font-size:18px;font-weight:700;color:#B8862B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pe-kpi .up b{color:#C8361E}.pe-kpi .dn b{color:#1E7B4F}.pe-kpi .gd b{color:#B8862B}
+.pe-box{background:#fff;border-radius:14px;padding:14px 20px;border:1px solid #E7DFCC;box-sizing:border-box}
+.pe-box h4{margin:0 0 8px;font-size:27px;font-weight:900;color:#1B2A4A;display:flex;align-items:baseline;gap:10px}
+.pe-box h4::before{content:"";display:inline-block;width:8px;height:.9em;background:#B8862B;border-radius:2px;align-self:center}
+.pe-box h4 small{font-size:17px;font-weight:700;color:#6B6452}
+.pe-mx{margin:0 36px}
+.pe-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 36px;flex:1 0 auto}
+.pe-sec{border-top:1px dashed #E7DFCC;padding:7px 0 6px}
+.pe-sec:first-of-type{border-top:0}
+.pe-sec b{display:block;font-size:23px;font-weight:900;line-height:1.3}
+.pe-sec i{font-style:normal;font-size:15px;font-weight:700;color:#fff;background:#B8862B;border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:3px}
+.pe-sec small{display:block;font-size:17px;font-weight:700;color:#6B6452;line-height:1.45}
+.pe-sec span{display:block;font-size:18.5px;font-weight:700;line-height:1.45}
+.pe-hd{display:block;text-align:center;font-size:24px;font-weight:900;color:#fff;border-radius:10px;padding:5px 0;margin:-2px 0 6px}
+.pe-hd.lead{background:#C8361E}.pe-hd.imp{background:#E2802C}.pe-hd.lag{background:#1E7B4F}.pe-hd.f{background:#1B2A4A}.pe-hd.t{background:#7A4FA0}.pe-hd.b{background:#B8862B}
+.pe-card .up{color:#C8361E}.pe-card .dn{color:#1E7B4F}
+.pe-line{margin:0 36px;background:#fff;border-radius:12px;padding:10px 20px;font-size:20px;font-weight:700;line-height:1.5;border:1px solid #E7DFCC}
+.pe-line b{color:#B8862B;margin-right:10px}
+.pe-tb{width:100%;border-collapse:collapse;font-size:21px}
+.pe-tb th{font-size:17px;color:#6B6452;font-weight:700;text-align:left;padding:4px 6px;border-bottom:2px solid #E7DFCC;white-space:nowrap}
+.pe-tb td{padding:7px 6px;border-bottom:1px solid #F0EADB;font-weight:700;vertical-align:middle}
+.pe-tb td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pe-tb td.c{white-space:nowrap}.pe-tb td.c small{color:#6B6452;font-size:16px;margin-right:6px}
+.pe-tb td.fs{font-size:16px;color:#4A4636;line-height:1.35}
+.pe-rk{display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;background:#1B2A4A;color:#fff;text-align:center;font-size:17px;font-weight:900}
+.pe-dots{letter-spacing:2px;color:#C8361E;font-size:18px}
+.pe-li{display:flex;align-items:baseline;gap:8px;padding:5px 0;border-bottom:1px solid #F0EADB;font-size:20px;font-weight:700}
+.pe-li:last-child{border-bottom:0}
+.pe-li i{flex:none;font-style:normal;width:26px;height:26px;line-height:26px;border-radius:50%;background:#EFE7D3;text-align:center;font-size:15px;font-weight:900;align-self:center}
+.pe-li em{font-style:normal;color:#6B6452;font-size:16px}
+.pe-li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pe-li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pe-li small{font-size:14px;color:#B8862B;margin-left:4px;white-space:nowrap}
+.pe-foot{margin:auto 36px 0;display:flex;align-items:center;gap:16px}
+.pe-foot b{flex:none;background:#1B2A4A;color:#FFC35A;border-radius:10px;padding:8px 16px;font-size:23px;font-weight:900}
+.pe-foot span{font-size:15px;color:#6B6452;line-height:1.5}
+.pe-empty{font-size:21px;font-weight:700;color:#6B6452;line-height:1.6;padding:6px 0}
+.pe-ph{flex:1;margin:0 36px;border:4px dashed #CFC4AA;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#6B6452;text-align:center}
+.pe-ph b{font-size:46px;color:#1B2A4A}.pe-ph span{font-size:24px;font-weight:700;line-height:1.6}
+.pe-c2 .pe-tb td{padding:11px 6px}.pe-c3 .pe-li{padding:15px 0;font-size:22px}
+.pe-rrg text{font-family:"Noto Sans TC",sans-serif}
+.pe-q4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 36px;flex:1 0 auto}
+.pe-hd.q0{background:#C8361E}.pe-hd.q1{background:#E2802C}.pe-hd.q2{background:#4F8A6A}.pe-hd.q3{background:#1E7B4F}
+.pe-hd.tu{background:#C8361E}.pe-hd.td{background:#1E7B4F}
+.pe-tr{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:3px 10px;border-top:1px dashed #E7DFCC;padding:9px 0 8px;align-items:center}
+.pe-tr:first-of-type{border-top:0}
+.pe-tr b{font-size:23px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden}
+.pe-tr i{font-style:normal;font-size:15px;font-weight:700;color:#fff;border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:3px}
+.pe-tr i.up{background:#C8361E}.pe-tr i.dn{background:#1E7B4F}
+.pe-tr small{display:block;font-size:16.5px;font-weight:700;color:#4A4636;line-height:1.45;white-space:nowrap}
+.pe-tr span{display:block;font-size:17px;font-weight:700;line-height:1.4;color:#4A4636;white-space:nowrap;overflow:hidden}
+.pe-tr svg{grid-row:1 / span 3;grid-column:2}
+.pe-q4 .pe-sec{padding:5px 0 4px}.pe-q4 .pe-sec b{font-size:22px}.pe-q4 .pe-sec small{font-size:16px}.pe-q4 .pe-sec span{font-size:18px}
+.pe-note{margin:0 36px;font-size:17px;font-weight:700;color:#6B6452;line-height:1.5}
+.pe-foot{margin:auto 36px 0;font-size:16px;color:#6B6452;font-weight:700}.tg{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}</style></head><body><div class="ev-wrap"><div class="ev-note"><b>預覽：意見領袖個別 EDM（E109-3，雲端新47 12-10）</b><ul><li>資料日 2026-12-09；每位一張 1080×1350，版型同量化 EDM（pe-）。內容只用意見領袖頁同一份 kol.json：查核通過的原話＋節目、日期、時間點；剖析＝程式統計。</li><li>「重點摘要」AI 版待接：任務格式已寫進 TODO 交 W（Gemini 產、程式核對每句都對得到原話才放）。</li><li>要看：① 一位一張的資訊量是否夠；② 原話挑法（有個股／族群、有語氣的優先，同集最多 2 句）；③ 游庭皓近 14 天沒新集數→改近 30 天並在標題標明；④ 羊叔頻道 kol.json 沒有集數，沒出卡。</li></ul></div><div class="ev-item"><h2>股癌<a href="kol_gooaye.png" download>下載 PNG</a></h2><div class="ev-frame"><div class="pe-card"><div class="pe-top"><div class="pe-date"><small>2026</small><b>12/9</b><em>意見領袖</em></div><div class="pe-brand">GEA 戰情<small>意見領袖・Podcast</small></div><span class="pe-tag">近 14 天言論</span><div class="pe-title">股癌</div><div class="pe-subt">最新一集：EP721 | 🌵（2026-12-09）</div></div><div class="pe-kpi"><div class="gd"><small>集數</small><b>4<u>集</u></b><em>近 14 天</em></div><div class=""><small>查核通過原話</small><b>63<u>則</u></b><em>對到節目時間點</em></div><div class=""><small>語氣 多／空</small><b>15／11<u></u></b><em>中性 29 則</em></div><div class="gd"><small>最常提族群</small><b style="font-size:30px">伺服器與品牌組裝<u></u></b><em>7 次</em></div></div><div class="pe-line"><b>重點摘要</b>AI 摘要待接（W 以 Gemini 產生、程式核對後放這裡）；目前下方為查核通過的原話與程式統計。</div><div class="pe-box pe-mx"><h4>近期言論（原話）<small>節目｜日期｜時間點</small></h4><div class="pe-sec"><b>「像可能廣達現金流很好他就不一定會有什麼樣的情形，說不定他還會在裡面脫穎而出獲得一些機會」</b><small>EP721 | 🌵｜12/09｜0:23:10｜廣達</small></div><div class="pe-sec"><b>「像國安這次是蠻扛的，像他有一天那種狂砍台積電的時候，我沒記錯的話好像那是我超高的那個成交量比例是他記走的，所以非常非常的坦」</b><small>EP721 | 🌵｜12/09｜0:26:14｜台積電</small></div><div class="pe-sec"><b>「最明顯第一個就是衛星嘛，然後再來就全世界的資安股開始動起來」</b><small>EP720 | 🌰｜12/05｜0:12:47｜網通與衛星</small></div><div class="pe-sec"><b>「台積電現在算是變貴的股票，我在一兩個月前我都跟大家講台積電是便宜的股票，所以說我們節目其實它是很動態的。」</b><small>EP719 | garmin run 21k 02:…｜12/02｜0:35:45｜台積電</small></div></div><div class="pe-cols" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="pe-box"><h4>剖析：談最多的族群<small>原話標記次數</small></h4><div class="pe-li"><i>1</i><span>伺服器與品牌組裝</span><b>7 次</b></div><div class="pe-li"><i>2</i><span>網通與衛星</span><b>5 次</b></div><div class="pe-li"><i>3</i><span>晶圓代工與製造</span><b>2 次</b></div><div class="pe-li"><i>4</i><span>金融</span><b>2 次</b></div><div class="pe-li"><i>5</i><span>伺服器電源與儲能</span><b>1 次</b></div></div><div class="pe-box"><h4>剖析：談最多的個股<small>原話標記次數</small></h4><div class="pe-li"><i>1</i><span>2330 台積電</span><b>2 次</b></div><div class="pe-li"><i>2</i><span>2376 技嘉</span><b>1 次</b></div><div class="pe-li"><i>3</i><span>2382 廣達</span><b>1 次</b></div><div class="pe-li"><i>4</i><span>0050 元大台灣50</span><b>1 次</b></div></div></div><div class="pe-line"><b>面向</b>總經 36、產業 20、政治 7　<b style="margin-left:14px">偏多談</b>大盤、網通與衛星、廣達　<b style="margin-left:14px">偏空談</b>大盤、網通與衛星、記憶體</div><div class="pe-foot"><b>股癌</b><span>資料：股癌 Podcast 公開節目；原話經自動查核（對到該集時間點前後 180 秒語音）才收。只呈現講者說了什麼，不代表本站觀點；統計由程式計算。非投資建議</span></div></div></div><p class="ev-chk">近 14 天 4 集、原話 63 則（上卡 4、含買賣字眼或粗話略過 4）。核對：✓ 原話則數兩種算法一致（63／63）；✓ 面向、語氣兩種算法一致；✓ 卡上原話在 kol.json 逐字存在（4 句）；✓ 全卡禁用字（買賣、目標價、評等…）</p></div><div class="ev-item"><h2>哈利說<a href="kol_harry.png" download>下載 PNG</a></h2><div class="ev-frame"><div class="pe-card"><div class="pe-top"><div class="pe-date"><small>2026</small><b>12/9</b><em>意見領袖</em></div><div class="pe-brand">GEA 戰情<small>意見領袖・Podcast、YouTube</small></div><span class="pe-tag">近 14 天言論</span><div class="pe-title">哈利說</div><div class="pe-subt">最新一集：EP164 - AI 的重大密碼學突破到底是什麽？比特幣完蛋…（2026-12-07）</div></div><div class="pe-kpi"><div class="gd"><small>集數</small><b>3<u>集</u></b><em>近 14 天</em></div><div class=""><small>查核通過原話</small><b>10<u>則</u></b><em>對到節目時間點</em></div><div class=""><small>語氣 多／空</small><b>1／1<u></u></b><em>中性 2 則</em></div><div class="gd"><small>最常提族群</small><b style="font-size:30px">晶圓代工與製造<u></u></b><em>2 次</em></div></div><div class="pe-line"><b>重點摘要</b>AI 摘要待接（W 以 Gemini 產生、程式核對後放這裡）；目前下方為查核通過的原話與程式統計。</div><div class="pe-box pe-mx"><h4>近期言論（原話）<small>節目｜日期｜時間點</small></h4><div class="pe-sec"><b>「國家機密或是商業機密去去開刀嘛，這個台積電的一些最高的製程的機密啊」</b><small>EP164 - AI 的重大密碼學突破到底是什麽？比…｜12/07｜0:51:07｜台積電</small></div><div class="pe-sec"><b>「Acer、Asus、Dell 這些電腦的公司，直接這一公司的伺服器如果直接被駭」</b><small>EP164 - AI 的重大密碼學突破到底是什麽？比…｜12/07｜0:55:25｜伺服器與品牌組裝</small></div><div class="pe-sec"><b>「他在整個記憶體跟能源、半導體供應鏈開始暴漲之前，他就先做多了」</b><small>【試聽】XEP31 - 看多 AI，為什麼反而看空輝…｜11/30｜0:04:01｜記憶體</small></div></div><div class="pe-cols" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="pe-box"><h4>剖析：談最多的族群<small>原話標記次數</small></h4><div class="pe-li"><i>1</i><span>晶圓代工與製造</span><b>2 次</b></div><div class="pe-li"><i>2</i><span>伺服器與品牌組裝</span><b>1 次</b></div><div class="pe-li"><i>3</i><span>記憶體</span><b>1 次</b></div></div><div class="pe-box"><h4>剖析：談最多的個股<small>原話標記次數</small></h4><div class="pe-li"><i>1</i><span>2330 台積電</span><b>1 次</b></div></div></div><div class="pe-line"><b>面向</b>政治 7、產業 3　<b style="margin-left:14px">偏多談</b>記憶體　<b style="margin-left:14px">偏空談</b>伺服器與品牌組裝</div><div class="pe-foot"><b>哈利說</b><span>資料：哈利說 Podcast、YouTube 公開節目；原話經自動查核（對到該集時間點前後 180 秒語音）才收。只呈現講者說了什麼，不代表本站觀點；統計由程式計算。非投資建議</span></div></div></div><p class="ev-chk">近 14 天 3 集、原話 10 則（上卡 3、含買賣字眼或粗話略過 0）。核對：✓ 原話則數兩種算法一致（10／10）；✓ 面向、語氣兩種算法一致；✓ 卡上原話在 kol.json 逐字存在（3 句）；✓ 全卡禁用字（買賣、目標價、評等…）</p></div><div class="ev-item"><h2>游庭皓的財經皓角<a href="kol_yutinghao.png" download>下載 PNG</a></h2><div class="ev-frame"><div class="pe-card"><div class="pe-top"><div class="pe-date"><small>2026</small><b>12/9</b><em>意見領袖</em></div><div class="pe-brand">GEA 戰情<small>意見領袖・YouTube</small></div><span class="pe-tag">近 30 天言論</span><div class="pe-title">游庭皓的財經皓角</div><div class="pe-subt">最新一集：2026/11/20(五)四大指數年線全失守 ANT吃飽 美…（2026-11-20）</div></div><div class="pe-kpi"><div class="gd"><small>集數</small><b>1<u>集</u></b><em>近 30 天</em></div><div class=""><small>查核通過原話</small><b>13<u>則</u></b><em>對到節目時間點</em></div><div class=""><small>語氣 多／空</small><b>5／6<u></u></b><em>中性 2 則</em></div><div class="gd"><small>最常提族群</small><b style="font-size:30px">晶圓代工與製造<u></u></b><em>3 次</em></div></div><div class="pe-line"><b>重點摘要</b>AI 摘要待接（W 以 Gemini 產生、程式核對後放這裡）；目前下方為查核通過的原話與程式統計。</div><div class="pe-box pe-mx"><h4>近期言論（原話）<small>節目｜日期｜時間點</small></h4><div class="pe-sec"><b>「台積電ADR跌了2.9%，那現在回過頭說，美股股市如果是硬要從標普百指數，從整個大盤來看的話，其實跌幅還算可接受範圍了」</b><small>2026/11/20(五)四大指數年線全失守 ANT…｜11/20｜0:02:45｜台積電</small></div><div class="pe-sec"><b>「光是在這250名的頂級客戶啊，就至少貢獻了25億美元的總體營收」</b><small>2026/11/20(五)四大指數年線全失守 ANT…｜11/20｜0:13:21｜電信與雲端服務</small></div></div><div class="pe-cols" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="pe-box"><h4>剖析：談最多的族群<small>原話標記次數</small></h4><div class="pe-li"><i>1</i><span>晶圓代工與製造</span><b>3 次</b></div><div class="pe-li"><i>2</i><span>電信與雲端服務</span><b>2 次</b></div><div class="pe-li"><i>3</i><span>金融</span><b>2 次</b></div><div class="pe-li"><i>4</i><span>伺服器與品牌組裝</span><b>1 次</b></div></div><div class="pe-box"><h4>剖析：談最多的個股<small>原話標記次數</small></h4><div class="pe-li"><i>1</i><span>2330 台積電</span><b>2 次</b></div><div class="pe-li"><i>2</i><span>2317 鴻海</span><b>1 次</b></div><div class="pe-li"><i>3</i><span>1301 台塑</span><b>1 次</b></div><div class="pe-li"><i>4</i><span>2382 廣達</span><b>1 次</b></div></div></div><div class="pe-line"><b>面向</b>產業 7、總經 3、政治 3　<b style="margin-left:14px">偏多談</b>電信與雲端服務、大盤、金融　<b style="margin-left:14px">偏空談</b>大盤、金融、晶圓代工與製造</div><div class="pe-foot"><b>游庭皓的財經皓角</b><span>資料：游庭皓的財經皓角 YouTube 公開節目；原話經自動查核（對到該集時間點前後 180 秒語音）才收。只呈現講者說了什麼，不代表本站觀點；統計由程式計算。非投資建議</span></div></div></div><p class="ev-chk">近 30 天 1 集、原話 13 則（上卡 2、含買賣字眼或粗話略過 2）。核對：✓ 原話則數兩種算法一致（13／13）；✓ 面向、語氣兩種算法一致；✓ 卡上原話在 kol.json 逐字存在（2 句）；✓ 全卡禁用字（買賣、目標價、評等…）</p></div></div><script>document.querySelectorAll(".ev-frame").forEach(function(f){var c=f.firstChild;function z(){var k=Math.min(1,f.clientWidth/1080);c.style.transform="scale("+k+")";f.style.height=(1350*k)+"px"}z();addEventListener("resize",z)})</script></body></html>
