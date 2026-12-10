@@ -7,7 +7,7 @@
 //   · 訂閱（Evans 10-19「留給客戶的當然是照訂閱，沒訂的連訊號圖都不能看」）：members.subs＝訂閱的策略代碼（逗號分隔，"*"＝全部）；
 //     data_s_<代碼>.js（該策略的交易與權益）只發給有訂閱的會員或管理者，data_adm_*（原型研究完整版）只發給管理者，其他人一律 403。
 //   · 在新裝置登入（10-26 18:15 總指揮本機 3）：管理者按「在新裝置登入」→ 一次性登入連結＋QR 碼（/o?t=…，10 分鐘有效、用一次就失效），
-//     手機掃了按「進入」就登入；本機 member_push.py --login-link 也能把連結推到 Evans 自己的 TG。管理者最多 MAX_SESS_ADMIN 台裝置。
+//     手機掃了按「進入」就登入；本機 member_push.py --login-link 也能把連結推到 Evans 自己的 TG。管理者與顧問（admin＝2；12-10 Evans：三位顧問共用一個帳號、手機也可能登）最多 MAX_SESS_ADMIN 台裝置。
 //   · 會員自己的版面（10-26 19:15 總指揮本機 2）：prefs 表（會員 × 名稱），看盤區「儲存我的版面」PUT /api/prefs?k=watch；
 //     送 index.html 時直接塞進 GEA_ME.prefs，任何裝置登入都載入同一份；沒存過才用預設。
 //   · 登入連結與 session 只存 SHA-256 雜湊，資料庫外洩也拿不到可用的連結。
@@ -124,7 +124,7 @@ async function newSession(env, req, m, to = "/") {
   const sid = rand(), h = await sha(sid), t = now();
   await env.DB.batch([
     env.DB.prepare("INSERT INTO sessions(sid, member_id, created, last, ua) VALUES(?,?,?,?,?)").bind(h, m.id, t, t, (req.headers.get("user-agent") || "").slice(0, 160)),
-    env.DB.prepare("DELETE FROM sessions WHERE member_id = ? AND sid NOT IN (SELECT sid FROM sessions WHERE member_id = ? ORDER BY created DESC LIMIT ?)").bind(m.id, m.id, m.admin === 1 ? MAX_SESS_ADMIN : MAX_SESS),
+    env.DB.prepare("DELETE FROM sessions WHERE member_id = ? AND sid NOT IN (SELECT sid FROM sessions WHERE member_id = ? ORDER BY created DESC LIMIT ?)").bind(m.id, m.id, m.admin === 1 || m.admin === 2 ? MAX_SESS_ADMIN : MAX_SESS),
     env.DB.prepare("UPDATE members SET last_seen = ? WHERE id = ?").bind(t, m.id),
   ]);
   return new Response(null, {status: 302, headers: {location: to, "set-cookie": setCookie(COOKIE, sid, SESS_DAYS * DAY), "cache-control": "no-store", ...SEC}});

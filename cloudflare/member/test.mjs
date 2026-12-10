@@ -193,6 +193,13 @@ for (const p of ["/api/admin/members", "/api/admin/packages", "/api/admin/prices
 t("顧問打 /api/admin/* 全部擋", advAdm.every(x => x === 401 || x === 403), advAdm.join(","));
 r = await go("/api/admin/members", {method: "PATCH", headers: {cookie: sv.cookie, ...PJ}, body: JSON.stringify({id: adv.id, admin: 1})});
 t("顧問不能自己升管理者", r.status === 401 || r.status === 403, "HTTP " + r.status);
+// 12-10 Evans：顧問帳號三人共用 → 裝置上限同管理者 6 台（第 6 台還在、第 7 台才踢掉第 1 台）
+const advS = []; for (let i = 0; i < 5; i++) advS.push(await login(adv.link));
+r = await go("/api/me", {headers: {cookie: sv.cookie}});
+t("顧問同時 6 台裝置都在（第 1 台沒被踢）", r.status === 200, "HTTP " + r.status);
+const adv7 = await login(adv.link);
+r = await go("/api/me", {headers: {cookie: sv.cookie}}); const r7 = await go("/api/me", {headers: {cookie: adv7.cookie}});
+t("顧問第 7 台登入踢掉第 1 台（最多 6 台）", r.status === 401 && r7.status === 200, `第1台 ${r.status}、第7台 ${r7.status}`);
 r = await go("/api/admin/members", {headers: A});
 t("會員列表顧問 admin＝2", ((await r.json()).members.find(m => m.id === adv.id) || {}).admin === 2);
 await go("/api/admin/members?id=" + adv.id, {method: "DELETE", headers: A});
