@@ -1,107 +1,92 @@
 {
  "date": "2026-12-09",
  "data_date": "2026-12-09",
- "made": "2026-12-10T07:39+08:00",
- "built_at": "2026-12-10T07:32:22+08:00",
- "run": "48431085154",
+ "made": "2026-12-10T09:30+08:00",
+ "built_at": "2026-12-10T09:23:44+08:00",
+ "run": "48447707051",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
   "web_data.market.taiex": "2026-12-09",
   "web_data.market.otc": "2026-12-09",
-  "web_data.market.tsmc": "2026-12-09",
+  "web_data.market.tsmc": "2026-12-10",
   "web_data.breadth": "2026-12-09",
   "web_data.orders": "2026-12-09",
   "web_data.inst.summary": "2026-12-09",
   "web_data.market.margin_balance": "2026-12-09",
   "web_data.elecfin": "2026-12-09",
-  "web_data.screen.sector_score": "2026-12-09",
+  "web_data.screen.sector_score": "2026-12-10",
   "docs/data/rrg.json": "2026-12-09",
   "docs/data/chips.json": "2026-12-09",
   "docs/data/disposal.json": "2026-12-09",
   "docs/data/etf_flow.json": "2026-12-08"
  },
- "skipped": {},
+ "skipped": {
+  "web_data.market.tsmc": "來源資料日 2026-12-10 ≠ 資料日 2026-12-09",
+  "web_data.screen.sector_score": "來源資料日 2026-12-10 ≠ 資料日 2026-12-09"
+ },
  "facts": [
   {
    "id": "taiex_close",
    "sec": "大盤",
    "label": "加權指數收盤",
-   "value": 38633.29,
+   "value": 39462.68,
    "unit": " 點",
-   "text": "38633.29 點",
+   "text": "39462.68 點",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_chg",
    "sec": "大盤",
    "label": "加權指數漲跌點",
-   "value": -343.52,
+   "value": 829.39,
    "unit": " 點",
-   "text": "-343.52 點",
+   "text": "+829.39 點",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_r1",
    "sec": "大盤",
    "label": "加權指數漲跌幅",
-   "value": -0.88,
+   "value": 2.15,
    "unit": "%",
-   "text": "-0.88%",
+   "text": "+2.15%",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_dd52",
    "sec": "大盤",
    "label": "加權指數距 52 週高點",
-   "value": -22.69,
+   "value": -21.1,
    "unit": "%",
-   "text": "-22.69%",
+   "text": "-21.10%",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_ma20",
    "sec": "大盤",
    "label": "加權指數距 20 日均線",
-   "value": -3.36,
+   "value": -1.48,
    "unit": "%",
-   "text": "-3.36%",
+   "text": "-1.48%",
    "src": "web_data.market.taiex"
   },
   {
    "id": "otc_close",
    "sec": "大盤",
    "label": "櫃買指數收盤",
-   "value": 302.13,
+   "value": 313.07,
    "unit": " 點",
-   "text": "302.13 點",
+   "text": "313.07 點",
    "src": "web_data.market.otc"
   },
   {
    "id": "otc_r1",
    "sec": "大盤",
    "label": "櫃買指數漲跌幅",
-   "value": -0.74,
+   "value": 3.62,
    "unit": "%",
-   "text": "-0.74%",
+   "text": "+3.62%",
    "src": "web_data.market.otc"
-  },
-  {
-   "id": "tsmc_close",
-   "sec": "大盤",
-   "label": "台積電收盤",
-   "value": 2120.0,
-   "unit": " 元",
-   "text": "2120.00 元",
-   "src": "web_data.market.tsmc"
-  },
-  {
-   "id": "tsmc_r1",
-   "sec": "大盤",
-   "label": "台積電漲跌幅",
-   "value": -0.14,
-   "unit": "%",
-   "text": "-0.14%",
-   "src": "web_data.market.tsmc"
   },
   {
    "id": "br_tw_0",
@@ -237,60 +222,6 @@
    "unit": "",
    "text": "0.7868",
    "src": "web_data.elecfin"
-  },
-  {
-   "id": "sec_top1",
-   "sec": "族群",
-   "label": "族群評分第 1 名：電信與雲端服務",
-   "value": 61.3,
-   "unit": " 分",
-   "text": "61.3 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_top2",
-   "sec": "族群",
-   "label": "族群評分第 2 名：生技醫療",
-   "value": 51.8,
-   "unit": " 分",
-   "text": "51.8 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_top3",
-   "sec": "族群",
-   "label": "族群評分第 3 名：航運",
-   "value": 50.7,
-   "unit": " 分",
-   "text": "50.7 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot1",
-   "sec": "族群",
-   "label": "族群評分倒數第 1 名：矽晶圓與化合物半導體",
-   "value": 0.0,
-   "unit": " 分",
-   "text": "0.0 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot2",
-   "sec": "族群",
-   "label": "族群評分倒數第 2 名：CCL與電子材料",
-   "value": 0.0,
-   "unit": " 分",
-   "text": "0.0 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot3",
-   "sec": "族群",
-   "label": "族群評分倒數第 3 名：載板與PCB",
-   "value": 0.0,
-   "unit": " 分",
-   "text": "0.0 分",
-   "src": "web_data.screen.sector_score"
   },
   {
    "id": "rrg_領先",
