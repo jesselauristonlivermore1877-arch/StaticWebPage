@@ -28,3 +28,7 @@
 # 新增功能一律同時登記維運合約
 
 - 🔴 **新增功能一律同時登記維運合約（Evans 2026-12-06「維運頁面永遠都要同步做的到吧」；12-07 在 W 同意寫入）**：新頁籤、子標籤、量化 EDM 卡、StaticWebPage workflow、W／S 本機排程，上線同一個 commit 就在 CustomerServiceANDSales 的 `research/freshness/contracts.json` 登記（contracts 一列：freq、who、owner、up；頁籤 tabs；子標籤 subtabs；EDM 卡 edm_cards；workflow workflows；本機排程 local_tasks「W|排程名」；交辦要驗收的另加 expects）。沒登記 → check_web 印「✗ 維運未納管」、維運監控牆「未納管」格亮黃。自查：在 CustomerServiceANDSales 跑 `python tools/ops_wall.py ../StaticWebPage --coverage`。
+
+# 🔴🔴 永豐連線鐵律（2026-12-10 晚 Evans：「W怎麼可以沒經過我們同意直接連 這大忌我永豐不能被停掉」「任何一個AI都不能給我踩線」）
+
+所有 AI 一體適用（總指揮、雲端窗、W、S、Muse、Gemini、Codex）：只有名單上的程式能登入永豐（名單在 CustomerServiceANDSales `tools/sj_slot.py`）；名單外要登入 → **先問 Evans 本人，總指揮派工不算同意**；平常 ≤ 3 條、第 4 條是 Evans 預留給顧問部門小程式、第 5 條絕對不碰；一律經過 sj_slot。細節見 CustomerServiceANDSales `RULES.md`「永豐連線鐵律」。
