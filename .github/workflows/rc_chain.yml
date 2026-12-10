@@ -5,6 +5,7 @@
 #      → docs/data/root_cause/chains.json。不打 Gemini。
 #   根因追蹤班（root_cause.yml）每班結尾也會重算 chains.json；這支補「兩班之間」的官方申報（例：NT 10-Q 美東 16:45＝台灣 05:45 申報，下一班根因要 07:30）。
 #   ③ 🟢 12-06（雲端舊50，E104）tools/btc_quote.py：比特幣報價（Coinbase 公開行情，Kraken 核對）→ docs/data/btc.json（首頁小卡、事件鏈比特幣日收盤）；核對沒過就不寫檔、不擋事件鏈。
+#   ④ 🟢 12-10（雲端新49，E114 預覽）tools/quote_list.py：首頁報價列表（Yahoo 報價＋btc.json；全球市值前十大每天重排、companiesmarketcap 核對）→ docs/data/quote_list.json；失敗沿用上一份、不擋事件鏈。
 #   GitHub 排程常延遲 → 分鐘錯開 :23。
 name: 根因事件鏈與美國官方來源
 
@@ -37,13 +38,16 @@ jobs:
         with:
           python-version: "3.12.14"
       - name: 安裝套件
-        run: pip install -c "$GITHUB_WORKSPACE/CustomerServiceANDSales/requirements-lock.txt" requests certifi numpy feedparser googlenewsdecoder beautifulsoup4
+        run: pip install -c "$GITHUB_WORKSPACE/CustomerServiceANDSales/requirements-lock.txt" requests certifi numpy feedparser googlenewsdecoder beautifulsoup4 yfinance curl_cffi
       - name: 美國官方來源
         working-directory: CustomerServiceANDSales
         run: python tools/us_official.py --site ../StaticWebPage --days 3 || echo "✗ 美國官方來源失敗（繼續事件鏈）"
       - name: 比特幣報價
         working-directory: CustomerServiceANDSales
         run: python tools/btc_quote.py --site ../StaticWebPage || echo "✗ 比特幣報價核對沒過或抓不到（沿用上一份，繼續事件鏈）"
+      - name: 首頁報價列表
+        working-directory: CustomerServiceANDSales
+        run: python tools/quote_list.py --site ../StaticWebPage || echo "✗ 報價列表抓不到或核對沒過（沿用上一份，繼續事件鏈）"
       - name: 跨日事件鏈
         working-directory: CustomerServiceANDSales
         run: python tools/rc_chain.py --site ../StaticWebPage
@@ -52,7 +56,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/us_official docs/data/root_cause/chains.json docs/data/btc.json 2>/dev/null || true
+          git add docs/data/us_official docs/data/root_cause/chains.json docs/data/btc.json docs/data/quote_list.json 2>/dev/null || true
           if git diff --staged --quiet; then echo "沒有變動"; exit 0; fi
           git commit -qm "data: 根因事件鏈與美國官方來源 $(TZ=Asia/Taipei date '+%F %H:%M')"
           for i in 1 2 3 4; do
