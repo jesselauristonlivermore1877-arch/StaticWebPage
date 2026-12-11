@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Threads 授權回傳</title>
+<style>body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;max-width:680px;margin:40px auto;padding:0 16px;line-height:1.7}code{display:block;word-break:break-all;background:#f3f1ea;padding:12px;border-radius:6px;font-size:15px}</style></head>
+<body><h2>Threads 授權回傳</h2><p id="m">讀取中…</p><code id="c"></code>
+<script>
+// 12-12（【新】總指揮）：Threads API 授權視窗的 redirect_uri。只在這台瀏覽器顯示網址上的一次性 code（1 小時內有效、用過即失效），不送出、不存任何地方。
+const q = new URLSearchParams(location.search), code = (q.get("code") || "").replace(/#_$/, ""), err = q.get("error_description") || q.get("error");
+document.getElementById("m").textContent = code ? "授權成功。下面這串是一次性代碼（1 小時內有效），照總指揮給的下一步使用；不要貼到聊天。" : (err ? "授權沒有完成：" + err : "這頁是 Threads 授權完成後自動跳回來的頁面，直接打開不會有代碼。");
+document.getElementById("c").textContent = code || "—";
+</script></body></html>
