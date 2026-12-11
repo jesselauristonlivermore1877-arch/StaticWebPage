@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>轉折流向・法人籌碼 EDM 預覽（12-11）</title><style>
+body{margin:0;background:#EDE7DA;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1B2A4A}
+.w{max-width:1120px;margin:0 auto;padding:16px}
+.n{font-size:15px;line-height:1.7;background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:12px 16px;margin-bottom:14px}
+.n ul{margin:4px 0 0;padding-left:20px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr));gap:14px}
+.i{background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:10px;min-width:0}
+.i h2{font-size:17px;margin:2px 4px 8px}.i h2 a{font-size:13px;margin-left:8px;color:#8A6A2B}
+.i img{width:100%;height:auto;display:block;border-radius:8px}
+.c{font-size:13px;color:#6B6452;margin:6px 4px 0;overflow-wrap:anywhere}.c b.ok{color:#1E7B4F}.c b.ng{color:#C8361E}
+.c ul{margin:2px 0 0;padding-left:18px}
+</style></head><body><div class="w"><h1 style="font-size:22px">轉折流向・法人籌碼 EDM 預覽（12-11）</h1>
+<div class="n"><b>要看的重點</b><ul><li>Evans 問「轉折流向那邊是不是值得做EDM」：動能版（tf_turn）12-10 已上線；這張補網站轉折流向子切換的<b>法人籌碼</b>——外資＋投信資金在多少族群同一天一起轉向。</li><li>口徑＝網站「市場 › 轉折流向 › 法人籌碼」同一份 trail_flow.json sw.chip（族群外資＋投信淨額 ÷ 成交額、3 日平均、翻轉占比過第 95 百分位＝全面轉折、同方向 5 日內只標第一天）。</li><li>核對：chips_daily.json（外資、投信張數＋收盤；跟 trail_flow 用的 inst.npz 不同檔）× stock_bars.json 成交金額，依當下分類獨立重算近 12 天 27 族的 3 日平均籌碼、淨買／翻買／翻賣占比、全面轉折日；沒過這張不出。</li><li>何時不出卡：trail_flow 自己的法人籌碼子切換核對沒過（sw.chip 不在）、三份檔最新日不同、或上面任一項核對不合。</li><li>產業本益比子切換沒做卡：它沒有逐日轉折，跟已上線的「估值拆解・族群」重疊；量能子切換目前網站也沒出（trail_flow 的量能核對因兩份成交金額不一致沒過）。</li><li>卡上不放目標價、評等、買賣建議；「翻買／翻賣」指法人淨額由負轉正／由正轉負的統計描述；頁尾「量化篩選結果，非投資建議」。</li></ul></div><div class="g"><div class="i"><h2>轉折流向・法人籌碼（最新一天：不是全面轉折日）<a href="tf_chip.png" download>下載 PNG</a></h2><a href="tf_chip.png"><img src="tf_chip.png" alt="轉折流向・法人籌碼" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　chips_daily.json 外資＋投信張數×收盤 ÷ stock_bars.json 成交金額，依當下分類獨立重算近 12 天 27 個族群 3 日平均籌碼（扣掉整張四捨五入上限後最大差 0.0000%）、淨買／翻買／翻賣占比、全面轉折日 1 個<br>・標題寫最近一次全面轉折的日子與占比；KPI 第一格＝目前幾個族群法人淨買<br>・今天翻賣占比也過門檻、但 5 個交易日內已全面翻賣過 → 不重複標，備註寫清楚（網站同一條去重規則）</div></div><div class="i"><h2>轉折流向・法人籌碼（示範：2026-12-08 當天就是全面翻賣日）<a href="tf_chip_demo.png" download>下載 PNG</a></h2><a href="tf_chip_demo.png"><img src="tf_chip_demo.png" alt="轉折流向・法人籌碼" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　chips_daily.json 外資＋投信張數×收盤 ÷ stock_bars.json 成交金額，依當下分類獨立重算近 12 天 27 個族群 3 日平均籌碼（扣掉整張四捨五入上限後最大差 0.0000%）、淨買／翻買／翻賣占比、全面轉折日 2 個<br>・同一段 build_chip()，資料截到 2026-12-08：標題改成「今天法人全面翻賣」、表格那一列標「全面翻賣」</div></div></div></div></body></html>

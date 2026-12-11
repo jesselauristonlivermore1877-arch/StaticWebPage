@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<base href="../../">
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFTC 持倉報告（預覽）</title>
+<style>
+:root{--bg:#FBF8F1;--card:#fff;--ink:#1B2A4A;--ink2:#6B6452;--line:#E7DFCC;--up:#C0392B;--dn:#1E7B4F;--acc:#D9A441;--l1:#C0392B;--l2:#1B2A4A;--l3:#D9A441}
+@media (prefers-color-scheme:dark){:root{--bg:#12161F;--card:#1A2030;--ink:#E8E4D8;--ink2:#A59F8E;--line:#2C3446;--up:#FF6B5B;--dn:#4CC38A;--l2:#8FB3FF}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0}h2{font-size:18px;margin:22px 0 8px;border-left:4px solid var(--acc);padding-left:8px}
+.note{color:var(--ink2);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr));gap:12px}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.mk h3{margin:0 0 2px;font-size:16px}.mk .s{color:var(--ink2);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin-top:6px}
+th,td{padding:3px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}tr.f td{font-weight:700}
+.up{color:var(--up)}.dn{color:var(--dn)}.ex{background:color-mix(in srgb,var(--acc) 25%,transparent);border-radius:4px;padding:0 3px}
+.tw{overflow-x:auto}svg{width:100%;height:auto;display:block;margin-top:8px}
+.lg{font-size:12px;color:var(--ink2)}.lg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin:0 4px 0 10px}
+a{color:var(--l2)}
+</style>
+</head>
+<body><main>
+<h1>CFTC 持倉報告（Commitments of Traders）・每週</h1>
+<p class="note" id="meta">載入中…</p>
+<p class="note">預覽：資料＝正式 <code>data/cot.json</code>（StaticWebPage cot.yml 每週六、週一、週二台北早上更新；程式 CustomerServiceANDSales tools/cot_weekly.py）。粗體列＝主看類別（金融期貨看槓桿基金、實物商品看管理基金）；百分位底色＝近 3 年 ≥90 或 ≤10。<a href="preview/cot/edm/">EDM 草稿（建議 2 張）</a>　量化整理，非投資建議。</p>
+<div id="root"></div>
+</main>
+<script>
+const fmt = v => v == null ? "—" : v.toLocaleString("en");
+const sg = v => v == null ? "—" : (v > 0 ? "+" : "") + v.toLocaleString("en");
+const cl = v => v > 0 ? "up" : v < 0 ? "dn" : "";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+function chart(x) {
+  const S = x.series, sec = x.rep === "tff" ? "am" : "pm", ks = [x.focus, sec, x.rep === "tff" ? "dealer" : "swap"];
+  const nm = Object.fromEntries(x.cats.map(c => [c.k, c.name])), col = ["var(--l1)", "var(--l2)", "var(--l3)"];
+  const W = 520, H = 190, L = 52, R = 8, T = 8, B = 22, n = S.dates.length;
+  const all = ks.flatMap(k => S[k] || []); let lo = Math.min(0, ...all), hi = Math.max(0, ...all); const pd = (hi - lo) * .06 || 1; lo -= pd; hi += pd;
+  const X = i => L + i * (W - L - R) / (n - 1), Y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  let g = "";
+  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 4}" y="${Y(v) + 4}" font-size="10" text-anchor="end" fill="var(--ink2)">${Math.round(v / 1000).toLocaleString("en")}k</text>`; }
+  g += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink2)"/>`;
+  ks.forEach((k, j) => { if (!S[k]) return; g += `<polyline fill="none" stroke="${col[j]}" stroke-width="${j ? 1.4 : 2.2}" points="${S[k].map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ")}"/>`; });
+  [0, Math.floor(n / 2), n - 1].forEach((i, k) => g += `<text x="${X(i)}" y="${H - 6}" font-size="10" fill="var(--ink2)" text-anchor="${["start", "middle", "end"][k]}">${S.dates[i]}</text>`);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(x.name)} 淨部位近 3 年">${g}</svg><div class="lg">淨部位（口）${ks.map((k, j) => S[k] ? `<i style="background:${col[j]}"></i>${nm[k]}` : "").join("")}</div>`;
+}
+function card(x) {
+  const rows = x.cats.map(c => { const ex = c.pct3y >= 90 || c.pct3y <= 10;
+    return `<tr class="${c.k === x.focus ? "f" : ""}"><td>${esc(c.name)}</td><td>${fmt(c.long)}</td><td>${fmt(c.short)}</td><td class="${cl(c.net)}">${sg(c.net)}</td><td class="${cl(c.net_chg)}">${sg(c.net_chg)}</td><td>${c.net_oi.toFixed(1)}%</td><td><span class="${ex ? "ex" : ""}">${c.pct3y.toFixed(0)}</span></td></tr>`; }).join("");
+  return `<div class="mk"><h3>${esc(x.name)}</h3><div class="s">${esc(x.market)}（${x.code}）｜報告日 ${x.date}｜未平倉 ${fmt(x.oi)}（週 ${sg(x.oi_chg)}）</div>
+  <div class="tw"><table><tr><th>類別</th><th>多</th><th>空</th><th>淨</th><th>週變化</th><th>淨/未平倉</th><th>3年百分位</th></tr>${rows}</table></div>${chart(x)}</div>`;
+}
+fetch("data/cot.json", {cache: "no-store"}).then(r => r.json()).then(J => {
+  document.getElementById("meta").textContent = `報告日 ${J.report_date}（週二收盤持倉）｜更新 ${J.asof}｜${J.markets.length} 項核對通過${J.blocked.length ? "、" + J.blocked.length + " 項核對沒過不出：" + J.blocked.map(b => b.name).join("、") : ""}｜${J.src}`;
+  const G = [...new Set(J.markets.map(x => x.group))];
+  document.getElementById("root").innerHTML = `<p class="note">${esc(J.about)}</p>` + G.map(g => `<h2>${esc(g)}</h2><div class="grid">${J.markets.filter(x => x.group === g).map(card).join("")}</div>`).join("");
+}).catch(e => document.getElementById("meta").textContent = "讀不到 data/cot.json：" + e);
+</script>
+</body></html>

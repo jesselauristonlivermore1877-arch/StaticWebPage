@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<base href="../../">
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美國普查局經濟指標（預覽）</title>
+<style>
+:root{--bg:#FBF8F1;--card:#fff;--ink:#1B2A4A;--ink2:#6B6452;--line:#E7DFCC;--up:#C0392B;--dn:#1E7B4F;--acc:#D9A441;--l1:#C0392B;--l2:#1B2A4A;--l3:#D9A441}
+@media (prefers-color-scheme:dark){:root{--bg:#12161F;--card:#1A2030;--ink:#E8E4D8;--ink2:#A59F8E;--line:#2C3446;--up:#FF6B5B;--dn:#4CC38A;--l2:#8FB3FF}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0}h2{font-size:18px;margin:22px 0 8px;border-left:4px solid var(--acc);padding-left:8px}
+.note{color:var(--ink2);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr));gap:12px}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.mk h3{margin:0 0 2px;font-size:16px}.mk .s{color:var(--ink2);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin-top:6px}
+th,td{padding:3px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.up{color:var(--up)}.dn{color:var(--dn)}.tw{overflow-x:auto}svg{width:100%;height:auto;display:block;margin-top:8px}
+.lg{font-size:12px;color:var(--ink2)}.lg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin:0 4px 0 10px}
+.warn{color:var(--up);font-size:13px}
+</style>
+</head>
+<body><main>
+<h1>美國普查局經濟指標・零售／貿易／製造業新訂單</h1>
+<p class="note" id="meta">載入中…</p>
+<p class="note">預覽：資料＝正式 <code>data/census.json</code>（StaticWebPage census.yml 週一～五台北 00:10 更新；程式 CustomerServiceANDSales tools/census_econ.py）。每段數字都用官方另一份檔（新聞稿 PDF）核對過才出。量化整理，非投資建議。</p>
+<div id="root"></div>
+</main>
+<script>
+const f0 = v => v == null ? "—" : Math.round(v).toLocaleString("en");
+const pc = v => v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+const cl = v => v > 0 ? "up" : v < 0 ? "dn" : "";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const NX = {retail: "零售", trade: "貿易", m3: "M3"};
+function chart(dates, lines, unit) {
+  const W = 520, H = 180, L = 52, R = 8, T = 8, B = 22, n = dates.length;
+  const all = lines.flatMap(s => s.vals.filter(v => v != null)); let lo = Math.min(...all), hi = Math.max(...all); const pd = (hi - lo) * .08 || 1; lo -= pd; hi += pd;
+  const X = i => L + i * (W - L - R) / (n - 1), Y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  let g = "";
+  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 4}" y="${Y(v) + 4}" font-size="10" text-anchor="end" fill="var(--ink2)">${(v / 1000).toFixed(Math.abs(hi - lo) < 20000 ? 1 : 0)}B</text>`; }
+  if (lo < 0 && hi > 0) g += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink2)"/>`;
+  lines.forEach(s => g += `<polyline fill="none" stroke="${s.col}" stroke-width="2" points="${s.vals.map((v, i) => v == null ? "" : X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ")}"/>`);
+  [0, Math.floor(n / 2), n - 1].forEach((i, k) => g += `<text x="${X(i)}" y="${H - 6}" font-size="10" fill="var(--ink2)" text-anchor="${["start", "middle", "end"][k]}">${dates[i]}</text>`);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg><div class="lg">${unit}${lines.map(s => `<i style="background:${s.col}"></i>${esc(s.name)}`).join("")}</div>`;
+}
+function rowsTbl(x) {
+  return `<div class="tw"><table><tr><th>項目</th><th>${x.month}（百萬美元）</th><th>月增</th><th>年增</th></tr>${x.rows.map(r => `<tr><td>${esc(r.name)}</td><td>${f0(r.val)}</td><td class="${cl(r.mom)}">${pc(r.mom)}</td><td class="${cl(r.yoy)}">${pc(r.yoy)}</td></tr>`).join("")}</table></div>`;
+}
+function sub(x, k, J) { const n = (J.next || {})[k];
+  return `<div class="s">資料月 ${x.month}｜發布 ${x.released}｜下次 ${n ? n.date + " " + n.time_et + " 美東（" + n.period + "）" : "—"}｜${esc(x.unit)}</div>` + (x.stale_kept ? `<div class="warn">本次核對沒過，沿用上一份</div>` : ""); }
+fetch("data/census.json", {cache: "no-store"}).then(r => r.json()).then(J => {
+  document.getElementById("meta").textContent = `更新 ${J.asof}｜最新發布 ${J.released}` + (J.blocked.length ? `｜核對沒過：${J.blocked.map(b => NX[b.k] || b.k).join("、")}` : "｜三段核對全過");
+  let h = `<p class="note">${esc(J.about)}</p>`;
+  if (J.retail) { const x = J.retail, s = x.series;
+    h += `<h2>零售銷售（Advance Monthly Retail）</h2><div class="grid"><div class="mk"><h3>本月</h3>${sub(x, "retail", J)}${rowsTbl(x)}<div class="s">核對：${esc(x.verify.checked)}</div></div>
+    <div class="mk"><h3>近 25 個月</h3>${chart(s.dates, [{name: "扣汽車", vals: s.exauto, col: "var(--l2)"}, {name: "控制組", vals: s.control, col: "var(--l1)"}], "十億美元（季調）")}</div></div>`; }
+  if (J.trade) { const x = J.trade;
+    h += `<h2>國際貿易（商品）：中國、台灣</h2><div class="grid">` + x.countries.map(c => `<div class="mk"><h3>美國 ↔ ${esc(c.name)}</h3>${sub(x, "trade", J)}
+      <div class="tw"><table><tr><th>${x.month}</th><th>當月</th><th>年增</th><th>年初至今</th><th>年增</th></tr>
+      <tr><td>美國出口到${esc(c.name)}</td><td>${f0(c.exp)}</td><td class="${cl(c.exp_yoy)}">${pc(c.exp_yoy)}</td><td>${f0(c.ytd.exp)}</td><td class="${cl(c.ytd_exp_yoy)}">${pc(c.ytd_exp_yoy)}</td></tr>
+      <tr><td>美國自${esc(c.name)}進口</td><td>${f0(c.imp)}</td><td class="${cl(c.imp_yoy)}">${pc(c.imp_yoy)}</td><td>${f0(c.ytd.imp)}</td><td class="${cl(c.ytd_imp_yoy)}">${pc(c.ytd_imp_yoy)}</td></tr>
+      <tr><td>差額（美國角度）</td><td class="${cl(c.bal)}">${f0(c.bal)}</td><td></td><td class="${cl(c.ytd.bal)}">${f0(c.ytd.bal)}</td><td></td></tr></table></div>
+      ${chart(c.series.dates, [{name: "美國自" + c.name + "進口", vals: c.series.imp, col: "var(--l1)"}, {name: "美國出口", vals: c.series.exp, col: "var(--l2)"}], "十億美元（未季調）")}</div>`).join("") + `</div><p class="note">核對：${esc(x.verify.checked)}</p>`; }
+  if (J.m3) { const x = J.m3, s = x.series;
+    h += `<h2>製造業新訂單（M3 Full Report）</h2><div class="grid"><div class="mk"><h3>本月</h3>${sub(x, "m3", J)}${rowsTbl(x)}<div class="s">核對：${esc(x.verify.checked)}</div></div>
+    <div class="mk"><h3>核心資本財（非國防扣飛機）近 25 個月</h3>${chart(s.dates, [{name: "核心資本財", vals: s.core, col: "var(--l1)"}], "十億美元（季調）")}</div></div>`; }
+  document.getElementById("root").innerHTML = h;
+}).catch(e => document.getElementById("meta").textContent = "讀不到 data/census.json：" + e);
+</script>
+</body></html>

@@ -1,0 +1,60 @@
+# ============================================================================
+# census.yml ─ 美國普查局經濟指標（零售銷售、中國／台灣貿易、製造業新訂單 M3）（12-12 雲端新56）
+#   tools/census_econ.py：官方時間序列檔／國別頁／新聞稿 PDF 互核，有 CENSUS_API_KEY 再加 API 互核（金鑰不印出）；
+#   核對沒過的那一段沿用上一份。公布日照 Census 經濟指標行事曆（程式解析，輸出 next）。
+#   零售、貿易 8:30 ET、M3 10:00 ET 公布 → 週一～五 16:10 UTC（美東 11:10／12:10，台北隔天 00:10）跑；內容沒變不提交。
+#   歷史：零售、貿易每次從官方全序列取；M3 用官方月報存檔建立期一次補 25 個月，存 data/census_hist/m3.json（不對外）。
+# ============================================================================
+name: 美國普查局經濟指標
+
+on:
+  schedule:
+    - cron: "10 16 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: census
+  cancel-in-progress: false
+
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      - name: checkout 程式 repo
+        uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+          cache: pip
+      - run: pip install -c "$GITHUB_WORKSPACE/code/requirements-lock.txt" requests
+      - name: 安裝 pdftotext
+        run: sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: 抓取＋核對＋輸出
+        env:
+          PYTHONUNBUFFERED: "1"
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: python code/tools/census_econ.py site || echo "::warning::有段落核對沒過（沿用上一份），看上面 ✗ 那幾行"
+      - name: commit
+        working-directory: site
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/census.json data/census_hist
+          if git diff --staged --quiet; then
+            echo "內容沒變，不提交。"
+          else
+            git commit -m "data: 美國普查局經濟指標 $(TZ=Asia/Taipei date '+%F %H:%M')"
+            for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((2 ** i)); done
+            exit 1
+          fi
