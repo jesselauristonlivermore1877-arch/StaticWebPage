@@ -1,0 +1,111 @@
+# flash_poll.yml ─ E117 即時快訊每 5 分鐘輪詢（M11，2026-12-11）
+#   程式：CustomerServiceANDSales research/flash/poll_once.py
+#         ＋ research/flash/fetchers/（10 個連接器）＋ classify.py
+#         （說明：research/flash/classify_README.md 第 13 節；死因調查
+#          與設計決策：research/muse/REPLY.md M10／M11 段）
+#   輸出：docs/data/flash/latest.json（前 50 則，含類別、分數、first_seen）
+#         ＋ last_commit（頂層，節流用）
+#   狀態：data/flash/seen.json＋tw_market.json 走 actions/cache，
+#         不進 repo（M11 第 1 題）。
+#
+#   設計決策（M11，理由寫在 MANIFEST.txt；此處只寫結論）：
+#   (a) workflow 跑在 StaticWebPage（不是 CustomerServiceANDSales）：
+#       輸出檔在 StaticWebPage、commit-back 用它自己的 contents:write，
+#       與 api_feeds.yml 同一個 pattern。poll_once.py／fetchers／
+#       classify.py 從 CustomerServiceANDSales 第二個 checkout 來
+#       （main 分支——muse/m11 合併進 main 後才能跑，見 MANIFEST）。
+#   (b) seen.json 走 actions/cache：key 帶 run_id、restore-keys 用前綴，
+#       每次跑完自動存新版；cache miss（第一次跑、過期）時從空 seen
+#       開始（first_seen 重算，top-50 不受影響）。不進 repo、不 commit。
+#   (c) latest.json 只在「top-50 成員或前 10 名順序變了」且「距上次
+#       commit ≥10 分鐘」才寫檔、才 commit（poll_once 判斷，last_commit
+#       記在 latest.json 頂層；同一小時最多 6 次）。時間戳不算變。
+#   (d) 推送衝突不用 -X theirs：rebase／push 失敗就放棄這輪（下一輪
+#       重算、重比，不會丟），絕不蓋到別的 workflow 的檔。
+#   (e) SEC 在 Actions 裡沒有 GEA_SEC_UA：poll_once 跳過 SEC、記 log、
+#       其餘 9 個來源照常跑。絕對不把 email 寫進 workflow、不設 secret，
+#       由總指揮定奪（見 MANIFEST.txt）。
+#   唯一的 secret 引用是 StaticWebPage 已有的 CODE_REPO_TOKEN
+#   （api_feeds.yml 已在用，供 checkout 私人程式庫）；本 workflow
+#   沒有新增任何 secret、不設 EIA／CONGRESS／YOUTUBE／SEC 相關 secret。
+#   GitHub 排程常延遲（api_feeds.yml 已註明），實際班距可能是 5–10 分鐘。
+name: E117 快訊輪詢（每 5 分鐘）
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      sample:
+        description: "1＝樣本模式（不連網，用各連接器樣本檔）"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: flash-poll
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+      # 狀態走 cache（M11 第 1 題）：seen.json＋tw_market.json 不進 repo。
+      # key 帶 run_id（每輪唯一，跑完自動存新版）；restore-keys 用前綴
+      # 取最近一版。cache miss（第一次跑、過期 7 天）時目錄是空的，
+      # poll_once 從空 seen 開始（first_seen 重算，top-50 不受影響）。
+      - uses: actions/cache@v4
+        with:
+          path: StaticWebPage/data/flash
+          key: flash-seen-${{ github.run_id }}
+          restore-keys: |
+            flash-seen-
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - name: 安裝套件
+        run: pip install -c "$GITHUB_WORKSPACE/CustomerServiceANDSales/requirements-lock.txt" requests certifi
+      - name: 輪詢一輪
+        working-directory: CustomerServiceANDSales
+        env:
+          PYTHONUNBUFFERED: "1"
+          # 注意：不設 GEA_SEC_UA——Actions 裡沒有 SEC 聯絡 email，
+          # poll_once 會跳過 SEC 並記 log（見檔案頭 (d) 與 MANIFEST）。
+        run: |
+          sample=""; [ "${{ inputs.sample }}" = "1" ] && sample="--sample"
+          python research/flash/poll_once.py \
+            --site ../StaticWebPage \
+            --state-dir ../StaticWebPage/data/flash \
+            --out ../StaticWebPage/docs/data/flash/latest.json \
+            $sample
+      - name: 提交
+        working-directory: StaticWebPage
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 只加 latest.json 所在目錄；seen.json 已改走 actions/cache，不進 repo
+          git add docs/data/flash
+          if git diff --staged --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -qm "data: E117 快訊最新 50 則 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          # 推送衝突（M11 第 2 題）：不用 -X theirs；rebase／push 失敗就
+          # 放棄這輪（下一輪重算、重比，不會丟），絕不蓋到別的 workflow 的檔。
+          if ! git pull -q --rebase origin main; then
+            git rebase --abort 2>/dev/null || true
+            echo "rebase 失敗，放棄這輪（下一輪再推）"
+            exit 0
+          fi
+          if ! git push -q origin HEAD:main; then
+            echo "push 失敗，放棄這輪（下一輪再推）"
+            exit 0
+          fi
