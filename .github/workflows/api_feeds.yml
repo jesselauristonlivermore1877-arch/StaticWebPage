@@ -1,0 +1,73 @@
+# api_feeds.yml ─ 已申請好的官方 API 金鑰接上線（雲端新51 12-11；Evans 12-11：「本來我申請這麼多API就是要拿來用」）
+#   程式：CustomerServiceANDSales tools/api_feeds.py（說明與配額試算：research/api_audit/README.md）
+#   ① EIA 每週原油庫存（EIA_KEY）：週三 10:30 美東公布（假日週照 EIA 官方時間表改期）；--auto＝公布後 3 小時內每班抓、其他時間 20 小時一次
+#   ② congress.gov 國會聽證行程（CONGRESS_API_KEY，header 傳）：--auto＝10 小時一次
+#   ③ YouTube 意見領袖＋法說頻道新片／直播預告（YOUTUBE_API_KEY）：每班；每班約 20 單位，每天約 480／10,000
+#   → docs/data/api_feeds/{eia_wpsr,hearings,yt_new,cal}.json；congress 明細快取 data/api_feeds/congress_cache.json（不對外）
+#   金鑰只走 secrets → 環境變數，程式不印、不寫檔。任何一塊失敗沿用上一份、不擋其他塊。
+#   GitHub 排程常延遲 → 分鐘錯開 :41。
+name: 官方 API 資料（EIA／國會聽證／YouTube）
+
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "只跑哪幾塊（eia,congress,youtube）"
+        required: false
+        default: "eia,congress,youtube"
+      force:
+        description: "1＝不看間隔，全部跑"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: api-feeds
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - name: 安裝套件
+        run: pip install -c "$GITHUB_WORKSPACE/CustomerServiceANDSales/requirements-lock.txt" requests certifi
+      - name: 抓官方 API
+        working-directory: CustomerServiceANDSales
+        env:
+          PYTHONUNBUFFERED: "1"
+          EIA_KEY: ${{ secrets.EIA_KEY }}
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          auto="--auto"; [ "${{ inputs.force }}" = "1" ] && auto=""
+          python tools/api_feeds.py --site ../StaticWebPage --only "${{ inputs.only || 'eia,congress,youtube' }}" $auto
+      - name: 提交
+        working-directory: StaticWebPage
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/api_feeds data/api_feeds 2>/dev/null || true
+          if git diff --staged --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -qm "data: 官方 API 資料（EIA／國會聽證／YouTube） $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3 4; do
+            if git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((2 ** i))
+          done
+          exit 1

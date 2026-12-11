@@ -136,6 +136,7 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}   # 12-11 雲端新51：congress.gov 法案改用正式金鑰（原本 DEMO_KEY 每小時 30 次）
           GEMINI_QUOTA_STATE: ${{ github.workspace }}/StaticWebPage/data/gemini_quota/root_cause.json
           GEMINI_QUOTA_SHARED: ${{ github.workspace }}/StaticWebPage/data/gemini_quota
           GEMINI_TASK_ROUTE: api
@@ -151,6 +152,7 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}   # 12-11 雲端新51：congress.gov 法案改用正式金鑰（原本 DEMO_KEY 每小時 30 次）
           GEMINI_QUOTA_STATE: ${{ github.workspace }}/StaticWebPage/data/gemini_quota/root_cause.json
           GEMINI_QUOTA_SHARED: ${{ github.workspace }}/StaticWebPage/data/gemini_quota
           GEA_TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}

@@ -10,6 +10,12 @@ section{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 h2{font-size:17px;margin:0 0 6px} .u{margin:0 0 4px;overflow-wrap:anywhere} .u a{color:var(--acc);font-weight:700}
 .b{margin:0 0 6px;color:var(--ink2);font-size:13px} ul{margin:6px 0 0;padding-left:20px} li{margin:3px 0;overflow-wrap:anywhere}
 </style></head><body><main><h1>待審預覽</h1>
+<section><h2>【12-11】雲端新51：已申請的官方 API 金鑰接上線（EIA／國會聽證／YouTube）</h2><p class="b">Evans 12-11：「本來我申請這麼多API就是要拿來用」。12-06 申請好的 EIA_KEY、CONGRESS_API_KEY、YOUTUBE_API_KEY 接上；資料＝正式 docs/data/api_feeds/（api_feeds.yml 每小時），畫面程式 api_feeds.js＝日後併進 template 的同一段。盤點表在 CustomerServiceANDSales research/api_audit/README.md。</p><ul>
+<li><a href="api_feeds/">總經 › 官方 API 新資料</a>：① 總經行事曆新增的列（EIA 原油庫存週報公布日、國會重點聽證）；② EIA 每週原油庫存（商業原油、庫欣、汽油、餾分油、SPR 與週變動）；③ 美國國會聽證行程（聯準會主席、財長、科技公司執行長出席標★★★）；④ 意見領袖／法說頻道 YouTube 新片與直播預告。看：要不要把①併進現有「總經行事曆」、②～④放總經「事件與風險」下面。</li>
+</ul></section>
+<section><h2>【12-11】雲端新50：GEA策略組合改用「程式績效」同一套呈現（E109-9 續）</h2><p class="b">Evans 12-11：「GEA策略組合很多很豐富但是呈現我要跟程式績效一樣」。每個組合直接呼叫程式績效的 w5Block（同一段程式，不另寫一套）；補丁＝CustomerServiceANDSales research/gea_combo_perf/patch.py（預覽跟正式套版同一個 apply()，沒有 force 參數）。程式績效頁改前改後截圖逐像素一致。</p><ul>
+<li><a href="gea_combo_perf/">策略 › GEA策略組合（程式績效版）</a>：保留「全部組合一覽」＋分組藥丸選組合；下面整塊＝程式績效那一套（策略複選、區間 全部／今年／近1年／近3年／近5年／自訂、GEA 審核卡、權益曲線對標台指期〔最高點、創高區、回撤、右軸台指期〕、回撤圖、年度損益、逐年報酬 vs 大盤、月度損益矩陣），最下面成分逐支表。目前資料還沒有逐支逐日損益（等 W 重跑 build.py），先以「整組一條線」呈現、交易統計顯示「—」；W 跑完後自動變成每支成分可勾選、交易統計照算。看：① 版面是不是要的；② 手機 390 好不好讀。</li>
+</ul></section>
 <section><h2>【12-10】雲端新49：E114 首頁報價列表（Evans 12-10：「把走勢小圖那些都拿掉…名稱 代碼縮寫 指數價格 漲跌點 漲跌幅…點個別才有小走勢圖…多利用空間」）</h2><p class="b">程式＝CustomerServiceANDSales tools/quote_list.py（資料，rc_chain.yml 每小時）＋research/quote_list/ql.js、ql.css、patch.py（畫面，ql- 前綴；預覽與正式套版同一個 apply()）。</p><ul>
 <li><a href="quote_list/">首頁報價列表</a>：首頁國際指數走勢小卡與比特幣細列換成格狀列表（手機 2 欄、平板 3～4 欄、桌機 5～6 欄），六組：指數 15、全球市值前十大 10、台股 ADR 6、重要公司 15、原物料與加密 8（含比特幣）、匯率與利率 4，共 58 檔；每列＝名稱｜代碼·交易所｜價格｜漲跌點｜漲跌幅；點一列才在下面展開近 30 日走勢（再點收起），組標題可收合（記在本機）。</li>
 <li>全球市值前十大：每天依 Yahoo 市值重排（同一家多地掛牌只算一次），companiesmarketcap.com 公開 CSV 前十核對；12-10 兩來源一致＝蘋果、Alphabet、微軟、輝達、亞馬遜、SpaceX、台積電、沙烏地阿美、Meta、Anthropic。</li>
