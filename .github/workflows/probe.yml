@@ -49,6 +49,9 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           # 10-30（D4 驗證）：BLS 免費 key，探針測 BLS v2 用（不印值）
           BLS_KEY: ${{ secrets.BLS_KEY }}
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}   # 12-12 Evans 申請
+          THREADS_APP_ID: ${{ secrets.THREADS_APP_ID }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
         run: |
           echo "▶ $CMD"
           bash -c "$CMD"
