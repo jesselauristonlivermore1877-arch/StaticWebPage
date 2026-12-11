@@ -1,9 +1,31 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Threads 授權回傳</title>
-<style>body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;max-width:680px;margin:40px auto;padding:0 16px;line-height:1.7}code{display:block;word-break:break-all;background:#f3f1ea;padding:12px;border-radius:6px;font-size:15px}</style></head>
-<body><h2>Threads 授權回傳</h2><p id="m">讀取中…</p><code id="c"></code>
+<style>body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;max-width:680px;margin:40px auto;padding:0 16px;line-height:1.7}code{display:block;word-break:break-all;background:#f3f1ea;padding:12px;border-radius:6px;font-size:15px}input{width:100%;padding:8px;font-size:15px;box-sizing:border-box}button{margin-top:8px;padding:8px 18px;font-size:15px;cursor:pointer}#x{display:none}.err{color:#b3261e}</style></head>
+<body><h2>Threads 授權回傳</h2><p id="m">讀取中…</p>
+<div id="x"><p>① 貼上 Meta「設定」頁的 <b>Threads 應用程式密鑰</b>（只在你這台瀏覽器裡用，直接送給 Threads 換權杖，不經過本站、不存任何地方）：</p>
+<input id="s" type="password" autocomplete="off" placeholder="Threads 應用程式密鑰"><button id="b">② 換長效權杖</button>
+<p id="r"></p><code id="t" style="display:none"></code><button id="cp" style="display:none">③ 複製權杖</button></div>
 <script>
-// 12-12（【新】總指揮）：Threads API 授權視窗的 redirect_uri。只在這台瀏覽器顯示網址上的一次性 code（1 小時內有效、用過即失效），不送出、不存任何地方。
+// 12-12（【新】總指揮）：Threads API 授權視窗的 redirect_uri。網址上的一次性 code（1 小時內有效、用過即失效）在這台瀏覽器裡
+// 直接向 graph.threads.net 換短效 → 長效權杖（60 天）；密鑰與權杖都不送本站、不存任何地方，只顯示給使用者複製去存 GitHub secret。
+const APP_ID = "2744498312619403", RU = location.origin + location.pathname;
 const q = new URLSearchParams(location.search), code = (q.get("code") || "").replace(/#_$/, ""), err = q.get("error_description") || q.get("error");
-document.getElementById("m").textContent = code ? "授權成功。下面這串是一次性代碼（1 小時內有效），照總指揮給的下一步使用；不要貼到聊天。" : (err ? "授權沒有完成：" + err : "這頁是 Threads 授權完成後自動跳回來的頁面，直接打開不會有代碼。");
-document.getElementById("c").textContent = code || "—";
+const $ = id => document.getElementById(id);
+$("m").textContent = code ? "授權成功。照下面三步換成長效權杖（代碼 1 小時內有效）。" : (err ? "授權沒有完成：" + err : "這頁是 Threads 授權完成後自動跳回來的頁面，直接打開不會有代碼。");
+if (code) $("x").style.display = "block";
+$("b").onclick = async () => {
+  const sec = $("s").value.trim(); if (!sec) { $("r").textContent = "請先貼上密鑰"; return; }
+  $("r").className = ""; $("r").textContent = "換權杖中…";
+  try {
+    const f = new URLSearchParams({client_id: APP_ID, client_secret: sec, grant_type: "authorization_code", redirect_uri: RU, code});
+    const a = await (await fetch("https://graph.threads.net/oauth/access_token", {method: "POST", body: f})).json();
+    if (!a.access_token) throw new Error("第一步（代碼換短效權杖）失敗：" + JSON.stringify(a.error || a));
+    const u = "https://graph.threads.net/access_token?" + new URLSearchParams({grant_type: "th_exchange_token", client_secret: sec, access_token: a.access_token});
+    const b = await (await fetch(u)).json();
+    if (!b.access_token) throw new Error("第二步（換長效權杖）失敗：" + JSON.stringify(b.error || b));
+    $("s").value = "";
+    $("r").textContent = "成功，有效 " + Math.round((b.expires_in || 0) / 86400) + " 天。複製下面這串，到 GitHub → StaticWebPage → Settings → Secrets → Actions，把 THREADS_ACCESS_TOKEN 按「Update」覆蓋。不要貼到聊天。";
+    $("t").textContent = b.access_token; $("t").style.display = "block"; $("cp").style.display = "inline-block";
+  } catch (e) { $("r").className = "err"; $("r").textContent = String(e.message || e) + "（代碼只能用一次；要重試請重新點授權連結）"; }
+};
+$("cp").onclick = () => navigator.clipboard.writeText($("t").textContent).then(() => $("cp").textContent = "已複製");
 </script></body></html>
