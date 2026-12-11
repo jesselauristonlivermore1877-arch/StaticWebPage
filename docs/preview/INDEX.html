@@ -10,6 +10,9 @@ section{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 h2{font-size:17px;margin:0 0 6px} .u{margin:0 0 4px;overflow-wrap:anywhere} .u a{color:var(--acc);font-weight:700}
 .b{margin:0 0 6px;color:var(--ink2);font-size:13px} ul{margin:6px 0 0;padding-left:20px} li{margin:3px 0;overflow-wrap:anywhere}
 </style></head><body><main><h1>待審預覽</h1>
+<section><h2>【12-11】雲端新53：GEA策略組合加「尾部相依」整段（組合精神頁同一段程式）</h2><p class="b">Evans 12-11 晚：「GEA策略組合那邊 我希望加上我們站上有一個組合精神的頁籤裡面中間下面有尾部相依一覽 三張XY圖還有下面到"誠實話"以上 我要加上這些 一樣出預覽給我」。疊在雲端新50（程式績效版）之上；畫法＝組合精神頁的 tcBlock（泛化成 N 支，組合精神頁改前改後 DOM 與截圖逐像素一致）；數字由 Python（tools/tail_combo.py 同一套 stats）算好放 docs/data/gea_combo_tail.json。</p><ul>
+<li><a href="gea_combo_tail/">策略 › GEA策略組合（＋尾部相依）</a>：每個組合在權益那一大塊下面、成分逐支表上面：口徑切換（已平倉／每日評價）、結論 6 行、尾部相依一覽表（全部兩兩配對，10 支＝45 對；點表頭排序、預設最會一起倒的排最前面；最上一列＝整組一起）、XY 散點圖預設畫尾部相依最高的 3 對（點表格任一列換圖）、整組 N 支一起（同一天幾支一起最痛的分布、組合最痛 10% 的日子各支貢獻）、怎麼算的＋核對。<b>已平倉口徑目前顯示「待資料」</b>（要 W 重跑 build.py 才有逐筆出場日損益），每日評價已完整。看：① 版面是不是要的；② 手機 390 一覽表左右滑可不可以。</li>
+</ul></section>
 <section><h2>【12-11】雲端新51：已申請的官方 API 金鑰接上線（EIA／國會聽證／YouTube）</h2><p class="b">Evans 12-11：「本來我申請這麼多API就是要拿來用」。12-06 申請好的 EIA_KEY、CONGRESS_API_KEY、YOUTUBE_API_KEY 接上；資料＝正式 docs/data/api_feeds/（api_feeds.yml 每小時），畫面程式 api_feeds.js＝日後併進 template 的同一段。盤點表在 CustomerServiceANDSales research/api_audit/README.md。</p><ul>
 <li><a href="api_feeds/">總經 › 官方 API 新資料</a>：① 總經行事曆新增的列（EIA 原油庫存週報公布日、國會重點聽證）；② EIA 每週原油庫存（商業原油、庫欣、汽油、餾分油、SPR 與週變動）；③ 美國國會聽證行程（聯準會主席、財長、科技公司執行長出席標★★★）；④ 意見領袖／法說頻道 YouTube 新片與直播預告。看：要不要把①併進現有「總經行事曆」、②～④放總經「事件與風險」下面。</li>
 </ul></section>
