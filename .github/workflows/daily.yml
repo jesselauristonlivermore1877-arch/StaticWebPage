@@ -193,7 +193,11 @@ jobs:
         working-directory: code
         continue-on-error: true
         timeout-minutes: 4
-        run: python tools/event_imp.py --site ../site --out ../site/docs/data/event_imp.json || echo "::warning::事件重要度沒更新（沿用上一份 docs/data/event_imp.json）"
+        # 🟢 12-11 雲端新54：失敗時把錯誤最後一行（SystemExit 原因）一起寫進 run_warn.txt → run_issues.json／監控牆「這一班沒更新」
+        run: |
+          python tools/event_imp.py --site ../site --out ../site/docs/data/event_imp.json 2> >(tee "$RUNNER_TEMP/event_imp.err" >&2) || {
+            sleep 1; M="事件重要度沒更新（沿用上一份 docs/data/event_imp.json）"; echo "::warning::$M"
+            printf '%s\t%s\n' "$M" "$(grep -v '^\s*$' "$RUNNER_TEMP/event_imp.err" | tail -1)" >> "$RUNNER_TEMP/run_warn.txt"; }
 
       # 🟢 量化統計日報（10-04 Evans）：數字檔一定要在 build_web 寫完 web_data.json、corp_events 寫完 disposal.json 之後才產
       #    （以前在 build_web 裡面跑，讀到上一班的 web_data，把別天的數字檔蓋掉）。已有日報的數字檔凍結不覆寫。
@@ -265,8 +269,8 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
         run: |
-          python tools/aetf_daily.py ../site --publish || echo "::warning::主動式 ETF 日報失敗（沿用上一份）"
-          python tools/stock_keep_rank.py ../site --publish || echo "::warning::個股維持率排行失敗（沿用上一份）"
+          python tools/aetf_daily.py ../site --publish || { echo "::warning::主動式 ETF 日報失敗（沿用上一份）"; echo "主動式 ETF 日報失敗（沿用上一份）" >> "$RUNNER_TEMP/run_warn.txt"; }
+          python tools/stock_keep_rank.py ../site --publish || { echo "::warning::個股維持率排行失敗（沿用上一份）"; echo "個股維持率排行失敗（沿用上一份）" >> "$RUNNER_TEMP/run_warn.txt"; }
 
       # 🟢 11-06（雲端E，Evans 11-06 晚交辦）：國安基金＋限空令歷史統計 → docs/data/nsf_history.json（網站「總經政治 > 政策干預」讀這份；11-07 套正式）
       #    本次（2026-11-06）的 +1～+120 日、見底、收復天數每天自動補；指數＝精誠（code/data/TWSE）＋本班 data/taiex_ohlc.json，Yahoo 重算核對。
@@ -315,8 +319,8 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
         run: |
-          python site_tools/margin_total_backfill.py --mkt twse --forward || echo "::warning::上市官方融資總額往後接沒完成（下一班再補）"
-          python site_tools/margin_total_backfill.py --mkt otc --forward || echo "::warning::上櫃官方融資總額往後接沒完成（下一班再補）"
+          python site_tools/margin_total_backfill.py --mkt twse --forward || { echo "::warning::上市官方融資總額往後接沒完成（下一班再補）"; echo "上市官方融資總額往後接沒完成（下一班再補）" >> "$RUNNER_TEMP/run_warn.txt"; }
+          python site_tools/margin_total_backfill.py --mkt otc --forward || { echo "::warning::上櫃官方融資總額往後接沒完成（下一班再補）"; echo "上櫃官方融資總額往後接沒完成（下一班再補）" >> "$RUNNER_TEMP/run_warn.txt"; }
 
       # 🟢 11-29（雲端舊35，E54；Evans 11-29 核准預覽 preview/flow_two/）：子產業兩種流向 → docs/data/flow_two.json
       #    讀 build_web 剛寫好的 data/bars/daily.npz、W 14:00 推的 data/l2_sum、data/intraday/<日>/flow_final.json；
@@ -356,7 +360,7 @@ jobs:
         timeout-minutes: 3
         env:
           PYTHONUNBUFFERED: "1"
-        run: python site_tools/margin_official.py . || echo "::warning::融資金額官方優先沒套用（沿用累推值）"
+        run: python site_tools/margin_official.py . || { echo "::warning::融資金額官方優先沒套用（沿用累推值）"; echo "融資金額官方優先沒套用（沿用累推值）" >> "$RUNNER_TEMP/run_warn.txt"; }
 
       # 🟢 11-20 晚（雲端新12，【新】總指揮依 Evans：基準＝財經M平方「融資買進市值（含 ETF）÷ 融資金額」）：
       #    margin.npz／margin_otc.npz 沒有 ETF → 上市維持率分子少了 ETF 市值（11/19 136.4 → 應為 147.9）。
@@ -370,8 +374,8 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
         run: |
-          python site_tools/etf_margin.py land . || echo "::warning::ETF 逐檔融資落地失敗（明天再補）"
-          python site_tools/etf_margin.py patch . || echo "::warning::維持率含 ETF 修正沒套用（ETF 歷史未補齊或核對沒過，沿用舊值）"
+          python site_tools/etf_margin.py land . || { echo "::warning::ETF 逐檔融資落地失敗（明天再補）"; echo "ETF 逐檔融資落地失敗（明天再補）" >> "$RUNNER_TEMP/run_warn.txt"; }
+          python site_tools/etf_margin.py patch . || { echo "::warning::維持率含 ETF 修正沒套用（ETF 歷史未補齊或核對沒過，沿用舊值）"; echo "維持率含 ETF 修正沒套用（ETF 歷史未補齊或核對沒過，沿用舊值）" >> "$RUNNER_TEMP/run_warn.txt"; }
 
       # 🟢 11-21（雲端新16，【新】總指揮代 Evans 裁示：籌碼組新子頁籤「維持率」，排在現貨籌碼後面）：
       #    個股／族群融資維持率（本站推估）→ docs/data/stock_maint.json（網站「籌碼 → 維持率」讀這份）。
@@ -503,6 +507,20 @@ jobs:
       - name: 健康檢查
         working-directory: code
         run: python check_web.py ../site/data/web_data.json
+
+      # 🟢 12-11 雲端新54（Evans 12-11 深夜：「我們的維運頁有點沒有辦法查到這些都還是要靠我發現」）：
+      #    這一班「沿用上一份」的項目全部收集 → docs/data/run_issues.json（soft_fail.txt＋只印 ::warning:: 的 run_warn.txt＋continue-on-error 步驟失敗）。
+      #    停更總表（下一步）併進 freshness.json＋TG；ops_wall.py 放監控牆最上面「這一班沒更新的項目」（有＝黃、連續 2 班以上同一項＝紅）。
+      - name: 這一班沒更新的項目
+        if: always()
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 1
+        run: |
+          if [ ! -f tools/run_issues.py ]; then echo "程式 repo 還沒有 tools/run_issues.py，跳過"; exit 0; fi
+          python tools/run_issues.py --site ../site --soft "$RUNNER_TEMP/soft_fail.txt" --warn "$RUNNER_TEMP/run_warn.txt" \
+            --steps "corp:${{ steps.corp.outcome }} quant:${{ steps.quant.outcome }} world:${{ steps.world.outcome }} pickedm:${{ steps.pickedm.outcome }}" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 
       # 🟢 11-17（雲端舊20，Evans 11-17「到底有多少東西不會自己更新」）：停更總表 —— 讀每份產出的檔內資料日、對照預期頻率，
       #    停了就 ::warning:: 列「停 N 天、負責誰」；寫 data/stale_audit.json（每項第一次判停的日期）。
