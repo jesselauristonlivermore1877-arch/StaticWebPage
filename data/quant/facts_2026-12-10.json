@@ -1,107 +1,92 @@
 {
  "date": "2026-12-10",
  "data_date": "2026-12-10",
- "made": "2026-12-11T06:06+08:00",
- "built_at": "2026-12-11T06:01:54+08:00",
- "run": "48657491233",
+ "made": "2026-12-11T09:50+08:00",
+ "built_at": "2026-12-11T09:41:35+08:00",
+ "run": "48691931242",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
   "web_data.market.taiex": "2026-12-10",
   "web_data.market.otc": "2026-12-10",
-  "web_data.market.tsmc": "2026-12-10",
+  "web_data.market.tsmc": "2026-12-11",
   "web_data.breadth": "2026-12-10",
   "web_data.orders": "2026-12-10",
   "web_data.inst.summary": "2026-12-10",
   "web_data.market.margin_balance": "2026-12-10",
   "web_data.elecfin": "2026-12-10",
-  "web_data.screen.sector_score": "2026-12-10",
+  "web_data.screen.sector_score": "2026-12-11",
   "docs/data/rrg.json": "2026-12-10",
   "docs/data/chips.json": "2026-12-10",
   "docs/data/disposal.json": "2026-12-10",
   "docs/data/etf_flow.json": "2026-12-09"
  },
- "skipped": {},
+ "skipped": {
+  "web_data.market.tsmc": "來源資料日 2026-12-11 ≠ 資料日 2026-12-10",
+  "web_data.screen.sector_score": "來源資料日 2026-12-11 ≠ 資料日 2026-12-10"
+ },
  "facts": [
   {
    "id": "taiex_close",
    "sec": "大盤",
    "label": "加權指數收盤",
-   "value": 38880.12,
+   "value": 36995.85,
    "unit": " 點",
-   "text": "38880.12 點",
+   "text": "36995.85 點",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_chg",
    "sec": "大盤",
    "label": "加權指數漲跌點",
-   "value": 246.83,
+   "value": -1884.27,
    "unit": " 點",
-   "text": "+246.83 點",
+   "text": "-1884.27 點",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_r1",
    "sec": "大盤",
    "label": "加權指數漲跌幅",
-   "value": 0.64,
+   "value": -4.85,
    "unit": "%",
-   "text": "+0.64%",
+   "text": "-4.85%",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_dd52",
    "sec": "大盤",
    "label": "加權指數距 52 週高點",
-   "value": -22.19,
+   "value": -25.46,
    "unit": "%",
-   "text": "-22.19%",
+   "text": "-25.46%",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_ma20",
    "sec": "大盤",
    "label": "加權指數距 20 日均線",
-   "value": -2.23,
+   "value": -6.15,
    "unit": "%",
-   "text": "-2.23%",
+   "text": "-6.15%",
    "src": "web_data.market.taiex"
   },
   {
    "id": "otc_close",
    "sec": "大盤",
    "label": "櫃買指數收盤",
-   "value": 310.27,
+   "value": 291.31,
    "unit": " 點",
-   "text": "310.27 點",
+   "text": "291.31 點",
    "src": "web_data.market.otc"
   },
   {
    "id": "otc_r1",
    "sec": "大盤",
    "label": "櫃買指數漲跌幅",
-   "value": 2.69,
+   "value": -6.11,
    "unit": "%",
-   "text": "+2.69%",
+   "text": "-6.11%",
    "src": "web_data.market.otc"
-  },
-  {
-   "id": "tsmc_close",
-   "sec": "大盤",
-   "label": "台積電收盤",
-   "value": 2110.0,
-   "unit": " 元",
-   "text": "2110.00 元",
-   "src": "web_data.market.tsmc"
-  },
-  {
-   "id": "tsmc_r1",
-   "sec": "大盤",
-   "label": "台積電漲跌幅",
-   "value": -0.14,
-   "unit": "%",
-   "text": "-0.14%",
-   "src": "web_data.market.tsmc"
   },
   {
    "id": "br_tw_0",
@@ -237,60 +222,6 @@
    "unit": "",
    "text": "0.7826",
    "src": "web_data.elecfin"
-  },
-  {
-   "id": "sec_top1",
-   "sec": "族群",
-   "label": "族群評分第 1 名：生技醫療",
-   "value": 57.6,
-   "unit": " 分",
-   "text": "57.6 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_top2",
-   "sec": "族群",
-   "label": "族群評分第 2 名：電信與雲端服務",
-   "value": 53.3,
-   "unit": " 分",
-   "text": "53.3 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_top3",
-   "sec": "族群",
-   "label": "族群評分第 3 名：航運",
-   "value": 49.9,
-   "unit": " 分",
-   "text": "49.9 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot1",
-   "sec": "族群",
-   "label": "族群評分倒數第 1 名：面板",
-   "value": 4.8,
-   "unit": " 分",
-   "text": "4.8 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot2",
-   "sec": "族群",
-   "label": "族群評分倒數第 2 名：光學鏡頭與元件",
-   "value": 4.8,
-   "unit": " 分",
-   "text": "4.8 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot3",
-   "sec": "族群",
-   "label": "族群評分倒數第 3 名：矽晶圓與化合物半導體",
-   "value": 4.8,
-   "unit": " 分",
-   "text": "4.8 分",
-   "src": "web_data.screen.sector_score"
   },
   {
    "id": "rrg_領先",
