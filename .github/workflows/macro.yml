@@ -132,6 +132,25 @@ jobs:
         working-directory: code
         timeout-minutes: 6
         run: python tools/night_inst.py --days 10 --prev ../site/docs/data/night_inst.json --out ../site/docs/data/night_inst.json || echo "::warning::夜盤三大法人沒更新（沿用上一份 docs/data/night_inst.json）"
+      # 🟢 M22（2026-12-12，E137）：新聞重要度評分每週六跑一次——接在 macro
+      #    尾端（本班剛更新 macro_flow.json），只加這一步、不改主流程。
+      #    候選池自動（macro 週報候選＋news_live 本週聚類），輸出
+      #    data/news_score/<台北日期>.json。Guardian 金鑰只進 Secrets
+      #    （GUARDIAN_API_KEY），沒有金鑰照跑、佐證欄位留空。
+      #    失敗不擋世界趨勢（沿用上一份，contracts 週頻會亮燈）。
+      - name: 新聞重要度評分（M22，週六）
+        if: steps.mode.outputs.mode != 'skip'
+        working-directory: code
+        timeout-minutes: 15
+        env:
+          GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
+        run: |
+          DOW=$(TZ=Asia/Taipei date +%u)   # 1=週一 … 6=週六
+          if [ "$DOW" != "6" ]; then echo "今天（台北星期 $DOW）不是週六，news_score 不跑"; exit 0; fi
+          D=$(TZ=Asia/Taipei date +%F)
+          python tools/news_score.py --auto --site-data ../site/data --date "$D" \
+            --out "../site/data/news_score/$D.json" \
+            || echo "::warning::news_score 沒產成（沿用上一份 data/news_score/）"
       - name: 提交
         if: steps.mode.outputs.mode != 'skip'
         working-directory: site
@@ -142,6 +161,7 @@ jobs:
           git add docs/data/world_idx.json data/credit_hist.json 2>/dev/null || true
           git add docs/data/m36_macro.json 2>/dev/null || true
           git add docs/data/night_inst.json 2>/dev/null || true
+          git add data/news_score 2>/dev/null || true   # M22 週六評分輸出
           if git diff --staged --quiet; then
             echo "沒有變動，不提交。"
           else
