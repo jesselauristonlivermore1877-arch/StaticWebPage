@@ -1,0 +1,51 @@
+# 金鑰全源核對（12-12 深夜【新】總指揮；Evans：「用我們目前所有金鑰…重新跑一次看我們抓到的跟站上到底差多少」）
+# tools/key_audit.py：10 家官方 API 獨立查詢 vs 網站逐項比；只記狀態不印金鑰；結果寫 data/probe/key_audit.{json,md}（data/ 不對外）
+name: 金鑰全源核對
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["data/probe/key_audit.trigger"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: key_audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          path: code
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+      - name: 核對
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          BLS_KEY: ${{ secrets.BLS_KEY }}
+          BEA_KEY: ${{ secrets.BEA_KEY }}
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+          EIA_KEY: ${{ secrets.EIA_KEY }}
+          CFTC_APP_TOKEN: ${{ secrets.CFTC_APP_TOKEN }}
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
+        run: python3 code/tools/key_audit.py site site/data/probe
+      - name: 寫回結果
+        working-directory: site
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/probe/key_audit.json data/probe/key_audit.md
+          git diff --cached --quiet || git commit -m "data: 金鑰全源核對結果"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
