@@ -1,0 +1,73 @@
+# threads.yml ─ Threads 關鍵字搜尋（雲端新57，2026-12-12 草稿；Evans 12-12 決定送 Meta 應用審查）
+#   tools/threads_search.py 讀 secret THREADS_ACCESS_TOKEN（長效 60 天，不印出）→ docs/data/threads/search_<關鍵字>.json＋index.json
+#   每筆只存 id、username、text、timestamp、permalink；不發文、不回覆、不私訊。
+#   ⚠ 審查（threads_keyword_search 進階存取）通過前，keyword_search 只回授權帳號自己的貼文（官方文件），結果多半是 0 筆屬正常。
+#   權杖續期：官方 refresh_access_token（grant_type=th_refresh_token，權杖滿 24 小時、未過期即可續 60 天）。
+#     自動續期後要「寫回 secret」需要可寫 Actions secrets 的 PAT（目前 repo 沒有），所以這支只在到期前 10 天印 ::warning::，
+#     由 Evans 重新走 threads-callback.html 換權杖、覆蓋 secret，並更新 repo 變數 THREADS_TOKEN_ISSUED（換發日 YYYY-MM-DD，非機密）。
+name: Threads 關鍵字搜尋
+
+on:
+  workflow_dispatch:
+    inputs:
+      kw:
+        description: "關鍵字（逗號分隔；空白＝程式預設清單）"
+        required: false
+        default: ""
+      type:
+        description: "TOP（熱門）或 RECENT（最新）"
+        required: false
+        default: "TOP"
+  schedule:
+    - cron: "17 1 * * *"       # 每天台北 09:17（一天 1 次；8 個關鍵字遠低於 24 小時 2,200 次上限）
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: code
+          sparse-checkout: |
+            tools/threads_search.py
+            tools/threads_exclude.txt
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - name: 權杖到期提醒（到期前 10 天 ::warning::；只提醒、不寫回 secret）
+        env:
+          THREADS_TOKEN_ISSUED: ${{ vars.THREADS_TOKEN_ISSUED }}
+        run: python code/tools/threads_search.py --check-expiry
+      - name: 關鍵字搜尋
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          PYTHONUNBUFFERED: "1"
+          KW: ${{ inputs.kw || '' }}          # 走環境變數，不直接拼進指令（避免輸入夾帶引號）
+          STYPE: ${{ inputs.type || 'TOP' }}
+        run: python code/tools/threads_search.py site --kw "$KW" --type "$STYPE"
+      - name: 提交
+        working-directory: site
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/threads 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "沒有變動，不提交。"
+          else
+            git commit -m "data: Threads 關鍵字搜尋 $(TZ=Asia/Taipei date +%F)"
+            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
+          fi

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threads keyword search</title>
+<meta name="description" content="GEA 財經資訊站：Threads 公開貼文關鍵字搜尋（預覽／Meta App Review 示範頁）">
+<style>
+:root{--bg:#fbfaf6;--fg:#1f1d1a;--mut:#6b665c;--line:#e3dfd3;--acc:#8a5a00;--card:#fff;--chip:#f3efe3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16150f;--fg:#ece8dc;--mut:#a39d8e;--line:#34312a;--acc:#e0b25a;--card:#1f1d17;--chip:#2a281f}}
+:root[data-theme="dark"]{--bg:#16150f;--fg:#ece8dc;--mut:#a39d8e;--line:#34312a;--acc:#e0b25a;--card:#1f1d17;--chip:#2a281f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.4rem;margin:0}.zh{color:var(--mut);font-size:.9em}
+.m{color:var(--mut);font-size:.88rem}
+form{display:flex;gap:8px;margin:16px 0 8px;flex-wrap:wrap}
+input{flex:1 1 220px;min-width:0;padding:10px 12px;font-size:1rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+button{padding:10px 18px;font-size:1rem;border:0;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chips button{background:var(--chip);color:var(--fg);padding:4px 10px;font-size:.88rem;border:1px solid var(--line)}
+.sum{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 14px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.sum b{font-size:1.3rem;display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.card .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem;color:var(--mut)}
+.card .h b{color:var(--fg)}
+.card p{margin:6px 0 8px;white-space:pre-wrap;word-break:break-word}
+.card a{color:var(--acc);font-size:.9rem}
+.empty{color:var(--mut);padding:18px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+footer{margin-top:28px;font-size:.85rem;color:var(--mut)}footer a{color:var(--acc)}
+mark{background:#f6d98a;color:#1f1d1a;padding:0 2px;border-radius:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Threads keyword search <span class="zh">Threads 關鍵字搜尋</span></h1>
+<p class="m">GEA Financial Info Site — public Threads posts about Taiwan stocks, industries and macro events. Read-only: this app never posts, replies or messages.<br>
+<span class="zh">GEA 財經資訊站「意見領袖／財經話題趨勢」：搜尋公開貼文、統計討論熱度，連回原貼文。只讀，不發文、不回覆、不私訊。</span></p>
+
+<form id="f">
+  <input id="q" placeholder="Keyword, e.g. 台積電 / 降息 / AI伺服器" autocomplete="off" aria-label="keyword">
+  <button type="submit">Search 搜尋</button>
+</form>
+<div class="chips" id="chips"></div>
+<div id="out"><div class="empty">Loading… 讀取中</div></div>
+
+<footer>Data: Threads API <code>keyword_search</code> (permission <code>threads_keyword_search</code>), refreshed daily by GitHub Actions; fields stored: id, username, text, timestamp, permalink.<br>
+<a href="../../privacy.html">Privacy Policy 隱私權政策</a> · <a href="../../terms.html">Terms 服務條款</a> · <a href="../../data-deletion.html">Data Deletion 資料刪除</a><br>
+量化篩選結果，非投資建議。</footer>
+</main>
+<script>
+// 雲端新57（12-12）：Threads 關鍵字搜尋預覽。資料＝threads.yml（tools/threads_search.py）產出的 docs/data/threads/*.json，正式版同一份檔。
+const BASE = "../../data/threads/";
+const $ = id => document.getElementById(id);
+let IDX = {keywords: {}};
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const hl = (s, k) => k ? esc(s).split(esc(k)).join("<mark>" + esc(k) + "</mark>") : esc(s);
+const fmt = t => { const d = new Date(t); return isNaN(d) ? (t || "") : d.toLocaleString("zh-TW", {timeZone: "Asia/Taipei", hour12: false}); };
+const safeUrl = u => /^https:\/\/(www\.)?threads\.(net|com)\//.test(u || "") ? u : "";
+
+async function load() {
+  try {
+    const r = await fetch(BASE + "index.json", {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    IDX = await r.json();
+  } catch (e) {
+    $("out").innerHTML = '<div class="empty">No data yet — run the “Threads 關鍵字搜尋” workflow first.<br>尚無資料：請先手動觸發 workflow。</div>';
+    return;
+  }
+  const ks = Object.keys(IDX.keywords || {});
+  $("chips").innerHTML = ks.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)} (${IDX.keywords[k].count})</button>`).join("");
+  $("chips").onclick = e => { const k = e.target.dataset && e.target.dataset.k; if (k) { $("q").value = k; show(k); } };
+  const h = decodeURIComponent(location.hash.slice(1));
+  const first = h || ks[0];
+  if (first) { $("q").value = first; show(first); } else $("out").innerHTML = '<div class="empty">No keywords yet. 尚無關鍵字。</div>';
+}
+
+async function show(k) {
+  k = k.trim(); if (!k) return;
+  history.replaceState(null, "", "#" + encodeURIComponent(k));
+  const meta = (IDX.keywords || {})[k];
+  if (!meta) {
+    $("out").innerHTML = `<div class="empty">“${esc(k)}” has not been searched yet. Add it to the workflow input and run again.<br>此關鍵字尚未搜尋：在 workflow 輸入此關鍵字後再跑一次。</div>`;
+    return;
+  }
+  $("out").innerHTML = '<div class="empty">Loading… 讀取中</div>';
+  let d;
+  try { d = await (await fetch(BASE + encodeURIComponent(meta.file), {cache: "no-store"})).json(); }
+  catch (e) { $("out").innerHTML = '<div class="empty">Failed to load. 讀取失敗。</div>'; return; }
+  const posts = (d.posts || []).slice().sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)));
+  const authors = new Set(posts.map(p => p.username)).size;
+  const day = Date.now() - 864e5;
+  const recent = posts.filter(p => Date.parse(p.timestamp) >= day).length;
+  let html = `<div class="sum"><div><b>${posts.length}</b>posts 則貼文</div><div><b>${authors}</b>authors 作者</div><div><b>${recent}</b>last 24h 近 24 小時</div><div><b style="font-size:1rem">${esc(fmt(d.asof))}</b>updated 更新</div></div>`;
+  if (!posts.length) html += '<div class="empty">No public posts found for this keyword. 沒有找到公開貼文。</div>';
+  for (const p of posts) {
+    const u = safeUrl(p.permalink);
+    html += `<div class="card"><div class="h"><b>@${esc(p.username)}</b><span>${esc(fmt(p.timestamp))}</span></div>
+<p>${hl(p.text, k)}</p>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">View on Threads 看原貼文 ↗</a>` : ""}</div>`;
+  }
+  $("out").innerHTML = html;
+}
+
+$("f").onsubmit = e => { e.preventDefault(); show($("q").value); };
+load();
+</script>
+</body>
+</html>
