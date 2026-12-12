@@ -1,0 +1,1363 @@
+{
+ "built": "2026-12-12 20:11",
+ "kind": "weekly_ctx",
+ "week": {
+  "mon": "2026-12-07",
+  "fri": "2026-12-11",
+  "prev_fri": "2026-12-04",
+  "cut_tw": "2026-12-12",
+  "label": "12/07～12/11"
+ },
+ "headline": "本週 12/07～12/11 三條主線：① 聯準會利率決議：升息 1/4 個百分點，聯邦基金利率目標區間 4～4-1/4%（票數 12-0）（官方證實）；② 美國 11 月 CPI 年增 +3.7%、月增 −0.1%；核心 CPI 年增 +2.9%、月增 +0.2%（官方證實）；③ Broadcom Inc.（AVGO）財報（盤後（依 SEC 受理時間），會計季度 Oct/2026）（官方證實）。",
+ "headline2": "週漲跌：台指期 -10.16%、費城半導體 -2.08%、輝達 -8.13%、比特幣 +3.47%（上週五收盤 → 本週五收盤）。",
+ "kpi": [
+  {
+   "key": "TX",
+   "name": "台指期",
+   "from": "2026-12-04",
+   "to": "2026-12-11",
+   "v0": 40690.0,
+   "v": 36554.0,
+   "pct": -10.16,
+   "unit": "",
+   "src": "期交所日行情（近月一般時段）",
+   "ref_src": "本站盤中台指期最後一分鐘（13:30，收盤前 15 分鐘，容許 1%）",
+   "note": ""
+  },
+  {
+   "key": "TWII",
+   "name": "加權指數",
+   "from": "2026-12-04",
+   "to": "2026-12-11",
+   "v0": 40963.46,
+   "v": 36814.39,
+   "pct": -10.13,
+   "unit": "",
+   "src": "Yahoo Finance ^TWII 日線（world_idx）",
+   "ref_src": "證交所大盤收盤（market_series）",
+   "note": ""
+  },
+  {
+   "key": "2330",
+   "name": "台積電",
+   "from": "2026-12-04",
+   "to": "2026-12-11",
+   "v0": 2260.0,
+   "v": 2010.0,
+   "pct": -11.06,
+   "unit": "",
+   "src": "本站個股K棒（stock_bars）",
+   "ref_src": "證交所日K庫（daily.npz）",
+   "note": ""
+  },
+  {
+   "key": "SOX",
+   "name": "費城半導體",
+   "from": "2026-12-04",
+   "to": "2026-12-11",
+   "v0": 9362.48,
+   "v": 9167.84,
+   "pct": -2.08,
+   "unit": "",
+   "src": "Yahoo Finance ^SOX 日線（world_idx）",
+   "ref_src": "Nasdaq 官網歷史行情",
+   "note": ""
+  },
+  {
+   "key": "NQ",
+   "name": "那斯達克 100 期貨",
+   "from": "2026-12-04",
+   "to": "2026-12-11",
+   "v0": 26938.0,
+   "v": 26322.0,
+   "pct": -2.28,
+   "unit": "",
+   "src": "Yahoo Finance NQ=F 日線（world_idx）",
+   "ref_src": "根因追蹤每日檔的 NQ 收盤／事件鏈 1 分K 美股正規時段最後價（另一次抓取）",
+   "note": ""
+  },
+  {
+   "key": "NVDA",
+   "name": "輝達",
+   "from": "2026-12-04",
+   "to": "2026-12-11",
+   "v0": 138.81,
+   "v": 127.53,
+   "pct": -8.13,
+   "unit": "美元",
+   "src": "Yahoo Finance NVDA 日線（world_idx）",
+   "ref_src": "Nasdaq 官網歷史行情",
+   "note": ""
+  },
+  {
+   "key": "TSM",
+   "name": "台積電 ADR",
+   "from": "2026-12-04",
+   "to": "2026-12-11",
+   "v0": 358.41,
+   "v": 330.97,
+   "pct": -7.66,
+   "unit": "美元",
+   "src": "Yahoo Finance TSM 日線（world_idx）",
+   "ref_src": "Nasdaq 官網歷史行情",
+   "note": ""
+  },
+  {
+   "key": "BTC",
+   "name": "比特幣",
+   "from": "2026-12-04",
+   "to": "2026-12-11",
+   "v0": 45358.0,
+   "v": 46930.0,
+   "pct": 3.47,
+   "unit": "美元",
+   "src": "Yahoo Finance BTC-USD 日線（UTC 日收盤）",
+   "ref_src": "Coinbase 交易所日K",
+   "note": "",
+   "low_note": "",
+   "low_since": "2026-12-10"
+  }
+ ],
+ "lines": [
+  {
+   "id": "fomc_2026-12-09",
+   "kind": "央行決議",
+   "name": "聯準會利率決議：升息 1/4 個百分點，聯邦基金利率目標區間 4～4-1/4%（票數 12-0）",
+   "title": "Federal Reserve Board - Federal Reserve issues FOMC statement",
+   "short": "聯準會利率決議",
+   "grade": "官方證實",
+   "status": "官方公布",
+   "official": true,
+   "n_nodes": 1,
+   "days": [
+    "2026-12-10"
+   ],
+   "nodes": [
+    {
+     "t": "2026-12-10 03:00",
+     "grade": "官方證實",
+     "label": "Federal Reserve Board - Federal Reserve issues FOMC statement（原文：by 1/4 percentage point to 4 to 4-1/4 percent）",
+     "kind": "官方公告",
+     "src": "聯準會官網（federalreserve.gov）",
+     "u": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "more": 0,
+     "cap": "聲明時間依聯準會慣例美東 14:00"
+    }
+   ],
+   "when": "美東 12/09 14:00（台北 12/10 03:00）",
+   "price": [],
+   "official_note": "官方證實（聯準會官網聲明，程式打開核對）",
+   "src_note": "聯準會官網聲明頁 monetary20261209a.htm",
+   "imp": {
+    "cat": "央行利率決議",
+    "W": 1.0,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 100.0,
+    "z": 0.24,
+    "mult": 1.0,
+    "total": 100.0,
+    "stars": "★★★",
+    "z_note": "NQ 12/09 日漲跌 +0.64%（world_idx 日線與 1 分K 核對過）÷ 近 19 日日漲跌標準差"
+   },
+   "rank": 1
+  },
+  {
+   "id": "mr_cpi_2026-11",
+   "kind": "重大數據",
+   "name": "美國 11 月 CPI 年增 +3.7%、月增 −0.1%；核心 CPI 年增 +2.9%、月增 +0.2%",
+   "title": "美國 11 月 消費者物價指數（CPI）",
+   "short": "美國 11 月 消費者物價指數（CPI）",
+   "grade": "官方證實",
+   "status": "官方公布",
+   "official": true,
+   "n_nodes": 1,
+   "days": [
+    "2026-12-10"
+   ],
+   "nodes": [
+    {
+     "t": "2026-12-10 21:30",
+     "grade": "官方證實",
+     "label": "美國 11 月 消費者物價指數（CPI）：美國 11 月 CPI 年增 +3.7%、月增 −0.1%；核心 CPI 年增 +2.9%、月增 +0.2%。",
+     "kind": "官方數據",
+     "src": "BLS Consumer Price Index",
+     "u": "https://www.bls.gov/news.release/cpi.nr0.htm",
+     "more": 0,
+     "cap": "官方公布時間；本站 12/10 21:33 從 BLS 官方 API v2 擷取"
+    }
+   ],
+   "kpi": [
+    {
+     "k": "CPI 年增",
+     "s": "+3.7",
+     "u": "%",
+     "note": "前值 —%",
+     "c": ""
+    },
+    {
+     "k": "CPI 月增",
+     "s": "−0.1",
+     "u": "%",
+     "note": "前值 +0.4%",
+     "c": "dn"
+    },
+    {
+     "k": "核心 CPI 年增",
+     "s": "+2.9",
+     "u": "%",
+     "note": "前值 —%",
+     "c": ""
+    },
+    {
+     "k": "核心 CPI 月增",
+     "s": "+0.2",
+     "u": "%",
+     "note": "前值 +0.3%",
+     "c": "up"
+    }
+   ],
+   "price": [
+    {
+     "day": "2026-12-10",
+     "text": "公布當天美股收盤：NQ 12/10 -3.23%、費半 12/10 -4.69%（同一天還有其他事件，不單獨歸因）"
+    }
+   ],
+   "text": [
+    "美國 11 月 CPI 年增 +3.7%、月增 −0.1%；核心 CPI 年增 +2.9%、月增 +0.2%。",
+    "前值：CPI 年增 無法計算（去年同月官方無資料）、月增 +0.4%；核心 CPI 年增 無法計算（去年同月官方無資料）、月增 +0.3%。",
+    "前值修正（CPI 月增，季調）：10 月 +0.4% → +0.4%。"
+   ],
+   "report_go": "report/cpi/2026-11",
+   "when": "美東 12/10 08:30（台北 12/10 21:30）",
+   "official_note": "官方數據（BLS 官方 API v2，7 項數字與官方 API 逐項核對）",
+   "src_note": "重大數據自產報告（E93，BLS 官方 API v2）",
+   "imp": {
+    "cat": "美國CPI",
+    "W": 0.9,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 90.0,
+    "z": 1.27,
+    "mult": 1.0,
+    "total": 90.0,
+    "stars": "★★★",
+    "z_note": "NQ 12/10 日漲跌 -3.23%（world_idx 日線與 1 分K 核對過）÷ 近 19 日日漲跌標準差"
+   },
+   "rank": 2
+  },
+  {
+   "id": "earn_AVGO_2026-12-09",
+   "kind": "權值股財報",
+   "name": "Broadcom Inc.（AVGO）財報（盤後（依 SEC 受理時間），會計季度 Oct/2026）",
+   "title": "Broadcom Inc.",
+   "short": "AVGO 財報",
+   "grade": "官方證實",
+   "status": "官方申報",
+   "official": true,
+   "n_nodes": 1,
+   "days": [
+    "2026-12-10"
+   ],
+   "subject": [
+    "AVGO"
+   ],
+   "nodes": [
+    {
+     "t": "2026-12-10 05:17",
+     "grade": "官方證實",
+     "label": "AVGO 8-K（Item 2.02 財報）",
+     "kind": "官方申報",
+     "src": "SEC EDGAR",
+     "u": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-20261209.htm",
+     "more": 0,
+     "cap": "SEC 受理時間"
+    }
+   ],
+   "when": "美東 12/09 盤後（依 SEC 受理時間）（台北 12/10 05:17）",
+   "price": [],
+   "official_note": "官方證實（SEC 8-K Item 2.02，程式打開核對）",
+   "src_note": "Nasdaq 財報行事曆 → SEC EDGAR 8-K 核對",
+   "imp": {
+    "cat": "權值股財報",
+    "W": 0.7,
+    "S": 1.0,
+    "cap_bn": 1674.6,
+    "pre": 70.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 70.0,
+    "stars": "★★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1",
+    "cap_note": "SEC dei 股數 4,773,629,865（2026-09-10 申報）× Yahoo 收盤 350.80"
+   },
+   "rank": 3
+  },
+  {
+   "id": "t20261124_輝達董事會",
+   "kind": "跨日事件鏈",
+   "name": "輝達／黃仁勳：輝達向 SEC 申報季報 10-Q",
+   "short": "輝達／黃仁勳 事件鏈",
+   "subject": [
+    "輝達",
+    "Jensen Huang",
+    "Nvidia"
+   ],
+   "grade": "官方證實",
+   "status": "確認",
+   "official": true,
+   "n_nodes": 29,
+   "days": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11"
+   ],
+   "start": {
+    "t": "2026-11-27 04:30",
+    "label": " [ AI 쇼크 흔들린 亞증시 ] ②젠슨 황 복귀시킨 미국 · 공매도 막은 대만 … 각국  증시 소방수  성적표는",
+    "grade": "名單外媒體",
+    "src": "",
+    "u": ""
+   },
+   "nodes": [
+    {
+     "t": "2026-12-07 07:41",
+     "grade": "官方證實",
+     "label": "Ambassador Waltz, Attorney General Blanche Take President Trump’s Winning Record to the Sunday Shows",
+     "kind": "表態",
+     "src": "白宮 News",
+     "u": "https://www.whitehouse.gov/releases/2026/12/ambassador-waltz-attorney-general-blanche-take-president-trumps-winning-record-to-the-sunday-shows/",
+     "more": 0
+    },
+    {
+     "t": "2026-12-10",
+     "grade": "官方證實",
+     "label": "輝達補交10-Q財報化解下市與內控疑慮",
+     "kind": "官方公告",
+     "src": "SEC EDGAR",
+     "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+     "more": 0
+    },
+    {
+     "t": "2026-12-10 05:39",
+     "grade": "官方證實",
+     "label": "輝達向 SEC 申報重大事件報告 8-K：董事或高階主管異動",
+     "kind": "官方",
+     "src": "SEC EDGAR",
+     "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+     "more": 0
+    },
+    {
+     "t": "2026-12-10 05:41",
+     "grade": "官方證實",
+     "label": "輝達向 SEC 申報季報 10-Q",
+     "kind": "官方",
+     "src": "SEC EDGAR",
+     "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+     "more": 0
+    },
+    {
+     "t": "2026-12-10 20:26",
+     "grade": "權威媒體轉述",
+     "label": "輝達恐遭重罰！坦承部分台灣晶片出貨可能違規 經部回應曝光",
+     "kind": "事件",
+     "src": "Yahoo股市",
+     "u": "https://news.google.com/rss/articles/CBMilgNBVV95cUxQenhDcHhFdC14dkEwSXRVYTRaQmFETjM5cUtDa004YXBMb1JEOWlFZmFFV2hodFVTUGJ6S2kwX3c5MmRwXzFPMVVFU3h1VlJ0WGpUU3RnXy1vX2hlaUFKQllPVnp5ZHhNWFF2Wm9XeGg0UEtRS1JzaWtFQXRQZWk1andTSEhObkxNNkhIb09FemdsaWsyX2F3MzFKeVZqTGpBRXUwRW5heWY0VFJPU1Uza2dBU3dELXV5V3ZnRGExRldUb2xyNlhXbjJXWlBwTlFidWJCLTBDN2NtUWFsWHQtWGYyZnFtTGZnUDVqdHlJSm5OSGlacGVhcG02WEo2OHhpTEh2N2pvYWltUFFQclZGYzFXQkR3cUc3SG95S2NGelM2ZUJBRmh5dHZhY3I4amFZQ3ZONGNXeldOR295V001SWtxeUVteFNFRUVvV2NyTnRLRTFTTElXWEE4RTFTck1xcXEwZ1ZNY3ZOSGVVZ1JETlpxc1BHdUZRNmVyTm1rdnBVSjV3TXh1MlNBeDdNeVhtTzE4Rl9n?oc=5",
+     "more": 0
+    },
+    {
+     "t": "2026-12-11 01:51",
+     "grade": "權威媒體轉述",
+     "label": "What lawmakers may ask Jensen Huang at his classified hearing — starting with his security clearance",
+     "kind": "事件",
+     "src": "Yahoo Finance",
+     "u": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQQnRrYlhnY24zUXhyeElKLTZTZmNPSm5JSjFUcGdCZGs2d0N6cWZwdDQ5bHU1SDBYOFRIR3c3S3MxSVdicTFjZ1A1MWo4T1k1cHpRWnF3RU8xd20zN1hyalJsT2lHTV85LWVLOV84Q0swcWt5dU9IdlR0dGstYVFnc3VUSl9RRFhkNndOdi1KdHBvWEVTSUh2dTFXdUdZV290ZEd0YzhFSV9VYjh3ZWpXZURrZDU0aFZWZ3V2OFc1T3BHUXJwWHJZTmJsckpqYzNGdHZvd19NcjVUTmtsNEk2WkFBdW1YUDNYYzJIMU9oZWt5VjR3aUJid2x6TlVtN2px?oc=5",
+     "more": 0
+    },
+    {
+     "t": "2026-12-11 03:35",
+     "grade": "權威媒體",
+     "label": "輝達防走私新招！黃仁勳最新書面證詞：部分海外 AI 系統不再賣斷",
+     "kind": "表態",
+     "src": "Yahoo股市",
+     "u": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E9%98%B2%E8%B5%B0%E7%A7%81%E6%96%B0%E6%8B%9B-%E9%BB%83%E4%BB%81%E5%8B%B3%E6%9C%80%E6%96%B0%E6%9B%B8%E9%9D%A2%E8%AD%89%E8%A9%9E-%E9%83%A8%E5%88%86%E6%B5%B7%E5%A4%96-ai-%E7%B3%BB%E7%B5%B1%E4%B8%8D%E5%86%8D%E8%B3%A3%E6%96%B7-193514774.html",
+     "more": 0
+    },
+    {
+     "t": "2026-12-11 15:53",
+     "grade": "權威媒體轉述",
+     "label": "因黃仁勳風暴燒身！答不好恐失業 盧特尼克遭爆聽證前竟急找「他們」",
+     "kind": "事件",
+     "src": "三立新聞",
+     "u": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9xbllqdUdBM0RyVXVuWS1QVmhwN0xkeE5Nc2E5V0hjd21vNUZteE5CRXIyczRJZ1JqVVRzN21ZNFJGdDZXYzBnTtIBTEFVX3lxTE1DanI4N0F0SEtua2tfWmFtUWJjdnZ4SkxRbkY0SG1nZzBZaEYxa0dmYU5mbjVQN3I1ak5iSVZIR2Vtb0pibG5UNHZOcFU?oc=5",
+     "more": 0
+    }
+   ],
+   "n_jumps": 9,
+   "daily": {
+    "sym": "NVDA",
+    "rows": [
+     {
+      "date": "2026-12-08",
+      "pct": -0.85
+     },
+     {
+      "date": "2026-12-09",
+      "pct": 2.5
+     },
+     {
+      "date": "2026-12-10",
+      "pct": -5.6
+     },
+     {
+      "date": "2026-12-11",
+      "pct": 1.52
+     }
+    ]
+   },
+   "stat": {
+    "官方證實": 15,
+    "權威媒體": 30,
+    "權威媒體轉述": 8,
+    "名單外媒體": 6,
+    "傳聞": 1
+   },
+   "official_note": "官方證實（4 個官方節點）",
+   "src_note": "跨日事件鏈（tools/rc_chain.py；節點已由程式打開出處核對）",
+   "rc_days": [
+    "2026-12-09",
+    "2026-12-11"
+   ],
+   "imp": {
+    "cat": "延後季報補交",
+    "W": 0.5,
+    "S": 1.0,
+    "cap_bn": 3060.7,
+    "pre": 50.0,
+    "z": 0.62,
+    "mult": 1.0,
+    "total": 50.0,
+    "stars": "★★",
+    "z_note": "NVDA 12/10 日漲跌 -5.46%（world_idx 日線與 1 分K 核對過）÷ 近 19 日日漲跌標準差",
+    "cap_note": "SEC dei 股數 24,000,000,000（2026-12-09 申報）× Yahoo 收盤 127.53"
+   },
+   "rank": 4
+  },
+  {
+   "id": "earn_COST_2026-12-10",
+   "kind": "權值股財報",
+   "name": "Costco Wholesale Corporation（COST）財報（盤後（依 SEC 受理時間），會計季度 Nov/2026）",
+   "title": "Costco Wholesale Corporation",
+   "short": "COST 財報",
+   "grade": "官方證實",
+   "status": "官方申報",
+   "official": true,
+   "n_nodes": 1,
+   "days": [
+    "2026-12-11"
+   ],
+   "subject": [
+    "COST"
+   ],
+   "nodes": [
+    {
+     "t": "2026-12-11 05:20",
+     "grade": "官方證實",
+     "label": "COST 8-K（Item 2.02 財報）",
+     "kind": "官方申報",
+     "src": "SEC EDGAR",
+     "u": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/cost-20261210.htm",
+     "more": 0,
+     "cap": "SEC 受理時間"
+    }
+   ],
+   "when": "美東 12/10 盤後（依 SEC 受理時間）（台北 12/11 05:20）",
+   "price": [],
+   "official_note": "官方證實（SEC 8-K Item 2.02，程式打開核對）",
+   "src_note": "Nasdaq 財報行事曆 → SEC EDGAR 8-K 核對",
+   "imp": {
+    "cat": "權值股財報",
+    "W": 0.7,
+    "S": 0.682,
+    "cap_bn": 464.8,
+    "pre": 47.7,
+    "z": null,
+    "mult": 1.0,
+    "total": 47.7,
+    "stars": "★★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1",
+    "cap_note": "SEC dei 股數 443,129,349（2026-10-07 申報）× Yahoo 收盤 1048.88"
+   },
+   "rank": 5
+  }
+ ],
+ "next": [
+  {
+   "d": "2026-12-14",
+   "when": "美東 12/14 盤後",
+   "what": "Oracle Corporation（ORCL）財報（會計季度 Nov/2026；Nasdaq 市值約 2926 億美元）",
+   "src": "Nasdaq 財報行事曆（公司公告日期，實際以 SEC 8-K 為準）",
+   "u": "https://www.nasdaq.com/market-activity/earnings",
+   "kind": "美股財報",
+   "wk": "下週",
+   "tier": 2,
+   "imp": {
+    "cat": "權值股財報",
+    "W": 0.7,
+    "S": 0.541,
+    "cap_bn": 292.6,
+    "pre": 37.9,
+    "z": null,
+    "mult": 1.0,
+    "total": 37.9,
+    "stars": "★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  },
+  {
+   "d": "2026-12-14",
+   "when": "12/14",
+   "what": "台股法說會 1 家",
+   "src": "公開資訊觀測站法說會",
+   "u": "",
+   "kind": "台股",
+   "wk": "下週",
+   "tier": 2,
+   "imp": {
+    "cat": "法說會",
+    "W": 0.4,
+    "S": 0.022,
+    "cap_bn": 0.5,
+    "pre": 0.9,
+    "z": null,
+    "mult": 1.0,
+    "total": 0.9,
+    "stars": "",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  },
+  {
+   "d": "2026-12-15",
+   "when": "美東 12/15 08:30＝台北 12/15 21:30",
+   "what": "美國 PPI 公布",
+   "src": "BLS／BEA 發布行事曆（releases.json）",
+   "u": "https://www.bls.gov/schedule/news_release/ppi.htm",
+   "kind": "總經數據",
+   "wk": "下週",
+   "tier": 1,
+   "imp": {
+    "cat": "美國PPI",
+    "W": 0.53,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 53.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 53.0,
+    "stars": "★★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  },
+  {
+   "d": "2026-12-15",
+   "when": "12/15",
+   "what": "台股法說會 4 家",
+   "src": "公開資訊觀測站法說會",
+   "u": "",
+   "kind": "台股",
+   "wk": "下週",
+   "tier": 2,
+   "imp": {
+    "cat": "法說會",
+    "W": 0.4,
+    "S": 0.12,
+    "cap_bn": 14.5,
+    "pre": 4.8,
+    "z": null,
+    "mult": 1.0,
+    "total": 4.8,
+    "stars": "",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  },
+  {
+   "d": "2026-12-16",
+   "when": "12/16",
+   "what": "歐洲央行 利率決策",
+   "src": "央行行事曆（central_banks.json：官方日程（貨幣政策會議最後一天））",
+   "u": "",
+   "kind": "央行",
+   "wk": "下週",
+   "tier": 0,
+   "imp": {
+    "cat": "央行利率決議",
+    "W": 1.0,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 100.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 100.0,
+    "stars": "★★★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  },
+  {
+   "d": "2026-12-16",
+   "when": "12/16",
+   "what": "台股法說會 3 家",
+   "src": "公開資訊觀測站法說會",
+   "u": "",
+   "kind": "台股",
+   "wk": "下週",
+   "tier": 2,
+   "imp": {
+    "cat": "法說會",
+    "W": 0.4,
+    "S": 0.075,
+    "cap_bn": 5.6,
+    "pre": 3.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 3.0,
+    "stars": "",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  },
+  {
+   "d": "2026-12-17",
+   "when": "12/17",
+   "what": "台灣央行 利率決策",
+   "src": "央行行事曆（central_banks.json：預估（依慣例每季末月第三個星期四；以央行公告為準））",
+   "u": "",
+   "kind": "央行",
+   "wk": "下週",
+   "tier": 0,
+   "imp": {
+    "cat": "央行利率決議",
+    "W": 1.0,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 100.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 100.0,
+    "stars": "★★★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  },
+  {
+   "d": "2026-12-17",
+   "when": "12/17",
+   "what": "英國央行 利率決策",
+   "src": "央行行事曆（central_banks.json：官方日程）",
+   "u": "",
+   "kind": "央行",
+   "wk": "下週",
+   "tier": 0,
+   "imp": {
+    "cat": "央行利率決議",
+    "W": 1.0,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 100.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 100.0,
+    "stars": "★★★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  },
+  {
+   "d": "2026-12-17",
+   "when": "美東 12/17 盤後",
+   "what": "Micron Technology, Inc.（MU）財報（會計季度 Nov/2026；Nasdaq 市值約 8040 億美元）",
+   "src": "Nasdaq 財報行事曆（公司公告日期，實際以 SEC 8-K 為準）",
+   "u": "https://www.nasdaq.com/market-activity/earnings",
+   "kind": "美股財報",
+   "wk": "下週",
+   "tier": 1,
+   "imp": {
+    "cat": "權值股財報",
+    "W": 0.7,
+    "S": 0.897,
+    "cap_bn": 804.0,
+    "pre": 62.8,
+    "z": null,
+    "mult": 1.0,
+    "total": 62.8,
+    "stars": "★★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  },
+  {
+   "d": "2026-12-18",
+   "when": "12/18",
+   "what": "日本央行 利率決策",
+   "src": "央行行事曆（central_banks.json：官方日程（決策會議第二天））",
+   "u": "",
+   "kind": "央行",
+   "wk": "下週",
+   "tier": 0,
+   "imp": {
+    "cat": "央行利率決議",
+    "W": 1.0,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 100.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 100.0,
+    "stars": "★★★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  },
+  {
+   "d": "2026-12-23",
+   "when": "美東 12/23 08:30＝台北 12/23 21:30",
+   "what": "美國 個人所得與支出（PCE） 公布",
+   "src": "BLS／BEA 發布行事曆（releases.json）",
+   "u": "https://www.bea.gov/news/schedule",
+   "kind": "總經數據",
+   "wk": "再下週",
+   "tier": 1,
+   "imp": {
+    "cat": "美國PCE",
+    "W": 0.5,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 50.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 50.0,
+    "stars": "★★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "src": "聯準會官網（federalreserve.gov）",
+   "u": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "t": "Federal Reserve Board - Federal Reserve issues FOMC statement（原文：by 1/4 percentage point to 4 to 4-1/4 percent）",
+   "grade": "官方證實",
+   "when": "2026-12-10 03:00"
+  },
+  {
+   "src": "BLS Consumer Price Index",
+   "u": "https://www.bls.gov/news.release/cpi.nr0.htm",
+   "t": "美國 11 月 消費者物價指數（CPI）：美國 11 月 CPI 年增 +3.7%、月增 −0.1%；核心 CPI 年增 +2.9%、月增 +0.2%。",
+   "grade": "官方證實",
+   "when": "2026-12-10 21:30"
+  },
+  {
+   "src": "SEC EDGAR",
+   "u": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-20261209.htm",
+   "t": "AVGO 8-K（Item 2.02 財報）",
+   "grade": "官方證實",
+   "when": "2026-12-10 05:17"
+  },
+  {
+   "src": "白宮 News",
+   "u": "https://www.whitehouse.gov/releases/2026/12/ambassador-waltz-attorney-general-blanche-take-president-trumps-winning-record-to-the-sunday-shows/",
+   "t": "Ambassador Waltz, Attorney General Blanche Take President Trump’s Winning Record to the Sunday Shows",
+   "grade": "官方證實",
+   "when": "2026-12-07 07:41"
+  },
+  {
+   "src": "SEC EDGAR",
+   "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+   "t": "輝達補交10-Q財報化解下市與內控疑慮",
+   "grade": "官方證實",
+   "when": "2026-12-10"
+  },
+  {
+   "src": "SEC EDGAR",
+   "u": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+   "t": "輝達向 SEC 申報重大事件報告 8-K：董事或高階主管異動",
+   "grade": "官方證實",
+   "when": "2026-12-10 05:39"
+  },
+  {
+   "src": "Yahoo股市",
+   "u": "https://news.google.com/rss/articles/CBMilgNBVV95cUxQenhDcHhFdC14dkEwSXRVYTRaQmFETjM5cUtDa004YXBMb1JEOWlFZmFFV2hodFVTUGJ6S2kwX3c5MmRwXzFPMVVFU3h1VlJ0WGpUU3RnXy1vX2hlaUFKQllPVnp5ZHhNWFF2Wm9XeGg0UEtRS1JzaWtFQXRQZWk1andTSEhObkxNNkhIb09FemdsaWsyX2F3MzFKeVZqTGpBRXUwRW5heWY0VFJPU1Uza2dBU3dELXV5V3ZnRGExRldUb2xyNlhXbjJXWlBwTlFidWJCLTBDN2NtUWFsWHQtWGYyZnFtTGZnUDVqdHlJSm5OSGlacGVhcG02WEo2OHhpTEh2N2pvYWltUFFQclZGYzFXQkR3cUc3SG95S2NGelM2ZUJBRmh5dHZhY3I4amFZQ3ZONGNXeldOR295V001SWtxeUVteFNFRUVvV2NyTnRLRTFTTElXWEE4RTFTck1xcXEwZ1ZNY3ZOSGVVZ1JETlpxc1BHdUZRNmVyTm1rdnBVSjV3TXh1MlNBeDdNeVhtTzE4Rl9n?oc=5",
+   "t": "輝達恐遭重罰！坦承部分台灣晶片出貨可能違規 經部回應曝光",
+   "grade": "權威媒體轉述",
+   "when": "2026-12-10 20:26"
+  },
+  {
+   "src": "Yahoo Finance",
+   "u": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQQnRrYlhnY24zUXhyeElKLTZTZmNPSm5JSjFUcGdCZGs2d0N6cWZwdDQ5bHU1SDBYOFRIR3c3S3MxSVdicTFjZ1A1MWo4T1k1cHpRWnF3RU8xd20zN1hyalJsT2lHTV85LWVLOV84Q0swcWt5dU9IdlR0dGstYVFnc3VUSl9RRFhkNndOdi1KdHBvWEVTSUh2dTFXdUdZV290ZEd0YzhFSV9VYjh3ZWpXZURrZDU0aFZWZ3V2OFc1T3BHUXJwWHJZTmJsckpqYzNGdHZvd19NcjVUTmtsNEk2WkFBdW1YUDNYYzJIMU9oZWt5VjR3aUJid2x6TlVtN2px?oc=5",
+   "t": "What lawmakers may ask Jensen Huang at his classified hearing — starting with his security clearance",
+   "grade": "權威媒體轉述",
+   "when": "2026-12-11 01:51"
+  },
+  {
+   "src": "Yahoo股市",
+   "u": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E9%98%B2%E8%B5%B0%E7%A7%81%E6%96%B0%E6%8B%9B-%E9%BB%83%E4%BB%81%E5%8B%B3%E6%9C%80%E6%96%B0%E6%9B%B8%E9%9D%A2%E8%AD%89%E8%A9%9E-%E9%83%A8%E5%88%86%E6%B5%B7%E5%A4%96-ai-%E7%B3%BB%E7%B5%B1%E4%B8%8D%E5%86%8D%E8%B3%A3%E6%96%B7-193514774.html",
+   "t": "輝達防走私新招！黃仁勳最新書面證詞：部分海外 AI 系統不再賣斷",
+   "grade": "權威媒體",
+   "when": "2026-12-11 03:35"
+  },
+  {
+   "src": "三立新聞",
+   "u": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9xbllqdUdBM0RyVXVuWS1QVmhwN0xkeE5Nc2E5V0hjd21vNUZteE5CRXIyczRJZ1JqVVRzN21ZNFJGdDZXYzBnTtIBTEFVX3lxTE1DanI4N0F0SEtua2tfWmFtUWJjdnZ4SkxRbkY0SG1nZzBZaEYxa0dmYU5mbjVQN3I1ak5iSVZIR2Vtb0pibG5UNHZOcFU?oc=5",
+   "t": "因黃仁勳風暴燒身！答不好恐失業 盧特尼克遭爆聽證前竟急找「他們」",
+   "grade": "權威媒體轉述",
+   "when": "2026-12-11 15:53"
+  },
+  {
+   "src": "SEC EDGAR",
+   "u": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/cost-20261210.htm",
+   "t": "COST 8-K（Item 2.02 財報）",
+   "grade": "官方證實",
+   "when": "2026-12-11 05:20"
+  },
+  {
+   "src": "Nasdaq 財報行事曆（公司公告日期，實際以 SEC 8-K 為準）",
+   "u": "https://www.nasdaq.com/market-activity/earnings",
+   "t": "Oracle Corporation（ORCL）財報（會計季度 Nov/2026；Nasdaq 市值約 2926 億美元）",
+   "grade": "官方",
+   "when": "2026-12-14"
+  },
+  {
+   "src": "BLS／BEA 發布行事曆（releases.json）",
+   "u": "https://www.bls.gov/schedule/news_release/ppi.htm",
+   "t": "美國 PPI 公布",
+   "grade": "官方",
+   "when": "2026-12-15"
+  },
+  {
+   "src": "BLS／BEA 發布行事曆（releases.json）",
+   "u": "https://www.bea.gov/news/schedule",
+   "t": "美國 個人所得與支出（PCE） 公布",
+   "grade": "官方",
+   "when": "2026-12-23"
+  }
+ ],
+ "merges": [
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261124_輝達董事會",
+   "by": [
+    "輝達"
+   ],
+   "day": "2026-12-09",
+   "title": "輝達延遲提交季報並重啟供應鏈審查"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261210_聯準會",
+   "by": [
+    "聯準會"
+   ],
+   "day": "2026-12-09",
+   "title": "聯準會利率決策會議在即"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261210_聯準會",
+   "by": [
+    "聯準會"
+   ],
+   "day": "2026-12-10",
+   "title": "聯準會升息1碼後美股半導體強勢反彈"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261210_聯準會",
+   "by": [
+    "聯準會"
+   ],
+   "day": "2026-12-11",
+   "title": "美國11月CPI數據與聯準會鷹派升息訊號引發緊縮恐慌"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261124_輝達董事會",
+   "by": [
+    "輝達",
+    "10-Q"
+   ],
+   "day": "2026-12-11",
+   "title": "輝達補交10-Q財報化解下市與內控疑慮"
+  }
+ ],
+ "verify": {
+  "n": 51,
+  "ok": 51,
+  "fail": [],
+  "forbid": [],
+  "checks": [
+   {
+    "k": "台指期 2026-12-04 收盤",
+    "v": 40690.0,
+    "ref": 40914.0,
+    "src": "期交所日行情（近月一般時段）",
+    "ref_src": "本站盤中台指期最後一分鐘（13:30，收盤前 15 分鐘，容許 1%）",
+    "tol": "±1.0%",
+    "ok": true
+   },
+   {
+    "k": "台指期 2026-12-11 收盤",
+    "v": 36554.0,
+    "ref": 36513.0,
+    "src": "期交所日行情（近月一般時段）",
+    "ref_src": "本站盤中台指期最後一分鐘（13:30，收盤前 15 分鐘，容許 1%）",
+    "tol": "±1.0%",
+    "ok": true
+   },
+   {
+    "k": "加權指數 2026-12-04 收盤",
+    "v": 40963.46,
+    "ref": 40963.46,
+    "src": "Yahoo Finance ^TWII 日線（world_idx）",
+    "ref_src": "證交所大盤收盤（market_series）",
+    "tol": "±0.05%",
+    "ok": true
+   },
+   {
+    "k": "加權指數 2026-12-11 收盤",
+    "v": 36814.39,
+    "ref": 36814.39,
+    "src": "Yahoo Finance ^TWII 日線（world_idx）",
+    "ref_src": "證交所大盤收盤（market_series）",
+    "tol": "±0.05%",
+    "ok": true
+   },
+   {
+    "k": "台積電 2026-12-04 收盤",
+    "v": 2260.0,
+    "ref": 2260.0,
+    "src": "本站個股K棒（stock_bars）",
+    "ref_src": "證交所日K庫（daily.npz）",
+    "tol": "±0.05%",
+    "ok": true
+   },
+   {
+    "k": "台積電 2026-12-11 收盤",
+    "v": 2010.0,
+    "ref": 2010.0,
+    "src": "本站個股K棒（stock_bars）",
+    "ref_src": "證交所日K庫（daily.npz）",
+    "tol": "±0.05%",
+    "ok": true
+   },
+   {
+    "k": "費城半導體 2026-12-04 收盤",
+    "v": 9362.48,
+    "ref": 9362.48,
+    "src": "Yahoo Finance ^SOX 日線（world_idx）",
+    "ref_src": "Nasdaq 官網歷史行情",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "費城半導體 2026-12-11 收盤",
+    "v": 9167.84,
+    "ref": 9167.84,
+    "src": "Yahoo Finance ^SOX 日線（world_idx）",
+    "ref_src": "Nasdaq 官網歷史行情",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "那斯達克 100 期貨 2026-12-04 收盤",
+    "v": 26937.75,
+    "ref": 26937.75,
+    "src": "Yahoo Finance NQ=F 日線（world_idx）",
+    "ref_src": "根因追蹤每日檔的 NQ 收盤／事件鏈 1 分K 美股正規時段最後價（另一次抓取）",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "那斯達克 100 期貨 2026-12-11 收盤",
+    "v": 26322.5,
+    "ref": 26317.0,
+    "src": "Yahoo Finance NQ=F 日線（world_idx）",
+    "ref_src": "根因追蹤每日檔的 NQ 收盤／事件鏈 1 分K 美股正規時段最後價（另一次抓取）",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "輝達 2026-12-04 收盤",
+    "v": 138.81,
+    "ref": 138.81,
+    "src": "Yahoo Finance NVDA 日線（world_idx）",
+    "ref_src": "Nasdaq 官網歷史行情",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "輝達 2026-12-11 收盤",
+    "v": 127.53,
+    "ref": 127.53,
+    "src": "Yahoo Finance NVDA 日線（world_idx）",
+    "ref_src": "Nasdaq 官網歷史行情",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "台積電 ADR 2026-12-04 收盤",
+    "v": 358.41,
+    "ref": 358.41,
+    "src": "Yahoo Finance TSM 日線（world_idx）",
+    "ref_src": "Nasdaq 官網歷史行情",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "台積電 ADR 2026-12-11 收盤",
+    "v": 330.97,
+    "ref": 330.97,
+    "src": "Yahoo Finance TSM 日線（world_idx）",
+    "ref_src": "Nasdaq 官網歷史行情",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "比特幣 2026-12-04 收盤",
+    "v": 45358.2890625,
+    "ref": 45429.12,
+    "src": "Yahoo Finance BTC-USD 日線（UTC 日收盤）",
+    "ref_src": "Coinbase 交易所日K",
+    "tol": "±0.5%",
+    "ok": true
+   },
+   {
+    "k": "比特幣 2026-12-11 收盤",
+    "v": 46930.4453125,
+    "ref": 46934.52,
+    "src": "Yahoo Finance BTC-USD 日線（UTC 日收盤）",
+    "ref_src": "Coinbase 交易所日K",
+    "tol": "±0.5%",
+    "ok": true
+   },
+   {
+    "k": "NVDA 2026-12-08 日漲跌（事件鏈）",
+    "v": -0.85,
+    "ref": -0.77,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   },
+   {
+    "k": "NVDA 2026-12-09 日漲跌（事件鏈）",
+    "v": 2.5,
+    "ref": 2.28,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   },
+   {
+    "k": "NVDA 2026-12-10 日漲跌（事件鏈）",
+    "v": -5.6,
+    "ref": -5.46,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   },
+   {
+    "k": "NVDA 2026-12-11 日漲跌（事件鏈）",
+    "v": 1.52,
+    "ref": 1.56,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-07 日漲跌（根因 2026-12-07）",
+    "v": -5.07,
+    "ref": -5.07,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-04 日漲跌（根因 2026-12-07）",
+    "v": -6.4,
+    "ref": -6.4,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-04 日漲跌（根因 2026-12-07）",
+    "v": -2.6,
+    "ref": -2.6,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-08 日漲跌（根因 2026-12-08）",
+    "v": 0.23,
+    "ref": 0.23,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-07 日漲跌（根因 2026-12-08）",
+    "v": -3.96,
+    "ref": -3.96,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-07 日漲跌（根因 2026-12-08）",
+    "v": -1.66,
+    "ref": -1.66,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-09 日漲跌（根因 2026-12-09）",
+    "v": -0.88,
+    "ref": -0.88,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-08 日漲跌（根因 2026-12-09）",
+    "v": -0.65,
+    "ref": -0.65,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-08 日漲跌（根因 2026-12-09）",
+    "v": 0.84,
+    "ref": 0.84,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-10 日漲跌（根因 2026-12-10）",
+    "v": 0.64,
+    "ref": 0.64,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-09 日漲跌（根因 2026-12-10）",
+    "v": 3.29,
+    "ref": 3.29,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-09 日漲跌（根因 2026-12-10）",
+    "v": 0.64,
+    "ref": 0.64,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-11 日漲跌（根因 2026-12-11）",
+    "v": -5.31,
+    "ref": -5.31,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-10 日漲跌（根因 2026-12-11）",
+    "v": -4.69,
+    "ref": -4.69,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-10 日漲跌（根因 2026-12-11）",
+    "v": -3.23,
+    "ref": -3.23,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-07 日漲跌（根因 2026-12-07）",
+    "v": -5.07,
+    "ref": -5.07,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-04 日漲跌（根因 2026-12-07）",
+    "v": -6.4,
+    "ref": -6.4,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-04 日漲跌（根因 2026-12-07）",
+    "v": -2.6,
+    "ref": -2.6,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "比特幣 2026-12-03 日漲跌",
+    "v": -10.37,
+    "ref": -10.37,
+    "src": "Yahoo BTC-USD（UTC 日收盤）",
+    "ref_src": "Coinbase 日K",
+    "tol": "±0.5 個百分點",
+    "ok": true
+   },
+   {
+    "k": "比特幣 2026-12-04 日漲跌",
+    "v": -14.03,
+    "ref": -13.88,
+    "src": "Yahoo BTC-USD（UTC 日收盤）",
+    "ref_src": "Coinbase 日K",
+    "tol": "±0.5 個百分點",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-07 日漲跌（根因 2026-12-07）",
+    "v": -5.07,
+    "ref": -5.07,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-04 日漲跌（根因 2026-12-07）",
+    "v": -6.4,
+    "ref": -6.4,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-04 日漲跌（根因 2026-12-07）",
+    "v": -2.6,
+    "ref": -2.6,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-08 日漲跌（根因 2026-12-08）",
+    "v": 0.23,
+    "ref": 0.23,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-07 日漲跌（根因 2026-12-08）",
+    "v": -3.96,
+    "ref": -3.96,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-07 日漲跌（根因 2026-12-08）",
+    "v": -1.66,
+    "ref": -1.66,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-08 日漲跌（根因 2026-12-08）",
+    "v": 0.23,
+    "ref": 0.23,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-07 日漲跌（根因 2026-12-08）",
+    "v": -3.96,
+    "ref": -3.96,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-07 日漲跌（根因 2026-12-08）",
+    "v": -1.66,
+    "ref": -1.66,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-10 日漲跌（數據公布日）",
+    "v": -3.23,
+    "ref": -3.28,
+    "src": "world_idx 日線",
+    "ref_src": "事件鏈 1 分K 正規時段最後價",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-10 日漲跌（數據公布日）",
+    "v": -4.69,
+    "ref": -4.7,
+    "src": "world_idx 日線",
+    "ref_src": "事件鏈 1 分K 正規時段最後價",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   }
+  ]
+ },
+ "rules": [
+  "主線＝跨日事件鏈（rc_chain）＋根因追蹤本週「確認」的根因（關鍵字跨天併）＋重大數據自產報告＋聯準會利率決議（官網聲明）＋美股權值股財報（Nasdaq 財報行事曆、SEC 8-K Item 2.02 核對）；排序：綜合重要度（事前分＝100×類別權重×範圍（總經＝1；公司＝√(市值÷1兆美元)，上限 1）；綜合＝事前分×clip(反應z÷2, 1, 2)；★★★≥80、★★ 40～79、★ 10～39）→ 最高等級 → 節點數 → 跨幾天；前 3 條組本週一句話。非農／PPI／PCE＝0.9×m36 公布後 30 分鐘台指期振幅中位數÷CPI 的（美國非農 0.75、美國PPI 0.53、美國PCE 0.50）。",
+  "分級：官方證實＞權威媒體＞權威媒體轉述（標題有傳、據報導、恐、reportedly 等轉述語氣）＞名單外媒體＞傳聞；跟根因事件鏈同一套。",
+  "每個節點都附出處與時間；出處都由程式實際打開核對過（根因追蹤、事件鏈的核對紀錄）。",
+  "價格＝上週五收盤 → 本週五收盤；每個數字用另一份原始資料重算核對，沒過的不顯示。價格與事件只陳述時間先後，不代表因果。",
+  "正文全部由程式從資料檔組出，不送 Gemini；標題是出處原標題。"
+ ],
+ "foot": "整理公開資訊，非投資建議"
+}
