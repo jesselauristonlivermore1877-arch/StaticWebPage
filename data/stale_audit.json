@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-12 15:22",
+ "asof": "2026-12-12 22:38",
  "first_stale": {
   "docs/data/pcf/00400A|主動 ETF 持股 00400A": "2026-12-12",
   "docs/data/pcf/00984A|主動 ETF 持股 00984A": "2026-12-12",
@@ -11,9 +11,27 @@
   "docs/data/pick_edm.json#aetf_h_00984A|EDM 主動式 ETF 依基金・00984A・安聯台灣高息〔aetf_h_00984A〕": "2026-12-12",
   "docs/data/pick_edm.json#aetf_h_00993A|EDM 主動式 ETF 依基金・00993A・安聯台灣〔aetf_h_00993A〕": "2026-12-12",
   "docs/data/pick_edm.json#cb_px|EDM 可轉債・可轉債〔cb_px〕": "2026-12-12",
-  "docs/data/pick_edm.json#aetf_h_ETF27|EDM 主動式 ETF 依基金・ETF27・復華台灣新星式ETF基金〔aetf_h_ETF27〕": "2026-12-12"
+  "docs/data/pick_edm.json#aetf_h_ETF27|EDM 主動式 ETF 依基金・ETF27・復華台灣新星式ETF基金〔aetf_h_ETF27〕": "2026-12-12",
+  "data/news_score/20*.json|新聞重要度評分（M18，週報／日報必收 Top 10 依據）": "2026-12-12"
  },
  "rows": [
+  {
+   "name": "新聞重要度評分（M18，週報／日報必收 Top 10 依據）",
+   "path": "data/news_score/20*.json",
+   "date": null,
+   "freq": "wk",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": true,
+   "owner": "tools/news_score.py（M18 第二步；排程由總指揮接）",
+   "who": "雲端",
+   "note": "GDELT 15 分鐘原始檔聚類家數＋Guardian（GUARDIAN_API_KEY，只當內部訊號）＋國內熱門榜＋市場反應；NYT 註冊被擋不用（12-12 總指揮）",
+   "why": [
+    "讀不到內容日期（data/news_score/20*.json fname）"
+   ],
+   "cid": "news_score"
+  },
   {
    "name": "法說與報告擷取（簡報／法說清單）",
    "path": "data/guidance.json",
@@ -508,11 +526,11 @@
   {
    "name": "市場脈絡週報（每週脈絡，E101）",
    "path": "docs/data/weekly_ctx/index.json",
-   "date": "2026-12-04",
+   "date": "2026-12-11",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 5,
-   "days": 8,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 weekly_ctx.yml tools/weekly_ctx.py（每週六 08:00 台北）",
    "who": "雲端",
@@ -814,18 +832,18 @@
   {
    "name": "台灣企業負自由現金流（產業研究 › 現金流監測、EDM 台企負現金流）",
    "path": "docs/data/fcf_tw.json",
-   "date": "2026-12-06",
+   "date": "2026-12-12",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 5,
-   "days": 6,
+   "lag_td": 0,
+   "days": 0,
    "stale": false,
    "owner": "雲端 fcf_tw.yml（每週六 02:10）tools/fcf_tw.py",
    "who": "雲端",
    "note": "E105 12-06 雲端舊54；財報季頻、每週重跑核對；mopsov 擋就下週接著抓",
    "why": [],
    "cid": "fcf_tw",
-   "at": "2026-12-06"
+   "at": "2026-12-12"
   },
   {
    "name": "13F 機構持股",
@@ -912,9 +930,9 @@
    "lag_td": 1,
    "days": 2,
    "stale": true,
-   "owner": "W 本機排程 tools/pcf_local.py（國泰官網擋 Actions IP）",
-   "who": "W",
-   "note": "國泰官網擋 Actions IP，改道中（W 本機 pcf_local）",
+   "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
+   "who": "雲端",
+   "note": "國泰官網暫停對外提供，持股停在 12-10",
    "why": [],
    "cid": "pcf"
   },
@@ -2021,7 +2039,7 @@
    "stale": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
-   "note": "國泰官網擋 Actions IP，改道中（W 本機 pcf_local）；EDM 跟著持股停",
+   "note": "國泰官網暫停對外提供，持股停在 12-10；EDM 暫時排除，恢復後自動回來",
    "why": [],
    "blocked": false,
    "edm": true,
@@ -2579,7 +2597,7 @@
    "stale": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
-   "note": "國泰官網擋 Actions IP，改道中（W 本機 pcf_local）；EDM 跟著持股停",
+   "note": "國泰官網暫停對外提供，持股停在 12-10；EDM 暫時排除，恢復後自動回來",
    "why": [],
    "blocked": false,
    "edm": true,
@@ -3481,12 +3499,12 @@
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_event）",
    "who": "雲端",
-   "note": "有事件才出；；今天核對沒過、沒出卡（上次通過 12-10）：FedWatch 2027-01-27 機率加權中點 4.565 跟隱含利率 4.330 差太多；FedWatch 2027-03-17 機率加權中點 4.731 跟隱含利率 4.496 差太多",
+   "note": "有事件才出；",
    "why": [],
-   "blocked": true,
+   "blocked": false,
    "edm": true,
    "cid": "pick_edm",
-   "block_streak": 1
+   "block_streak": null
   },
   {
    "name": "EDM 風險警示・風險警示〔ev_risk〕",
@@ -3527,11 +3545,11 @@
   {
    "name": "EDM 市場主軸・現金流監測〔fcftw〕",
    "path": "docs/data/pick_edm.json#fcftw",
-   "date": "2026-12-06",
+   "date": "2026-12-12",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 5,
-   "days": 6,
+   "lag_td": 0,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -3545,11 +3563,11 @@
   {
    "name": "EDM 市場主軸・現金流監測〔fcftw_chain〕",
    "path": "docs/data/pick_edm.json#fcftw_chain",
-   "date": "2026-12-06",
+   "date": "2026-12-12",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 5,
-   "days": 6,
+   "lag_td": 0,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -3563,11 +3581,11 @@
   {
    "name": "EDM 市場主軸・現金流監測〔fcftw_pos〕",
    "path": "docs/data/pick_edm.json#fcftw_pos",
-   "date": "2026-12-06",
+   "date": "2026-12-12",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 5,
-   "days": 6,
+   "lag_td": 0,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -5810,7 +5828,7 @@
    "cid": "threads_search"
   }
  ],
- "n_stale": 11,
+ "n_stale": 12,
  "tg_day": "2026-12-12",
  "fp": {
   "insider_mp": {
