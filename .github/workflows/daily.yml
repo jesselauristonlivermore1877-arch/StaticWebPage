@@ -651,3 +651,10 @@ jobs:
             1|2|3|4|5|6) dispatch_if_due census.yml 4 ;;
             *) echo "census：今天（台北星期 $DOW）不派" ;;
           esac
+          # weekly_ctx（週六脈絡週報）與 threads（每日關鍵字搜尋）的 cron 從沒被
+          # GitHub 觸發過（12-12 總指揮盤點：排程最後＝從未），比照 cot 由 daily 代派。
+          case "$DOW" in
+            6|0) dispatch_if_due weekly_ctx.yml 30 ;;
+            *) echo "weekly_ctx：今天（台北星期 $DOW）不派" ;;
+          esac
+          dispatch_if_due threads.yml 20
