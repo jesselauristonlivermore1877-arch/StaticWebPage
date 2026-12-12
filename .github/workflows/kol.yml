@@ -24,9 +24,11 @@ on:
         default: "1"
   schedule:
     - cron: "40 0 * * *"       # 每天台北 08:40
+    - cron: "10 10 * * *"      # 🟢 12-13（Evans「股癌今天下午就有最新的PODCAST 怎麼沒即時更新」）：台北 18:10 加一班，趕在 21:20 每日更新前
 
 permissions:
   contents: write
+  actions: write      # 12-13：有新集數時觸發每日更新，EDM 卡當晚就換
 
 concurrency:
   group: kol
@@ -83,6 +85,14 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/gemini_quota data/kol docs/data/kol.json 2>/dev/null || true
+          # 12-13：比對前後集數 id，有新集數就記下來，最後一步觸發每日更新（意見領袖 EDM 卡在每日更新裡重產）
+          NEW=$(python3 -c "
+          import json,subprocess
+          try: old={e['id'] for e in json.loads(subprocess.run(['git','show','HEAD:docs/data/kol.json'],capture_output=True,text=True).stdout)['episodes']}
+          except Exception: old=set()
+          new={e['id'] for e in json.load(open('docs/data/kol.json',encoding='utf-8'))['episodes']}
+          print(len(new-old))" 2>/dev/null || echo 0)
+          echo "新集數：$NEW"; echo "NEW_EP=$NEW" >> "$GITHUB_ENV"
           if git diff --staged --quiet; then
             echo "沒有變動，不提交。"
           else
@@ -103,3 +113,8 @@ jobs:
             git commit -q -m "data: 意見領袖逐字稿 $(TZ=Asia/Taipei date +%F)（私有，Actions 部署金鑰）"
             for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 10; done
           fi
+      - name: 有新集數 → 觸發每日更新（EDM 當晚換新，12-13）
+        if: env.NEW_EP != '' && env.NEW_EP != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily.yml --repo "${{ github.repository }}" --ref main && echo "已觸發每日戰情更新（新集數 $NEW_EP）"
