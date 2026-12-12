@@ -1,8 +1,9 @@
 {
- "asof": "2026-12-12T14:39Z",
+ "asof": "2026-12-12T17:46Z",
  "count": {
   "ok": 29,
-  "err": 2,
+  "gap": 1,
+  "err": 1,
   "diff": 1
  },
  "rows": [
@@ -275,11 +276,14 @@
   },
   {
    "src": "BEA",
-   "item": "（整組）",
+   "item": "實質 GDP 季增年率（T10101 第 1 行）",
    "site": null,
-   "api": null,
-   "status": "err",
-   "note": "This UserId is not active. Please activate it and try again."
+   "api": [
+    "2026Q3",
+    "4.3"
+   ],
+   "status": "gap",
+   "note": "網站 macro_report 只有 CPI、就業，沒有 GDP"
   },
   {
    "src": "Census",
