@@ -1,4 +1,4 @@
-# flash_poll.yml ─ E117 即時快訊每 5 分鐘輪詢（M11，2026-12-11）
+# flash_poll.yml ─ E117 即時快訊輪詢（M11，2026-12-11；M12 自我接力，2026-12-12）
 #   程式：CustomerServiceANDSales research/flash/poll_once.py
 #         ＋ research/flash/fetchers/（10 個連接器）＋ classify.py
 #         （說明：research/flash/classify_README.md 第 13 節；死因調查
@@ -29,9 +29,31 @@
 #   （api_feeds.yml 已在用，供 checkout 私人程式庫）；本 workflow
 #   沒有新增任何 secret、不設 EIA／CONGRESS／YOUTUBE／SEC 相關 secret。
 #   GitHub 排程常延遲（api_feeds.yml 已註明），實際班距可能是 5–10 分鐘。
+#
+#   M12（2026-12-12）：新 workflow 的 schedule 一次都沒觸發（flash_poll
+#   上線 10 小時 0 班、cot／api_feeds 同病；舊的 daily／macro 排程照跑
+#   但延遲數小時）→ 改自我接力，不再靠 schedule：
+#   (f) 每班跑完（成功失敗都接力，if: always()）睡到下一個班距邊界，
+#       用 GITHUB_TOKEN dispatch 下一班（workflow_dispatch 是官方文件
+#       明列的例外：GITHUB_TOKEN 觸發的 workflow_dispatch 一定建 run）。
+#       盤中（台北 08:30–14:00 台股、21:00–05:00 美股）班距 5 分鐘，
+#       離峰 15 分鐘——接力不斷鏈、只是降頻，下一個盤中自動加速，
+#       不需要有人重啟。sleep 佔 runner：公開 repo 標準 runner 免費，
+#       且班數（約 200 班／天）少於原 schedule 的 288 班／天。
+#   (g) 防兩條鏈：dispatch 前查有沒有別的 flash_poll 班次在排隊／執行，
+#       有就不 dispatch（由那一班接力）；查不到（API 失敗）照常 dispatch
+#       ——寧可短暫兩條鏈（concurrency 串行＋本檢查會自動合併成一條），
+#       也不要斷鏈。schedule cron 保留當備援：哪天註冊成功開始觸發，
+#       schedule 班也會接力並被同一檢查收斂，不會重複 commit
+#       （內容沒變不 commit，M11 簽名＋節流）。
+#   (h) 停止開關：手動 dispatch 時 relay=0，這一班跑完不接力。
+#       注意 concurrency 同 group 只留一班 pending：relay=0 的手動班
+#       排隊時會取代已排隊的接力班，接力鏈就此停止——要重啟就手動
+#       dispatch 一次（relay 預設 1）。
 name: E117 快訊輪詢（每 5 分鐘）
 
 on:
+  # M12：schedule 保留當備援（目前不觸發，見檔案頭）；主力是自我接力。
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
@@ -40,9 +62,14 @@ on:
         description: "1＝樣本模式（不連網，用各連接器樣本檔）"
         required: false
         default: "0"
+      relay:
+        description: "1＝跑完接力 dispatch 下一班（預設）；0＝只跑這一班，停止接力鏈"
+        required: false
+        default: "1"
 
 permissions:
   contents: write
+  actions: write   # M12：自我接力 dispatch 下一班（GITHUB_TOKEN 觸發 workflow_dispatch 是官方例外）
 
 concurrency:
   group: flash-poll
@@ -51,7 +78,9 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # M12：接力步要 sleep 到下一個班距邊界（離峰最多 15 分）→ 上限拉到 30 分，
+    # 避免 job timeout 砍在 sleep 中途、接力鏈斷掉。
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -109,3 +138,51 @@ jobs:
             echo "push 失敗，放棄這輪（下一輪再推）"
             exit 0
           fi
+      # M12 自我接力：不管前面成功失敗都要接力（if: always()），失敗不能讓鏈斷掉。
+      # dispatch 連續失敗才讓這一班變紅（寄信通報），因為那代表接力鏈可能已斷。
+      - name: 接力下一輪（M12）
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELAY: ${{ inputs.relay }}
+        run: |
+          set -u
+          if [ "${RELAY:-}" = "0" ]; then
+            echo "relay=0：這一班不接力（手動停止開關）。要重啟接力鏈，手動 dispatch 一次即可。"
+            exit 0
+          fi
+          # 台北時間決定班距：盤中 5 分鐘、離峰 15 分鐘（只降頻、不停鏈）
+          read -r HH MM SS <<< "$(TZ=Asia/Taipei date '+%H %M %S')"
+          HH=$((10#$HH)); MM=$((10#$MM)); SS=$((10#$SS))
+          mins=$((HH * 60 + MM))
+          # 盤中＝台北 08:30–14:00（台股 09:00–13:30 前後各留 30 分）
+          #      ＋台北 21:00–05:00（美股夏令 21:30–04:00／冬令 22:30–05:00 取聯集）
+          if { [ "$mins" -ge 510 ] && [ "$mins" -lt 840 ]; } || [ "$mins" -ge 1260 ] || [ "$mins" -lt 300 ]; then
+            interval=300; tier="盤中"
+          else
+            interval=900; tier="離峰"
+          fi
+          # 睡到下一個班距邊界（以台北午夜為基準；300／900 都整除一天）
+          now_s=$((mins * 60 + SS))
+          wait=$((interval - now_s % interval))
+          [ "$wait" -le 5 ] && wait=0   # 邊界前 5 秒內就直接接力，不睡滿一整班距
+          echo "台北 $(printf '%02d:%02d:%02d' "$HH" "$MM" "$SS")（$tier，班距 $((interval / 60)) 分）→ 睡 $wait 秒再接力"
+          [ "$wait" -gt 0 ] && sleep "$wait"
+          # 防兩條接力鏈：已有別的 flash_poll 班次在排隊／執行，就由那一班接力
+          others=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/flash_poll.yml/runs?per_page=10" \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .status != \"completed\")] | length" 2>/dev/null || echo "")
+          if [ -n "$others" ] && [ "$others" -gt 0 ]; then
+            echo "已有 $others 個 flash_poll 班次在排隊／執行，這一班不接力（避免兩條鏈並行）"
+            exit 0
+          fi
+          [ -z "$others" ] && echo "查不到既有班次（API 失敗）→ 照常 dispatch：寧可短暫兩條鏈（concurrency＋本檢查會自動合併）也不要斷鏈"
+          for i in 1 2 3; do
+            if gh workflow run flash_poll.yml --repo "$GITHUB_REPOSITORY" --ref main -f relay=1 -f sample=0; then
+              echo "已 dispatch 下一輪（第 $i 次嘗試）"
+              exit 0
+            fi
+            echo "dispatch 第 $i 次失敗，20 秒後重試"
+            sleep 20
+          done
+          echo "::error::接力 dispatch 連續 3 次失敗，接力鏈可能中斷——請手動 dispatch 一次 flash_poll 重新啟動"
+          exit 1

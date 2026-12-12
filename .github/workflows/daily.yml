@@ -16,7 +16,8 @@ on:
 
 permissions:
   contents: write           # 要把產出 commit 回這個 repo
-  actions: read             # P12：備援排程查前 60 分鐘有沒有成功班
+  actions: write            # P12：備援排程查前 60 分鐘有沒有成功班（read 即可）；
+                            # M12：尾端 dispatch cot／census 需要 write（涵蓋 read）
 
 concurrency:
   group: daily-build
@@ -593,3 +594,60 @@ jobs:
           fi
           if [ "$F" = 1 ]; then exit 1; fi
           echo "✓ 這一班沒有被吞掉的失敗"
+
+      # 🟢 M12（2026-12-12）：cot／census 是 12-11 起新增的 workflow，schedule
+      #    一次都沒觸發（同病：flash_poll／api_feeds／threads；舊的 daily／macro
+      #    排程照跑但延遲數小時）→ 改由每天會跑的 daily 尾端判斷日期後 dispatch。
+      #    GITHUB_TOKEN 觸發 workflow_dispatch 是官方文件明列的例外，一定建 run。
+      #    放 build 最後一步、if: always()：失敗通報 exit 1 之後照樣派；
+      #    continue-on-error：dispatch 失敗不讓 daily 變紅（下一班 daily 會再試）。
+      #    gate 跳過 build 時這步不跑——gate 只在「前 60 分鐘已有成功班」時跳過，
+      #    那一班的 build 已經派過，不會漏。
+      - name: 派 cot／census（M12）
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          DOW=$(TZ=Asia/Taipei date +%u)   # 1=週一 … 7=週日
+          echo "台北星期 $DOW，檢查 cot／census 是否要 dispatch"
+          # $1=workflow 檔名、$2=防重複窗口（小時）：最近一班在窗口內就不重複派。
+          # 查不到最近班次（API 失敗／從未跑過）就照常派——cot／census 都是
+          # 內容沒變不提交，多派一班無害；漏派才是問題。
+          dispatch_if_due() {
+            wf="$1"; window_h="$2"
+            last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/runs?per_page=1" \
+              --jq '.workflow_runs[0].created_at // empty' 2>/dev/null || echo "")
+            if [ -n "$last" ]; then
+              last_s=$(date -d "$last" +%s 2>/dev/null || echo 0)
+              now_s=$(date +%s)
+              age_h=$(( (now_s - last_s) / 3600 ))
+              if [ "$age_h" -lt "$window_h" ]; then
+                echo "$wf：最近一班 $last（約 $age_h 小時前，窗口 $window_h 小時內）→ 不重複 dispatch"
+                return 0
+              fi
+              echo "$wf：最近一班 $last（約 $age_h 小時前）→ dispatch"
+            else
+              echo "$wf：查不到最近班次 → 照常 dispatch（內容沒變不提交，多派無害）"
+            fi
+            if gh workflow run "$wf" --repo "$GITHUB_REPOSITORY" --ref main; then
+              echo "$wf：已 dispatch"
+            else
+              echo "::warning::$wf dispatch 失敗（下一班 daily 會再試）"
+            fi
+          }
+          # cot：CFTC 週五美東 15:30 公布＝台北週六 03:30／04:30，聯邦假日延後
+          # ＝台北週二清晨。台北週六／一／二派（daily 第一班 15:40 已在公布後），
+          # 20 小時窗口保證同一天只派一班。
+          case "$DOW" in
+            6|1|2) dispatch_if_due cot.yml 20 ;;
+            *) echo "cot：今天（台北星期 $DOW）不派" ;;
+          esac
+          # census：美東週一～五 8:30／10:00 公布＝台北同日 20:30–23:00（夏／冬令）。
+          # 台北週一～六派，4 小時窗口：15:40 那班抓昨晚公布的、21:20 那班抓
+          # 今晚剛公布的（冬令 21:30／23:00 公布的由隔天 15:40 補抓）。
+          case "$DOW" in
+            1|2|3|4|5|6) dispatch_if_due census.yml 4 ;;
+            *) echo "census：今天（台北星期 $DOW）不派" ;;
+          esac
