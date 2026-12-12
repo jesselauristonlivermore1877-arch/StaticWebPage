@@ -1,0 +1,52 @@
+# 金鑰連通檢查（12-12 晚【新】總指揮）：雲端容器不能觸發 Actions，改成推 data/probe/key_check.trigger 就跑一次。
+# 只記「有沒有金鑰、HTTP 狀態、回傳筆數」，不印金鑰；結果寫 data/probe/key_check.json（data/ 不對外）。
+name: 金鑰連通檢查
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/probe/key_check.trigger"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: key_check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 呼叫 Guardian（金鑰經環境變數、不進指令列輸出）
+        env:
+          GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse, datetime
+          k = os.environ.get("GUARDIAN_API_KEY", "")
+          r = {"asof": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "guardian": {"has_key": bool(k)}}
+          if k:
+              u = "https://content.guardianapis.com/search?" + urllib.parse.urlencode({"q": "Federal Reserve", "page-size": 3, "api-key": k})
+              try:
+                  with urllib.request.urlopen(u, timeout=20) as f:
+                      d = json.load(f)["response"]
+                  r["guardian"].update(http=200, status=d.get("status"), total=d.get("total"), sample=[x.get("webTitle") for x in d.get("results", [])][:3])
+              except urllib.error.HTTPError as e:
+                  r["guardian"].update(http=e.code)
+              except Exception as e:
+                  r["guardian"].update(error=type(e).__name__)
+          os.makedirs("data/probe", exist_ok=True)
+          json.dump(r, open("data/probe/key_check.json", "w"), ensure_ascii=False, indent=1)
+          print(json.dumps({"has_key": r["guardian"]["has_key"], "http": r["guardian"].get("http")}))
+          PY
+      - name: 寫回結果
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/probe/key_check.json
+          git diff --cached --quiet || git commit -m "data: 金鑰連通檢查結果"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
