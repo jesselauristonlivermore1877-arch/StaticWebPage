@@ -4,6 +4,8 @@
 #   核對沒過的那一段沿用上一份。公布日照 Census 經濟指標行事曆（程式解析，輸出 next）。
 #   零售、貿易 8:30 ET、M3 10:00 ET 公布 → 週一～五 16:10 UTC（美東 11:10／12:10，台北隔天 00:10）跑；內容沒變不提交。
 #   歷史：零售、貿易每次從官方全序列取；M3 用官方月報存檔建立期一次補 25 個月，存 data/census_hist/m3.json（不對外）。
+#   12-12 加第二步 tools/census_ai.py：美國進口 AI 供應鏈 HS 細項（Census API 最新月＋聯合國 Comtrade 免金鑰歷史互核）＋先進科技產品 ATP
+#     → docs/data/census_ai.json、data/census_hist/ai.json；核對沒過的段落沿用上一份。
 # ============================================================================
 name: 美國普查局經濟指標
 
@@ -45,12 +47,17 @@ jobs:
           PYTHONUNBUFFERED: "1"
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
         run: python code/tools/census_econ.py site || echo "::warning::有段落核對沒過（沿用上一份），看上面 ✗ 那幾行"
+      - name: AI 供應鏈細項（HS＋ATP）
+        env:
+          PYTHONUNBUFFERED: "1"
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: python code/tools/census_ai.py site || echo "::warning::AI 供應鏈細項有段落核對沒過（沿用上一份），看上面 ✗ 那幾行"
       - name: commit
         working-directory: site
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/census.json data/census_hist
+          git add docs/data/census.json docs/data/census_ai.json data/census_hist
           if git diff --staged --quiet; then
             echo "內容沒變，不提交。"
           else
