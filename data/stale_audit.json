@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-12 10:06",
+ "asof": "2026-12-12 12:19",
  "first_stale": {
   "docs/data/insider.json|內部人申報": "2026-12-12",
   "docs/data/pcf/00400A|主動 ETF 持股 00400A": "2026-12-12",
@@ -13,12 +13,13 @@
   "docs/data/pick_edm.json#aetf_h_00993A|EDM 主動式 ETF 依基金・00993A・安聯台灣〔aetf_h_00993A〕": "2026-12-12",
   "docs/data/pick_edm.json#rev_cum|EDM 月營收・月營收〔rev_cum〕": "2026-12-12",
   "docs/data/pick_edm.json#rev_streak|EDM 月營收・月營收〔rev_streak〕": "2026-12-12",
-  "docs/data/flash/latest.json|E117 即時快訊最新 50 則（輪詢分類後輸出）": "2026-12-12",
   "docs/data/pick_edm.json#cb_px|EDM 可轉債・可轉債〔cb_px〕": "2026-12-12",
   "docs/data/pick_edm.json#rev_high|EDM 月營收・月營收〔rev_high〕": "2026-12-12",
   "docs/data/pick_edm.json#rev_mom|EDM 月營收・月營收〔rev_mom〕": "2026-12-12",
   "docs/data/pick_edm.json#rev_yoy|EDM 月營收・月營收〔rev_yoy〕": "2026-12-12",
-  "docs/data/pick_edm.json#aetf_h_ETF27|EDM 主動式 ETF 依基金・ETF27・復華台灣新星式ETF基金〔aetf_h_ETF27〕": "2026-12-12"
+  "docs/data/pick_edm.json#aetf_h_ETF27|EDM 主動式 ETF 依基金・ETF27・復華台灣新星式ETF基金〔aetf_h_ETF27〕": "2026-12-12",
+  "docs/data/pick_edm.json#cot_spec|EDM CFTC 持倉・CFTC 持倉〔cot_spec〕": "2026-12-12",
+  "docs/data/threads/index.json|Threads 關鍵字搜尋（意見領袖／財經話題趨勢，預覽中）": "2026-12-12"
  },
  "rows": [
   {
@@ -394,11 +395,11 @@
   {
    "name": "全球利率匯率",
    "path": "docs/data/world.json",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml world_data.py",
    "who": "雲端",
@@ -3176,11 +3177,11 @@
   {
    "name": "EDM 可轉債・可轉債〔cb_fl〕",
    "path": "docs/data/pick_edm.json#cb_fl",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "freq": "td",
    "allow": 1,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（cb_edm）",
    "who": "雲端",
@@ -3194,11 +3195,11 @@
   {
    "name": "EDM 可轉債・可轉債〔cb_new〕",
    "path": "docs/data/pick_edm.json#cb_new",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "freq": "td",
    "allow": 1,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（cb_edm）",
    "who": "雲端",
@@ -3241,6 +3242,24 @@
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
    "note": "",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm",
+   "block_streak": null
+  },
+  {
+   "name": "EDM CFTC 持倉・CFTC 持倉〔cot_spec〕",
+   "path": "docs/data/pick_edm.json#cot_spec",
+   "date": "2026-12-01",
+   "freq": "ev",
+   "allow": 0,
+   "lag_td": 8,
+   "days": 11,
+   "stale": true,
+   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
+   "note": "12-12 雲端新56：每週一次（事件型登記：只在報告更新當天／隔天出，平日不出）CFTC 持倉投機部位一覽（tools/cot_weekly.edm_items；cot.json 報告更新當天／隔天才出，核對沒過不出）",
    "why": [],
    "blocked": false,
    "edm": true,
@@ -4454,6 +4473,24 @@
    "block_streak": null
   },
   {
+   "name": "EDM 轉折流向・法人籌碼・法人轉向〔tf_chip〕",
+   "path": "docs/data/pick_edm.json#tf_chip",
+   "date": "2026-12-11",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "cid": "pick_edm",
+   "block_streak": null
+  },
+  {
    "name": "EDM 轉折流向・族群轉向〔tf_turn〕",
    "path": "docs/data/pick_edm.json#tf_turn",
    "date": "2026-12-11",
@@ -5409,11 +5446,11 @@
   {
    "name": "美國官方來源（EDGAR／Federal Register／Fed／白宮）",
    "path": "docs/data/us_official/latest.json",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 rc_chain.yml tools/us_official.py（每小時 :23）",
    "who": "雲端",
@@ -5424,18 +5461,16 @@
   {
    "name": "E117 即時快訊最新 50 則（輪詢分類後輸出）",
    "path": "docs/data/flash/latest.json",
-   "date": null,
+   "date": "2026-12-12",
    "freq": "td",
    "allow": 1,
-   "lag_td": null,
-   "days": null,
-   "stale": true,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
    "owner": "雲端 flash_poll.yml research/flash/poll_once.py（每 5 分鐘）",
    "who": "雲端",
    "note": "12-11 M11；SEC 在 Actions 無 GEA_SEC_UA 時跳過；seen 走 actions/cache 不進 repo；latest.json 內容變才 commit、同一小時最多 6 次",
-   "why": [
-    "讀不到內容日期（docs/data/flash/latest.json key:asof）"
-   ],
+   "why": [],
    "cid": "flash_latest"
   },
   {
@@ -5531,11 +5566,11 @@
   {
    "name": "首頁報價列表（E114 正式 12-10，指數／全球市值前十大／台股 ADR／重要公司／原物料與加密／匯率與利率）",
    "path": "docs/data/quote_list.json",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 rc_chain.yml tools/quote_list.py（每小時，跟比特幣同一班）",
    "who": "雲端",
@@ -5546,11 +5581,11 @@
   {
    "name": "比特幣報價（首頁細列／會員站外盤）",
    "path": "docs/data/btc.json",
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 rc_chain.yml tools/btc_quote.py（每小時，跟事件鏈同一班）",
    "who": "雲端",
@@ -5561,11 +5596,11 @@
   {
    "name": "可轉債每日行情（CB EDM 市價來源）",
    "path": "data/cb/cb_daily.json",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "freq": "td",
    "allow": 1,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 cb_daily.yml（平日 17:20）",
    "who": "雲端",
@@ -5752,9 +5787,26 @@
    "note": "",
    "why": [],
    "cid": "wd_strategy"
+  },
+  {
+   "name": "Threads 關鍵字搜尋（意見領袖／財經話題趨勢，預覽中）",
+   "path": "docs/data/threads/index.json",
+   "date": null,
+   "freq": "td",
+   "allow": 2,
+   "lag_td": null,
+   "days": null,
+   "stale": true,
+   "owner": "雲端 threads.yml tools/threads_search.py",
+   "who": "雲端",
+   "note": "雲端新57 12-12；每天 1 次（含週末）。Meta 審查（threads_keyword_search 進階存取）通過前只回授權帳號自己的貼文，0 筆屬正常；asof 有動就算新鮮",
+   "why": [
+    "讀不到內容日期（docs/data/threads/index.json key:asof）"
+   ],
+   "cid": "threads_search"
   }
  ],
- "n_stale": 18,
+ "n_stale": 19,
  "tg_day": "2026-12-12",
  "fp": {
   "insider_mp": {
