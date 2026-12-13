@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>策略風險×報酬散點</title><style>body{font-family:system-ui,'Noto Sans TC',sans-serif;margin:16px;background:#111;color:#eee}h1{font-size:20px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.card{display:block;background:#1c1c22;border:1px solid #333;border-radius:12px;padding:14px;color:#eee;text-decoration:none;cursor:pointer}.card:hover{border-color:#e0a93f}.card h3{margin:0 0 10px;font-size:14px;color:#bbb;font-weight:600}.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:5px 0;border-top:1px solid #26262e}.row:first-of-type{border-top:0}.big{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}.mid{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.sub{color:#999;font-size:11px}.up{color:#e5484d}.down{color:#30a46c}.flat{color:#aaa}.num{font-variant-numeric:tabular-nums}button{background:#26262e;color:#eee;border:1px solid #444;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}button.on{background:#e0a93f;color:#111;font-weight:700}.note{color:#999;font-size:12px;line-height:1.7}</style></head>
+<body><h1>策略風險×報酬</h1><div id="root">載入中…</div>
+<script>
+const SVGNS="http://www.w3.org/2000/svg";
+const nf=(n,d=0)=>(n===null||n===undefined||Number.isNaN(n))?"—":Number(n).toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn=(n,d=0)=>(n===null||n===undefined)?"—":(n>0?"+":"")+nf(n,d);
+const pc=(x,d=2)=>(x===null||x===undefined)?"—":(x>0?"+":"")+(x*100).toFixed(d)+"%";
+const cls=n=>n>0?"up":(n<0?"down":"flat");
+const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const el=(t,c,h,s)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;if(s)e.style.cssText=s;return e;};
+const sv=(t,a)=>{const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const DATA="../../data/";
+const jf=async p=>{const r=await fetch(DATA+p,{cache:"no-cache"});if(!r.ok)throw new Error(p+" HTTP "+r.status);return r.json();};
+const root=document.getElementById("root");
+
+function w5Std(a){if(a.length<2)return NaN;const m=a.reduce((s,x)=>s+x,0)/a.length;return Math.sqrt(a.reduce((s,x)=>s+(x-m)*(x-m),0)/(a.length-1));}
+function w5Mdd(y,withZero){let pk=withZero?0:y[0],m=0;for(const v of y){if(v>pk)pk=v;if(pk-v>m)m=pk-v;}return m;}
+const GC_K={margin:701000,pv:200,slip:12};
+function w5Assemble(net,mdd,yrs,mh,y,k){
+  const cap=(mh+Math.sqrt(mh))*k.margin+1.5*Math.abs(mdd*k.pv);
+  const d=[];for(let i=1;i<y.length;i++)d.push(y[i]-y[i-1]);
+  return {cap,retPct:net*k.pv/cap*100,volPct:w5Std(d)*Math.sqrt(252)*k.pv/cap*100};
+}
+(async()=>{try{
+ const J=await jf("gea_combos.json"); root.innerHTML="";
+ const i1=J.dates.length-1;
+ let i0=J.dates.findIndex(d=>d>=String(+J.dates[i1].slice(0,4)-1)+J.dates[i1].slice(4)); if(i0<1)i0=1;
+ const stat=(daily,mh)=>{const d=daily.slice(i0,i1+1).map(v=>+v||0);
+   let c=0;const cum=[0,...d.map(v=>c+=v)];const mdd=w5Mdd(cum,true);const net=c;
+   const a=w5Assemble(net,mdd,1,mh,cum,GC_K);
+   return {net,mdd,cap:a.cap,retPct:a.retPct,volPct:a.volPct,sharpe:a.volPct?a.retPct/a.volPct:NaN};};
+ const singles=Object.entries(J.strategies).map(([key,s])=>({id:key,fam:s.fam,side:s.side,...stat(s.pnl,1)}));
+ const combos=J.combos.map(g=>{const daily=g.eq.map((v,i)=>i?v-g.eq[i-1]:0);
+   return {id:g.name,fam:"組合",side:g.ls,...stat(daily,g.members.length)};});
+ let mode="single";
+ const bar=el("div","",undefined,"display:flex;gap:8px;margin:0 0 12px");
+ const b1=el("button","","單支策略"),b2=el("button","","組合");
+ bar.append(b1,b2); root.appendChild(bar);
+ const chart=el("div"); root.appendChild(chart);
+ const cards=el("div","grid"); cards.style.marginTop="12px"; root.appendChild(cards);
+ const COL=["#e5484d","#30a46c","#e0a93f","#6e9fff","#c084fc","#f472b6","#2dd4bf","#facc15","#94a3b8","#fb923c","#a3e635","#38bdf8"];
+ function draw(){
+   b1.className=mode==="single"?"on":""; b2.className=mode==="combo"?"on":"";
+   const raw=mode==="single"?singles:combos;
+   const pts=raw.filter(p=>Number.isFinite(p.volPct)&&Number.isFinite(p.retPct));
+   const dropped=raw.length-pts.length;
+   const fams=[...new Set(pts.map(p=>p.fam))];
+   const W=1100,H=560,PL=76,PR=36,PT=34,PB=56;
+   const xmax=Math.max(...pts.map(p=>p.volPct),1)*1.12;
+   let ymin=Math.min(0,...pts.map(p=>p.retPct)),ymax=Math.max(...pts.map(p=>p.retPct),1);
+   const pad=(ymax-ymin)*0.1||1; ymin-=pad; ymax+=pad;
+   const X=v=>PL+v/xmax*(W-PL-PR), Y=v=>PT+(ymax-v)/(ymax-ymin)*(H-PT-PB);
+   const svg=sv("svg",{viewBox:`0 0 ${W} ${H}`,style:"width:100%;height:auto;background:#16161c;border-radius:12px"});
+   const line=(x1,y1,x2,y2,st)=>svg.appendChild(sv("line",{x1,y1,x2,y2,stroke:st||"#333"}));
+   const txt=(x,y,t,anch,fs)=>{const e=sv("text",{x,y,"text-anchor":anch||"middle",fill:"#aaa","font-size":fs||12});e.textContent=t;svg.appendChild(e);};
+   for(let i=0;i<=5;i++){const vx=xmax*i/5; line(X(vx),PT,X(vx),H-PB,"#24242c"); txt(X(vx),H-PB+20,nf(vx,0)+"%");}
+   for(let i=0;i<=5;i++){const vy=ymin+(ymax-ymin)*i/5; line(PL,Y(vy),W-PR,Y(vy),"#24242c"); txt(PL-8,Y(vy)+4,nf(vy,0)+"%","end");}
+   line(PL,Y(0),W-PR,Y(0),"#666");
+   txt(W/2,H-10,"近 1 年年化波動 %（逐日損益÷建議資金）");
+   const yt=sv("text",{x:20,y:H/2,"text-anchor":"middle",fill:"#aaa","font-size":12,transform:`rotate(-90 20 ${H/2})`});
+   yt.textContent="近 1 年報酬 %"; svg.appendChild(yt);
+   const placed=[];
+   const top5=new Set([...pts].sort((a,b)=>b.retPct-a.retPct).slice(0,5).map(p=>p.id));
+   pts.forEach(p=>{
+     const cx=X(p.volPct),cy=Y(p.retPct);
+     if(!Number.isFinite(cx)||!Number.isFinite(cy))return;
+     const c=sv("circle",{cx,cy,r:mode==="combo"?7:6,fill:COL[fams.indexOf(p.fam)%COL.length],opacity:.88,stroke:"#111","stroke-width":1});
+     const t=sv("title");
+     t.textContent=`${p.id}（${p.fam}・${p.side}）報酬 ${nf(p.retPct,1)}%、波動 ${nf(p.volPct,1)}%、淨利 ${nf(p.net)} 點、回撤 ${nf(p.mdd)} 點、建議資金 $${nf(p.cap)}`;
+     c.appendChild(t); svg.appendChild(c);
+     if(top5.has(p.id)){ let ly=cy-12; while(placed.some(q=>Math.abs(q[0]-cx)<110&&Math.abs(q[1]-ly)<15)) ly-=15; placed.push([cx,ly]); txt(cx,ly,p.id,"middle",13); }   // 總指揮驗收：標籤重疊往上錯開
+   });
+   chart.innerHTML=""; chart.appendChild(svg);
+   chart.appendChild(el("div","note","顏色＝策略類型："+fams.map((f,i)=>`<span style="color:${COL[i%COL.length]}">●</span> ${esc(f)}`).join("　")+"　標籤只標報酬前 5，其他移到點上看。"));
+   const best=(k,dir)=>[...pts].sort((a,b)=>dir*(a[k]-b[k]))[0];
+   cards.innerHTML="";
+   [["報酬／波動最高",best("sharpe",-1),p=>nf(p.sharpe,2)],["回撤最淺",best("mdd",1),p=>nf(p.mdd)+" 點"],["報酬最高",best("retPct",-1),p=>nf(p.retPct,1)+"%"]]
+    .forEach(([t,p,f])=>cards.appendChild(el("div","card",`<h3>${t}</h3><div class="big">${esc(p.id)}</div><div class="row"><span class="sub">${esc(p.fam)}</span><span class="mid num">${f(p)}</span></div>`)));
+   const old=document.getElementById("sc-note"); if(old)old.remove();
+   const note=el("p","note",`區間 ${J.dates[i0]}～${J.dates[i1]}，每支 1 口、每筆扣 12 點。資本基準＝建議資金 (MH+√MH)×保證金 $701,000＋1.5×近1年最大回撤金額（1 點＝200 元；單支 MH=1、組合 MH=成分支數），與程式績效審核卡同一公式。報酬%＝近1年淨利×200÷建議資金；年化波動%＝逐日損益標準差×√252×200÷建議資金。${dropped?`無法計算 ${dropped} 支未畫。`:""}歷史回測統計，非投資建議。`);
+   note.id="sc-note"; root.appendChild(note);
+ }
+ b1.onclick=()=>{mode="single";draw();}; b2.onclick=()=>{mode="combo";draw();};
+ draw();
+}catch(e){root.textContent="載入失敗："+e.message;console.error(e);}})();
+
+</script></body></html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>法說／財報月曆</title><style>body{font-family:system-ui,'Noto Sans TC',sans-serif;margin:16px;background:#111;color:#eee}h1{font-size:20px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.card{display:block;background:#1c1c22;border:1px solid #333;border-radius:12px;padding:14px;color:#eee;text-decoration:none;cursor:pointer}.card:hover{border-color:#e0a93f}.card h3{margin:0 0 10px;font-size:14px;color:#bbb;font-weight:600}.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:5px 0;border-top:1px solid #26262e}.row:first-of-type{border-top:0}.big{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}.mid{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.sub{color:#999;font-size:11px}.up{color:#e5484d}.down{color:#30a46c}.flat{color:#aaa}.num{font-variant-numeric:tabular-nums}button{background:#26262e;color:#eee;border:1px solid #444;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}button.on{background:#e0a93f;color:#111;font-weight:700}.note{color:#999;font-size:12px;line-height:1.7}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:0 0 14px}.dow{color:#999;font-size:12px;text-align:center;padding:4px}.cell{background:#1c1c22;border:1px solid #333;border-radius:10px;padding:8px;min-height:104px}.cell.today{border-color:#e0a93f;background:#26221a}.cell .d{font-size:13px;color:#bbb;margin-bottom:6px}.cell.today .d{color:#e0a93f;font-weight:800}.co{font-size:13px;padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.more{background:none;border:0;color:#6e9fff;padding:2px 0;cursor:pointer;font-size:12px}.hidden{display:none}@media(max-width:760px){.cal{grid-template-columns:repeat(7,minmax(104px,1fr));overflow-x:auto}}</style></head>
+<body><h1>法說／財報月曆</h1><div id="root">載入中…</div>
+<script>
+const SVGNS="http://www.w3.org/2000/svg";
+const nf=(n,d=0)=>(n===null||n===undefined||Number.isNaN(n))?"—":Number(n).toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn=(n,d=0)=>(n===null||n===undefined)?"—":(n>0?"+":"")+nf(n,d);
+const pc=(x,d=2)=>(x===null||x===undefined)?"—":(x>0?"+":"")+(x*100).toFixed(d)+"%";
+const cls=n=>n>0?"up":(n<0?"down":"flat");
+const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const el=(t,c,h,s)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;if(s)e.style.cssText=s;return e;};
+const sv=(t,a)=>{const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const DATA="../../data/";
+const jf=async p=>{const r=await fetch(DATA+p,{cache:"no-cache"});if(!r.ok)throw new Error(p+" HTTP "+r.status);return r.json();};
+const root=document.getElementById("root");
+
+(async()=>{try{
+ const CAL=await jf("calendar.json"); root.innerHTML="";
+ const ev=CAL.events.filter(e=>/法說會|財報期限/.test(e.kind));
+ const by={}; ev.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
+ const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Taipei"});
+ const monday=d=>{const x=new Date(d+"T00:00:00Z");x.setUTCDate(x.getUTCDate()-((x.getUTCDay()+6)%7));return x;};
+ const start=monday(today);
+ for(let w=0;w<4;w++){
+   const cal=el("div","cal");
+   "一二三四五六日".split("").forEach(d=>cal.appendChild(el("div","dow","週"+d)));
+   for(let i=0;i<7;i++){
+     const d=new Date(start); d.setUTCDate(d.getUTCDate()+w*7+i);
+     const ds=d.toISOString().slice(0,10), list=by[ds]||[];
+     const cell=el("div","cell"+(ds===today?" today":""));
+     cell.appendChild(el("div","d",`${ds.slice(5).replace("-","/")}${ds===today?"・今天":""}${list.length?`・${list.length} 家`:""}`));
+     list.slice(0,4).forEach(e=>cell.appendChild(el("div","co",`<b>${esc(e.name||"")}</b> <span class="sub">${esc(e.code)} ${esc(e.kind)}</span>`)));
+     if(list.length>4){
+       const rest=el("div","hidden");
+       list.slice(4).forEach(e=>rest.appendChild(el("div","co",`<b>${esc(e.name||"")}</b> <span class="sub">${esc(e.code)} ${esc(e.kind)}</span>`)));
+       const btn=el("button","more",`還有 ${list.length-4} 家 ▾`);
+       btn.onclick=ev2=>{ev2.preventDefault();const open=rest.classList.toggle("hidden")===false;btn.textContent=open?"收起 ▴":`還有 ${list.length-4} 家 ▾`;};
+       cell.append(btn,rest);
+     }
+     cal.appendChild(cell);
+   }
+   root.appendChild(cal);
+ }
+ root.appendChild(el("p","note","已公告的法說會與財報期限；日期以公司公告為準，可能異動。"));
+}catch(e){root.textContent="載入失敗："+e.message;console.error(e);}})();
+
+</script></body></html>

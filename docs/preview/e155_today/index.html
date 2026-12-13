@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>今日一眼</title><style>body{font-family:system-ui,'Noto Sans TC',sans-serif;margin:16px;background:#111;color:#eee}h1{font-size:20px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.card{display:block;background:#1c1c22;border:1px solid #333;border-radius:12px;padding:14px;color:#eee;text-decoration:none;cursor:pointer}.card:hover{border-color:#e0a93f}.card h3{margin:0 0 10px;font-size:14px;color:#bbb;font-weight:600}.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:5px 0;border-top:1px solid #26262e}.row:first-of-type{border-top:0}.big{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}.mid{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.sub{color:#999;font-size:11px}.up{color:#e5484d}.down{color:#30a46c}.flat{color:#aaa}.num{font-variant-numeric:tabular-nums}button{background:#26262e;color:#eee;border:1px solid #444;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}button.on{background:#e0a93f;color:#111;font-weight:700}.note{color:#999;font-size:12px;line-height:1.7}</style></head>
+<body><h1>今日一眼</h1><div id="root">載入中…</div>
+<script>
+const SVGNS="http://www.w3.org/2000/svg";
+const nf=(n,d=0)=>(n===null||n===undefined||Number.isNaN(n))?"—":Number(n).toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn=(n,d=0)=>(n===null||n===undefined)?"—":(n>0?"+":"")+nf(n,d);
+const pc=(x,d=2)=>(x===null||x===undefined)?"—":(x>0?"+":"")+(x*100).toFixed(d)+"%";
+const cls=n=>n>0?"up":(n<0?"down":"flat");
+const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const el=(t,c,h,s)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;if(s)e.style.cssText=s;return e;};
+const sv=(t,a)=>{const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const DATA="../../data/";
+const jf=async p=>{const r=await fetch(DATA+p,{cache:"no-cache"});if(!r.ok)throw new Error(p+" HTTP "+r.status);return r.json();};
+const root=document.getElementById("root");
+
+(async()=>{try{
+ const [W,M,CH,NM,CAL,RD,SB,PE]=await Promise.all([jf("world_idx.json"),jf("margin.json"),jf("chips_daily.json"),jf("names.json"),jf("calendar.json"),jf("radar.json"),jf("stock_bars.json"),jf("pick_edm.json")]);
+ root.innerHTML=""; const g=el("div","grid"); root.appendChild(g);
+ const card=(t,rows,tab)=>{const c=el("a","card",`<h3>${t}</h3>${rows}`);c.href="../../";c.title=tab;c.setAttribute("aria-label",tab);g.appendChild(c);};
+ const row=(l,r)=>`<div class="row"><span>${l}</span><span class="num">${r}</span></div>`;
+ const tw=W.idx.TWII,otc=M.official.otc;
+ const otcPct=otc.index/(otc.index-otc.indexChange)-1;
+ card("大盤・櫃買",
+   row(`加權 <span class="sub">${esc(tw.date)}</span>`,`<span class="big">${nf(tw.last,0)}</span> <span class="mid ${cls(tw.pct)}">${sgn(tw.pct,2)}%</span>`)+
+   row(`櫃買 <span class="sub">${esc(String(otc.date).replace(/(\d{4})(\d{2})(\d{2})/,"$1-$2-$3"))}</span>`,`<span class="big">${nf(otc.index,1)}</span> <span class="mid ${cls(otcPct)}">${pc(otcPct)}</span>`)+
+   row("加權漲跌",`<span class="mid ${cls(tw.chg)}">${sgn(tw.chg,0)} 點</span>`)+
+   row("櫃買漲跌",`<span class="mid ${cls(otc.indexChange)}">${sgn(otc.indexChange,2)} 點</span>`)+
+   row("櫃買成交",`<span class="mid">${nf(otc.totalAmount,0)} 億</span>`),"市場動態");
+ const L=CH.dates.length-1;
+ const all=Object.entries(CH.rows).map(([c,v])=>{const a=v.c||[];return /^[1-9]\d{3}$/.test(c)&&a[L]!=null&&a[L-1]?{c,r:a[L]/a[L-1]-1,close:a[L]}:null;}).filter(Boolean).sort((x,y)=>y.r-x.r);
+ const nm=c=>NM.names[c]||c;
+ const rank=rows=>rows.map((x,i)=>row(`<span class="sub">${i+1}</span> <b>${esc(x.c)}</b> ${esc(nm(x.c))}`,`<span class="mid ${cls(x.r)}">${pc(x.r)}</span> <span class="sub">${nf(x.close,2)}</span>`)).join("");
+ card(`今日漲幅前 5 <span class="sub">全市場・${esc(CH.dates[L])}</span>`,rank(all.slice(0,5)),"熱力圖");
+ card(`今日跌幅前 5 <span class="sub">全市場・${esc(CH.dates[L])}</span>`,rank(all.slice(-5).reverse()),"熱力圖");
+ const today=new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Taipei"});
+ const ev=CAL.events.filter(e=>e.d>=today&&/法說會|財報期限|月營收公布期限/.test(e.kind)).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,5);
+ card("接下來事件",ev.map(e=>row(`<span class="sub">${esc(e.d.slice(5))}</span> <b>${esc(e.name||"")}</b> ${esc(e.code)}`,`<span class="sub">${esc(e.kind)}</span>`)).join("")||row("近期無已公告事件",""),"產業行事曆");
+ const SL=SB.dates.length-1;
+ const sec=Object.entries(RD.sectors).map(([k,v])=>{const codes=[...new Set(v.days.flatMap(d=>d[3].map(m=>m[0])))];
+   const rs=codes.map(c=>{const b=SB.bars[c];if(!b)return null;const C=b.ca||b.c;return C[SL]!=null&&C[SL-20]?C[SL]/C[SL-20]-1:null;}).filter(x=>x!=null).sort((a,b)=>a-b);
+   return rs.length?{k,med:rs[Math.floor(rs.length/2)],n:rs.length}:null;}).filter(Boolean).sort((a,b)=>b.med-a.med).slice(0,5);
+ card("強勢族群前 5 <span class=\"sub\">近一月・成員中位</span>",sec.map((s,i)=>row(`<span class="sub">${i+1}</span> <b>${esc(s.k)}</b>`,`<span class="mid ${cls(s.med)}">${pc(s.med,1)}</span> <span class="sub">${s.n} 檔</span>`)).join(""),"量價象限");
+ const edm=(PE.more||[]).filter(x=>x.verify&&x.verify.ok).slice(0,5);
+ card("最新量化 EDM",edm.map(x=>row(`<b>${esc(x.tag||x.key)}</b>`,`<span class="sub">${esc(x.date||"")}</span>`)).join(""),"量化 EDM");
+ root.appendChild(el("p","note","排行只依數據排序，不代表推薦，也不構成投資建議。"));
+}catch(e){root.textContent="載入失敗："+e.message;console.error(e);}})();
+
+</script></body></html>
