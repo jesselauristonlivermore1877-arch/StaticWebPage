@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>熱力圖市值版（預覽 E155）</title><style>body{font-family:system-ui,'Noto Sans TC',sans-serif;margin:16px;background:#111;color:#eee}h1{font-size:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.card{background:#1c1c22;border:1px solid #333;border-radius:12px;padding:12px;cursor:pointer}.card h3{margin:0 0 8px;font-size:15px}.sub{color:#aaa;font-size:12px}.up{color:#e5484d}.down{color:#30a46c}.flat{color:#aaa}.num{font-variant-numeric:tabular-nums}button{background:#26262e;color:#eee;border:1px solid #444;border-radius:999px;padding:5px 12px;cursor:pointer}button.on{background:#e0a93f;color:#111;font-weight:700}table{border-collapse:collapse;width:100%}td,th{padding:4px 6px;text-align:left}td.r,th.r{text-align:right}.note{color:#aaa;font-size:12px;line-height:1.6}details{margin:6px 0}summary{cursor:pointer}</style></head>
+<body><h1>熱力圖市值版（預覽）</h1><div id="root">載入中…</div>
+<p class="note">預覽頁（noindex）：資料讀網站既有 docs/data/*.json；排行只依數據排序，不代表推薦，也不構成投資建議。</p>
+<script>
+const SVGNS="http://www.w3.org/2000/svg";
+const nf = (n, d = 0) => (n === null || n === undefined || Number.isNaN(n)) ? "—"
+  : Number(n).toLocaleString("zh-TW", {minimumFractionDigits: d, maximumFractionDigits: d});
+const sgn = (n, d = 0) => (n === null || n === undefined) ? "—" : (n > 0 ? "+" : "") + nf(n, d);
+const pc = (x, d = 2) => (x === null || x === undefined) ? "—" : (x > 0 ? "+" : "") + (x * 100).toFixed(d) + "%";
+const cls = n => n > 0 ? "up" : (n < 0 ? "down" : "flat");
+const yi = v => (v === null || v === undefined) ? "—" : nf(v / 1e8, 0) + " 億";
+/* 🔴 台股代號：4~6 位數字可帶一個結尾英文字。外國：NVDA／"LITE US"／"6981 JP"。
+   `etfFlowByStock` 是頂層函式，吃不到 ETF 頁籤裡那支同名的 helper，所以放這裡。 */
+const etfTW = h => (h && typeof h === "object" && h.tw !== undefined)
+  ? !!h.tw : /^\d{4,6}[A-Z]?$/.test(String((h && h.code) || h || "").trim());
+const esc = s => String(s ?? "").replace(/[&<>"]/g, m => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[m]));
+const el = (t, c, h, s) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; if (s) e.style.cssText = s; return e; };
+const sv = (t, a) => { const e = document.createElementNS(SVGNS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+const HM_BINS = [1, 2, 3, 4, 5, 6];
+const HM_UP = ["#f7cfcf", "#f2a3a3", "#e97575", "#dc4c4c", "#c53030", "#9e2121", "#761414"];
+const HM_DN = ["#cfeedd", "#9bdcb9", "#62c692", "#31ad70", "#1f8e57", "#156f43", "#0d5030"];
+function hmColor(p) {
+  if (p == null || !isFinite(p)) return "#8a9097";
+  const a = Math.abs(p * 100), k = HM_BINS.findIndex(b => a < b);
+  const i = k < 0 ? 6 : k;
+  return (p >= 0 ? HM_UP : HM_DN)[i];
+}
+const hmInk = p => (p == null || Math.abs(p * 100) < 2) ? "#111" : "#fff";
+/* squarified treemap（Bruls 等 2000）：items=[{v,…}] 依 v 由大到小，排進 (x,y,w,h) */
+function hmSquarify(items, x, y, w, h) {
+  const out = [], tot = items.reduce((s, it) => s + it.v, 0);
+  if (!tot || w <= 0 || h <= 0) return out;
+  const sc = w * h / tot;
+  let rest = items.map(it => Object.assign({}, it, {a: it.v * sc}));
+  const worst = (row, len) => { const s = row.reduce((t, r) => t + r.a, 0), mx = Math.max(...row.map(r => r.a)), mn = Math.min(...row.map(r => r.a));
+    return Math.max(len * len * mx / (s * s), s * s / (len * len * mn)); };
+  while (rest.length) {
+    const len = Math.min(w, h);
+    let row = [rest[0]], i = 1;
+    while (i < rest.length && worst(row.concat(rest[i]), len) <= worst(row, len)) { row.push(rest[i]); i++; }
+    const s = row.reduce((t, r) => t + r.a, 0);
+    if (w >= h) { const cw = s / h; let cy = y; row.forEach(r => { const rh = r.a / cw; out.push(Object.assign(r, {x, y: cy, w: cw, h: rh})); cy += rh; }); x += cw; w -= cw; }
+    else { const ch = s / w; let cx = x; row.forEach(r => { const rw = r.a / ch; out.push(Object.assign(r, {x: cx, y, w: rw, h: ch})); cx += rw; }); y += ch; h -= ch; }
+    rest = rest.slice(i);
+  }
+  return out;
+}
+const DATA="../../data/";
+const jf=async p=>{const r=await fetch(DATA+p,{cache:"no-cache"});if(!r.ok)throw new Error(p+" HTTP "+r.status);return r.json();};
+const root=document.getElementById("root");
+
+(async()=>{try{
+ const [SB,CO,NM]=await Promise.all([jf("stock_bars.json"),jf("company.json"),jf("names.json")]);
+ root.innerHTML=""; let mkt="市",per=1;
+ const bar=el("div"); root.appendChild(bar); const box=el("div"); root.appendChild(box);
+ const draw=()=>{bar.innerHTML="";
+  [["市","上市"],["櫃","上櫃"]].forEach(([k,t])=>{const b=el("button",mkt===k?"on":"",t);b.onclick=()=>{mkt=k;draw();};bar.appendChild(b);});
+  bar.appendChild(el("span","","　"));
+  [[1,"1日"],[5,"1週"],[20,"1月"]].forEach(([n,t])=>{const b=el("button",per===n?"on":"",t);b.onclick=()=>{per=n;draw();};bar.appendChild(b);});
+  const L=SB.dates.length-1;
+  const items=Object.entries(CO.co).filter(([c,v])=>v.mkt===mkt&&SB.bars[c]).map(([c,v])=>{
+    const C=SB.bars[c].ca||SB.bars[c].c; if(C[L]==null||!C[L-per])return null;
+    return {c,name:v.name||NM.names[c]||c,v:(v.shares||0)*C[L],r:C[L]/C[L-per]-1,px:C[L]};}).filter(x=>x&&x.v>0)
+    .sort((a,b)=>b.v-a.v).slice(0,20);
+  box.innerHTML=""; const W=1200,H=620;
+  const svg=sv("svg",{viewBox:`0 0 ${W} ${H}`,style:"width:100%;height:auto"});
+  hmSquarify(items,0,0,W,H).forEach(t=>{const g=sv("g");
+    g.appendChild(sv("rect",{x:t.x+1,y:t.y+1,width:Math.max(0,t.w-2),height:Math.max(0,t.h-2),rx:3,fill:hmColor(t.r)}));
+    const tt=sv("title");tt.textContent=`${t.name} ${t.c}\n市值 ${yi(t.v)}\n漲跌 ${pc(t.r)}`;g.appendChild(tt);
+    if(t.w>50&&t.h>34){const fs=Math.max(11,Math.min(22,Math.sqrt(t.w*t.h)/7));
+      const a=sv("text",{x:t.x+t.w/2,y:t.y+t.h/2-4,"text-anchor":"middle","font-size":fs,"font-weight":800,fill:hmInk(t.r)});a.textContent=t.name;g.appendChild(a);
+      const b=sv("text",{x:t.x+t.w/2,y:t.y+t.h/2+fs,"text-anchor":"middle","font-size":fs*.72,fill:hmInk(t.r)});b.textContent=pc(t.r);g.appendChild(b);}
+    svg.appendChild(g);});
+  box.appendChild(svg);
+  box.appendChild(el("p","note",`${mkt==="市"?"上市":"上櫃"}市值前 20（股數×還原收盤，company.json 股數；範圍＝stock_bars 追蹤池內有股數者，非全市場），${SB.dates[L-per]}→${SB.dates[L]}。面積＝市值、顏色＝漲跌，紅漲綠跌，色階同 tabHeat（≥6% 最深，含漲跌停附近）。`));
+ };
+ draw();
+}catch(e){root.textContent="載入失敗："+e.message;console.error(e);}})();
+
+</script></body></html>
