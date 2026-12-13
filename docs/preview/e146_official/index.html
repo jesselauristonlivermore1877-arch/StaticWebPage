@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>預覽：新聞卡加「官方原文」（E146）</title><style>
+:root{--bg:#f6f5f1;--ink:#1d1d1b;--ink2:#5c5b57;--line:#dcd9d0;--acc:#D9A441;--up:#E5484D;--card:#fff;--off:#1f6feb}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--ink:#ecebe7;--ink2:#a4a29c;--line:#34363b;--card:#1f2125;--off:#58a6ff}}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+main{max-width:900px;margin:0 auto;padding:20px 14px 60px} h1{font-size:20px;margin:0 0 4px} .m{color:var(--ink2);font-size:13px}
+h2{font-size:16px;margin:22px 0 6px} section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.nl-it{display:grid;grid-template-columns:92px 84px 1fr;gap:2px 8px;padding:6px 4px;border-bottom:1px solid var(--line);font-size:13.5px;align-items:baseline}
+.nl-it a{color:var(--ink);text-decoration:none} .nl-t{color:var(--ink2);font-variant-numeric:tabular-nums} .nl-src{color:var(--ink2)}
+.nl-sub{grid-column:3;color:var(--ink2);font-size:12px}
+/* ↓ 這兩條就是要加進 template 的 CSS */
+.nl-offtag{display:inline-block;border:1.5px solid var(--off);color:var(--off)!important;font-size:11px;font-weight:800;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.nl-offsub{color:var(--off)!important}
+.note{background:#fff8e6;border:1px solid #e8d49a;border-radius:8px;padding:8px 12px;font-size:13px;color:#5c4a12}
+@media (prefers-color-scheme:dark){.note{background:#2a2414;border-color:#5a4a20;color:#e8d49a}}
+</style></head><body><main>
+<h1>預覽：新聞卡加「官方原文」連結（E146）</h1>
+<p class="m">資料＝正式站 data/news_live.json（同一份，M29 us_official.match_official 掛上的 official_url／official_src／official_doc）。只列有配到官方文件的新聞。noindex，不從網站連過來。</p>
+<div class="note"><b>要決定：</b>① 標籤字樣用「官方原文」還是「相關官方文件」（說明：目前配對是「同主題」就掛，例如「中國疑藏 4 萬顆管制晶片」掛到 BIS 新規、鉅亨「以租代售」掛到戴爾新聞稿，文件跟新聞相關但不一定是這則新聞的原文；寫「相關官方文件」比較不會誤導）② 放標題後面（藍色小框）＋說明列再寫一次來源，可以嗎 ③ 要不要只在「配對有文件編號」（例：2026-25447）時才顯示，降低配錯風險</div>
+<h2>加上後（要上正式的樣子）</h2><section id="after"></section>
+<h2>現在（正式站目前的樣子）</h2><section id="before"></section>
+<p class="m" id="cnt"></p>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tpe = s => { const d = new Date(s); return isNaN(d) ? "" : new Date(d.getTime() + 8 * 3600e3).toISOString().slice(5, 16).replace("T", " "); };
+const NL_GRADE = {A: "官方", B: "權威", C: "一般"};
+/* ↓ nlOff：要加進 template（nlItem 與分類列表兩處）的同一段程式 */
+function nlOff(x, where) {
+  if (!x.official_url) return "";
+  const lab = x.official_doc ? `官方原文 ${x.official_doc}` : "官方原文";
+  return where === "tag"
+    ? `<a class="nl-offtag" href="${esc(x.official_url)}" target="_blank" rel="noopener" title="${esc(x.official_src || "")}">📄 ${esc(lab)}</a>`
+    : `｜<a class="nl-offsub" href="${esc(x.official_url)}" target="_blank" rel="noopener">一手：${esc(x.official_src || "官方")}</a>`;
+}
+function card(x, withOff) {
+  const d = document.createElement("div"); d.className = "nl-it";
+  d.innerHTML = `<span class="nl-t">${esc(tpe(x.pub))}</span><span class="nl-src">${esc(x.src)}</span>` +
+    `<span><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>${withOff ? nlOff(x, "tag") : ""}</span>` +
+    `<small class="nl-sub">${x.grade ? `<b>${esc(x.grade)} ${esc(NL_GRADE[x.grade] || "")}</b>｜` : ""}${esc(x.cat || "")}${withOff ? nlOff(x, "sub") : ""}</small>`;
+  return d;
+}
+fetch("../../data/news_live.json", {cache: "no-cache"}).then(r => r.json()).then(J => {
+  const L = (J.items || []).filter(x => x.official_url).sort((a, b) => String(b.pub).localeCompare(String(a.pub)));
+  L.forEach(x => { document.getElementById("after").appendChild(card(x, true)); document.getElementById("before").appendChild(card(x, false)); });
+  document.getElementById("cnt").textContent = `資料時間 ${J.asof || ""}；全部 ${(J.items || []).length} 則，配到官方文件 ${L.length} 則。`;
+}).catch(e => { document.getElementById("after").textContent = "讀不到 data/news_live.json：" + e; });
+</script></main></body></html>
