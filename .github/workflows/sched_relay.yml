@@ -1,0 +1,102 @@
+# sched_relay.yml ─ 排程接力（E151，【舊】總指揮 12-13）
+#   起因：GitHub 在本 repo 的 schedule 嚴重延遲／漏跑（12-13 實測 rc_chain 12 小時、market_alert 11 小時沒被觸發，
+#   census、threads 從沒靠排程跑過）；維運頁看資料新鮮度（有交易日容忍）所以沒亮紅，Muse 巡查看觸發節奏才抓到。
+#   做法：照 flash_poll（M12）的自我接力——每 10 分鐘醒一次，對白名單裡的 workflow：
+#     用它自己 yml 裡的 cron 算「最近一個應跑時間」，過了 8 分鐘還沒有任何一次執行（任何觸發來源都算）→ 替它 dispatch 一次。
+#   原生排程如果準時，這裡什麼都不做；原生晚到的那一班照跑（重複一班無害，各 workflow 都有自己的 concurrency）。
+#   白名單只放「不看 github.event_name 決定行為」的 workflow；daily／macro／macro_report／root_cause／report_fail_digest
+#   會依 schedule 事件分支，不放（要放先改它們）。flash_poll 有自己的接力鏈，不放。
+#   停止開關：手動 dispatch 帶 relay=0 → 這一班跑完不接力；schedule 那條仍會在 GitHub 有空時把鏈接回來。
+name: 排程接力
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      relay:
+        description: "1＝跑完接力下一班（預設）；0＝只跑這一班"
+        required: false
+        default: "1"
+      dry:
+        description: "1＝只印要補哪些，不真的 dispatch"
+        required: false
+        default: "0"
+
+permissions:
+  contents: read
+  actions: write   # dispatch 白名單 workflow 與自我接力（GITHUB_TOKEN 觸發 workflow_dispatch 是官方例外）
+
+concurrency:
+  group: sched-relay
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝套件
+        run: pip install -q croniter==6.0.0 pyyaml
+      - name: 補漏跑的排程
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY: ${{ inputs.dry }}
+        run: |
+          python - <<'PY'
+          import os, re, json, subprocess, datetime as dt
+          from croniter import croniter
+          WL = ["api_feeds", "market_alert", "news_live", "ops_wall", "rc_chain", "rc_live",
+                "census", "threads", "backfill_insider", "backfill_extra", "todo_board",
+                "ir_watch", "live_watch", "guidance", "cot", "cb_daily", "wf_watch"]
+          GRACE = dt.timedelta(minutes=8)
+          repo = os.environ["GITHUB_REPOSITORY"]; dry = os.environ.get("DRY") == "1"
+          now = dt.datetime.now(dt.timezone.utc)
+          def gh(*a):
+              return subprocess.run(["gh", *a], capture_output=True, text=True)
+          n_fix = 0
+          for w in WL:
+              f = f".github/workflows/{w}.yml"
+              if not os.path.exists(f):
+                  print(f"⚠ {w}：找不到 yml，略過"); continue
+              crons = re.findall(r'^\s*-\s*cron:\s*"([^"]+)"', open(f, encoding="utf-8").read(), re.M)
+              if not crons:
+                  print(f"⚠ {w}：沒有 cron，略過"); continue
+              due = max(croniter(c, now).get_prev(dt.datetime) for c in crons)
+              if now - due < GRACE:
+                  print(f"・{w}：應跑 {due:%m-%d %H:%M}Z，還在寬限內"); continue
+              r = gh("api", f"repos/{repo}/actions/workflows/{w}.yml/runs?per_page=1", "--jq", ".workflow_runs[0].created_at // \"\"")
+              last = r.stdout.strip()
+              if r.returncode != 0:
+                  print(f"⚠ {w}：查不到執行紀錄（{r.stderr.strip()[:80]}），略過"); continue
+              last_t = dt.datetime.fromisoformat(last.replace("Z", "+00:00")) if last else None
+              if last_t and last_t >= due:
+                  print(f"✓ {w}：應跑 {due:%m-%d %H:%M}Z，已在 {last_t:%m-%d %H:%M}Z 跑過"); continue
+              n_fix += 1
+              print(f"✗ {w}：應跑 {due:%m-%d %H:%M}Z，最後一次 {last or '從沒跑過'} → 補 dispatch")
+              if not dry:
+                  d = gh("workflow", "run", f"{w}.yml", "--repo", repo, "--ref", "main")
+                  print("   " + ("已 dispatch" if d.returncode == 0 else "dispatch 失敗：" + d.stderr.strip()[:120]))
+          print(f"本班補了 {n_fix} 個（dry={dry}）")
+          PY
+      - name: 接力下一班
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELAY: ${{ inputs.relay }}
+        run: |
+          if [ "${RELAY:-1}" = "0" ]; then echo "relay=0：不接力"; exit 0; fi
+          s=$(( $(date +%s) % 600 )); wait=$(( 600 - s )); [ "$wait" -le 5 ] && wait=0
+          echo "睡 $wait 秒到下一個 10 分鐘整點再接力"; [ "$wait" -gt 0 ] && sleep "$wait"
+          others=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sched_relay.yml/runs?per_page=10" \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .status != \"completed\")] | length" 2>/dev/null || echo "")
+          if [ -n "$others" ] && [ "$others" -gt 0 ]; then echo "已有 $others 班在排隊／執行，不接力（避免兩條鏈）"; exit 0; fi
+          for i in 1 2 3; do
+            gh workflow run sched_relay.yml --repo "$GITHUB_REPOSITORY" --ref main -f relay=1 -f dry=0 && { echo "已接力"; exit 0; }
+            sleep 20
+          done
+          echo "::error::接力 dispatch 連續 3 次失敗——手動 dispatch 一次 sched_relay 重新啟動"; exit 1
