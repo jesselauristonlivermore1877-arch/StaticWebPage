@@ -1,0 +1,414 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>預覽：集保大戶市場篩選（E154）</title>
+<style>
+:root{--bg:#f6f5f1;--ink-1:#1d1d1b;--ink-3:#5c5b57;--line:#dcd9d0;--acc:#b0842f;--surface:#fff;--up:#c0392b;--down:#1d9e75}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--ink-1:#ecebe7;--ink-3:#a4a29c;--line:#34363b;--acc:#d6a54a;--surface:#1f2125}}
+body{margin:0;background:var(--bg);color:var(--ink-1);font:15px/1.6 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 14px 60px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.sub{color:var(--ink-3);font-size:13px} .num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--ink-3)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:18px;align-items:start}
+.fwbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.fwlab{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.pill{padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-1);cursor:pointer}
+.pill.on{background:var(--acc);border-color:var(--acc);color:#12161a;font-weight:700}
+table{border-collapse:collapse;width:100%} th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
+th.r,td.r{text-align:right} .td-bars{display:grid;gap:3px} .td-row{display:grid;grid-template-columns:1fr 2fr auto;gap:8px}
+.td-axis{position:relative} .td-axis i{position:absolute;top:30%;height:40%} .td-axis i.up{background:var(--up)} .td-axis i.down{background:var(--down)}
+.rv-note{color:var(--ink-3);font-size:13px;margin:6px 0} .td-c{color:var(--ink-3);font-size:12px}
+</style></head><body><main>
+<h1>預覽：集保大戶持股加市場篩選</h1>
+<p class="sub">E154／M40：預設上市＋上櫃左右兩欄各 Top 20，可切含興櫃；公發不列。資料＝正式 data/tdcc.json、names.json、company.json；程式＝template.html tabTdcc() 同一段（族群 26 大類需 screen 資料，預覽未載，正式版不動）。</p>
+<div id="app"></div></main>
+<script>
+const CHEV="";
+const nf = (n, d = 0) => (n === null || n === undefined || Number.isNaN(n)) ? "—"
+  : Number(n).toLocaleString("zh-TW", {minimumFractionDigits: d, maximumFractionDigits: d});
+const sgn = (n, d = 0) => (n === null || n === undefined) ? "—" : (n > 0 ? "+" : "") + nf(n, d);
+const pc = (x, d = 2) => (x === null || x === undefined) ? "—" : (x > 0 ? "+" : "") + (x * 100).toFixed(d) + "%";
+const cls = n => n > 0 ? "up" : (n < 0 ? "down" : "flat");
+const yi = v => (v === null || v === undefined) ? "—" : nf(v / 1e8, 0) + " 億";
+/* 🔴 台股代號：4~6 位數字可帶一個結尾英文字。外國：NVDA／"LITE US"／"6981 JP"。
+   `etfFlowByStock` 是頂層函式，吃不到 ETF 頁籤裡那支同名的 helper，所以放這裡。 */
+const etfTW = h => (h && typeof h === "object" && h.tw !== undefined)
+  ? !!h.tw : /^\d{4,6}[A-Z]?$/.test(String((h && h.code) || h || "").trim());
+const esc = s => String(s ?? "").replace(/[&<>"]/g, m => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[m]));
+const el = (t, c, h, s) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; if (s) e.style.cssText = s; return e; };
+const chip = (name, code, mkt) =>
+  `<span class="name">${esc(name)}</span><span class="code">${esc(code)}</span>` + (mkt === "櫃" ? '<span class="code">櫃</span>' : mkt === "興櫃" || mkt === "公發" ? `<span class="code">${mkt}</span>` : "");   // 11-08：集保大戶的興櫃、公發
+function card(title, sub, node, help) {
+  const c = el("div", "card");
+  if (title) c.appendChild(el("h3", "", esc(title)));
+  if (sub) c.appendChild(el("div", "sub", esc(sub)));
+  if (node) c.appendChild(node);
+  if (help) {
+    const d = el("details");
+    d.appendChild(el("summary", "", CHEV + "<span>怎麼看這張表</span>"));
+    d.appendChild(el("div", "body", help));
+    c.appendChild(d);
+  }
+  return c;
+}
+
+function table(cols, rows, aligns, scroll, widths) {
+  const box = el("div", scroll ? "tbl scroll" : "tbl");
+  const t = el("table");
+  if (widths) {
+    const cg = el("colgroup");
+    widths.forEach(w => cg.appendChild(el("col", "", "", w ? `width:${w}` : "")));
+    t.appendChild(cg);
+  }
+  const thead = el("thead"), tr = el("tr");
+  cols.forEach((c, i) => tr.appendChild(el("th", aligns && aligns[i] === "r" ? "r" : (aligns && aligns[i] === "c" ? "c" : ""), esc(c))));
+  thead.appendChild(tr); t.appendChild(thead);
+  const tb = el("tbody");
+  rows.forEach(r => {
+    const x = el("tr");
+    if (r._grp) { x.className = "grp"; const td = el("td"); td.colSpan = cols.length; td.innerHTML = r._grp; x.appendChild(td); }
+    // 🟢 GEA 2026-08-28（B）：明細列。node 是 DOM 節點不是字串，所以走 appendChild。
+    else if (r._det) { x.className = "detrow"; const td = el("td"); td.colSpan = cols.length; td.appendChild(r._det); x.appendChild(td); }
+    else r.forEach((cell, i) => { const td = el("td", aligns && aligns[i] === "r" ? "r" : (aligns && aligns[i] === "c" ? "c" : "")); td.innerHTML = cell;
+      td.setAttribute("data-h", cols[i] || ""); x.appendChild(td); });
+    tb.appendChild(x);
+  });
+  t.appendChild(tb); box.appendChild(t);
+  tblFit(box);
+  return box;
+}
+
+/* 🟢 2026-09-25（手機／平板）：表格比容器寬就自動改成卡片（每列一張卡、每格「欄名：值」），
+   不出現橫向捲軸。依實際寬度判斷、不寫死斷點 —— 375／768／1024 都適用；視窗或容器變寬時自動切回表格。 */
+const _tblRO = typeof ResizeObserver === "function" ? new ResizeObserver(es => es.forEach(e => tblFitNow(e.target))) : null;
+/* 🔴 10-11 15:10（Evans P0-3）：全站禁用「一列一張直式卡片、欄名：值往下疊」—— 筆電中間欄一窄，大類明細就整片變成卡片。
+   改成：表格放不下 → 橫向捲動、第一欄（名稱）固定；只有手機（視窗 < 560px）才轉卡片。 */
+/* ↓ 自 template.html 原樣抽出 */
+function tblFit(box) {
+  if (box._fit) return;
+  box._fit = 1;
+  if (_tblRO) _tblRO.observe(box);
+  requestAnimationFrame(() => tblFitNow(box));
+}
+function tblFitNow(box) {
+  const t = box.querySelector(":scope > table");
+  if (!t || !box.clientWidth) return;
+  box.classList.remove("tcards", "tscroll");
+  if (t.scrollWidth > box.clientWidth + 2) box.classList.add(window.innerWidth < 560 ? "tcards" : "tscroll");
+}
+/* 表頭點擊排序（自寫的小表用；table() 產的表有自己的 sortable）：數字欄依數值、其餘依文字；再點一次反向 */
+function thSort(t, skip) {
+  const hr = t.tHead && t.tHead.rows[0];
+  if (!hr) return t;
+  const num = c => { const v = parseFloat(String(c.textContent).replace(/[,+%倍億張]/g, "")); return isNaN(v) ? null : v; };
+  [...hr.cells].forEach((th, i) => {
+    if ((skip || []).includes(i)) return;
+    th.classList.add("s"); th.title = "點一下排序";
+    th.onclick = () => {
+      const dir = th.dataset.dir === "-1" ? 1 : -1;
+      [...hr.cells].forEach(x => { delete x.dataset.dir; const a = x.querySelector(".ar"); if (a) a.remove(); });
+      th.dataset.dir = dir; th.insertAdjacentHTML("beforeend", `<span class="ar">${dir < 0 ? "▼" : "▲"}</span>`);
+      const tb = t.tBodies[0], R = [...tb.rows];
+      R.sort((a, b) => { const x = num(a.cells[i]), y = num(b.cells[i]);
+        if (x == null && y == null) return dir * a.cells[i].textContent.localeCompare(b.cells[i].textContent, "zh-Hant");
+        if (x == null) return 1; if (y == null) return -1; return dir * (x - y); });
+      R.forEach(r => tb.appendChild(r));
+    };
+  });
+  return t;
+}
+function sortTable(cols, rows, opt = {}) {
+  const box = el("div");
+  const st = {key: opt.sortKey ?? null, dir: opt.dir || -1, page: 0,
+              size: opt.size || 30, grouped: !!opt.group, open: new Set()};
+  // 🟢 GEA 2026-08-28（B）：opt.expand(row) 回一個 DOM 節點就會變成可展開的表。
+  // 沒傳 expand 的呼叫端完全不受影響 —— 下面每一處都用 opt.expand 守住。
+  const cellsOf = r => { if (!opt.expand) return r.c; const a = r.c.slice(); a._r = r; return a; };
+  if (opt.expand) PANEL_RESETS.push(() => {
+    if (st.open.size) { st.open.clear(); render(); }
+  });
+  const pager = el("div", "pager"), body = el("div");
+  box.appendChild(pager); box.appendChild(body);
+
+  function view() {
+    if (st.grouped || st.key === null) {
+      const g = {};
+      rows.forEach(r => (g[r.g || "—"] = g[r.g || "—"] || []).push(r));
+      const order = opt.groupOrder ? opt.groupOrder(g) : Object.keys(g);
+      const out = [];
+      // 🟢 GEA 2026-08-27C（⑥）：排序時保留分組，在「群內」排序。
+      // 舊行為是點欄位標題就把 st.grouped 關掉，分組標題整個消失 ——
+      // 轉強雷達那四個區塊一排序就看不見了。
+      const inSort = (st.key === null) ? opt.inGroupSort : (a, b) => {
+        const x = a.v[st.key], y = b.v[st.key];
+        if (x === y) return 0;
+        if (x === null || x === undefined) return 1;
+        if (y === null || y === undefined) return -1;
+        return (x > y ? 1 : -1) * st.dir;
+      };
+      // 每頁筆數在分群模式下原本是死的（選了完全沒反應，因為只有 flat 會 slice）。
+      // 改成「每一群各取前 N 筆」—— 轉強雷達第一群 107 檔不再把後面三群擠到看不見。
+      const cap = st.size || 0;
+      order.forEach(k => {
+        const all = inSort ? [...g[k]].sort(inSort) : g[k];
+        const cut = cap ? all.slice(0, cap) : all;
+        out.push({_grp: (opt.groupLabel ? opt.groupLabel(k, g[k]) : esc(k)) +
+          (cut.length < all.length
+            ? `<span class="num" style="font-weight:500;opacity:.62">顯示前 ${cut.length} / ${all.length}</span>`
+            : "")});
+        cut.forEach(r => out.push(cellsOf(r)));
+      });
+      return out;
+    }
+    const sorted = [...rows].sort((a, b) => {
+      const x = a.v[st.key], y = b.v[st.key];
+      if (x === y) return 0;
+      if (x === null || x === undefined) return 1;
+      if (y === null || y === undefined) return -1;
+      return (x > y ? 1 : -1) * st.dir;
+    });
+    return sorted.map(r => {
+      const a = opt.group
+        ? [`<span class="gcode" title="${esc(r.g)}">${esc(r.g)}</span>`, ...r.c] : r.c.slice();
+      if (opt.expand) a._r = r;
+      return a;
+    });
+  }
+
+  function render() {
+    const all = view();
+    const flat = !st.grouped && st.key !== null;
+    const useCols = (flat && opt.group) ? ["族群", ...cols] : cols;
+    const useAl = (flat && opt.group) ? ["", ...(opt.aligns || [])] : (opt.aligns || []);
+    // 分群模式每群會截斷，總筆數一律以 rows 為準，不能數畫出來的列。
+    const total = rows.length;
+    const size = st.size;
+    let shown = all;
+    if (size && flat) shown = all.slice(st.page * size, st.page * size + size);
+    // （明細列在下面插入，見 opt.expand）
+    // 🟢 GEA 2026-08-28（B）：明細列在「切完頁之後」才插進去，
+    // 這樣每頁筆數還是指資料列的數量，不會因為展開一列就少顯示一筆。
+    if (opt.expand) {
+      const out = [];
+      shown.forEach(r => {
+        out.push(r);
+        const k = r._r ? (r._r.k ?? r._r.g) : null;
+        if (k !== null && st.open.has(k)) {
+          const node = opt.expand(r._r);
+          if (node) out.push({_det: node});
+        }
+      });
+      shown = out;
+    }
+    body.innerHTML = "";
+
+    const t = table(useCols, shown, useAl, !flat, opt.widths);
+    if (opt.expand) {
+      // 🟢 GEA 2026-08-30（W-1）：只取 tbody 的**直接子列**。
+      // querySelectorAll("tbody tr") 會一路抓進明細列裡那張籌碼表的 <tr>，
+      // trs 因此比 shown 長，索引整個錯開 —— 症狀就是「點第二列展開第九列」。
+      const tb0 = t.querySelector("tbody");
+      const trs = tb0 ? [...tb0.children] : [];
+      trs.forEach((tr, i) => {
+        const r = shown[i];
+        if (!r || !r._r) return;
+        const k = r._r.k ?? r._r.g;
+        tr.className = (tr.className + " exp" + (st.open.has(k) ? " on" : "")).trim();
+        tr.onclick = () => {
+          if (st.open.has(k)) st.open.delete(k); else st.open.add(k);
+          render();
+        };
+      });
+    }
+    
+    [...t.querySelectorAll("th")].forEach((th, i) => {
+      const key = (flat && opt.group) ? i - 1 : i;
+      if (key < 0 || !(opt.sortable || []).includes(key)) return;
+      th.className = (th.className + " s").trim();
+      if (st.key === key) th.insertAdjacentHTML("beforeend", `<span class="ar">${st.dir < 0 ? "▼" : "▲"}</span>`);
+      th.onclick = () => {
+        if (st.key === key) st.dir = -st.dir; else { st.key = key; st.dir = -1; }
+        st.page = 0; render();
+      };
+    });
+    body.appendChild(t);
+    pager.innerHTML = "";
+    if (opt.group) {
+      // 原本按下去就 disabled，看起來像「開關不見了」。改成雙向切換。
+      const b = el("button", st.grouped ? "on" : "", st.grouped ? "✓ 依族群分群" : "依族群分群");
+      b.onclick = () => {
+        // 分群 → 全體：沿用目前選的欄位，不要跳回預設欄位。
+        if (st.grouped) { st.grouped = false; if (st.key === null) st.key = opt.sortKey ?? 0; }
+        else { st.grouped = true; }
+        st.page = 0; render();
+      };
+      pager.appendChild(b);
+    }
+    if (!flat) {
+      // 分群模式也給每頁筆數選單，不然要先點欄位才看得到，很難找
+      const sel0 = el("select");
+      [[30, "每頁 30"], [60, "每頁 60"], [120, "每頁 120"], [0, "全部"]].forEach(([v, l]) => {
+        const o = new Option(l, v); if (v === size) o.selected = true; sel0.appendChild(o);
+      });
+      sel0.onchange = () => { st.size = Number(sel0.value); st.page = 0; render(); };
+      pager.appendChild(sel0);
+    }
+    if (flat) {
+      const prev = el("button", "", "上一頁"), next = el("button", "", "下一頁");
+      const pages = size ? Math.ceil(total / size) : 1;
+      prev.disabled = st.page === 0; next.disabled = !size || st.page >= pages - 1;
+      prev.onclick = () => { st.page--; render(); };
+      next.onclick = () => { st.page++; render(); };
+      pager.appendChild(prev); pager.appendChild(next);
+      const from = size ? st.page * size + 1 : 1, to = size ? Math.min(total, (st.page + 1) * size) : total;
+      pager.appendChild(el("span", "", `第 ${from}–${to} 筆，共 ${total} 筆`));
+      const sel = el("select");
+      [[30, "每頁 30"], [60, "每頁 60"], [120, "每頁 120"], [0, "全部"]].forEach(([v, l]) => {
+        const o = new Option(l, v); if (v === size) o.selected = true; sel.appendChild(o);
+      });
+      sel.onchange = () => { st.size = Number(sel.value); st.page = 0; render(); };
+      pager.appendChild(sel);
+    } else {
+      pager.appendChild(el("span", "", `共 ${total} 筆 · 點欄位標題在各區塊內排序`));
+    }
+  }
+  render();
+  return box;
+}
+const D={screen:{big_map:{}}};
+function rsBigOf(c){return "";}
+function jfLoad(p){return fetch("../../"+p).then(r=>r.ok?r.json():null).catch(()=>null);}
+function jfMsg(p){return "載不到 "+p;}
+function coLoad(){return jfLoad("data/company.json");}
+function twNamesLoad(){return fetch("../../data/names.json").then(r=>r.ok?r.json():null).then(j=>{window.__TWN=(j&&j.names)||{};window.__TWNM=(j&&j.mkt)||{};return window.__TWN;}).catch(()=>null);}
+function n32Names(){return {};}
+function twName(c){return (window.__TWN||{})[c]||"";}
+
+/* ↓ 自 template.html（muse/m40）原樣抽出：tdLoad／tabTdcc／tdSpark 同一段程式 */
+var _tdW = null;
+function tdLoad() { if (!_tdW) _tdW = jfLoad("data/tdcc.json").then(v => { if (!v) _tdW = null; return v; }); return _tdW; }
+/* 第八批 14（Evans 09-28）：門檻可自訂（對齊集保分級邊界）；週期按鈕一律可按（資料不足就用最早一週，並講明） */
+let TD_TH = 400, TD_W = 1, TD_BIG = null, TD_VIEW = "chart", TD_MKT = "tw";   // M40：市場 上市＋上櫃（預設）／含興櫃     // 🟢 10-11（Evans 10-05 P1-8）：圖／列表切換，預設圖
+/* 變化的橫條圖（正右負左、依變化排序）：變化大的一眼看到 */
+function tdBars(items, unit, onPick) {
+  const w = el("div", "td-bars"), mx = Math.max(...items.map(x => Math.abs(x.d)), 1e-9);
+  items.forEach(x => {
+    const r = el("div", "td-row" + (onPick ? " pick" : ""), `<span class="td-n">${x.lab}</span>` +
+      `<span class="td-axis"><i class="${x.d >= 0 ? "up" : "down"}" style="${x.d >= 0 ? "left:50%" : "right:50%"};width:${(Math.abs(x.d) / mx * 50).toFixed(1)}%"></i></span>` +
+      `<span class="td-v num ${cls(x.d)}">${sgn(x.d, 2)}${unit}</span>`);
+    if (onPick) r.onclick = () => onPick(x);
+    w.appendChild(r);
+  });
+  return w;
+}
+const TD_EDGES = [1, 5, 10, 15, 20, 30, 40, 50, 100, 200, 400, 600, 800, 1000];
+/* 🟢 11-14（雲端Z，Evans 整合規劃 10）：個股長條圖只有名稱 → 名稱後面補代號（列表模式本來就有，chip 同款） */
+const tdLab = r => `${esc(r.v[0])} <span class="td-c">${esc(r.code)}</span>`;
+function tabTdcc() {
+  const root = el("div");
+  root.appendChild(el("div", "sub", "集保分散表載入中…"));
+  Promise.all([tdLoad(), coLoad(), twNamesLoad()]).then(([T, CO]) => {   // 11-08：等全市場名稱表（集保大戶缺名字）
+    if (!T || !(T.dates || []).length) { root.innerHTML = ""; root.appendChild(card("集保大戶持股", null, el("div", "empty jf-fail", jfMsg("data/tdcc.json")))); return; }
+    const co = (CO || {}).co || {}, ds = T.dates, L = ds.length - 1, NM = n32Names();
+    const val = (c, i) => {
+      if (TD_TH === 400 || TD_TH === 1000) { const r = (T.rows[c] || [])[i]; return r ? r[TD_TH === 400 ? 0 : 1] : null; }
+      const L15 = ((T.lv || {})[c] || [])[i]; if (!L15) return null;          // 自訂門檻只有追蹤名單（26 大類）有 15 個分級
+      const k = TD_EDGES.indexOf(TD_TH) + 1;                                   // 「N 張以上」＝分級 k+1～15（0 起算＝k～14）
+      return Math.round(L15.slice(k).reduce((t, v) => t + (v || 0), 0) * 100) / 100; };
+    const draw = () => {
+      root.innerHTML = "";
+      const b0 = Math.max(0, L - TD_W);
+      const bar = el("div", "fwbar");
+      bar.appendChild(el("span", "fwlab", "門檻"));
+      [400, 1000].forEach(k => { const b = el("button", "pill" + (TD_TH === k ? " on" : ""), `${nf(k)} 張以上`); b.onclick = () => { TD_TH = k; draw(); }; bar.appendChild(b); });
+      const sel = el("select", "td-sel"); TD_EDGES.forEach(k => { const o = el("option", "", `${nf(k)} 張以上`); o.value = k; if (k === TD_TH) o.selected = true; sel.appendChild(o); });
+      sel.onchange = () => { TD_TH = +sel.value; draw(); }; bar.appendChild(el("span", "fwlab", "　自訂")); bar.appendChild(sel);
+      bar.appendChild(el("span", "fwlab", "　比較"));
+      [[1, "上週"], [4, "4 週前"], [12, "12 週前"], [26, "26 週前"]].forEach(([k, t]) => { const b = el("button", "pill" + (TD_W === k ? " on" : ""), t); b.onclick = () => { TD_W = k; draw(); }; bar.appendChild(b); });
+      if (TD_BIG) { const b = el("button", "pill on", `族群：${esc(TD_BIG)} ✕`); b.onclick = () => { TD_BIG = null; draw(); }; bar.appendChild(b); }
+      bar.appendChild(el("span", "fwlab", "　顯示"));
+      [["chart", "圖"], ["list", "列表"]].forEach(([k, t]) => { const b = el("button", "pill" + (TD_VIEW === k ? " on" : ""), t); b.onclick = () => { TD_VIEW = k; draw(); }; bar.appendChild(b); });
+      bar.appendChild(el("span", "fwlab", "　市場"));
+      [["tw", "上市＋上櫃"], ["all", "含興櫃"]].forEach(([k, t]) => { const b = el("button", "pill" + (TD_MKT === k ? " on" : ""), t); b.onclick = () => { TD_MKT = k; draw(); }; bar.appendChild(b); });
+      root.appendChild(bar);
+      const lab = `${nf(TD_TH)} 張以上`, per = `${ds[b0]} → ${ds[L]}`;
+      const notes = [];
+      if (L - TD_W < 0) notes.push(`目前只有 ${ds.length} 週資料，「${TD_W === 1 ? "上週" : TD_W + " 週前"}」先用最早一週（${ds[0]}）比較`);
+      if (TD_TH !== 400 && TD_TH !== 1000) notes.push("自訂門檻只有追蹤名單（26 大類）的個股有分級資料；集保分級是固定級距，門檻只能選分級的邊界");
+      // 🔴 11-08（雲端G2，集保大戶缺名字）：名字一律 twName（全市場名稱表：上市、上櫃、興櫃、公發）；
+      //    集保分散表也收已下市／撤銷公開發行但集保仍有帳的代號（約 500 檔，現行名冊都查不到、沒有交易）→ 個股排行不列，上面註明檔數（11-08（五）：原本 push 在註明畫完之後、從沒顯示，搬到這裡）
+      const tdNm = c => twName(c) || (co[c] || {}).name || "";
+      // M40：市場別——names.json mkt 只有興櫃／公發有標，沒標＝上市或上櫃；上市／上櫃用 company.json 的 mkt（市／櫃）。
+      // 四碼 00 開頭 ETF（0050～0061）不在 company.json，皆為證交所上市，歸上市；其餘查不到歸「上市／上櫃未分」，不丟掉。公發一律不列。
+      const tdMkt = c => { const m = (window.__TWNM || {})[c]; if (m === "興櫃" || m === "公發") return m;
+        const cm = (co[c] || {}).mkt; if (cm === "市") return "上市"; if (cm === "櫃") return "上櫃";
+        if (/^00\d{2}$/.test(c)) return "上市"; return "上市／上櫃未分"; };
+      const tdMktOk = c => { const m = tdMkt(c); if (m === "公發") return false; return TD_MKT === "all" || m !== "興櫃"; };
+      const codes0 = Object.keys(T.rows).filter(c => (TD_BIG ? rsBigOf(c) === TD_BIG : /^\d{4}$/.test(c) && val(c, L) != null && val(c, b0) != null) && tdMktOk(c));
+      const codes = codes0.filter(c => tdNm(c)), nGone = codes0.length - codes.length;
+      if (nGone && !TD_BIG) notes.push(`個股排行不列 ${nGone} 檔已下市或撤銷公開發行（集保仍有帳，上市、上櫃、興櫃、公發名冊都查不到）`);
+      if (notes.length) root.appendChild(el("div", "rv-note", notes.map(esc).join("；")));
+      // 🟢 10-25 14:40（Evans 雲端 2）：圖模式改左右並排（照「自營選股」的 grid2），不再上下疊、柱狀圖不拉長；列表模式照舊上下
+      const G2 = TD_VIEW === "chart" ? el("div", "grid2") : root;
+      if (G2 !== root) root.appendChild(G2);
+      if (!TD_BIG) {
+        const agg = {};
+        Object.keys(T.rows).forEach(c => { const g = rsBigOf(c), sh = (co[c] || {}).shares; if (!g || !sh) return;
+          const a = val(c, L), b = val(c, b0); if (a == null || b == null) return;
+          const x = agg[g] = agg[g] || {g, n: 0, sh: 0, now: 0, was: 0}; x.n++; x.sh += sh; x.now += a * sh; x.was += b * sh; });
+        const rows = Object.values(agg).map(x => ({g: "", v: [x.g, x.n, x.now / x.sh, x.was / x.sh, (x.now - x.was) / x.sh],
+          c: [`<a href="javascript:void 0" class="td-g">${esc(x.g)}</a>`, `<span class="num">${x.n}</span>`, `<span class="num">${(x.now / x.sh).toFixed(2)}%</span>`,
+              `<span class="num flat">${(x.was / x.sh).toFixed(2)}%</span>`, `<span class="num ${cls(Math.round((x.now - x.was) / x.sh * 100))}">${sgn(Math.round((x.now - x.was) / x.sh * 100) / 100, 2)} 百分點</span>`]}));
+        const t = sortTable(["族群（26 大類）", "檔數", `${lab}持股比例`, `比較週`, "變化"], rows, {sortable: [1, 2, 3, 4], sortKey: 4, dir: -1, size: 30, aligns: ["", "r", "r", "r", "r"]});
+        t.addEventListener("click", e => { const a = e.target.closest(".td-g"); if (a) { TD_BIG = a.textContent; draw(); } });
+        const gb = Object.values(agg).map(x => ({lab: esc(x.g), g: x.g, d: Math.round((x.now - x.was) / x.sh * 100) / 100})).sort((a, b) => b.d - a.d);
+        G2.appendChild(card(`族群大戶持股（${lab}）`, `${per} · 成分股以股數加權 · 點族群看個股`, TD_VIEW === "chart" ? tdBars(gb, " 百分點", x => { TD_BIG = x.g; draw(); }) : t,
+          `集保結算所股權分散表：每週最後一個營業日，依持股張數分級的人數與持股比例。400 張以上＝分級 12～15、1,000 張以上＝分級 15；` +
+          `自訂門檻＝把「那個邊界以上」的分級加總（集保的分級是固定級距：1、5、10、15、20、30、40、50、100、200、400、600、800、1,000 張，門檻只能選這些邊界）。` +
+          `⚠ 集保的分級是依「證券存摺帳戶歸戶」，<b>外資、投信、法人帳戶也在裡面，分不出內資</b>；大戶比例上升代表籌碼往大帳戶集中，不一定是內資。` +
+          `族群值＝成分股的大戶持股股數合計 ÷ 普通股股數合計（股數取自公開資訊觀測站）。歷史週次由集保「股權分散表查詢」回補（只補追蹤名單）。這是籌碼統計，不是個股買賣建議。`));
+      }
+      const rows = codes.map(c => { const a = val(c, L), b = val(c, b0), nm = tdNm(c), n = (T.n_last || {})[c];
+        const sp = ds.map((_, i) => val(c, i)).slice(-Math.max(TD_W + 1, 8));
+        return {g: "", code: c, v: [nm, a, b, a != null && b != null ? a - b : null, n && (TD_TH === 400 || TD_TH === 1000) ? n[TD_TH === 400 ? 0 : 1] : null],
+          c: [chip(nm, c, (co[c] || {}).mkt || (window.__TWNM || {})[c] || ""), `<span class="num">${a == null ? "—" : a.toFixed(2) + "%"}</span>`, `<span class="num flat">${b == null ? "—" : b.toFixed(2) + "%"}</span>`,
+              a != null && b != null ? `<span class="num ${cls(a - b)}">${sgn(a - b, 2)}</span>` : "—", `<span class="num flat">${n && (TD_TH === 400 || TD_TH === 1000) ? nf(n[TD_TH === 400 ? 0 : 1]) : "—"}</span>`, tdSpark(sp)]}; });
+      const sb = rows.filter(r => r.v[3] != null).sort((a, b) => b.v[3] - a.v[3]);
+      const pickN = sb.length > 30 ? sb.slice(0, 15).concat(sb.slice(-15)) : sb;
+      if (TD_BIG && TD_VIEW === "chart") {         // 點進族群：增加／減少左右並排
+        const up = sb.filter(r => r.v[3] > 0).slice(0, 15), dn = sb.filter(r => r.v[3] < 0).slice(-15).reverse();
+        const tb = a => a.length ? tdBars(a.map(r => ({lab: tdLab(r), d: Math.round(r.v[3] * 100) / 100})), " 百分點") : el("div", "empty", "沒有");
+        G2.appendChild(card(`${TD_BIG}・大戶持股增加（${lab}）`, `${per} · 前 ${up.length} 檔`, tb(up)));
+        G2.appendChild(card(`${TD_BIG}・大戶持股減少（${lab}）`, `${per} · 前 ${dn.length} 檔`, tb(dn)));
+        return;
+      }
+      if (!TD_BIG && TD_VIEW === "chart" && TD_MKT === "tw") {
+        // M40：預設上市、上櫃左右兩欄各 Top 20（增加最多），欄位照外部強勢榜
+        const tdTop = g => sb.filter(r => tdMkt(r.code) === g).slice(0, 20);
+        const tdCol = (g, a) => card(`${g}・大戶持股增加 Top ${a.length}（${lab}）`, `${per} · 增加最多`,
+          a.length ? table(["排名", "代號", "名稱", `本週 ${lab}%`, "變化（百分點）"],
+            a.map((r, i) => [`<span class="num">${i + 1}</span>`, esc(r.code), esc(r.v[0]),
+              `<span class="num">${r.v[1].toFixed(2)}%</span>`, `<span class="num ${cls(r.v[3])}">${sgn(r.v[3], 2)}</span>`]),
+            ["r", "", "", "r", "r"]) : el("div", "empty", "沒有"));
+        const G3 = el("div", "grid2"); root.appendChild(G3);       // 上市、上櫃自成一排左右並排（不跟族群卡擠同一個 grid）
+        G3.appendChild(tdCol("上市", tdTop("上市")));
+        G3.appendChild(tdCol("上櫃", tdTop("上櫃")));
+        const un = tdTop("上市／上櫃未分");
+        if (un.length) root.appendChild(tdCol("上市／上櫃未分", un));
+        return;
+      }
+      G2.appendChild(card(TD_BIG ? `${TD_BIG}・個股大戶持股（${lab}）` : `個股大戶持股變化（${lab}）`, `${per} · ${rows.length} 檔 · ` + (TD_VIEW === "chart" ? `圖：增加最多與減少最多各 ${Math.min(15, Math.ceil(pickN.length / 2))} 檔` : "預設依變化排序"),
+        TD_VIEW === "chart" ? tdBars(pickN.map(r => ({lab: tdLab(r), d: Math.round(r.v[3] * 100) / 100})), " 百分點") : sortTable(["個股", "持股比例", "比較週", "變化（百分點）", "大戶人數（最新週）", "走勢"], rows, {sortable: [1, 2, 3, 4], sortKey: 3, dir: -1, size: 30, aligns: ["", "r", "r", "r", "r", ""]})));
+    };
+    draw();
+  });
+  return root;
+}
+function tdSpark(a) {
+  const v = a.filter(x => x != null); if (v.length < 2) return "";
+  const lo = Math.min(...v), hi = Math.max(...v), W = 90, H = 22, X = i => i / (a.length - 1) * W, Y = x => H - 2 - (x - lo) / ((hi - lo) || 1) * (H - 4);
+  let d = "", pen = false; a.forEach((x, i) => { if (x == null) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(x).toFixed(1); pen = true; });
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="${v.at(-1) >= v[0] ? "var(--up)" : "var(--down)"}" stroke-width="1.6"/></svg>`;
+}
+document.getElementById("app").appendChild(tabTdcc());
+</script></body></html>
