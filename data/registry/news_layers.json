@@ -181,8 +181,9 @@
   "within_min": 15,
   "pts": 1
  },
+ "primary_pts": 2,
  "_說明": "雲端 news_layers.py 產生，不要手改；Worker 與 news_live 共用",
- "explain": "重磅分數＝事件（併購／大單／財測 +3；外資報告、政策 +2；回購、漲跌停、停工、破產等 +2；增減資、經營層異動 +1；只取最高一項）＋公司權重（台股代號或標題提到的名單公司：市值前 50 名 +2、前 150 名 +1；成交金額前 50 名 +1；屬資金主流族群 +1；美股大型公司 +2）＋同時報導（每多 1 家權威來源 +1，最多 +2，6 小時內）＋速度（發布後 15 分內抓到 +1）；基準日、股東會、除權息、例行公告一律 0 分。≥ 5 分標重磅。",
+ "explain": "重磅分數＝事件（併購／大單／財測 +3；外資報告、政策 +2；回購、漲跌停、停工、破產等 +2；增減資、經營層異動 +1；只取最高一項）＋公司權重（台股代號或標題提到的名單公司：市值前 50 名 +2、前 150 名 +1；成交金額前 50 名 +1；屬資金主流族群 +1；美股大型公司 +2）＋同時報導（每多 1 家權威來源 +1，最多 +2，6 小時內）＋速度（發布後 15 分內抓到 +1）＋一手原文（配到官方文件／申報／新聞稿 +2）；基準日、股東會、除權息、例行公告一律 0 分。≥ 5 分標重磅。",
  "junk": "Seasonal Returns Chart|Stock Price, News, Quote|Interactive Stock Chart|Latest Stock News & Headlines|Stock Forecasts?$|Latest Press Releases & Corporate News|Balance Sheet$|Options Chain|Charts, Data & News|Historical (?:Prices|Returns|Data)|Stock Quote|Price History|Returns Chart|股價走勢圖|即時股價|報酬率表|歷史股價|技術分析圖|(?:8-K|10-Q|10-K|S-1|20-F|6-K) & SEC Filings|相關報導$|個股概覽 \\| 個股|股市最新爆料，掌握股友們|熱門同學 - 股市",
  "must": {
   "產業與科技": "人工智慧|人工智能|晶片|半導體|伺服器|算力|資料中心|雲端|製程|晶圓|封裝|記憶體|供應鏈|財報|營收|獲利|出貨|訂單|產能|擴產|資本支出|模型|輝達|台積|蘋果|微軟|谷歌|亞馬遜|特斯拉|機器人|自駕|電動車|衛星|光通訊|矽光子|載板|散熱|液冷|被動元件|玻璃基板|面板|手機|筆電|專利|併購|收購|上市|股價|市值|法說|營運|產業|科技|メモリ|半導体|메모리|반도체|인공지능|파운드리|삼성전자|하이닉스|증시|코스피|價量|漲價|報價|需求|設備|(?<![A-Za-z])(?:AI|GPU|CoWoS|HBM|DRAM|NAND|ABF|PCB|MLCC|CPO|5G|6G|PC|EV|IPO|Nvidia|TSMC|Apple|Microsoft|Google|Meta|Amazon|Tesla|OpenAI|Anthropic|Micron|Samsung|SK Hynix|Intel|AMD|Broadcom|chips?|semiconductors?|servers?|data cent(?:er|re)s?|cloud|foundry|fabs?|wafers?|packaging|memory|supply chain|earnings|revenue|profit|guidance|shipments?|capex|models?|robots?|robotics|satellites?|acqui\\w*|shares|stocks?)(?![A-Za-z])",
