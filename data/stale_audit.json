@@ -1,8 +1,7 @@
 {
- "asof": "2026-12-13 13:57",
+ "asof": "2026-12-13 22:01",
  "first_stale": {
-  "docs/data/pick_edm.json#cb_px|EDM 可轉債・可轉債〔cb_px〕": "2026-12-12",
-  "docs/data/pick_edm.json#aetf_h_ETF27|EDM 主動式 ETF 依基金・ETF27・復華台灣新星式ETF基金〔aetf_h_ETF27〕": "2026-12-12"
+  "docs/data/pick_edm.json#cb_px|EDM 可轉債・可轉債〔cb_px〕": "2026-12-12"
  },
  "rows": [
   {
@@ -2060,7 +2059,7 @@
    "block_streak": null
   },
   {
-   "name": "EDM 主動式 ETF 推估成本・ETF27・ETF27〔aetf_c_ETF27〕",
+   "name": "EDM 主動式 ETF 推估成本・ETF27・復華台灣新星式ETF基金〔aetf_c_ETF27〕",
    "path": "docs/data/pick_edm.json#aetf_c_ETF27",
    "date": "2026-12-11",
    "freq": "td",
@@ -3259,12 +3258,12 @@
   {
    "name": "EDM 主動式 ETF 依基金・ETF27・復華台灣新星式ETF基金〔aetf_h_ETF27〕",
    "path": "docs/data/pick_edm.json#aetf_h_ETF27",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 3,
-   "stale": true,
+   "lag_td": 0,
+   "days": 2,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
    "note": "",
@@ -4515,40 +4514,40 @@
   {
    "name": "EDM 集保大戶・集保大戶〔t1000〕",
    "path": "docs/data/pick_edm.json#t1000",
-   "date": "2026-12-11",
+   "date": "2026-12-04",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 0,
-   "days": 2,
+   "lag_td": 5,
+   "days": 9,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_ext；集保週資料）",
    "who": "雲端",
-   "note": "集保每週五資料、隔週公布",
+   "note": "集保每週五資料、隔週公布；今天核對沒過、沒出卡（上次通過 12-04）：1101 2026-12-11 400 張以上 149.24／1000 張以上 142.46 ≠ 落地資料 93.97／91.19；2002 2026-12-11 400 張以上 75.42／1000 張以上 58.2 ≠ 落地資料 21.72／8.37",
    "why": [],
-   "blocked": false,
+   "blocked": true,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 1
   },
   {
    "name": "EDM 集保大戶・集保大戶〔t400〕",
    "path": "docs/data/pick_edm.json#t400",
-   "date": "2026-12-11",
+   "date": "2026-12-04",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 0,
-   "days": 2,
+   "lag_td": 5,
+   "days": 9,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_ext；集保週資料）",
    "who": "雲端",
-   "note": "集保每週五資料、隔週公布",
+   "note": "集保每週五資料、隔週公布；今天核對沒過、沒出卡（上次通過 12-04）：1101 2026-12-11 400 張以上 149.24／1000 張以上 142.46 ≠ 落地資料 93.97／91.19；2002 2026-12-11 400 張以上 75.42／1000 張以上 58.2 ≠ 落地資料 21.72／8.37",
    "why": [],
-   "blocked": false,
+   "blocked": true,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 1
   },
   {
    "name": "EDM 標籤・法人籌碼〔chips〕",
@@ -6071,7 +6070,7 @@
    "cid": "threads_search"
   }
  ],
- "n_stale": 2,
+ "n_stale": 1,
  "tg_day": "2026-12-13",
  "fp": {
   "insider_mp": {
