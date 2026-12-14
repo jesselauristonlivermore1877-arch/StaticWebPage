@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-14 13:18",
+ "asof": "2026-12-14 14:11",
  "first_stale": {},
  "rows": [
   {
@@ -4423,11 +4423,11 @@
   {
    "name": "EDM 極端情緒之後・極端情緒〔senti_ext〕",
    "path": "docs/data/pick_edm.json#senti_ext",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_sentiment）",
    "who": "雲端",
@@ -4746,21 +4746,21 @@
   {
    "name": "EDM 本週市場主軸・AI 燒錢，〔theme_week〕",
    "path": "docs/data/pick_edm.json#theme_week",
-   "date": "2026-12-14",
+   "date": "2026-12-11",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 0,
+   "days": 3,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（theme_edm）",
    "who": "雲端",
-   "note": "",
+   "note": "今天核對沒過、沒出卡（上次通過 12-11）：加權指數 2026-12-07 38886.28 → 2026-12-14 37028.17：market_series ✗ 不一致",
    "why": [],
-   "blocked": false,
+   "blocked": true,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 1
   },
   {
    "name": "EDM 落點分析・落點分析〔tp〕",
@@ -5299,11 +5299,11 @@
   {
    "name": "市場氣氛讀數（E158 六成分現況卡，描述現況非預測）",
    "path": "docs/data/mood_read.json",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml「市場氣氛讀數（E158）」（tools/mood_read.py --refresh）",
    "who": "雲端",
@@ -5449,11 +5449,11 @@
   {
    "name": "權證",
    "path": "docs/data/warrant.json",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml warrant.py",
    "who": "雲端",
@@ -5480,11 +5480,11 @@
   {
    "name": "國安基金／限空令歷史",
    "path": "docs/data/nsf_history.json",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml tools/nsf_history.py",
    "who": "雲端",
@@ -5623,7 +5623,7 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2026-12-14 12:01：正常 資料到 12:01",
+   "note": "最後檢查 2026-12-14 13:01：正常 資料到 13:02",
    "why": [],
    "cid": "live_watch"
   },
@@ -5735,11 +5735,11 @@
   {
    "name": "盤中資金流落地（data/intraday）",
    "path": "data/intraday/*",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "W 本機 dash_live／intraday_flow（讀 S 的 TXF_SJ 共用檔）",
    "who": "W",
@@ -5930,11 +5930,11 @@
   {
    "name": "大盤（web_data.market／series／breadth）",
    "path": "data/web_data.json",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "雲端",
@@ -5990,11 +5990,11 @@
   {
    "name": "委買委賣（web_data.orders）",
    "path": "data/web_data.json",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "雲端",
@@ -6126,9 +6126,9 @@
    "item": "docs/data/logo/*",
    "n": 387,
    "ex": [
-    "docs/data/logo/2474.png",
-    "docs/data/logo/8039.png",
-    "docs/data/logo/2360.png"
+    "docs/data/logo/6670.png",
+    "docs/data/logo/2371.png",
+    "docs/data/logo/3702.png"
    ]
   },
   {
