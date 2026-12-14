@@ -1,8 +1,6 @@
 {
- "asof": "2026-12-14 21:12",
- "first_stale": {
-  "docs/data/pick_edm.json#tf_chip|EDM 轉折流向・法人籌碼・法人轉向〔tf_chip〕": "2026-12-14"
- },
+ "asof": "2026-12-14 21:58",
+ "first_stale": {},
  "rows": [
   {
    "name": "新聞重要度評分（M18＋M22，週報必收 Top 10 依據）",
@@ -882,7 +880,7 @@
    "stale": false,
    "owner": "雲端 daily.yml buyback.py",
    "who": "雲端",
-   "note": "",
+   "note": "12-14 E149-4 起含第二基準 curve_ew／hz.*.exc_ew（同市場等權平均，study 內 verify_ew 核對沒過就不發布）",
    "why": [],
    "cid": "buyback"
   },
@@ -3570,11 +3568,11 @@
   {
    "name": "EDM 地緣政治・地緣政治〔ev_geo〕",
    "path": "docs/data/pick_edm.json#ev_geo",
-   "date": "2026-12-08",
+   "date": "2026-12-14",
    "freq": "evx",
    "allow": 0,
-   "lag_td": 3,
-   "days": 6,
+   "lag_td": 0,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_event）",
    "who": "雲端",
@@ -4463,11 +4461,11 @@
   {
    "name": "EDM 融資 × 指數 × 體感・市場體感〔senti_mf〕",
    "path": "docs/data/pick_edm.json#senti_mf",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_sentiment）",
    "who": "雲端",
@@ -4691,11 +4689,11 @@
   {
    "name": "EDM 標籤・資金軌跡 C〔trail_C〕",
    "path": "docs/data/pick_edm.json#tab:trail_C",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -4710,12 +4708,12 @@
   {
    "name": "EDM 轉折流向・法人籌碼・法人轉向〔tf_chip〕",
    "path": "docs/data/pick_edm.json#tf_chip",
-   "date": null,
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 0,
-   "lag_td": null,
-   "days": null,
-   "stale": true,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
    "note": "",
@@ -5299,6 +5297,52 @@
    "cid": "margin"
   },
   {
+   "name": "營收成長頁籤（E153）：五層 43 家＋全市場月營收年增／月增／近兩年新高／今年累計",
+   "path": "docs/data/revenue_tab.json",
+   "date": "2026-12-14",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml「營收成長頁籤（E153）」（tools/revenue_tab.py）",
+   "who": "雲端",
+   "note": "12-14 晚 Evans：「其他預覽都沒問題」上正式；主資料 data/mrev_hist.json，核對 fund.json mrev（OpenAPI t187ap05）；每月 10 日前陸續公布，未公布不當 0；12-14 總指揮：date 改讀 meta.gen（meta.latest 是民國年月 11511，停更總表讀不到），每交易日重算",
+   "why": [],
+   "cid": "revenue_tab",
+   "at": "2026-12-14"
+  },
+  {
+   "name": "公司標誌（E162，今日一眼漲跌榜／熱力圖市值版／集保大戶個股／量化 EDM 籌碼流向）",
+   "path": "docs/data/logo/credits.csv",
+   "date": null,
+   "freq": "static",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "總指揮代推 StaticWebPage docs/data/logo（Muse M48 素材＋目視剔錯圖；補圖照 missing.txt）",
+   "who": "雲端",
+   "note": "12-14 晚 Evans：「其他預覽都沒問題」上正式；前端先讀 credits.csv 當名冊，名冊外畫代號首字色塊、不發 404",
+   "why": [],
+   "cid": "co_logo"
+  },
+  {
+   "name": "首頁今日一眼（E157 摘要列：大盤櫃買、漲跌幅前 5、接下來事件、強勢族群、最新量化 EDM）",
+   "path": "",
+   "date": null,
+   "freq": "static",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "前端組裝（template tgDraw），不另產檔；資料各自由 world_idx／margin／chips_daily／names／calendar／radar／stock_bars／pick_edm／co_logo 合約管",
+   "who": "雲端",
+   "note": "12-14 晚 Evans：「其他預覽都沒問題」上正式；首頁 #today-glance，閒置時才載",
+   "why": [],
+   "cid": "today_glance"
+  },
+  {
    "name": "市場氣氛讀數（E158 六成分現況卡，描述現況非預測）",
    "path": "docs/data/mood_read.json",
    "date": "2026-12-14",
@@ -5331,11 +5375,11 @@
   {
    "name": "研究文：維持率 120／斷頭賣壓／換月價差",
    "path": "docs/data/art/maint_120.json",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml tools/maint_120.py",
    "who": "雲端",
@@ -5947,11 +5991,11 @@
   {
    "name": "期權籌碼（web_data.options）",
    "path": "data/web_data.json",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data） 期交所",
    "who": "雲端",
@@ -6110,7 +6154,7 @@
    "cid": "threads_search"
   }
  ],
- "n_stale": 1,
+ "n_stale": 0,
  "tg_day": "2026-12-14",
  "fp": {
   "insider_mp": {
@@ -6122,32 +6166,5 @@
    "since": "2026-12-14"
   }
  },
- "unmanaged": [
-  {
-   "kind": "檔案",
-   "item": "docs/data/logo/*",
-   "n": 426,
-   "ex": [
-    "docs/data/logo/2474.png",
-    "docs/data/logo/2801.png",
-    "docs/data/logo/8039.png"
-   ]
-  },
-  {
-   "kind": "檔案",
-   "item": "docs/data/revenue_tab.json",
-   "n": 1,
-   "ex": [
-    "docs/data/revenue_tab.json"
-   ]
-  },
-  {
-   "kind": "檔案",
-   "item": "docs/data/revenue_tab_all.json",
-   "n": 1,
-   "ex": [
-    "docs/data/revenue_tab_all.json"
-   ]
-  }
- ]
+ "unmanaged": []
 }
