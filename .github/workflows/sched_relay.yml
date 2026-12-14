@@ -83,6 +83,40 @@ jobs:
                   print("   " + ("已 dispatch" if d.returncode == 0 else "dispatch 失敗：" + d.stderr.strip()[:120]))
           print(f"本班補了 {n_fix} 個（dry={dry}）")
           PY
+      - name: 每日戰情被擠掉自動補跑
+        # 12-14【新】總指揮：daily 與 25 支 workflow 共用 daily-build 佇列；GitHub 一個佇列只留 1 個等待中，
+        #   新排進來的會把等待中的取消（12-14 18:40 那班就被 19:31 回補內部人擠掉，整晚沒更新）。
+        #   這裡看 daily 最近一班：是 cancelled、3 小時內、之後沒有排隊／執行中／成功的班 → 補 dispatch 一次。
+        #   防無限補：3 小時內 daily 已被取消 ≥4 班就不再補，改發 ::error:: 讓人看。
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY: ${{ inputs.dry }}
+        run: |
+          python - <<'PY'
+          import os, json, subprocess, datetime as dt
+          repo = os.environ["GITHUB_REPOSITORY"]; dry = os.environ.get("DRY") == "1"
+          now = dt.datetime.now(dt.timezone.utc)
+          r = subprocess.run(["gh", "api", f"repos/{repo}/actions/workflows/daily.yml/runs?per_page=15"], capture_output=True, text=True)
+          if r.returncode != 0:
+              print("⚠ 查不到 daily 執行紀錄：" + r.stderr.strip()[:100]); raise SystemExit(0)
+          runs = json.loads(r.stdout).get("workflow_runs", [])
+          if not runs:
+              print("・daily 沒有執行紀錄"); raise SystemExit(0)
+          t = lambda x: dt.datetime.fromisoformat(x["created_at"].replace("Z", "+00:00"))
+          last = runs[0]
+          if last["status"] != "completed" or last.get("conclusion") != "cancelled":
+              print(f"✓ daily 最近一班 {last['created_at']} {last['status']}/{last.get('conclusion')}，不用補"); raise SystemExit(0)
+          if now - t(last) > dt.timedelta(hours=3):
+              print("・daily 最近一班被取消但已超過 3 小時，交給下一個正常班"); raise SystemExit(0)
+          n_cancel = sum(1 for x in runs if x.get("conclusion") == "cancelled" and now - t(x) <= dt.timedelta(hours=3))
+          if n_cancel >= 4:
+              print(f"::error::daily 3 小時內被取消 {n_cancel} 班，停止自動補跑，請人工查 daily-build 佇列"); raise SystemExit(0)
+          print(f"✗ daily {last['created_at']} 被取消（3 小時內第 {n_cancel} 班）→ 補 dispatch")
+          if not dry:
+              d = subprocess.run(["gh", "workflow", "run", "daily.yml", "--repo", repo, "--ref", "main"], capture_output=True, text=True)
+              print("   " + ("已 dispatch" if d.returncode == 0 else "dispatch 失敗：" + d.stderr.strip()[:120]))
+          PY
       - name: 接力下一班
         if: always()
         env:
