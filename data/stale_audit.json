@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-15 01:40",
+ "asof": "2026-12-15 05:37",
  "first_stale": {
   "docs/data/pick_edm.json#aetf_f_00986A|EDM 主動式 ETF・00986A・台新龍頭成長〔aetf_f_00986A〕": "2026-12-15",
   "docs/data/gea_combos.json|GEA策略組合（策略 › GEA策略組合，跟程式績效同一層）": "2026-12-15",
@@ -69,25 +69,17 @@
   {
    "name": "法說逐字稿",
    "path": "docs/data/ir/tr/*_20??-??-??.json",
-   "date": "2026-12-11",
+   "date": "2026-12-15",
    "freq": "ev",
    "allow": 5,
-   "lag_td": 1,
-   "days": 4,
+   "lag_td": 0,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 gemini_watch／ir_transcribe_one",
    "who": "W",
    "note": "有官方錄音才有",
    "why": [],
-   "cid": "ir_tr",
-   "up_info": [
-    {
-     "up": "ir_slides",
-     "first_newer": "2026-12-15",
-     "up_last": "2026-12-15",
-     "lag_td": 0
-    }
-   ]
+   "cid": "ir_tr"
   },
   {
    "name": "AI 研究報告（公司產業報告）",
@@ -102,25 +94,10 @@
    "who": "W",
    "note": "規則：有官方逐字稿才產（11-09 C）→ 上游看逐字稿",
    "why": [],
-   "cid": "company_report"
-  },
-  {
-   "name": "產業動向",
-   "path": "data/industry_notes/*.md",
-   "date": "2026-12-12",
-   "freq": "ev",
-   "allow": 5,
-   "lag_td": 1,
-   "days": 3,
-   "stale": false,
-   "owner": "W 本機排程 GEA 法說報告（ir_report_watch）／gemini_watch",
-   "who": "W",
-   "note": "上游：法說簡報",
-   "why": [],
-   "cid": "industry_notes",
+   "cid": "company_report",
    "up_info": [
     {
-     "up": "ir_slides",
+     "up": "ir_tr",
      "first_newer": "2026-12-15",
      "up_last": "2026-12-15",
      "lag_td": 0
@@ -128,13 +105,28 @@
    ]
   },
   {
-   "name": "產業動向（網站檔）",
-   "path": "docs/data/industry_notes.json",
-   "date": "2026-12-12",
+   "name": "產業動向",
+   "path": "data/industry_notes/*.md",
+   "date": "2026-12-15",
    "freq": "ev",
    "allow": 5,
-   "lag_td": 1,
-   "days": 3,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "W 本機排程 GEA 法說報告（ir_report_watch）／gemini_watch",
+   "who": "W",
+   "note": "上游：法說簡報",
+   "why": [],
+   "cid": "industry_notes"
+  },
+  {
+   "name": "產業動向（網站檔）",
+   "path": "docs/data/industry_notes.json",
+   "date": "2026-12-15",
+   "freq": "ev",
+   "allow": 5,
+   "lag_td": 0,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml industry_notes.py",
    "who": "雲端",
@@ -176,7 +168,7 @@
     {
      "up": "ir_tr",
      "first_newer": "2026-12-10",
-     "up_last": "2026-12-11",
+     "up_last": "2026-12-15",
      "lag_td": 3
     }
    ]
@@ -464,11 +456,11 @@
   {
    "name": "盤勢緊急通知",
    "path": "docs/data/market_alert.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 market_alert",
    "who": "W",
@@ -644,11 +636,11 @@
   {
    "name": "注意股",
    "path": "docs/data/attention.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml attention.py",
    "who": "雲端",
@@ -5606,11 +5598,11 @@
   {
    "name": "正式站巡檢",
    "path": "docs/data/site_smoke.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 site_smoke.yml",
    "who": "雲端",
@@ -5816,11 +5808,11 @@
   {
    "name": "美國官方來源（EDGAR／Federal Register／Fed／白宮）",
    "path": "docs/data/us_official/latest.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 rc_chain.yml tools/us_official.py（每小時 :23）",
    "who": "雲端",
@@ -5876,11 +5868,11 @@
   {
    "name": "意見領袖／法說頻道 YouTube 新片與直播預告（YouTube Data API）",
    "path": "docs/data/api_feeds/yt_new.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 api_feeds.yml tools/api_feeds.py youtube（每小時；約 20 單位／班）",
    "who": "雲端",
@@ -6011,11 +6003,11 @@
   {
    "name": "期權籌碼（web_data.options）",
    "path": "data/web_data.json",
-   "date": "2026-12-14",
+   "date": "2026-12-11",
    "freq": "td",
    "allow": 1,
-   "lag_td": 0,
-   "days": 1,
+   "lag_td": 1,
+   "days": 4,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data） 期交所",
    "who": "雲端",
