@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>快訊（預覽 E129）</title><style>body{font-family:system-ui,'Noto Sans TC',sans-serif;margin:16px;background:#111;color:#eee}h1{font-size:20px}.sub{color:#aaa;font-size:12px}button{background:#26262e;color:#eee;border:1px solid #444;border-radius:999px;padding:5px 12px;cursor:pointer;margin:2px}button.on{background:#e0a93f;color:#111;font-weight:700}table{border-collapse:collapse;width:100%}td,th{padding:6px;text-align:left;border-bottom:1px solid #333;vertical-align:top}a{color:#8ab4f8}.num{font-variant-numeric:tabular-nums}.imp{font-weight:700}.note{color:#aaa;font-size:12px;line-height:1.6}</style></head>
+<body><h1>快訊（預覽）</h1><div id="meta" class="sub">載入中…</div><div id="filters"></div><div id="root">載入中…</div>
+<p class="note">預覽頁（noindex）：資料讀 docs/data/flash/latest.json，依重要度（衰減後）排序；只整理公開資訊，不構成投資建議。</p>
+<script>
+const nf=(n,d=0)=>(n===null||n===undefined||Number.isNaN(n))?"—":Number(n).toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const el=(t,c,h,s)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;if(s)e.style.cssText=s;return e;};
+const fmtTs=s=>{if(!s)return"—";const d=new Date(s);return isNaN(d)?esc(s):d.toLocaleString("zh-TW",{timeZone:"Asia/Taipei",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});};
+let ITEMS=[],CAT="全部";
+function render(){
+ const rows=ITEMS.filter(x=>CAT==="全部"||x.cat===CAT);
+ const root=document.getElementById("root");
+ root.innerHTML=rows.length?`<table><tr><th>時間（台北）</th><th>來源</th><th>分類</th><th>重要度</th><th>標題</th></tr>${rows.map(x=>`<tr><td class="num">${fmtTs(x.ts_pub)}</td><td>${esc(x.src)}</td><td>${esc(x.cat||"未分類")}</td><td class="num imp">${nf(x.imp_decayed??x.imp,1)}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>${(x.tickers&&x.tickers.length)?` <span class="sub">${esc(x.tickers.join(" "))}</span>`:""}</td></tr>`).join("")}</table>`:"此分類目前無快訊";
+ document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("on",b.dataset.cat===CAT));
+}
+(async()=>{try{
+ const r=await fetch("../../data/flash/latest.json",{cache:"no-cache"});if(!r.ok)throw new Error("latest.json HTTP "+r.status);
+ const D=await r.json();ITEMS=(D.items||[]).slice().sort((a,b)=>(b.imp_decayed??b.imp??0)-(a.imp_decayed??a.imp??0));
+ document.getElementById("meta").textContent=`資料時間 ${fmtTs(D.asof)}（台北）・共 ${nf(D.count??ITEMS.length)} 則`;
+ const cats=["全部",...new Set(ITEMS.map(x=>x.cat||"未分類"))];
+ const f=document.getElementById("filters");
+ cats.forEach(c=>{const b=el("button","",esc(c));b.dataset.cat=c;b.onclick=()=>{CAT=c;render();};f.appendChild(b);});
+ render();
+}catch(e){document.getElementById("root").textContent="載入失敗："+e.message;console.error(e);}})();
+</script></body></html>
