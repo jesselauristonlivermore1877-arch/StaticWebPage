@@ -351,6 +351,14 @@ jobs:
         timeout-minutes: 8
         run: python tools/mood_read.py ../site --refresh || { echo "::warning::市場氣氛讀數沒產出（網站沿用上一份）"; echo "市場氣氛讀數沒產出（網站沿用上一份）" >> "$RUNNER_TEMP/soft_fail.txt"; }
 
+      # 🟢 12-14 晚（E153，Evans：「其他預覽都沒問題」）：營收成長頁籤資料 → docs/data/revenue_tab.json（五層 43 家）＋revenue_tab_all.json（全市場）
+      #    只讀 data/mrev_hist.json＋docs/data/fund.json（上面 build_web 剛寫好），不打網路；預覽 tools/revenue_tab_preview.py 同一個 main()；失敗不擋（網站沿用上一份）
+      - name: 營收成長頁籤（E153）
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python tools/revenue_tab.py ../site || { echo "::warning::營收成長頁籤沒產出（網站沿用上一份）"; echo "營收成長頁籤沒產出（網站沿用上一份）" >> "$RUNNER_TEMP/soft_fail.txt"; }
+
       # 🟢 12-07（雲端舊58，Evans 核准「投資經典」頁籤）：散戶心聲 27 站對照台股 → docs/retail_cycle/index.html＋docs/data/retail_cycle.json
       #    只讀上面各步寫好的檔（mkt_overlay、法人、期權籌碼、根因、總經、週報），程式判斷、不用 Gemini；失敗不擋（網站沿用上一份）
       - name: 散戶投資經典（27 站）
