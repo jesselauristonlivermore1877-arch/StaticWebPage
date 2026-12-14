@@ -343,6 +343,14 @@ jobs:
         timeout-minutes: 5
         run: python tools/mkt_overlay.py ../site ../site/docs/data/mkt_overlay.json
 
+      # 🟢 12-14（E158，總指揮；Evans：「照你建議上」）：市場氣氛讀數＝六成分現況卡（描述現況、非預測）→ docs/data/mood_read.json
+      #    讀 data/bars（上面 build_web 剛寫好）＋data/mood_px（加權／VIX／HYG，--refresh 抓近 3 個月合併，抓失敗沿用快取）；失敗不擋（網站沿用上一份）
+      - name: 市場氣氛讀數（E158）
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python tools/mood_read.py ../site --refresh || { echo "::warning::市場氣氛讀數沒產出（網站沿用上一份）"; echo "市場氣氛讀數沒產出（網站沿用上一份）" >> "$RUNNER_TEMP/soft_fail.txt"; }
+
       # 🟢 12-07（雲端舊58，Evans 核准「投資經典」頁籤）：散戶心聲 27 站對照台股 → docs/retail_cycle/index.html＋docs/data/retail_cycle.json
       #    只讀上面各步寫好的檔（mkt_overlay、法人、期權籌碼、根因、總經、週報），程式判斷、不用 Gemini；失敗不擋（網站沿用上一份）
       - name: 散戶投資經典（27 站）
