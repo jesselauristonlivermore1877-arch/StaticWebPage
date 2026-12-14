@@ -1,6 +1,8 @@
 {
- "asof": "2026-12-14 10:19",
- "first_stale": {},
+ "asof": "2026-12-14 10:49",
+ "first_stale": {
+  "docs/data/pick_edm.json#cb_px|EDM 可轉債・可轉債〔cb_px〕": "2026-12-14"
+ },
  "rows": [
   {
    "name": "新聞重要度評分（M18＋M22，週報必收 Top 10 依據）",
@@ -3359,21 +3361,23 @@
   {
    "name": "EDM 可轉債・可轉債〔cb_px〕",
    "path": "docs/data/pick_edm.json#cb_px",
-   "date": "2026-12-11",
+   "date": null,
    "freq": "td",
    "allow": 1,
-   "lag_td": 0,
-   "days": 3,
-   "stale": false,
+   "lag_td": null,
+   "days": null,
+   "stale": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（cb_edm）",
    "who": "雲端",
    "note": "可轉債資料晚一天",
-   "why": [],
+   "why": [
+    "核對沒過連續 27 份 EDM（上次通過 無（最近 30 份都沒過））：轉換價調整公告已接 MOPS 解析，但有成交的 1 檔有調整公告、目前轉換價還沒解析到（例 80213），Parity／溢價率失真，暫停顯示"
+   ],
    "blocked": false,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 27
   },
   {
    "name": "EDM 每日籌碼・籌碼異動〔chips_ins〕",
@@ -5297,6 +5301,21 @@
    "cid": "margin"
   },
   {
+   "name": "市場氣氛讀數（E158 六成分現況卡，描述現況非預測）",
+   "path": "docs/data/mood_read.json",
+   "date": "2026-12-11",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 3,
+   "stale": false,
+   "owner": "雲端 daily.yml「市場氣氛讀數（E158）」（tools/mood_read.py --refresh）",
+   "who": "雲端",
+   "note": "加權／VIX／HYG＝Yahoo Finance（data/mood_px 快取）；廣度／資金／融資＝data/bars；12-14 Evans：「照你建議上」",
+   "why": [],
+   "cid": "mood_read"
+  },
+  {
    "name": "大盤疊圖（維持率／委買賣／極值）",
    "path": "docs/data/mkt_overlay.json",
    "date": "2026-12-11",
@@ -5608,7 +5627,7 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2026-12-14 09:01：正常 資料到 09:02",
+   "note": "最後檢查 2026-12-14 10:01：正常 資料到 10:02",
    "why": [],
    "cid": "live_watch"
   },
@@ -6093,7 +6112,7 @@
    "cid": "threads_search"
   }
  ],
- "n_stale": 0,
+ "n_stale": 1,
  "tg_day": "2026-12-14",
  "fp": {
   "insider_mp": {
@@ -6105,5 +6124,22 @@
    "since": "2026-12-11"
   }
  },
- "unmanaged": []
+ "unmanaged": [
+  {
+   "kind": "檔案",
+   "item": "docs/data/revenue_tab.json",
+   "n": 1,
+   "ex": [
+    "docs/data/revenue_tab.json"
+   ]
+  },
+  {
+   "kind": "檔案",
+   "item": "docs/data/revenue_tab_all.json",
+   "n": 1,
+   "ex": [
+    "docs/data/revenue_tab_all.json"
+   ]
+  }
+ ]
 }
