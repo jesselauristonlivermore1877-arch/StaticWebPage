@@ -1,0 +1,337 @@
+<!doctype html><html lang="zh-Hant" data-theme="dark" data-fs="100"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../"><title>營收成長頁籤預覽</title>
+<script>try{if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="light"}catch(e){}</script>
+<style>
+:root{
+  --up:#E5484D; --down:#12A366; --acc:#D9A441;
+  --r:12px; --w:2400px;
+}
+/* 🟢 GEA 2026-08-27D（①）：字級可調。
+   全站 font-size 是寫死的 px（80 幾處），逐條改一次只能改一級，
+   改完不滿意還要再來一輪。改用 zoom 整體縮放 ——
+   連 SVG 圖裡的字也會一起放大，而不是只有 HTML 文字變大、圖表字還是小的。
+   --w 反向縮小，讓外框寬度在三個級距下都維持 ~1320px，不會冒出橫捲軸。 */
+/* 10-11 P0-1：外框上限 1880 → 2400（2K 螢幕中間區太窄），三個級距等比 */
+html[data-fs="100"]{--w:2400px}
+html[data-fs="115"]{--w:2090px}
+html[data-fs="130"]{--w:1850px}
+html[data-fs="115"] body{zoom:1.15}
+html[data-fs="130"] body{zoom:1.30}
+:root{
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;
+  --sans:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+/* 🟢 GEA 協同修改：黑化設計，純黑背景與深灰線條，拿掉海軍藍 */
+[data-theme="dark"]{
+  --bg:#000000; --surface:#111111; --raise:#1E1E1E; --chip:#2B2B2B;
+  --ink-1:#F5F5F5; --ink-2:#A3A3A3; --ink-3:#666666; --line:#2A2A2A;
+  --barbg:#1F1F1F;
+}
+[data-theme="light"]{
+  --bg:#F4F6F4; --surface:#FFFFFF; --raise:#EDF0EE; --chip:#E4E9E6;
+  --ink-1:#0F161D; --ink-2:#44515E; --ink-3:#68757F; --line:#DDE3E0;
+  --barbg:#E7ECE9;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink-1); font-family:var(--sans);
+  font-size:16px; line-height:1.6; letter-spacing:.005em; font-weight:450;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--w); margin:0 auto; padding:0 20px}
+.num{font-family:var(--mono); font-variant-numeric:tabular-nums; letter-spacing:-.015em; font-weight:500}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--ink-2)}
+.eyebrow{font-size:14px; font-weight:800; letter-spacing:.14em; color:var(--ink-1)}
+table{width:100%; border-collapse:collapse; font-size:14.5px}
+td .name{display:inline-block; max-width:20em; overflow:hidden; text-overflow:ellipsis;
+  vertical-align:bottom; white-space:nowrap}
+.grp td{white-space:normal}
+th{text-align:left; font-size:12.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-2); padding:0 9px 8px 0; border-bottom:1.5px solid var(--line); white-space:nowrap}
+td{padding:7px 9px 7px 0; border-bottom:1px solid var(--line); white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.r{text-align:right}
+.c{text-align:center}
+.name{font-weight:700}
+.code{font-family:var(--mono); font-size:13px; background:var(--chip); color:var(--ink-2);
+  border-radius:4px; padding:1px 5px; margin-left:6px; font-weight:600}
+.tbl{overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%}
+/* 🟢 2026-09-25 手機／平板：版面要能縮（flex／grid 子元素預設不縮到比內容窄 —— 這就是整頁被表格撐寬的原因） */
+.fnbody, .fnwrap, .colmain, section.panel, .card, .card > *{min-width:0}
+/* 窄螢幕 .fnwrap 直排＋align-items:flex-start 時，.fnbody 的寬度變成「內容多寬就多寬」（表格 936px 撐出去）→ 一律撐滿、最多 100% */
+.fnwrap > .fnbody{align-self:stretch; max-width:100%}
+.tcards{overflow-x:visible}
+.tscroll{overflow-x:auto}
+.tscroll > table > thead > tr > :first-child, .tscroll > table > tbody > tr > :first-child{position:sticky; left:0; z-index:1; background:var(--surface)}
+.tscroll > table > tbody > tr.grp > :first-child, .tscroll > table > tbody > tr.detrow > :first-child{position:static}
+.tcards > table, .tcards > table > tbody, .tcards > table > tbody > tr, .tcards > table > tbody > tr > td,
+.tcards > table > tbody > tr > th{display:block; width:auto!important}
+.tcards > table > thead, .tcards > table > colgroup, .tcards > table > tbody > tr.thr{display:none}
+.tcards > table{min-width:0!important}          /* 例：.rv-t 自己有 min-width:640px */
+.tcards > table > tbody > tr{border:1px solid var(--line); border-radius:8px; margin:0 0 8px; padding:6px 10px}
+.tcards > table > tbody > tr > td{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:3px 0!important;
+  border:0; white-space:normal; text-align:right; min-width:0}
+.tcards > table > tbody > tr > td::before{content:attr(data-h); color:var(--ink-3); font-size:12px; text-align:left; flex:0 0 auto; max-width:45%}
+.tcards > table > tbody > tr > td[data-h=""]::before{display:none}
+.tcards > table > tbody > tr > td > *{min-width:0; overflow-wrap:anywhere}
+/* 內容是區塊（基金籌碼串、展開明細）→ 標題疊上面、內容吃滿卡片寬 */
+.tcards > table > tbody > tr > td:has(> details, > div){display:block}
+.tcards > table > tbody > tr > td:has(> details, > div)::before{display:block; max-width:none; margin-bottom:3px}
+.tcards .fundchip{max-width:100%; flex-wrap:wrap}
+.tcards > table > tbody > tr.grp, .tcards > table > tbody > tr.detrow{border:0; padding:0}
+.tcards > table > tbody > tr.grp > td, .tcards > table > tbody > tr.detrow > td{display:block}
+.tcards > table > tbody > tr.exp > td:first-child::before{content:attr(data-h)}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:18px 19px 20px; margin-bottom:18px}
+.card>h3{margin:0 0 4px; font-size:17px; font-weight:800; letter-spacing:.02em}
+.card .sub{font-size:13.5px; color:var(--ink-2); margin-bottom:14px}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr)); gap:18px; align-items:start}
+/* 🟢 2026-09-26 手機：欄寬下限 400px 在 375 寬會把單欄撐到 426（個股展開五因子出界 90px）→ 下限不超過容器 */
+.grid2>*{min-width:0}
+th.s{cursor:pointer; user-select:none} th.s:hover{color:var(--acc)}
+th.s .ar{color:var(--acc); font-size:11px; margin-left:3px}
+.g-bar{display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:8px}
+.g-bar .lab{font-size:12px; opacity:.55; margin-right:2px}
+.g-bar button{background:var(--raise); color:var(--ink-2); border:1px solid var(--line);
+              border-radius:99px; padding:3px 11px; font:inherit; font-size:13px; cursor:pointer}
+.g-bar button.on{border-color:var(--acc); color:var(--acc); font-weight:700}
+/* ── 預覽外框（只有預覽頁有）── */
+.pvh{max-width:1280px;margin:0 auto;padding:18px 16px 0}.pvh h1{font-size:20px;margin:0 0 4px}.pvh p{color:var(--ink-2);font-size:13.5px;margin:0 0 6px}
+.pvh button{font:inherit;font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:99px;background:var(--raise);color:var(--ink-1);cursor:pointer}
+main{max-width:1280px;margin:0 auto;padding:12px 16px 60px}
+/* ══ E153 營收成長頁籤（rvg-）══ 預覽與正式版同一份：預覽由 tools/revenue_tab_preview.py 原文嵌入；Evans 點頭後原文貼進 template.html */
+.rvg-bar{margin-bottom:6px}
+.rvg-bar .lab{min-width:3.2em}
+.rvg-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:10px; margin:4px 0 6px}
+.rvg-lc{border:1px solid var(--line); border-radius:10px; padding:10px 12px 8px; background:var(--raise); min-width:0}
+.rvg-lc.on{border-color:var(--acc)}
+.rvg-lc.tot{border-style:dashed}
+.rvg-lc .h{display:flex; justify-content:space-between; align-items:baseline; gap:6px; font-weight:800; font-size:14.5px}
+.rvg-lc .h .rk{font-size:12px; color:var(--ink-3); font-weight:600}
+.rvg-lc .big{font-size:24px; font-weight:800; line-height:1.25}
+.rvg-lc .ln{display:flex; justify-content:space-between; gap:8px; font-size:13px; color:var(--ink-2)}
+.rvg-lc .bar{height:6px; border-radius:3px; background:var(--barbg); margin:5px 0 4px; overflow:hidden}
+.rvg-lc .bar i{display:block; height:100%; background:var(--up); border-radius:3px}
+.rvg-lc .bar i.neg{background:var(--down)}
+.rvg-lc svg{display:block; width:100%; height:34px; margin-top:4px}
+.rvg-lc svg path{fill:none; stroke:var(--acc); stroke-width:1.8}
+.rvg-lc svg circle{fill:var(--acc)}
+.rvg-hi{display:inline-block; font-size:11.5px; font-weight:800; color:var(--acc); border:1px solid var(--acc); border-radius:4px; padding:0 5px; line-height:1.5}
+.rvg-na{font-size:12px; color:var(--ink-3)}
+.rvg-unpub{font-size:12px; color:var(--ink-3); border:1px dashed var(--line); border-radius:4px; padding:0 5px}
+.rvg-note{font-size:12.5px; color:var(--ink-3); margin-top:8px; line-height:1.7}
+.rvg-foot{font-size:12.5px; color:var(--ink-3); margin-top:10px; border-top:1px solid var(--line); padding-top:8px}
+.rvg-why{white-space:normal; font-size:12.5px; color:var(--ink-2); max-width:22em}
+
+</style></head><body>
+<div class="pvh"><h1>營收成長頁籤（預覽）</h1>
+<p>E153｜Evans：「做一頁籤屬於營收成長的頁面，可以單獨點某月份也可以點從今年到目前的月營收」。畫面＝正式版同一段程式（research/revenue_tab/rev_tab.js），資料＝tools/revenue_tab.py 產的 data/revenue_tab.json。</p>
+<p><button type="button" id="pvTheme">切換深／淺色</button></p></div>
+<main id="app"></main>
+<script>
+const nf = (n, d = 0) => (n === null || n === undefined || Number.isNaN(n)) ? "—"
+  : Number(n).toLocaleString("zh-TW", {minimumFractionDigits: d, maximumFractionDigits: d});
+const sgn = (n, d = 0) => (n === null || n === undefined) ? "—" : (n > 0 ? "+" : "") + nf(n, d);
+const cls = n => n > 0 ? "up" : (n < 0 ? "down" : "flat");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, m => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[m]));
+const el = (t, c, h, s) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; if (s) e.style.cssText = s; return e; };
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+function card(title, sub, node, help) {
+  const c = el("div", "card");
+  if (title) c.appendChild(el("h3", "", esc(title)));
+  if (sub) c.appendChild(el("div", "sub", esc(sub)));
+  if (node) c.appendChild(node);
+  if (help) {
+    const d = el("details");
+    d.appendChild(el("summary", "", CHEV + "<span>怎麼看這張表</span>"));
+    d.appendChild(el("div", "body", help));
+    c.appendChild(d);
+  }
+  return c;
+}
+function table(cols, rows, aligns, scroll, widths) {
+  const box = el("div", scroll ? "tbl scroll" : "tbl");
+  const t = el("table");
+  if (widths) {
+    const cg = el("colgroup");
+    widths.forEach(w => cg.appendChild(el("col", "", "", w ? `width:${w}` : "")));
+    t.appendChild(cg);
+  }
+  const thead = el("thead"), tr = el("tr");
+  cols.forEach((c, i) => tr.appendChild(el("th", aligns && aligns[i] === "r" ? "r" : (aligns && aligns[i] === "c" ? "c" : ""), esc(c))));
+  thead.appendChild(tr); t.appendChild(thead);
+  const tb = el("tbody");
+  rows.forEach(r => {
+    const x = el("tr");
+    if (r._grp) { x.className = "grp"; const td = el("td"); td.colSpan = cols.length; td.innerHTML = r._grp; x.appendChild(td); }
+    // 🟢 GEA 2026-08-28（B）：明細列。node 是 DOM 節點不是字串，所以走 appendChild。
+    else if (r._det) { x.className = "detrow"; const td = el("td"); td.colSpan = cols.length; td.appendChild(r._det); x.appendChild(td); }
+    else r.forEach((cell, i) => { const td = el("td", aligns && aligns[i] === "r" ? "r" : (aligns && aligns[i] === "c" ? "c" : "")); td.innerHTML = cell;
+      td.setAttribute("data-h", cols[i] || ""); x.appendChild(td); });
+    tb.appendChild(x);
+  });
+  t.appendChild(tb); box.appendChild(t);
+  tblFit(box);
+  return box;
+}
+const _tblRO = typeof ResizeObserver === "function" ? new ResizeObserver(es => es.forEach(e => tblFitNow(e.target))) : null;
+function tblFitNow(box) {
+  const t = box.querySelector(":scope > table");
+  if (!t || !box.clientWidth) return;
+  box.classList.remove("tcards", "tscroll");
+  if (t.scrollWidth > box.clientWidth + 2) box.classList.add(window.innerWidth < 560 ? "tcards" : "tscroll");
+}
+function thSort(t, skip) {
+  const hr = t.tHead && t.tHead.rows[0];
+  if (!hr) return t;
+  const num = c => { const v = parseFloat(String(c.textContent).replace(/[,+%倍億張]/g, "")); return isNaN(v) ? null : v; };
+  [...hr.cells].forEach((th, i) => {
+    if ((skip || []).includes(i)) return;
+    th.classList.add("s"); th.title = "點一下排序";
+    th.onclick = () => {
+      const dir = th.dataset.dir === "-1" ? 1 : -1;
+      [...hr.cells].forEach(x => { delete x.dataset.dir; const a = x.querySelector(".ar"); if (a) a.remove(); });
+      th.dataset.dir = dir; th.insertAdjacentHTML("beforeend", `<span class="ar">${dir < 0 ? "▼" : "▲"}</span>`);
+      const tb = t.tBodies[0], R = [...tb.rows];
+      R.sort((a, b) => { const x = num(a.cells[i]), y = num(b.cells[i]);
+        if (x == null && y == null) return dir * a.cells[i].textContent.localeCompare(b.cells[i].textContent, "zh-Hant");
+        if (x == null) return 1; if (y == null) return -1; return dir * (x - y); });
+      R.forEach(r => tb.appendChild(r));
+    };
+  });
+  return t;
+}
+function tblFit(box) {
+  if (box._fit) return;
+  box._fit = 1;
+  if (_tblRO) _tblRO.observe(box);
+  requestAnimationFrame(() => tblFitNow(box));
+}
+/* ══ E153 營收成長頁籤 ══（12-14 雲端窗；Evans：「做一頁籤屬於營收成長的頁面，可以單獨點某月份也可以點從今年到目前的月營收」）
+   預覽與正式版同一份程式：預覽由 tools/revenue_tab_preview.py 原文嵌入；Evans 點頭後原文貼進 template.html。
+   用到 template.html 既有的 el／esc／nf／sgn／cls／card／table／thSort（不另寫一套）。
+   資料＝tools/revenue_tab.py 產的 data/revenue_tab.json（五層 43 家＋層合計）、data/revenue_tab_all.json（全市場，點「全市場」才載）。
+   陣列欄位 d[月]＝[營收億, 年增%, 月增%, 近兩年新高, 近12月新高, 今年累計億, 累計年增%, 狀態]；新高 1／0／null（null＝資料不足）。 */
+const REVG = {
+  URL: "data/revenue_tab.json", URL_ALL: "data/revenue_tab_all.json",
+  TOPN: [0, 10, 20, 50], MIN_ALL: 5,      // 全市場：當月營收 ≥ 5 億元才排（小基期百分比失真，跟月營收 EDM 同門檻）
+  st: {view: "m", mi: null, scope: "五層", hi: false, top: 0, tsmc: true},
+  D: null, ALL: null, _w: null, _wa: null
+};
+const revgYm = k => `${+k.slice(0, -2) + 1911}/${+k.slice(-2)}`;
+const revgPct = v => { if (v == null) return '<span class="rvg-na">—</span>'; const r = Math.round(v) || 0; return `<span class="num ${cls(r)}">${sgn(r, 0)}%</span>`; };  // 先四捨五入，避免 -0.1 顯示成「-0%」
+const revgYi = v => v == null ? '<span class="rvg-na">—</span>' : `<span class="num">${nf(v, 1)}</span>`;
+function revgLoad(all) {
+  const get = u => fetch(u, {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  if (all) return REVG._wa || (REVG._wa = get(REVG.URL_ALL).then(x => (REVG.ALL = x)));
+  return REVG._w || (REVG._w = get(REVG.URL).then(x => (REVG.D = x)));
+}
+function tabRevGrowth() {
+  const root = el("div", "rvg");
+  root.appendChild(el("div", "sub", "營收成長資料載入中…"));
+  revgLoad(false).then(() => revgRender(root)).catch(e => { root.innerHTML = `<div class="sub">營收成長資料載入失敗（${esc(e)}）</div>`; });
+  return root;
+}
+function revgBar(lab, items, cur, on) {
+  const b = el("div", "g-bar rvg-bar");
+  b.appendChild(el("span", "lab", esc(lab)));
+  items.forEach(([k, t]) => { const x = el("button", k === cur ? "on" : "", esc(t)); x.type = "button"; x.onclick = () => on(k); b.appendChild(x); });
+  return b;
+}
+function revgRender(root) {
+  const D = REVG.D, S = REVG.st, M = D.meta.months, L = D.meta.layers, TL = D.meta.tsmc_layer;
+  if (S.mi == null || S.mi >= M.length) S.mi = M.length - 1;
+  const ytd = S.view === "y", mk = M[S.mi], i = S.mi, A = D.agg[mk] || {};
+  const set = (k, v) => { S[k] = v; if (k === "scope" && v === "全市場" && !REVG.ALL) { revgLoad(true).then(() => revgRender(root)).catch(() => {}); } revgRender(root); };
+  root.innerHTML = "";
+  // ── 控制列 ──
+  const ctl = el("div");
+  ctl.appendChild(revgBar("檢視", [["m", "單月"], ["y", "今年累計"]], S.view, v => set("view", v)));
+  ctl.appendChild(revgBar(ytd ? "累計到" : "月份", M.map((k, j) => [j, revgYm(k) + (j === M.length - 1 ? "（最新）" : "")]), S.mi, v => set("mi", v)));
+  ctl.appendChild(revgBar("範圍", [["五層", "五層全部"], ...L.map(x => [x, x]), ["全市場", "全市場"]], S.scope, v => set("scope", v)));
+  const b4 = revgBar("篩選", [[true, "只看新高"], [false, "全部"]], S.hi, v => set("hi", v));
+  b4.appendChild(el("span", "lab", "　" + (ytd ? "累計年增" : "年增") + "前"));
+  REVG.TOPN.forEach(n => { const x = el("button", n === S.top ? "on" : "", n ? `${n} 名` : "不限"); x.type = "button"; x.onclick = () => set("top", n); b4.appendChild(x); });
+  b4.appendChild(el("span", "lab", "　台積電"));
+  [[true, "含"], [false, "不含"]].forEach(([k, t]) => { const x = el("button", k === S.tsmc ? "on" : "", t); x.type = "button"; x.onclick = () => set("tsmc", k); b4.appendChild(x); });
+  ctl.appendChild(b4);
+  root.appendChild(card(`營收成長｜${ytd ? `今年累計（${mk.slice(0, -2) * 1 + 1911} 年 1～${+mk.slice(-2)} 月）` : `${revgYm(mk)} 單月`}`,
+    `資料月 ${revgYm(D.meta.latest)}：全市場 ${nf(D.meta.n_latest)} 家已公布、${nf(D.meta.n_unpub)} 家未公布（不當 0）。AI 伺服器五層 ${D.meta.n_layer_codes - 1} 家＋台積電獨立呈現；點層卡片可只看那一層。`, ctl));
+  // ── 層合計卡 ──
+  const yk = ytd ? "ytd_yoy" : "yoy";
+  const tot = A[S.tsmc ? "五層合計（含台積電）" : "五層合計（不含台積電）"];
+  const ls = L.map(x => [x, A[x]]).filter(([, a]) => a).sort((a, b) => (b[1][yk] ?? -1e9) - (a[1][yk] ?? -1e9));
+  const list = [[S.tsmc ? "五層合計（含台積電）" : "五層合計（不含台積電）", tot, "tot"], ...ls.map(([x, a], j) => [x, a, "", j + 1])];
+  if (S.tsmc && A[TL]) list.push([TL + "（量級獨立）", A[TL], "", null]);
+  const mx = Math.max(1, ...list.map(([, a]) => Math.abs((a || {})[yk] || 0)));
+  const sameYr = M.map((k, j) => [k, j]).filter(([k, j]) => k.slice(0, -2) === mk.slice(0, -2) && j <= i);
+  const cards = el("div", "rvg-cards");
+  list.forEach(([name, a, extra, rk]) => {
+    if (!a) return;
+    const lay = name.startsWith(TL) ? null : (extra === "tot" ? "五層" : name);
+    const c = el("div", `rvg-lc ${extra} ${lay && S.scope === lay ? "on" : ""}`);
+    const v = a[yk], w = v == null ? 0 : Math.min(100, Math.abs(v) / mx * 100);
+    const hiTxt = a.n_hi_ok ? `${a.n_hi}/${a.n}` : `資料不足（近12月新高 ${a.n_hi12}/${a.n}）`;
+    c.innerHTML = `<div class="h"><span>${esc(name)}</span><span class="rk">${rk ? `第 ${rk} 熱` : ""}</span></div>
+      <div class="big ${cls(v)} num">${v == null ? "—" : sgn(v, 0) + "%"}</div>
+      <div class="bar"><i class="${v < 0 ? "neg" : ""}" style="width:${w.toFixed(1)}%"></i></div>
+      <div class="ln"><span>${ytd ? "累計營收" : "營收合計"}</span><span class="num">${nf(ytd ? a.ytd : a.rev, 1)} 億</span></div>
+      ${ytd ? `<div class="ln"><span>當月年增</span><span>${revgPct(a.yoy)}</span></div>` : `<div class="ln"><span>年增家數</span><span class="num">${a.n_up}/${a.n_pub}</span></div>`}
+      <div class="ln"><span>近兩年新高</span><span class="num">${hiTxt}</span></div>`;
+    if (ytd && sameYr.length > 1) {
+      const key = extra === "tot" ? name : (name.startsWith(TL) ? TL : name);
+      const pts = sameYr.map(([k]) => ((D.agg[k] || {})[key] || {}).ytd_yoy).map(x => x ?? null);
+      const ok = pts.filter(x => x != null), lo = Math.min(...ok), hi = Math.max(...ok), span = hi - lo || 1;
+      const X = j => 4 + j * (192 / Math.max(1, pts.length - 1)), Y = x => 30 - (x - lo) / span * 26;
+      const d = pts.map((x, j) => x == null ? "" : `${j && pts[j - 1] != null ? "L" : "M"}${X(j).toFixed(1)} ${Y(x).toFixed(1)}`).join("");
+      const last = pts.length - 1;
+      c.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 200 34" preserveAspectRatio="none" aria-label="累計年增逐月"><title>累計年增 1～${sameYr.length} 月：${ok.map(x => sgn(x, 0) + "%").join("、")}</title><path d="${d}"/>${pts[last] != null ? `<circle cx="${X(last).toFixed(1)}" cy="${Y(pts[last]).toFixed(1)}" r="2.6"/>` : ""}</svg>`);
+    }
+    if (lay) { c.style.cursor = "pointer"; c.title = "只看這一層"; c.onclick = () => set("scope", lay); }
+    cards.appendChild(c);
+  });
+  root.appendChild(card(`層合計（依${ytd ? "累計年增" : "年增"}排序）`, "層年增＝層內當月與去年同月都有的公司營收相加再比（作者加總，非官方數字）；新高＝比前 24 個月都高。", cards));
+  // ── 公司表 ──
+  let rows = Object.entries(D.co).map(([c, e]) => ({c, n: e.n, L: e.L, why: e.why || "", x: e.d[i]}));
+  if (S.scope === "全市場") {
+    if (!REVG.ALL) { root.appendChild(card("全市場", "", el("div", "sub", "全市場資料載入中…"))); return; }
+    rows = rows.concat(Object.entries(REVG.ALL.co).map(([c, e]) => ({c, n: e.n, L: "", why: "", x: e.d[i]})))
+      .filter(r => !r.x[7] && r.x[0] >= REVG.MIN_ALL);
+  } else if (S.scope !== "五層") rows = rows.filter(r => r.L === S.scope);
+  if (!S.tsmc) rows = rows.filter(r => r.L !== TL);
+  const canHi = rows.some(r => r.x[3] != null);
+  const hiK = canHi ? 3 : 4;
+  if (S.hi) rows = rows.filter(r => r.x[hiK] === 1);
+  const sk = ytd ? 6 : 1;
+  rows.sort((a, b) => (!!a.x[7] - !!b.x[7]) || ((b.x[sk] ?? -1e9) - (a.x[sk] ?? -1e9)));
+  if (S.top) rows = rows.filter(r => !r.x[7] && r.x[sk] != null).slice(0, S.top);
+  const hiCell = x => x[7] ? "" : (x[3] === 1 ? '<span class="rvg-hi">近兩年新高</span>' : (x[3] === 0 ? "" : (x[4] === 1 ? '<span class="rvg-na">近12月新高</span>' : '<span class="rvg-na">資料不足</span>')));
+  const nm = r => `<span class="name">${esc(r.n)}</span><span class="code">${esc(r.c)}</span>`;
+  const un = '<span class="rvg-unpub">未公布</span>';
+  const cols = ytd ? ["公司", "層", "今年累計（億）", "累計年增", "當月營收（億）", "當月年增", "新高", "公司自寫增減原因"]
+    : ["公司", "層", "當月營收（億）", "年增", "月增", "新高", "今年累計（億）", "累計年增", "公司自寫增減原因"];
+  const T = rows.map(r => {
+    const x = r.x, lay = esc(r.L || "—"), why = `<span class="rvg-why">${esc(r.why)}</span>`;
+    if (x[7]) return ytd ? [nm(r), lay, un, "", "", "", "", why] : [nm(r), lay, un, "", "", "", "", "", why];
+    return ytd ? [nm(r), lay, revgYi(x[5]), revgPct(x[6]), revgYi(x[0]), revgPct(x[1]), hiCell(x), why]
+      : [nm(r), lay, revgYi(x[0]), revgPct(x[1]), revgPct(x[2]), hiCell(x), revgYi(x[5]), revgPct(x[6]), why];
+  });
+  const al = ytd ? ["", "", "r", "r", "r", "r", "c", ""] : ["", "", "r", "r", "r", "c", "r", "r", ""];
+  const box = T.length ? table(cols, T, al) : el("div", "sub", "這個條件下沒有公司。");
+  const t = box.querySelector && box.querySelector("table");
+  if (t) thSort(t, [cols.length - 1]);
+  const nHi = rows.filter(r => r.x[3] === 1).length;
+  const sub = `${S.scope === "五層" ? "五層全部" : S.scope}：${rows.length} 家${S.top ? `（${ytd ? "累計年增" : "年增"}前 ${S.top}）` : ""}，近兩年新高 ${canHi ? nHi + " 家" : "這個月份無法判斷（站上歷史不足 24 個月，改標近 12 個月新高）"}。預設依${ytd ? "累計年增" : "年增"}由高到低，點表頭可改排序。` +
+    (S.scope === "全市場" ? `全市場只列當月營收 ≥ ${REVG.MIN_ALL} 億元、已公布的公司。` : "");
+  const wrap = el("div");
+  wrap.appendChild(box);
+  wrap.appendChild(el("div", "rvg-note", "公司自寫增減原因：公開資訊觀測站月營收公告附註，站上資料尚未收錄 → 目前留空，不自行補寫。"));
+  wrap.appendChild(el("div", "rvg-foot", `定義：年增＝與去年同月比；月增＝與上月比；近兩年新高＝比前 24 個月都高（前 24 個月有缺＝資料不足）；今年累計＝1 月到該月（有官方累計的月份用官方累計）。來源：${esc(D.meta.src)}。產出 ${esc(D.meta.gen)}。資料整理，非投資建議。`));
+  root.appendChild(card("各公司", sub, wrap));
+}
+
+document.getElementById("app").appendChild(tabRevGrowth());
+document.getElementById("pvTheme").onclick = () => { const h = document.documentElement; h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark"; };
+</script></body></html>
