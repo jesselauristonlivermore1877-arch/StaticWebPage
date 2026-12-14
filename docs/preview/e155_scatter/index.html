@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>策略風險×報酬散點</title><style>body{font-family:system-ui,'Noto Sans TC',sans-serif;margin:16px;background:#111;color:#eee}h1{font-size:20px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.card{display:block;background:#1c1c22;border:1px solid #333;border-radius:12px;padding:14px;color:#eee;text-decoration:none;cursor:pointer}.card:hover{border-color:#e0a93f}.card h3{margin:0 0 10px;font-size:14px;color:#bbb;font-weight:600}.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:5px 0;border-top:1px solid #26262e}.row:first-of-type{border-top:0}.big{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}.mid{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.sub{color:#999;font-size:11px}.up{color:#e5484d}.down{color:#30a46c}.flat{color:#aaa}.num{font-variant-numeric:tabular-nums}button{background:#26262e;color:#eee;border:1px solid #444;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}button.on{background:#e0a93f;color:#111;font-weight:700}.note{color:#999;font-size:12px;line-height:1.7}</style></head>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>策略風險×報酬散點</title><style>body{font-family:system-ui,'Noto Sans TC',sans-serif;margin:16px;background:#111;color:#eee}h1{font-size:20px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.card{display:block;background:#1c1c22;border:1px solid #333;border-radius:12px;padding:14px;color:#eee;text-decoration:none;cursor:pointer}.card:hover{border-color:#e0a93f}.card h3{margin:0 0 10px;font-size:14px;color:#bbb;font-weight:600}.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:5px 0;border-top:1px solid #26262e}.row:first-of-type{border-top:0}.big{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}.mid{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.sub{color:#999;font-size:11px}.up{color:#e5484d}.down{color:#30a46c}.flat{color:#aaa}.num{font-variant-numeric:tabular-nums}button{background:#26262e;color:#eee;border:1px solid #444;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}button.on{background:#e0a93f;color:#111;font-weight:700}.note{color:#999;font-size:12px;line-height:1.7}#dt{margin-top:12px;background:#1c1c22;border:1px solid #e0a93f;border-radius:12px;padding:14px}#dt h2{margin:0 0 4px;font-size:18px}#dt .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}#dt .kpi>div{background:#16161c;border-radius:8px;padding:8px 10px}#dt table{border-collapse:collapse;font-size:12px;width:100%;font-variant-numeric:tabular-nums}#dt th,#dt td{white-space:nowrap;padding:4px 6px;border-top:1px solid #26262e;text-align:right}#dt th:first-child,#dt td:first-child{text-align:left}#dt .chip{display:inline-block;background:#26262e;border-radius:999px;padding:3px 10px;margin:3px 4px 0 0;font-size:12px;cursor:pointer}#dt .chip:hover{background:#e0a93f;color:#111}.hint{color:#e0a93f;font-size:13px;margin-top:8px}circle.pt{cursor:pointer}svg text{pointer-events:none}</style></head>
 <body><h1>策略風險×報酬</h1><div id="root">載入中…</div>
 <script>
 const SVGNS="http://www.w3.org/2000/svg";
@@ -29,14 +29,17 @@ function w5Assemble(net,mdd,yrs,mh,y,k){
    let c=0;const cum=[0,...d.map(v=>c+=v)];const mdd=w5Mdd(cum,true);const net=c;
    const a=w5Assemble(net,mdd,1,mh,cum,GC_K);
    return {net,mdd,cap:a.cap,retPct:a.retPct,volPct:a.volPct,sharpe:a.volPct?a.retPct/a.volPct:NaN};};
- const singles=Object.entries(J.strategies).map(([key,s])=>({id:key,fam:s.fam,side:s.side,...stat(s.pnl,1)}));
+ const singles=Object.entries(J.strategies).map(([key,s])=>({id:key,fam:s.fam,side:s.side,src:s,kind:"single",daily:s.pnl,...stat(s.pnl,1)}));
  const combos=J.combos.map(g=>{const daily=g.eq.map((v,i)=>i?v-g.eq[i-1]:0);
-   return {id:g.name,fam:"組合",side:g.ls,...stat(daily,g.members.length)};});
+   return {id:g.name,fam:"組合",side:g.ls,src:g,kind:"combo",daily,...stat(daily,g.members.length)};});
+ let sel=null;
  let mode="single";
  const bar=el("div","",undefined,"display:flex;gap:8px;margin:0 0 12px");
  const b1=el("button","","單支策略"),b2=el("button","","組合");
  bar.append(b1,b2); root.appendChild(bar);
  const chart=el("div"); root.appendChild(chart);
+ const hint=el("div","hint","👆 點任一個點（或下面三張卡），下方展開那支策略的詳細資料。"); root.appendChild(hint);
+ const dt=el("div"); dt.id="dt"; dt.style.display="none"; root.appendChild(dt);
  const cards=el("div","grid"); cards.style.marginTop="12px"; root.appendChild(cards);
  const COL=["#e5484d","#30a46c","#e0a93f","#6e9fff","#c084fc","#f472b6","#2dd4bf","#facc15","#94a3b8","#fb923c","#a3e635","#38bdf8"];
  function draw(){
@@ -64,10 +67,14 @@ function w5Assemble(net,mdd,yrs,mh,y,k){
    pts.forEach(p=>{
      const cx=X(p.volPct),cy=Y(p.retPct);
      if(!Number.isFinite(cx)||!Number.isFinite(cy))return;
-     const c=sv("circle",{cx,cy,r:mode==="combo"?7:6,fill:COL[fams.indexOf(p.fam)%COL.length],opacity:.88,stroke:"#111","stroke-width":1});
+     const on=sel===p.id;
+     if(on){svg.appendChild(sv("circle",{cx,cy,r:13,fill:"none",stroke:"#fff","stroke-width":2}));}
+     const c=sv("circle",{class:"pt",cx,cy,r:mode==="combo"?7:6,fill:COL[fams.indexOf(p.fam)%COL.length],opacity:sel&&!on?.45:.9,stroke:"#111","stroke-width":1});
+     const hit=sv("circle",{class:"pt",cx,cy,r:14,fill:"transparent"});
+     hit.onclick=c.onclick=()=>pick(p.id);
      const t=sv("title");
      t.textContent=`${p.id}（${p.fam}・${p.side}）報酬 ${nf(p.retPct,1)}%、波動 ${nf(p.volPct,1)}%、淨利 ${nf(p.net)} 點、回撤 ${nf(p.mdd)} 點、建議資金 $${nf(p.cap)}`;
-     c.appendChild(t); svg.appendChild(c);
+     c.appendChild(t); svg.appendChild(c); hit.appendChild(t.cloneNode(true)); svg.appendChild(hit);
      if(top5.has(p.id)){ let ly=cy-12; while(placed.some(q=>Math.abs(q[0]-cx)<110&&Math.abs(q[1]-ly)<15)) ly-=15; placed.push([cx,ly]); txt(cx,ly,p.id,"middle",13); }   // 總指揮驗收：標籤重疊往上錯開
    });
    chart.innerHTML=""; chart.appendChild(svg);
@@ -75,12 +82,50 @@ function w5Assemble(net,mdd,yrs,mh,y,k){
    const best=(k,dir)=>[...pts].sort((a,b)=>dir*(a[k]-b[k]))[0];
    cards.innerHTML="";
    [["報酬／波動最高",best("sharpe",-1),p=>nf(p.sharpe,2)],["回撤最淺",best("mdd",1),p=>nf(p.mdd)+" 點"],["報酬最高",best("retPct",-1),p=>nf(p.retPct,1)+"%"]]
-    .forEach(([t,p,f])=>cards.appendChild(el("div","card",`<h3>${t}</h3><div class="big">${esc(p.id)}</div><div class="row"><span class="sub">${esc(p.fam)}</span><span class="mid num">${f(p)}</span></div>`)));
+    .forEach(([t,p,f])=>{const cd=el("div","card",`<h3>${t}</h3><div class="big">${esc(p.id)}</div><div class="row"><span class="sub">${esc(p.fam)}</span><span class="mid num">${f(p)}</span></div>`);cd.onclick=()=>pick(p.id);cards.appendChild(cd);});
+   detail(pts);
    const old=document.getElementById("sc-note"); if(old)old.remove();
    const note=el("p","note",`區間 ${J.dates[i0]}～${J.dates[i1]}，每支 1 口、每筆扣 12 點。資本基準＝建議資金 (MH+√MH)×保證金 $701,000＋1.5×近1年最大回撤金額（1 點＝200 元；單支 MH=1、組合 MH=成分支數），與程式績效審核卡同一公式。報酬%＝近1年淨利×200÷建議資金；年化波動%＝逐日損益標準差×√252×200÷建議資金。${dropped?`無法計算 ${dropped} 支未畫。`:""}歷史回測統計，非投資建議。`);
    note.id="sc-note"; root.appendChild(note);
  }
- b1.onclick=()=>{mode="single";draw();}; b2.onclick=()=>{mode="combo";draw();};
+ function pick(id){
+   if(singles.some(p=>p.id===id)&&mode!=="single")mode="single";
+   else if(combos.some(p=>p.id===id)&&mode!=="combo")mode="combo";
+   sel=sel===id?null:id; draw();
+   if(sel)dt.scrollIntoView({behavior:"smooth",block:"nearest"});
+ }
+ function curve(daily){
+   const d=daily.slice(i0,i1+1).map(v=>+v||0); let c=0; const y=[0,...d.map(v=>c+=v)];
+   const W=1000,H=180,P=8, lo=Math.min(...y), hi=Math.max(...y), rg=(hi-lo)||1;
+   const X=i=>P+i/(y.length-1)*(W-2*P), Y=v=>P+(hi-v)/rg*(H-2*P);
+   let pk=-Infinity, dd=""; const ln=y.map((v,i)=>{pk=Math.max(pk,v); return (i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);}).join("");
+   pk=-Infinity; const top=y.map((v,i)=>{pk=Math.max(pk,v);return [X(i),Y(pk)];});
+   dd="M"+top.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join("L")+"L"+y.map((v,i)=>[X(i),Y(v)]).reverse().map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join("L")+"Z";
+   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#16161c;border-radius:8px"><line x1="${P}" x2="${W-P}" y1="${Y(0)}" y2="${Y(0)}" stroke="#555" stroke-dasharray="4 4"/><path d="${dd}" fill="#30a46c" opacity=".25"/><path d="${ln}" fill="none" stroke="#e0a93f" stroke-width="2"/></svg>`;
+ }
+ function detail(pts){
+   const p=pts.find(q=>q.id===sel);
+   if(!p){dt.style.display="none";dt.innerHTML="";hint.style.display="";return;}
+   hint.style.display="none"; dt.style.display="";
+   const s=p.src, rk=k=>[...pts].sort((a,b)=>b[k]-a[k]).findIndex(q=>q.id===p.id)+1, n=pts.length;
+   const k=(t,v,sub)=>`<div><div class="sub">${t}</div><div class="mid">${v}</div>${sub?`<div class="sub">${sub}</div>`:""}</div>`;
+   let h=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><h2>${esc(p.id)}</h2><div class="sub">${esc(p.fam)}・${esc(p.side)}${s.bar?"・"+esc(s.bar):""}</div></div><button id="dtx">收起 ✕</button></div>`;
+   h+=`<div class="kpi">${k("近 1 年報酬",`<span class="${cls(p.retPct)}">${nf(p.retPct,1)}%</span>`,`第 ${rk("retPct")} 名／${n}`)}${k("年化波動",nf(p.volPct,1)+"%")}${k("報酬÷波動",nf(p.sharpe,2),`第 ${rk("sharpe")} 名／${n}`)}${k("近 1 年淨利",`<span class="${cls(p.net)}">${sgn(p.net)} 點</span>`,"約 $"+nf(p.net*200))}${k("近 1 年最大回撤",nf(p.mdd)+" 點","約 $"+nf(p.mdd*200))}${k("建議資金","$"+nf(p.cap))}</div>`;
+   h+=`<div class="sub" style="margin:4px 0">近 1 年累積損益（點）：黃線＝累積，綠色陰影＝離前高的回撤</div>`+curve(p.daily);
+   if(p.kind==="single"){
+     h+=`<div class="kpi">${k("全期交易筆數",nf(s.trades))}${k("勝率",nf(s.win,1)+"%")}${k("獲利因子 PF",nf(s.PF,2))}${k("賺賠比",nf(s.payoff,2))}${k("平均每筆",nf(s.avg,1)+" 點")}${k("最多連虧",nf(s.max_consec_loss)+" 筆")}</div>`;
+   }else{
+     const L=s.lots||{};
+     h+=`<div class="kpi">${k("成分支數",s.members.length+" 支")}${k("平均淨部位",nf(L.net_abs,2)+" 口")}${k("最多同時多單",nf(L.max_long)+" 口")}${k("最多同時空單",nf(L.max_short)+" 口")}${k("空手時間",nf(L.flat,1)+"%")}${k("成分回撤加總 vs 組合",nf(s.sum_mdd)+" → "+nf(s.mdd)+" 點","分散效果")}</div>`;
+     h+=`<div class="sub">成分（點名字看單支）：</div><div>${s.members.map(m=>`<span class="chip" data-m="${esc(m)}">${esc(m)}</span>`).join("")}</div>`;
+   }
+   const ys=Object.entries(s.years||{});
+   if(ys.length){h+=`<div class="sub" style="margin:12px 0 4px">歷年淨利／最大回撤（點，全期回測）</div><div style="overflow-x:auto"><table><tr><th>年</th>${ys.map(([y])=>`<th>${y}</th>`).join("")}<th>合計</th></tr><tr><td>淨利</td>${ys.map(([,v])=>`<td class="${cls(v[0])}">${sgn(v[0])}</td>`).join("")}<td class="${cls(s.net)}">${sgn(s.net)}</td></tr><tr><td>最大回撤</td>${ys.map(([,v])=>`<td>${nf(v[1])}</td>`).join("")}<td>${nf(s.mdd)}</td></tr></table></div>`;}
+   dt.innerHTML=h;
+   dt.querySelector("#dtx").onclick=()=>{sel=null;draw();};
+   dt.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{sel=null;pick(c.dataset.m);});
+ }
+ b1.onclick=()=>{mode="single";sel=null;draw();}; b2.onclick=()=>{mode="combo";sel=null;draw();};
  draw();
 }catch(e){root.textContent="載入失敗："+e.message;console.error(e);}})();
 
