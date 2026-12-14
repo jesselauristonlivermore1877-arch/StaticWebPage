@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>個股標誌加入前後對比（預覽）</title>
+<style>
+body{font-family:system-ui,'Noto Sans TC',sans-serif;margin:16px;background:#111;color:#eee;line-height:1.5}
+h1{font-size:20px;margin:0 0 6px}h2{font-size:16px;margin:26px 0 4px}h3{font-size:13px;margin:0 0 8px;color:#bbb;font-weight:600}
+.note{color:#999;font-size:12px;line-height:1.7;margin:4px 0 10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media(max-width:900px){.pair{grid-template-columns:1fr}}
+.pane{background:#1c1c22;border:1px solid #333;border-radius:12px;padding:12px;min-width:0}
+.pane.after{border-color:#e0a93f}
+.row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #26262e}
+.row:first-of-type{border-top:0}
+.row .grow{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{color:#999;font-size:11px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:#e5484d}.down{color:#30a46c}.flat{color:#aaa}
+.logo{width:26px;height:26px;flex:0 0 26px;border-radius:6px;background:#fff;object-fit:contain;padding:2px;box-sizing:border-box}
+.logo-fb{width:26px;height:26px;flex:0 0 26px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}
+.grp{color:#bbb;font-size:12px;font-weight:700;margin:10px 0 2px}
+.grp:first-child{margin-top:0}
+svg{width:100%;height:auto;display:block}
+</style></head>
+<body>
+<h1>個股標誌加入前後對比（預覽）</h1>
+<p class="note">四處都用同一批資料、同一排序：左＝無標誌（現況），右＝有標誌（提案），只差標誌欄。標誌圖路徑 <code>../../data/logo/&lt;代號&gt;.png</code>；缺圖時由 JS 換成代號首字色塊。排行只依數據排序，不代表推薦，也不構成投資建議。</p>
+<p class="note" id="srcnote">資料載入中…</p>
+<div id="root">載入中…</div>
+<script>
+const nf=(n,d=0)=>(n===null||n===undefined||Number.isNaN(n))?"—":Number(n).toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn=(n,d=0)=>(n===null||n===undefined)?"—":(n>0?"+":"")+nf(n,d);
+const pc=(x,d=2)=>(x===null||x===undefined)?"—":(x>0?"+":"")+(x*100).toFixed(d)+"%";
+const cls=n=>n>0?"up":(n<0?"down":"flat");
+const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+/* 資料路徑：代推到 StaticWebPage 後，本頁在 docs/preview/<頁名>/ 之下再深一層，
+   以 ../../../../data/ 讀既有 docs/data/*.json（相對路徑優先）。
+   本機直接開檔、自測時相對路徑載不到，才 fallback 到公開 raw URL，並在頁首註明用了哪一路。 */
+const DATA="../../../../data/";
+const RAW="https://raw.githubusercontent.com/jesselauristonlivermore1877-arch/StaticWebPage/main/docs/data/";
+let usedRaw=false;
+const jf=async p=>{
+  try{const r=await fetch(DATA+p,{cache:"no-cache"});if(r.ok)return await r.json();throw new Error("HTTP "+r.status);}
+  catch(e){const r=await fetch(RAW+p,{cache:"no-cache"});if(!r.ok)throw new Error(p+" 相對路徑與公開 raw 都載不到（raw HTTP "+r.status+"）");usedRaw=true;return await r.json();}
+};
+
+/* 標誌：../../data/logo/<代號>.png；缺圖 onerror 換代號首字色塊（JS 產生，顏色由代號雜湊決定，同一代號恆同色） */
+const FB_COLORS=["#b3541e","#1e6fb3","#2e7d4f","#7d2e68","#8a6d1a","#31572c","#5b4b8a","#96413c"];
+const fbColor=code=>{let s=0;for(const ch of String(code))s+=ch.charCodeAt(0);return FB_COLORS[s%FB_COLORS.length];};
+function logoFb(img){
+  const code=img.dataset.code||"",name=img.dataset.name||code;
+  if(img.namespaceURI&&img.namespaceURI.includes("svg")){
+    const NS="http://www.w3.org/2000/svg";
+    const x=+img.getAttribute("x"),y=+img.getAttribute("y"),w=+img.getAttribute("width"),h=+img.getAttribute("height");
+    const g=document.createElementNS(NS,"g");
+    const r=document.createElementNS(NS,"rect");
+    r.setAttribute("x",x);r.setAttribute("y",y);r.setAttribute("width",w);r.setAttribute("height",h);
+    r.setAttribute("rx",4);r.setAttribute("fill",fbColor(code));g.appendChild(r);
+    const t=document.createElementNS(NS,"text");
+    t.setAttribute("x",x+w/2);t.setAttribute("y",y+h/2);t.setAttribute("text-anchor","middle");
+    t.setAttribute("dominant-baseline","central");t.setAttribute("font-size",Math.max(10,h*0.55));
+    t.setAttribute("font-weight","800");t.setAttribute("fill","#fff");t.textContent=String(code).charAt(0);
+    g.appendChild(t);img.replaceWith(g);return;
+  }
+  const s=document.createElement("span");
+  s.className="logo-fb";s.textContent=String(code).charAt(0);
+  s.style.background=fbColor(code);s.title=name+"（無標誌圖）";
+  img.replaceWith(s);
+}
+const logoImg=(code,name)=>`<img class="logo" src="../../data/logo/${esc(code)}.png" alt="${esc(name)}標誌" loading="lazy" data-code="${esc(code)}" data-name="${esc(name)}" onerror="logoFb(this)">`;
+
+/* 熱力圖色階與 squarified treemap：沿用 e155_heat 預覽同段函式（template tabHeat 同做法） */
+const HM_BINS=[1,2,3,4,5,6];
+const HM_UP=["#f7cfcf","#f2a3a3","#e97575","#dc4c4c","#c53030","#9e2121","#761414"];
+const HM_DN=["#cfeedd","#9bdcb9","#62c692","#31ad70","#1f8e57","#156f43","#0d5030"];
+function hmColor(p){if(p==null||!isFinite(p))return "#8a9097";const a=Math.abs(p*100),k=HM_BINS.findIndex(b=>a<b);return (p>=0?HM_UP:HM_DN)[k<0?6:k];}
+const hmInk=p=>(p==null||Math.abs(p*100)<2)?"#111":"#fff";
+function hmSquarify(items,x,y,w,h){
+  const out=[],tot=items.reduce((s,it)=>s+it.v,0);
+  if(!tot||w<=0||h<=0)return out;
+  const sc=w*h/tot;
+  let rest=items.map(it=>Object.assign({},it,{a:it.v*sc}));
+  const worst=(row,len)=>{const s=row.reduce((t,r)=>t+r.a,0),mx=Math.max(...row.map(r=>r.a)),mn=Math.min(...row.map(r=>r.a));
+    return Math.max(len*len*mx/(s*s),s*s/(len*len*mn));};
+  while(rest.length){
+    const len=Math.min(w,h);
+    let row=[rest[0]],i=1;
+    while(i<rest.length&&worst(row.concat(rest[i]),len)<=worst(row,len)){row.push(rest[i]);i++;}
+    const s=row.reduce((t,r)=>t+r.a,0);
+    if(w>=h){const cw=s/h;let cy=y;row.forEach(r=>{const rh=r.a/cw;out.push(Object.assign(r,{x,y:cy,w:cw,h:rh}));cy+=rh;});x+=cw;w-=cw;}
+    else{const ch=s/w;let cx=x;row.forEach(r=>{const rw=r.a/ch;out.push(Object.assign(r,{x:cx,y,w:rw,h:ch}));cx+=rw;});y+=ch;h-=ch;}
+    rest=rest.slice(i);
+  }
+  return out;
+}
+
+const pair=(title,note,left,right)=>`<h2>${title}</h2><p class="note">${note}</p><div class="pair">
+  <div class="pane"><h3>左：無標誌（現況）</h3>${left}</div>
+  <div class="pane after"><h3>右：有標誌（提案）</h3>${right}</div></div>`;
+const listRows=(rows,withLogo,fmt)=>rows.map((x,i)=>`<div class="row"><span class="sub">${i+1}</span>${withLogo?logoImg(x.c,x.name):""}<span class="grow"><b>${esc(x.c)}</b> ${esc(x.name)}</span><span class="num">${fmt(x)}</span></div>`).join("");
+
+(async()=>{try{
+  const [CH,NM,SB,CO,TD,PE]=await Promise.all([jf("chips_daily.json"),jf("names.json"),jf("stock_bars.json"),jf("company.json"),jf("tdcc.json"),jf("pick_edm.json")]);
+  document.getElementById("srcnote").textContent=usedRaw
+    ?"資料來源：相對路徑 ../../../../data/ 載不到，已改用公開 raw URL fallback（本機自測用）；代推後應走相對路徑。"
+    :"資料來源：相對路徑 ../../../../data/（既有 docs/data/*.json）。";
+  const nm=c=>NM.names[c]||c;
+  let html="";
+
+  /* 1 今日一眼漲跌榜：chips_daily.json dates／rows[代號].c（收盤），名稱 names.json names[代號] */
+  const L=CH.dates.length-1;
+  const all=Object.entries(CH.rows).map(([c,v])=>{const a=v.c||[];return /^[1-9]\d{3}$/.test(c)&&a[L]!=null&&a[L-1]?{c,name:nm(c),r:a[L]/a[L-1]-1,close:a[L]}:null;})
+    .filter(Boolean).sort((x,y)=>y.r-x.r);
+  const fmt1=x=>`<span class="${cls(x.r)}"><b>${pc(x.r)}</b></span> <span class="sub">${nf(x.close,2)}</span>`;
+  const sec1=w=>`<div class="grp">漲幅前 5</div>${listRows(all.slice(0,5),w,fmt1)}<div class="grp">跌幅前 5</div>${listRows(all.slice(-5).reverse(),w,fmt1)}`;
+  html+=pair("1．今日一眼漲跌榜",
+    `資料：chips_daily.json（dates 最後一筆 ${esc(CH.dates[L])}、rows[代號].c 收盤算單日漲跌，四位數代號、chips_daily 追蹤範圍內）＋names.json（names[代號]）。`,
+    sec1(false),sec1(true));
+
+  /* 2 熱力圖市值方塊：stock_bars.json dates／bars[代號].ca||c，company.json co[代號].shares／mkt／name */
+  const SL=SB.dates.length-1;
+  const items=Object.entries(CO.co).filter(([c,v])=>v.mkt==="市"&&SB.bars[c]).map(([c,v])=>{
+    const C=SB.bars[c].ca||SB.bars[c].c;if(C[SL]==null||!C[SL-1])return null;
+    return {c,name:v.name||nm(c),v:(v.shares||0)*C[SL],r:C[SL]/C[SL-1]-1};}).filter(x=>x&&x.v>0)
+    .sort((a,b)=>b.v-a.v).slice(0,20);
+  const heat=w=>{
+    const W=600,H=420;
+    const tiles=hmSquarify(items,0,0,W,H).map(t=>{
+      const ink=hmInk(t.r),show=t.w>52&&t.h>38,fs=Math.max(10,Math.min(20,Math.sqrt(t.w*t.h)/7));
+      const logoSize=Math.min(30,t.w*0.3,t.h*0.3),showLogo=w&&t.w>56&&t.h>54;
+      const cy=t.y+t.h/2+(showLogo?logoSize/2+2:0);
+      return `<g><rect x="${t.x+1}" y="${t.y+1}" width="${Math.max(0,t.w-2)}" height="${Math.max(0,t.h-2)}" rx="3" fill="${hmColor(t.r)}"/>`
+        +`<title>${esc(t.name)} ${esc(t.c)} 市值 ${nf(t.v/1e8,0)} 億 漲跌 ${pc(t.r)}</title>`
+        +(showLogo?`<image href="../../data/logo/${esc(t.c)}.png" x="${t.x+t.w/2-logoSize/2}" y="${t.y+6}" width="${logoSize}" height="${logoSize}" preserveAspectRatio="xMidYMid meet" data-code="${esc(t.c)}" data-name="${esc(t.name)}" onerror="logoFb(this)"/>`:"")
+        +(show?`<text x="${t.x+t.w/2}" y="${cy-2}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${ink}">${esc(t.name)}</text>`
+              +`<text x="${t.x+t.w/2}" y="${cy+fs}" text-anchor="middle" font-size="${fs*0.72}" fill="${ink}">${pc(t.r)}</text>`:"")
+        +`</g>`;}).join("");
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="熱力圖市值方塊">${tiles}</svg>`;
+  };
+  html+=pair("2．熱力圖市值方塊",
+    `資料：company.json（co[代號].shares 股數、mkt＝市、name）×stock_bars.json（bars[代號].ca||c 收盤，${esc(SB.dates[SL-1])}→${esc(SB.dates[SL])}）；上市市值前 20，範圍＝stock_bars 追蹤池內有股數者、非全市場。面積＝市值、顏色＝單日漲跌（紅漲綠跌）。右圖方塊太小者不放標誌，避免擠掉名稱。`,
+    heat(false),heat(true));
+
+  /* 3 集保大戶個股增減：tdcc.json dates／rows[代號]（[400張以上%,1000張以上%]），company.json 篩上市＋上櫃 */
+  const TL=TD.dates.length-1;
+  const tdRows=Object.entries(TD.rows).map(([c,v])=>{
+    const cur=v[TL],prev=v[TL-1],co=CO.co[c];
+    if(!cur||!prev||!co||(co.mkt!=="市"&&co.mkt!=="櫃"))return null;
+    return {c,name:co.name||nm(c),cur:cur[0],prev:prev[0],d:cur[0]-prev[0]};})
+    .filter(Boolean).sort((a,b)=>b.d-a.d);
+  const fmt3=x=>`<span class="${cls(x.d)}"><b>${sgn(x.d,2)} 百分點</b></span> <span class="sub">${nf(x.prev,2)}%→${nf(x.cur,2)}%</span>`;
+  const sec3=w=>`<div class="grp">400 張以上持股比率增加前 5</div>${listRows(tdRows.slice(0,5),w,fmt3)}<div class="grp">減少前 5</div>${listRows(tdRows.slice(-5).reverse(),w,fmt3)}`;
+  html+=pair("3．集保大戶個股增減",
+    `資料：tdcc.json（dates ${esc(TD.dates[TL-1])}→${esc(TD.dates[TL])}、rows[代號] 每週 [400張以上持股比率%, 1000張以上%]，取第一欄算週增減百分點）＋company.json（co[代號].mkt 只列上市＋上櫃、name）。`,
+    sec3(false),sec3(true));
+
+  /* 4 量化 EDM 卡個股列：pick_edm.json chips.date／chips.f／chips.t（code,name,f,t；f/t 為買賣超金額百萬元） */
+  const edmF=[...PE.chips.f].sort((a,b)=>b.f-a.f).slice(0,5).map(x=>({c:x.code,name:x.name||nm(x.code),f:x.f,t:x.t}));
+  const edmT=[...PE.chips.t].sort((a,b)=>b.t-a.t).slice(0,5).map(x=>({c:x.code,name:x.name||nm(x.code),f:x.f,t:x.t}));
+  const fmt4=x=>`<span class="sub">外資</span> <span class="${cls(x.f)}">${sgn(x.f,0)}</span> <span class="sub">投信</span> <span class="${cls(x.t)}">${sgn(x.t,0)}</span>`;
+  const sec4=w=>`<div class="grp">外資買超前 5</div>${listRows(edmF,w,fmt4)}<div class="grp">投信買超前 5</div>${listRows(edmT,w,fmt4)}`;
+  html+=pair("4．量化 EDM 卡個股列",
+    `資料：pick_edm.json（chips.date ${esc(PE.chips.date)}、chips.f 外資買超列、chips.t 投信買超列，欄位 code／name／f／t；f、t 為買賣超金額，單位百萬元）。`,
+    sec4(false),sec4(true));
+
+  document.getElementById("root").innerHTML=html;
+}catch(e){document.getElementById("root").textContent="載入失敗："+e.message;console.error(e);}})();
+</script></body></html>
