@@ -172,7 +172,7 @@ tr.rd-f-ev td{background:var(--badb)}
   }
   // 現在的狀態
   h += `<section><h2>現在的狀態<small>只放有官方或權威媒體、程式核對通過的答案；其餘一律「官方未證實」</small></h2>` +
-    ((J.status || []).map(s => `<div class="rd-li"><b>${esc(s.q)}</b><br>${s.confirmed ? badge("已證實") : '<span class="rd-g no">官方未證實</span>'}${esc(s.text)}${s.claims && s.claims.length ? `<div class="rd-src">依據：${s.claims.map(id => esc(id)).join("、")}</div>` : ""}</div>`).join("") || '<p class="rd-empty">沒有資料</p>') + `</section>`;
+    ((J.status || []).map(s => `<div class="rd-li"><b>${esc(s.q)}</b><br>${s.confirmed ? badge("已證實") : '<span class="rd-g no">官方未證實</span>'}${esc(s.text)}${s.claims && s.claims.length ? `<div class="rd-src">依據：${s.claims.map(id => esc(id)).join("、")}</div>` : ""}${(s.media || []).map(m => `<div class="rd-src" style="margin-top:4px">${badge("媒體報導")}${esc(m)}${(s.media_claims || []).length ? "（" + s.media_claims.map(id => esc(id)).join("、") + "）" : ""}</div>`).join("")}</div>`).join("") || '<p class="rd-empty">沒有資料</p>') + `</section>`;
   // 官方發布（程式直接列，不經 AI）
   if ((J.official_docs || []).length) h += `<section><h2>官方發布<small>程式從公司官網直接列（原文標題照抄、不經 AI）</small></h2>` +
     J.official_docs.map(d => `<div class="rd-li"><span class="rd-t">${esc(d.pub)}</span>${badge("已證實")}<a href="${esc(d.u)}" target="_blank" rel="noopener nofollow">${esc(d.t)}</a><div class="rd-src">${esc(d.src)}・官方</div></div>`).join("") + `</section>`;
