@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-16 05:52",
+ "asof": "2026-12-16 06:13",
  "first_stale": {
   "docs/data/gea_combos.json|GEA策略組合（策略 › GEA策略組合，跟程式績效同一層）": "2026-12-16",
   "docs/data/gea_combo_tail.json|GEA策略組合 › 尾部相依（每組成分兩兩配對＋整組，組合精神頁同一個 tcBlock）": "2026-12-16"
@@ -106,34 +106,26 @@
   {
    "name": "產業動向",
    "path": "data/industry_notes/*.md",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "freq": "ev",
    "allow": 5,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 GEA 法說報告（ir_report_watch）／gemini_watch",
    "who": "W",
    "note": "上游：法說簡報",
    "why": [],
-   "cid": "industry_notes",
-   "up_info": [
-    {
-     "up": "ir_slides",
-     "first_newer": "2026-12-16",
-     "up_last": "2026-12-16",
-     "lag_td": 0
-    }
-   ]
+   "cid": "industry_notes"
   },
   {
    "name": "產業動向（網站檔）",
    "path": "docs/data/industry_notes.json",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "freq": "ev",
    "allow": 5,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml industry_notes.py",
    "who": "雲端",
@@ -4301,11 +4293,11 @@
   {
    "name": "EDM 產業動向・AI 研究報告・產業研究〔res〕",
    "path": "docs/data/pick_edm.json#res",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -5987,11 +5979,11 @@
   {
    "name": "期權籌碼（web_data.options）",
    "path": "data/web_data.json",
-   "date": "2026-12-15",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 1,
-   "lag_td": 0,
-   "days": 1,
+   "lag_td": 1,
+   "days": 2,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data） 期交所",
    "who": "雲端",
