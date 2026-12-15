@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-16 04:11",
+ "asof": "2026-12-16 05:29",
  "first_stale": {
   "docs/data/gea_combos.json|GEA策略組合（策略 › GEA策略組合，跟程式績效同一層）": "2026-12-16",
   "docs/data/gea_combo_tail.json|GEA策略組合 › 尾部相依（每組成分兩兩配對＋整組，組合精神頁同一個 tcBlock）": "2026-12-16"
@@ -159,26 +159,18 @@
   {
    "name": "法說目標帳本",
    "path": "docs/data/ir/targets.json",
-   "date": "2026-12-09",
+   "date": "2026-12-15",
    "freq": "ev",
    "allow": 15,
-   "lag_td": 4,
-   "days": 7,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml ir_targets.py（原料：W 逐字稿）",
    "who": "雲端",
    "note": "只有原話含數字目標的逐字稿才進帳本；at 每天動、內容日期看條目法說日",
    "why": [],
    "cid": "ir_targets",
-   "at": "2026-12-16",
-   "up_info": [
-    {
-     "up": "ir_tr",
-     "first_newer": "2026-12-10",
-     "up_last": "2026-12-15",
-     "lag_td": 4
-    }
-   ]
+   "at": "2026-12-16"
   },
   {
    "name": "法說重磅",
@@ -5560,11 +5552,11 @@
   {
    "name": "尾部相依現行組合（程式績效）",
    "path": "docs/data/tail_combo.json",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 每週 tools/tail_combo.py（perf_legs）→ 雲端 build_web 複製",
    "who": "W",
@@ -5665,7 +5657,7 @@
   {
    "name": "盤中資金（會員站，盤中每小時檢查）",
    "path": "data/live_watch.json",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "freq": "td",
    "allow": 0,
    "lag_td": null,
@@ -5673,7 +5665,7 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2026-12-15 14:01：正常 資料到 13:45",
+   "note": "最後檢查 2026-12-16 03:53：盤前 資料到 ",
    "why": [],
    "cid": "live_watch"
   },
@@ -6149,11 +6141,11 @@
   {
    "name": "Threads 關鍵字搜尋（意見領袖／財經話題趨勢，預覽中）",
    "path": "docs/data/threads/index.json",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 threads.yml tools/threads_search.py",
    "who": "雲端",
