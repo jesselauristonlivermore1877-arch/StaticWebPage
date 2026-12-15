@@ -1,9 +1,8 @@
 {
- "asof": "2026-12-16 01:49",
+ "asof": "2026-12-16 04:11",
  "first_stale": {
   "docs/data/gea_combos.json|GEA策略組合（策略 › GEA策略組合，跟程式績效同一層）": "2026-12-16",
-  "docs/data/gea_combo_tail.json|GEA策略組合 › 尾部相依（每組成分兩兩配對＋整組，組合精神頁同一個 tcBlock）": "2026-12-16",
-  "docs/data/pick_edm.json#tf_chip|EDM 轉折流向・法人籌碼・法人轉向〔tf_chip〕": "2026-12-16"
+  "docs/data/gea_combo_tail.json|GEA策略組合 › 尾部相依（每組成分兩兩配對＋整組，組合精神頁同一個 tcBlock）": "2026-12-16"
  },
  "rows": [
   {
@@ -4299,7 +4298,7 @@
    "stale": false,
    "owner": "雲端 root_cause.yml＋雲端 daily.yml（每日戰情更新） tools/pick_edm.py（root_cause_edm）",
    "who": "雲端",
-   "note": "今天核對沒過、沒出卡（上次通過 12-15）：2026-12-16 加權漲跌：日K庫與 root_cause 都沒有，標題方向無法判斷；那斯達克 100 期貨 2026-12-15 漲跌：卡上 0.98／重算 1.0793754629674135",
+   "note": "今天核對沒過、沒出卡（上次通過 12-15）：2026-12-16 加權漲跌：日K庫與 root_cause 都沒有，標題方向無法判斷",
    "why": [],
    "blocked": true,
    "edm": true,
@@ -4728,23 +4727,21 @@
   {
    "name": "EDM 轉折流向・法人籌碼・法人轉向〔tf_chip〕",
    "path": "docs/data/pick_edm.json#tf_chip",
-   "date": null,
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
-   "lag_td": null,
-   "days": null,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
    "note": "",
-   "why": [
-    "核對沒過連續 3 份 EDM（上次通過 無（最近 30 份都沒過））：族群 3 日平均籌碼最大差 2.1369%（('散熱與液冷', '2026-12-15', 0.9729, 3.1525)）> 容許 0.05"
-   ],
+   "why": [],
    "blocked": false,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": 3
+   "block_streak": null
   },
   {
    "name": "EDM 轉折流向・族群轉向〔tf_turn〕",
@@ -6165,7 +6162,7 @@
    "cid": "threads_search"
   }
  ],
- "n_stale": 3,
+ "n_stale": 2,
  "tg_day": "2026-12-15",
  "fp": {
   "insider_mp": {
