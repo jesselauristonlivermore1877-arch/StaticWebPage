@@ -1,0 +1,165 @@
+{
+ "kind": "ppi",
+ "rel": "PPI",
+ "title": "美國 11 月 生產者物價指數（PPI）",
+ "period": "2026-11",
+ "stage": "flash",
+ "src": "BLS 官方 API v2",
+ "news_url": "https://www.bls.gov/news.release/ppi.nr0.htm",
+ "news_t": "BLS Producer Price Index",
+ "old_src": "上次公布時存的快照（2026-10）",
+ "generated_utc": "2026-12-15T13:33Z",
+ "next": null,
+ "lead": "美國 11 月 PPI 年增 +5.7%、月增 −0.1%；核心 PPI 年增 +4.9%、月增 +0.4%。",
+ "kpi": [
+  {
+   "k": "PPI 年增",
+   "s": "+5.7",
+   "u": "%",
+   "note": "前值 +6.3%"
+  },
+  {
+   "k": "PPI 月增",
+   "s": "−0.1",
+   "u": "%",
+   "c": "dn",
+   "note": "前值 +0.1%"
+  },
+  {
+   "k": "核心 PPI 年增",
+   "s": "+4.9",
+   "u": "%",
+   "note": "前值 +4.7%"
+  },
+  {
+   "k": "核心 PPI 月增",
+   "s": "+0.4",
+   "u": "%",
+   "c": "up",
+   "note": "前值 0.0%"
+  }
+ ],
+ "secs": [
+  {
+   "h": "前值修正（月增 %，季調）",
+   "t": "table",
+   "head": [
+    "月份",
+    "上次公布",
+    "這次修正後",
+    "修正"
+   ],
+   "rows": [
+    [
+     "2026-08",
+     "+0.4",
+     "+0.4",
+     {
+      "s": "0.0",
+      "c": ""
+     }
+    ],
+    [
+     "2026-09",
+     "+1.4",
+     "+1.4",
+     {
+      "s": "0.0",
+      "c": ""
+     }
+    ],
+    [
+     "2026-10",
+     "+0.3",
+     "+0.1",
+     {
+      "s": "−0.2",
+      "c": "dn"
+     }
+    ]
+   ]
+  }
+ ],
+ "text": [
+  "美國 11 月 PPI 年增 +5.7%、月增 −0.1%；核心 PPI 年增 +4.9%、月增 +0.4%。",
+  "前值：PPI 年增 +6.3%、月增 +0.1%；核心 PPI 年增 +4.7%、月增 0.0%。",
+  "前值修正（PPI 月增，季調）：8 月 +0.4% → +0.4%；9 月 +1.4% → +1.4%；10 月 +0.3% → +0.1%。"
+ ],
+ "series": {
+  "WPUFD4": "PPIFID",
+  "WPSFD4": "PPIFIS",
+  "WPUFD49104": "PPICOR",
+  "WPSFD49104": "PPIFES",
+  "WPUFD49116": "WPUFD49116",
+  "WPSFD49116": "WPSFD49116",
+  "WPSFD41": "PPIDGS",
+  "WPSFD42": "PPIDSS"
+ },
+ "first_utc": "2026-12-15T13:33Z",
+ "verify": [
+  {
+   "k": "PPI 年增",
+   "v": 5.7,
+   "ref": 5.7,
+   "src": "Worker（公布當下 BLS API）",
+   "ok": true
+  },
+  {
+   "k": "PPI 年增·前值",
+   "v": 6.3,
+   "ref": 6.3,
+   "src": "Worker（公布當下 BLS API）",
+   "ok": true
+  },
+  {
+   "k": "PPI 月增",
+   "v": -0.1,
+   "ref": -0.1,
+   "src": "Worker（公布當下 BLS API）",
+   "ok": true
+  },
+  {
+   "k": "PPI 月增·前值",
+   "v": 0.1,
+   "ref": 0.1,
+   "src": "Worker（公布當下 BLS API）",
+   "ok": true
+  },
+  {
+   "k": "核心 PPI 年增",
+   "v": 4.9,
+   "ref": 4.9,
+   "src": "Worker（公布當下 BLS API）",
+   "ok": true
+  },
+  {
+   "k": "核心 PPI 年增·前值",
+   "v": 4.7,
+   "ref": 4.7,
+   "src": "Worker（公布當下 BLS API）",
+   "ok": true
+  },
+  {
+   "k": "核心 PPI 月增",
+   "v": 0.4,
+   "ref": 0.4,
+   "src": "Worker（公布當下 BLS API）",
+   "ok": true
+  },
+  {
+   "k": "核心 PPI 月增·前值",
+   "v": 0.0,
+   "ref": 0,
+   "src": "Worker（公布當下 BLS API）",
+   "ok": true
+  },
+  {
+   "k": "FRED 轉載",
+   "v": null,
+   "ref": null,
+   "src": "尚未更新到這一期，下一個備援班次補核",
+   "ok": null
+  }
+ ],
+ "fred_pending": true
+}
