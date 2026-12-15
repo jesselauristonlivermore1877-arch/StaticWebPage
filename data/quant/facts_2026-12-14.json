@@ -1,19 +1,19 @@
 {
  "date": "2026-12-14",
  "data_date": "2026-12-14",
- "made": "2026-12-15T13:32+08:00",
- "built_at": "2026-12-15T13:21:57+08:00",
- "run": "49470128823",
+ "made": "2026-12-15T14:04+08:00",
+ "built_at": "2026-12-15T13:55:49+08:00",
+ "run": "49474572008",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
   "web_data.market.taiex": "2026-12-14",
   "web_data.market.otc": "2026-12-14",
   "web_data.market.tsmc": "2026-12-15",
-  "web_data.breadth": "2026-12-14",
+  "web_data.breadth": "2026-12-15",
   "web_data.orders": "2026-12-14",
   "web_data.inst.summary": "2026-12-14",
   "web_data.market.margin_balance": "2026-12-14",
-  "web_data.elecfin": "2026-12-14",
+  "web_data.elecfin": "2026-12-15",
   "web_data.screen.sector_score": "2026-12-15",
   "docs/data/rrg.json": "2026-12-14",
   "docs/data/chips.json": "2026-12-14",
@@ -22,6 +22,8 @@
  },
  "skipped": {
   "web_data.market.tsmc": "來源資料日 2026-12-15 ≠ 資料日 2026-12-14",
+  "web_data.breadth": "來源資料日 2026-12-15 ≠ 資料日 2026-12-14",
+  "web_data.elecfin": "來源資料日 2026-12-15 ≠ 資料日 2026-12-14",
   "web_data.screen.sector_score": "來源資料日 2026-12-15 ≠ 資料日 2026-12-14"
  },
  "facts": [
@@ -53,24 +55,6 @@
    "src": "web_data.market.taiex"
   },
   {
-   "id": "taiex_dd52",
-   "sec": "大盤",
-   "label": "加權指數距 52 週高點",
-   "value": -27.83,
-   "unit": "%",
-   "text": "-27.83%",
-   "src": "web_data.market.taiex"
-  },
-  {
-   "id": "taiex_ma20",
-   "sec": "大盤",
-   "label": "加權指數距 20 日均線",
-   "value": -7.59,
-   "unit": "%",
-   "text": "-7.59%",
-   "src": "web_data.market.taiex"
-  },
-  {
    "id": "otc_close",
    "sec": "大盤",
    "label": "櫃買指數收盤",
@@ -87,78 +71,6 @@
    "unit": "%",
    "text": "-2.46%",
    "src": "web_data.market.otc"
-  },
-  {
-   "id": "br_tw_0",
-   "sec": "市場廣度",
-   "label": "上市上漲家數",
-   "value": 354,
-   "unit": " 家",
-   "text": "354 家",
-   "src": "web_data.breadth"
-  },
-  {
-   "id": "br_tw_1",
-   "sec": "市場廣度",
-   "label": "上市下跌家數",
-   "value": 656,
-   "unit": " 家",
-   "text": "656 家",
-   "src": "web_data.breadth"
-  },
-  {
-   "id": "br_tw_3",
-   "sec": "市場廣度",
-   "label": "上市漲停家數",
-   "value": 11,
-   "unit": " 家",
-   "text": "11 家",
-   "src": "web_data.breadth"
-  },
-  {
-   "id": "br_tw_4",
-   "sec": "市場廣度",
-   "label": "上市跌停家數",
-   "value": 2,
-   "unit": " 家",
-   "text": "2 家",
-   "src": "web_data.breadth"
-  },
-  {
-   "id": "br_tp_0",
-   "sec": "市場廣度",
-   "label": "上櫃上漲家數",
-   "value": 280,
-   "unit": " 家",
-   "text": "280 家",
-   "src": "web_data.breadth"
-  },
-  {
-   "id": "br_tp_1",
-   "sec": "市場廣度",
-   "label": "上櫃下跌家數",
-   "value": 512,
-   "unit": " 家",
-   "text": "512 家",
-   "src": "web_data.breadth"
-  },
-  {
-   "id": "br_tp_3",
-   "sec": "市場廣度",
-   "label": "上櫃漲停家數",
-   "value": 21,
-   "unit": " 家",
-   "text": "21 家",
-   "src": "web_data.breadth"
-  },
-  {
-   "id": "br_tp_4",
-   "sec": "市場廣度",
-   "label": "上櫃跌停家數",
-   "value": 5,
-   "unit": " 家",
-   "text": "5 家",
-   "src": "web_data.breadth"
   },
   {
    "id": "ord_ratio_n",
@@ -213,15 +125,6 @@
    "unit": " 億元",
    "text": "4196.5 億元",
    "src": "web_data.market.margin_balance"
-  },
-  {
-   "id": "elecfin",
-   "sec": "族群",
-   "label": "電金比（電子÷金融）",
-   "value": 0.7669,
-   "unit": "",
-   "text": "0.7669",
-   "src": "web_data.elecfin"
   },
   {
    "id": "rrg_領先",
