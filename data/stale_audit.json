@@ -1,10 +1,6 @@
 {
- "asof": "2026-12-15 06:05",
- "first_stale": {
-  "docs/data/pick_edm.json#aetf_f_00986A|EDM 主動式 ETF・00986A・台新龍頭成長〔aetf_f_00986A〕": "2026-12-15",
-  "docs/data/gea_combos.json|GEA策略組合（策略 › GEA策略組合，跟程式績效同一層）": "2026-12-15",
-  "docs/data/gea_combo_tail.json|GEA策略組合 › 尾部相依（每組成分兩兩配對＋整組，組合精神頁同一個 tcBlock）": "2026-12-15"
- },
+ "asof": "2026-12-15 13:53",
+ "first_stale": {},
  "rows": [
   {
    "name": "新聞重要度評分（M18＋M22，週報必收 Top 10 依據）",
@@ -244,11 +240,11 @@
   {
    "name": "新聞分類",
    "path": "data/macro_tags.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 macro_tags_daily",
    "who": "W",
@@ -305,11 +301,11 @@
   {
    "name": "即時信息流",
    "path": "docs/data/news_live.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 news_live.yml",
    "who": "雲端",
@@ -335,11 +331,11 @@
   {
    "name": "總經",
    "path": "docs/data/macro.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml／macro.yml",
    "who": "雲端",
@@ -350,11 +346,11 @@
   {
    "name": "夜盤三大法人（期權籌碼 › 三大法人期貨未平倉，日盤表下面；E112）",
    "path": "docs/data/night_inst.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 macro.yml tools/night_inst.py（台北 07:15；期交所約 06:00 公布）",
    "who": "雲端",
@@ -380,11 +376,11 @@
   {
    "name": "總經 M36（事件／指標）",
    "path": "docs/data/m36_macro.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 macro.yml",
    "who": "雲端",
@@ -410,11 +406,11 @@
   {
    "name": "全球利率匯率",
    "path": "docs/data/world.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml world_data.py",
    "who": "雲端",
@@ -426,11 +422,11 @@
   {
    "name": "國際指數",
    "path": "docs/data/world_idx.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 macro.yml＋daily.yml world_idx.py",
    "who": "雲端",
@@ -471,11 +467,11 @@
   {
    "name": "根因追蹤",
    "path": "docs/data/root_cause/20*.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 root_cause.yml＋W 07:25 盤前班",
    "who": "雲端",
@@ -486,11 +482,11 @@
   {
    "name": "根因追蹤（主線）",
    "path": "docs/data/root_cause/threads.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 rc_live.yml rc_thread.py",
    "who": "雲端",
@@ -738,7 +734,7 @@
    "note": "只有建置日，靠內容指紋",
    "why": [],
    "cid": "insider_rank",
-   "fp_since": "2026-12-14"
+   "fp_since": "2026-12-15"
   },
   {
    "name": "季報損益",
@@ -784,7 +780,7 @@
    "note": "季報申報日；12-06 E106 加 ipo 區（SpaceX、Anthropic：SEC 查證＋Nasdaq／Yahoo 市值核對）",
    "why": [],
    "cid": "fcf_ai",
-   "at": "2026-12-14"
+   "at": "2026-12-15"
   },
   {
    "name": "美國普查局經濟指標：零售銷售、中國／台灣貿易、製造業新訂單 M3（預覽 preview/census；Evans 點頭才接正式頁）",
@@ -816,7 +812,7 @@
    "note": "12-12 雲端新56（Evans 12-12「A 級先做 Census HS 細項和 ATP」）；HS 最新月＝Census API（CENSUS_API_KEY），歷史＋互核＝聯合國 Comtrade 免金鑰，核對 Census 國別頁；ATP＝CSV×10 類網頁；released＝census.json 貿易發布日（ATP 月份一致才填）",
    "why": [],
    "cid": "census_ai",
-   "at": "2026-12-14"
+   "at": "2026-12-15"
   },
   {
    "name": "CFTC 持倉報告（Commitments of Traders）每週落地（預覽 preview/cot；Evans 點頭才接正式頁）",
@@ -914,11 +910,11 @@
   {
    "name": "主動 ETF 每日",
    "path": "docs/data/aetf_daily.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml",
    "who": "雲端",
@@ -1233,11 +1229,11 @@
   {
    "name": "主動 ETF 持股 00986A",
    "path": "docs/data/pcf/00986A",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
    "who": "雲端",
@@ -1281,11 +1277,11 @@
   {
    "name": "主動 ETF 持股 00989A",
    "path": "docs/data/pcf/00989A",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 4,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
    "who": "雲端",
@@ -2440,12 +2436,12 @@
   {
    "name": "EDM 主動式 ETF・00986A・台新龍頭成長〔aetf_f_00986A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00986A",
-   "date": "2026-12-11",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 4,
-   "stale": true,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
    "note": "",
@@ -2497,11 +2493,11 @@
   {
    "name": "EDM 主動式 ETF・00989A・摩根美國科技〔aetf_f_00989A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00989A",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 4,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -3105,11 +3101,11 @@
   {
    "name": "EDM 主動式 ETF 依基金・00989A・摩根美國科技〔aetf_h_00989A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00989A",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 4,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -3295,11 +3291,11 @@
   {
    "name": "EDM 主動式 ETF 每日操作・主動式 ETF〔aetf_ops〕",
    "path": "docs/data/pick_edm.json#aetf_ops",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -3656,11 +3652,11 @@
   {
    "name": "EDM 市場主軸・市場主軸〔fcf〕",
    "path": "docs/data/pick_edm.json#fcf",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -4131,11 +4127,11 @@
   {
    "name": "EDM 每日新聞・台股新聞〔news_tw〕",
    "path": "docs/data/pick_edm.json#news_tw",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -4150,11 +4146,11 @@
   {
    "name": "EDM 每日新聞・美股新聞〔news_us〕",
    "path": "docs/data/pick_edm.json#news_us",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -4281,7 +4277,7 @@
    "block_streak": null
   },
   {
-   "name": "EDM 根因追蹤・12/14 台股上漲〔rc_root〕",
+   "name": "EDM 根因追蹤〔rc_root〕",
    "path": "docs/data/pick_edm.json#rc_root",
    "date": "2026-12-14",
    "freq": "td",
@@ -4291,13 +4287,13 @@
    "stale": false,
    "owner": "雲端 root_cause.yml＋雲端 daily.yml（每日戰情更新） tools/pick_edm.py（root_cause_edm）",
    "who": "雲端",
-   "note": "",
+   "note": "今天核對沒過、沒出卡（上次通過 12-14）：2026-12-15 加權漲跌：日K庫與 root_cause 都沒有，標題方向無法判斷",
    "why": [],
-   "blocked": false,
+   "blocked": true,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 1
   },
   {
    "name": "EDM 產業動向・AI 研究報告・產業研究〔res〕",
@@ -4758,11 +4754,11 @@
   {
    "name": "EDM 本週市場主軸・AI 燒錢，〔theme_week〕",
    "path": "docs/data/pick_edm.json#theme_week",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（theme_edm）",
    "who": "雲端",
@@ -5673,7 +5669,7 @@
   {
    "name": "盤中資金（會員站，盤中每小時檢查）",
    "path": "data/live_watch.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 0,
    "lag_td": null,
@@ -5681,7 +5677,7 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2026-12-14 22:57：正常 資料到 13:45",
+   "note": "最後檢查 2026-12-15 13:01：正常 資料到 13:02",
    "why": [],
    "cid": "live_watch"
   },
@@ -5823,11 +5819,11 @@
   {
    "name": "E117 即時快訊最新 50 則（輪詢分類後輸出）",
    "path": "docs/data/flash/latest.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 flash_poll.yml research/flash/poll_once.py（每 5 分鐘）",
    "who": "雲端",
@@ -5853,11 +5849,11 @@
   {
    "name": "美國國會聽證行程（congress.gov 官方 API；總經行事曆併入檔 cal.json）",
    "path": "docs/data/api_feeds/hearings.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 api_feeds.yml tools/api_feeds.py congress（10 小時一次）",
    "who": "雲端",
@@ -5923,7 +5919,15 @@
    "who": "雲端",
    "note": "E94；持續事件才有鏈（節點 < 3 網頁不顯示）",
    "why": [],
-   "cid": "rc_chain"
+   "cid": "rc_chain",
+   "up_info": [
+    {
+     "up": "rc_threads",
+     "first_newer": "2026-12-15",
+     "up_last": "2026-12-15",
+     "lag_td": 0
+    }
+   ]
   },
   {
    "name": "首頁報價列表（E114 正式 12-10，指數／全球市值前十大／台股 ADR／重要公司／原物料與加密／匯率與利率）",
@@ -6078,11 +6082,11 @@
   {
    "name": "主動式 ETF 持股（web_data.etf）",
    "path": "data/web_data.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "雲端",
@@ -6093,11 +6097,11 @@
   {
    "name": "個股篩選統計（web_data.screen）",
    "path": "data/web_data.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "雲端",
@@ -6108,35 +6112,31 @@
   {
    "name": "GEA策略組合（策略 › GEA策略組合，跟程式績效同一層）",
    "path": "docs/data/gea_combos.json",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 4,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "W 本機排程 GEA 策略組合（tools/gea_combos_daily.py → research/gea_combo/build.py，K 棒讀永豐鏡像 TXF_SJ，截止日＝前一交易日；核對沒過不覆蓋＋TG）",
    "who": "W",
    "note": "每交易日 06:45（週二～六）延伸到前一交易日；combos.md／names.json 改了照樣自動帶入",
-   "why": [
-    "內容停在 12-11（每交易日，落後 1 個交易日）"
-   ],
+   "why": [],
    "cid": "gea_combos"
   },
   {
    "name": "GEA策略組合 › 尾部相依（每組成分兩兩配對＋整組，組合精神頁同一個 tcBlock）",
    "path": "docs/data/gea_combo_tail.json",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 4,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "W 本機排程 GEA 策略組合（tools/gea_combos_daily.py 跑完 build.py 接著跑 research/gea_combo/tail.py；tail 核對沒過只是這份不覆蓋＋TG）",
    "who": "W",
    "note": "每交易日 06:45 跟 gea_combos.json 一起；日期＝gea_combos 的 period[1]",
-   "why": [
-    "內容停在 12-11（每交易日，落後 1 個交易日）"
-   ],
+   "why": [],
    "cid": "gea_combo_tail"
   },
   {
@@ -6157,11 +6157,11 @@
   {
    "name": "Threads 關鍵字搜尋（意見領袖／財經話題趨勢，預覽中）",
    "path": "docs/data/threads/index.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 threads.yml tools/threads_search.py",
    "who": "雲端",
@@ -6170,16 +6170,16 @@
    "cid": "threads_search"
   }
  ],
- "n_stale": 3,
- "tg_day": "2026-12-14",
+ "n_stale": 0,
+ "tg_day": "2026-12-15",
  "fp": {
   "insider_mp": {
    "h": "3589d5d85b57424f",
    "since": "2026-12-14"
   },
   "insider_rank": {
-   "h": "cdcf3549515e9171",
-   "since": "2026-12-14"
+   "h": "74f6bb22cd5f8303",
+   "since": "2026-12-15"
   }
  },
  "unmanaged": []

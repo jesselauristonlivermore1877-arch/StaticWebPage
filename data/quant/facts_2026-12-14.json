@@ -1,107 +1,92 @@
 {
  "date": "2026-12-14",
  "data_date": "2026-12-14",
- "made": "2026-12-15T05:49+08:00",
- "built_at": "2026-12-15T05:42:30+08:00",
- "run": "49399752196",
+ "made": "2026-12-15T13:32+08:00",
+ "built_at": "2026-12-15T13:21:57+08:00",
+ "run": "49470128823",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
   "web_data.market.taiex": "2026-12-14",
   "web_data.market.otc": "2026-12-14",
-  "web_data.market.tsmc": "2026-12-14",
+  "web_data.market.tsmc": "2026-12-15",
   "web_data.breadth": "2026-12-14",
   "web_data.orders": "2026-12-14",
   "web_data.inst.summary": "2026-12-14",
   "web_data.market.margin_balance": "2026-12-14",
   "web_data.elecfin": "2026-12-14",
-  "web_data.screen.sector_score": "2026-12-14",
+  "web_data.screen.sector_score": "2026-12-15",
   "docs/data/rrg.json": "2026-12-14",
   "docs/data/chips.json": "2026-12-14",
   "docs/data/disposal.json": "2026-12-14",
   "docs/data/etf_flow.json": "2026-12-11"
  },
- "skipped": {},
+ "skipped": {
+  "web_data.market.tsmc": "來源資料日 2026-12-15 ≠ 資料日 2026-12-14",
+  "web_data.screen.sector_score": "來源資料日 2026-12-15 ≠ 資料日 2026-12-14"
+ },
  "facts": [
   {
    "id": "taiex_close",
    "sec": "大盤",
    "label": "加權指數收盤",
-   "value": 37028.17,
+   "value": 36068.5,
    "unit": " 點",
-   "text": "37028.17 點",
+   "text": "36068.50 點",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_chg",
    "sec": "大盤",
    "label": "加權指數漲跌點",
-   "value": 213.78,
+   "value": -959.67,
    "unit": " 點",
-   "text": "+213.78 點",
+   "text": "-959.67 點",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_r1",
    "sec": "大盤",
    "label": "加權指數漲跌幅",
-   "value": 0.58,
+   "value": -2.59,
    "unit": "%",
-   "text": "+0.58%",
+   "text": "-2.59%",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_dd52",
    "sec": "大盤",
    "label": "加權指數距 52 週高點",
-   "value": -25.9,
+   "value": -27.83,
    "unit": "%",
-   "text": "-25.90%",
+   "text": "-27.83%",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_ma20",
    "sec": "大盤",
    "label": "加權指數距 20 日均線",
-   "value": -5.6,
+   "value": -7.59,
    "unit": "%",
-   "text": "-5.60%",
+   "text": "-7.59%",
    "src": "web_data.market.taiex"
   },
   {
    "id": "otc_close",
    "sec": "大盤",
    "label": "櫃買指數收盤",
-   "value": 286.98,
+   "value": 279.93,
    "unit": " 點",
-   "text": "286.98 點",
+   "text": "279.93 點",
    "src": "web_data.market.otc"
   },
   {
    "id": "otc_r1",
    "sec": "大盤",
    "label": "櫃買指數漲跌幅",
-   "value": -1.28,
+   "value": -2.46,
    "unit": "%",
-   "text": "-1.28%",
+   "text": "-2.46%",
    "src": "web_data.market.otc"
-  },
-  {
-   "id": "tsmc_close",
-   "sec": "大盤",
-   "label": "台積電收盤",
-   "value": 2050.0,
-   "unit": " 元",
-   "text": "2050.00 元",
-   "src": "web_data.market.tsmc"
-  },
-  {
-   "id": "tsmc_r1",
-   "sec": "大盤",
-   "label": "台積電漲跌幅",
-   "value": 1.99,
-   "unit": "%",
-   "text": "+1.99%",
-   "src": "web_data.market.tsmc"
   },
   {
    "id": "br_tw_0",
@@ -237,60 +222,6 @@
    "unit": "",
    "text": "0.7669",
    "src": "web_data.elecfin"
-  },
-  {
-   "id": "sec_top1",
-   "sec": "族群",
-   "label": "族群評分第 1 名：電信與雲端服務",
-   "value": 58.8,
-   "unit": " 分",
-   "text": "58.8 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_top2",
-   "sec": "族群",
-   "label": "族群評分第 2 名：網通與衛星",
-   "value": 57.6,
-   "unit": " 分",
-   "text": "57.6 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_top3",
-   "sec": "族群",
-   "label": "族群評分第 3 名：航運",
-   "value": 45.9,
-   "unit": " 分",
-   "text": "45.9 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot1",
-   "sec": "族群",
-   "label": "族群評分倒數第 1 名：被動元件",
-   "value": 0.6,
-   "unit": " 分",
-   "text": "0.6 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot2",
-   "sec": "族群",
-   "label": "族群評分倒數第 2 名：光通訊中下游",
-   "value": 1.2,
-   "unit": " 分",
-   "text": "1.2 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot3",
-   "sec": "族群",
-   "label": "族群評分倒數第 3 名：光通訊上游",
-   "value": 1.3,
-   "unit": " 分",
-   "text": "1.3 分",
-   "src": "web_data.screen.sector_score"
   },
   {
    "id": "rrg_領先",
