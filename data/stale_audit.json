@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-15 14:18",
+ "asof": "2026-12-15 14:58",
  "first_stale": {},
  "rows": [
   {
@@ -617,11 +617,11 @@
   {
    "name": "券商報告與目標價整理",
    "path": "docs/data/broker.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml broker.py",
    "who": "雲端",
@@ -1293,11 +1293,11 @@
   {
    "name": "主動 ETF 持股 00990A",
    "path": "docs/data/pcf/00990A",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 4,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
    "who": "雲端",
@@ -2512,11 +2512,11 @@
   {
    "name": "EDM 主動式 ETF・00990A・元大AI新經濟〔aetf_f_00990A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00990A",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 4,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -3120,11 +3120,11 @@
   {
    "name": "EDM 主動式 ETF 依基金・00990A・元大AI新經濟〔aetf_h_00990A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00990A",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 4,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -4754,11 +4754,11 @@
   {
    "name": "EDM 本週市場主軸・AI 燒錢，〔theme_week〕",
    "path": "docs/data/pick_edm.json#theme_week",
-   "date": "2026-12-15",
+   "date": "2026-12-14",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（theme_edm）",
    "who": "雲端",
@@ -5677,7 +5677,7 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2026-12-15 13:01：正常 資料到 13:02",
+   "note": "最後檢查 2026-12-15 14:01：正常 資料到 13:45",
    "why": [],
    "cid": "live_watch"
   },
@@ -5919,15 +5919,7 @@
    "who": "雲端",
    "note": "E94；持續事件才有鏈（節點 < 3 網頁不顯示）",
    "why": [],
-   "cid": "rc_chain",
-   "up_info": [
-    {
-     "up": "rc_threads",
-     "first_newer": "2026-12-15",
-     "up_last": "2026-12-15",
-     "lag_td": 0
-    }
-   ]
+   "cid": "rc_chain"
   },
   {
    "name": "首頁報價列表（E114 正式 12-10，指數／全球市值前十大／台股 ADR／重要公司／原物料與加密／匯率與利率）",
@@ -5992,11 +5984,11 @@
   {
    "name": "大盤（web_data.market／series／breadth）",
    "path": "data/web_data.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "雲端",
@@ -6052,11 +6044,11 @@
   {
    "name": "委買委賣（web_data.orders）",
    "path": "data/web_data.json",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "雲端",
