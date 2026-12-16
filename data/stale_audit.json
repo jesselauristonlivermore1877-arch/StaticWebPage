@@ -1,6 +1,8 @@
 {
- "asof": "2026-12-16 14:18",
- "first_stale": {},
+ "asof": "2026-12-16 14:53",
+ "first_stale": {
+  "docs/data/pick_edm.json#aetf_h_00415A|EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕": "2026-12-16"
+ },
  "rows": [
   {
    "name": "新聞重要度評分（M18＋M22，週報必收 Top 10 依據）",
@@ -639,11 +641,11 @@
   {
    "name": "籌資動態",
    "path": "docs/data/capital.json",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml capital.py",
    "who": "雲端",
@@ -1285,11 +1287,11 @@
   {
    "name": "主動 ETF 持股 00990A",
    "path": "docs/data/pcf/00990A",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
    "who": "雲端",
@@ -2504,11 +2506,11 @@
   {
    "name": "EDM 主動式 ETF・00990A・元大AI新經濟〔aetf_f_00990A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00990A",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -2884,12 +2886,12 @@
   {
    "name": "EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00415A",
-   "date": "2026-12-15",
+   "date": "2026-12-14",
    "freq": "td",
    "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
+   "lag_td": 1,
+   "days": 2,
+   "stale": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
    "note": "",
@@ -3112,11 +3114,11 @@
   {
    "name": "EDM 主動式 ETF 依基金・00990A・元大AI新經濟〔aetf_h_00990A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00990A",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -5654,7 +5656,7 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2026-12-16 13:01：正常 資料到 13:02",
+   "note": "最後檢查 2026-12-16 14:01：正常 資料到 13:45",
    "why": [],
    "cid": "live_watch"
   },
@@ -6139,7 +6141,7 @@
    "cid": "threads_search"
   }
  ],
- "n_stale": 0,
+ "n_stale": 1,
  "tg_day": "2026-12-16",
  "fp": {
   "insider_mp": {
