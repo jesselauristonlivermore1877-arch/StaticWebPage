@@ -1,0 +1,42 @@
+name: deploy_cf
+# M60: docs/ -> Cloudflare Workers static assets (wrangler deploy)
+# Throttle: push is continuous (~600 commits/day measured 2026-12-15), so deploy on a
+# 15-minute schedule snapshot of latest main instead of every push. Manual dispatch anytime.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+concurrency:
+  group: deploy-cf
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Write wrangler config (static assets only, no Worker code)
+        run: |
+          cat > wrangler.jsonc << 'JSON'
+          {
+            "name": "gea-staticweb",
+            "compatibility_date": "2026-12-01",
+            "assets": { "directory": "./docs", "not_found_handling": "404-page" },
+            "workers_dev": true
+          }
+          JSON
+      - name: 排除超過 25 MiB 的檔案（Workers 單檔上限；12-16 macro.json 約 27 MB，總指揮加）
+        run: |
+          find docs -type f -size +25M -printf '%P\n' | tee docs/.assetsignore
+      - name: Deploy to Cloudflare Workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy
