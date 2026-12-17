@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-17 22:05",
+ "asof": "2026-12-17 23:45",
  "first_stale": {},
  "rows": [
   {
@@ -4468,11 +4468,11 @@
   {
    "name": "EDM 上櫃借券・上櫃借券〔sbl_otc〕",
    "path": "docs/data/pick_edm.json#sbl_otc",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -6345,6 +6345,22 @@
    "note": "每交易日 06:45 跟 gea_combos.json 一起；日期＝gea_combos 的 period[1]；M62：07:30 前落後 1 交易日不算紅，07:30 後照舊",
    "why": [],
    "cid": "gea_combo_tail",
+   "allow_until": "1@07:30"
+  },
+  {
+   "name": "GEA策略組合 › 組合實際口數（E103-L：每小時淨口數階梯、累積損益、分桶、賺／賠時段平均口數；戰情站與會員站同一份）",
+   "path": "docs/data/combo_lots.json",
+   "date": "2026-12-17",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "W 本機排程 GEA 策略組合（tools/gea_combos_daily.py 跑完 build.py 接著跑 research/gea_combo/lots_preview.py --site；每日損益逐日對 build.py、核對沒過只是這份不覆蓋＋TG）",
+   "who": "W",
+   "note": "12-17 深夜起；每交易日 06:45 跟 gea_combos.json 一起；M62：07:30 前落後 1 交易日不算紅，07:30 後照舊",
+   "why": [],
+   "cid": "combo_lots",
    "allow_until": "1@07:30"
   },
   {
