@@ -1,6 +1,8 @@
 {
- "asof": "2026-12-17 10:15",
- "first_stale": {},
+ "asof": "2026-12-17 11:09",
+ "first_stale": {
+  "data/tw_co/trsum/*.json|台股法說逐字稿 Gemini 結構化摘要（E171，給 tw_co 用）": "2026-12-17"
+ },
  "rows": [
   {
    "name": "新聞重要度評分（M18＋M22，週報必收 Top 10 依據）",
@@ -21,11 +23,11 @@
   {
    "name": "法說與報告擷取（簡報／法說清單）",
    "path": "data/guidance.json",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 guidance.yml（法說與報告擷取，每天 10:00）",
    "who": "雲端",
@@ -48,7 +50,15 @@
    "note": "上游：MOPS 法說會一覽；AI 研究報告、產業動向、逐字稿的上游",
    "why": [],
    "cid": "ir_slides",
-   "allow_until": null
+   "allow_until": null,
+   "up_info": [
+    {
+     "up": "guidance",
+     "first_newer": "2026-12-17",
+     "up_last": "2026-12-17",
+     "lag_td": 0
+    }
+   ]
   },
   {
    "name": "法說會個股頁",
@@ -69,26 +79,18 @@
   {
    "name": "法說逐字稿",
    "path": "docs/data/ir/tr/*_20??-??-??.json",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "freq": "ev",
    "allow": 5,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "W 本機排程 gemini_watch／ir_transcribe_one",
    "who": "W",
    "note": "有官方錄音才有",
    "why": [],
    "cid": "ir_tr",
-   "allow_until": null,
-   "up_info": [
-    {
-     "up": "ir_slides",
-     "first_newer": "2026-12-16",
-     "up_last": "2026-12-16",
-     "lag_td": 1
-    }
-   ]
+   "allow_until": null
   },
   {
    "name": "AI 研究報告（公司產業報告）",
@@ -169,7 +171,15 @@
    "why": [],
    "cid": "ir_targets",
    "allow_until": null,
-   "at": "2026-12-17"
+   "at": "2026-12-17",
+   "up_info": [
+    {
+     "up": "ir_tr",
+     "first_newer": "2026-12-16",
+     "up_last": "2026-12-16",
+     "lag_td": 1
+    }
+   ]
   },
   {
    "name": "法說重磅",
@@ -672,11 +682,11 @@
   {
    "name": "籌資動態",
    "path": "docs/data/capital.json",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml capital.py",
    "who": "雲端",
@@ -5747,7 +5757,7 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2026-12-17 09:01：正常 資料到 09:02",
+   "note": "最後檢查 2026-12-17 10:01：正常 資料到 10:02",
    "why": [],
    "cid": "live_watch"
   },
@@ -5960,6 +5970,22 @@
    "allow_until": null
   },
   {
+   "name": "美股巨頭財報一條龍（8-K Item 2.02 → 摘數字＋報告＋圖＋EDM＋影片腳本）",
+   "path": "docs/data/us_earnings/index.json",
+   "date": "2026-12-15",
+   "freq": "ev",
+   "allow": 30,
+   "lag_td": 1,
+   "days": 2,
+   "stale": false,
+   "owner": "雲端 us_earnings.yml tools/us_earnings.py＋tools/us_earnings_report.py（盤後／盤前每 10 分、其餘每小時 :47；UTC 13 點那班 XBRL 對帳）",
+   "who": "雲端",
+   "note": "E170（Evans 12-15「巨頭財報一出就馬上整理成報告文字最後生成影片！！一條龍！」）；前 20 大＋自選財報季才有新檔，兩季之間可能 30 個交易日沒有；影片成品只放 Actions artifact 等人工審，不自動上傳；12-17 上正式頁籤「財報法說 › 美股財報」（讀 reports.html）",
+   "why": [],
+   "cid": "us_earnings",
+   "allow_until": null
+  },
+  {
    "name": "美股 EDGAR 觀察名單（市值前 20 大＋自選）",
    "path": "docs/data/us_official/watch.json",
    "date": "2026-12-14",
@@ -5973,6 +5999,22 @@
    "note": "12-07 雲端舊55（Evans：連 META 都沒有、要能自己加自選）；檔案歸 us_official 的 covers",
    "why": [],
    "cid": "us_watch",
+   "allow_until": null
+  },
+  {
+   "name": "美股市值前 20 大實際資本支出季度序列（SEC XBRL）",
+   "path": "docs/data/us_capex.json",
+   "date": "2026-12-09",
+   "freq": "ev",
+   "allow": 70,
+   "lag_td": 5,
+   "days": 8,
+   "stale": false,
+   "owner": "雲端 us_capex.yml tools/us_capex.py（每天台北 06:41；SEC 沒有新 10-Q／10-K 就不重算）",
+   "who": "雲端",
+   "note": "E166（Evans 12-15「照你建議派工」）：SEC companyfacts 購置不動產廠房設備（欄位依序退：PaymentsToAcquirePropertyPlantAndEquipment→ProductiveAssets→Other…），10-Q 年初累計換單季，每筆附 form／accession；內建 MSFT／GOOGL／META 對 10-Q 原文核對，沒過不寫檔。freq 用 ev：內容日期＝最新一份申報的 filed，只在財報季變動（每季一次、兩次申報季之間最長約 60 個交易日），allow 70 交易日；頁面呈現待預覽",
+   "why": [],
+   "cid": "us_capex",
    "allow_until": null
   },
   {
@@ -6262,9 +6304,52 @@
    "why": [],
    "cid": "threads_search",
    "allow_until": null
+  },
+  {
+   "name": "台股公司整合資料＋報告（E171，財報法說 › 台股公司總覽）：一家一份月營收、法說指引新舊對帳、逐字稿原話、意見領袖、重訊",
+   "path": "docs/data/tw_co/index.json",
+   "date": "2026-12-17",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml「台股公司整合資料（E171）」＋tw_co.yml（tools/tw_co.py --changed）",
+   "who": "雲端",
+   "note": "E171 12-15；只讀站上既有資料不打網路；--changed 只重產指紋有變的公司，index.json asof 每班都更新",
+   "why": [],
+   "cid": "tw_co",
+   "allow_until": null,
+   "at": "2026-12-17"
+  },
+  {
+   "name": "台股法說逐字稿 Gemini 結構化摘要（E171，給 tw_co 用）",
+   "path": "data/tw_co/trsum/*.json",
+   "date": null,
+   "freq": "evx",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": true,
+   "owner": "雲端 tw_co.yml（tools/tw_co_trsum.py，GEMINI_API_KEY 免費額度，每班最多 6 份）",
+   "who": "雲端",
+   "note": "原話、數字逐字核對才存；額度用完就停，tw_co 退回程式版原話摘錄；大量回補用 --task-out 交 W gemini_task",
+   "why": [
+    "上游「法說目標帳本」07-31 就有新資料（最新 12-15），輸出停在 無、已 94 個交易日沒跟上"
+   ],
+   "cid": "tw_co_trsum",
+   "allow_until": null,
+   "up_info": [
+    {
+     "up": "ir_targets",
+     "first_newer": "2026-07-31",
+     "up_last": "2026-12-15",
+     "lag_td": 94
+    }
+   ]
   }
  ],
- "n_stale": 0,
+ "n_stale": 1,
  "tg_day": "2026-12-17",
  "fp": {
   "insider_mp": {
