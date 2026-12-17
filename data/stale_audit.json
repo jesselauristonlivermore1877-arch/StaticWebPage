@@ -1,6 +1,8 @@
 {
- "asof": "2026-12-18 05:36",
- "first_stale": {},
+ "asof": "2026-12-18 06:05",
+ "first_stale": {
+  "docs/data/pick_edm.json#aetf_h_00415A|EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕": "2026-12-18"
+ },
  "rows": [
   {
    "name": "新聞重要度評分（M18＋M22，週報必收 Top 10 依據）",
@@ -756,7 +758,7 @@
    "why": [],
    "cid": "insider_mp",
    "allow_until": null,
-   "fp_since": "2026-12-17"
+   "fp_since": "2026-12-18"
   },
   {
    "name": "內部人持股增減排行",
@@ -2948,12 +2950,12 @@
   {
    "name": "EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00415A",
-   "date": "2026-12-17",
+   "date": "2026-12-16",
    "freq": "td",
    "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
+   "lag_td": 1,
+   "days": 2,
+   "stale": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
    "note": "",
@@ -6366,11 +6368,11 @@
   {
    "name": "程式策略圖文（web_data.strategy）",
    "path": "data/web_data.json",
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 GEA 週度K棒（weekly_bake 預烘 apply）→ 雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "W",
@@ -6437,12 +6439,12 @@
    "allow_until": null
   }
  ],
- "n_stale": 0,
+ "n_stale": 1,
  "tg_day": "2026-12-17",
  "fp": {
   "insider_mp": {
-   "h": "400bfc523ea19b4e",
-   "since": "2026-12-17"
+   "h": "5f8335390027b08a",
+   "since": "2026-12-18"
   },
   "insider_rank": {
    "h": "6a4af3af0b4a9911",
