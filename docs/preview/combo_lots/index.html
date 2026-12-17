@@ -54,7 +54,7 @@ function draw(){
  s+=`<line x1="${L}" x2="${W-RR}" y1="${z}" y2="${z}" stroke="var(--ink2)" stroke-width="1"/>`;
  d="";C.forEach((v,i)=>d+=(i?"L":"M")+x(i).toFixed(1)+","+Y(P[2],v,cl,chh).toFixed(1));s+=`<path d="${d}" fill="none" stroke="var(--eq)" stroke-width="1.6"/>`;
  let last="";R.forEach((r,i)=>{const md=r[0].slice(0,5);if(md!==last&&(md.endsWith("-01")||md.endsWith("-15"))){s+=`<text class="ax" x="${x(i)}" y="548" text-anchor="middle">${md}</text>`}last=md});
- D.marks.forEach(m=>{const md=m.slice(5);const i=R.findIndex(r=>r[0].startsWith(md));if(i<0)return;s+=`<line class="mk" x1="${x(i)}" x2="${x(i)}" y1="10" y2="530"/><text class="mkt" x="${x(i)+3}" y="22">${md}</text>`});
+ D.marks.forEach((m,k)=>{const md=m.slice(5);const i=R.findIndex(r=>r[0].startsWith(md));if(i<0)return;s+=`<line class="mk" x1="${x(i)}" x2="${x(i)}" y1="10" y2="530"/><text class="mkt" x="${x(i)+3}" y="${22+(k%2)*14}">${md}</text>`});
  s+=`<line id="cx" x1="0" x2="0" y1="10" y2="530" stroke="var(--ink2)" stroke-width="1" opacity="0"/><rect id="hit" x="${L}" y="0" width="${W-L-RR}" height="540" fill="transparent"/>`;
  svg.innerHTML=s;
  const tip=document.getElementById("tip"),cx=svg.querySelector("#cx");
