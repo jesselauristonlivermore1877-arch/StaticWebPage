@@ -1,0 +1,54 @@
+# us_capex.yml ─ 美股市值前 20 大實際資本支出季度序列（雲端窗 E166；Evans 12-15「照你建議派工」）
+#   tools/us_capex.py：SEC XBRL companyfacts（官方、免費、免金鑰，每秒 ≤ 10 次）→ docs/data/us_capex.json（每家最近 12 季＋前 20 大合計）。
+#   財報季才會變 → 每天一次；先看 submissions 有沒有新的 10-Q／10-K，都沒變就不重算、不提交。
+#   內建核對：MSFT／GOOGL／META 最近一季對 10-Q 原文現金流量表，沒過就不寫檔（沿用上一份）。
+#   台北 06:41（美東收盤後申報都已進 EDGAR；分鐘錯開整點）。
+name: 美股大廠資本支出（SEC XBRL）
+
+on:
+  schedule:
+    - cron: "41 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: us-capex
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - name: 安裝套件
+        run: pip install -c "$GITHUB_WORKSPACE/CustomerServiceANDSales/requirements-lock.txt" requests certifi
+      - name: 美股大廠資本支出
+        working-directory: CustomerServiceANDSales
+        run: python tools/us_capex.py --site ../StaticWebPage
+      - name: 提交
+        working-directory: StaticWebPage
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/us_capex.json
+          if git diff --staged --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -qm "data: 美股大廠資本支出 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3 4; do
+            if git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((2 ** i))
+          done
+          exit 1
