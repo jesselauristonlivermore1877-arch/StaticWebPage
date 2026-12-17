@@ -1,8 +1,6 @@
 {
- "asof": "2026-12-17 11:09",
- "first_stale": {
-  "data/tw_co/trsum/*.json|台股法說逐字稿 Gemini 結構化摘要（E171，給 tw_co 用）": "2026-12-17"
- },
+ "asof": "2026-12-17 14:24",
+ "first_stale": {},
  "rows": [
   {
    "name": "新聞重要度評分（M18＋M22，週報必收 Top 10 依據）",
@@ -3634,11 +3632,11 @@
   {
    "name": "EDM 地緣政治・地緣政治〔ev_geo〕",
    "path": "docs/data/pick_edm.json#ev_geo",
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "freq": "evx",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_event）",
    "who": "雲端",
@@ -4489,11 +4487,11 @@
   {
    "name": "EDM 極端情緒之後・極端情緒〔senti_ext〕",
    "path": "docs/data/pick_edm.json#senti_ext",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_sentiment）",
    "who": "雲端",
@@ -4812,21 +4810,21 @@
   {
    "name": "EDM 本週市場主軸・AI 燒錢，〔theme_week〕",
    "path": "docs/data/pick_edm.json#theme_week",
-   "date": "2026-12-17",
+   "date": "2026-12-16",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（theme_edm）",
    "who": "雲端",
-   "note": "",
+   "note": "今天核對沒過、沒出卡（上次通過 12-16）：加權指數 2026-12-10 38880.12 → 2026-12-17 38267.23：market_series ✗ 不一致",
    "why": [],
-   "blocked": false,
+   "blocked": true,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 1
   },
   {
    "name": "EDM 落點分析・落點分析〔tp〕",
@@ -4907,21 +4905,21 @@
   {
    "name": "EDM 美國經濟數據・美國經濟數據〔us_econ〕",
    "path": "docs/data/pick_edm.json#us_econ",
-   "date": "2026-12-08",
+   "date": "2026-12-16",
    "freq": "mo",
    "allow": 0,
-   "lag_td": 6,
-   "days": 9,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
-   "note": "12-12 雲端新56：美國經濟數據月卡（tools/census_econ.edm_items；12-13 Evans 改：一直出最新一期、卡上標公布日；核對沒過或有段落沿用舊資料不出）；今天核對沒過、沒出卡（上次通過 12-08）：行事曆零售下次公布日與新聞稿不一致",
+   "note": "12-12 雲端新56：美國經濟數據月卡（tools/census_econ.edm_items；12-13 Evans 改：一直出最新一期、卡上標公布日；核對沒過或有段落沿用舊資料不出）",
    "why": [],
-   "blocked": true,
+   "blocked": false,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": 1
+   "block_streak": null
   },
   {
    "name": "EDM 河流圖價值篩選・價值篩選〔val〕",
@@ -5412,11 +5410,11 @@
   {
    "name": "市場氣氛讀數（E158 六成分現況卡，描述現況非預測）",
    "path": "docs/data/mood_read.json",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml「市場氣氛讀數（E158）」（tools/mood_read.py --refresh）",
    "who": "雲端",
@@ -5428,11 +5426,11 @@
   {
    "name": "大盤疊圖（維持率／委買賣／極值）",
    "path": "docs/data/mkt_overlay.json",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml",
    "who": "雲端",
@@ -5572,11 +5570,11 @@
   {
    "name": "權證",
    "path": "docs/data/warrant.json",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml warrant.py",
    "who": "雲端",
@@ -5605,11 +5603,11 @@
   {
    "name": "國安基金／限空令歷史",
    "path": "docs/data/nsf_history.json",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml tools/nsf_history.py",
    "who": "雲端",
@@ -5757,7 +5755,7 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2026-12-17 10:01：正常 資料到 10:02",
+   "note": "最後檢查 2026-12-17 13:01：正常 資料到 13:02",
    "why": [],
    "cid": "live_watch"
   },
@@ -5876,11 +5874,11 @@
   {
    "name": "盤中資金流落地（data/intraday）",
    "path": "data/intraday/*",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機 dash_live／intraday_flow（讀 S 的 TXF_SJ 共用檔）",
    "who": "W",
@@ -6020,11 +6018,11 @@
   {
    "name": "投資經典（散戶心聲 27 站對照台股）",
    "path": "docs/data/retail_cycle.json",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml research/retail_cycle/build.py（每班重算）",
    "who": "雲端",
@@ -6116,11 +6114,11 @@
   {
    "name": "大盤（web_data.market／series／breadth）",
    "path": "data/web_data.json",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "雲端",
@@ -6180,11 +6178,11 @@
   {
    "name": "委買委賣（web_data.orders）",
    "path": "data/web_data.json",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "雲端",
@@ -6196,11 +6194,11 @@
   {
    "name": "電金比（web_data.elecfin）",
    "path": "data/web_data.json",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "雲端",
@@ -6325,31 +6323,21 @@
   {
    "name": "台股法說逐字稿 Gemini 結構化摘要（E171，給 tw_co 用）",
    "path": "data/tw_co/trsum/*.json",
-   "date": null,
+   "date": "2026-12-16",
    "freq": "evx",
    "allow": 0,
-   "lag_td": null,
-   "days": null,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 tw_co.yml（tools/tw_co_trsum.py，GEMINI_API_KEY 免費額度，每班最多 6 份）",
    "who": "雲端",
    "note": "原話、數字逐字核對才存；額度用完就停，tw_co 退回程式版原話摘錄；大量回補用 --task-out 交 W gemini_task",
-   "why": [
-    "上游「法說目標帳本」07-31 就有新資料（最新 12-15），輸出停在 無、已 94 個交易日沒跟上"
-   ],
+   "why": [],
    "cid": "tw_co_trsum",
-   "allow_until": null,
-   "up_info": [
-    {
-     "up": "ir_targets",
-     "first_newer": "2026-07-31",
-     "up_last": "2026-12-15",
-     "lag_td": 94
-    }
-   ]
+   "allow_until": null
   }
  ],
- "n_stale": 1,
+ "n_stale": 0,
  "tg_day": "2026-12-17",
  "fp": {
   "insider_mp": {
