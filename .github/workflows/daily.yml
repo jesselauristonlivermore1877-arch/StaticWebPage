@@ -466,6 +466,15 @@ jobs:
         run: |
           python -c "import sys, ir_targets as TG; L = TG.save('../site', sys.argv[1]); print('目標帳本：', L['meta'])" "$(TZ=Asia/Taipei date +%F)"
 
+      # 🟢 12-15（E171，Evans：「台股我也覺得要整理，逐字稿那些太散了，整合一下相關資料！」）：台股一家一份整合資料＋報告 → docs/data/tw_co/<代號>.json＋index.json
+      #    接在「法說目標帳本」之後（要用剛更新的 targets.json）；只讀站上既有資料、不打網路、約 2 秒；
+      #    --changed：只重產指紋有變的公司（月營收公告、季報公布、法說／逐字稿／帳本更新）；報告數字核對沒過的那家照寫但 exit 1 → 記 soft_fail。
+      - name: 台股公司整合資料（E171）
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          python tools/tw_co.py ../site --changed || { echo "::warning::台股公司整合資料有報告數字核對沒過（見 log）"; echo "台股公司整合資料有報告數字核對沒過" >> "$RUNNER_TEMP/soft_fail.txt"; }
       # 🟢 11-16（雲端AM，Evans 同意 N1 估值拆解放進看盤區；W 做會員站「估值」標籤）：估值拆解 → docs/data/val_decomp.json
       #    股價＝EPS × 本益比：讀 data/broker_consensus.json（上面「產出資料與網頁」build_web 剛更新）、data/bars/daily.npz、
       #    data/guidance.json（法說擷取 guidance.yml 每天 10:00 推上的最新一份）、docs/data/stock_bars.json、company.json；不打網路。

@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台股公司整合報告（預覽）</title>
+<style>
+:root{--bg:#f6f5f1;--ink:#1d1d1b;--ink2:#5c5b57;--line:#dcd9d0;--acc:#b0842f;--card:#fff;--up:#d1343a;--down:#12935c;--chip:#efece4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111214;--ink:#ecebe7;--ink2:#a4a29c;--line:#34363b;--acc:#d6a54a;--card:#1a1c20;--up:#ff6b6b;--down:#3ccf8e;--chip:#26282d}}
+:root[data-theme="dark"]{--bg:#111214;--ink:#ecebe7;--ink2:#a4a29c;--line:#34363b;--acc:#d6a54a;--card:#1a1c20;--up:#ff6b6b;--down:#3ccf8e;--chip:#26282d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:21px;margin:0 0 2px}.m{color:var(--ink2);font-size:13px;margin:0 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.bar input{flex:1 1 220px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:15px}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink2);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+.seg button.on{border-color:var(--acc);color:var(--acc);font-weight:700}
+.list{display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow:auto;margin-bottom:14px;padding:2px}
+.list a{background:var(--chip);color:var(--ink);text-decoration:none;padding:3px 9px;border-radius:6px;font-size:13px;white-space:nowrap}
+.list a.on{background:var(--acc);color:#fff}
+.list a .t{color:var(--acc);font-size:11px;margin-left:3px}.list a.on .t{color:#fff}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:12px;overflow-x:auto}
+h2{font-size:18px;margin:0 0 4px}h3{font-size:15px;margin:0 0 6px;color:var(--acc)}
+.lead{font-size:16px;font-weight:600}
+table{border-collapse:collapse;font-size:13px;width:100%;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+ul{margin:4px 0;padding-left:20px}li{margin:2px 0;overflow-wrap:anywhere}
+.st{display:inline-block;padding:0 6px;border-radius:4px;font-size:12px;background:var(--chip)}
+.st.ok{color:var(--down)}.st.hi{color:var(--up)}.st.lo{color:#999}
+details{margin-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:13px}
+.src{font-size:12px;color:var(--ink2);overflow-wrap:anywhere}
+.foot{color:var(--ink2);font-size:12px;text-align:center;margin-top:18px}
+.warn{color:var(--up);font-size:13px}
+</style></head><body><main>
+<h1>台股公司整合報告 <span class="m">預覽・E171</span></h1>
+<p class="m">一家一份：月營收、法說指引與新舊對帳、逐字稿原話、意見領袖（轉述）、重訊快訊。數字全部由程式從 <code>data/tw_co/&lt;代號&gt;.json</code> 填入；每一節底下可展開看來源檔與更新時間。</p>
+<div class="bar"><input id="q" placeholder="輸入代號或名稱，例：2330、聯發科" autocomplete="off">
+<span class="seg" id="seg"><button data-f="top" class="on">市值前 50</button><button data-f="tr">有逐字稿</button><button data-f="led">有指引帳本</button><button data-f="all">全部</button></span></div>
+<div class="list" id="list"></div>
+<div id="rep"><p class="m">載入中…</p></div>
+<p class="foot">資料整理，非投資建議</p>
+</main>
+<script>
+const BASE = "../../data/tw_co/";
+let IDX = null, F = "top", CUR = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+function inline(s) {
+  return esc(s).replace(/「([^」]*)」/g, "「<i>$1</i>」")
+    .replace(/https?:\/\/[^\s<（）]+/g, u => `<a href="${u}" target="_blank" rel="noopener">原文</a>`);
+}
+function md(t) {
+  const L = String(t || "").split("\n"), out = [];
+  let i = 0;
+  while (i < L.length) {
+    const l = L[i];
+    if (/^\|/.test(l)) {
+      const rows = [];
+      while (i < L.length && /^\|/.test(L[i])) { rows.push(L[i]); i++; }
+      const cells = r => r.replace(/^\||\|$/g, "").split("|").map(x => x.trim());
+      const al = (rows[1] || "").includes("---") ? cells(rows[1]).map(x => /:$/.test(x)) : [];
+      const body = rows.slice(al.length ? 2 : 1);
+      let h = "<table><thead><tr>" + cells(rows[0]).map((c, k) => `<th class="${al[k] ? "n" : ""}">${esc(c)}</th>`).join("") + "</tr></thead><tbody>";
+      for (const r of body) h += "<tr>" + cells(r).map((c, k) => `<td class="${al[k] ? "n" : ""}">${stTag(c)}</td>`).join("") + "</tr>";
+      out.push(h + "</tbody></table>");
+      continue;
+    }
+    if (/^\s*- /.test(l)) {
+      const items = [];
+      while (i < L.length && (/^\s*- /.test(L[i]) || /^\s{2,}\S/.test(L[i]))) {
+        if (/^\s*- /.test(L[i])) items.push(L[i].replace(/^\s*- /, ""));
+        else items[items.length - 1] += "<br>" + inline(L[i].trim()).replace(/^/, "");
+        i++;
+      }
+      out.push("<ul>" + items.map(x => "<li>" + (x.includes("<br>") ? inline(x.split("<br>")[0]) + "<br>" + x.split("<br>").slice(1).join("<br>") : inline(x)) + "</li>").join("") + "</ul>");
+      continue;
+    }
+    if (l.trim()) out.push("<p>" + inline(l) + "</p>");
+    i++;
+  }
+  return out.join("");
+}
+function stTag(c) {
+  const m = {"達成": "ok", "超過": "hi", "落後": "lo", "進度超前": "hi", "進度落後": "lo"}[c];
+  return m ? `<span class="st ${m}">${esc(c)}</span>` : esc(c);
+}
+function srcBlock(J, k) {
+  const s = J[k]; if (!s || (k === "deck" && !(s.v.mix || []).length && !s.v.cash)) return "";
+  const src = Array.isArray(s.src) ? s.src.join("；") : s.src;
+  const at = typeof s.at === "object" && s.at ? Object.entries(s.at).map(([a, b]) => a + " " + b).join("；") : s.at;
+  let x = `<div class="src">來源：${esc(src)}<br>更新：${esc(at)}${s.note ? "<br>說明：" + esc(s.note) : ""}`;
+  if (s.check) x += "<br>核對：" + esc(JSON.stringify(s.check));
+  return x + "</div>";
+}
+const SECMAP = {"背景": ["basic"], "營收獲利對指引": ["quarters", "ledger"], "月營收": ["revenue"], "各業務線／產品比重": ["deck", "meetings"], "現金流與資金": ["deck"],
+  "法說口頭指引": ["meetings", "transcripts"], "新舊對帳": ["ledger"], "Q&A 重點": ["transcripts"], "意見領袖怎麼看（轉述）": ["kol"],
+  "重大訊息與股利": ["news"], "下一對帳日": ["next"]};
+function render(J) {
+  const b = J.basic.v, R = J.report, V = R.verify || {};
+  let h = `<section><h2>${esc(J.name)}（${esc(J.code)}）</h2><p class="m">${esc(b.market || "")}・${esc(b.industry || "")}${b.layer ? "・AI 供應鏈：" + esc(b.layer) : ""}・董事長 ${esc(b.chair || "—")}・總經理 ${esc(b.gm || "—")}・上市櫃 ${esc(b.listed || "—")}${b.web ? ` ・<a href="${esc(b.web)}" target="_blank" rel="noopener">公司網站</a>` : ""}</p>`;
+  h += `<p class="m">報告產生 ${esc(R.made)}・這次重產原因：${esc((J.trigger || []).join("、") || "例行重算（資料沒變）")}・數字核對：${V.ok ? "全部在 json 找得到 ✓" : '<span class="warn">有 ' + (V.bad || []).length + " 個找不到</span>"}・骨架：${esc(R.skeleton || "")}</p></section>`;
+  for (const s of R.sections) {
+    if (s.h === "聲明") continue;
+    if (s.h === "報告資訊") { h += `<p class="m" style="margin:-4px 0 10px 4px">${esc(s.md)}</p>`; continue; }
+    h += `<section><h3>${esc(s.h)}</h3>${s.h === "一句結論" ? '<p class="lead">' + inline(s.md) + "</p>" : md(s.md)}`;
+    const ks = SECMAP[s.h];
+    if (ks) h += `<details><summary>來源與更新時間</summary>${ks.map(k => srcBlock(J, k)).join("")}</details>`;
+    if (s.h === "新舊對帳" && J.ledger.v.length) {
+      h += `<details><summary>每筆指引的原話與對帳明細</summary><ul>${J.ledger.v.map(x => `<li><b>${esc(x.period)} ${esc(x.metric)}</b>（${esc(x.meeting)} ${esc(x.from)}${x.who ? "・" + esc(x.who) : ""}${x.anchor ? "・" + esc(x.anchor) : ""}）：「${esc(x.quote || "")}」<br>${(x.rows || []).map(r => esc(r.join("｜"))).join("<br>")}</li>`).join("")}</ul></details>`;
+    }
+    if (s.h === "重大訊息與股利") {
+      const N = J.news.v;
+      h += `<details><summary>連結</summary><ul>${N.mops.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.d)} ${esc(x.subj)}</a>（公開資訊觀測站當月重訊）</li>`).join("")}${N.media.map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>（${esc(x.s)}）</li>`).join("")}</ul></details>`;
+    }
+    if (s.h === "意見領袖怎麼看（轉述）" && J.kol.v.length) {
+      h += `<details><summary>節目連結與原話摘錄</summary><ul>${J.kol.v.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.date)} ${esc(x.show)}</a>〔${esc(x.t)}〕摘錄：「${esc(x.quote)}」</li>`).join("")}</ul></details>`;
+    }
+    if (s.h === "法說口頭指引") {
+      const m = J.meetings.v.find(x => !x.same_as) || J.meetings.v[0];
+      if (m) h += `<details><summary>簡報與影音</summary><ul>${m.deck_zh ? `<li><a href="${esc(m.deck_zh)}" target="_blank" rel="noopener">中文簡報（MOPS）</a></li>` : ""}${m.deck_en ? `<li><a href="${esc(m.deck_en)}" target="_blank" rel="noopener">英文簡報（MOPS）</a></li>` : ""}${(m.av || []).map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">影音／IR 頁</a></li>`).join("")}</ul></details>`;
+    }
+    h += "</section>";
+  }
+  const S = R.sections.find(s => s.h === "聲明");
+  h += `<p class="foot">${esc(S ? S.md : "資料整理，非投資建議")}</p>`;
+  $("#rep").innerHTML = h;
+}
+function listRender() {
+  const q = $("#q").value.trim();
+  let C = IDX.cos;
+  if (!q) C = C.filter(c => F === "all" || (F === "top" && c.top50) || (F === "tr" && c.n_tr) || (F === "led" && c.n_ledger));
+  else C = C.filter(c => c.code.startsWith(q) || (c.name || "").includes(q));
+  $("#list").innerHTML = C.slice(0, 300).map(c => `<a href="#${c.code}" class="${c.code === CUR ? "on" : ""}">${esc(c.code)} ${esc(c.name)}${c.n_tr ? '<span class="t">稿</span>' : ""}${c.n_ledger ? '<span class="t">帳</span>' : ""}</a>`).join("") || '<span class="m">找不到</span>';
+}
+function load(code) {
+  CUR = code; listRender();
+  $("#rep").innerHTML = '<p class="m">載入中…</p>';
+  fetch(BASE + code + ".json", {cache: "no-cache"}).then(r => { if (!r.ok) throw r.status; return r.json(); })
+    .then(render).catch(e => { $("#rep").innerHTML = `<p class="warn">${esc(code)} 讀不到（${esc(e)}）</p>`; });
+}
+fetch(BASE + "index.json", {cache: "no-cache"}).then(r => r.json()).then(I => {
+  IDX = I;
+  $(".m").insertAdjacentHTML("beforeend", "");
+  listRender();
+  load((location.hash || "#2330").slice(1));
+}).catch(e => { $("#rep").innerHTML = `<p class="warn">index.json 讀不到（${esc(e)}）：資料還沒產出，請先跑 tools/tw_co.py</p>`; });
+$("#q").addEventListener("input", listRender);
+$("#seg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; F = b.dataset.f; document.querySelectorAll("#seg button").forEach(x => x.classList.toggle("on", x === b)); listRender(); });
+addEventListener("hashchange", () => load(location.hash.slice(1)));
+</script>
+</body></html>

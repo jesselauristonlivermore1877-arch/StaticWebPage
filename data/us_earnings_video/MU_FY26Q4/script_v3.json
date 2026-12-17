@@ -1,0 +1,416 @@
+{
+ "title": "美光 FY26Q4 財報：營收年增 379.3%",
+ "date": "2026-12-15",
+ "version": "v3（E170 自動產生，us_earnings_report.video_script）",
+ "src_label": "SEC 8-K EX-99.1 財報新聞稿",
+ "note": "數字全由程式從 SEC 原文摘出；市場預估與高層發言不引用。",
+ "sources": [],
+ "segments": [
+  {
+   "head": "營收年增 379.3%",
+   "event_date": "2026-10-01",
+   "say": "美光 10 月 1 日公布 FY26Q4 財報：營收 542.3 億美元，年增 379.3%。",
+   "hl": [
+    "542.3",
+    "379.3%"
+   ],
+   "shots": [
+    {
+     "type": "bigstat",
+     "pre": "美光 FY26Q4 總營收",
+     "num": "542.3",
+     "post": "億美元｜年增 379.3%",
+     "calc": "SEC 8-K 新聞稿表格",
+     "duck": "驚訝"
+    },
+    {
+     "type": "cards",
+     "tag": "總營收",
+     "lines": [
+      "去年同季 113.2 億美元",
+      "本季 542.3 億美元",
+      "季增 +30.8%"
+     ],
+     "hl": [
+      1
+     ],
+     "src": "SEC 8-K 新聞稿損益表"
+    }
+   ]
+  },
+  {
+   "head": "對公司自己的財測",
+   "say": "對公司上一季自己給的財測：總營收高於財測上緣；調整後 EPS高於財測上緣。市場預估沒有一手來源，不比。",
+   "hl": [
+    "高於財測上緣",
+    "高於財測上緣"
+   ],
+   "guard": "市場預估沒有一手來源，不比",
+   "shots": [
+    {
+     "type": "cards",
+     "tag": "對公司上季財測（一手）",
+     "lines": [
+      "總營收：實際 542.3 億美元｜財測 490 億美元～510 億美元"
+     ],
+     "src": "上季與本季 SEC 8-K 新聞稿"
+    },
+    {
+     "type": "cards",
+     "tag": "對公司上季財測（一手）",
+     "lines": [
+      "調整後 EPS：實際 33.42 美元｜財測 30.00 美元～32.00 美元"
+     ],
+     "src": "上季與本季 SEC 8-K 新聞稿"
+    }
+   ]
+  },
+  {
+   "head": "錢從哪裡來",
+   "say": "拆業務線：最大一塊是 Core Data Center Business Unit，年增 +1041.5%。",
+   "hl": [
+    "Core Data Center Business Unit"
+   ],
+   "shots": [
+    {
+     "type": "cards",
+     "tag": "各業務線（億美元）",
+     "lines": [
+      "Cloud Memory Business Unit 162.8 億｜年增 +258.4%",
+      "Core Data Center Business Unit 180 億｜年增 +1041.5%",
+      "Mobile and Client Business Unit 131.1 億｜年增 +248.8%",
+      "Automotive and Embedded Business Unit 68.2 億｜年增 +375.9%"
+     ],
+     "src": "SEC 8-K 新聞稿損益表"
+    }
+   ]
+  },
+  {
+   "head": "現金流",
+   "say": "現金流：營業現金流 439.7 億，資本支出 111.1 億，自由現金流 328.6 億美元。",
+   "hl": [
+    "328.6"
+   ],
+   "shots": [
+    {
+     "type": "cards",
+     "tag": "單季現金流（億美元）",
+     "lines": [
+      "營業現金流 439.7",
+      "資本支出 111.1"
+     ],
+     "src": "SEC 8-K 新聞稿現金流量表"
+    },
+    {
+     "type": "bigstat",
+     "pre": "單季自由現金流",
+     "num": "328.6",
+     "post": "億美元",
+     "calc": "營業現金流 − 資本支出",
+     "duck": "查帳中"
+    }
+   ]
+  },
+  {
+   "head": "另一面",
+   "role": "counter",
+   "guard": "翻案條件",
+   "say": "另一面：本季主要數字都是年增。翻案條件：下一季營收成長若低於公司財測下緣，這季的好數字就要打折。",
+   "hl": [
+    "另一面",
+    "翻案條件"
+   ],
+   "shots": [
+    {
+     "type": "cards",
+     "tag": "反例",
+     "lines": [
+      "本季主要數字都是年增"
+     ],
+     "src": "SEC 8-K 新聞稿",
+     "duck": "翻白眼"
+    },
+    {
+     "type": "cards",
+     "tag": "翻案條件",
+     "lines": [
+      "下季營收成長",
+      "低於公司財測下緣"
+     ],
+     "hl": [
+      1
+     ],
+     "duck": "指點"
+    }
+   ]
+  },
+  {
+   "head": "結尾",
+   "say": "下一季營收成長，會落在公司財測區間內，還是低於下緣？下一份財報出來回來對答案。",
+   "hl": [
+    "對答案"
+   ],
+   "shots": [
+    {
+     "type": "choice",
+     "q": "你覺得是哪一個？",
+     "duck": "指點"
+    },
+    {
+     "type": "end",
+     "duck": "不必"
+    }
+   ],
+   "ending": {
+    "choices": [
+     "下季營收成長落在公司財測區間內或更高",
+     "下季營收成長低於公司財測下緣"
+    ],
+    "check_date": "2026-12-30",
+    "check_data": "美光 下一季 8-K 財報新聞稿（總營收年增率對本季給的財測）",
+    "check_basis": "依本季申報日 2026-09-30 加 91 天推估（公司尚未公告確切日期，以 SEC 申報為準）",
+    "check_short": "下季財報：營收成長 vs 財測"
+   }
+  }
+ ],
+ "out_name": "MU_FY26Q4_財報",
+ "conclusion": "美光 FY26Q4 營收 542.3 億美元、年增 379.3%（SEC 8-K 新聞稿，程式摘取）。",
+ "scenario": "情境：本片只用公司 2026-09-30 申報的 8-K 財報新聞稿（一手）；對帳日為依申報間隔推估的下一次財報日，非公司公告。估計時點：2026-12-15。",
+ "numbers": [
+  {
+   "match": [
+    "542.3"
+   ],
+   "what": "本季總營收（億美元）",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "全公司、名目美元、單季",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "379.3"
+   ],
+   "what": "總營收年增率",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "全公司、美元計、與去年同季比（程式計算）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "113.2"
+   ],
+   "what": "去年同季總營收（億美元）",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "全公司、名目美元、單季（新聞稿去年同期欄）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "30.8"
+   ],
+   "what": "總營收季增率",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "全公司、與上一季 8-K 比（程式計算）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "542.3"
+   ],
+   "what": "總營收 實際",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "公司上季 8-K 自訂財測（財測表 GAAP (1) Outlook）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000013/a2026q3ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "490"
+   ],
+   "what": "總營收 財測下緣",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "公司上季 8-K 自訂財測（財測表 GAAP (1) Outlook）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000013/a2026q3ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "510"
+   ],
+   "what": "總營收 財測上緣",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "公司上季 8-K 自訂財測（財測表 GAAP (1) Outlook）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000013/a2026q3ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "33.42"
+   ],
+   "what": "調整後 EPS 實際",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "公司上季 8-K 自訂財測（財測表 Non-GAAP (2) Outlook）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000013/a2026q3ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "30.00"
+   ],
+   "what": "調整後 EPS 財測下緣",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "公司上季 8-K 自訂財測（財測表 Non-GAAP (2) Outlook）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000013/a2026q3ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "32.00"
+   ],
+   "what": "調整後 EPS 財測上緣",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "公司上季 8-K 自訂財測（財測表 Non-GAAP (2) Outlook）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000013/a2026q3ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "162.8"
+   ],
+   "what": "Cloud Memory Business Unit 營收（億美元）",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "業務線、單季、名目美元",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "258.4"
+   ],
+   "what": "Cloud Memory Business Unit 年增率",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "業務線、與去年同季比（程式計算）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "180"
+   ],
+   "what": "Core Data Center Business Unit 營收（億美元）",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "業務線、單季、名目美元",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "1041.5"
+   ],
+   "what": "Core Data Center Business Unit 年增率",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "業務線、與去年同季比（程式計算）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "131.1"
+   ],
+   "what": "Mobile and Client Business Unit 營收（億美元）",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "業務線、單季、名目美元",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "248.8"
+   ],
+   "what": "Mobile and Client Business Unit 年增率",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "業務線、與去年同季比（程式計算）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "68.2"
+   ],
+   "what": "Automotive and Embedded Business Unit 營收（億美元）",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "業務線、單季、名目美元",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "375.9"
+   ],
+   "what": "Automotive and Embedded Business Unit 年增率",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "業務線、與去年同季比（程式計算）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "439.7"
+   ],
+   "what": "營業現金流（億美元）",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "全公司、單季（新聞稿表格（單季））",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "111.1"
+   ],
+   "what": "資本支出（億美元）",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "全公司、單季（新聞稿表格（單季））",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  },
+  {
+   "match": [
+    "328.6"
+   ],
+   "what": "自由現金流（億美元）",
+   "year": "FY26Q4（季末 2026-09-03）",
+   "basis": "營業現金流 − 資本支出（營業現金流 − 資本支出（程式計算，非公司揭露））",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm"
+  }
+ ],
+ "conflicts": [
+  "數字皆為公司自行申報（公司自述），10-Q／10-K 出來後以 XBRL 再核對一次。"
+ ],
+ "ai_scope": "範圍：全片旁白為 AI 合成語音（Microsoft Edge 神經網路語音）；鴨子角色圖為程式繪製；腳本由程式從財報 json 自動產生，數字皆程式從 SEC 原文摘取。"
+}

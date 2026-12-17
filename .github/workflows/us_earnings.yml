@@ -1,0 +1,140 @@
+# us_earnings.yml ─ 美股前 20 大財報一條龍（雲端窗 E170，Evans 12-15：「巨頭財報一出就馬上整理成報告文字最後生成影片！！一條龍！」）
+#   ① 偵測：觀察名單（docs/data/us_official/watch.json 的 edgar＝市值前 20 大＋自選）EDGAR submissions，8-K 且 Item 2.02（財務結果），
+#      還沒做過的（docs/data/us_earnings/index.json 沒這個 accession）→ 跑 ②～④。目標：8-K 受理後 30 分鐘內完成。
+#   ② tools/us_earnings.py：EX-99.1 摘數字、上一季 8-K 算季增、季度序列 → docs/data/us_earnings/<ticker>_<期別>.json＋index.json
+#   ③ tools/us_earnings_report.py：報告文字（數字閘門）＋圖（matplotlib）＋EDM 卡資料＋影片腳本 script_v3.json（lint_v2 過才算）
+#      預覽頁 docs/preview/us_earnings/（noindex）＝正式頁籤片段 docs/data/us_earnings/reports.html 同一支 render_html。
+#   ④ 第二個 job：lint 通過的影片腳本用 build_v2.py＋edge-tts 合成，成品只放 Actions artifact 等人工審，不自動上傳任何平台。
+#   ⑤ 每天 UTC 13 點那班加跑 --recheck：10-Q／10-K 出來後用 XBRL companyfacts 對營收、營業現金流、capex、稀釋 EPS，不一致標 ✗。
+#   全部免費、免金鑰（Gemini 只用 GEMINI_API_KEY 免費額度寫 TL;DR，沒過數字閘門就用範本句）；SEC User-Agent 沿用 us_official.SEC_UA（通用信箱，不帶個資）。
+#   排程：美股盤後 20–22 UTC、盤前 11–13 UTC 每 10 分鐘；其餘時間每小時 :47 補漏。GitHub 排程可能延遲數分鐘。
+name: 美股財報一條龍
+
+on:
+  schedule:
+    - cron: "3,13,23,33,43,53 11-13,20-22 * * 1-5"
+    - cron: "47 * * * *"
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: "指定一家重跑（例 ORCL；空白＝偵測新財報）"
+        required: false
+        default: ""
+      acc:
+        description: "指定 accession（例 0001193125-26-495937；空白＝該公司最新一份 8-K 2.02）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: us-earnings
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      videos: ${{ steps.run.outputs.videos }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - name: 安裝套件（輕量：先偵測）
+        run: pip install -q requests certifi beautifulsoup4
+      - name: 偵測新財報
+        id: chk
+        working-directory: CustomerServiceANDSales
+        run: |
+          if [ -n "${{ inputs.ticker }}" ]; then echo "new=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python tools/us_earnings.py --site ../StaticWebPage --check --days 3
+      - name: 安裝字型與畫圖套件（有新財報才裝；字型照 video_tts.yml）
+        if: steps.chk.outputs.new != '0'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-cjk fonts-wqy-zenhei
+          pip install -q matplotlib numpy pillow
+      - name: 摘數字＋報告＋圖＋影片腳本
+        id: run
+        if: steps.chk.outputs.new != '0'
+        working-directory: CustomerServiceANDSales
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "${{ inputs.ticker }}" ]; then
+            python tools/us_earnings.py --site ../StaticWebPage --ticker "${{ inputs.ticker }}" ${{ inputs.acc && format('--acc {0}', inputs.acc) || '' }}
+          else
+            python tools/us_earnings.py --site ../StaticWebPage --detect --days 3
+          fi
+          python tools/us_earnings_report.py ../StaticWebPage --preview ../StaticWebPage/docs/preview/us_earnings --no-edm
+      - name: XBRL 對帳（每天 UTC 13 點那班）
+        if: github.event_name == 'schedule' && github.event.schedule == '47 * * * *'
+        working-directory: CustomerServiceANDSales
+        run: |
+          if [ "$(date -u +%H)" = "13" ]; then python tools/us_earnings.py --site ../StaticWebPage --recheck || echo "✗ XBRL 對帳失敗（下次再試）"; fi
+      - name: 影片腳本打包
+        if: steps.run.outputs.videos != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-earnings-scripts
+          path: StaticWebPage/data/us_earnings_video/
+          retention-days: 3
+      - name: 提交
+        working-directory: StaticWebPage
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/us_earnings docs/preview/us_earnings data/us_earnings_cache data/us_earnings_video 2>/dev/null || true
+          if git diff --staged --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -qm "data: 美股財報一條龍 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3 4; do
+            if git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((2 ** i))
+          done
+          exit 1
+
+  video:
+    needs: report
+    if: needs.report.outputs.videos != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: us-earnings-scripts
+          path: us_earnings_video
+      - name: 安裝工具（同 video_tts.yml）
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-wqy-zenhei fonts-noto-cjk
+          pip install -q edge-tts gTTS pillow
+      - name: 合成（lint_v2 不合格 build_v2 會自己停）
+        env:
+          VIDEO_TTS: edge
+          VIDEO_VOICE: zh-TW-HsiaoChenNeural
+        run: |
+          for D in ${{ needs.report.outputs.videos }}; do
+            S=$(basename "$D")
+            python3 research/video/sample_bis/build_v2.py "us_earnings_video/$S/script_v3.json" "out/$S" || echo "✗ $S 合成失敗"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: us-earnings-video
+          path: |
+            out/*/*.mp4
+            out/*/description.txt
+            out/*/s*_*.png
+          retention-days: 14

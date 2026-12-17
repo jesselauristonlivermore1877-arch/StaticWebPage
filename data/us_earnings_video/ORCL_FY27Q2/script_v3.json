@@ -1,0 +1,534 @@
+{
+ "title": "甲骨文 FY27Q2 財報：營收年增 37.6%",
+ "date": "2026-12-15",
+ "version": "v3（E170 自動產生，us_earnings_report.video_script）",
+ "src_label": "SEC 8-K EX-99.1 財報新聞稿",
+ "note": "數字全由程式從 SEC 原文摘出；市場預估與高層發言不引用。",
+ "sources": [],
+ "segments": [
+  {
+   "head": "營收年增 37.6%",
+   "event_date": "2026-12-15",
+   "say": "甲骨文 12 月 15 日公布 FY27Q2 財報：營收 220.9 億美元，年增 37.6%。",
+   "hl": [
+    "220.9",
+    "37.6%"
+   ],
+   "shots": [
+    {
+     "type": "bigstat",
+     "pre": "甲骨文 FY27Q2 總營收",
+     "num": "220.9",
+     "post": "億美元｜年增 37.6%",
+     "calc": "SEC 8-K 新聞稿表格",
+     "duck": "驚訝"
+    },
+    {
+     "type": "cards",
+     "tag": "總營收",
+     "lines": [
+      "去年同季 160.6 億美元",
+      "本季 220.9 億美元",
+      "季增 +14.2%"
+     ],
+     "hl": [
+      1
+     ],
+     "src": "SEC 8-K 新聞稿損益表"
+    }
+   ]
+  },
+  {
+   "head": "對公司自己的財測",
+   "say": "對公司上一季自己給的財測：總營收年增率高於財測上緣；調整後 EPS高於財測上緣。市場預估沒有一手來源，不比。",
+   "hl": [
+    "高於財測上緣",
+    "高於財測上緣"
+   ],
+   "guard": "市場預估沒有一手來源，不比",
+   "shots": [
+    {
+     "type": "cards",
+     "tag": "對公司上季財測（一手）",
+     "lines": [
+      "總營收年增率：實際 37.6%｜財測 30%～34%"
+     ],
+     "src": "上季與本季 SEC 8-K 新聞稿"
+    },
+    {
+     "type": "cards",
+     "tag": "對公司上季財測（一手）",
+     "lines": [
+      "調整後 EPS：實際 2.04 美元｜財測 1.85 美元～1.93 美元"
+     ],
+     "src": "上季與本季 SEC 8-K 新聞稿"
+    }
+   ]
+  },
+  {
+   "head": "錢從哪裡來",
+   "say": "拆業務線：最大一塊是 Cloud，年增 +79.6%。",
+   "hl": [
+    "Cloud"
+   ],
+   "shots": [
+    {
+     "type": "cards",
+     "tag": "各業務線（億美元）",
+     "lines": [
+      "Cloud 143.3 億｜年增 +79.6%",
+      "Software 56.4 億｜年增 -4.1%",
+      "Hardware 7.2 億｜年增 -6.8%",
+      "Services 14 億｜年增 -1.9%"
+     ],
+     "src": "SEC 8-K 新聞稿損益表"
+    }
+   ]
+  },
+  {
+   "head": "訂單：RPO",
+   "say": "已簽約還沒認列的營收，也就是 RPO，來到 6,380 億美元。本季新簽 420 億美元。RPO 是合約總額，不是下一季的營收。",
+   "guard": "RPO 是合約總額，不是下一季的營收",
+   "hl": [
+    "6,380"
+   ],
+   "shots": [
+    {
+     "type": "bigstat",
+     "pre": "剩餘履約義務 RPO",
+     "num": "6,380",
+     "post": "億美元",
+     "calc": "已簽約、尚未認列的營收",
+     "duck": "查帳中"
+    },
+    {
+     "type": "cards",
+     "tag": "本季新簽",
+     "lines": [
+      "新簽合約 420 億美元",
+      "對象：Google, Meta and other customers"
+     ],
+     "src": "SEC 8-K 新聞稿內文"
+    }
+   ]
+  },
+  {
+   "head": "現金流",
+   "say": "現金流：營業現金流 64.1 億，資本支出 308.2 億，自由現金流 -244.2 億美元。自由現金流為負，是資本支出大於營業現金流，不等於虧損。",
+   "guard": "不等於虧損",
+   "hl": [
+    "-244.2"
+   ],
+   "shots": [
+    {
+     "type": "cards",
+     "tag": "單季現金流（億美元）",
+     "lines": [
+      "營業現金流 64.1",
+      "資本支出 308.2"
+     ],
+     "src": "SEC 8-K 新聞稿現金流量表"
+    },
+    {
+     "type": "bigstat",
+     "pre": "單季自由現金流",
+     "num": "-244.2",
+     "post": "億美元",
+     "calc": "營業現金流 − 資本支出",
+     "duck": "查帳中"
+    },
+    {
+     "type": "cards",
+     "tag": "防誤讀",
+     "lines": [
+      "自由現金流為負 ≠ 虧損",
+      "本季淨利 49.6 億美元"
+     ]
+    }
+   ]
+  },
+  {
+   "head": "另一面",
+   "role": "counter",
+   "guard": "翻案條件",
+   "say": "另一面：淨利 年增 -19.2%；Software 年增 -4.1%；Hardware 年增 -6.8%；公司自己估：下半財年自由現金流約 -50 億美元。翻案條件：下一季營收成長若低於公司財測下緣，這季的好數字就要打折。",
+   "hl": [
+    "另一面",
+    "翻案條件"
+   ],
+   "shots": [
+    {
+     "type": "cards",
+     "tag": "反例",
+     "lines": [
+      "淨利 年增 -19.2%"
+     ],
+     "src": "SEC 8-K 新聞稿",
+     "duck": "翻白眼"
+    },
+    {
+     "type": "cards",
+     "tag": "反例",
+     "lines": [
+      "Software 年增 -4.1%"
+     ],
+     "src": "SEC 8-K 新聞稿",
+     "duck": "翻白眼"
+    },
+    {
+     "type": "cards",
+     "tag": "反例",
+     "lines": [
+      "Hardware 年增 -6.8%"
+     ],
+     "src": "SEC 8-K 新聞稿",
+     "duck": "翻白眼"
+    },
+    {
+     "type": "cards",
+     "tag": "反例",
+     "lines": [
+      "公司自己估：下半財年自由現金流約 -50 億美元"
+     ],
+     "src": "SEC 8-K 新聞稿",
+     "duck": "翻白眼"
+    },
+    {
+     "type": "cards",
+     "tag": "翻案條件",
+     "lines": [
+      "下季營收成長",
+      "低於公司財測下緣"
+     ],
+     "hl": [
+      1
+     ],
+     "duck": "指點"
+    }
+   ]
+  },
+  {
+   "head": "結尾",
+   "say": "下一季營收成長，會落在公司財測區間內，還是低於下緣？下一份財報出來回來對答案。",
+   "hl": [
+    "對答案"
+   ],
+   "shots": [
+    {
+     "type": "choice",
+     "q": "你覺得是哪一個？",
+     "duck": "指點"
+    },
+    {
+     "type": "end",
+     "duck": "不必"
+    }
+   ],
+   "ending": {
+    "choices": [
+     "下季營收成長落在公司財測區間內或更高",
+     "下季營收成長低於公司財測下緣"
+    ],
+    "check_date": "2027-03-15",
+    "check_data": "甲骨文 下一季 8-K 財報新聞稿（總營收年增率對本季給的財測）",
+    "check_basis": "依本季申報日 2026-12-14 加 91 天推估（公司尚未公告確切日期，以 SEC 申報為準）",
+    "check_short": "下季財報：營收成長 vs 財測"
+   }
+  }
+ ],
+ "out_name": "ORCL_FY27Q2_財報",
+ "conclusion": "甲骨文 FY27Q2 營收 220.9 億美元、年增 37.6%（SEC 8-K 新聞稿，程式摘取）。",
+ "scenario": "情境：本片只用公司 2026-12-14 申報的 8-K 財報新聞稿（一手）；對帳日為依申報間隔推估的下一次財報日，非公司公告。估計時點：2026-12-15。",
+ "numbers": [
+  {
+   "match": [
+    "220.9"
+   ],
+   "what": "本季總營收（億美元）",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "全公司、名目美元、單季",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "37.6"
+   ],
+   "what": "總營收年增率",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "全公司、美元計、與去年同季比（程式計算）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "160.6"
+   ],
+   "what": "去年同季總營收（億美元）",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "全公司、名目美元、單季（新聞稿去年同期欄）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "14.2"
+   ],
+   "what": "總營收季增率",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "全公司、與上一季 8-K 比（程式計算）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "37.6"
+   ],
+   "what": "總營收年增率 實際",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "公司上季 8-K 自訂財測（美元計）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "30"
+   ],
+   "what": "總營收年增率 財測下緣",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "公司上季 8-K 自訂財測（美元計）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "34"
+   ],
+   "what": "總營收年增率 財測上緣",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "公司上季 8-K 自訂財測（美元計）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "2.04"
+   ],
+   "what": "調整後 EPS 實際",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "公司上季 8-K 自訂財測（美元計）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "1.85"
+   ],
+   "what": "調整後 EPS 財測下緣",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "公司上季 8-K 自訂財測（美元計）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "1.93"
+   ],
+   "what": "調整後 EPS 財測上緣",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "公司上季 8-K 自訂財測（美元計）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "143.3"
+   ],
+   "what": "Cloud 營收（億美元）",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "業務線、單季、名目美元",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "79.6"
+   ],
+   "what": "Cloud 年增率",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "業務線、與去年同季比（程式計算）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "56.4"
+   ],
+   "what": "Software 營收（億美元）",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "業務線、單季、名目美元",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "4.1"
+   ],
+   "what": "Software 年增率",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "業務線、與去年同季比（程式計算）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "7.2"
+   ],
+   "what": "Hardware 營收（億美元）",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "業務線、單季、名目美元",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "6.8"
+   ],
+   "what": "Hardware 年增率",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "業務線、與去年同季比（程式計算）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "14"
+   ],
+   "what": "Services 營收（億美元）",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "業務線、單季、名目美元",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "1.9"
+   ],
+   "what": "Services 年增率",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "業務線、與去年同季比（程式計算）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "6380"
+   ],
+   "what": "剩餘履約義務 RPO（億美元）",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "全公司、合約未認列營收、期末餘額",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "420"
+   ],
+   "what": "本季新簽合約（億美元）",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "公司新聞稿內文",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "64.1"
+   ],
+   "what": "營業現金流（億美元）",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "全公司、單季（年初累計 6 個月 − 上一份 3 個月（程式相減））",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "308.2"
+   ],
+   "what": "資本支出（億美元）",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "全公司、單季（年初累計 6 個月 − 上一份 3 個月（程式相減））",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "244.2"
+   ],
+   "what": "自由現金流（億美元）",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "營業現金流 − 資本支出（營業現金流 − 資本支出（程式計算，非公司揭露））",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "49.6"
+   ],
+   "what": "本季淨利（億美元）",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "全公司、GAAP、單季",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "19.2"
+   ],
+   "what": "淨利 年增率",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "與去年同季比（程式計算）",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+   "match": [
+    "50"
+   ],
+   "what": "公司給的半年自由現金流財測（億美元）",
+   "year": "FY27Q2（季末 2026-11-30）",
+   "basis": "公司新聞稿內文財測",
+   "level": "一手",
+   "checked": "2026-12-15",
+   "src": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  }
+ ],
+ "conflicts": [
+  "數字皆為公司自行申報（公司自述），10-Q／10-K 出來後以 XBRL 再核對一次。"
+ ],
+ "ai_scope": "範圍：全片旁白為 AI 合成語音（Microsoft Edge 神經網路語音）；鴨子角色圖為程式繪製；腳本由程式從財報 json 自動產生，數字皆程式從 SEC 原文摘取。"
+}
