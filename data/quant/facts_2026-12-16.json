@@ -1,70 +1,73 @@
 {
  "date": "2026-12-16",
  "data_date": "2026-12-16",
- "made": "2026-12-17T05:41+08:00",
- "built_at": "2026-12-17T05:33:40+08:00",
- "run": "49909774209",
+ "made": "2026-12-17T09:59+08:00",
+ "built_at": "2026-12-17T09:47:50+08:00",
+ "run": "49953452982",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
   "web_data.market.taiex": "2026-12-16",
   "web_data.market.otc": "2026-12-16",
-  "web_data.market.tsmc": "2026-12-16",
+  "web_data.market.tsmc": "2026-12-17",
   "web_data.breadth": "2026-12-16",
   "web_data.orders": "2026-12-16",
   "web_data.inst.summary": "2026-12-16",
   "web_data.market.margin_balance": "2026-12-16",
   "web_data.elecfin": "2026-12-16",
-  "web_data.screen.sector_score": "2026-12-16",
+  "web_data.screen.sector_score": "2026-12-17",
   "docs/data/rrg.json": "2026-12-16",
   "docs/data/chips.json": "2026-12-16",
   "docs/data/disposal.json": "2026-12-16",
   "docs/data/etf_flow.json": "2026-12-15"
  },
- "skipped": {},
+ "skipped": {
+  "web_data.market.tsmc": "來源資料日 2026-12-17 ≠ 資料日 2026-12-16",
+  "web_data.screen.sector_score": "來源資料日 2026-12-17 ≠ 資料日 2026-12-16"
+ },
  "facts": [
   {
    "id": "taiex_close",
    "sec": "大盤",
    "label": "加權指數收盤",
-   "value": 36866.52,
+   "value": 38222.45,
    "unit": " 點",
-   "text": "36866.52 點",
+   "text": "38222.45 點",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_chg",
    "sec": "大盤",
    "label": "加權指數漲跌點",
-   "value": 764.46,
+   "value": 1355.93,
    "unit": " 點",
-   "text": "+764.46 點",
+   "text": "+1355.93 點",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_r1",
    "sec": "大盤",
    "label": "加權指數漲跌幅",
-   "value": 2.12,
+   "value": 3.68,
    "unit": "%",
-   "text": "+2.12%",
+   "text": "+3.68%",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_dd52",
    "sec": "大盤",
    "label": "加權指數距 52 週高點",
-   "value": -26.22,
+   "value": -23.78,
    "unit": "%",
-   "text": "-26.22%",
+   "text": "-23.78%",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_ma20",
    "sec": "大盤",
    "label": "加權指數距 20 日均線",
-   "value": -5.12,
+   "value": -2.14,
    "unit": "%",
-   "text": "-5.12%",
+   "text": "-2.14%",
    "src": "web_data.market.taiex"
   },
   {
@@ -84,24 +87,6 @@
    "unit": "%",
    "text": "+3.62%",
    "src": "web_data.market.otc"
-  },
-  {
-   "id": "tsmc_close",
-   "sec": "大盤",
-   "label": "台積電收盤",
-   "value": 2020.0,
-   "unit": " 元",
-   "text": "2020.00 元",
-   "src": "web_data.market.tsmc"
-  },
-  {
-   "id": "tsmc_r1",
-   "sec": "大盤",
-   "label": "台積電漲跌幅",
-   "value": 1.0,
-   "unit": "%",
-   "text": "+1.00%",
-   "src": "web_data.market.tsmc"
   },
   {
    "id": "br_tw_0",
@@ -239,60 +224,6 @@
    "src": "web_data.elecfin"
   },
   {
-   "id": "sec_top1",
-   "sec": "族群",
-   "label": "族群評分第 1 名：電信與雲端服務",
-   "value": 72.5,
-   "unit": " 分",
-   "text": "72.5 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_top2",
-   "sec": "族群",
-   "label": "族群評分第 2 名：網通與衛星",
-   "value": 54.5,
-   "unit": " 分",
-   "text": "54.5 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_top3",
-   "sec": "族群",
-   "label": "族群評分第 3 名：航運",
-   "value": 35.8,
-   "unit": " 分",
-   "text": "35.8 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot1",
-   "sec": "族群",
-   "label": "族群評分倒數第 1 名：傳產石化",
-   "value": 13.3,
-   "unit": " 分",
-   "text": "13.3 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot2",
-   "sec": "族群",
-   "label": "族群評分倒數第 2 名：光通訊上游",
-   "value": 16.0,
-   "unit": " 分",
-   "text": "16.0 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot3",
-   "sec": "族群",
-   "label": "族群評分倒數第 3 名：光通訊中下游",
-   "value": 16.0,
-   "unit": " 分",
-   "text": "16.0 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
    "id": "rrg_領先",
    "sec": "族群",
    "label": "RRG 週線「領先」象限族群數",
@@ -368,9 +299,9 @@
    "id": "disp_hot",
    "sec": "處置股",
    "label": "再一次注意就處置的個股數",
-   "value": 7,
+   "value": 6,
    "unit": " 檔",
-   "text": "7 檔",
+   "text": "6 檔",
    "src": "docs/data/disposal.json"
   },
   {
