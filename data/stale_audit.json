@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-18 03:24",
+ "asof": "2026-12-18 05:36",
  "first_stale": {},
  "rows": [
   {
@@ -4772,21 +4772,21 @@
   {
    "name": "EDM 轉折流向・法人籌碼・法人轉向〔tf_chip〕",
    "path": "docs/data/pick_edm.json#tf_chip",
-   "date": null,
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 0,
-   "lag_td": null,
-   "days": null,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
-   "note": "今天核對沒過、沒出卡（上次通過 無）：族群 3 日平均籌碼最大差 0.7417%（('生技醫療', '2026-12-17', 10.1812, 10.9674)）> 容許 0.05",
+   "note": "",
    "why": [],
-   "blocked": true,
+   "blocked": false,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": 2
+   "block_streak": null
   },
   {
    "name": "EDM 轉折流向・族群轉向〔tf_turn〕",
@@ -5711,11 +5711,11 @@
   {
    "name": "尾部相依現行組合（程式績效）",
    "path": "docs/data/tail_combo.json",
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 每週 tools/tail_combo.py（perf_legs）→ 雲端 build_web 複製",
    "who": "W",
@@ -5743,11 +5743,11 @@
   {
    "name": "正式站巡檢",
    "path": "docs/data/site_smoke.json",
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 site_smoke.yml",
    "who": "雲端",
