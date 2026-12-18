@@ -1,0 +1,42 @@
+name: Muse 版進度表（預覽）
+# Evans 12-18：「要」——Muse 改 TODO 總表狀態欄推 muse/progress 後，自動產一頁給 Evans 先看，不用等總指揮。
+# 正式兩份進度表 artifact 仍由總指揮抽驗合併後更新；這頁只是預覽（noindex）。
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # 每 30 分鐘看一次 muse/progress 有沒有新 commit，沒變就不推
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: progress_muse
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          ref: muse/progress
+          path: code
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+      - name: 產生 Muse 版進度表
+        run: |
+          set -e
+          D=docs/preview/progress_muse; mkdir -p $D
+          SHA=$(git -C code rev-parse --short HEAD); WHEN=$(TZ=Asia/Taipei git -C code log -1 --date=format-local:'%m-%d %H:%M' --format=%cd)
+          if [ -f $D/sha.txt ] && [ "$(cat $D/sha.txt)" = "$SHA" ]; then echo "muse/progress 沒變（$SHA）"; exit 0; fi
+          python3 code/tools/progress_page.py /tmp/p.html | tee /tmp/log.txt || true
+          [ -s /tmp/p.html ] || { echo "產生失敗"; exit 1; }
+          STAT=$(grep -m1 "進度表：" /tmp/log.txt || true)
+          {
+            echo '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GEA 進度表（Muse 版）</title></head><body>'
+            echo "<div style=\"background:#fff4d6;border:2px solid #e0a800;padding:10px 14px;margin:8px;border-radius:8px;font:15px sans-serif\">📝 <b>Muse 版進度表（預覽，總指揮尚未抽驗）</b>｜來源 muse/progress $SHA（$WHEN）｜$STAT<br>正式版仍以總指揮更新的進度表為準。</div>"
+            cat /tmp/p.html
+            echo '</body></html>'
+          } > $D/index.html
+          echo "$SHA" > $D/sha.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $D
+          git commit -qm "data: Muse 版進度表預覽（muse/progress $SHA）"
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; sleep 5; done
