@@ -22347,13 +22347,14 @@ function clIdx(J, from, to) {
 function clCalc(J, name, from, to) {
   const g = J.groups[name], [a, b] = clIdx(J, from, to), dn = J.dn;
   const dp = [], dl = [];
-  for (let j = a; j <= b; j++) if (dn[j] > 0) { dp.push(g.p[j]); dl.push(g.dh[j] / dn[j]); }
+  let nd = 0;   // 顯示用交易日數：週六（週五夜盤過午夜那段，eq_daily 單獨記一天）不算
+  for (let j = a; j <= b; j++) if (dn[j] > 0) { dp.push(g.p[j]); dl.push(g.dh[j] / dn[j]); if (new Date(J.days[j] + "T00:00:00Z").getUTCDay() !== 6) nd++; }
   const H = J.h, hk = []; H.day.forEach((d, k) => { if (d >= a && d <= b) hk.push(k); });
   const hp = hk.map(k => g.hq[k]), hh = hk.map(k => k ? Math.abs(g.hl[k - 1] - g.hs[k - 1]) : g.h0);
   const bs = [0, 1, 2, 3, 4, 5].map(x => ({lots: x < 5 ? String(x) : "5 以上", v: []}));
   hp.forEach((v, i) => bs[Math.min(hh[i], 5)].v.push(v));
   const tot = hp.reduce((t, v) => t + v, 0);
-  return {a, b, nd: dp.length, from: J.days[a], to: J.days[b], day: clWL(dp, dl), hour: clWL(hp, hh), hk, nh: hk.length,
+  return {a, b, nd, from: J.days[a], to: J.days[b], day: clWL(dp, dl), hour: clWL(hp, hh), hk, nh: hk.length,
           hFrom: hk.length ? J.days[H.day[hk[0]]] : null, hTo: hk.length ? J.days[H.day[hk[hk.length - 1]]] : null,
           buckets: bs.map(x => ({lots: x.lots, n: x.v.length, avg: x.v.length ? x.v.reduce((t, v) => t + v, 0) / x.v.length : null,
             win: x.v.length ? Math.round(x.v.filter(v => v > 0).length / Math.max(1, x.v.filter(v => v).length) * 1000) / 10 : null,
