@@ -22367,7 +22367,14 @@ function clBlock() {
     const names = Object.keys(J.groups); let cur = names[0];
     const pills = el("label", "cl-pick", "看哪一組"), sel = el("select", "gc-sel-dd cl-sel");   // 12-18：4 組切換改下拉（Evans：太多就做成下拉）
     sel.setAttribute("aria-label", "選組合");
-    names.forEach(nm => sel.appendChild(new Option(clName(nm, J.groups[nm].n), nm)));
+    const grp = typeof GC_GRP !== "undefined" ? GC_GRP : [], used = new Set();   // 12-18：15 組 → 照「選組合」同樣的 6 群分組
+    grp.concat([["其他", /./]]).forEach(([gn, rx]) => {
+      const pick = names.filter(nm => !used.has(nm) && rx.test(nm));
+      if (!pick.length) return;
+      const og = document.createElement("optgroup"); og.label = gn;
+      pick.forEach(nm => { used.add(nm); og.appendChild(new Option(clName(nm, J.groups[nm].n), nm)); });
+      sel.appendChild(og);
+    });
     sel.onchange = () => { cur = sel.value; draw(); };
     pills.appendChild(sel);
     const draw = () => { sel.value = cur; body.innerHTML = ""; body.appendChild(clOne(J, cur)); };
