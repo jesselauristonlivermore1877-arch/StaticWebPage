@@ -22282,11 +22282,12 @@ function clCss() {
 .cl-sel{font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink-1);min-height:40px;max-width:100%}
 .cl-root{min-width:0}.cl-root .tbl{overflow-x:auto;max-width:100%}
 .cl-svgw{overflow-x:auto;-webkit-overflow-scrolling:touch}
-@media (max-width:640px){.cl-k b{font-size:15px}.cl-tip{font-size:12px}.cl-svg{min-width:640px}.cl-k{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.cl-k b{font-size:15px}.cl-tip{font-size:12px}.cl-svg{min-width:640px}.cl-svg text{font-size:16px}.cl-k{grid-template-columns:1fr 1fr}}
 .cl-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:6px 0 10px}
 .cl-k>div{background:var(--raise);border-radius:10px;padding:8px 10px}.cl-k span{display:block;font-size:12px;color:var(--ink-2)}.cl-k b{font-size:17px}
 .cl-svg{width:100%;height:auto;display:block;touch-action:pan-y}.cl-svg text{font-size:11px;fill:var(--ink-3)}
 .cl-tip{font-size:12.5px;color:var(--ink-2);min-height:20px;margin-top:4px;font-variant-numeric:tabular-nums}
+.cl-svgw{max-width:1100px}.cl-more{margin-top:8px}.cl-more>summary{cursor:pointer;font-size:13px;color:var(--ink-2);padding:6px 0}.cl-day{max-height:240px;overflow:auto}
 .cl-L{color:#16a34a}.cl-S{color:#dc2626}.cl-note{font-size:12px;color:var(--ink-3);margin-top:8px}`;
   document.head.appendChild(s);
 }
@@ -22297,7 +22298,7 @@ const clF = v => v == null ? "—" : `<span class="${v > 0 ? "gc-up" : v < 0 ? "
 const clQ = v => v == null ? "—" : `<span class="${v > 0 ? "cl-L" : v < 0 ? "cl-S" : ""}">${v > 0 ? "+" : ""}${v}</span>`;
 function clChart(g, marks) {
   const R = g.rows, n = R.length, W = 1000, L = 58, RR = 10, x = i => L + (W - L - RR) * i / (n - 1 || 1);
-  const P = [{y0: 14, h: 140}, {y0: 182, h: 140}, {y0: 352, h: 150}];
+  const P = [{y0: 14, h: 78}, {y0: 112, h: 62}, {y0: 194, h: 86}];   // 12-18 Evans「板面太大」→ 三格壓扁（原 528 高 → 312）
   let cum = 0; const C = R.map(r => cum += r[4]);
   const rng = a => { let lo = Math.min(...a), hi = Math.max(...a); if (lo === hi) { lo -= 1; hi += 1; } return [lo, hi]; };
   const [pl, ph] = rng(R.map(r => r[5])), nm = Math.max(1, ...R.map(r => Math.abs(r[3]))), [cl, ch] = rng(C.concat([0]));
@@ -22317,12 +22318,12 @@ function clChart(g, marks) {
   s += `<line x1="${L}" x2="${W - RR}" y1="${z}" y2="${z}" stroke="var(--ink-3)"/>`;
   d = ""; C.forEach((v, i) => d += (i ? "L" : "M") + x(i).toFixed(1) + "," + Y(P[2], v, cl, ch).toFixed(1));
   s += `<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="1.7"/>`;
-  let last = ""; R.forEach((r, i) => { const md = r[0].slice(0, 5); if (md !== last && (md.endsWith("-01") || md.endsWith("-15"))) s += `<text x="${x(i)}" y="520" text-anchor="middle">${md}</text>`; last = md; });
+  let last = ""; R.forEach((r, i) => { const md = r[0].slice(0, 5); if (md !== last && (md.endsWith("-01") || md.endsWith("-15"))) s += `<text x="${x(i)}" y="304" text-anchor="middle">${md}</text>`; last = md; });
   (marks || []).forEach((m, k) => { const md = m.slice(5), i = R.findIndex(r => r[0].startsWith(md)); if (i < 0) return;
-    s += `<line x1="${x(i)}" x2="${x(i)}" y1="12" y2="505" stroke="var(--acc)" stroke-dasharray="4 3"/><text x="${x(i) > W - 60 ? x(i) - 3 : x(i) + 3}" y="${24 + (k % 2) * 13}" text-anchor="${x(i) > W - 60 ? "end" : "start"}" style="fill:var(--acc);font-weight:700">${md}</text>`; });
-  s += `<line class="cl-cx" x1="0" x2="0" y1="12" y2="505" stroke="var(--ink-3)" opacity="0"/><rect class="cl-hit" x="${L}" y="0" width="${W - L - RR}" height="510" fill="transparent"/>`;
+    s += `<line x1="${x(i)}" x2="${x(i)}" y1="12" y2="282" stroke="var(--acc)" stroke-dasharray="4 3"/><text x="${x(i) > W - 60 ? x(i) - 3 : x(i) + 3}" y="${24 + (k % 2) * 13}" text-anchor="${x(i) > W - 60 ? "end" : "start"}" style="fill:var(--acc);font-weight:700">${md}</text>`; });
+  s += `<line class="cl-cx" x1="0" x2="0" y1="12" y2="282" stroke="var(--ink-3)" opacity="0"/><rect class="cl-hit" x="${L}" y="0" width="${W - L - RR}" height="288" fill="transparent"/>`;
   const box = el("div"), sw = el("div", "cl-svgw"), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 1000 528"); svg.setAttribute("class", "cl-svg"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "台指、淨口數、累積損益");
+  svg.setAttribute("viewBox", "0 0 1000 312"); svg.setAttribute("class", "cl-svg"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "台指、淨口數、累積損益");
   svg.innerHTML = s; sw.appendChild(svg); box.appendChild(sw);   // 手機：圖固定 640 寬、左右滑
   requestAnimationFrame(() => requestAnimationFrame(() => { sw.scrollLeft = sw.scrollWidth; }));   // 手機先看最新那一段
   const tip = el("div", "cl-tip", matchMedia("(max-width:640px)").matches ? "點圖看每小時數字（圖可以左右滑）" : "滑過圖看每小時數字"); box.appendChild(tip);
@@ -22342,6 +22343,9 @@ function clOne(J, name) {
     .forEach(([t, v]) => k.appendChild(el("div", "", `<span>${t}</span><b>${v == null ? "—" : v.toFixed(2)}</b> 口`)));
   box.appendChild(k);
   box.appendChild(clChart(g, J.marks));
+  const mo = el("details", "cl-more"); mo.appendChild(el("summary", "", "看明細表（賺賠口數、依口數分桶、最近每天）"));
+  box.appendChild(mo); const bx = box;
+  { const box = mo;
   box.appendChild(el("h4", "", "賺錢與賠錢時，場上平均幾口（全期）"));
   box.appendChild(table(["口徑", "賺錢：次數", "賺錢：平均口數", "賠錢：次數", "賠錢：平均口數", "最大賺 10%：口數", "最大賠 10%：口數", "平均賺／賠（點）"],
     [["每天", dd, "天"], ["每小時", hh, "小時"]].map(([t, v, u]) => [t, (v.win_n || 0).toLocaleString("en") + " " + u, v.win_lots, (v.lose_n || 0).toLocaleString("en") + " " + u, v.lose_lots,
@@ -22354,7 +22358,9 @@ function clOne(J, name) {
   box.appendChild(table(["日期", "最大淨口數", "收盤淨口數", "當日組合損益（點）", "台指漲跌", "台指收盤"],
     g.daily.slice().reverse().map(r => [(J.marks || []).includes(r.date) ? `<b>${esc(r.date)}</b>` : esc(r.date), clQ(r.max_net), clQ(r.close_net), clS(r.pnl), clS(r.txf), clN(r.txf_close)]),
     ["", "r", "r", "r", "r", "r"], true));
-  return box;
+  box.lastChild.classList.add("cl-day");
+  }
+  return bx;
 }
 function clBlock() {
   clCss();
