@@ -1,22 +1,22 @@
 {
  "version": 1,
  "date": "2026-12-18",
- "built_at": "2026-12-18T06:05:19+08:00",
+ "built_at": "2026-12-18T10:08:22+08:00",
  "builder": "CustomerServiceANDSales/tools/factor_snapshot.py",
- "run": "50164291582",
+ "run": "50203412239",
  "rule": "只存當天看得到的值；回測一律用 tools/factor_pit.py load(date, factors) 讀，不讀現在的 docs/data。",
  "files": {
   "stocks.json.gz": {
-   "bytes": 125709,
-   "raw": 1090250,
-   "sha256": "129f8d7e56e756a7fe15aefd5ac8b51e72776ca2e877f4766e0394d028e2bab3",
+   "bytes": 125674,
+   "raw": 1090238,
+   "sha256": "aebdde919183f2e007386844baa2970419e3220a6577402fbf85185a3c21190e",
    "n_rows": 3377,
    "n_cols": 59
   },
   "sectors.json.gz": {
-   "bytes": 1956,
-   "raw": 3754,
-   "sha256": "584879687484ad91fd2bbcd868bf544131f4be87edf7aa4abdaf60d19308c533",
+   "bytes": 1920,
+   "raw": 3724,
+   "sha256": "52683ac79c2300a43b897085a584b30b20517eaf72e1bd78dfceb4b98e35c000",
    "n_rows": 27,
    "n_cols": 20
   }
@@ -111,8 +111,8 @@
    "name": "量化評分",
    "file": "data/web_data.json",
    "ok": true,
-   "bytes": 1545446,
-   "sha256": "a89e25a7bba2e2230a344f81dc43f636d2467a55420875516436431542dea746",
+   "bytes": 1567360,
+   "sha256": "4196f4180c9b65be770130badb8120dbe60a0005dab258b9cdca01e00d5fefee",
    "asof": "2026-12-17",
    "cols": null,
    "n": 253,
@@ -123,7 +123,7 @@
    "file": "docs/data/river.json",
    "ok": true,
    "bytes": 612758,
-   "sha256": "72734b978eb45dae03e5b4ac8512c9cd2a65dff55f08712dda58d7642c095add",
+   "sha256": "a082b61b0bc9241416a80b797d2376ab58e392660cda59c8565388dda6a3898f",
    "asof": "2026-12-17",
    "cols": null,
    "n": 253,
@@ -166,11 +166,11 @@
    "name": "分析師共識",
    "file": "docs/data/analyst.json",
    "ok": true,
-   "bytes": 1467739,
-   "sha256": "bb422ea0951d99ff24e944151c4fa197e0ca0ed947d79b330c7de55a2fad2411",
+   "bytes": 1468043,
+   "sha256": "0f9f921cc91933d6726f8803e6c149e8e97226e6e6fbf0b7f1deb9e5a997e8bf",
    "asof": "2026-12-18",
    "cols": null,
-   "n": 1983,
+   "n": 1984,
    "n_sec": 0
   },
   {
@@ -199,11 +199,11 @@
    "name": "AI研究報告",
    "file": "docs/data/company_reports.json",
    "ok": true,
-   "bytes": 3965511,
-   "sha256": "d24b42766e19ff7eab00d2790e60e8902e312d84f5ca798e3edd524b260d3f60",
+   "bytes": 3933869,
+   "sha256": "ecd1a83f993de5c16883f875bf15ec7280b74b4db5f36f7493d61b226f7f2576",
    "asof": "2026-12-17",
    "cols": null,
-   "n": 130,
+   "n": 129,
    "n_sec": 0
   }
  ]
