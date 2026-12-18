@@ -24,14 +24,15 @@ jobs:
         run: |
           set -e
           D=docs/preview/progress_muse; mkdir -p $D
-          SHA=$(git -C code rev-parse --short HEAD); WHEN=$(TZ=Asia/Taipei git -C code log -1 --date=format-local:'%m-%d %H:%M' --format=%cd)
+          SHA=$(git -C code rev-parse --short HEAD)-b2;   # -b2＝12-18 橫幅改深色字（黑底主題看不到），改版號會強制重產
+           WHEN=$(TZ=Asia/Taipei git -C code log -1 --date=format-local:'%m-%d %H:%M' --format=%cd)
           if [ -f $D/sha.txt ] && [ "$(cat $D/sha.txt)" = "$SHA" ]; then echo "muse/progress 沒變（$SHA）"; exit 0; fi
           python3 code/tools/progress_page.py /tmp/p.html | tee /tmp/log.txt || true
           [ -s /tmp/p.html ] || { echo "產生失敗"; exit 1; }
           STAT=$(grep -m1 "進度表：" /tmp/log.txt || true)
           {
             echo '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GEA 進度表（Muse 版）</title></head><body>'
-            echo "<div style=\"background:#fff4d6;border:2px solid #e0a800;padding:10px 14px;margin:8px;border-radius:8px;font:15px sans-serif\">📝 <b>Muse 版進度表（預覽，總指揮尚未抽驗）</b>｜來源 muse/progress $SHA（$WHEN）｜$STAT<br>正式版仍以總指揮更新的進度表為準。</div>"
+            echo "<div style=\"background:#fff4d6;color:#3a2a00 !important;border:2px solid #e0a800;padding:10px 14px;margin:8px;border-radius:8px;font:15px sans-serif\">📝 <b style=\"color:#3a2a00\">Muse 版進度表（預覽，總指揮尚未抽驗）</b>｜來源 muse/progress $SHA（$WHEN）｜$STAT<br>正式版仍以總指揮更新的進度表為準。</div>"
             cat /tmp/p.html
             echo '</body></html>'
           } > $D/index.html
