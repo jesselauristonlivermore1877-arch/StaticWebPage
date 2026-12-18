@@ -1,19 +1,19 @@
 {
  "date": "2026-12-18",
  "data_date": "2026-12-18",
- "made": "2026-12-18T14:08+08:00",
- "built_at": "2026-12-18T13:54:01+08:00",
- "run": "50235431451",
+ "made": "2026-12-18T14:42+08:00",
+ "built_at": "2026-12-18T14:28:49+08:00",
+ "run": "50236925408",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
   "web_data.market.taiex": "2026-12-17",
   "web_data.market.otc": "2026-12-18",
   "web_data.market.tsmc": "2026-12-18",
-  "web_data.breadth": "2026-12-17",
+  "web_data.breadth": "2026-12-18",
   "web_data.orders": "2026-12-18",
   "web_data.inst.summary": "2026-12-17",
   "web_data.market.margin_balance": "2026-12-17",
-  "web_data.elecfin": "2026-12-17",
+  "web_data.elecfin": "2026-12-18",
   "web_data.screen.sector_score": "2026-12-18",
   "docs/data/rrg.json": "2026-12-17",
   "docs/data/chips.json": "2026-12-17",
@@ -22,10 +22,8 @@
  },
  "skipped": {
   "web_data.market.taiex": "來源資料日 2026-12-17 ≠ 資料日 2026-12-18",
-  "web_data.breadth": "來源資料日 2026-12-17 ≠ 資料日 2026-12-18",
   "web_data.inst.summary": "來源資料日 2026-12-17 ≠ 資料日 2026-12-18",
   "web_data.market.margin_balance": "來源資料日 2026-12-17 ≠ 資料日 2026-12-18",
-  "web_data.elecfin": "來源資料日 2026-12-17 ≠ 資料日 2026-12-18",
   "docs/data/rrg.json": "來源資料日 2026-12-17 ≠ 資料日 2026-12-18",
   "docs/data/chips.json": "來源資料日 2026-12-17 ≠ 資料日 2026-12-18",
   "docs/data/disposal.json": "來源資料日 2026-12-17 ≠ 資料日 2026-12-18"
@@ -53,19 +51,55 @@
    "id": "tsmc_close",
    "sec": "大盤",
    "label": "台積電收盤",
-   "value": 2090.0,
+   "value": 2125.0,
    "unit": " 元",
-   "text": "2090.00 元",
+   "text": "2125.00 元",
    "src": "web_data.market.tsmc"
   },
   {
    "id": "tsmc_r1",
    "sec": "大盤",
    "label": "台積電漲跌幅",
-   "value": 0.0,
+   "value": 1.67,
    "unit": "%",
-   "text": "+0.00%",
+   "text": "+1.67%",
    "src": "web_data.market.tsmc"
+  },
+  {
+   "id": "br_tw_0",
+   "sec": "市場廣度",
+   "label": "上市上漲家數",
+   "value": 600,
+   "unit": " 家",
+   "text": "600 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tw_1",
+   "sec": "市場廣度",
+   "label": "上市下跌家數",
+   "value": 411,
+   "unit": " 家",
+   "text": "411 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tw_3",
+   "sec": "市場廣度",
+   "label": "上市漲停家數",
+   "value": 28,
+   "unit": " 家",
+   "text": "28 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tw_4",
+   "sec": "市場廣度",
+   "label": "上市跌停家數",
+   "value": 2,
+   "unit": " 家",
+   "text": "2 家",
+   "src": "web_data.breadth"
   },
   {
    "id": "ord_ratio_n",
@@ -86,57 +120,66 @@
    "src": "web_data.orders"
   },
   {
+   "id": "elecfin",
+   "sec": "族群",
+   "label": "電金比（電子÷金融）",
+   "value": 0.8117,
+   "unit": "",
+   "text": "0.8117",
+   "src": "web_data.elecfin"
+  },
+  {
    "id": "sec_top1",
    "sec": "族群",
    "label": "族群評分第 1 名：網通與衛星",
-   "value": 74.0,
+   "value": 72.3,
    "unit": " 分",
-   "text": "74.0 分",
+   "text": "72.3 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_top2",
    "sec": "族群",
-   "label": "族群評分第 2 名：記憶體",
-   "value": 48.9,
+   "label": "族群評分第 2 名：電信與雲端服務",
+   "value": 50.1,
    "unit": " 分",
-   "text": "48.9 分",
+   "text": "50.1 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_top3",
    "sec": "族群",
-   "label": "族群評分第 3 名：散熱與液冷",
-   "value": 48.7,
+   "label": "族群評分第 3 名：航運",
+   "value": 49.8,
    "unit": " 分",
-   "text": "48.7 分",
+   "text": "49.8 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_bot1",
    "sec": "族群",
-   "label": "族群評分倒數第 1 名：傳產石化",
-   "value": 14.0,
+   "label": "族群評分倒數第 1 名：CCL與電子材料",
+   "value": 20.9,
    "unit": " 分",
-   "text": "14.0 分",
+   "text": "20.9 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_bot2",
    "sec": "族群",
-   "label": "族群評分倒數第 2 名：金融",
-   "value": 16.0,
+   "label": "族群評分倒數第 2 名：面板",
+   "value": 21.9,
    "unit": " 分",
-   "text": "16.0 分",
+   "text": "21.9 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_bot3",
    "sec": "族群",
-   "label": "族群評分倒數第 3 名：光通訊中下游",
-   "value": 20.7,
+   "label": "族群評分倒數第 3 名：電源管理IC",
+   "value": 23.9,
    "unit": " 分",
-   "text": "20.7 分",
+   "text": "23.9 分",
    "src": "web_data.screen.sector_score"
   },
   {
