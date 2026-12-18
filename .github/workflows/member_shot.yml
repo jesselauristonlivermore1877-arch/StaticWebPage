@@ -14,6 +14,10 @@ on:
         description: "member＝一般會員版（訂 GEA5／GEA6）；admin＝管理者版"
         required: false
         default: "member"
+      extra:
+        description: "額外要打開的頁（逗號分隔，例 data_adm_pv_combo_lots.html）；空白＝只截三個頁籤"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -39,6 +43,7 @@ jobs:
           K_MEMBER: ${{ secrets.MEMBER_SHOT_KEY }}
           K_ADMIN: ${{ secrets.MEMBER_SHOT_KEY_ADMIN }}
           WHO: ${{ inputs.who }}
+          EXTRA: ${{ inputs.extra }}
         run: |
           cat > shot.mjs <<'JS'
           import { chromium } from "playwright";
@@ -73,6 +78,22 @@ jobs:
               await pg.screenshot({ path: f, fullPage: true });
               const sw = await pg.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
               console.log(`✓ ${w}px ${name} → ${f}${sw ? "（⚠ 有橫向捲動）" : ""}`);
+            }
+          }
+          // 12-18【新】總指揮：額外頁（例 data_adm_ 測試頁，只發給管理者）→ 看 HTTP 狀態、JS 錯誤、橫向溢出、頁面上的日期區間
+          for (const x of (process.env.EXTRA || "").split(",").map(t => t.trim()).filter(Boolean)) {
+            for (const w of [375, 1366]) {
+              await pg.setViewportSize({ width: w, height: w < 500 ? 844 : 900 });
+              const n0 = errs.length;
+              const r = await pg.goto(BASE + "/" + x, { waitUntil: "networkidle" }).catch(e => null);
+              const st = r ? r.status() : "失敗";
+              await pg.waitForTimeout(3000);
+              const f = `shots/${who}_extra_${x.replace(/[^\w.-]/g, "_")}_${w}.png`;
+              await pg.screenshot({ path: f, fullPage: true });
+              const sw = await pg.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+              const rng = await pg.evaluate(() => (document.body.innerText.match(/20\d\d-\d\d-\d\d\s*[～~至-]\s*20\d\d-\d\d-\d\d/g) || []).slice(0, 3).join("｜"));
+              console.log(`${st === 200 ? "✓" : "✗"} ${w}px /${x} HTTP ${st} → ${f}${sw ? "（⚠ 有橫向捲動）" : ""}；JS 錯誤 ${errs.length - n0}；區間 ${rng || "無"}`);
+              if (st !== 200) bad++;
             }
           }
           console.log("頁面 JS 錯誤：", errs.length ? errs.join(" | ") : "無");
