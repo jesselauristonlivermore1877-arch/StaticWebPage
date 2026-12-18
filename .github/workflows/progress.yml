@@ -1,0 +1,46 @@
+name: GEA 進度表（正式，唯一網址）
+# Evans 12-18：「收成一個網址」——新總指揮、舊總指揮、Muse 共用一張表（CustomerServiceANDSales main 的 TODO.md 總表）。
+# 每 30 分鐘看 main 有沒有新 commit，有就用 tools/progress_page.py 重產 docs/progress/（noindex）。
+# Muse 改在 muse/progress，總指揮抽驗合併進 main 後這頁自動更新；Muse 版預覽另在 docs/preview/progress_muse/（progress_muse.yml）。
+# 原生排程不可靠 → 已列 sched_relay 白名單。
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: progress_main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          ref: main
+          path: code
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+      - name: 產生正式進度表
+        run: |
+          set -e
+          D=docs/progress; mkdir -p $D
+          SHA=$(git -C code log -1 --format=%h -- TODO.md research/progress tools/progress_page.py)-v1
+          WHEN=$(TZ=Asia/Taipei git -C code log -1 --date=format-local:'%m-%d %H:%M' --format=%cd -- TODO.md)
+          if [ -f $D/sha.txt ] && [ "$(cat $D/sha.txt)" = "$SHA" ]; then echo "總表沒變（$SHA）"; exit 0; fi
+          python3 code/tools/progress_page.py /tmp/p.html --strict | tee /tmp/log.txt || true
+          [ -s /tmp/p.html ] || { echo "產生失敗"; exit 1; }
+          STAT=$(grep -m1 "進度表：" /tmp/log.txt || true)
+          WARN=""; if grep -q "狀態待核" /tmp/log.txt; then N=$(grep -c "⚠ 狀態待核" /tmp/log.txt || true); WARN="<br><b style=\"color:#b00020\">⚠ 有 $N 列狀態待核（總指揮處理中）</b>"; fi
+          {
+            echo '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GEA 進度表</title></head><body>'
+            echo "<div style=\"background:#e8f4ff;color:#0b2a4a !important;border:2px solid #2f7ed8;padding:10px 14px;margin:8px;border-radius:8px;font:15px sans-serif\">📋 <b style=\"color:#0b2a4a\">GEA 進度表（正式・唯一網址）</b>｜總表最後更新 $WHEN（$SHA）｜$STAT$WARN<br>新總指揮、舊總指揮、Muse 共用這一張；Muse 的修改經總指揮抽驗合併後才會出現在這裡。</div>"
+            cat /tmp/p.html
+            echo '</body></html>'
+          } > $D/index.html
+          echo "$SHA" > $D/sha.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $D
+          git commit -qm "data: 正式進度表（main $SHA）"
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; sleep 5; done
