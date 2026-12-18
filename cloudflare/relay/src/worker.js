@@ -91,6 +91,15 @@ function offWhy(u, now = Date.now()) {
 }
 const expired = u => !!(u && tpMs(u.exp, true) && Date.now() >= tpMs(u.exp, true));
 
+// 20261218a（E99 1.0.5；總指揮派工）：顧問電腦收盤沒回報警示。RELAY_REPORT_IDS（預設 advisor-feed）的 POST /tg 收到「日盤／夜盤 … 收：」收盤摘要 → 記台北日期；
+//   cron「15 6 * * 1-5」＝台北 14:15、「30 21 * * 1-5」＝台北 05:30 查：該盤有開（日盤看當天、夜盤看前一天是交易日，同 sjfeed_watch 發摘要的規則）卻沒收到 → 發 Evans 一則 TG（一盤只發一次）。
+//   休市日＝證交所開休市表（W C:\\GEA_feed\\holidays_YYYY.json）；表外年份只排除週末（保守：可能多發，不會漏發）。每年 12 月要補下一年（維運合約 relay_holidays）。
+const TW_CLOSED = new Set(["2026-01-01", "2026-02-12", "2026-02-13", "2026-02-15", "2026-02-16", "2026-02-17", "2026-02-18", "2026-02-19", "2026-02-20", "2026-02-27", "2026-02-28", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-05-01", "2026-06-19", "2026-09-25", "2026-09-28", "2026-10-09", "2026-10-10", "2026-10-25", "2026-10-26", "2026-12-25", "2027-01-01", "2027-02-02", "2027-02-03", "2027-02-04", "2027-02-05", "2027-02-06", "2027-02-07", "2027-02-08", "2027-02-09", "2027-02-10", "2027-02-28", "2027-03-01", "2027-04-04", "2027-04-05", "2027-04-06", "2027-04-30", "2027-05-01", "2027-06-09", "2027-09-15", "2027-09-28", "2027-10-10", "2027-10-11", "2027-10-25", "2027-12-24", "2027-12-25", "2027-12-31"]);
+const isTwTrading = d => { const w = new Date(d + "T00:00:00Z").getUTCDay(); return w >= 1 && w <= 5 && !TW_CLOSED.has(d); };
+const tpDate = ms => new Date(ms + 8 * 3600e3).toISOString().slice(0, 10);
+const reportIds = env => String(env.RELAY_REPORT_IDS || "advisor-feed").split(",").map(x => x.trim()).filter(Boolean);
+const REPORT_CRONS = ["15 6 * * 1-5", "30 21 * * 1-5"];
+
 const J = (o, status = 200) => new Response(JSON.stringify(o), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
@@ -364,7 +373,7 @@ export default {
   async scheduled(ev, env, ctx) {
     for (const ch of String(env.RELAY_CHANNELS || "gea").split(",").map(x => x.trim()).filter(x => NAME_RE.test(x))) {
       const stub = env.RELAY.get(env.RELAY.idFromName(ch));
-      ctx.waitUntil(stub.fetch("https://relay.internal/cron?ch=" + ch));
+      ctx.waitUntil(stub.fetch("https://relay.internal/cron?ch=" + ch + (REPORT_CRONS.includes(ev.cron) ? "&k=rep" : "")));   // 20261218a：收盤回報檢查那兩班只查回報
     }
   },
 };
@@ -632,7 +641,7 @@ export class Relay extends DurableObject {
     if (!this.chName && u.searchParams.get("ch")) { this.chName = u.searchParams.get("ch"); if (this.meta("ch") !== this.chName) this.meta("ch", this.chName); }
     if (p.startsWith("/_")) return this.adminInternal(p, await req.json().catch(() => ({})) || {});   // 只有 Worker 自己呼叫得到（外層白名單沒有 /_ 開頭）
     if (p === "/ws") return this.accept(req, u.searchParams.get("role"), id, u.searchParams.get("v") === "2");
-    if (p === "/cron") return this.cron();
+    if (p === "/cron") return u.searchParams.get("k") === "rep" ? this.repCheck() : this.cron();
     if (p === "/health") {
       const now = Date.now();
       const n1h = this.sql.exec("SELECT COUNT(*) AS n FROM msgs WHERE rts > ?", now - 3600e3).one().n;
@@ -648,6 +657,7 @@ export class Relay extends DurableObject {
       const a = this.sql.exec("SELECT id, th FROM users WHERE id=?", u.searchParams.get("id")).toArray()[0];
       if (!a || !same(await sha256(bearer(req)), a.th)) return J({ error: "unauthorized" }, 401);
       let m; try { m = await req.json(); } catch (e) { return J({ error: "bad json" }, 400); }
+      this.noteReport(a.id, m && m.tg);                                    // 20261218a：顧問電腦收盤摘要記日期（沒回報警示用）
       return J({ ok: await this.relayTg(a.id, m && m.tg) });
     }
     if (p === "/contracts") {                                                 // 只要 token 對就給（服務期間外也給：合約表不會下單，只是讓到期客戶續約後馬上能用）
@@ -864,6 +874,27 @@ export class Relay extends DurableObject {
   }
 
   // 每小時：踢掉不在服務期間的在線連線；台北 09 點那班：到期前 3 天（含）內、還沒提醒過這個到期日的 → TG Evans＋客戶
+  // 20261218a：顧問電腦收盤摘要 → meta rep:<代號>:day／night＝收到那天的台北日期
+  noteReport(id, text) {
+    if (!reportIds(this.env).includes(id)) return;
+    const m = /永豐 (日|夜)盤[^\n]*?收：/.exec(String(text || "")), k = m ? (m[1] === "日" ? "day" : "night") : null;
+    if (k) this.meta(`rep:${id}:${k}`, tpDate(Date.now()));
+  }
+  async repCheck(nowMs) {
+    const now = nowMs || Date.now(), d = tpDate(now), h = new Date(now + 8 * 3600e3).getUTCHours();
+    const kind = h >= 12 ? "day" : "night", sess = kind === "day" ? d : tpDate(now - 86400e3);
+    if (!isTwTrading(sess)) return J({ ok: true, kind, skip: "非交易日 " + sess });
+    const warned = [];
+    for (const id of reportIds(this.env)) {
+      if (!this.sql.exec("SELECT id FROM users WHERE id=?", id).toArray().length) continue;
+      if (this.meta(`rep:${id}:${kind}`) === d || this.meta(`repwarn:${id}:${kind}`) === d) continue;
+      this.meta(`repwarn:${id}:${kind}`, d);
+      await this.evans(`⚠ 顧問電腦（${id}）${kind === "day" ? "日盤 13:45" : "夜盤 05:00"} 收盤後 30 分鐘沒回報，可能監看程式停了`);
+      warned.push(id);
+    }
+    return J({ ok: true, kind, sess, warned });
+  }
+
   async cron() {
     const now = Date.now(), hourTp = new Date(now + 8 * 3600e3).getUTCHours();
     let kicked = 0, warned = [];
