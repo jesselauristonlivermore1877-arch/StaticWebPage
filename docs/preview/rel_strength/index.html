@@ -20,6 +20,13 @@ h1{font-size:22px;margin:4px 0 6px}h2{font-size:17px;margin:0 0 10px}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--ink-2)}
 .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.rs-mlnk,.rs-ts{display:none}
+@media (max-width:600px){
+ /* E178-v3 補：手機版縮欄（總指揮 12-19：375 寬 z 欄被切一半）——只留 名稱／漲跌／超額／z，連結移到名稱下面；β、z5、小線圖、標記點列在圖卡裡看 */
+ .c-beta,.c-z5,.c-zs,.c-flag,.c-lnk,.c-f5,.c-f60{display:none}
+ .rs-mlnk{display:block;font-size:12.5px;margin-top:2px}.rs-ts{display:inline}.rs-tl{display:none}
+ table{font-size:13.5px}td,th{padding-right:6px}td.c-name{white-space:normal}
+}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th{text-align:left;font-size:12.5px;font-weight:800;color:var(--ink-2);padding:0 10px 8px 0;border-bottom:1.5px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
 td{padding:6px 10px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -212,10 +219,11 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
   }
 
   const COLS = [
-    {k: "name", t: "名稱", f: r => '<span class="name">' + esc(r.name) + "</span>" + (r.id !== r.name ? '<span class="code">' + esc(r.id) + "</span>" : "")},
+    {k: "name", t: "名稱", f: r => '<span class="name">' + esc(r.name) + "</span>" + (r.id !== r.name ? '<span class="code">' + esc(r.id) + "</span>" : "")
+      + (r.id !== r.name && links(r) ? '<div class="rs-mlnk">' + links(r) + "</div>" : "")},   // 手機版：連結移到名稱下面（最右欄藏起來）
     {k: "r", t: "漲跌%", r: 1, f: r => '<span class="num ' + cls(r.r) + '">' + sg(r.r, 2) + "</span>"},
     {k: "beta", t: "β", r: 1, f: r => '<span class="num">' + nf(r.beta, 2) + "</span>"},
-    {k: "excess", t: "β 調整超額%", r: 1, f: r => '<span class="num ' + cls(r.excess) + '">' + sg(r.excess, 2) + "</span>"},
+    {k: "excess", t: '<span class="rs-tl">β 調整超額%</span><span class="rs-ts">超額%</span>', r: 1, f: r => '<span class="num ' + cls(r.excess) + '">' + sg(r.excess, 2) + "</span>"},
     {k: "z", t: "z", r: 1, f: r => '<b class="num ' + cls(r.z) + '">' + sg(r.z, 2) + "</b>"},
     {k: "z5", t: "z5（5 日）", r: 1, f: r => '<span class="num ' + cls(r.z5) + '">' + sg(r.z5, 2) + "</span>"},
     {k: "zs", t: "近 20 日 z（點列看歷史）", nos: 1, f: r => spark(r.zs)},
@@ -247,11 +255,11 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
         return dir * ((isNum(x) ? x : -1e9) - (isNum(y) ? y : -1e9));
       });
       const shown = opt.limit && filt === "all" && !q ? rs.slice(0, opt.limit) : rs;
-      wrap.innerHTML = "<table><thead><tr>" + COLS.map(c => "<th" + (c.r ? ' class="r"' : "")
+      wrap.innerHTML = "<table><thead><tr>" + COLS.map(c => '<th class="c-' + c.k + (c.r ? " r" : "") + '"' 
         + (c.nos ? "" : ' data-k="' + c.k + '" tabindex="0" role="button"') + ">" + c.t
         + (key === c.k ? (dir < 0 ? " ▼" : " ▲") : "") + "</th>").join("") + "</tr></thead><tbody>"
         + shown.map((r, i) => '<tr class="' + (r.flag ? "rs-row-" + r.flag : "") + (opt.hist && r.h ? " rs-click" : "") + '"'
-          + (opt.hist && r.h ? ' data-i="' + i + '" tabindex="0" aria-expanded="false" title="點一下看歷史走勢與大盤疊圖"' : "") + ">" + COLS.map(c => "<td" + (c.r ? ' class="r"' : "") + ">" + c.f(r) + "</td>").join("") + "</tr>").join("")
+          + (opt.hist && r.h ? ' data-i="' + i + '" tabindex="0" aria-expanded="false" title="點一下看歷史走勢與大盤疊圖"' : "") + ">" + COLS.map(c => '<td class="c-' + c.k + (c.r ? " r" : "") + '">' + c.f(r) + "</td>").join("") + "</tr>").join("")
         + "</tbody></table>";
       cnt.textContent = shown.length < rs.length ? "顯示 z 排序前 " + shown.length + " 檔（共 " + rs.length + " 檔；點欄名排序、用上面的按鈕或搜尋看全部）" : "共 " + rs.length + " 筆";
       if (opt.hist) wrap.querySelectorAll("tr.rs-click").forEach(tr => {
@@ -303,10 +311,10 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
       + '<p class="rs-def">' + esc(w.definition) + "</p>"
       + '<p class="rs-now">' + esc(w.date) + "：" + st + "　加權離 60 日高點 <b class=\"num\">" + sg(now.taiex_from_high, 1)
       + "%</b>　體感線離 60 日高點 <b class=\"num\">" + sg(now.gap, 1) + "%</b></p>"
-      + '<div class="tbl"><table><thead><tr><th>日期</th><th class="r">加權</th><th class="r">體感線離高點</th><th class="r">之後 5 日</th><th class="r">之後 20 日</th><th class="r">之後 60 日</th></tr></thead><tbody>'
+      + '<div class="tbl"><table><thead><tr><th>日期</th><th class="r">加權</th><th class="r">體感線離高點</th><th class="r c-f5">之後 5 日</th><th class="r">之後 20 日</th><th class="r c-f60">之後 60 日</th></tr></thead><tbody>'
       + (w.events || []).map(e => "<tr><td class=\"num\">" + esc(e.date) + '</td><td class="r num">' + nf(e.taiex, 0)
-        + '</td><td class="r num down">' + sg(e.gap, 1) + '%</td><td class="r">' + fc(e.f5) + '</td><td class="r">' + fc(e.f20) + '</td><td class="r">' + fc(e.f60) + "</td></tr>").join("")
-      + '<tr class="rs-base"><td>同期全部日子平均</td><td></td><td></td><td class="r">' + fc(w.base.f5) + '</td><td class="r">' + fc(w.base.f20) + '</td><td class="r">' + fc(w.base.f60) + "</td></tr>"
+        + '</td><td class="r num down">' + sg(e.gap, 1) + '%</td><td class="r c-f5">' + fc(e.f5) + '</td><td class="r">' + fc(e.f20) + '</td><td class="r c-f60">' + fc(e.f60) + "</td></tr>").join("")
+      + '<tr class="rs-base"><td style="white-space:normal">同期全部日子平均</td><td></td><td></td><td class="r c-f5">' + fc(w.base.f5) + '</td><td class="r">' + fc(w.base.f20) + '</td><td class="r c-f60">' + fc(w.base.f60) + "</td></tr>"
       + "</tbody></table></div>"
       + '<p class="rs-note">資料期間 ' + esc(w.first) + "～" + esc(w.date) + "（戰情站市場體感同一份日K庫）。只是觀察紀錄，供參考。</p>";
     return sec;
@@ -636,11 +644,30 @@ function peShrink(c) {
     const need = dt.offsetTop + dt.offsetHeight + 8;
     if (need > top.clientHeight) top.style.minHeight = need + "px";
   }
+}
+async function peFitG(c, G) {
+  peShrink(c);
+  // 🟢 12-03（雲端新35，E85 追加）：手寫卡（例：主動式 ETF peCard2）的子區塊可被 flex 壓縮 → 內容太高時是 pe-top 被壓扁（12-03 壓到 172＜內容 202），
+  //   整張卡 scrollHeight 還是 1350、這裡以為放得下、不縮字，edm_fit_check 才量到「pe-top 往下超出 30 px」、整張不出。
+  //   有子區塊被壓扁（scrollHeight＞clientHeight）→ 全部子區塊改不可壓縮，量到真正高度，再走下面的少列／縮字；沒被壓扁的卡完全不動
+  const kids = [...c.children];
+  if (kids.some(x => x.clientHeight && x.scrollHeight > x.clientHeight + 2)) kids.forEach(x => { x.style.flexShrink = "0"; });
+  if (c.scrollHeight <= 1350) return;
+  const grid = c.querySelector(".pe-gg");
+  const mx = Math.max(0, ...((G && G.boxes) || []).map(b => (b.rows || []).length));
+  const rows = nr => { if (grid && G) grid.innerHTML = (G.boxes || []).map(b => peBox(b, nr)).join(""); };
+  // 🟢 12-02（雲端舊44，E75）：rows() 會重畫整個表格、把 peShrink 縮過的字級洗掉 → 少列後也要再縮一次（不然寬表格少列後又超出右緣）
+  for (let nr = mx - 1; nr >= 3; nr--) { rows(nr); peShrink(c); if (c.scrollHeight <= 1350) return; }
+  for (const z of ["pe-z1", "pe-z2"]) {
+    c.classList.remove("pe-z1", "pe-z2"); c.classList.add(z);
+    for (let nr = mx; nr >= Math.min(mx, 3); nr--) { rows(nr); peShrink(c); if (c.scrollHeight <= 1350) return; }
+  }
+  for (let nr = 2; nr >= 1 && nr < mx; nr--) { rows(nr); peShrink(c); if (c.scrollHeight <= 1350) return; }
 }</script>
 <script>
 function edmPv(G){var f=document.getElementById("edmFrame");f.innerHTML="";
  if(!G||!G.verify||!G.verify.ok){f.innerHTML='<p class="rs-note">核對沒過，這張不出：'+esc(((G&&G.verify&&G.verify.bad)||[]).join("；"))+"</p>";return}
- var c=peCardG(G);f.appendChild(c);peShrink(c);var fit=function(){var k=f.clientWidth/1080;c.style.transform="scale("+k+")";f.style.height=Math.ceil(1350*k)+"px"};fit();addEventListener("resize",fit)}
+ var c=peCardG(G);f.appendChild(c);var fit=function(){var k=f.clientWidth/1080;c.style.transform="scale("+k+")";f.style.height=Math.ceil(1350*k)+"px"};peFitG(c,G).then(fit);fit();addEventListener("resize",fit)}
 document.getElementById("pvTheme").onclick=function(){var h=document.documentElement;h.dataset.theme=h.dataset.theme==="light"?"dark":"light"};
 fetch("rs_preview.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){RSTab.render(document.getElementById("app"),d);edmPv(d.edm)})
 .catch(function(e){document.getElementById("app").innerHTML='<p class="rs-note">資料載入失敗：'+String(e).replace(/[<>&]/g,"")+"</p>"});
