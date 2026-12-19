@@ -13,25 +13,34 @@ body{margin:0;background:var(--bg);color:var(--ink-1);font-family:var(--sans);fo
 .wrap{max-width:1400px;margin:0 auto;padding:16px}
 h1{font-size:22px;margin:4px 0 6px}h2{font-size:17px;margin:0 0 10px}
 .pvh p{color:var(--ink-2);margin:4px 0;font-size:14px}
-.pvh button,.rs-ctl button{background:var(--chip);color:var(--ink-1);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
-.rs-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-.rs-ctl button.on{background:var(--ink-1);color:var(--bg)}
-.rs-ctl input{flex:1 1 140px;min-width:0;background:var(--surface);color:var(--ink-1);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font:inherit;font-size:14px;min-height:36px}
+.pvh button{background:var(--chip);color:var(--ink-1);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--ink-2)}
 .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
-.rs-mlnk,.rs-ts{display:none}
-@media (max-width:600px){
- /* E178-v3 補：手機版縮欄（總指揮 12-19：375 寬 z 欄被切一半）——只留 名稱／漲跌／超額／z，連結移到名稱下面；β、z5、小線圖、標記點列在圖卡裡看 */
- .c-beta,.c-z5,.c-zs,.c-flag,.c-lnk,.c-f5,.c-f60{display:none}
- .rs-mlnk{display:block;font-size:12.5px;margin-top:2px}.rs-ts{display:inline}.rs-tl{display:none}
- table{font-size:13.5px}td,th{padding-right:6px}td.c-name{white-space:normal}
-}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th{text-align:left;font-size:12.5px;font-weight:800;color:var(--ink-2);padding:0 10px 8px 0;border-bottom:1.5px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
 td{padding:6px 10px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
 .r{text-align:right}.name{font-weight:700}
 .code{font-family:var(--mono);font-size:12.5px;background:var(--chip);color:var(--ink-2);border-radius:4px;padding:1px 5px;margin-left:6px}
+.edm-pv{margin:22px 0}.edm-pv h2{font-size:18px;margin:0 0 6px}
+.edm-frame{width:100%;max-width:540px;overflow:hidden;border-radius:8px}.edm-frame>.pe-card{transform-origin:0 0}
+
+/* research/rel_strength/rs_tab.css ── 相對強弱（E178）前端樣式：預覽 preview.py 與正式 template（RS_CSS 佔位，build_web inline_shared）讀同一份。
+   色票沿用站上 --ink-*、--surface、--line；只補 --hot、--cold。通用 table、.num、.up 用站上的。 */
+.rs-root{--hot:#E5484D;--cold:#3B82F6}
+.rs-ctl button{background:var(--chip);color:var(--ink-1);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.rs-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.rs-ctl button.on{background:var(--ink-1);color:var(--bg)}
+.rs-ctl input{flex:1 1 140px;min-width:0;background:var(--surface);color:var(--ink-1);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font:inherit;font-size:14px;min-height:36px}
+.rs-mlnk,.rs-ts{display:none}
+@media (max-width:600px){
+ /* E178-v3 補：手機版縮欄（總指揮 12-19：375 寬 z 欄被切一半）——只留 名稱／漲跌／超額／z，連結移到名稱下面；β、z5、小線圖、標記點列在圖卡裡看 */
+ .rs-root :is(.c-beta,.c-z5,.c-zs,.c-flag,.c-lnk,.c-f5,.c-f60){display:none}
+ .rs-mlnk{display:block;font-size:12.5px;margin-top:2px}.rs-ts{display:inline}.rs-tl{display:none}
+ /* 精簡卡（族群動態頁頂）手機版：一檔一行（總覽、說明句收起來；總覽在子頁列表裡還有） */
+ .rs-home .rs-co,.rs-home>.rs-note,.rs-home .rs-hx{display:none}.rs-home li{font-size:14px;line-height:1.55;margin:3px 0}.rs-home .code{font-size:11.5px;padding:0 3px;margin-left:3px}
+ .rs-root table{font-size:13.5px}.rs-root td,.rs-root th{padding-right:6px}.rs-root td.c-name{white-space:normal}
+}
 .rs-sec{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
 .rs-def{color:var(--ink-2);font-size:14px;margin:8px 0}
 .rs-note,.rs-cnt{color:var(--ink-3);font-size:13px;margin:6px 0 0}
@@ -77,8 +86,6 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
 .rs-home h3{font-size:15px;margin:6px 0}.rs-home ol{margin:0;padding-left:22px}.rs-home li{margin:4px 0;line-height:1.7}
 .rs-more{color:var(--acc);font-weight:700;text-decoration:none}
 .rs-foot{color:var(--ink-3);font-size:13px;margin:16px 0}
-.edm-pv{margin:22px 0}.edm-pv h2{font-size:18px;margin:0 0 6px}
-.edm-frame{width:100%;max-width:540px;overflow:hidden;border-radius:8px}.edm-frame>.pe-card{transform-origin:0 0}
 .pe-card{--k:1;width:1080px;height:1350px;box-sizing:border-box;overflow:hidden;background:#F6F2E8;color:#1B2A4A;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;display:flex;flex-direction:column;gap:16px;padding:0 0 18px}
 .pe-top{position:relative;background:linear-gradient(135deg,#1B2A4A 0%,#26406e 70%,#B8862B 140%);color:#fff;padding:30px 48px 26px 220px;min-height:150px}
 .pe-date{position:absolute;left:44px;top:30px;width:148px;background:#fff;color:#1B2A4A;border-radius:14px;text-align:center;overflow:hidden;border:3px solid #F3E3C0}
@@ -170,9 +177,9 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
 .pe-q4 .pe-sec{padding:5px 0 4px}.pe-q4 .pe-sec b{font-size:22px}.pe-q4 .pe-sec small{font-size:16px}.pe-q4 .pe-sec span{font-size:18px}
 .pe-note{margin:0 36px;font-size:17px;font-weight:700;color:#6B6452;line-height:1.5;white-space:pre-line}</style></head><body><div class="wrap">
 <div class="pvh"><h1>相對強弱：β 調整超額＋z 分數（預覽）</h1>
-<p>E178-v3｜最上面是「首頁卡預覽」；點任一列（或「近 20 日 z」小線圖）展開歷史疊圖，再點收合。Evans：「跑贏大盤這件事情不能用個股2.5%就贏大盤1%來比…價差遠超歷史標準差就是過熱或過冷」。計算＝research/rel_strength/rs_norm.py、畫面＝rs_tab.js（日後正式版同一段）；資料日 2026-12-18。</p>
+<p>E178 上正式版預覽｜族群／個股改成按鈕切換（預設族群、記住上次選擇）；最上面是「首頁卡預覽」；點任一列（或「近 20 日 z」小線圖）展開歷史疊圖，再點收合。Evans：「跑贏大盤這件事情不能用個股2.5%就贏大盤1%來比…價差遠超歷史標準差就是過熱或過冷」。計算＝research/rel_strength/rs_norm.py、畫面＝rs_tab.js（日後正式版同一段）；資料日 2026-12-18。</p>
 <p><button type="button" id="pvTheme">切換深／淺色</button></p></div>
-<main id="app"><p class="rs-note">載入中…</p></main>
+<main id="app" class="rs-root"><p class="rs-note">載入中…</p></main>
 <section class="edm-pv"><h2><span class="rs-badge">EDM 卡預覽</span> 相對強弱：今日過熱／過冷</h2>
 <p class="rs-note">選股 EDM 卡草稿（1080×1350，畫卡＝template.html 的 peCardG 原樣擷取）；上正式時加進「量化 EDM」的「選股」類。數字另用日K庫收盤、加權日線重算核對，沒過不出。</p>
 <div class="edm-frame" id="edmFrame"></div></section></div>
@@ -199,7 +206,7 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
     if (r.rp) L.push('<a href="' + u + '" title="開戰情站個股卡，按「AI 研究報告 ' + esc(r.rp.slice(5)) + '」">報告</a>');   // 只在個股卡真的有 AI 研究報告時給
     L.push('<a href="' + u + '" title="開戰情站個股卡，看「相關新聞」">新聞</a>');
     return '<span class="rs-lnk">' + L.join("｜")
-      + (r.co ? '｜<a href="' + esc(SITE + "#go/tab/財報法說/台股公司總覽") + '" title="財報法說 › 台股公司總覽（進去再選這家）">總覽</a>' : "") + "</span>";
+      + (r.co ? '<span class="rs-co">｜<a href="' + esc(SITE + "#go/tab/財報法說/台股公司總覽") + '" title="財報法說 › 台股公司總覽（進去再選這家）">總覽</a></span>' : "") + "</span>";
   }
   const px = v => { if (!isNum(v)) return "—"; const k = Number.isInteger(v) && v >= 100 ? 0 : 2; return v.toLocaleString("zh-TW", {minimumFractionDigits: k, maximumFractionDigits: 2}); };   // 整數價（台積電 2,125）不補 .00；指數照兩位
 
@@ -322,7 +329,8 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
 
   /* ───── 點開圖卡：標的 vs 加權疊圖（同起點＝100）＋β 調整後超額累積；下半 z 線＋±2 色帶。歷史點開才載。 ───── */
   const CACHE = {};
-  const getJSON = u => CACHE[u] || (CACHE[u] = fetch(u, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));
+  const getJSON = u => CACHE[u] || (CACHE[u] = fetch(u, {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(e => { delete CACHE[u]; throw e; }));       // 載不到不留快取：再點一次會重抓
   const PERIODS = [["60", "60 日"], ["120", "120 日"], ["all", "全部"]];
 
   function toggleCard(tr, row, H, wrap) {
@@ -478,32 +486,45 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
     }), 200);
   });
 
-  function homeCard(d) {
+  function homeCard(d, tag) {
     const st = d.stocks.rows, hot = st.filter(r => r.flag === "hot").slice(0, 5), cold = st.filter(r => r.flag === "cold").slice(-5).reverse();
-    const li = r => '<li><span class="name">' + esc(r.name) + '</span><span class="code">' + esc(r.id) + '</span> <b class="num ' + cls(r.z) + '">z ' + sg(r.z, 2) + '</b> <span class="num ' + cls(r.excess) + '">超額 ' + sg(r.excess, 2) + "%</span> " + links(r) + "</li>";
+    const li = r => '<li><span class="name">' + esc(r.name) + '</span><span class="code">' + esc(r.id) + '</span> <b class="num ' + cls(r.z) + '">z ' + sg(r.z, 2) + '</b> <span class="num ' + cls(r.excess) + '"><span class="rs-hx">超額 </span>' + sg(r.excess, 2) + "%</span> " + links(r) + "</li>";
     const box = document.createElement("section");
     box.className = "rs-sec rs-home";
-    box.innerHTML = '<div class="rs-home-tag">首頁卡預覽</div><h2>今日相對強弱・' + esc(d.stocks.date) + '</h2><p class="rs-note">扣掉大盤影響（β 調整）後，今天表現異常的上市個股；z＝平常超額波動的幾倍。</p>'
+    box.innerHTML = (tag === "" ? "" : '<div class="rs-home-tag">' + esc(tag || "首頁卡預覽") + "</div>") + "<h2>今日相對強弱・" + esc(d.stocks.date) + '</h2><p class="rs-note">扣掉大盤影響（β 調整）後，今天表現異常的上市個股；z＝平常超額波動的幾倍。</p>'
       + '<div class="rs-home-g"><div><h3><span class="rs-chip rs-hot">過熱</span> 前 5</h3><ol>' + (hot.map(li).join("") || "<li>今天沒有</li>") + "</ol></div>"
       + '<div><h3><span class="rs-chip rs-cold">過冷</span> 前 5</h3><ol>' + (cold.map(li).join("") || "<li>今天沒有</li>") + "</ol></div></div>"
       + '<p><a class="rs-more" href="#rs-full">看全部 →</a></p>';
     return box;
   }
 
-  function render(root, d) {
+  /* E178 上正式（Evans 12-19 22:2x「族群跟個股用按鈕切換不然流水線又太長」）：族群｜個股兩顆按鈕，預設族群、記住上次選擇（只存在本機瀏覽器） */
+  const VKEY = "rs.view";
+  function getView() { try { return localStorage.getItem(VKEY) === "stk" ? "stk" : "sec"; } catch (e) { return "sec"; } }
+  function setView(v) { try { localStorage.setItem(VKEY, v); } catch (e) { /* 私密視窗：不記 */ } }
+
+  function render(root, d, opt) {
+    opt = opt || {};
     root.innerHTML = "";
-    if (d.site) SITE = d.site;
-    root.append(homeCard(d));
+    if (d.site != null) SITE = d.site;          // 正式版＝""（同一頁 #go/stock/…），預覽＝../../index.html
+    if (opt.home !== false) root.append(homeCard(d, opt.homeTag));
     const anchor = document.createElement("div");
     anchor.id = "rs-full";
     root.append(anchor);
     const h = document.createElement("div");
     h.innerHTML = '<p class="rs-def">' + esc(d.sectors.definition) + "</p>" + example(d, d.example || "建材營造類指數");
     root.append(h);
+    const sw = document.createElement("div");
+    sw.className = "rs-ctl rs-view";
+    sw.setAttribute("role", "tablist");
+    sw.innerHTML = '<button type="button" role="tab" data-v="sec">族群（官方類股）</button><button type="button" role="tab" data-v="stk">個股</button>';
+    root.append(sw);
+    const gSec = document.createElement("div"), gStk = document.createElement("div");
+    root.append(gSec, gStk);
     const s1 = document.createElement("section");
     s1.className = "rs-sec";
     s1.innerHTML = "<h2>類股（證交所官方類股指數）・" + esc(d.sectors.date) + "</h2>";
-    root.append(s1);
+    gSec.append(s1);
     const HS = d.sectors.hist_base ? {base: d.sectors.hist_base, dir: d.sectors.hist_dir} : null;
     const HK = d.stocks.hist_base ? {base: d.stocks.hist_base, dir: d.stocks.hist_dir} : null;
     table(s1, d.sectors.rows.map(r => Object.assign({}, r, {name: r.name.replace("類指數", ""), id: r.name.replace("類指數", "")})), {hist: HS});
@@ -511,19 +532,28 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
     const s2 = document.createElement("section");
     s2.className = "rs-sec";
     s2.innerHTML = "<h2>個股 z 前 20 名・" + esc(d.stocks.date) + '</h2><p class="rs-note">' + esc(d.stocks_scope || "") + "</p>";
-    root.append(s2);
+    gStk.append(s2);
     table(s2, st.slice(0, 20), {hist: HK});
     const s3 = document.createElement("section");
     s3.className = "rs-sec";
     s3.innerHTML = "<h2>個股 z 後 20 名・" + esc(d.stocks.date) + "</h2>";
-    root.append(s3);
+    gStk.append(s3);
     table(s3, st.slice(-20).reverse(), {asc: 1, hist: HK});
     const s4 = document.createElement("details");
     s4.className = "rs-sec";
     s4.innerHTML = "<summary><b>全部 " + st.length + " 檔（可搜尋、只看過熱／過冷）</b></summary>";
-    root.append(s4);
+    gStk.append(s4);
     let built = false;
     s4.addEventListener("toggle", () => { if (s4.open && !built) { built = true; table(s4, st, {filters: 1, hist: HK}); } });
+    const show = (v, keep) => {
+      gSec.hidden = v !== "sec"; gStk.hidden = v !== "stk";
+      sw.querySelectorAll("button").forEach(b => { const on = b.dataset.v === v; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+      if (keep) setView(v);
+    };
+    sw.addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) show(b.dataset.v, true); });
+    show(getView());
+    root._rsShow = show;      // 首頁卡「看全部」切到個股
+    root.querySelectorAll("a.rs-more").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); show("stk", true); sw.scrollIntoView({behavior: "smooth", block: "start"}); }));
     if (d.feel_watch) root.append(watch(d.feel_watch));
     const f = document.createElement("p");
     f.className = "rs-foot";
@@ -531,7 +561,7 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
     root.append(f);
   }
 
-  window.RSTab = {render: render};
+  window.RSTab = {render: render, homeCard: homeCard, setView: setView};
 })();
 </script>
 <script>const esc = s => String(s ?? "").replace(/[&<>"]/g, m => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[m]));
