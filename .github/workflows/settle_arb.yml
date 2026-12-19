@@ -1,0 +1,63 @@
+# settle_arb.yml ─ E177 台指結算套利研究：每日存檔（【新】總指揮 12-19 派工；規格＝CustomerServiceANDSales research/settle_arb/SPEC.md）
+#   每個交易日 17:13 台北：更新期交所最後結算價表；當天若是到期日（月／週三 W／週五 F），
+#   存證交所 5 秒指數＋期交所逐筆成交（只留到期契約 12:55~13:31）到本 repo data/settle_arb/（不對外，docs/ 不放）。
+#   期交所逐筆只保留近 30 個交易日，所以要每天存，樣本才會累積。
+#   🔴 永豐：完全不碰（不登入、不用任何永豐金鑰）；Gemini 0 次；不下單。
+name: 結算套利存檔
+
+on:
+  schedule:
+    - cron: "13 9 * * 1-5"    # 台北 17:13（結算價約 14:30 公布、逐筆檔當晚可下載）
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "指定日 YYYYMMDD（空白＝今天）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+concurrency:
+  group: settle-arb
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      - name: checkout 程式 repo
+        uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: code
+          sparse-checkout: |
+            research/settle_arb
+            requirements-lock.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - run: pip install -c "$GITHUB_WORKSPACE/code/requirements-lock.txt" requests
+      - name: 存檔
+        env:
+          SETTLE_ARB_DATA: ${{ github.workspace }}/site/data/settle_arb
+          TZ: Asia/Taipei
+          PYTHONUNBUFFERED: "1"
+          DAY: ${{ github.event.inputs.day }}
+        run: |
+          if [ -n "$DAY" ] && ! [[ "$DAY" =~ ^[0-9]{8}$ ]]; then echo "day 格式要 YYYYMMDD"; exit 1; fi
+          python code/research/settle_arb/fetch.py daily $DAY
+      - name: 推上（本 repo data/settle_arb/）
+        working-directory: site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/settle_arb
+          if git diff --staged --quiet; then echo "沒有變化"; exit 0; fi
+          git commit -q -m "data: 結算套利每日存檔（E177 settle_arb）"
+          for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i*10)); done
+          exit 1
