@@ -1,0 +1,57 @@
+# kol_watch.yml ─ 股癌新集數每小時輕量檢查（Evans 12-19：「改每小時檢查」）
+#   只讀 SoundOn RSS 最新一集的 guid，跟 docs/data/kol.json 比；沒收錄、且 kol.yml 沒有正在跑 → dispatch kol.yml。
+#   有新集才解析，沒新集幾秒就結束。sched_relay 白名單有它（原生排程不準時會補）。
+name: 意見領袖新集檢查
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write   # GITHUB_TOKEN 觸發 workflow_dispatch 是官方例外
+
+concurrency:
+  group: kol-watch
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/data/kol.json
+          sparse-checkout-cone-mode: false
+      - name: 檢查新集
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, re, os, subprocess, urllib.request
+          FEEDS = {"gooaye": "https://feeds.soundon.fm/podcasts/954689a5-3096-43a4-a80b-7810b219cef3.xml"}
+          have = json.dumps(json.load(open("docs/data/kol.json", encoding="utf-8")).get("episodes", []), ensure_ascii=False)
+          new = []
+          for src, url in FEEDS.items():
+              try:
+                  s = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf-8", "replace")
+              except Exception as e:
+                  print(f"⚠ {src} RSS 讀取失敗：{e}"); continue
+              it = s[s.find("<item>"):][:4000]
+              g = (re.findall(r"<guid[^>]*>(.*?)</guid>", it) or [""])[0].strip()
+              t = (re.findall(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", it) or [""])[0]
+              print(f"{src} 最新：{t} guid={g}")
+              if g and f"{src}:{g}" not in have:
+                  new.append(f"{src} {t}")
+          if not new:
+              print("沒有新集"); raise SystemExit
+          repo = os.environ["GITHUB_REPOSITORY"]
+          runs = subprocess.run(["gh", "api", f"repos/{repo}/actions/workflows/kol.yml/runs?per_page=5", "--jq",
+                                 '[.workflow_runs[]|select(.status!="completed")]|length'], capture_output=True, text=True).stdout.strip()
+          if runs not in ("", "0"):
+              print(f"有新集 {new}，但 kol.yml 正在跑（{runs} 班），不重複觸發"); raise SystemExit
+          r = subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/actions/workflows/kol.yml/dispatches", "-f", "ref=main"], capture_output=True, text=True)
+          print(f"有新集 {new} → 觸發 kol.yml", "成功" if r.returncode == 0 else "失敗：" + r.stderr)
+          PY
