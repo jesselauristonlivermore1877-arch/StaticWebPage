@@ -13,9 +13,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "deploy＝部署＋測試；test＝只測試；rotate＝換管理 token＋部署＋測試；usage＝只查用量；rescue＝救援 Evans；page＝只上傳看盤區網頁"
+        description: "deploy＝部署＋測試；test＝只測試；rotate＝換管理 token＋部署＋測試；usage＝只查用量；rescue＝救援 Evans；page＝只上傳看盤區網頁；testpage＝只上傳管理者測試頁（file＝research/preview_b/data_adm_pv_*.html 檔名）"
         required: false
         default: "deploy"
+      file:
+        description: "testpage 用：research/preview_b/ 底下的檔名，限 data_adm_pv_ 開頭 .html（12-19【新】總指揮）"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -96,7 +100,7 @@ jobs:
           get() { wrangler d1 execute "$DB" --remote --json --command "SELECT value FROM keys WHERE name='$1'" | python3 -c "import json,sys; r=json.load(sys.stdin)[0]['results']; print(r[0]['value'] if r else '')"; }
           V=$(get ADMIN_TOKEN)
           if [ -z "$V" ] || [ "${{ inputs.mode }}" = "rotate" ]; then
-            case "${{ inputs.mode }}" in test|rescue|page) echo "::error::ADMIN_TOKEN 還沒產生（先跑 deploy）"; exit 1;; esac
+            case "${{ inputs.mode }}" in test|rescue|page|testpage) echo "::error::ADMIN_TOKEN 還沒產生（先跑 deploy）"; exit 1;; esac
             V=$(openssl rand -hex 32)
             echo "::add-mask::$V"
             wrangler d1 execute "$DB" --remote --yes --command "INSERT INTO keys(name,value,created) VALUES('ADMIN_TOKEN','$V',datetime('now')) ON CONFLICT(name) DO UPDATE SET value=excluded.value, created=excluded.created" >/dev/null
@@ -138,8 +142,33 @@ jobs:
           r = call("PUT", "/api/admin/file?name=index.html", b, {"x-ct": "text/html; charset=utf-8"})
           assert r.get("sha") == sha, "✗ 上傳後雜湊不符"
           print("✓ 已上傳 index.html", sha[:12])
+      - name: 取管理者測試頁（私有 repo main）
+        if: inputs.mode == 'testpage'
+        uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          path: code
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          sparse-checkout: research/preview_b/${{ inputs.file }}
+          sparse-checkout-cone-mode: false
+      - name: 上傳管理者測試頁（只准 data_adm_pv_*.html，Worker 只發給管理者）
+        if: inputs.mode == 'testpage'
+        working-directory: code
+        env:
+          F: ${{ inputs.file }}
+        shell: python
+        run: |
+          import hashlib, json, os, re, sys, urllib.request
+          f = os.environ["F"].strip()
+          if not re.fullmatch(r"data_adm_pv_[A-Za-z0-9_]+\.html", f): sys.exit("✗ 檔名只准 data_adm_pv_*.html：%r" % f)
+          B, tok = "https://gea-member.jesselauristonlivermore1877.workers.dev", os.environ["ADMIN_TOKEN"]
+          b = open("research/preview_b/" + f, "rb").read(); sha = hashlib.sha256(b).hexdigest()
+          req = urllib.request.Request(B + "/api/admin/file?name=" + f, data=b, method="PUT", headers={"authorization": "Bearer " + tok, "user-agent": "gea-member-push", "x-ct": "text/html; charset=utf-8"})
+          with urllib.request.urlopen(req, timeout=120) as r: j = json.loads(r.read() or b"{}")
+          assert j.get("sha") == sha, "✗ 上傳後雜湊不符"
+          print("✓ 已上傳 %s（%d 位元組，%s，只有管理者打得開）" % (f, len(b), sha[:12]))
       - name: 部署＋設定 Worker secret
-        if: inputs.mode != 'test' && inputs.mode != 'rescue' && inputs.mode != 'page'
+        if: inputs.mode != 'test' && inputs.mode != 'rescue' && inputs.mode != 'page' && inputs.mode != 'testpage'
         run: |
           set -o pipefail
           wrangler deploy 2>&1 | tee deploy.log
@@ -156,7 +185,7 @@ jobs:
           wrangler secret bulk /tmp/sec.json; rm -f /tmp/sec.json
           sleep 15
       - name: 自動測試
-        if: inputs.mode != 'rescue'
+        if: inputs.mode != 'rescue' && inputs.mode != 'testpage'
         run: |
           W=https://gea-member.jesselauristonlivermore1877.workers.dev
           for i in 1 2 3 4 5 6; do C=$(curl -s -o /dev/null -w "%{http_code}" "$W/"); echo "GET / → $C"; [ "$C" = 200 ] && break; sleep 10; done
