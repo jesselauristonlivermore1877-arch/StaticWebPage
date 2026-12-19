@@ -1,0 +1,212 @@
+<!doctype html><html lang="zh-Hant" data-theme="dark"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相對強弱正規化預覽</title>
+<script>try{if(matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="light"}catch(e){}</script>
+<style>
+:root{--up:#E5484D;--down:#12A366;--acc:#D9A441;--hot:#E5484D;--cold:#3B82F6;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;
+--sans:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+:root,[data-theme="dark"]{--bg:#000;--surface:#111;--raise:#1E1E1E;--chip:#2B2B2B;--ink-1:#F5F5F5;--ink-2:#A3A3A3;--ink-3:#666;--line:#2A2A2A}
+[data-theme="light"]{--bg:#F4F6F4;--surface:#FFF;--raise:#EDF0EE;--chip:#E4E9E6;--ink-1:#0F161D;--ink-2:#44515E;--ink-3:#68757F;--line:#DDE3E0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink-1);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1400px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 6px}h2{font-size:17px;margin:0 0 10px}
+.pvh p{color:var(--ink-2);margin:4px 0;font-size:14px}
+.pvh button,.rs-ctl button{background:var(--chip);color:var(--ink-1);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.rs-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.rs-ctl button.on{background:var(--ink-1);color:var(--bg)}
+.rs-ctl input{flex:1 1 140px;min-width:0;background:var(--surface);color:var(--ink-1);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font:inherit;font-size:14px;min-height:36px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--ink-2)}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12.5px;font-weight:800;color:var(--ink-2);padding:0 10px 8px 0;border-bottom:1.5px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+td{padding:6px 10px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.r{text-align:right}.name{font-weight:700}
+.code{font-family:var(--mono);font-size:12.5px;background:var(--chip);color:var(--ink-2);border-radius:4px;padding:1px 5px;margin-left:6px}
+.rs-sec{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.rs-def{color:var(--ink-2);font-size:14px;margin:8px 0}
+.rs-note,.rs-cnt{color:var(--ink-3);font-size:13px;margin:6px 0 0}
+.rs-chip{display:inline-block;border-radius:999px;padding:0 8px;font-size:12.5px;font-weight:700;color:#fff}
+.rs-hot{background:var(--hot)}.rs-cold{background:var(--cold)}
+.rs-sp .rs-band{fill:var(--raise)}.rs-sp .rs-line{fill:none;stroke:var(--ink-2);stroke-width:1.3}
+.rs-sp .rs-dot{fill:var(--ink-2)}.rs-sp .rs-dhot{fill:var(--hot)}.rs-sp .rs-dcold{fill:var(--cold)}
+.rs-ex{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.rs-ex-h{font-weight:800;margin-bottom:8px}
+.rs-ex-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.rs-ex-g div{background:var(--raise);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column}
+.rs-ex-g span{font-size:12.5px;color:var(--ink-2)}.rs-ex-g b{font-size:20px}.rs-ex-g i{font-style:normal;font-size:12.5px;color:var(--ink-3)}
+.rs-off{background:var(--chip);color:var(--ink-2)}
+.rs-now{margin:8px 0}.rs-base td{color:var(--ink-2);font-weight:700}
+details.rs-sec summary{cursor:pointer;min-height:32px}
+details.rs-sec[open] summary{margin-bottom:10px}
+.rs-foot{color:var(--ink-3);font-size:13px;margin:16px 0}
+</style></head><body><div class="wrap">
+<div class="pvh"><h1>相對強弱：β 調整超額＋z 分數（預覽）</h1>
+<p>E178｜Evans：「跑贏大盤這件事情不能用個股2.5%就贏大盤1%來比…價差遠超歷史標準差就是過熱或過冷」。計算＝research/rel_strength/rs_norm.py、畫面＝rs_tab.js（日後正式版同一段）；資料日 2026-12-18。</p>
+<p><button type="button" id="pvTheme">切換深／淺色</button></p></div>
+<main id="app"><p class="rs-note">載入中…</p></main></div>
+<script>/* research/rel_strength/rs_tab.js ── E178 相對強弱（β 調整＋z 分數）畫面。預覽與日後正式版共用這一段。
+   用法：RSTab.render(容器元素, 資料)；資料＝rs_preview.json（sectors／stocks 兩份 rs_norm.compute() 輸出）。
+   只描述過去，不是投資建議；不放買賣字眼。 */
+(function () {
+  "use strict";
+  const isNum = n => typeof n === "number" && isFinite(n);
+  const nf = (n, d) => isNum(n) ? n.toFixed(d) : "—";
+  const sg = (n, d) => isNum(n) ? (n > 0 ? "+" : "") + n.toFixed(d) : "—";
+  const cls = n => !isNum(n) ? "flat" : (n > 0 ? "up" : (n < 0 ? "down" : "flat"));
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, m => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[m]));
+  const FLAG = {hot: '<span class="rs-chip rs-hot">過熱</span>', cold: '<span class="rs-chip rs-cold">過冷</span>'};
+
+  function spark(zs) {
+    if (!zs || !zs.length) return "";
+    const w = 84, h = 22, lim = 3, n = zs.length;
+    const y = v => h / 2 - Math.max(-lim, Math.min(lim, v)) / lim * (h / 2 - 1);
+    const x = i => n > 1 ? i * (w - 2) / (n - 1) + 1 : w / 2;
+    let p = "";
+    zs.forEach((v, i) => { if (isNum(v)) p += (p ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); });
+    const last = zs[n - 1];
+    return '<svg class="rs-sp" viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" aria-hidden="true">'
+      + '<rect x="0" y="' + y(2).toFixed(1) + '" width="' + w + '" height="' + (y(-2) - y(2)).toFixed(1) + '" class="rs-band"/>'
+      + '<path d="' + p + '" class="rs-line"/>'
+      + (isNum(last) ? '<circle cx="' + x(n - 1).toFixed(1) + '" cy="' + y(last).toFixed(1) + '" r="2.2" class="' + (last >= 2 ? "rs-dhot" : (last <= -2 ? "rs-dcold" : "rs-dot")) + '"/>' : "")
+      + "</svg>";
+  }
+
+  const COLS = [
+    {k: "name", t: "名稱", f: r => '<span class="name">' + esc(r.name) + "</span>" + (r.id !== r.name ? '<span class="code">' + esc(r.id) + "</span>" : "")},
+    {k: "r", t: "漲跌%", r: 1, f: r => '<span class="num ' + cls(r.r) + '">' + sg(r.r, 2) + "</span>"},
+    {k: "beta", t: "β", r: 1, f: r => '<span class="num">' + nf(r.beta, 2) + "</span>"},
+    {k: "excess", t: "β 調整超額%", r: 1, f: r => '<span class="num ' + cls(r.excess) + '">' + sg(r.excess, 2) + "</span>"},
+    {k: "z", t: "z", r: 1, f: r => '<b class="num ' + cls(r.z) + '">' + sg(r.z, 2) + "</b>"},
+    {k: "z5", t: "z5（5 日）", r: 1, f: r => '<span class="num ' + cls(r.z5) + '">' + sg(r.z5, 2) + "</span>"},
+    {k: "zs", t: "近 20 日 z", nos: 1, f: r => spark(r.zs)},
+    {k: "flag", t: "標記", f: r => FLAG[r.flag] || ""}
+  ];
+
+  function table(box, rows, opt) {
+    let key = "z", dir = opt.asc ? 1 : -1, filt = "all", q = "";
+    const head = document.createElement("div");
+    head.className = "rs-ctl";
+    if (opt.filters) {
+      head.innerHTML = ["all:全部", "hot:只看過熱", "cold:只看過冷"].map(s => {
+        const [v, t] = s.split(":");
+        return '<button type="button" data-f="' + v + '"' + (v === "all" ? ' class="on"' : "") + ">" + t + "</button>";
+      }).join("") + '<input type="search" placeholder="代號或名稱" aria-label="搜尋代號或名稱">';
+    }
+    const wrap = document.createElement("div");
+    wrap.className = "tbl";
+    const cnt = document.createElement("p");
+    cnt.className = "rs-cnt";
+    box.append(head, wrap, cnt);
+    function draw() {
+      let rs = rows.filter(r => (filt === "all" || r.flag === filt)
+        && (!q || (r.id + r.name).toLowerCase().includes(q)));
+      rs = rs.slice().sort((a, b) => {
+        const x = a[key], y = b[key];
+        if (typeof x === "string" || typeof y === "string") return dir * String(x).localeCompare(String(y), "zh-Hant");
+        return dir * ((isNum(x) ? x : -1e9) - (isNum(y) ? y : -1e9));
+      });
+      const shown = opt.limit && filt === "all" && !q ? rs.slice(0, opt.limit) : rs;
+      wrap.innerHTML = "<table><thead><tr>" + COLS.map(c => "<th" + (c.r ? ' class="r"' : "")
+        + (c.nos ? "" : ' data-k="' + c.k + '" tabindex="0" role="button"') + ">" + c.t
+        + (key === c.k ? (dir < 0 ? " ▼" : " ▲") : "") + "</th>").join("") + "</tr></thead><tbody>"
+        + shown.map(r => '<tr class="' + (r.flag ? "rs-row-" + r.flag : "") + '">' + COLS.map(c => "<td" + (c.r ? ' class="r"' : "") + ">" + c.f(r) + "</td>").join("") + "</tr>").join("")
+        + "</tbody></table>";
+      cnt.textContent = shown.length < rs.length ? "顯示 z 排序前 " + shown.length + " 檔（共 " + rs.length + " 檔；點欄名排序、用上面的按鈕或搜尋看全部）" : "共 " + rs.length + " 筆";
+      wrap.querySelectorAll("th[data-k]").forEach(th => {
+        const go = () => { const k = th.dataset.k; if (k === key) dir = -dir; else { key = k; dir = k === "name" ? 1 : -1; } draw(); };
+        th.onclick = go;
+        th.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+      });
+    }
+    head.querySelectorAll("button").forEach(b => b.onclick = () => {
+      filt = b.dataset.f;
+      head.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+      draw();
+    });
+    const inp = head.querySelector("input");
+    if (inp) inp.oninput = () => { q = inp.value.trim().toLowerCase(); draw(); };
+    draw();
+  }
+
+  function example(d, name) {
+    const r = (d.sectors.rows || []).find(x => x.name === name);
+    if (!r) return "";
+    const raw = isNum(r.r) && isNum(d.sectors.rm) ? r.r - d.sectors.rm : null;
+    const verdict = r.flag === "hot" ? "過熱（|z|≥2）" : (r.flag === "cold" ? "過冷（|z|≥2）" : "正常範圍（|z|<2）");
+    return '<div class="rs-ex"><div class="rs-ex-h">例：' + esc(d.sectors.date) + " " + esc(name.replace("類指數", "")) + " "
+      + sg(r.r, 2) + "% vs 加權 " + sg(d.sectors.rm, 2) + "%</div>"
+      + '<div class="rs-ex-g">'
+      + '<div><span>直接相減</span><b class="num">' + sg(raw, 2) + "</b><i>不合理的比法</i></div>"
+      + '<div><span>β</span><b class="num">' + nf(r.beta, 2) + "</b><i>加權漲 1%，平均跟漲 " + nf(r.beta, 2) + "%</i></div>"
+      + '<div><span>① β 調整超額</span><b class="num ' + cls(r.excess) + '">' + sg(r.excess, 2) + "%</b><i>扣掉 β×加權後真正多出來的</i></div>"
+      + '<div><span>② z</span><b class="num ' + cls(r.z) + '">' + sg(r.z, 2) + "</b><i>平常超額波動 " + nf(r.sd, 2) + "% 的幾倍 → " + verdict + "</i></div>"
+      + '<div><span>z5</span><b class="num ' + cls(r.z5) + '">' + sg(r.z5, 2) + "</b><i>" + (isNum(r.z5) && Math.abs(r.z5) < 1 ? "近 5 日累積不高＝一日行情" : "近 5 日累積") + "</i></div>"
+      + "</div></div>";
+  }
+
+  function watch(w) {
+    const sec = document.createElement("section");
+    sec.className = "rs-sec";
+    const now = w.now || {};
+    const st = now.taiex_at_high && isNum(now.gap) && now.gap <= w.gap_pct
+      ? '<span class="rs-chip rs-hot">今天符合</span>'
+      : '<span class="rs-chip rs-off">今天未符合</span>';
+    const fc = v => '<span class="num ' + cls(v) + '">' + (isNum(v) ? sg(v, 2) + "%" : "未到期") + "</span>";
+    sec.innerHTML = "<h2>警訊觀察：市場體感離 60 日高點 ≥" + Math.abs(w.gap_pct) + "% 而加權仍創新高</h2>"
+      + '<p class="rs-def">' + esc(w.definition) + "</p>"
+      + '<p class="rs-now">' + esc(w.date) + "：" + st + "　加權離 60 日高點 <b class=\"num\">" + sg(now.taiex_from_high, 1)
+      + "%</b>　體感線離 60 日高點 <b class=\"num\">" + sg(now.gap, 1) + "%</b></p>"
+      + '<div class="tbl"><table><thead><tr><th>日期</th><th class="r">加權</th><th class="r">體感線離高點</th><th class="r">之後 5 日</th><th class="r">之後 20 日</th><th class="r">之後 60 日</th></tr></thead><tbody>'
+      + (w.events || []).map(e => "<tr><td class=\"num\">" + esc(e.date) + '</td><td class="r num">' + nf(e.taiex, 0)
+        + '</td><td class="r num down">' + sg(e.gap, 1) + '%</td><td class="r">' + fc(e.f5) + '</td><td class="r">' + fc(e.f20) + '</td><td class="r">' + fc(e.f60) + "</td></tr>").join("")
+      + '<tr class="rs-base"><td>同期全部日子平均</td><td></td><td></td><td class="r">' + fc(w.base.f5) + '</td><td class="r">' + fc(w.base.f20) + '</td><td class="r">' + fc(w.base.f60) + "</td></tr>"
+      + "</tbody></table></div>"
+      + '<p class="rs-note">資料期間 ' + esc(w.first) + "～" + esc(w.date) + "（戰情站市場體感同一份日K庫）。只是觀察紀錄，不是訊號。</p>";
+    return sec;
+  }
+
+  function render(root, d) {
+    root.innerHTML = "";
+    const h = document.createElement("div");
+    h.innerHTML = '<p class="rs-def">' + esc(d.sectors.definition) + "</p>" + example(d, d.example || "建材營造類指數");
+    root.append(h);
+    const s1 = document.createElement("section");
+    s1.className = "rs-sec";
+    s1.innerHTML = "<h2>類股（證交所官方類股指數）・" + esc(d.sectors.date) + "</h2>";
+    root.append(s1);
+    table(s1, d.sectors.rows.map(r => Object.assign({}, r, {name: r.name.replace("類指數", ""), id: r.name.replace("類指數", "")})), {});
+    const st = d.stocks.rows;
+    const s2 = document.createElement("section");
+    s2.className = "rs-sec";
+    s2.innerHTML = "<h2>個股 z 前 20 名・" + esc(d.stocks.date) + '</h2><p class="rs-note">' + esc(d.stocks_scope || "") + "</p>";
+    root.append(s2);
+    table(s2, st.slice(0, 20), {});
+    const s3 = document.createElement("section");
+    s3.className = "rs-sec";
+    s3.innerHTML = "<h2>個股 z 後 20 名・" + esc(d.stocks.date) + "</h2>";
+    root.append(s3);
+    table(s3, st.slice(-20).reverse(), {asc: 1});
+    const s4 = document.createElement("details");
+    s4.className = "rs-sec";
+    s4.innerHTML = "<summary><b>全部 " + st.length + " 檔（可搜尋、只看過熱／過冷）</b></summary>";
+    root.append(s4);
+    let built = false;
+    s4.addEventListener("toggle", () => { if (s4.open && !built) { built = true; table(s4, st, {filters: 1}); } });
+    if (d.feel_watch) root.append(watch(d.feel_watch));
+    const f = document.createElement("p");
+    f.className = "rs-foot";
+    f.textContent = "量化篩選結果，非投資建議。資料：" + (d.src || "") + "。";
+    root.append(f);
+  }
+
+  window.RSTab = {render: render};
+})();
+</script>
+<script>
+document.getElementById("pvTheme").onclick=function(){var h=document.documentElement;h.dataset.theme=h.dataset.theme==="light"?"dark":"light"};
+fetch("rs_preview.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){RSTab.render(document.getElementById("app"),d)})
+.catch(function(e){document.getElementById("app").innerHTML='<p class="rs-note">資料載入失敗：'+String(e).replace(/[<>&]/g,"")+"</p>"});
+</script></body></html>
