@@ -70,11 +70,105 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
 .rs-home h3{font-size:15px;margin:6px 0}.rs-home ol{margin:0;padding-left:22px}.rs-home li{margin:4px 0;line-height:1.7}
 .rs-more{color:var(--acc);font-weight:700;text-decoration:none}
 .rs-foot{color:var(--ink-3);font-size:13px;margin:16px 0}
-</style></head><body><div class="wrap">
+.edm-pv{margin:22px 0}.edm-pv h2{font-size:18px;margin:0 0 6px}
+.edm-frame{width:100%;max-width:540px;overflow:hidden;border-radius:8px}.edm-frame>.pe-card{transform-origin:0 0}
+.pe-card{--k:1;width:1080px;height:1350px;box-sizing:border-box;overflow:hidden;background:#F6F2E8;color:#1B2A4A;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;display:flex;flex-direction:column;gap:16px;padding:0 0 18px}
+.pe-top{position:relative;background:linear-gradient(135deg,#1B2A4A 0%,#26406e 70%,#B8862B 140%);color:#fff;padding:30px 48px 26px 220px;min-height:150px}
+.pe-date{position:absolute;left:44px;top:30px;width:148px;background:#fff;color:#1B2A4A;border-radius:14px;text-align:center;overflow:hidden;border:3px solid #F3E3C0}
+.pe-date small{display:block;background:#C8361E;color:#fff;font-size:20px;font-weight:900;padding:3px 0}
+.pe-date b{display:block;font-size:44px;font-weight:900;line-height:1.15;margin-top:4px}
+.pe-date em{display:block;font-style:normal;font-size:22px;font-weight:900;padding-bottom:6px}
+.pe-date .pe-lag{display:block;font-style:normal;font-size:16px;font-weight:900;color:#fff;background:#C8361E;padding:3px 0;white-space:nowrap}.pe-top.lg{min-height:186px}
+.pe-tag{display:inline-block;background:#F3E3C0;color:#1B2A4A;font-weight:900;border-radius:8px;padding:3px 14px;font-size:22px}
+.pe-brand{position:absolute;right:48px;top:30px;text-align:right;font-weight:900;font-size:26px;color:#F3E3C0;line-height:1.1}.pe-brand small{display:block;font-size:15px;font-weight:700;opacity:.85}
+.pe-title{font-size:54px;font-weight:900;line-height:1.2;margin-top:10px}
+.pe-title span{color:#FFC35A}
+.pe-subt{font-size:23px;line-height:1.5;margin-top:8px;opacity:.95}
+.pe-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0 36px}
+.pe-kpi div{background:#fff;border-radius:14px;border:1px solid #E7DFCC;padding:12px 10px;text-align:center}
+.pe-kpi small{display:block;white-space:nowrap;font-size:20px;font-weight:700;color:#4A4636}
+.pe-kpi b{display:block;font-size:46px;font-weight:900;color:#1B2A4A;line-height:1.2;margin:2px 0;white-space:nowrap}.pe-kpi b u{text-decoration:none;font-size:.48em;margin-left:4px}
+.pe-kpi em{display:block;font-style:normal;font-size:18px;font-weight:700;color:#B8862B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pe-kpi .up b{color:#C8361E}.pe-kpi .dn b{color:#1E7B4F}.pe-kpi .gd b{color:#B8862B}
+.pe-box{background:#fff;border-radius:14px;padding:14px 20px;border:1px solid #E7DFCC;box-sizing:border-box}
+.pe-box h4{margin:0 0 8px;font-size:27px;font-weight:900;color:#1B2A4A;display:flex;align-items:baseline;gap:10px}
+.pe-box h4::before{content:"";display:inline-block;width:8px;height:.9em;background:#B8862B;border-radius:2px;align-self:center}
+.pe-box h4 small{font-size:17px;font-weight:700;color:#6B6452}
+.pe-box h4{white-space:nowrap}.pe-box h4 small{white-space:normal;min-width:0;line-height:1.3}   /* 11-12（雲端P）：小標題本身不折行，說明小字放不下才換行 */
+.pe-mx{margin:0 36px}
+.pe-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 36px;flex:1 0 auto}
+.pe-sec{border-top:1px dashed #E7DFCC;padding:7px 0 6px}
+.pe-sec:first-of-type{border-top:0}
+.pe-sec b{display:block;font-size:23px;font-weight:900;line-height:1.3}
+.pe-sec i{font-style:normal;font-size:15px;font-weight:700;color:#fff;background:#B8862B;border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:3px}
+.pe-sec small{display:block;font-size:17px;font-weight:700;color:#6B6452;line-height:1.45}
+.pe-sec span{display:block;font-size:18.5px;font-weight:700;line-height:1.45}
+.pe-hd{display:block;text-align:center;font-size:24px;font-weight:900;color:#fff;border-radius:10px;padding:5px 0;margin:-2px 0 6px}
+.pe-hd.lead{background:#C8361E}.pe-hd.imp{background:#E2802C}.pe-hd.lag{background:#1E7B4F}.pe-hd.f{background:#1B2A4A}.pe-hd.t{background:#7A4FA0}.pe-hd.b{background:#B8862B}
+.pe-card .up{color:#C8361E}.pe-card .dn{color:#1E7B4F}
+.pe-line{margin:0 36px;background:#fff;border-radius:12px;padding:10px 20px;font-size:20px;font-weight:700;line-height:1.5;border:1px solid #E7DFCC}
+.pe-line b{color:#B8862B;margin-right:10px}
+.pe-tb{width:100%;border-collapse:collapse;font-size:21px}
+.pe-tb th{font-size:17px;color:#6B6452;font-weight:700;text-align:left;padding:4px 6px;border-bottom:2px solid #E7DFCC;white-space:nowrap}
+.pe-tb td{padding:7px 6px;border-bottom:1px solid #F0EADB;font-weight:700;vertical-align:middle}
+.pe-tb td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pe-tb td.c{white-space:nowrap}.pe-tb td.c small{color:#6B6452;font-size:16px;margin-right:6px}
+.pe-tb td.fs{font-size:16px;color:#4A4636;line-height:1.35}
+.pe-tb td{white-space:normal;overflow-wrap:break-word}
+.pe-tb td.ml{white-space:pre-line}
+.pe-tb td.s{white-space:nowrap}
+.pe-mx svg{width:100%;height:auto}
+.pe-card.pe-z1{gap:11px;padding-bottom:12px}
+.pe-z1 .pe-top{padding-bottom:18px;min-height:132px}.pe-z1 .pe-title{font-size:48px;margin-top:6px}.pe-z1 .pe-subt{font-size:21px;margin-top:4px}
+.pe-z1 .pe-kpi div{padding:8px 8px}.pe-z1 .pe-kpi b{font-size:40px}
+.pe-z1 .pe-box{padding:10px 16px}.pe-z1 .pe-box h4{font-size:24px;margin-bottom:4px}
+.pe-z1 .pe-tb{font-size:19px}.pe-z1 .pe-tb td{padding:4px 6px}.pe-z1 .pe-tb th{font-size:16px;padding:2px 6px}
+.pe-z1 .pe-li{padding-top:6px;padding-bottom:6px}.pe-z1 .pe-gg{gap:10px!important}
+.pe-card.pe-z2{gap:8px;padding-bottom:8px}
+.pe-z2 .pe-top{padding-bottom:14px;min-height:118px}.pe-z2 .pe-title{font-size:42px}.pe-z2 .pe-subt{font-size:19px}
+.pe-z1 .pe-date,.pe-z2 .pe-date{top:22px}.pe-z1 .pe-date small,.pe-z2 .pe-date small{font-size:18px;padding:2px 0}.pe-z1 .pe-date b,.pe-z2 .pe-date b{font-size:36px;margin-top:2px}.pe-z1 .pe-date em,.pe-z2 .pe-date em{font-size:18px;padding-bottom:2px}.pe-z2 .pe-top{min-height:126px}.pe-z1 .pe-top.lg,.pe-z2 .pe-top.lg{min-height:152px}
+.pe-z2 .pe-kpi small{font-size:17px}.pe-z2 .pe-kpi b{font-size:34px}.pe-z2 .pe-kpi em{font-size:16px}
+.pe-z2 .pe-box{padding:8px 14px}.pe-z2 .pe-box h4{font-size:21px;margin-bottom:2px}.pe-z2 .pe-box h4 small{font-size:15px}
+.pe-z2 .pe-tb{font-size:17px}.pe-z2 .pe-tb td{padding:2px 5px}.pe-z2 .pe-tb th{font-size:14px;padding:1px 5px}.pe-z2 .pe-tb td.c small{font-size:14px}
+.pe-z2 .pe-li{padding-top:3px;padding-bottom:3px;font-size:18px}.pe-z2 .pe-gg{gap:8px!important}.pe-z2 .pe-note{font-size:15px}
+.pe-rk{display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;background:#1B2A4A;color:#fff;text-align:center;font-size:17px;font-weight:900}
+.pe-dots{letter-spacing:2px;color:#C8361E;font-size:18px}
+.pe-li{display:flex;align-items:baseline;gap:8px;padding:5px 0;border-bottom:1px solid #F0EADB;font-size:20px;font-weight:700}
+.pe-li:last-child{border-bottom:0}
+.pe-li i{flex:none;font-style:normal;width:26px;height:26px;line-height:26px;border-radius:50%;background:#EFE7D3;text-align:center;font-size:15px;font-weight:900;align-self:center}
+.pe-li em{font-style:normal;color:#6B6452;font-size:16px}
+.pe-li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pe-li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pe-li small{font-size:14px;color:#B8862B;margin-left:4px;white-space:nowrap}
+.pe-tg{font-style:normal;font-size:14px;font-weight:700;color:#8a5a00;background:#FFF2D6;border:1px solid #E9C97A;border-radius:5px;padding:0 5px;margin-left:5px;white-space:nowrap}
+.pe-foot{margin:auto 36px 0;display:flex;align-items:center;gap:16px}
+.pe-foot b{flex:none;background:#1B2A4A;color:#FFC35A;border-radius:10px;padding:8px 16px;font-size:23px;font-weight:900}
+.pe-foot span{font-size:15px;color:#6B6452;line-height:1.5}
+.pe-empty{font-size:21px;font-weight:700;color:#6B6452;line-height:1.6;padding:6px 0}
+.pe-ph{flex:1;margin:0 36px;border:4px dashed #CFC4AA;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#6B6452;text-align:center}
+.pe-ph b{font-size:46px;color:#1B2A4A}.pe-ph span{font-size:24px;font-weight:700;line-height:1.6}
+.pe-c2 .pe-tb td{padding:11px 6px}.pe-c3 .pe-li{padding:15px 0;font-size:22px}
+.pe-rrg text{font-family:"Noto Sans TC",sans-serif}
+.pe-q4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 36px;flex:1 0 auto}
+.pe-hd.q0{background:#C8361E}.pe-hd.q1{background:#E2802C}.pe-hd.q2{background:#4F8A6A}.pe-hd.q3{background:#1E7B4F}
+.pe-hd.tu{background:#C8361E}.pe-hd.td{background:#1E7B4F}
+.pe-tr{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:3px 10px;border-top:1px dashed #E7DFCC;padding:9px 0 8px;align-items:center}
+.pe-tr:first-of-type{border-top:0}
+.pe-tr b{font-size:23px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden}
+.pe-tr i{font-style:normal;font-size:15px;font-weight:700;color:#fff;border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:3px}
+.pe-tr i.up{background:#C8361E;color:#fff}.pe-tr i.dn{background:#1E7B4F;color:#fff}.pe-card i.pe-fut{background:#1F3A68;color:#fff;font-style:normal}   /* 12-03（雲端新36 E84-2）：個股期版名稱旁「個股期／小型」 */   /* 12-03（雲端新36）：要寫 color，不然被 .pe-card .up／.dn 的字色蓋掉＝字色等於底色、膠囊只剩色條 */
+.pe-tr small{display:block;font-size:16.5px;font-weight:700;color:#4A4636;line-height:1.45;white-space:nowrap}
+.pe-tr span{display:block;font-size:17px;font-weight:700;line-height:1.4;color:#4A4636;white-space:nowrap;overflow:hidden}
+.pe-tr svg{grid-row:1 / span 3;grid-column:2}
+.pe-q4 .pe-sec{padding:5px 0 4px}.pe-q4 .pe-sec b{font-size:22px}.pe-q4 .pe-sec small{font-size:16px}.pe-q4 .pe-sec span{font-size:18px}
+.pe-note{margin:0 36px;font-size:17px;font-weight:700;color:#6B6452;line-height:1.5;white-space:pre-line}</style></head><body><div class="wrap">
 <div class="pvh"><h1>相對強弱：β 調整超額＋z 分數（預覽）</h1>
 <p>E178-v3｜最上面是「首頁卡預覽」；點任一列（或「近 20 日 z」小線圖）展開歷史疊圖，再點收合。Evans：「跑贏大盤這件事情不能用個股2.5%就贏大盤1%來比…價差遠超歷史標準差就是過熱或過冷」。計算＝research/rel_strength/rs_norm.py、畫面＝rs_tab.js（日後正式版同一段）；資料日 2026-12-18。</p>
 <p><button type="button" id="pvTheme">切換深／淺色</button></p></div>
-<main id="app"><p class="rs-note">載入中…</p></main></div>
+<main id="app"><p class="rs-note">載入中…</p></main>
+<section class="edm-pv"><h2><span class="rs-badge">EDM 卡預覽</span> 相對強弱：今日過熱／過冷</h2>
+<p class="rs-note">選股 EDM 卡草稿（1080×1350，畫卡＝template.html 的 peCardG 原樣擷取）；上正式時加進「量化 EDM」的「選股」類。數字另用日K庫收盤、加權日線重算核對，沒過不出。</p>
+<div class="edm-frame" id="edmFrame"></div></section></div>
 <script>/* research/rel_strength/rs_tab.js ── E178 相對強弱（β 調整＋z 分數）畫面。預覽與日後正式版共用這一段。
    用法：RSTab.render(容器元素, 資料)；資料＝rs_preview.json（sectors／stocks 兩份 rs_norm.compute() 輸出）。
    只描述過去，不是投資建議；不放買賣字眼。 */
@@ -432,8 +526,122 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
   window.RSTab = {render: render};
 })();
 </script>
+<script>const esc = s => String(s ?? "").replace(/[&<>"]/g, m => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[m]));
+const PE_WD = "日一二三四五六";
+const peNmEn = t => {
+  const zh = t.match(/[（(]([\u4e00-\u9fff]{2,}?)(?:公司)?[)）]/);
+  if (zh && /^[\x20-\x7e]/.test(t)) return zh[1];
+  if (!/^[\x20-\x7e]+$/.test(t)) return null;
+  let u = t.replace(/\.[a-z]+ us\b.*$/i, "").replace(/[\s,.-]+$/, "");
+  for (let k = 0; k < 4; k++) u = u.replace(/[\s,.-]+(class [a-z]|cl [a-z]|-?\s*[a-z]|inc|corp|corporation|co|ltd|plc|holdings?|technologies|technology|group|company|sa|nv|ag|se|adr)\.?$/i, "").replace(/[\s,.-]+$/, "");
+  const al = {"advanced micro devices": "AMD", "texas instruments": "Texas Instr", "space exploration techn": "SpaceX", "space exploration technologies": "SpaceX", "taiwan semiconductor manufacturing": "TSMC"}[u.toLowerCase()];
+  if (al) return al;
+  const w = u.split(/\s+/); let o = w[0];
+  for (let i = 1; i < w.length && (o + " " + w[i]).length <= 14; i++) o += " " + w[i];
+  if (o === o.toUpperCase()) o = o.toLowerCase().replace(/\b[a-z]/g, x => x.toUpperCase());
+  return o.length > 14 ? o.slice(0, 14) : o;
+};
+const peNm = (t, n) => { t = String(t || ""); const e = t.length > (n || 5) ? peNmEn(t) : null; if (e) return e; return t.length > (n || 5) ? t.slice(0, n || 5) : t; };   // 長名稱截短（html2canvas 畫不好省略號）；放得下的名稱（GIS-KY）原樣
+const PE_PLAIN = /(?:^|[?&])edm=plain(?:&|$)/.test(location.search);
+function peTop(date, tag, title, subt, lag) {
+  const d = new Date(date + "T12:00:00Z");
+  return `<div class="pe-top${lag >= 2 ? " lg" : ""}"><div class="pe-date"><small>${d.getUTCFullYear() - 1911} 年</small><b>${d.getUTCMonth() + 1}/${d.getUTCDate()}</b><em>（${PE_WD[d.getUTCDay()]}）</em>${lag >= 2 ? `<i class="pe-lag">揭露落後 ${+lag} 日</i>` : ""}</div>` +
+    (PE_PLAIN ? "" : `<div class="pe-brand">GEA 戰情<small>量化 EDM</small></div>`) + `<div class="pe-tag">${esc(tag)}</div>` +
+    `<div class="pe-title">${title}</div><div class="pe-subt">${esc(subt)}</div></div>`;
+}
+const peKpi = a => `<div class="pe-kpi">${a.map(k => `<div class="${k.c || ""}"><small>${esc(k.lab)}</small><b>${esc(k.num)}<u>${esc(k.u || "")}</u></b><em>${esc(k.sub || "")}</em></div>`).join("")}</div>`;
+const peFoot = (P, src) => `<div class="pe-foot"><b>${esc(P.foot)}</b><span>${esc(src)}　${esc(P.footx || "不含目標價、評等；數字由程式從平台資料計算並重算核對。")}</span></div>`;   // footx：卡片自訂（例：落點分析整理他人目標價）
+function peCell(x) {
+  if (x == null) return "";
+  if (typeof x === "object" && x.code) return `<small>${esc(x.code)}</small>${esc(peNm(x.name, 6))}${(x.tags || []).map(t => `<i class="pe-tg">${esc(t)}</i>`).join("")}`;
+  if (typeof x === "object") return `<span class="${x.c || ""}">${esc(x.v)}</span>`;
+  return esc(String(x));
+}
+function peBox(b, nr) {
+  // 🟢 11-12（雲端P）：標題寫「前 N」但實際列數比 N 少（資料不足或 peFitG 少列）→ 標題改成實際列數，不寫空頭的「前 10」
+  //   並排表（一列放兩檔，例：前十大持股「個股、張數、權重%、個股、張數、權重%」）每列算 2 檔
+  const nPer = b.cols ? Math.max(1, b.cols.filter(x => x === b.cols[0]).length) : 1;
+  const nShow = b.rows && b.rows.length ? Math.min(b.rows.length, nr || b.rows.length) * nPer : 0;
+  const hT = nShow ? String(b.h).replace(/前\s*(\d+)(?!\d)/, (m, n) => +n > nShow ? "前 " + nShow : m) : b.h;
+  let h = `<div class="pe-box" style="min-width:0${b.span ? ";grid-column:1 / -1" : ""}"><h4>${esc(hT)}${b.small ? `<small>${esc(b.small)}</small>` : ""}</h4>`;
+  if (b.bars) {
+    const mx = Math.max(...b.bars.map(x => Math.abs(x.v)), 1e-9);
+    h += b.bars.map(x => `<div class="pe-li"><span>${esc(x.t)}</span><span style="flex:0 0 150px;display:block;height:18px;align-self:center;background:#F0EADB;border-radius:4px;overflow:hidden">` +
+      `<span style="display:block;height:18px;width:${(Math.abs(x.v) / mx * 100).toFixed(1)}%;background:${x.v >= 0 ? "#C8361E" : "#1E7B4F"}"></span></span>` +
+      `<b class="${x.c || ""}" style="flex:0 0 96px;text-align:right">${esc(x.lab)}</b><small style="flex:0 0 70px;text-align:right">${esc(x.sub || "")}</small></div>`).join("");
+  } else if (b.rows && b.rows.length) {
+    const rows = b.rows.slice(0, nr || b.rows.length), al = b.al || [];
+    h += `<table class="pe-tb"><thead><tr>${b.cols.map((c, i) => `<th${al[i] === "n" ? ' style="text-align:right"' : ""}>${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
+      rows.map(r => `<tr>${r.map((x, i) => (i === 0 || b.cols[i] === "名次") && typeof x === "number" ? `<td><span class="pe-rk">${x}</span></td>` :   // 🔴 11-22（雲端新20，Evans「右下的六七八九怎麼圖案不一樣」）：並排表右半邊的「名次」欄也畫圓形
+        typeof x === "object" && x && x.code ? `<td class="c" style="text-align:left">${peCell(x)}</td>` :
+        `<td class="${peTdCls(al[i], x)}">${peCell(x)}</td>`).join("")}</tr>`).join("") + `</tbody></table>`;   // 11-08：6 字以內的短字（媒體、日期、狀態）不換行
+  } else h += `<div class="pe-empty">${esc(b.empty || "今天沒有符合的個股。")}</div>`;
+  return h + `</div>`;
+}
+function peTdCls(a, x) {
+  const t = String(x == null ? "" : typeof x === "object" ? x.v : x).trim();
+  const sh = t.length <= 6 || /^[\d\/:.\-～~ ]+$/.test(t);
+  return a ? a + (sh && a !== "ml" ? " s" : "") : (sh ? "s" : "");
+}
+function peCardG(G) {
+  const c = document.createElement("div"); c.className = "pe-card"; c.dataset.date = G.date; c.dataset.key = G.key || "";
+  const P0 = {foot: G.foot, footx: G.footx};
+  c.innerHTML = peTop(G.date, "量化 EDM｜" + G.tag, `${esc(G.title)}<span>${esc(G.hl)}</span>`, G.subt, G.lag) +
+    (G.kpi || []).map(peKpi).join("") +
+    (G.charts ? `<div class="pe-box pe-mx" style="padding:10px 16px">${G.charts.map(ch => ch.lines ? peMultiSvg(ch) : peLineSvg(ch)).join("")}</div>` :   // 11-16 深夜：上下兩張圖（極端情緒卡）
+      G.chart ? `<div class="pe-box pe-mx" style="padding:10px 16px">${G.chart.lines ? peMultiSvg(G.chart) : peLineSvg(G.chart)}</div>` : "") +
+    `<div class="pe-gg" style="display:grid;grid-template-columns:repeat(${G.grid || 1},minmax(0,1fr));gap:14px;margin:0 36px;align-content:start">${(G.boxes || []).map(b => peBox(b)).join("")}</div>` +
+    (G.note ? `<div class="pe-note">${esc(G.note)}</div>` : "") +
+    peFoot(P0, G.src);
+  [...c.children].forEach(x => { x.style.flexShrink = "0"; });    // 內容太高時不讓標題列被壓扁（peFitG 才量得到真正高度）
+  c._G = G;
+  return c;
+}
+function peShrink(c) {
+  // 🟢 11-12（雲端P，Evans「自己去檢查每一張」）：標題折成 2～3 行會把整張卡往下推（ETF 各檔卡超高、孤字「弱」「件」掉到第二行）→
+  //   標題超過一行就逐步縮字，最小到 70%；還是放不下才留 2 行（tools/edm_fit_check.mjs 量到 3 行以上就擋）
+  const ti = c.querySelector(".pe-title");
+  if (ti && ti.clientHeight) {
+    const t0 = parseFloat(getComputedStyle(ti).fontSize); let f = t0;
+    const lines = () => ti.clientHeight / (parseFloat(getComputedStyle(ti).lineHeight) || f * 1.2);
+    while (lines() > 1.5 && f > t0 * 0.7) { f -= 1; ti.style.fontSize = f + "px"; }
+  }
+  for (const e of c.querySelectorAll("*")) {
+    if (e.closest("svg,table") || !e.clientWidth || e.scrollWidth <= e.clientWidth + 1) continue;
+    const cs = getComputedStyle(e);
+    // KPI 底下的小字有省略號：先縮字（最小 72%），還放不下才讓省略號截（11-12：「歷史第 16 百…」「Alphabet、Amazon、M…」）
+    const kem = cs.textOverflow === "ellipsis" && e.matches(".pe-kpi em");
+    if ((cs.textOverflow === "ellipsis" && !kem) || cs.whiteSpace === "normal" || e.children.length > 3) continue;
+    const f0 = parseFloat(cs.fontSize); let f = f0;
+    while (e.scrollWidth > e.clientWidth + 1 && f > f0 * (kem ? 0.72 : 0.65)) { f -= kem ? 0.5 : 1; e.style.fontSize = f + "px"; }
+  }
+  // 表格比所在格子寬（代號、數字欄都不換行）→ 整張表逐步縮字，最小到 75%
+  for (const t of c.querySelectorAll("table.pe-tb")) {
+    const box = t.parentElement; if (!box || !box.clientWidth) continue;
+    const f0 = parseFloat(getComputedStyle(t).fontSize); let f = f0;
+    // 🟢 12-02（雲端舊44，E75）：也量表格本身（t.scrollWidth）——右對齊數字欄（td.n 不換行）溢出時是往左蓋，外框 box.scrollWidth 量不到，
+    //   edm_fit_check 卻量得到（table.pe-tb scrollWidth＞clientWidth），兩邊口徑對齊
+    //   另外表格本身比外框「內容寬」（扣左右內距）寬，就是吃進右內距、貼著框線，也要縮
+    const bcs = getComputedStyle(box), inner = box.clientWidth - parseFloat(bcs.paddingLeft) - parseFloat(bcs.paddingRight);
+    const over = () => box.scrollWidth > box.clientWidth + 1 || t.scrollWidth > t.clientWidth + 1 || t.offsetWidth > inner + 1;
+    while (over() && f > f0 * 0.75) { f -= 0.5; t.style.fontSize = f + "px"; t.querySelectorAll("td.c small,th").forEach(x => x.style.fontSize = Math.round(f * 0.8) + "px"); }
+    // 11-12（雲端P）：縮到 75% 還比格子寬（海外持股英文名較長）→ 名稱欄改可換行（代號、數字欄照舊不換行），不切字
+    if (over()) t.querySelectorAll("td.c").forEach(x => { x.style.whiteSpace = "normal"; x.style.lineHeight = "1.2"; });
+  }
+  // 🟢 12-03（雲端新35，E85 追加）：左側日期框是絕對定位、不撐高標題列；標題縮字後標題列變矮，「揭露落後 N 日」日期框底會超出標題列
+  //   （00988A 12-02：標題列 195、日期框底 201，CSS 最小高度 186 依字型不同不一定夠）→ 依日期框實際底部撐高標題列（底下留 8px），量的是畫出來的高度
+  const top = c.querySelector(".pe-top"), dt = top && top.querySelector(".pe-date");
+  if (dt && top.clientHeight) {
+    top.style.minHeight = "";
+    const need = dt.offsetTop + dt.offsetHeight + 8;
+    if (need > top.clientHeight) top.style.minHeight = need + "px";
+  }
+}</script>
 <script>
+function edmPv(G){var f=document.getElementById("edmFrame");f.innerHTML="";
+ if(!G||!G.verify||!G.verify.ok){f.innerHTML='<p class="rs-note">核對沒過，這張不出：'+esc(((G&&G.verify&&G.verify.bad)||[]).join("；"))+"</p>";return}
+ var c=peCardG(G);f.appendChild(c);peShrink(c);var fit=function(){var k=f.clientWidth/1080;c.style.transform="scale("+k+")";f.style.height=Math.ceil(1350*k)+"px"};fit();addEventListener("resize",fit)}
 document.getElementById("pvTheme").onclick=function(){var h=document.documentElement;h.dataset.theme=h.dataset.theme==="light"?"dark":"light"};
-fetch("rs_preview.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){RSTab.render(document.getElementById("app"),d)})
+fetch("rs_preview.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){RSTab.render(document.getElementById("app"),d);edmPv(d.edm)})
 .catch(function(e){document.getElementById("app").innerHTML='<p class="rs-note">資料載入失敗：'+String(e).replace(/[<>&]/g,"")+"</p>"});
 </script></body></html>
