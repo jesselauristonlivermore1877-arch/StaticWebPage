@@ -41,10 +41,30 @@ td{padding:6px 10px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap
 .rs-now{margin:8px 0}.rs-base td{color:var(--ink-2);font-weight:700}
 details.rs-sec summary{cursor:pointer;min-height:32px}
 details.rs-sec[open] summary{margin-bottom:10px}
+tr.rs-click{cursor:pointer}tr.rs-click:hover td,tr.rs-open td{background:var(--raise)}
+tr.rs-click:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
+.rs-card{position:sticky;left:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:default}
+.rs-card-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.rs-per{display:flex;gap:6px}.rs-per button{background:var(--chip);color:var(--ink-1);border:1px solid var(--line);border-radius:8px;padding:4px 12px;font:inherit;font-size:13.5px;min-height:34px;cursor:pointer}
+.rs-per button.on{background:var(--ink-1);color:var(--bg)}
+.rs-leg{font-size:13px;color:var(--ink-2);margin:6px 0 2px;white-space:normal}
+.rs-leg span{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.k-t{background:var(--acc)}.k-m{background:var(--ink-2)}.k-e{background:#A78BFA}
+.rs-tip{font-size:13px;min-height:21px;white-space:normal;color:var(--ink-1)}
+.rs-ch{display:block;max-width:100%;height:auto;touch-action:pan-y}
+.rs-ch .rs-grid{stroke:var(--line);stroke-width:1}.rs-ch .rs-base100{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3}
+.rs-ch .rs-ax{fill:var(--ink-3);font-size:11px;font-family:var(--mono)}
+.rs-ch .rs-lt{fill:none;stroke:var(--acc);stroke-width:2}.rs-ch .rs-lm{fill:none;stroke:var(--ink-2);stroke-width:1.6}
+.rs-ch .rs-le{fill:none;stroke:#A78BFA;stroke-width:1.6;stroke-dasharray:5 3}
+.rs-ch .rs-lz{fill:none;stroke:var(--ink-1);stroke-width:1.4}
+.rs-ch .rs-zhot{fill:var(--hot);opacity:.14}.rs-ch .rs-zcold{fill:var(--cold);opacity:.16}
+.rs-ch .rs-dot{fill:var(--ink-1)}.rs-ch .rs-dhot{fill:var(--hot)}.rs-ch .rs-dcold{fill:var(--cold)}
+.rs-ch .rs-cur{stroke:var(--ink-2);stroke-width:1}.rs-ch .rs-hit{fill:transparent;cursor:crosshair}
 .rs-foot{color:var(--ink-3);font-size:13px;margin:16px 0}
 </style></head><body><div class="wrap">
 <div class="pvh"><h1>相對強弱：β 調整超額＋z 分數（預覽）</h1>
-<p>E178｜Evans：「跑贏大盤這件事情不能用個股2.5%就贏大盤1%來比…價差遠超歷史標準差就是過熱或過冷」。計算＝research/rel_strength/rs_norm.py、畫面＝rs_tab.js（日後正式版同一段）；資料日 2026-12-18。</p>
+<p>E178-v2｜點任一列（或「近 20 日 z」小線圖）展開歷史疊圖，再點收合。Evans：「跑贏大盤這件事情不能用個股2.5%就贏大盤1%來比…價差遠超歷史標準差就是過熱或過冷」。計算＝research/rel_strength/rs_norm.py、畫面＝rs_tab.js（日後正式版同一段）；資料日 2026-12-18。</p>
 <p><button type="button" id="pvTheme">切換深／淺色</button></p></div>
 <main id="app"><p class="rs-note">載入中…</p></main></div>
 <script>/* research/rel_strength/rs_tab.js ── E178 相對強弱（β 調整＋z 分數）畫面。預覽與日後正式版共用這一段。
@@ -81,7 +101,7 @@ details.rs-sec[open] summary{margin-bottom:10px}
     {k: "excess", t: "β 調整超額%", r: 1, f: r => '<span class="num ' + cls(r.excess) + '">' + sg(r.excess, 2) + "</span>"},
     {k: "z", t: "z", r: 1, f: r => '<b class="num ' + cls(r.z) + '">' + sg(r.z, 2) + "</b>"},
     {k: "z5", t: "z5（5 日）", r: 1, f: r => '<span class="num ' + cls(r.z5) + '">' + sg(r.z5, 2) + "</span>"},
-    {k: "zs", t: "近 20 日 z", nos: 1, f: r => spark(r.zs)},
+    {k: "zs", t: "近 20 日 z（點列看歷史）", nos: 1, f: r => spark(r.zs)},
     {k: "flag", t: "標記", f: r => FLAG[r.flag] || ""}
   ];
 
@@ -112,9 +132,15 @@ details.rs-sec[open] summary{margin-bottom:10px}
       wrap.innerHTML = "<table><thead><tr>" + COLS.map(c => "<th" + (c.r ? ' class="r"' : "")
         + (c.nos ? "" : ' data-k="' + c.k + '" tabindex="0" role="button"') + ">" + c.t
         + (key === c.k ? (dir < 0 ? " ▼" : " ▲") : "") + "</th>").join("") + "</tr></thead><tbody>"
-        + shown.map(r => '<tr class="' + (r.flag ? "rs-row-" + r.flag : "") + '">' + COLS.map(c => "<td" + (c.r ? ' class="r"' : "") + ">" + c.f(r) + "</td>").join("") + "</tr>").join("")
+        + shown.map((r, i) => '<tr class="' + (r.flag ? "rs-row-" + r.flag : "") + (opt.hist && r.h ? " rs-click" : "") + '"'
+          + (opt.hist && r.h ? ' data-i="' + i + '" tabindex="0" aria-expanded="false" title="點一下看歷史走勢與大盤疊圖"' : "") + ">" + COLS.map(c => "<td" + (c.r ? ' class="r"' : "") + ">" + c.f(r) + "</td>").join("") + "</tr>").join("")
         + "</tbody></table>";
       cnt.textContent = shown.length < rs.length ? "顯示 z 排序前 " + shown.length + " 檔（共 " + rs.length + " 檔；點欄名排序、用上面的按鈕或搜尋看全部）" : "共 " + rs.length + " 筆";
+      if (opt.hist) wrap.querySelectorAll("tr.rs-click").forEach(tr => {
+        const go = () => toggleCard(tr, shown[+tr.dataset.i], opt.hist, wrap);
+        tr.onclick = go;
+        tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+      });
       wrap.querySelectorAll("th[data-k]").forEach(th => {
         const go = () => { const k = th.dataset.k; if (k === key) dir = -dir; else { key = k; dir = k === "name" ? 1 : -1; } draw(); };
         th.onclick = go;
@@ -155,7 +181,7 @@ details.rs-sec[open] summary{margin-bottom:10px}
       ? '<span class="rs-chip rs-hot">今天符合</span>'
       : '<span class="rs-chip rs-off">今天未符合</span>';
     const fc = v => '<span class="num ' + cls(v) + '">' + (isNum(v) ? sg(v, 2) + "%" : "未到期") + "</span>";
-    sec.innerHTML = "<h2>警訊觀察：市場體感離 60 日高點 ≥" + Math.abs(w.gap_pct) + "% 而加權仍創新高</h2>"
+    sec.innerHTML = "<h2>警示觀察：市場體感離 60 日高點 ≥" + Math.abs(w.gap_pct) + "% 而加權仍創新高</h2>"
       + '<p class="rs-def">' + esc(w.definition) + "</p>"
       + '<p class="rs-now">' + esc(w.date) + "：" + st + "　加權離 60 日高點 <b class=\"num\">" + sg(now.taiex_from_high, 1)
       + "%</b>　體感線離 60 日高點 <b class=\"num\">" + sg(now.gap, 1) + "%</b></p>"
@@ -164,9 +190,131 @@ details.rs-sec[open] summary{margin-bottom:10px}
         + '</td><td class="r num down">' + sg(e.gap, 1) + '%</td><td class="r">' + fc(e.f5) + '</td><td class="r">' + fc(e.f20) + '</td><td class="r">' + fc(e.f60) + "</td></tr>").join("")
       + '<tr class="rs-base"><td>同期全部日子平均</td><td></td><td></td><td class="r">' + fc(w.base.f5) + '</td><td class="r">' + fc(w.base.f20) + '</td><td class="r">' + fc(w.base.f60) + "</td></tr>"
       + "</tbody></table></div>"
-      + '<p class="rs-note">資料期間 ' + esc(w.first) + "～" + esc(w.date) + "（戰情站市場體感同一份日K庫）。只是觀察紀錄，不是訊號。</p>";
+      + '<p class="rs-note">資料期間 ' + esc(w.first) + "～" + esc(w.date) + "（戰情站市場體感同一份日K庫）。只是觀察紀錄，供參考。</p>";
     return sec;
   }
+
+  /* ───── 點開圖卡：標的 vs 加權疊圖（同起點＝100）＋β 調整後超額累積；下半 z 線＋±2 色帶。歷史點開才載。 ───── */
+  const CACHE = {};
+  const getJSON = u => CACHE[u] || (CACHE[u] = fetch(u, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));
+  const PERIODS = [["60", "60 日"], ["120", "120 日"], ["all", "全部"]];
+
+  function toggleCard(tr, row, H, wrap) {
+    const nx = tr.nextElementSibling;
+    if (nx && nx.classList.contains("rs-card-tr")) {
+      nx.remove();
+      tr.setAttribute("aria-expanded", "false");
+      tr.classList.remove("rs-open");
+      return;
+    }
+    tr.setAttribute("aria-expanded", "true");
+    tr.classList.add("rs-open");
+    const ctr = document.createElement("tr");
+    ctr.className = "rs-card-tr";
+    const td = document.createElement("td");
+    td.colSpan = tr.children.length;
+    const card = document.createElement("div");
+    card.className = "rs-card";
+    card.style.width = Math.max(260, wrap.clientWidth - 2) + "px";
+    card.innerHTML = '<p class="rs-note">載入歷史中…</p>';
+    td.append(card);
+    ctr.append(td);
+    tr.after(ctr);
+    Promise.all([getJSON(H.base), getJSON(H.dir + row.h + ".json")]).then(([b, it]) => {
+      const st = {p: "120"};
+      const redraw = () => drawCard(card, row, b, it, st);
+      card._redraw = redraw;
+      redraw();
+    }).catch(e => { card.innerHTML = '<p class="rs-note">歷史載入失敗：' + esc(String(e)) + "</p>"; });
+  }
+
+  function series(b, it, p) {
+    const n = b.dates.length;
+    let s0 = 0;
+    while (s0 < n && it.r[s0] == null) s0++;
+    if (p !== "all") s0 = Math.max(s0, n - (+p) - 1);
+    const D = [], T = [], M = [], E = [], Z = [], R = [], RM = [], EE = [];
+    let t = 100, m = 100, e = 100;
+    for (let i = s0; i < n; i++) {
+      if (i > s0) {
+        t *= 1 + (it.r[i] || 0) / 1e4;
+        m *= 1 + (b.rm[i] || 0) / 1e4;
+        e *= 1 + (it.e[i] || 0) / 1e4;
+      }
+      D.push(b.dates[i]); T.push(t); M.push(m); E.push(e);
+      Z.push(it.z[i] == null ? null : it.z[i] / 100);
+      R.push(it.r[i] == null ? null : it.r[i] / 100); RM.push(b.rm[i] == null ? null : b.rm[i] / 100); EE.push(it.e[i] == null ? null : it.e[i] / 100);
+    }
+    return {D, T, M, E, Z, R, RM, EE};
+  }
+
+  function path(xs, ys, x, y) {
+    let p = "";
+    ys.forEach((v, i) => { if (v != null && isFinite(v)) p += (p && ys[i - 1] != null ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); });
+    return p;
+  }
+
+  function drawCard(card, row, b, it, st) {
+    const S = series(b, it, st.p);
+    const n = S.D.length;
+    const W = Math.max(260, card.clientWidth - 24), H1 = 190, H2 = 110, L = 40, Rm = 8, T0 = 10;
+    const x = i => L + (n > 1 ? i * (W - L - Rm) / (n - 1) : 0);
+    const all = S.T.concat(S.M, S.E);
+    let lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+    const y1 = v => T0 + (hi - v) / (hi - lo) * (H1 - T0 - 16);
+    const zl = Math.max(3, Math.min(8, Math.ceil(Math.max.apply(null, S.Z.filter(v => v != null).map(Math.abs).concat([0])) + 0.5)));
+    const y2 = v => 8 + (zl - Math.max(-zl, Math.min(zl, v))) / (2 * zl) * (H2 - 24);
+    const ticks1 = [lo + pad, (lo + hi) / 2, hi - pad];
+    const lastZ = S.Z[n - 1];
+    let svg = '<svg class="rs-ch" viewBox="0 0 ' + W + " " + (H1 + H2) + '" width="' + W + '" height="' + (H1 + H2) + '" role="img" aria-label="' + esc(row.name) + ' 與加權疊圖及 z 分數">';
+    ticks1.forEach(v => { svg += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y1(v).toFixed(1) + '" y2="' + y1(v).toFixed(1) + '" class="rs-grid"/><text x="' + (L - 4) + '" y="' + (y1(v) + 4).toFixed(1) + '" class="rs-ax" text-anchor="end">' + v.toFixed(0) + "</text>"; });
+    svg += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y1(100).toFixed(1) + '" y2="' + y1(100).toFixed(1) + '" class="rs-base100"/>';
+    svg += '<path d="' + path(0, S.M, x, y1) + '" class="rs-lm"/><path d="' + path(0, S.E, x, y1) + '" class="rs-le"/><path d="' + path(0, S.T, x, y1) + '" class="rs-lt"/>';
+    const o = H1;
+    svg += '<g transform="translate(0,' + o + ')">'
+      + '<rect x="' + L + '" y="' + y2(zl).toFixed(1) + '" width="' + (W - L - Rm) + '" height="' + (y2(2) - y2(zl)).toFixed(1) + '" class="rs-zhot"/>'
+      + '<rect x="' + L + '" y="' + y2(-2).toFixed(1) + '" width="' + (W - L - Rm) + '" height="' + (y2(-zl) - y2(-2)).toFixed(1) + '" class="rs-zcold"/>'
+      + [2, 0, -2].map(v => '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y2(v).toFixed(1) + '" y2="' + y2(v).toFixed(1) + '" class="' + (v ? "rs-grid" : "rs-base100") + '"/><text x="' + (L - 4) + '" y="' + (y2(v) + 4).toFixed(1) + '" class="rs-ax" text-anchor="end">' + (v > 0 ? "+" : "") + v + "</text>").join("")
+      + '<path d="' + path(0, S.Z, x, y2) + '" class="rs-lz"/>'
+      + (lastZ != null ? '<circle cx="' + x(n - 1).toFixed(1) + '" cy="' + y2(lastZ).toFixed(1) + '" r="4" class="' + (lastZ >= 2 ? "rs-dhot" : (lastZ <= -2 ? "rs-dcold" : "rs-dot")) + '"/>' : "")
+      + '<text x="' + L + '" y="' + (H2 - 4) + '" class="rs-ax">' + esc(S.D[0]) + '</text><text x="' + (W - Rm) + '" y="' + (H2 - 4) + '" class="rs-ax" text-anchor="end">' + esc(S.D[n - 1]) + "</text>"
+      + "</g>"
+      + '<line class="rs-cur" x1="0" x2="0" y1="' + T0 + '" y2="' + (H1 + H2 - 16) + '" style="display:none"/>'
+      + '<rect class="rs-hit" x="' + L + '" y="0" width="' + (W - L - Rm) + '" height="' + (H1 + H2) + '"/>'
+      + "</svg>";
+    const tot = v => sg(v - 100, 1) + "%";
+    card.innerHTML = '<div class="rs-card-h"><b>' + esc(row.name) + '</b><span class="rs-per">'
+      + PERIODS.map(([k, t]) => '<button type="button" data-p="' + k + '"' + (st.p === k ? ' class="on"' : "") + ">" + t + "</button>").join("") + "</span></div>"
+      + '<div class="rs-leg"><span class="k-t"></span>' + esc(row.name) + " " + tot(S.T[n - 1]) + '　<span class="k-m"></span>加權 ' + tot(S.M[n - 1])
+      + '　<span class="k-e"></span>β 調整後超額累積 ' + tot(S.E[n - 1]) + '</div>'
+      + '<div class="rs-tip" aria-live="polite">滑過或點圖看某一天（' + esc(S.D[n - 1]) + "：z " + sg(lastZ, 2) + "）</div>"
+      + svg + '<p class="rs-note">上：同一起點＝100；下：z 分數，紅帶＝過熱（≥+2）、藍帶＝過冷（≤−2），圓點＝最新一天。</p>';
+    card.querySelectorAll(".rs-per button").forEach(bt => bt.onclick = ev => { ev.stopPropagation(); st.p = bt.dataset.p; drawCard(card, row, b, it, st); });
+    const sv = card.querySelector("svg"), cur = sv.querySelector(".rs-cur"), tip = card.querySelector(".rs-tip");
+    const show = ev => {
+      const bb = sv.getBoundingClientRect();
+      const px = (ev.clientX - bb.left) * W / bb.width;
+      const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - Rm) / Math.max(1, n - 1)))));
+      cur.setAttribute("x1", x(i)); cur.setAttribute("x2", x(i)); cur.style.display = "";
+      tip.innerHTML = "<b>" + esc(S.D[i]) + "</b>　" + esc(row.name) + ' <span class="' + cls(S.R[i]) + '">' + sg(S.R[i], 2) + '%</span>　加權 <span class="' + cls(S.RM[i]) + '">' + sg(S.RM[i], 2)
+        + '%</span>　超額 <span class="' + cls(S.EE[i]) + '">' + sg(S.EE[i], 2) + "%</span>　z <b>" + sg(S.Z[i], 2) + "</b>";
+    };
+    sv.addEventListener("pointermove", show);
+    sv.addEventListener("pointerdown", e => { e.stopPropagation(); show(e); });
+    sv.addEventListener("click", e => e.stopPropagation());
+    card.onclick = e => e.stopPropagation();
+  }
+
+  let rzT = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(rzT);
+    rzT = setTimeout(() => document.querySelectorAll(".rs-card").forEach(c => {
+      const w = c.closest(".tbl");
+      if (w) c.style.width = Math.max(260, w.clientWidth - 2) + "px";
+      if (c._redraw) c._redraw();
+    }), 200);
+  });
 
   function render(root, d) {
     root.innerHTML = "";
@@ -177,24 +325,26 @@ details.rs-sec[open] summary{margin-bottom:10px}
     s1.className = "rs-sec";
     s1.innerHTML = "<h2>類股（證交所官方類股指數）・" + esc(d.sectors.date) + "</h2>";
     root.append(s1);
-    table(s1, d.sectors.rows.map(r => Object.assign({}, r, {name: r.name.replace("類指數", ""), id: r.name.replace("類指數", "")})), {});
+    const HS = d.sectors.hist_base ? {base: d.sectors.hist_base, dir: d.sectors.hist_dir} : null;
+    const HK = d.stocks.hist_base ? {base: d.stocks.hist_base, dir: d.stocks.hist_dir} : null;
+    table(s1, d.sectors.rows.map(r => Object.assign({}, r, {name: r.name.replace("類指數", ""), id: r.name.replace("類指數", "")})), {hist: HS});
     const st = d.stocks.rows;
     const s2 = document.createElement("section");
     s2.className = "rs-sec";
     s2.innerHTML = "<h2>個股 z 前 20 名・" + esc(d.stocks.date) + '</h2><p class="rs-note">' + esc(d.stocks_scope || "") + "</p>";
     root.append(s2);
-    table(s2, st.slice(0, 20), {});
+    table(s2, st.slice(0, 20), {hist: HK});
     const s3 = document.createElement("section");
     s3.className = "rs-sec";
     s3.innerHTML = "<h2>個股 z 後 20 名・" + esc(d.stocks.date) + "</h2>";
     root.append(s3);
-    table(s3, st.slice(-20).reverse(), {asc: 1});
+    table(s3, st.slice(-20).reverse(), {asc: 1, hist: HK});
     const s4 = document.createElement("details");
     s4.className = "rs-sec";
     s4.innerHTML = "<summary><b>全部 " + st.length + " 檔（可搜尋、只看過熱／過冷）</b></summary>";
     root.append(s4);
     let built = false;
-    s4.addEventListener("toggle", () => { if (s4.open && !built) { built = true; table(s4, st, {filters: 1}); } });
+    s4.addEventListener("toggle", () => { if (s4.open && !built) { built = true; table(s4, st, {filters: 1, hist: HK}); } });
     if (d.feel_watch) root.append(watch(d.feel_watch));
     const f = document.createElement("p");
     f.className = "rs-foot";
