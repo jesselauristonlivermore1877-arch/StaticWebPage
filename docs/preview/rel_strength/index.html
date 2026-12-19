@@ -61,10 +61,18 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
 .rs-ch .rs-zhot{fill:var(--hot);opacity:.14}.rs-ch .rs-zcold{fill:var(--cold);opacity:.16}
 .rs-ch .rs-dot{fill:var(--ink-1)}.rs-ch .rs-dhot{fill:var(--hot)}.rs-ch .rs-dcold{fill:var(--cold)}
 .rs-ch .rs-cur{stroke:var(--ink-2);stroke-width:1}.rs-ch .rs-hit{fill:transparent;cursor:crosshair}
+.rs-lnk{font-size:13px;white-space:nowrap}.rs-lnk a{color:var(--acc);text-decoration:none;padding:4px 2px}.rs-lnk a:hover{text-decoration:underline}
+.rs-dim{color:var(--ink-3)}.rs-px{font-size:13.5px;color:var(--ink-2)}
+.rs-ch .rs-ml{font-size:11px;font-family:var(--mono)}.rs-ch text.rs-mt{fill:var(--acc)}.rs-ch text.rs-mm{fill:var(--ink-2)}
+.rs-ch circle.rs-mt{fill:var(--acc);stroke:var(--surface);stroke-width:1.5}.rs-ch circle.rs-mm{fill:var(--ink-2);stroke:var(--surface);stroke-width:1.5}
+.rs-home{border-color:var(--acc)}.rs-home-tag{display:inline-block;font-size:12px;font-weight:800;color:var(--bg);background:var(--acc);border-radius:6px;padding:0 8px;margin-bottom:6px}
+.rs-home-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.rs-home h3{font-size:15px;margin:6px 0}.rs-home ol{margin:0;padding-left:22px}.rs-home li{margin:4px 0;line-height:1.7}
+.rs-more{color:var(--acc);font-weight:700;text-decoration:none}
 .rs-foot{color:var(--ink-3);font-size:13px;margin:16px 0}
 </style></head><body><div class="wrap">
 <div class="pvh"><h1>相對強弱：β 調整超額＋z 分數（預覽）</h1>
-<p>E178-v2｜點任一列（或「近 20 日 z」小線圖）展開歷史疊圖，再點收合。Evans：「跑贏大盤這件事情不能用個股2.5%就贏大盤1%來比…價差遠超歷史標準差就是過熱或過冷」。計算＝research/rel_strength/rs_norm.py、畫面＝rs_tab.js（日後正式版同一段）；資料日 2026-12-18。</p>
+<p>E178-v3｜最上面是「首頁卡預覽」；點任一列（或「近 20 日 z」小線圖）展開歷史疊圖，再點收合。Evans：「跑贏大盤這件事情不能用個股2.5%就贏大盤1%來比…價差遠超歷史標準差就是過熱或過冷」。計算＝research/rel_strength/rs_norm.py、畫面＝rs_tab.js（日後正式版同一段）；資料日 2026-12-18。</p>
 <p><button type="button" id="pvTheme">切換深／淺色</button></p></div>
 <main id="app"><p class="rs-note">載入中…</p></main></div>
 <script>/* research/rel_strength/rs_tab.js ── E178 相對強弱（β 調整＋z 分數）畫面。預覽與日後正式版共用這一段。
@@ -78,6 +86,21 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
   const cls = n => !isNum(n) ? "flat" : (n > 0 ? "up" : (n < 0 ? "down" : "flat"));
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, m => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[m]));
   const FLAG = {hot: '<span class="rs-chip rs-hot">過熱</span>', cold: '<span class="rs-chip rs-cold">過冷</span>'};
+
+  /* 站內深連結（戰情站既有 #go/ 直達，不另抓資料）：個股卡內有「AI 研究報告」按鈕與「相關新聞」；台股公司總覽有這家再給入口。 */
+  let SITE = "../../index.html";
+  const isCode = id => /^\d{4,6}[A-Z]?$/.test(String(id || ""));
+  const goStock = id => SITE + "#go/stock/" + encodeURIComponent(id);
+  function links(r) {
+    if (!isCode(r.id)) return '<span class="rs-dim">—</span>';
+    const u = esc(goStock(r.id));
+    const L = [];
+    if (r.rp) L.push('<a href="' + u + '" title="開戰情站個股卡，按「AI 研究報告 ' + esc(r.rp.slice(5)) + '」">報告</a>');   // 只在個股卡真的有 AI 研究報告時給
+    L.push('<a href="' + u + '" title="開戰情站個股卡，看「相關新聞」">新聞</a>');
+    return '<span class="rs-lnk">' + L.join("｜")
+      + (r.co ? '｜<a href="' + esc(SITE + "#go/tab/財報法說/台股公司總覽") + '" title="財報法說 › 台股公司總覽（進去再選這家）">總覽</a>' : "") + "</span>";
+  }
+  const px = v => { if (!isNum(v)) return "—"; const k = Number.isInteger(v) && v >= 100 ? 0 : 2; return v.toLocaleString("zh-TW", {minimumFractionDigits: k, maximumFractionDigits: 2}); };   // 整數價（台積電 2,125）不補 .00；指數照兩位
 
   function spark(zs) {
     if (!zs || !zs.length) return "";
@@ -102,7 +125,8 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
     {k: "z", t: "z", r: 1, f: r => '<b class="num ' + cls(r.z) + '">' + sg(r.z, 2) + "</b>"},
     {k: "z5", t: "z5（5 日）", r: 1, f: r => '<span class="num ' + cls(r.z5) + '">' + sg(r.z5, 2) + "</span>"},
     {k: "zs", t: "近 20 日 z（點列看歷史）", nos: 1, f: r => spark(r.zs)},
-    {k: "flag", t: "標記", f: r => FLAG[r.flag] || ""}
+    {k: "flag", t: "標記", f: r => FLAG[r.flag] || ""},
+    {k: "lnk", t: "報告｜新聞", nos: 1, f: r => links(r)}
   ];
 
   function table(box, rows, opt) {
@@ -138,7 +162,7 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
       cnt.textContent = shown.length < rs.length ? "顯示 z 排序前 " + shown.length + " 檔（共 " + rs.length + " 檔；點欄名排序、用上面的按鈕或搜尋看全部）" : "共 " + rs.length + " 筆";
       if (opt.hist) wrap.querySelectorAll("tr.rs-click").forEach(tr => {
         const go = () => toggleCard(tr, shown[+tr.dataset.i], opt.hist, wrap);
-        tr.onclick = go;
+        tr.onclick = ev => { if (ev.target.closest && ev.target.closest("a")) return; go(); };
         tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
       });
       wrap.querySelectorAll("th[data-k]").forEach(th => {
@@ -233,7 +257,7 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
     let s0 = 0;
     while (s0 < n && it.r[s0] == null) s0++;
     if (p !== "all") s0 = Math.max(s0, n - (+p) - 1);
-    const D = [], T = [], M = [], E = [], Z = [], R = [], RM = [], EE = [];
+    const D = [], T = [], M = [], E = [], Z = [], R = [], RM = [], EE = [], P = [], PM = [];
     let t = 100, m = 100, e = 100;
     for (let i = s0; i < n; i++) {
       if (i > s0) {
@@ -242,16 +266,48 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
         e *= 1 + (it.e[i] || 0) / 1e4;
       }
       D.push(b.dates[i]); T.push(t); M.push(m); E.push(e);
+      P.push(it.p && it.p[i] != null ? it.p[i] / 100 : null); PM.push(b.pm && b.pm[i] != null ? b.pm[i] / 100 : null);
       Z.push(it.z[i] == null ? null : it.z[i] / 100);
       R.push(it.r[i] == null ? null : it.r[i] / 100); RM.push(b.rm[i] == null ? null : b.rm[i] / 100); EE.push(it.e[i] == null ? null : it.e[i] / 100);
     }
-    return {D, T, M, E, Z, R, RM, EE};
+    return {D, T, M, E, Z, R, RM, EE, P, PM};
   }
 
   function path(xs, ys, x, y) {
     let p = "";
     ys.forEach((v, i) => { if (v != null && isFinite(v)) p += (p && ys[i - 1] != null ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); });
     return p;
+  }
+
+  /* 所選期間兩條線（標的、加權）各自最高／最低：點＋實際價格＋日期；標籤互相撞到就往外推，靠右的往左寫。 */
+  function hiLo(S, n, x, y1, W, L, Rm, T0, H1) {
+    const marks = [];
+    [["T", "P", "rs-mt"], ["M", "PM", "rs-mm"]].forEach(([k, pk, c]) => {
+      let hi = -1, lo = -1;
+      const V = S[pk].some(v => v != null) ? S[pk] : S[k];          // 有實際收盤就用收盤找最高／最低（除權息日不會被還原線誤導）
+      V.forEach((v, i) => { if (v == null || S[k][i] == null) return; if (hi < 0 || v > V[hi]) hi = i; if (lo < 0 || v < V[lo]) lo = i; });
+      if (hi >= 0) marks.push({i: hi, v: S[k][hi], p: S[pk][hi], up: 1, c});
+      if (lo >= 0) marks.push({i: lo, v: S[k][lo], p: S[pk][lo], up: 0, c});
+    });
+    const boxes = [];
+    let g = "";
+    marks.forEach(m => {
+      const cx = x(m.i), cy = y1(m.v);
+      const t = (m.up ? "▲" : "▼") + px(m.p) + " " + S.D[m.i].slice(5);
+      const w = t.length * 6.6 + 4, right = cx > (L + W - Rm) / 2;
+      const bx = right ? cx - w - 3 : cx + 3;
+      let by = m.up ? cy - 6 : cy + 14;
+      for (let k = 0; k < 6; k++) {
+        const hit = boxes.some(o => bx < o.x + o.w && o.x < bx + w && by - 11 < o.y && o.y - 11 < by);
+        if (!hit) break;
+        by += m.up ? -13 : 13;
+      }
+      by = Math.max(T0 + 10, Math.min(H1 - 4, by));
+      boxes.push({x: bx, y: by, w});
+      g += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="3.2" class="' + m.c + '"/>'
+        + '<text x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" class="rs-ml ' + m.c + '">' + esc(t) + "</text>";
+    });
+    return g;
   }
 
   function drawCard(card, row, b, it, st) {
@@ -271,6 +327,7 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
     ticks1.forEach(v => { svg += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y1(v).toFixed(1) + '" y2="' + y1(v).toFixed(1) + '" class="rs-grid"/><text x="' + (L - 4) + '" y="' + (y1(v) + 4).toFixed(1) + '" class="rs-ax" text-anchor="end">' + v.toFixed(0) + "</text>"; });
     svg += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y1(100).toFixed(1) + '" y2="' + y1(100).toFixed(1) + '" class="rs-base100"/>';
     svg += '<path d="' + path(0, S.M, x, y1) + '" class="rs-lm"/><path d="' + path(0, S.E, x, y1) + '" class="rs-le"/><path d="' + path(0, S.T, x, y1) + '" class="rs-lt"/>';
+    svg += hiLo(S, n, x, y1, W, L, Rm, T0, H1);
     const o = H1;
     svg += '<g transform="translate(0,' + o + ')">'
       + '<rect x="' + L + '" y="' + y2(zl).toFixed(1) + '" width="' + (W - L - Rm) + '" height="' + (y2(2) - y2(zl)).toFixed(1) + '" class="rs-zhot"/>'
@@ -284,20 +341,23 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
       + '<rect class="rs-hit" x="' + L + '" y="0" width="' + (W - L - Rm) + '" height="' + (H1 + H2) + '"/>'
       + "</svg>";
     const tot = v => sg(v - 100, 1) + "%";
-    card.innerHTML = '<div class="rs-card-h"><b>' + esc(row.name) + '</b><span class="rs-per">'
+    const lastP = S.P[n - 1], lastPM = S.PM[n - 1];
+    card.innerHTML = '<div class="rs-card-h"><div><b>' + esc(row.name) + '</b> <span class="rs-px">收盤 <b class="num">' + px(lastP) + '</b> <span class="num ' + cls(S.R[n - 1]) + '">' + sg(S.R[n - 1], 2) + "%</span>"
+      + '　加權 <b class="num">' + px(lastPM) + '</b> <span class="num ' + cls(S.RM[n - 1]) + '">' + sg(S.RM[n - 1], 2) + "%</span></span>"
+      + (isCode(row.id) ? ' <span class="rs-lnk">' + links(row).replace(/^<span class="rs-lnk">|<\/span>$/g, "") + "</span>" : "") + '</div><span class="rs-per">'
       + PERIODS.map(([k, t]) => '<button type="button" data-p="' + k + '"' + (st.p === k ? ' class="on"' : "") + ">" + t + "</button>").join("") + "</span></div>"
       + '<div class="rs-leg"><span class="k-t"></span>' + esc(row.name) + " " + tot(S.T[n - 1]) + '　<span class="k-m"></span>加權 ' + tot(S.M[n - 1])
       + '　<span class="k-e"></span>β 調整後超額累積 ' + tot(S.E[n - 1]) + '</div>'
       + '<div class="rs-tip" aria-live="polite">滑過或點圖看某一天（' + esc(S.D[n - 1]) + "：z " + sg(lastZ, 2) + "）</div>"
-      + svg + '<p class="rs-note">上：同一起點＝100；下：z 分數，紅帶＝過熱（≥+2）、藍帶＝過冷（≤−2），圓點＝最新一天。</p>';
+      + svg + '<p class="rs-note">上：同一起點＝100（標籤是實際收盤／加權點數，▲最高 ▼最低）；下：z 分數，紅帶＝過熱（≥+2）、藍帶＝過冷（≤−2），圓點＝最新一天。</p>';
     card.querySelectorAll(".rs-per button").forEach(bt => bt.onclick = ev => { ev.stopPropagation(); st.p = bt.dataset.p; drawCard(card, row, b, it, st); });
     const sv = card.querySelector("svg"), cur = sv.querySelector(".rs-cur"), tip = card.querySelector(".rs-tip");
     const show = ev => {
       const bb = sv.getBoundingClientRect();
-      const px = (ev.clientX - bb.left) * W / bb.width;
-      const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - Rm) / Math.max(1, n - 1)))));
+      const mx = (ev.clientX - bb.left) * W / bb.width;
+      const i = Math.max(0, Math.min(n - 1, Math.round((mx - L) / ((W - L - Rm) / Math.max(1, n - 1)))));
       cur.setAttribute("x1", x(i)); cur.setAttribute("x2", x(i)); cur.style.display = "";
-      tip.innerHTML = "<b>" + esc(S.D[i]) + "</b>　" + esc(row.name) + ' <span class="' + cls(S.R[i]) + '">' + sg(S.R[i], 2) + '%</span>　加權 <span class="' + cls(S.RM[i]) + '">' + sg(S.RM[i], 2)
+      tip.innerHTML = "<b>" + esc(S.D[i]) + "</b>　" + esc(row.name) + ' <b class="num">' + px(S.P[i]) + '</b> <span class="' + cls(S.R[i]) + '">' + sg(S.R[i], 2) + '%</span>　加權 <b class="num">' + px(S.PM[i]) + '</b> <span class="' + cls(S.RM[i]) + '">' + sg(S.RM[i], 2)
         + '%</span>　超額 <span class="' + cls(S.EE[i]) + '">' + sg(S.EE[i], 2) + "%</span>　z <b>" + sg(S.Z[i], 2) + "</b>";
     };
     sv.addEventListener("pointermove", show);
@@ -316,8 +376,25 @@ tr.rs-card-tr>td{padding:0 0 10px;white-space:normal}
     }), 200);
   });
 
+  function homeCard(d) {
+    const st = d.stocks.rows, hot = st.filter(r => r.flag === "hot").slice(0, 5), cold = st.filter(r => r.flag === "cold").slice(-5).reverse();
+    const li = r => '<li><span class="name">' + esc(r.name) + '</span><span class="code">' + esc(r.id) + '</span> <b class="num ' + cls(r.z) + '">z ' + sg(r.z, 2) + '</b> <span class="num ' + cls(r.excess) + '">超額 ' + sg(r.excess, 2) + "%</span> " + links(r) + "</li>";
+    const box = document.createElement("section");
+    box.className = "rs-sec rs-home";
+    box.innerHTML = '<div class="rs-home-tag">首頁卡預覽</div><h2>今日相對強弱・' + esc(d.stocks.date) + '</h2><p class="rs-note">扣掉大盤影響（β 調整）後，今天表現異常的上市個股；z＝平常超額波動的幾倍。</p>'
+      + '<div class="rs-home-g"><div><h3><span class="rs-chip rs-hot">過熱</span> 前 5</h3><ol>' + (hot.map(li).join("") || "<li>今天沒有</li>") + "</ol></div>"
+      + '<div><h3><span class="rs-chip rs-cold">過冷</span> 前 5</h3><ol>' + (cold.map(li).join("") || "<li>今天沒有</li>") + "</ol></div></div>"
+      + '<p><a class="rs-more" href="#rs-full">看全部 →</a></p>';
+    return box;
+  }
+
   function render(root, d) {
     root.innerHTML = "";
+    if (d.site) SITE = d.site;
+    root.append(homeCard(d));
+    const anchor = document.createElement("div");
+    anchor.id = "rs-full";
+    root.append(anchor);
     const h = document.createElement("div");
     h.innerHTML = '<p class="rs-def">' + esc(d.sectors.definition) + "</p>" + example(d, d.example || "建材營造類指數");
     root.append(h);
