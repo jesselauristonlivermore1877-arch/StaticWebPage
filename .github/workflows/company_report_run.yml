@@ -31,6 +31,9 @@ concurrency:
   group: company-report-run
   cancel-in-progress: false
 
+env:
+  GEA_TG_LEDGER_DIR: /tmp/tg_ledger      # E180-2 TG 警示總帳：這班送的 TG 先記在這，最後一步「TG 總帳入庫」存進 data/tg_ledger/
+
 jobs:
   report:
     runs-on: ubuntu-latest
@@ -192,3 +195,18 @@ jobs:
             sleep $((2 ** i))
           done
           exit 1
+
+      # E180-2（新-TG監控，【新】總指揮派工）：這班送過的 TG（/tmp/tg_ledger）存成 data/tg_ledger/<日期>_gha-<workflow>-<run>-<attempt>-<job>__<原檔>.jsonl。
+      #   用 GitHub API 建檔（每班不同檔名，不必 checkout、不跟別支 push 打架；data/ 不觸發任何 workflow）；沒送 TG 就什麼都不做；失敗只警告、不擋這班。
+      - name: TG 總帳入庫（E180-2）
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls /tmp/tg_ledger/*.jsonl >/dev/null 2>&1 || { echo "這班沒有送 TG"; exit 0; }
+          wf=$(basename "${GITHUB_WORKFLOW_REF%%@*}" .yml)
+          for f in /tmp/tg_ledger/*.jsonl; do
+            b=$(basename "$f" .jsonl); n="${b:0:10}_gha-${wf}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${GITHUB_JOB}__${b:11}.jsonl"
+            gh api -X PUT "repos/${GITHUB_REPOSITORY}/contents/data/tg_ledger/$n" -f message="data: TG 警示總帳 $n" -f content="$(base64 -w0 "$f")" >/dev/null \
+              && echo "→ data/tg_ledger/$n" || echo "::warning::TG 總帳沒寫進去（$n，不影響這班）"
+          done

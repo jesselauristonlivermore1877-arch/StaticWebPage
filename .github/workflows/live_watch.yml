@@ -23,6 +23,9 @@ concurrency:
   group: live-watch
   cancel-in-progress: false
 
+env:
+  GEA_TG_LEDGER_DIR: /tmp/tg_ledger      # E180-2 TG 警示總帳：這班送的 TG 先記在這，最後一步「TG 總帳入庫」存進 data/tg_ledger/
+
 jobs:
   watch:
     runs-on: ubuntu-latest
@@ -55,12 +58,26 @@ jobs:
           now = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)
           today = now.date()
           out = {"checked": now.strftime("%Y-%m-%d %H:%M"), "today": today.isoformat()}
+          def _tgl(text, ok, err=""):   # E180-2 TG 警示總帳：送出那一刻記一筆（只留第一行 120 字；記帳失敗吞掉、不影響送出）
+              try:
+                  import datetime as _d, json as _j, os as _o
+                  _t = _d.datetime.now(_d.timezone(_d.timedelta(hours=8))); _p = _o.environ.get("GEA_TG_LEDGER_DIR") or "/tmp/tg_ledger"; _o.makedirs(_p, exist_ok=True)
+                  with open(_o.path.join(_p, _t.strftime("%Y-%m-%d") + "_gha.jsonl"), "a", encoding="utf-8") as _f:
+                      _f.write(_j.dumps({"ts": _t.isoformat(timespec="seconds"), "prog": "live_watch", "text": str(text).split("\n")[0][:120], "sent": bool(ok), "err": str(err)[:200], "kind": "send"}, ensure_ascii=False) + "\n")
+              except Exception:
+                  pass
           def tg(msg):
               tok, chat = os.environ.get("TG_BOT_TOKEN"), os.environ.get("TG_CHAT_ID")
               if os.environ.get("SEND_TG") != "1" or not tok or not chat:
+                  if os.environ.get("SEND_TG") == "1":
+                      _tgl(msg, False, "沒設 TG 金鑰")
                   print("（不發 TG）", msg); return
-              urllib.request.urlopen("https://api.telegram.org/bot%s/sendMessage" % tok,
-                                     urllib.parse.urlencode({"chat_id": chat, "text": msg}).encode(), timeout=15).read()
+              try:
+                  urllib.request.urlopen("https://api.telegram.org/bot%s/sendMessage" % tok,
+                                         urllib.parse.urlencode({"chat_id": chat, "text": msg}).encode(), timeout=15).read()
+              except Exception as e:
+                  _tgl(msg, False, type(e).__name__); raise
+              _tgl(msg, True)
           # 休市日（證交所 OpenAPI；查不到當開市）
           closed = False
           try:
@@ -142,3 +159,18 @@ jobs:
           git commit -qm "data: 盤中資金停更監看 $(TZ=Asia/Taipei date '+%F %H:%M')"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((2 ** i)); done
           exit 1
+
+      # E180-2（新-TG監控，【新】總指揮派工）：這班送過的 TG（/tmp/tg_ledger）存成 data/tg_ledger/<日期>_gha-<workflow>-<run>-<attempt>-<job>__<原檔>.jsonl。
+      #   用 GitHub API 建檔（每班不同檔名，不必 checkout、不跟別支 push 打架；data/ 不觸發任何 workflow）；沒送 TG 就什麼都不做；失敗只警告、不擋這班。
+      - name: TG 總帳入庫（E180-2）
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls /tmp/tg_ledger/*.jsonl >/dev/null 2>&1 || { echo "這班沒有送 TG"; exit 0; }
+          wf=$(basename "${GITHUB_WORKFLOW_REF%%@*}" .yml)
+          for f in /tmp/tg_ledger/*.jsonl; do
+            b=$(basename "$f" .jsonl); n="${b:0:10}_gha-${wf}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${GITHUB_JOB}__${b:11}.jsonl"
+            gh api -X PUT "repos/${GITHUB_REPOSITORY}/contents/data/tg_ledger/$n" -f message="data: TG 警示總帳 $n" -f content="$(base64 -w0 "$f")" >/dev/null \
+              && echo "→ data/tg_ledger/$n" || echo "::warning::TG 總帳沒寫進去（$n，不影響這班）"
+          done

@@ -22,6 +22,9 @@ concurrency:
   group: weekly-ctx
   cancel-in-progress: false
 
+env:
+  GEA_TG_LEDGER_DIR: /tmp/tg_ledger      # E180-2 TG 警示總帳：這班送的 TG 先記在這，最後一步「TG 總帳入庫」存進 data/tg_ledger/
+
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -72,4 +75,20 @@ jobs:
           [ -n "$TG_BOT_TOKEN" ] || exit 0
           if [ "$OK" = "success" ] && [ -s "$RUNNER_TEMP/tg.txt" ]; then M=$(cat "$RUNNER_TEMP/tg.txt")
           else M="⚠️ 市場脈絡週報這班沒產出（網站沿用上一週）。log：$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; fi
-          curl -s -m 20 "https://api.telegram.org/bot$TG_BOT_TOKEN/sendMessage" --data-urlencode "chat_id=$TG_CHAT_ID" --data-urlencode "text=$M" >/dev/null || true
+          curl -s -m 20 "https://api.telegram.org/bot$TG_BOT_TOKEN/sendMessage" --data-urlencode "chat_id=$TG_CHAT_ID" --data-urlencode "text=$M" >/dev/null && _ok=1 || _ok=0
+          python3 -c 'import json,os,sys,datetime as d;t=d.datetime.now(d.timezone(d.timedelta(hours=8)));p=os.environ.get("GEA_TG_LEDGER_DIR") or "/tmp/tg_ledger";os.makedirs(p,exist_ok=True);open(os.path.join(p,t.strftime("%Y-%m-%d")+"_gha.jsonl"),"a",encoding="utf-8").write(json.dumps({"ts":t.isoformat(timespec="seconds"),"prog":sys.argv[1],"text":sys.argv[2].split("\n")[0][:120],"sent":sys.argv[3]=="1","err":"" if sys.argv[3]=="1" else "curl 失敗","kind":"send"},ensure_ascii=False)+"\n")' weekly_ctx "$M" "$_ok" || true   # E180-2 TG 總帳
+
+      # E180-2（新-TG監控，【新】總指揮派工）：這班送過的 TG（/tmp/tg_ledger）存成 data/tg_ledger/<日期>_gha-<workflow>-<run>-<attempt>-<job>__<原檔>.jsonl。
+      #   用 GitHub API 建檔（每班不同檔名，不必 checkout、不跟別支 push 打架；data/ 不觸發任何 workflow）；沒送 TG 就什麼都不做；失敗只警告、不擋這班。
+      - name: TG 總帳入庫（E180-2）
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls /tmp/tg_ledger/*.jsonl >/dev/null 2>&1 || { echo "這班沒有送 TG"; exit 0; }
+          wf=$(basename "${GITHUB_WORKFLOW_REF%%@*}" .yml)
+          for f in /tmp/tg_ledger/*.jsonl; do
+            b=$(basename "$f" .jsonl); n="${b:0:10}_gha-${wf}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${GITHUB_JOB}__${b:11}.jsonl"
+            gh api -X PUT "repos/${GITHUB_REPOSITORY}/contents/data/tg_ledger/$n" -f message="data: TG 警示總帳 $n" -f content="$(base64 -w0 "$f")" >/dev/null \
+              && echo "→ data/tg_ledger/$n" || echo "::warning::TG 總帳沒寫進去（$n，不影響這班）"
+          done

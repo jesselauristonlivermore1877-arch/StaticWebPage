@@ -25,6 +25,11 @@ t("錯的管理 token 被擋", r.status === 401, "HTTP " + r.status);
 const body = "GEA 測試檔 " + Date.now();
 r = await go("/api/admin/file?name=zz_test/hello.txt", {method: "PUT", headers: {...A, "x-ct": "text/plain; charset=utf-8"}, body});
 t("上傳測試檔", r.status === 200, JSON.stringify(await r.json()));
+// E180-2：TG 警示總帳（只讀，不觸發送 TG）
+r = await go("/api/admin/tg_log?since=0", {headers: A});
+t("TG 總帳 API（管理 token）", r.status === 200 && Array.isArray((await r.json()).rows), "HTTP " + r.status);
+r = await go("/api/admin/tg_log");
+t("TG 總帳 API 未登入被擋", r.status === 401, "HTTP " + r.status);
 r = await go("/api/admin/files", {headers: A});
 const files = (await r.json()).files || [];
 t("檔案列表看得到", files.some(f => f.name === "zz_test/hello.txt"), files.length + " 個檔");

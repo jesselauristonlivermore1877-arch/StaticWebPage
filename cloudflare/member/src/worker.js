@@ -42,6 +42,7 @@ const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS usage(day TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, poll INTEGER NOT NULL DEFAULT 0, push INTEGER NOT NULL DEFAULT 0)",   // 每天的請求數（UTC 日，跟 Cloudflare 額度同一天）
   "CREATE TABLE IF NOT EXISTS prefs(member_id TEXT NOT NULL, k TEXT NOT NULL, v TEXT NOT NULL, ts INTEGER NOT NULL, PRIMARY KEY(member_id, k))",   // 會員版面（10-26）
   "CREATE TABLE IF NOT EXISTS otl(h TEXT PRIMARY KEY, member_id TEXT NOT NULL, exp INTEGER NOT NULL, used INTEGER NOT NULL DEFAULT 0)",   // 一次性登入連結（10-26）：只存雜湊
+  "CREATE TABLE IF NOT EXISTS tg_log(id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, prog TEXT NOT NULL, text TEXT NOT NULL, sent INTEGER NOT NULL)",   // E180-2 TG 警示總帳：只存第一行 120 字（不存一次性登入連結），留 30 天；W tg_digest --worker 拉
   "CREATE TABLE IF NOT EXISTS livek(k TEXT PRIMARY KEY, ts INTEGER NOT NULL, data TEXT NOT NULL)",   // 訊號區／原型研究盤中即時（10-19 Evans）：s_<代碼>＝那支策略（照訂閱）、adm＝原型研究全部（只給管理者）   // 看盤區盤中即時（10-19 Evans）：本機 tools/live_push.py 每根新K推一次（gzip JSON，base64）
 ];
 
@@ -209,10 +210,17 @@ async function purgeTrash(db) {                                                 
     db.prepare("DELETE FROM otl WHERE member_id = ?").bind(id), db.prepare("DELETE FROM members WHERE id = ? AND deleted IS NOT NULL").bind(id)]));
   return ids.length;
 }
+async function tgLog(env, text, sent) {                                          // E180-2：送出那一刻記一筆（失敗吞掉，不影響回應）
+  try {
+    await env.DB.batch([env.DB.prepare("INSERT INTO tg_log(ts, prog, text, sent) VALUES(?,?,?,?)").bind(now(), "member_worker", String(text).split("\n")[0].slice(0, 120), sent ? 1 : 0),
+      env.DB.prepare("DELETE FROM tg_log WHERE ts < ?").bind(now() - 30 * DAY)]);
+  } catch (e) {}
+}
 async function tgSend(env, text) {
-  if (!env.TG_BOT_TOKEN || !env.TG_CHAT_ID) return false;
+  if (!env.TG_BOT_TOKEN || !env.TG_CHAT_ID) { await tgLog(env, text, false); return false; }
   const r = await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendMessage`, {method: "POST", headers: {"content-type": "application/json"},
     body: JSON.stringify({chat_id: env.TG_CHAT_ID, text, disable_web_page_preview: true})}).catch(() => null);
+  await tgLog(env, text, !!(r && r.ok));
   return !!(r && r.ok);
 }
 async function rescue(req, env, url) {
@@ -314,6 +322,11 @@ async function adminApi(req, env, url, path, s) {
     }
     await env.DB.prepare("INSERT INTO live(id, ts, data) VALUES(1, ?, ?) ON CONFLICT(id) DO UPDATE SET ts = excluded.ts, data = excluded.data").bind(ts, b64(buf)).run();
     return json({ts, size: buf.byteLength});
+  }
+  if (path === "/api/admin/tg_log" && req.method === "GET") {                // E180-2：TG 警示總帳（W tools/tg_digest.py --worker 拉）
+    const since = Number(url.searchParams.get("since")) || now() - 3 * DAY;
+    const r = await db.prepare("SELECT id, ts, prog, text, sent FROM tg_log WHERE ts >= ? ORDER BY id LIMIT 500").bind(since).all();
+    return json({rows: r.results});
   }
   if (path === "/api/admin/usage" && req.method === "GET") {                 // 最近 14 天的請求數＋這個 isolate 還沒寫進去的
     const r = await env.DB.prepare("SELECT day, n, poll, push FROM usage ORDER BY day DESC LIMIT 14").all();
