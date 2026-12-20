@@ -99,7 +99,7 @@ jobs:
       #    ⚠️ 本機有裝所以 selftest 全綠，**只有正式環境會炸**（SOP 雷區 82）。
       # 🔴 curl-cffi 是野村／元大／第一金／凱基／安聯要的（憑證鏈不合規，見雷區 69）。
       - name: 安裝套件
-        run: pip install -c "$GITHUB_WORKSPACE/code/requirements-lock.txt" requests feedparser pandas numpy yfinance curl-cffi openpyxl
+        run: pip install -c "$GITHUB_WORKSPACE/code/requirements-lock.txt" requests feedparser pandas numpy yfinance curl-cffi openpyxl pypdf cryptography
 
       # 11-08【舊】總指揮：EDM 截斷檢查要用中文字型量高度（沒裝的話只會警告、擋不下），雲端G2 待定奪裁示裝。
       - name: 安裝中文字型
