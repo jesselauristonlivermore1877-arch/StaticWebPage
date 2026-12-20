@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>跌三成樣片 v2 預覽</title>
+<style>
+:root{--bg:#0b0c0f;--fg:#eceef2;--mut:#9aa0ae;--acc:#ff7868;--card:#17191f}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:20px;margin:36px 0 10px;color:var(--acc)}
+p,li{color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:16px}
+.card{background:var(--card);border-radius:12px;padding:12px;flex:1 1 300px;max-width:360px}
+video,img{width:100%;border-radius:8px;display:block}.cap{font-size:14px;margin-top:8px;color:var(--fg)}
+</style></head><body><main>
+<h1>跌三成實測 樣片 v2（新風格：一張圖長到底）</h1>
+<p>E145-dd2｜2026-12-20｜資料整理，非投資建議。數字全部讀 calc.py 產出的 result JSON（口徑同 v1），片中每個數字逐筆比對清單在 repo <code>research/video/datastory/checks/</code>。</p>
+<h2>兩支樣片</h2>
+<div class="row">
+<div class="card"><video src="tsmc_v2.mp4" controls playsinline preload="metadata"></video><div class="cap">台積電・門檻 30%・148 秒</div></div>
+<div class="card"><video src="taiex_v2.mp4" controls playsinline preload="metadata"></video><div class="cap">加權指數・門檻 20%（30% 列在片中一拍）・157 秒</div></div>
+</div>
+<h2>吉祥物放法（請 Evans 三選一）</h2>
+<p>樣片本身不放吉祥物。下面是同一格畫面的三種放法：台積電用「烏龜翻身」、加權指數用「鹹魚翻身」（墨線版）。</p>
+<div class="row">
+<div class="card"><img src="mascot_none_tsmc.png" alt="不放：表格畫面"><img src="mascot_none_end.png" alt="不放：片尾" style="margin-top:8px"><div class="cap">① 不放（現在樣片的樣子）</div></div>
+<div class="card"><img src="mascot_none_tsmc.png" alt="片尾一張：表格畫面"><img src="mascot_end_tsmc.png" alt="片尾一張" style="margin-top:8px"><div class="cap">② 只在片尾放一張</div></div>
+<div class="card"><img src="mascot_tag_tsmc.png" alt="頂端標籤旁小頭像"><img src="mascot_none_end.png" alt="片尾" style="margin-top:8px"><div class="cap">③ 每格頂端標籤旁放小頭像</div></div>
+</div>
+<div class="row" style="margin-top:16px">
+<div class="card"><img src="mascot_tag_taiex.png" alt="加權指數：頂端小頭像"><div class="cap">③ 加權指數版</div></div>
+<div class="card"><img src="mascot_end_taiex.png" alt="加權指數：片尾"><div class="cap">② 加權指數版</div></div>
+</div>
+</main></body></html>
