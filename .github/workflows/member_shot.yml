@@ -18,6 +18,10 @@ on:
         description: "額外要打開的頁（逗號分隔，例 data_adm_pv_combo_lots.html）；空白＝只截三個頁籤"
         required: false
         default: ""
+      flow:
+        description: "lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -44,6 +48,7 @@ jobs:
           K_ADMIN: ${{ secrets.MEMBER_SHOT_KEY_ADMIN }}
           WHO: ${{ inputs.who }}
           EXTRA: ${{ inputs.extra }}
+          FLOW: ${{ inputs.flow }}
         run: |
           cat > shot.mjs <<'JS'
           import { chromium } from "playwright";
@@ -95,6 +100,40 @@ jobs:
               console.log(`${st === 200 ? "✓" : "✗"} ${w}px /${x} HTTP ${st} → ${f}${sw ? "（⚠ 有橫向捲動）" : ""}；JS 錯誤 ${errs.length - n0}；區間 ${rng || "無"}`);
               if (st !== 200) bad++;
             }
+          }
+          // 12-21 W：Evans「會員站驗收一律實登」→ 口數卡切頁與組合掃描 ↗ 實際走一次
+          if ((process.env.FLOW || "").includes("lots")) {
+            await pg.setViewportSize({ width: 1366, height: 900 });
+            await pg.goto(BASE + "/", { waitUntil: "networkidle" }).catch(() => {});
+            const H = () => pg.evaluate(() => { const c = document.getElementById("clmCard"); return c ? Math.round(c.getBoundingClientRect().height) : -1; });
+            const tab = async p => { await pg.locator(`nav button[data-p='${p}']`).first().click(); await pg.waitForTimeout(4000); };
+            await tab("signal");
+            await pg.waitForSelector("#spCb option:nth-child(3)", { state: "attached", timeout: 60000 });
+            const opt = await pg.evaluate(() => [...document.querySelectorAll("#spCb option")].map(o => o.value).filter(v => v.startsWith("◆")));
+            console.log(`組合下拉 ${opt.length} 組`);
+            await pg.selectOption("#spCb", opt[0]); await pg.waitForTimeout(5000);
+            const h1 = await H(); await pg.screenshot({ path: "shots/flow_1_signal.png", fullPage: true });
+            await tab("lab"); await pg.screenshot({ path: "shots/flow_2_lab.png", fullPage: true });
+            await tab("signal"); await pg.waitForTimeout(3000);
+            const h2 = await H(); const sel = await pg.evaluate(() => document.getElementById("spCb").value);
+            await pg.screenshot({ path: "shots/flow_3_back.png", fullPage: true });
+            console.log(`${h1 > 50 ? "✓" : "✗"} 選 ${opt[0]} 口數卡高 ${h1}`); if (h1 <= 50) bad++;
+            console.log(`${h2 > 50 && sel === opt[0] ? "✓" : "✗"} 原型研究→回訊號區：選 ${sel}，口數卡高 ${h2}`); if (!(h2 > 50 && sel === opt[0])) bad++;
+            const r = await pg.goto(BASE + "/data_adm_combo_scan.html", { waitUntil: "networkidle" }).catch(() => null);
+            const a = pg.locator("a[href*='#lab=']").first();
+            const na = await pg.locator("a[href*='#lab=']").count();
+            console.log(`組合掃描 HTTP ${r ? r.status() : "失敗"}，↗ 連結 ${na} 個`);
+            if (na) {
+              const href = await a.getAttribute("href"); await pg.goto(new URL(href, BASE + "/data_adm_combo_scan.html").href, { waitUntil: "networkidle" }).catch(() => {});
+              await pg.waitForTimeout(8000);
+              const t = await pg.evaluate(() => document.body.innerText);
+              const okLab = !/載不到/.test(t) && /權益|損益/.test(t);
+              await pg.screenshot({ path: "shots/flow_4_arrow.png", fullPage: true });
+              console.log(`${okLab ? "✓" : "✗"} ↗ ${href.slice(0, 80)} → 原型研究${okLab ? "有權益／損益" : "異常"}`); if (!okLab) bad++;
+              await tab("signal"); await pg.waitForTimeout(3000);
+              const h3 = await H(); console.log(`${h3 > 50 ? "✓" : "✗"} ↗ 後回訊號區 口數卡高 ${h3}`); if (h3 <= 50) bad++;
+              await pg.screenshot({ path: "shots/flow_5_back.png", fullPage: true });
+            } else bad++;
           }
           console.log("頁面 JS 錯誤：", errs.length ? errs.join(" | ") : "無");
           await b.close();
