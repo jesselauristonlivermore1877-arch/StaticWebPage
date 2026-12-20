@@ -37,6 +37,8 @@ jobs:
         run: pip install -c "$GITHUB_WORKSPACE/CustomerServiceANDSales/requirements-lock.txt" requests certifi
       - name: 美股大廠資本支出
         working-directory: CustomerServiceANDSales
+        env:
+          GEA_SEC_UA: ${{ secrets.SEC_UA }}   # E96-UA：SEC 要「名稱＋聯絡信箱」；值只在 secret，程式不印
         run: python tools/us_capex.py --site ../StaticWebPage
       - name: 提交
         working-directory: StaticWebPage

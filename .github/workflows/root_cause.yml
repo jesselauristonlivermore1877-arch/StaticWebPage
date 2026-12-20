@@ -143,6 +143,7 @@ jobs:
           GEMINI_QUOTA_STATE: ${{ github.workspace }}/StaticWebPage/data/gemini_quota/root_cause.json
           GEMINI_QUOTA_SHARED: ${{ github.workspace }}/StaticWebPage/data/gemini_quota
           GEMINI_TASK_ROUTE: api
+          GEA_SEC_UA: ${{ secrets.SEC_UA }}   # E96-UA：SEC 要「名稱＋聯絡信箱」；值只在 secret，程式不印
         run: python tools/root_cause.py --site ../StaticWebPage --offday today
       - name: 敏感字關卡重跑（resanitize）
         if: inputs.resanitize != ''
@@ -162,6 +163,7 @@ jobs:
           GEA_TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           GEMINI_TASK_ROUTE: api
           RC_HINTS: ${{ inputs.hints }}
+          GEA_SEC_UA: ${{ secrets.SEC_UA }}   # E96-UA：SEC 要「名稱＋聯絡信箱」；值只在 secret，程式不印
         run: |
           IFS=',' read -ra L <<< "$CASES"
           for c in "${L[@]}"; do

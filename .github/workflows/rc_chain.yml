@@ -41,6 +41,8 @@ jobs:
         run: pip install -c "$GITHUB_WORKSPACE/CustomerServiceANDSales/requirements-lock.txt" requests certifi numpy feedparser googlenewsdecoder beautifulsoup4 yfinance curl_cffi
       - name: 美國官方來源
         working-directory: CustomerServiceANDSales
+        env:
+          GEA_SEC_UA: ${{ secrets.SEC_UA }}   # E96-UA：SEC 要「名稱＋聯絡信箱」；值只在 secret，程式不印
         run: python tools/us_official.py --site ../StaticWebPage --days 3 || echo "✗ 美國官方來源失敗（繼續事件鏈）"
       - name: 比特幣報價
         working-directory: CustomerServiceANDSales

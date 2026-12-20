@@ -197,6 +197,8 @@ jobs:
         working-directory: code
         continue-on-error: true
         timeout-minutes: 4
+        env:
+          GEA_SEC_UA: ${{ secrets.SEC_UA }}   # E96-UA：SEC 要「名稱＋聯絡信箱」；值只在 secret，程式不印
         # 🟢 12-11 雲端新54：失敗時把錯誤最後一行（SystemExit 原因）一起寫進 run_warn.txt → run_issues.json／監控牆「這一班沒更新」
         run: |
           python tools/event_imp.py --site ../site --out ../site/docs/data/event_imp.json 2> >(tee "$RUNNER_TEMP/event_imp.err" >&2) || {

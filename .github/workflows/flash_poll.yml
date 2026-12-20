@@ -22,12 +22,11 @@
 #       記在 latest.json 頂層；同一小時最多 6 次）。時間戳不算變。
 #   (d) 推送衝突不用 -X theirs：rebase／push 失敗就放棄這輪（下一輪
 #       重算、重比，不會丟），絕不蓋到別的 workflow 的檔。
-#   (e) SEC 在 Actions 裡沒有 GEA_SEC_UA：poll_once 跳過 SEC、記 log、
-#       其餘 9 個來源照常跑。絕對不把 email 寫進 workflow、不設 secret，
-#       由總指揮定奪（見 MANIFEST.txt）。
-#   唯一的 secret 引用是 StaticWebPage 已有的 CODE_REPO_TOKEN
-#   （api_feeds.yml 已在用，供 checkout 私人程式庫）；本 workflow
-#   沒有新增任何 secret、不設 EIA／CONGRESS／YOUTUBE／SEC 相關 secret。
+#   (e) SEC：12-19 E96-UA 起「輪詢一輪」帶 GEA_SEC_UA＝secrets.SEC_UA
+#       （Evans 12-20：SEC 聯絡信箱存成 SEC_UA，W 存）→ SEC 來源恢復；
+#       secret 沒設或空白時 poll_once 照舊跳過 SEC、記 log，其餘來源照常。
+#       email 不寫進 workflow、程式不印 UA 值。
+#   secret 引用：CODE_REPO_TOKEN（checkout 私人程式庫）、SEC_UA（SEC User-Agent）。
 #   GitHub 排程常延遲（api_feeds.yml 已註明），實際班距可能是 5–10 分鐘。
 #
 #   M12（2026-12-12）：新 workflow 的 schedule 一次都沒觸發（flash_poll
@@ -109,8 +108,8 @@ jobs:
         working-directory: CustomerServiceANDSales
         env:
           PYTHONUNBUFFERED: "1"
-          # 注意：不設 GEA_SEC_UA——Actions 裡沒有 SEC 聯絡 email，
-          # poll_once 會跳過 SEC 並記 log（見檔案頭 (d) 與 MANIFEST）。
+          GEA_SEC_UA: ${{ secrets.SEC_UA }}   # E96-UA：SEC 要「名稱＋聯絡信箱」；值只在 secret，程式不印
+          # 12-19 E96-UA：Evans 12-20 同意存 secret SEC_UA → 恢復 SEC 來源（secret 沒設時 poll_once 照舊跳過 SEC 並記 log）
         run: |
           sample=""; [ "${{ inputs.sample }}" = "1" ] && sample="--sample"
           python research/flash/poll_once.py \

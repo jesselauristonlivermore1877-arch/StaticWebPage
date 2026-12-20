@@ -48,6 +48,7 @@ jobs:
         env:
           END: ${{ inputs.end }}
           PYTHONUNBUFFERED: "1"
+          GEA_SEC_UA: ${{ secrets.SEC_UA }}   # E96-UA：SEC 要「名稱＋聯絡信箱」；值只在 secret，程式不印
         run: |
           if [ -n "$END" ]; then E="--end $END"; else E=""; fi
           python tools/weekly_ctx.py --site ../StaticWebPage $E --patch-edm --tg "$RUNNER_TEMP/tg.txt"

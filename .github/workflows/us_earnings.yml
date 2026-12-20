@@ -55,6 +55,8 @@ jobs:
       - name: 偵測新財報
         id: chk
         working-directory: CustomerServiceANDSales
+        env:
+          GEA_SEC_UA: ${{ secrets.SEC_UA }}   # E96-UA：SEC 要「名稱＋聯絡信箱」；值只在 secret，程式不印
         run: |
           if [ -n "${{ inputs.ticker }}" ]; then echo "new=1" >> "$GITHUB_OUTPUT"; exit 0; fi
           python tools/us_earnings.py --site ../StaticWebPage --check --days 3
@@ -69,6 +71,7 @@ jobs:
         working-directory: CustomerServiceANDSales
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEA_SEC_UA: ${{ secrets.SEC_UA }}   # E96-UA：SEC 要「名稱＋聯絡信箱」；值只在 secret，程式不印
         run: |
           if [ -n "${{ inputs.ticker }}" ]; then
             python tools/us_earnings.py --site ../StaticWebPage --ticker "${{ inputs.ticker }}" ${{ inputs.acc && format('--acc {0}', inputs.acc) || '' }}
@@ -79,6 +82,8 @@ jobs:
       - name: XBRL 對帳（每天 UTC 13 點那班）
         if: github.event_name == 'schedule' && github.event.schedule == '47 * * * *'
         working-directory: CustomerServiceANDSales
+        env:
+          GEA_SEC_UA: ${{ secrets.SEC_UA }}   # E96-UA：SEC 要「名稱＋聯絡信箱」；值只在 secret，程式不印
         run: |
           if [ "$(date -u +%H)" = "13" ]; then python tools/us_earnings.py --site ../StaticWebPage --recheck || echo "✗ XBRL 對帳失敗（下次再試）"; fi
       - name: 影片腳本打包
