@@ -270,9 +270,54 @@
  "trend_check": [],
  "trend": {},
  "xbrl": {
-  "status": "待 10-Q／10-K",
-  "checks": [],
-  "checked": "2026-12-18 07:33"
+  "status": "✓ 一致",
+  "checks": [
+   {
+    "what": "總營收",
+    "news": 63613.0,
+    "xbrl": 63613.0,
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "form": "10-Q",
+    "accession": "0000723125-26-000044",
+    "filed": "2026-12-18",
+    "ok": true,
+    "mark": "✓"
+   },
+   {
+    "what": "營業現金流",
+    "news": 48248.0,
+    "xbrl": 48248.0,
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "form": "10-Q",
+    "accession": "0000723125-26-000044",
+    "filed": "2026-12-18",
+    "ok": true,
+    "mark": "✓"
+   },
+   {
+    "what": "資本支出",
+    "news": 13210.0,
+    "xbrl": 13210.0,
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "form": "10-Q",
+    "accession": "0000723125-26-000044",
+    "filed": "2026-12-18",
+    "ok": true,
+    "mark": "✓"
+   },
+   {
+    "what": "稀釋 EPS（GAAP）",
+    "news": 41.19,
+    "xbrl": 41.19,
+    "tag": "EarningsPerShareDiluted",
+    "form": "10-Q",
+    "accession": "0000723125-26-000044",
+    "filed": "2026-12-18",
+    "ok": true,
+    "mark": "✓"
+   }
+  ],
+  "checked": "2026-12-20 21:50"
  },
  "built": "2026-12-18 07:33",
  "note": "數字由程式從 SEC 8-K EX-99.1（公司新聞稿）表格與內文摘出；單位見 unit。季增比上一季 8-K、年增比新聞稿去年同期欄。現金流量表為年初累計時，單季由程式相減（calc 欄寫明）。10-Q／10-K 出來後以 XBRL companyfacts 再對一次（xbrl 欄）。資料整理，非投資建議。",
