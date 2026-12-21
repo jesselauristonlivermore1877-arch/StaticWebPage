@@ -434,7 +434,7 @@ jobs:
         id: pickedm
         working-directory: code
         continue-on-error: true
-        timeout-minutes: 7   # 12-04 雲端新41：加熱門個股期（期交所抓 20 日約 45 秒）5→7
+        timeout-minutes: 10   # 12-21 Muse：12-21 10:09 班跑 433 秒被 7 分鐘砍（平常 244～260 秒）；外部抓取慢一班就整份沿用上一份，放寬到 10
         env:
           PYTHONUNBUFFERED: "1"
           # 11-09（【舊】總指揮代推，雲端G2（六）2）：edm_fit_check 過半判超出＝檢查異常時要發 TG
