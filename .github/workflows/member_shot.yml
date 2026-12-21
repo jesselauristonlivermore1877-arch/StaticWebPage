@@ -101,39 +101,48 @@ jobs:
               if (st !== 200) bad++;
             }
           }
-          // 12-21 W：Evans「會員站驗收一律實登」→ 口數卡切頁與組合掃描 ↗ 實際走一次
+          // 12-21 W：Evans「會員站驗收一律實登」→ 口數卡實際走一次；E176c：套餐、掃描組合 ↗、單支、加減成分四種都要出卡且會變
           if ((process.env.FLOW || "").includes("lots")) {
             await pg.setViewportSize({ width: 1366, height: 900 });
-            await pg.goto(BASE + "/", { waitUntil: "networkidle" }).catch(() => {});
-            const H = () => pg.evaluate(() => { const c = document.getElementById("clmCard"); return c ? Math.round(c.getBoundingClientRect().height) : -1; });
+            const e0 = errs.length;
+            const CARD = () => pg.evaluate(() => { const c = document.getElementById("clmCard"); if (!c || c.style.display === "none") return null;
+              return { h: Math.round(c.getBoundingClientRect().height), k: [...c.querySelectorAll(".cl-k b")].map(b => b.textContent).join("/") }; });
+            const wait = async () => { await pg.waitForFunction(() => { const c = document.getElementById("clmCard"); return c && c.style.display !== "none" && c.querySelector(".cl-k b"); }, null, { timeout: 45000 }).catch(() => {}); await pg.waitForTimeout(2000); return CARD(); };
             const tab = async p => { await pg.locator(`nav button[data-p='${p}']`).first().click(); await pg.waitForTimeout(4000); };
+            const ok = (t, c, prev) => { const g = c && c.h > 50 && c.k && (!prev || c.k !== prev.k); console.log(`${g ? "✓" : "✗"} ${t}：${c ? `卡高 ${c.h}、賺／賠日平均口數等 ${c.k}` : "沒有卡"}${prev ? `（前一個 ${prev.k}）` : ""}`); if (!g) bad++; return c; };
+            await pg.goto(BASE + "/", { waitUntil: "networkidle" }).catch(() => {});
             await tab("signal");
             await pg.waitForSelector("#spCb option:nth-child(3)", { state: "attached", timeout: 60000 });
             const opt = await pg.evaluate(() => [...document.querySelectorAll("#spCb option")].map(o => o.value).filter(v => v.startsWith("◆")));
             console.log(`組合下拉 ${opt.length} 組`);
-            await pg.selectOption("#spCb", opt[0]); await pg.waitForTimeout(5000);
-            const h1 = await H(); await pg.screenshot({ path: "shots/flow_1_signal.png", fullPage: true });
-            await tab("lab"); await pg.screenshot({ path: "shots/flow_2_lab.png", fullPage: true });
-            await tab("signal"); await pg.waitForTimeout(3000);
-            const h2 = await H(); const sel = await pg.evaluate(() => document.getElementById("spCb").value);
-            await pg.screenshot({ path: "shots/flow_3_back.png", fullPage: true });
-            console.log(`${h1 > 50 ? "✓" : "✗"} 選 ${opt[0]} 口數卡高 ${h1}`); if (h1 <= 50) bad++;
-            console.log(`${h2 > 50 && sel === opt[0] ? "✓" : "✗"} 原型研究→回訊號區：選 ${sel}，口數卡高 ${h2}`); if (!(h2 > 50 && sel === opt[0])) bad++;
+            await pg.selectOption("#spCb", opt[0]);
+            const c1 = ok(`① 套餐 ${opt[0]}`, await wait());
+            await pg.screenshot({ path: "shots/flow_1_package.png", fullPage: true });
+            await tab("lab"); await tab("signal"); await pg.waitForTimeout(2000);
+            const sel = await pg.evaluate(() => document.getElementById("spCb").value);
+            const cb = await CARD(); console.log(`${cb && cb.h > 50 && sel === opt[0] ? "✓" : "✗"} 原型研究→回訊號區：選 ${sel}，${cb ? "卡高 " + cb.h : "沒有卡"}`); if (!(cb && cb.h > 50 && sel === opt[0])) bad++;
             const r = await pg.goto(BASE + "/data_adm_combo_scan.html", { waitUntil: "networkidle" }).catch(() => null);
-            const a = pg.locator("a[href*='#lab=']").first();
-            const na = await pg.locator("a[href*='#lab=']").count();
-            console.log(`組合掃描 HTTP ${r ? r.status() : "失敗"}，↗ 連結 ${na} 個`);
-            if (na) {
-              const href = await a.getAttribute("href"); await pg.goto(new URL(href, BASE + "/data_adm_combo_scan.html").href, { waitUntil: "networkidle" }).catch(() => {});
-              await pg.waitForTimeout(8000);
+            const hrefs = await pg.evaluate(() => [...document.querySelectorAll("a[href*='#lab=']")].map(a => [a.textContent.trim(), a.getAttribute("href")]));
+            console.log(`組合掃描 HTTP ${r ? r.status() : "失敗"}，↗ 連結 ${hrefs.length} 個`);
+            const h1 = hrefs.find(x => /掃描組合 1/.test(x[0])) || hrefs[0], hs = hrefs.find(x => /^#?.*lab=c:[^,]+$/.test(x[1]) || /^index\.html#lab=[^,]+$/.test(x[1]));
+            if (h1) {
+              await pg.goto(BASE + "/" + h1[1], { waitUntil: "networkidle" }).catch(() => {});
               const t = await pg.evaluate(() => document.body.innerText);
-              const okLab = !/載不到/.test(t) && /權益|損益/.test(t);
-              await pg.screenshot({ path: "shots/flow_4_arrow.png", fullPage: true });
-              console.log(`${okLab ? "✓" : "✗"} ↗ ${href.slice(0, 80)} → 原型研究${okLab ? "有權益／損益" : "異常"}`); if (!okLab) bad++;
-              await tab("signal"); await pg.waitForTimeout(3000);
-              const h3 = await H(); console.log(`${h3 > 50 ? "✓" : "✗"} ↗ 後回訊號區 口數卡高 ${h3}`); if (h3 <= 50) bad++;
-              await pg.screenshot({ path: "shots/flow_5_back.png", fullPage: true });
-            } else bad++;
+              if (/載不到/.test(t)) { console.log("✗ ↗ 原型研究載不到"); bad++; }
+              const c2 = ok(`② ${h1[0]}（原型研究）`, await wait(), c1);
+              await pg.screenshot({ path: "shots/flow_2_arrow.png", fullPage: true });
+              await pg.evaluate(() => { LABS.pop(); labSave(true); labUI(); });
+              const c4 = ok(`④ 研究組合減一支（剩 ${await pg.evaluate(() => LABS.length)} 支）`, await wait(), c2);
+              await pg.evaluate(() => { LABS.push("c:5_10"); labSave(true); labUI(); });
+              ok(`④ 研究組合加 c:5_10（${await pg.evaluate(() => LABS.length)} 支）`, await wait(), c4);
+              await pg.screenshot({ path: "shots/flow_4_edit.png", fullPage: true });
+            } else { console.log("✗ 找不到掃描組合 ↗"); bad++; }
+            if (hs) {
+              await pg.goto(BASE + "/" + hs[1].replace("index.html", "index.html?s=1"), { waitUntil: "networkidle" }).catch(() => {});
+              ok(`③ 單支 ${hs[0]}（原型研究）`, await wait(), c1);
+              await pg.screenshot({ path: "shots/flow_3_single.png", fullPage: true });
+            } else { console.log("✗ 找不到單支 ↗"); bad++; }
+            console.log(`${errs.length === e0 ? "✓" : "✗"} 口數流程 JS 錯誤 ${errs.length - e0}`); if (errs.length !== e0) bad++;
           }
           console.log("頁面 JS 錯誤：", errs.length ? errs.join(" | ") : "無");
           await b.close();
