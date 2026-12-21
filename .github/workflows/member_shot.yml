@@ -19,7 +19,7 @@ on:
         required: false
         default: ""
       flow:
-        description: "clab＝原型研究組合清單面板（E176h 測試頁）點列換組；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
+        description: "clab＝原型研究組合清單面板（E176h 測試頁）點列換組、clabprod＝同一流程跑正式頁；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
         required: false
         default: ""
 
@@ -233,8 +233,9 @@ jobs:
             for (const w of [375, 1366]) {
               await pg.setViewportSize({ width: w, height: w < 500 ? 844 : 900 });
               const e0 = errs.length;
-              const r = await pg.goto(BASE + "/data_adm_pv_combo_lab.html", { waitUntil: "networkidle" }).catch(() => null);
-              console.log(`${r && r.status() === 200 ? "✓" : "✗"} ${w}px 測試頁 HTTP ${r ? r.status() : "失敗"}`);
+              const PG = (process.env.FLOW || "").includes("clabprod") ? "/" : "/data_adm_pv_combo_lab.html";   // clabprod＝正式 index.html（E176h 12-21 換正式）
+              const r = await pg.goto(BASE + PG, { waitUntil: "networkidle" }).catch(() => null);
+              console.log(`${r && r.status() === 200 ? "✓" : "✗"} ${w}px ${PG} HTTP ${r ? r.status() : "失敗"}`);
               await pg.locator("nav button[data-p='lab']").first().click().catch(() => {});
               await pg.waitForSelector("#gclLab tr.r", { state: "visible", timeout: 60000 }).catch(() => {});
               await pg.waitForTimeout(4000);
