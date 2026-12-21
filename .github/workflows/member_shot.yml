@@ -191,6 +191,17 @@ jobs:
             console.log(`${ok1 ? "✓" : "✗"} ◆PK01 風報比 ${rr}＝淨利 ${net} ÷ 最大回撤 ${mdd}＝${(net / mdd).toFixed(4)}`); if (!ok1) bad++;
             console.log(`${isFinite(mar) ? "✓" : "✗"} ◆PK01 MAR ${v["MAR（年化報酬 ÷ 最大回撤率）"]}`); if (!isFinite(mar)) bad++;
             await pg.screenshot({ path: "shots/kpi_pk01.png", fullPage: false });
+            // 單支 C:5_10（原型研究、1 口）：印同一組數字（修前／修後比對用）
+            await pg.goto(BASE + "/index.html?k=2#lab=c:5_10", { waitUntil: "networkidle" }).catch(() => {});
+            await pg.waitForTimeout(9000);
+            const v2 = await pg.evaluate(() => {
+              const labs = ["淨利（點）", "最大回撤（逐筆）", "風報比（淨利 ÷ 最大回撤，點數）", "MAR（年化報酬 ÷ 最大回撤率）", "年化報酬（無槓桿、複利）", "淨利率（無槓桿）"], o = {};
+              const all = [...document.querySelectorAll("#p-signal *")].filter(e => e.offsetParent && e.children.length === 0);
+              labs.forEach(l => { const e = all.find(x => x.textContent.trim() === l); if (e) o[l] = e.parentElement.textContent.replace(l, "").trim(); });
+              return o; });
+            console.log(`KPI 單支 C:5_10 ${JSON.stringify(v2)}`);
+            console.log(`${v2["淨利（點）"] ? "✓" : "✗"} 單支 C:5_10 績效卡有數字`); if (!v2["淨利（點）"]) bad++;
+            await pg.screenshot({ path: "shots/kpi_c5_10.png", fullPage: false });
             console.log(`${errs.length === e0 ? "✓" : "✗"} KPI 流程 JS 錯誤 ${errs.length - e0}`); if (errs.length !== e0) bad++;
           }
           console.log("頁面 JS 錯誤：", errs.length ? errs.join(" | ") : "無");
