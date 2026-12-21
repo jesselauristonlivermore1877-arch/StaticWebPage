@@ -1,10 +1,9 @@
 {
- "asof": "2026-12-22 02:25",
+ "asof": "2026-12-22 05:30",
  "first_stale": {
   "data/registry/officials_src.json|名單查證": "2026-12-22",
   "docs/data/broker.json|券商報告與目標價整理": "2026-12-22",
-  "docs/data/pick_edm.json#aetf_f_00986A|EDM 主動式 ETF・00986A・台新龍頭成長〔aetf_f_00986A〕": "2026-12-22",
-  "docs/data/pick_edm.json#aetf_h_00415A|EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕": "2026-12-22"
+  "docs/data/pick_edm.json#aetf_f_00986A|EDM 主動式 ETF・00986A・台新龍頭成長〔aetf_f_00986A〕": "2026-12-22"
  },
  "rows": [
   {
@@ -2973,12 +2972,12 @@
   {
    "name": "EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00415A",
-   "date": "2026-12-18",
+   "date": "2026-12-21",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 4,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
    "note": "",
@@ -4854,21 +4853,21 @@
   {
    "name": "EDM 轉折流向・法人籌碼・法人轉向〔tf_chip〕",
    "path": "docs/data/pick_edm.json#tf_chip",
-   "date": "2026-12-21",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 0,
-   "lag_td": 0,
-   "days": 1,
+   "lag_td": 2,
+   "days": 5,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
-   "note": "",
+   "note": "今天核對沒過、沒出卡（上次通過 12-17）：族群 3 日平均籌碼最大差 1.4894%（('測試設備與介面', '2026-12-21', -3.7085, -5.276)）> 容許 0.05；2026-12-21 up：trail_flow 0.148 ≠ 重算 0.1111111111111111",
    "why": [],
-   "blocked": false,
+   "blocked": true,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 1
   },
   {
    "name": "EDM 轉折流向・族群轉向〔tf_turn〕",
@@ -5926,11 +5925,11 @@
   {
    "name": "尾部相依現行組合（程式績效）",
    "path": "docs/data/tail_combo.json",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 每週 tools/tail_combo.py（perf_legs）→ 雲端 build_web 複製",
    "who": "W",
@@ -5958,11 +5957,11 @@
   {
    "name": "正式站巡檢",
    "path": "docs/data/site_smoke.json",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 site_smoke.yml",
    "who": "雲端",
@@ -6357,11 +6356,11 @@
   {
    "name": "EIA 每週原油庫存（官方 API；預覽 docs/preview/api_feeds/）",
    "path": "docs/data/api_feeds/eia_wpsr.json",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 api_feeds.yml tools/api_feeds.py eia（每小時 :41；公布後 3 小時內每班、平常 20 小時一次）",
    "who": "雲端",
@@ -6908,7 +6907,7 @@
    "allow_until": null
   }
  ],
- "n_stale": 4,
+ "n_stale": 3,
  "tg_day": "2026-12-21",
  "fp": {
   "insider_mp": {
