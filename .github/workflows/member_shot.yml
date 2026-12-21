@@ -19,7 +19,7 @@ on:
         required: false
         default: ""
       flow:
-        description: "lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
+        description: "single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
         required: false
         default: ""
 
@@ -143,6 +143,32 @@ jobs:
               await pg.screenshot({ path: "shots/flow_3_single.png", fullPage: true });
             } else { console.log("✗ 找不到單支 ↗"); bad++; }
             console.log(`${errs.length === e0 ? "✓" : "✗"} 口數流程 JS 錯誤 ${errs.length - e0}`); if (errs.length !== e0) bad++;
+          }
+          // 12-21 W E176e：組合掃描頁「單支掃描（各族前 10）」：SW1 分頁有前 10＋現用列、↗ 可開原型研究（有口數卡）、JS 0
+          if ((process.env.FLOW || "").includes("single")) {
+            await pg.setViewportSize({ width: 1366, height: 900 });
+            const e0 = errs.length;
+            const r = await pg.goto(BASE + "/data_adm_combo_scan.html", { waitUntil: "networkidle" }).catch(() => null);
+            const info = await pg.evaluate(() => { const s = document.getElementById("famSel"); if (!s) return null;
+              s.value = "SW1"; s.dispatchEvent(new Event("change"));
+              const d = [...document.querySelectorAll(".fam")].find(x => x.dataset.fam === "SW1"), rows = d ? [...d.querySelectorAll("tbody tr")] : [];
+              return { opts: s.options.length, vis: d && d.style.display !== "none", n: rows.length, cur: rows.filter(x => x.classList.contains("currow")).map(x => x.textContent.slice(0, 60)),
+                       first: rows[0] ? rows[0].querySelector("a").getAttribute("href") : null, top3: rows.slice(0, 3).map(x => [...x.querySelectorAll("td")].slice(1, 5).map(t => t.textContent).join(" | ")) }; });
+            console.log(`組合掃描 HTTP ${r ? r.status() : "失敗"}；單支掃描 ${JSON.stringify(info)}`);
+            const g = info && info.vis && info.n >= 2 && info.cur.length >= 1 && info.first;
+            console.log(`${g ? "✓" : "✗"} SW1 分頁：${info ? info.n : 0} 列（含現用 ${info ? info.cur.length : 0} 列）`); if (!g) bad++;
+            await pg.locator("#famSel").scrollIntoViewIfNeeded().catch(() => {});
+            await pg.screenshot({ path: "shots/single_1_sw1.png", fullPage: false });
+            if (info && info.first) {
+              await pg.goto(BASE + "/" + info.first.replace("index.html", "index.html?s=2"), { waitUntil: "networkidle" }).catch(() => {});
+              await pg.waitForFunction(() => { const c = document.getElementById("clmCard"); return c && c.style.display !== "none" && c.querySelector(".cl-k b"); }, null, { timeout: 45000 }).catch(() => {});
+              const c = await pg.evaluate(() => { const c = document.getElementById("clmCard"); return c && c.style.display !== "none" ? Math.round(c.getBoundingClientRect().height) : 0; });
+              const t = await pg.evaluate(() => document.body.innerText);
+              const ok = c > 50 && !/載不到/.test(t);
+              console.log(`${ok ? "✓" : "✗"} SW1 第 1 名 ↗ 開原型研究：口數卡高 ${c}`); if (!ok) bad++;
+              await pg.screenshot({ path: "shots/single_2_lab.png", fullPage: true });
+            }
+            console.log(`${errs.length === e0 ? "✓" : "✗"} 單支掃描流程 JS 錯誤 ${errs.length - e0}`); if (errs.length !== e0) bad++;
           }
           console.log("頁面 JS 錯誤：", errs.length ? errs.join(" | ") : "無");
           await b.close();
