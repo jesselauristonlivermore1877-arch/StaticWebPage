@@ -239,13 +239,13 @@ jobs:
               await pg.waitForSelector("#gclLab tr.r", { state: "visible", timeout: 60000 }).catch(() => {});
               await pg.waitForTimeout(4000);
               const sig = () => pg.evaluate(() => ({ labs: (typeof LABS !== "undefined" ? LABS : []).join(","), kpi: (document.getElementById("sKpi") || {}).innerText || "",
-                eq: ((document.querySelector("#sEq svg path:last-of-type") || {}).getAttribute ? document.querySelector("#sEq svg path:last-of-type").getAttribute("d") || "" : "").slice(-80),
+                eq: (() => { const h = ((document.getElementById("sEq") || {}).innerHTML || "") + "|" + ((document.getElementById("sChart") || {}).innerHTML || ""); let x = 0; for (let i = 0; i < h.length; i++) x = (x * 31 + h.charCodeAt(i)) | 0; return x + ":" + h.length; })(),
                 sw: document.documentElement.scrollWidth > window.innerWidth + 1 }));
               const s0 = await sig();
               await pg.locator("#gclLab").scrollIntoViewIfNeeded().catch(() => {});
               await pg.screenshot({ path: `shots/clab_before_${w}.png`, fullPage: false });
               await pg.locator("#gclLab .gcl-tabs button[data-t='scan_c']").click();
-              const row = pg.locator("#gclLab tr.r").first();
+              const row = pg.locator("#gclLab tr.r").nth(w < 500 ? 0 : 1);       // 兩種寬度點不同列（上一輪的選擇會存著）
               const want = await row.evaluate(tr => tr.querySelector("td.nm").innerText.split("\n")[0]);
               await row.click();
               await pg.waitForFunction(k => (document.getElementById("sKpi") || {}).innerText !== k, s0.kpi, { timeout: 60000 }).catch(() => {});
@@ -254,7 +254,7 @@ jobs:
               const sel = await pg.evaluate(() => { const t = document.querySelector("#gclLab tr.sel td.nm"); return t ? t.innerText.split("\n")[0] : ""; });
               await pg.screenshot({ path: `shots/clab_after_${w}.png`, fullPage: true });
               const g = s1.labs && s1.labs !== s0.labs && s1.kpi !== s0.kpi && s1.eq !== s0.eq && sel === want && !s1.sw && errs.length === e0;
-              console.log(`${g ? "✓" : "✗"} ${w}px 點「${want}」：成分 ${s0.labs.split(",").length}→${s1.labs.split(",").length} 支（${s1.labs}）；績效卡${s1.kpi !== s0.kpi ? "有換" : "沒換"}；權益曲線${s1.eq !== s0.eq ? "有換" : "沒換"}；標亮「${sel}」；${s1.sw ? "⚠ 有橫向捲動" : "沒有橫向捲動"}；JS 錯誤 ${errs.length - e0}`);
+              console.log(`${g ? "✓" : "✗"} ${w}px 點「${want}」：成分 ${s0.labs.split(",").length}→${s1.labs.split(",").length} 支（${s1.labs}）；績效卡${s1.kpi !== s0.kpi ? "有換" : "沒換"}；權益曲線＋K 棒${s1.eq !== s0.eq ? "有換" : "沒換"}；標亮「${sel}」；${s1.sw ? "⚠ 有橫向捲動" : "沒有橫向捲動"}；JS 錯誤 ${errs.length - e0}`);
               console.log(`   前：${s0.kpi.replace(/\s+/g, " ").slice(0, 120)}`);
               console.log(`   後：${s1.kpi.replace(/\s+/g, " ").slice(0, 120)}`);
               if (!g) bad++;
