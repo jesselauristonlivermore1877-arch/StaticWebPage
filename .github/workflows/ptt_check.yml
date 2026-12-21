@@ -1,0 +1,76 @@
+# ptt_check.yml ─ PTT Stock ≥50 推每日對照（D10，2026-12-21；M92 第 4 項常態化，總指揮裁全採）
+#   程式：CustomerServiceANDSales tools/ptt_check.py（PTT 抓法沿用 tools/video_radar.py：over18 cookie、間隔 ≥1 秒、驗證頁停不繞）
+#   輸出：data/ptt_check/<台北日期>.json（不對外；維運合約 ptt_check，research/freshness/contracts.json）
+#   對照：當天 ≥50 推（爆＝100）逐篇對 市場快訊 docs/data/flash/latest.json、產業訊息 docs/data/news_live.json
+#         （當天 00:00～隔天 12:00 台北的每一版，git 歷史）、熱度榜 data/video_radar/heat_<日期>.json 前 10；三處都沒有＝red。
+#   為什麼在 Actions：PTT 雲端容器連不到（proxy 403）。
+#   班次：台北 23:50 對當天；隔天 12:10 再對前一天一次（熱度榜完整版、隔天補報都進來後的定稿）。
+#   ⚠ M12 前例：新 workflow 的 schedule 可能一直不觸發（flash_poll 上線 10 小時 0 班）；上線後看第一班有沒有跑，
+#     沒跑就手動 dispatch 一次確認程式正常，再由總指揮決定改接力或併進既有 workflow（例如 daily.yml 尾端一步）。
+#   secret：CODE_REPO_TOKEN（checkout 私人程式庫，同 flash_poll.yml）。
+name: PTT 高推每日對照（D10）
+
+on:
+  schedule:
+    - cron: "50 15 * * *"   # 台北 23:50，對當天
+    - cron: "10 4 * * *"    # 台北 12:10，對前一天（定稿）
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "台北日期 YYYY-MM-DD（空白＝依班次自動）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ptt-check
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+          fetch-depth: 1
+      - name: 補兩天歷史（快訊／產業訊息每一版）
+        working-directory: StaticWebPage
+        run: git fetch -q --shallow-since="$(date -u -d '-3 days' +%FT%TZ)" origin main || true
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - name: 對照
+        working-directory: CustomerServiceANDSales
+        env:
+          PYTHONUNBUFFERED: "1"
+          D_IN: ${{ inputs.date }}
+        run: |
+          D="$D_IN"
+          if [ -z "$D" ]; then
+            H=$(TZ=Asia/Taipei date +%H)
+            if [ "$((10#$H))" -lt 18 ]; then D=$(TZ=Asia/Taipei date -d '-1 day' +%F); else D=$(TZ=Asia/Taipei date +%F); fi
+          fi
+          python tools/ptt_check.py --site ../StaticWebPage --date "$D"
+      - name: 提交
+        working-directory: StaticWebPage
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ptt_check
+          if git diff --staged --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -qm "data: PTT 高推每日對照 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          echo "推送失敗三次，放棄這班（下一班重算）"; exit 1
