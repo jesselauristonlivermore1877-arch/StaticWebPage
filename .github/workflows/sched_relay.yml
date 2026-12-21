@@ -53,7 +53,7 @@ jobs:
           WL = ["api_feeds", "market_alert", "news_live", "ops_wall", "rc_chain", "rc_live",
                 "census", "threads", "backfill_insider", "backfill_extra", "todo_board",
                 "ir_watch", "live_watch", "guidance", "cot", "cb_daily", "wf_watch", "macro_report",
-                "progress_muse", "progress", "combo_scan", "settle_arb", "kol_watch"]   # 12-18【新】：原生排程從沒跑過，Muse 回報
+                "progress_muse", "progress", "combo_scan", "settle_arb", "kol_watch", "weekly_ctx", "us_earnings"]   # 12-21 Muse：weekly_ctx 週六班被取消沒人補、us_earnings 漏 3 班，兩支都不看 event_name 分支（us_earnings 的 --recheck 只在 :47 schedule 班跑，補跑班跳過 recheck、偵測照跑）   # 12-18【新】：原生排程從沒跑過，Muse 回報
           GRACE = dt.timedelta(minutes=8)
           # 12-20 W（總指揮定奪）：本接力每 10 分鐘醒一次。每 15 分鐘一班的 workflow 若也寬限 8 分鐘，:15／:45 那兩班在 :20／:50 醒來時
           #   才過 5 分鐘（還在寬限內），:30／:00 醒來時「最近應跑」已換成下一班 → 永遠補不到，固定變 30 分鐘一班。寬限 4 分鐘 → 每小時 4 班、最長間隔 20 分鐘。
@@ -73,12 +73,17 @@ jobs:
               due = max(croniter(c, now).get_prev(dt.datetime) for c in crons)
               if now - due < GRACE_W.get(w, GRACE):
                   print(f"・{w}：應跑 {due:%m-%d %H:%M}Z，還在寬限內"); continue
-              r = gh("api", f"repos/{repo}/actions/workflows/{w}.yml/runs?per_page=1", "--jq", ".workflow_runs[0].created_at // \"\"")
-              last = r.stdout.strip()
+              r = gh("api", f"repos/{repo}/actions/workflows/{w}.yml/runs?per_page=5")
               if r.returncode != 0:
                   print(f"⚠ {w}：查不到執行紀錄（{r.stderr.strip()[:80]}），略過"); continue
+              runs = json.loads(r.stdout).get("workflow_runs", [])
+              last = runs[0]["created_at"] if runs else ""
               last_t = dt.datetime.fromisoformat(last.replace("Z", "+00:00")) if last else None
-              if last_t and last_t >= due:
+              # 12-21 Muse：被取消的班不算跑過（weekly_ctx 12-19 跑滿 20 分鐘被取消、之後沒人補，週報停一週）。
+              # 同一個應跑時點取消滿 2 班就停手交給人，防無限補跑。
+              n_cancel = sum(1 for x in runs if x.get("conclusion") == "cancelled"
+                             and dt.datetime.fromisoformat(x["created_at"].replace("Z", "+00:00")) >= due)
+              if last_t and last_t >= due and not (runs[0].get("conclusion") == "cancelled" and n_cancel < 2):
                   print(f"✓ {w}：應跑 {due:%m-%d %H:%M}Z，已在 {last_t:%m-%d %H:%M}Z 跑過"); continue
               n_fix += 1
               print(f"✗ {w}：應跑 {due:%m-%d %H:%M}Z，最後一次 {last or '從沒跑過'} → 補 dispatch")

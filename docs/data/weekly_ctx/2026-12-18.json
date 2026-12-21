@@ -1,0 +1,1197 @@
+{
+ "built": "2026-12-21 11:33",
+ "kind": "weekly_ctx",
+ "week": {
+  "mon": "2026-12-14",
+  "fri": "2026-12-18",
+  "prev_fri": "2026-12-11",
+  "cut_tw": "2026-12-19",
+  "label": "12/14～12/18"
+ },
+ "headline": "本週 12/14～12/18 三條主線：① 美國 11 月 PPI 年增 +5.7%、月增 −0.1%；核心 PPI 年增 +4.9%、月增 +0.4%（官方證實）；② 川普／晶片：America First at Work – President Trump Fortified American Energy Domi（官方證實）；③ 聯準會／升息：Fact Sheet: Trump Administration Terminates Refugee Status for Somali （官方證實）。",
+ "headline2": "週漲跌：台指期 +6.03%、費城半導體 +11.20%、比特幣 -2.62%（上週五收盤 → 本週五收盤）。",
+ "kpi": [
+  {
+   "key": "TX",
+   "name": "台指期",
+   "from": "2026-12-11",
+   "to": "2026-12-18",
+   "v0": 36554.0,
+   "v": 38757.0,
+   "pct": 6.03,
+   "unit": "",
+   "src": "期交所日行情（近月一般時段）",
+   "ref_src": "本站盤中台指期最後一分鐘（13:30，收盤前 15 分鐘，容許 1%）",
+   "note": ""
+  },
+  {
+   "key": "TWII",
+   "name": "加權指數",
+   "from": "2026-12-11",
+   "to": "2026-12-18",
+   "v0": 36814.39,
+   "v": 38437.38,
+   "pct": 4.41,
+   "unit": "",
+   "src": "Yahoo Finance ^TWII 日線（world_idx）",
+   "ref_src": "證交所大盤收盤（market_series）",
+   "note": ""
+  },
+  {
+   "key": "2330",
+   "name": "台積電",
+   "from": "2026-12-11",
+   "to": "2026-12-18",
+   "v0": 2010.0,
+   "v": 2125.0,
+   "pct": 5.72,
+   "unit": "",
+   "src": "本站個股K棒（stock_bars）",
+   "ref_src": "證交所日K庫（daily.npz）",
+   "note": ""
+  },
+  {
+   "key": "SOX",
+   "name": "費城半導體",
+   "from": "2026-12-11",
+   "to": "2026-12-18",
+   "v0": 9167.84,
+   "v": 10194.41,
+   "pct": 11.2,
+   "unit": "",
+   "src": "Yahoo Finance ^SOX 日線（world_idx）",
+   "ref_src": "根因追蹤每日檔的費半收盤",
+   "note": ""
+  },
+  {
+   "key": "NQ",
+   "name": "那斯達克 100 期貨",
+   "from": "2026-12-11",
+   "to": "2026-12-18",
+   "v0": 26322.0,
+   "v": 27371.0,
+   "pct": 3.98,
+   "unit": "",
+   "src": "Yahoo Finance NQ=F 日線（world_idx）",
+   "ref_src": "根因追蹤每日檔的 NQ 收盤／事件鏈 1 分K 美股正規時段最後價（另一次抓取）",
+   "note": ""
+  },
+  {
+   "key": "BTC",
+   "name": "比特幣",
+   "from": "2026-12-11",
+   "to": "2026-12-18",
+   "v0": 46930.0,
+   "v": 45703.0,
+   "pct": -2.62,
+   "unit": "美元",
+   "src": "Yahoo Finance BTC-USD 日線（UTC 日收盤）",
+   "ref_src": "Coinbase 交易所日K",
+   "note": "",
+   "low_note": "",
+   "low_since": "2026-12-17"
+  }
+ ],
+ "lines": [
+  {
+   "id": "mr_ppi_2026-11",
+   "kind": "重大數據",
+   "name": "美國 11 月 PPI 年增 +5.7%、月增 −0.1%；核心 PPI 年增 +4.9%、月增 +0.4%",
+   "title": "美國 11 月 生產者物價指數（PPI）",
+   "short": "美國 11 月 生產者物價指數（PPI）",
+   "grade": "官方證實",
+   "status": "官方公布",
+   "official": true,
+   "n_nodes": 1,
+   "days": [
+    "2026-12-15"
+   ],
+   "nodes": [
+    {
+     "t": "2026-12-15 21:30",
+     "grade": "官方證實",
+     "label": "美國 11 月 生產者物價指數（PPI）：美國 11 月 PPI 年增 +5.7%、月增 −0.1%；核心 PPI 年增 +4.9%、月增 +0.4%。",
+     "kind": "官方數據",
+     "src": "BLS Producer Price Index",
+     "u": "https://www.bls.gov/news.release/ppi.nr0.htm",
+     "more": 0,
+     "cap": "官方公布時間；本站 12/15 21:33 從 BLS 官方 API v2 擷取"
+    }
+   ],
+   "kpi": [
+    {
+     "k": "PPI 年增",
+     "s": "+5.7",
+     "u": "%",
+     "note": "前值 +6.3%",
+     "c": ""
+    },
+    {
+     "k": "PPI 月增",
+     "s": "−0.1",
+     "u": "%",
+     "note": "前值 +0.1%",
+     "c": "dn"
+    },
+    {
+     "k": "核心 PPI 年增",
+     "s": "+4.9",
+     "u": "%",
+     "note": "前值 +4.7%",
+     "c": ""
+    },
+    {
+     "k": "核心 PPI 月增",
+     "s": "+0.4",
+     "u": "%",
+     "note": "前值 0.0%",
+     "c": "up"
+    }
+   ],
+   "price": [
+    {
+     "day": "2026-12-15",
+     "text": "公布當天美股收盤：費半 12/15 -0.52%（同一天還有其他事件，不單獨歸因）"
+    }
+   ],
+   "text": [
+    "美國 11 月 PPI 年增 +5.7%、月增 −0.1%；核心 PPI 年增 +4.9%、月增 +0.4%。",
+    "前值：PPI 年增 +6.3%、月增 +0.1%；核心 PPI 年增 +4.7%、月增 0.0%。",
+    "前值修正（PPI 月增，季調）：8 月 +0.4% → +0.4%；9 月 +1.4% → +1.4%；10 月 +0.3% → +0.1%。"
+   ],
+   "report_go": "report/ppi/2026-11",
+   "when": "美東 12/15 08:30（台北 12/15 21:30）",
+   "official_note": "官方數據（BLS 官方 API v2，16 項數字與官方 API 逐項核對）",
+   "src_note": "重大數據自產報告（E93，BLS 官方 API v2）",
+   "imp": {
+    "cat": "美國PPI",
+    "W": 0.53,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 53.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 53.0,
+    "stars": "★★",
+    "z_note": "NQ 12/15 日漲跌沒有兩份資料都核對過 → 乘數用下限 1"
+   },
+   "rank": 1
+  },
+  {
+   "id": "t20261216_川普",
+   "kind": "跨日事件鏈",
+   "name": "川普／晶片：America First at Work – President Trump Fortified American Energy Domi",
+   "short": "川普／晶片 事件鏈",
+   "subject": [
+    "川普",
+    "晶片",
+    "Trump"
+   ],
+   "grade": "官方證實",
+   "status": "確認",
+   "official": true,
+   "n_nodes": 39,
+   "days": [
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19"
+   ],
+   "start": {
+    "t": "2026-12-15 23:18",
+    "label": "都是拜登的錯?盧特尼克：輝達AI晶片流入中國責任不在他",
+    "grade": "權威媒體",
+    "src": "自由財經",
+    "u": "https://ec.ltn.com.tw/article/breakingnews/5673903"
+   },
+   "nodes": [
+    {
+     "t": "2026-12-16",
+     "grade": "官方證實",
+     "label": "川普對中晶片政策與貿易立場言論",
+     "kind": "官方公告",
+     "src": "白宮 News",
+     "u": "https://www.whitehouse.gov/releases/2026/12/blockbuster-g20-summit-delivers-historic-trade-and-security-wins-for-america/",
+     "more": 0
+    },
+    {
+     "t": "2026-12-17 01:41",
+     "grade": "官方證實",
+     "label": "“Time Has Now Run Out” – DNI Jay Clayton Issues Grave Warning to Congress, Urging Immediate Reauthorization of Critical National Security Tool",
+     "kind": "表態",
+     "src": "白宮 News",
+     "u": "https://www.whitehouse.gov/releases/2026/12/time-has-now-run-out-dni-jay-clayton-issues-grave-warning-to-congress-urging-immediate-reauthorization-of-critical-national-security-tool/",
+     "more": 0
+    },
+    {
+     "t": "2026-12-17 10:37",
+     "grade": "權威媒體轉述",
+     "label": "Trump admin says no change in chip policy after report of willingness to export more",
+     "kind": "表態",
+     "src": "ABC News - Breaking News, Latest News and Videos",
+     "u": "https://abcnews.com/Politics/trump-tells-xi-us-export-chips-china-chinese/story?id=138974735",
+     "more": 0
+    },
+    {
+     "t": "2026-12-18 00:02",
+     "grade": "官方證實",
+     "label": "President Trump Calls on Congress to Pass The Epstein Victims Bill of Rights",
+     "kind": "表態",
+     "src": "白宮 News",
+     "u": "https://www.whitehouse.gov/fact-sheets/2026/12/president-trump-calls-on-congress-to-pass-the-epstein-victims-bill-of-rights/",
+     "more": 0
+    },
+    {
+     "t": "2026-12-18 21:56",
+     "grade": "權威媒體轉述",
+     "label": "輝達晶片出貨恐卡關！美國新規上路 經銷商：小批機櫃採購期拉長5成",
+     "kind": "表態",
+     "src": "鉅亨網",
+     "u": "https://news.cnyes.com/news/id/6698674",
+     "more": 0
+    },
+    {
+     "t": "2026-12-19 03:39",
+     "grade": "官方證實",
+     "label": "America First at Work – President Trump Fortified American Energy Dominance and Revived American Manufacturing with U.S.-Korea Deals",
+     "kind": "表態",
+     "src": "白宮 News",
+     "u": "https://www.whitehouse.gov/releases/2026/12/america-first-at-work-president-trump-fortified-american-energy-dominance-and-revived-american-manufacturing-with-u-s-korea-deals/",
+     "more": 0
+    }
+   ],
+   "n_jumps": 0,
+   "daily": {
+    "sym": "NVDA",
+    "rows": []
+   },
+   "stat": {
+    "官方證實": 6,
+    "權威媒體": 38,
+    "權威媒體轉述": 4,
+    "名單外媒體": 10
+   },
+   "official_note": "官方證實（4 個官方節點）",
+   "src_note": "跨日事件鏈（tools/rc_chain.py；節點已由程式打開出處核對）",
+   "rc_days": [
+    "2026-12-14",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18"
+   ],
+   "imp": {
+    "cat": "政策會議（無決議）",
+    "W": 0.3,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 30.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 30.0,
+    "stars": "★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   },
+   "rank": 2
+  },
+  {
+   "id": "t20261210_聯準會",
+   "kind": "跨日事件鏈",
+   "name": "聯準會／升息：Fact Sheet: Trump Administration Terminates Refugee Status for Somali ",
+   "short": "聯準會／升息 事件鏈",
+   "subject": [
+    "聯準會",
+    "Fed",
+    "升息"
+   ],
+   "grade": "官方證實",
+   "status": "確認",
+   "official": true,
+   "n_nodes": 37,
+   "days": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19"
+   ],
+   "start": {
+    "t": "2026-12-10 00:03",
+    "label": "Fed Raises Rates to 4.25%: What the 2027 Outlook Means for Markets",
+    "grade": "名單外媒體",
+    "src": "",
+    "u": ""
+   },
+   "nodes": [
+    {
+     "t": "2026-12-15 23:00",
+     "grade": "官方證實",
+     "label": "參議院銀行委員會公開聽證（美東 12/15 10:00／台灣 12/15 23:00）：Oversight of Prudential Regulators",
+     "kind": "官方行程",
+     "src": "參議院銀行委員會官網",
+     "u": "https://www.banking.senate.gov/hearings/oversight-of-prudential-regulators/",
+     "more": 11
+    },
+    {
+     "t": "2026-12-19 08:10",
+     "grade": "權威媒體轉述",
+     "label": "Trump says he wants Fed's Cook out, as Hassett prepares report",
+     "kind": "表態",
+     "src": "CNBC",
+     "u": "https://www.cnbc.com/2026/12/18/trump-says-he-wants-feds-lisa-cook-out-as-hassett-prepares-report.html",
+     "more": 0
+    },
+    {
+     "t": "2026-12-19 10:12",
+     "grade": "官方證實",
+     "label": "Fact Sheet: Trump Administration Terminates Refugee Status for Somali Nationals",
+     "kind": "表態",
+     "src": "白宮 News",
+     "u": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-trump-administration-terminates-refugee-status-for-somali-nationals/",
+     "more": 0
+    },
+    {
+     "t": "2026-12-19 14:58",
+     "grade": "權威媒體轉述",
+     "label": "股市大跌再也沒人救？阮慕驊揭聯準會「近40年護盤信仰恐生變」：AI舉債已破6800億美元- 上市櫃",
+     "kind": "表態",
+     "src": "旺得富理財網",
+     "u": "https://wantrich.chinatimes.com/news/20261219900094-420101",
+     "more": 0
+    }
+   ],
+   "n_jumps": 0,
+   "daily": {
+    "sym": "NVDA",
+    "rows": []
+   },
+   "stat": {
+    "官方證實": 14,
+    "權威媒體": 27,
+    "權威媒體轉述": 9,
+    "名單外媒體": 10
+   },
+   "official_note": "官方證實（13 個官方節點）",
+   "src_note": "跨日事件鏈（tools/rc_chain.py；節點已由程式打開出處核對）",
+   "rc_days": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16"
+   ],
+   "imp": {
+    "cat": "政策會議（無決議）",
+    "W": 0.3,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 30.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 30.0,
+    "stars": "★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   },
+   "rank": 3
+  },
+  {
+   "id": "rc_2026-12-16_7393",
+   "kind": "根因追蹤",
+   "name": "全球科技巨頭發布 AI 代理新產品",
+   "grade": "官方證實",
+   "status": "確認",
+   "official": true,
+   "n_nodes": 1,
+   "days": [
+    "2026-12-16"
+   ],
+   "nodes": [
+    {
+     "t": "2026-12-16",
+     "grade": "官方證實",
+     "label": "全球科技巨頭發布 AI 代理新產品",
+     "orig": "First Lady Melania Trump Secures Historic Legislative Victory as Fostering the Future Act Becomes Federal Law",
+     "kind": "根因",
+     "src": "白宮 News",
+     "u": "https://www.whitehouse.gov/briefings-statements/2026/12/first-lady-melania-trump-secures-historic-legislative-victory-as-fostering-the-future-act-becomes-federal-law/",
+     "more": 0,
+     "pub": "2026-12-16"
+    },
+    {
+     "t": "2026-12-14",
+     "grade": "名單外媒體",
+     "label": "Google's new Gemini AI agent is betting on a killer advantage over Meta's Muse",
+     "kind": "出處",
+     "src": "Business Insider",
+     "u": "https://www.businessinsider.com/google-gemini-agent-ai-ecosystem-advantage-gmail-2026-12",
+     "more": 0
+    },
+    {
+     "t": "2026-12-16",
+     "grade": "名單外媒體",
+     "label": "Meta官方新聞稿：Muse Is Now Available in India: The World’s First Personal AI Agent Built for Everyone",
+     "kind": "出處",
+     "src": "Meta官方新聞稿",
+     "u": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
+     "more": 0
+    }
+   ],
+   "n_src": 3,
+   "price": [
+    {
+     "day": "2026-12-16",
+     "text": "加權 12/16 +2.12%、費半 12/15 -0.52%、NQ 12/15 -0.92%"
+    }
+   ],
+   "short": "全球科技巨頭發布 AI 代理新產品",
+   "industry": "IC設計",
+   "tw_sectors": [
+    "IC設計",
+    "伺服器與品牌組裝",
+    "散熱與液冷"
+   ],
+   "official_note": "官方證實（白宮 News）",
+   "src_note": "根因追蹤 12/16（出處由程式打開核對）",
+   "imp": {
+    "cat": "政策會議（無決議）",
+    "W": 0.3,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 30.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 30.0,
+    "stars": "★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   },
+   "rank": 4
+  },
+  {
+   "id": "rc_2026-12-18_1150",
+   "kind": "根因追蹤",
+   "name": "美光財報後盤後重挫與記憶體族群領殺",
+   "grade": "權威媒體",
+   "status": "確認",
+   "official": false,
+   "n_nodes": 1,
+   "days": [
+    "2026-12-18"
+   ],
+   "nodes": [
+    {
+     "t": "2026-12-18",
+     "grade": "權威媒體",
+     "label": "美光財報後盤後重挫與記憶體族群領殺",
+     "orig": "台股一度漲近千點！半導體三雄開高走低 本周盯甲骨文、美光財報",
+     "kind": "根因",
+     "src": "經濟日報",
+     "u": "https://money.udn.com/money/story/5607/9938431",
+     "more": 0,
+     "pub": "2026-12-14"
+    },
+    {
+     "t": "2026-12-17",
+     "grade": "名單外媒體",
+     "label": "美股早盤／美光財報盤後開獎！美股四指齊揚「費半噴5%」 輝達強彈8%、夜盤同步收復3萬9",
+     "kind": "出處",
+     "src": "FTNN 新聞網",
+     "u": "https://www.ftnn.com.tw/news/606167",
+     "more": 0
+    },
+    {
+     "t": "2026-12-17",
+     "grade": "名單外媒體",
+     "label": "美國股市早盤升勢凌厲英偉達大漲關注美光財報美股US Stocks Quote - 外圍新聞內容Golbal News Content",
+     "kind": "出處",
+     "src": "AAstocks",
+     "u": "https://www.aastocks.com/tc/usq/news/comment.aspx?source=GLH&id=GLH2816725L&catg=1",
+     "more": 0
+    },
+    {
+     "t": "2026-12-18",
+     "grade": "名單外媒體",
+     "label": "輝達狂飆11.75%、費半寫24年最猛反彈，美光創高財報竟盤後重挫！AI行情暗藏的三道冷鋒",
+     "kind": "出處",
+     "src": "理財週刊",
+     "u": "https://www.moneyweekly.com.tw/ArticleData/Info/Article/271545",
+     "more": 0
+    }
+   ],
+   "n_src": 4,
+   "price": [
+    {
+     "day": "2026-12-18",
+     "text": "加權 12/18 +0.44%、費半 12/17 +8.65%、NQ 12/17 +4.33%"
+    }
+   ],
+   "short": "美光財報後盤後重挫與記憶體族群領殺",
+   "industry": "記憶體",
+   "tw_sectors": [
+    "記憶體"
+   ],
+   "official_note": "官方未證實（最高：權威媒體）",
+   "src_note": "根因追蹤 12/18（出處由程式打開核對）",
+   "imp": {
+    "cat": "政策會議（無決議）",
+    "W": 0.3,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 30.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 30.0,
+    "stars": "★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   },
+   "rank": 5
+  }
+ ],
+ "next": [
+  {
+   "d": "2026-12-21",
+   "when": "12/21",
+   "what": "台股法說會 5 家",
+   "src": "公開資訊觀測站法說會",
+   "u": "",
+   "kind": "台股",
+   "wk": "下週",
+   "tier": 2,
+   "imp": {
+    "cat": "法說會",
+    "W": 0.4,
+    "S": 0.122,
+    "cap_bn": 14.9,
+    "pre": 4.9,
+    "z": null,
+    "mult": 1.0,
+    "total": 4.9,
+    "stars": "",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  },
+  {
+   "d": "2026-12-22",
+   "when": "12/22",
+   "what": "台股法說會 3 家",
+   "src": "公開資訊觀測站法說會",
+   "u": "",
+   "kind": "台股",
+   "wk": "下週",
+   "tier": 2,
+   "imp": {
+    "cat": "法說會",
+    "W": 0.4,
+    "S": 0.157,
+    "cap_bn": 24.5,
+    "pre": 6.3,
+    "z": null,
+    "mult": 1.0,
+    "total": 6.3,
+    "stars": "",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  },
+  {
+   "d": "2026-12-23",
+   "when": "美東 12/23 08:30＝台北 12/23 21:30",
+   "what": "美國 個人所得與支出（PCE） 公布",
+   "src": "BLS／BEA 發布行事曆（releases.json）",
+   "u": "https://www.bea.gov/news/schedule",
+   "kind": "總經數據",
+   "wk": "下週",
+   "tier": 1,
+   "imp": {
+    "cat": "美國PCE",
+    "W": 0.5,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 50.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 50.0,
+    "stars": "★★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "src": "BLS Producer Price Index",
+   "u": "https://www.bls.gov/news.release/ppi.nr0.htm",
+   "t": "美國 11 月 生產者物價指數（PPI）：美國 11 月 PPI 年增 +5.7%、月增 −0.1%；核心 PPI 年增 +4.9%、月增 +0.4%。",
+   "grade": "官方證實",
+   "when": "2026-12-15 21:30"
+  },
+  {
+   "src": "自由財經",
+   "u": "https://ec.ltn.com.tw/article/breakingnews/5673903",
+   "t": "都是拜登的錯?盧特尼克：輝達AI晶片流入中國責任不在他",
+   "grade": "權威媒體",
+   "when": "2026-12-15 23:18"
+  },
+  {
+   "src": "白宮 News",
+   "u": "https://www.whitehouse.gov/releases/2026/12/blockbuster-g20-summit-delivers-historic-trade-and-security-wins-for-america/",
+   "t": "川普對中晶片政策與貿易立場言論",
+   "grade": "官方證實",
+   "when": "2026-12-16"
+  },
+  {
+   "src": "白宮 News",
+   "u": "https://www.whitehouse.gov/releases/2026/12/time-has-now-run-out-dni-jay-clayton-issues-grave-warning-to-congress-urging-immediate-reauthorization-of-critical-national-security-tool/",
+   "t": "“Time Has Now Run Out” – DNI Jay Clayton Issues Grave Warning to Congress, Urging Immediate Reauthorization of Critical ",
+   "grade": "官方證實",
+   "when": "2026-12-17 01:41"
+  },
+  {
+   "src": "ABC News - Breaking News, Latest News and Videos",
+   "u": "https://abcnews.com/Politics/trump-tells-xi-us-export-chips-china-chinese/story?id=138974735",
+   "t": "Trump admin says no change in chip policy after report of willingness to export more",
+   "grade": "權威媒體轉述",
+   "when": "2026-12-17 10:37"
+  },
+  {
+   "src": "白宮 News",
+   "u": "https://www.whitehouse.gov/fact-sheets/2026/12/president-trump-calls-on-congress-to-pass-the-epstein-victims-bill-of-rights/",
+   "t": "President Trump Calls on Congress to Pass The Epstein Victims Bill of Rights",
+   "grade": "官方證實",
+   "when": "2026-12-18 00:02"
+  },
+  {
+   "src": "鉅亨網",
+   "u": "https://news.cnyes.com/news/id/6698674",
+   "t": "輝達晶片出貨恐卡關！美國新規上路 經銷商：小批機櫃採購期拉長5成",
+   "grade": "權威媒體轉述",
+   "when": "2026-12-18 21:56"
+  },
+  {
+   "src": "白宮 News",
+   "u": "https://www.whitehouse.gov/releases/2026/12/america-first-at-work-president-trump-fortified-american-energy-dominance-and-revived-american-manufacturing-with-u-s-korea-deals/",
+   "t": "America First at Work – President Trump Fortified American Energy Dominance and Revived American Manufacturing with U.S.",
+   "grade": "官方證實",
+   "when": "2026-12-19 03:39"
+  },
+  {
+   "src": "參議院銀行委員會官網",
+   "u": "https://www.banking.senate.gov/hearings/oversight-of-prudential-regulators/",
+   "t": "參議院銀行委員會公開聽證（美東 12/15 10:00／台灣 12/15 23:00）：Oversight of Prudential Regulators",
+   "grade": "官方證實",
+   "when": "2026-12-15 23:00"
+  },
+  {
+   "src": "CNBC",
+   "u": "https://www.cnbc.com/2026/12/18/trump-says-he-wants-feds-lisa-cook-out-as-hassett-prepares-report.html",
+   "t": "Trump says he wants Fed's Cook out, as Hassett prepares report",
+   "grade": "權威媒體轉述",
+   "when": "2026-12-19 08:10"
+  },
+  {
+   "src": "白宮 News",
+   "u": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-trump-administration-terminates-refugee-status-for-somali-nationals/",
+   "t": "Fact Sheet: Trump Administration Terminates Refugee Status for Somali Nationals",
+   "grade": "官方證實",
+   "when": "2026-12-19 10:12"
+  },
+  {
+   "src": "旺得富理財網",
+   "u": "https://wantrich.chinatimes.com/news/20261219900094-420101",
+   "t": "股市大跌再也沒人救？阮慕驊揭聯準會「近40年護盤信仰恐生變」：AI舉債已破6800億美元- 上市櫃",
+   "grade": "權威媒體轉述",
+   "when": "2026-12-19 14:58"
+  },
+  {
+   "src": "白宮 News",
+   "u": "https://www.whitehouse.gov/briefings-statements/2026/12/first-lady-melania-trump-secures-historic-legislative-victory-as-fostering-the-future-act-becomes-federal-law/",
+   "t": "全球科技巨頭發布 AI 代理新產品",
+   "grade": "官方證實",
+   "when": "2026-12-16"
+  },
+  {
+   "src": "Business Insider",
+   "u": "https://www.businessinsider.com/google-gemini-agent-ai-ecosystem-advantage-gmail-2026-12",
+   "t": "Google's new Gemini AI agent is betting on a killer advantage over Meta's Muse",
+   "grade": "名單外媒體",
+   "when": "2026-12-14"
+  },
+  {
+   "src": "Meta官方新聞稿",
+   "u": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
+   "t": "Meta官方新聞稿：Muse Is Now Available in India: The World’s First Personal AI Agent Built for Everyone",
+   "grade": "名單外媒體",
+   "when": "2026-12-16"
+  },
+  {
+   "src": "經濟日報",
+   "u": "https://money.udn.com/money/story/5607/9938431",
+   "t": "美光財報後盤後重挫與記憶體族群領殺",
+   "grade": "權威媒體",
+   "when": "2026-12-18"
+  },
+  {
+   "src": "FTNN 新聞網",
+   "u": "https://www.ftnn.com.tw/news/606167",
+   "t": "美股早盤／美光財報盤後開獎！美股四指齊揚「費半噴5%」 輝達強彈8%、夜盤同步收復3萬9",
+   "grade": "名單外媒體",
+   "when": "2026-12-17"
+  },
+  {
+   "src": "AAstocks",
+   "u": "https://www.aastocks.com/tc/usq/news/comment.aspx?source=GLH&id=GLH2816725L&catg=1",
+   "t": "美國股市早盤升勢凌厲英偉達大漲關注美光財報美股US Stocks Quote - 外圍新聞內容Golbal News Content",
+   "grade": "名單外媒體",
+   "when": "2026-12-17"
+  },
+  {
+   "src": "理財週刊",
+   "u": "https://www.moneyweekly.com.tw/ArticleData/Info/Article/271545",
+   "t": "輝達狂飆11.75%、費半寫24年最猛反彈，美光創高財報竟盤後重挫！AI行情暗藏的三道冷鋒",
+   "grade": "名單外媒體",
+   "when": "2026-12-18"
+  },
+  {
+   "src": "BLS／BEA 發布行事曆（releases.json）",
+   "u": "https://www.bea.gov/news/schedule",
+   "t": "美國 個人所得與支出（PCE） 公布",
+   "grade": "官方",
+   "when": "2026-12-23"
+  }
+ ],
+ "merges": [
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261204_輝達執行長黃仁勳",
+   "by": [
+    "輝達",
+    "10-Q"
+   ],
+   "day": "2026-12-14",
+   "title": "輝達補交10-Q財報化解下市與內控疑慮"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261210_聯準會",
+   "by": [
+    "聯準會",
+    "升息"
+   ],
+   "day": "2026-12-14",
+   "title": "美國11月CPI數據與聯準會鷹派升息訊號引發緊縮恐慌"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261216_川普",
+   "by": [
+    "晶片"
+   ],
+   "day": "2026-12-14",
+   "title": "費城半導體指數大漲4.24%與美光、博通等晶片股強彈"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261204_輝達執行長黃仁勳",
+   "by": [
+    "輝達"
+   ],
+   "day": "2026-12-15",
+   "title": "費城半導體指數重挫3.07%與輝達等AI相關類股領跌"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261210_聯準會",
+   "by": [
+    "聯準會",
+    "升息"
+   ],
+   "day": "2026-12-15",
+   "title": "聯準會升息預期與通膨陰影引發美股全面回檔"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261216_川普",
+   "by": [
+    "川普",
+    "晶片"
+   ],
+   "day": "2026-12-16",
+   "title": "川普對中晶片政策與貿易立場言論"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261210_聯準會",
+   "by": [
+    "聯準會",
+    "升息"
+   ],
+   "day": "2026-12-16",
+   "title": "美國11月CPI數據與聯準會鷹派升息訊號引發緊縮恐慌"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261216_川普",
+   "by": [
+    "川普",
+    "晶片"
+   ],
+   "day": "2026-12-17",
+   "title": "美國總統川普表態願擴大對中晶片出口並伴隨美光蘋果大單"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261204_輝達執行長黃仁勳",
+   "by": [
+    "輝達"
+   ],
+   "day": "2026-12-18",
+   "title": "輝達股價暴漲與費半大漲帶動美股反彈"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261216_川普",
+   "by": [
+    "川普",
+    "晶片"
+   ],
+   "day": "2026-12-18",
+   "title": "川普對中晶片政策與貿易立場言論"
+  }
+ ],
+ "verify": {
+  "n": 33,
+  "ok": 30,
+  "fail": [
+   {
+    "k": "NVDA 2026-12-17 日漲跌（事件鏈）",
+    "v": 12.12,
+    "ref": 11.75,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": false
+   },
+   {
+    "k": "NVDA 2026-12-18 日漲跌（事件鏈）",
+    "v": 2.36,
+    "ref": null,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": false
+   },
+   {
+    "k": "NQ 2026-12-15 日漲跌（數據公布日）",
+    "v": -0.92,
+    "ref": null,
+    "src": "world_idx 日線",
+    "ref_src": "事件鏈 1 分K 正規時段最後價",
+    "tol": "±0.3 個百分點",
+    "ok": false
+   }
+  ],
+  "forbid": [],
+  "checks": [
+   {
+    "k": "台指期 2026-12-11 收盤",
+    "v": 36554.0,
+    "ref": 36513.0,
+    "src": "期交所日行情（近月一般時段）",
+    "ref_src": "本站盤中台指期最後一分鐘（13:30，收盤前 15 分鐘，容許 1%）",
+    "tol": "±1.0%",
+    "ok": true
+   },
+   {
+    "k": "台指期 2026-12-18 收盤",
+    "v": 38757.0,
+    "ref": 38561.0,
+    "src": "期交所日行情（近月一般時段）",
+    "ref_src": "本站盤中台指期最後一分鐘（13:30，收盤前 15 分鐘，容許 1%）",
+    "tol": "±1.0%",
+    "ok": true
+   },
+   {
+    "k": "加權指數 2026-12-11 收盤",
+    "v": 36814.39,
+    "ref": 36814.39,
+    "src": "Yahoo Finance ^TWII 日線（world_idx）",
+    "ref_src": "證交所大盤收盤（market_series）",
+    "tol": "±0.05%",
+    "ok": true
+   },
+   {
+    "k": "加權指數 2026-12-18 收盤",
+    "v": 38437.38,
+    "ref": 38437.38,
+    "src": "Yahoo Finance ^TWII 日線（world_idx）",
+    "ref_src": "證交所大盤收盤（market_series）",
+    "tol": "±0.05%",
+    "ok": true
+   },
+   {
+    "k": "台積電 2026-12-11 收盤",
+    "v": 2010.0,
+    "ref": 2010.0,
+    "src": "本站個股K棒（stock_bars）",
+    "ref_src": "證交所日K庫（daily.npz）",
+    "tol": "±0.05%",
+    "ok": true
+   },
+   {
+    "k": "台積電 2026-12-18 收盤",
+    "v": 2125.0,
+    "ref": 2125.0,
+    "src": "本站個股K棒（stock_bars）",
+    "ref_src": "證交所日K庫（daily.npz）",
+    "tol": "±0.05%",
+    "ok": true
+   },
+   {
+    "k": "費城半導體 2026-12-11 收盤",
+    "v": 9167.84,
+    "ref": 9167.8398,
+    "src": "Yahoo Finance ^SOX 日線（world_idx）",
+    "ref_src": "根因追蹤每日檔的費半收盤",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "費城半導體 2026-12-18 收盤",
+    "v": 10194.41,
+    "ref": 10194.4102,
+    "src": "Yahoo Finance ^SOX 日線（world_idx）",
+    "ref_src": "根因追蹤每日檔的費半收盤",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "那斯達克 100 期貨 2026-12-11 收盤",
+    "v": 26322.5,
+    "ref": 26322.5,
+    "src": "Yahoo Finance NQ=F 日線（world_idx）",
+    "ref_src": "根因追蹤每日檔的 NQ 收盤／事件鏈 1 分K 美股正規時段最後價（另一次抓取）",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "那斯達克 100 期貨 2026-12-18 收盤",
+    "v": 27370.68,
+    "ref": 27370.6797,
+    "src": "Yahoo Finance NQ=F 日線（world_idx）",
+    "ref_src": "根因追蹤每日檔的 NQ 收盤／事件鏈 1 分K 美股正規時段最後價（另一次抓取）",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "比特幣 2026-12-11 收盤",
+    "v": 46930.4453125,
+    "ref": 46934.52,
+    "src": "Yahoo Finance BTC-USD 日線（UTC 日收盤）",
+    "ref_src": "Coinbase 交易所日K",
+    "tol": "±0.5%",
+    "ok": true
+   },
+   {
+    "k": "比特幣 2026-12-18 收盤",
+    "v": 45702.828125,
+    "ref": 45696.65,
+    "src": "Yahoo Finance BTC-USD 日線（UTC 日收盤）",
+    "ref_src": "Coinbase 交易所日K",
+    "tol": "±0.5%",
+    "ok": true
+   },
+   {
+    "k": "NVDA 2026-12-15 日漲跌（事件鏈）",
+    "v": -3.58,
+    "ref": -3.56,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   },
+   {
+    "k": "NVDA 2026-12-16 日漲跌（事件鏈）",
+    "v": 3.3,
+    "ref": 3.41,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   },
+   {
+    "k": "NVDA 2026-12-17 日漲跌（事件鏈）",
+    "v": 12.12,
+    "ref": 11.75,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": false
+   },
+   {
+    "k": "NVDA 2026-12-18 日漲跌（事件鏈）",
+    "v": 2.36,
+    "ref": null,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": false
+   },
+   {
+    "k": "加權 2026-12-18 日漲跌（根因 2026-12-18）",
+    "v": 0.44,
+    "ref": 0.44,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-17 日漲跌（根因 2026-12-18）",
+    "v": 8.65,
+    "ref": 8.65,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-17 日漲跌（根因 2026-12-18）",
+    "v": 4.33,
+    "ref": 4.33,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-14 日漲跌（根因 2026-12-14）",
+    "v": 0.58,
+    "ref": 0.58,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-11 日漲跌（根因 2026-12-14）",
+    "v": 4.24,
+    "ref": 4.24,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-11 日漲跌（根因 2026-12-14）",
+    "v": 1.18,
+    "ref": 1.18,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-14 日漲跌（根因 2026-12-14）",
+    "v": 0.58,
+    "ref": 0.58,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-11 日漲跌（根因 2026-12-14）",
+    "v": 4.24,
+    "ref": 4.24,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-11 日漲跌（根因 2026-12-14）",
+    "v": 1.18,
+    "ref": 1.18,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-16 日漲跌（根因 2026-12-16）",
+    "v": 2.12,
+    "ref": 2.12,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-15 日漲跌（根因 2026-12-16）",
+    "v": -0.52,
+    "ref": -0.52,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-15 日漲跌（根因 2026-12-16）",
+    "v": -0.92,
+    "ref": -0.92,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-16 日漲跌（根因 2026-12-16）",
+    "v": 2.12,
+    "ref": 2.12,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-15 日漲跌（根因 2026-12-16）",
+    "v": -0.52,
+    "ref": -0.52,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-15 日漲跌（根因 2026-12-16）",
+    "v": -0.92,
+    "ref": -0.92,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-15 日漲跌（數據公布日）",
+    "v": -0.92,
+    "ref": null,
+    "src": "world_idx 日線",
+    "ref_src": "事件鏈 1 分K 正規時段最後價",
+    "tol": "±0.3 個百分點",
+    "ok": false
+   },
+   {
+    "k": "費半 2026-12-15 日漲跌（數據公布日）",
+    "v": -0.52,
+    "ref": -0.53,
+    "src": "world_idx 日線",
+    "ref_src": "事件鏈 1 分K 正規時段最後價",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   }
+  ]
+ },
+ "rules": [
+  "主線＝跨日事件鏈（rc_chain）＋根因追蹤本週「確認」的根因（關鍵字跨天併）＋重大數據自產報告＋聯準會利率決議（官網聲明）＋美股權值股財報（Nasdaq 財報行事曆、SEC 8-K Item 2.02 核對）；排序：綜合重要度（事前分＝100×類別權重×範圍（總經＝1；公司＝√(市值÷1兆美元)，上限 1）；綜合＝事前分×clip(反應z÷2, 1, 2)；★★★≥80、★★ 40～79、★ 10～39）→ 最高等級 → 節點數 → 跨幾天；前 3 條組本週一句話。非農／PPI／PCE＝0.9×m36 公布後 30 分鐘台指期振幅中位數÷CPI 的（美國非農 0.75、美國PPI 0.53、美國PCE 0.50）。",
+  "分級：官方證實＞權威媒體＞權威媒體轉述（標題有傳、據報導、恐、reportedly 等轉述語氣）＞名單外媒體＞傳聞；跟根因事件鏈同一套。",
+  "每個節點都附出處與時間；出處都由程式實際打開核對過（根因追蹤、事件鏈的核對紀錄）。",
+  "價格＝上週五收盤 → 本週五收盤；每個數字用另一份原始資料重算核對，沒過的不顯示。價格與事件只陳述時間先後，不代表因果。",
+  "正文全部由程式從資料檔組出，不送 Gemini；標題是出處原標題。"
+ ],
+ "foot": "整理公開資訊，非投資建議"
+}

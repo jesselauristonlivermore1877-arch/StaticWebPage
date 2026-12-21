@@ -1,9 +1,7 @@
 {
- "asof": "2026-12-21 10:09",
+ "asof": "2026-12-21 12:24",
  "first_stale": {
-  "docs/data/weekly_ctx/index.json|市場脈絡週報（每週脈絡，E101）": "2026-12-21",
-  "docs/data/pick_edm.json#cat:美股財報|EDM 分類「美股財報」整類 0 張": "2026-12-21",
-  "heat/asof.json|E163-web 大眾討論熱度榜網頁": "2026-12-21"
+  "data/ptt_check/20*.json|PTT Stock ≥50 推每日對照（快訊／產業訊息／熱度榜都沒有的列紅，D10）": "2026-12-21"
  },
  "rows": [
   {
@@ -482,6 +480,22 @@
    "allow_until": null
   },
   {
+   "name": "今天最重要的事（今天頁）",
+   "path": "docs/data/today_top.json",
+   "date": "2026-12-21",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml tools/today_top.py（D16，12-21）",
+   "who": "雲端",
+   "note": "讀 market_alert／ir_alert／risk_alert／pick_edm 四份挑 3～5 則；上游停了這份連帶不會更新",
+   "why": [],
+   "cid": "today_top",
+   "allow_until": null
+  },
+  {
    "name": "風險警示",
    "path": "docs/data/risk_alert.json",
    "date": "2026-12-18",
@@ -580,18 +594,16 @@
   {
    "name": "市場脈絡週報（每週脈絡，E101）",
    "path": "docs/data/weekly_ctx/index.json",
-   "date": "2026-12-11",
+   "date": "2026-12-18",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 5,
-   "days": 10,
-   "stale": true,
+   "lag_td": 0,
+   "days": 3,
+   "stale": false,
    "owner": "雲端 weekly_ctx.yml tools/weekly_ctx.py（每週六 08:00 台北）",
    "who": "雲端",
    "note": "內容日期＝週五；週六 08:00 產出；>8 天沒有新的一週＝停",
-   "why": [
-    "內容停在 12-11（每週，落後 5 個交易日）"
-   ],
+   "why": [],
    "cid": "weekly_ctx",
    "allow_until": null
   },
@@ -5446,25 +5458,6 @@
    "block_streak": null
   },
   {
-   "name": "EDM 分類「美股財報」整類 0 張",
-   "path": "docs/data/pick_edm.json#cat:美股財報",
-   "date": "2026-12-18",
-   "freq": "td",
-   "allow": 0,
-   "lag_td": null,
-   "days": null,
-   "stale": true,
-   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
-   "who": "雲端",
-   "note": "",
-   "why": [
-    "前一份（12-17）1 張、今天這份（12-18）0 張：整類從網站量化 EDM 消失（看同類各卡「核對沒過」原因）"
-   ],
-   "edm": true,
-   "cid": "pick_edm",
-   "cat": "美股財報"
-  },
-  {
    "name": "獲利流向",
    "path": "docs/data/eps_flow.json",
    "date": "2026-12-18",
@@ -6062,7 +6055,7 @@
   {
    "name": "盤中資金（會員站，盤中每小時檢查）",
    "path": "data/live_watch.json",
-   "date": "2026-12-18",
+   "date": "2026-12-21",
    "freq": "td",
    "allow": 0,
    "lag_td": null,
@@ -6070,9 +6063,25 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2026-12-18 13:57：正常 資料到 13:45",
+   "note": "最後檢查 2026-12-21 11:01：正常 資料到 11:02",
    "why": [],
    "cid": "live_watch"
+  },
+  {
+   "name": "M5 0050 期現貨價差盤中只記錄（研究用）",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "W 排程「GEA breadth」tools/breadth_live.py 同一條永豐加訂 0050＋NYF 近月五檔（tools/spread_0050.py；12-23 起），收盤後 breadth_live.bat 最後一步 spread_0050.py --push",
+   "who": "W",
+   "note": "本機／外部產出（C:\\GEA_feed\\spread_0050\\YYYY-MM-DD.csv → 推 StaticWebPage data/spread_0050/；交易日 08:45～13:45 每 5 秒一筆），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；12-21 總指揮選 (a)：只訂兩腿五檔（BidAsk 2 個主題），永豐這條主題 252＋2＝254／255，剩 1 個不要再用；不記 last、不輪詢 snapshots、不出網頁、不發 TG、不下單",
+   "why": [],
+   "cid": "spread_0050",
+   "allow_until": null
   },
   {
    "name": "E163 影片選題熱度榜（論壇討論每日快照）",
@@ -6085,7 +6094,7 @@
    "stale": false,
    "owner": "W 排程「GEA 影片熱度榜」tools/video_heat.bat（video_radar.py --heat → video_heat_push.py）",
    "who": "W",
-   "note": "本機檔（C:\\GEA_feed\\video_radar\\heat_YYYY-MM-DD.json → 推 CustomerServiceANDSales data/video_radar/；平日 07:40 產前一天（週末兩天由週一回補，只 PTT）），雲端讀不到，由 W 本機健康檢查判停；12-19 W 修：原 bat 沒推送步驟，repo 停在 12-14；現在第三步推 repo。還沒上網站（E145 影片選題用）",
+   "note": "本機／外部產出（C:\\GEA_feed\\video_radar\\heat_YYYY-MM-DD.json → 推 CustomerServiceANDSales data/video_radar/；平日 07:40 產前一天（週末兩天由週一回補，只 PTT）），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；12-19 W 修：原 bat 沒推送步驟，repo 停在 12-14；現在第三步推 repo。還沒上網站（E145 影片選題用）",
    "why": [],
    "cid": "video_heat",
    "allow_until": null
@@ -6101,27 +6110,73 @@
    "stale": false,
    "owner": "W tools/google_trends.py --poll（官方 RSS，一次約 10 筆）→ video_radar.py --heat 併進 heat_<日期>.json 的 google 欄",
    "who": "W",
-   "note": "本機檔（C:\\GEA_feed\\video_radar\\google\\raw_YYYY-MM-DD.jsonl；每 20 分鐘（排程「GEA Google 趨勢抓取」，Evans 12-20 同意），另外 video_heat.bat 平日 07:40 抓一次），雲端讀不到，由 W 本機健康檢查判停；12-20 E163-GT：第 4 個來源，只並列、不進排名與倍數；12-20 Evans 准上正式：熱度榜頁與戰情站意見領袖頁共用 docs/heat/google.json（heat_page_push.py 平日 07:40 跟熱度榜頁同一班產，頁面標資料時間）；heat_page.GOOGLE_ON 改 False 可收掉",
+   "note": "本機／外部產出（C:\\GEA_feed\\video_radar\\google\\raw_YYYY-MM-DD.jsonl；每 20 分鐘（排程「GEA Google 趨勢抓取」，Evans 12-20 同意），另外 video_heat.bat 平日 07:40 抓一次），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；12-20 E163-GT：第 4 個來源，只並列、不進排名與倍數；12-20 Evans 准上正式：熱度榜頁與戰情站意見領袖頁共用 docs/heat/google.json（heat_page_push.py 平日 07:40 跟熱度榜頁同一班產，頁面標資料時間）；heat_page.GOOGLE_ON 改 False 可收掉",
    "why": [],
    "cid": "google_trends",
    "allow_until": null
   },
   {
    "name": "E163-web 大眾討論熱度榜網頁",
-   "path": "heat/asof.json",
-   "date": null,
+   "path": "docs/heat/asof.json",
+   "date": "2026-12-20",
    "freq": "td",
    "allow": 2,
-   "lag_td": null,
-   "days": null,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "W 排程「GEA 影片熱度榜」video_heat.bat 第四步：tools/heat_page.py --src data/video_radar --out ..\\StaticWebPage\\docs\\heat\\index.html（旁寫 asof.json＝最新完整快照日）→ git_guard 推 StaticWebPage",
    "who": "W",
    "note": "12-19 E163-web-上線（Evans：「3.要上」）：正式 docs/heat/，入口在意見領袖頁籤最上面（12-20 D5 改成頂層頁籤「熱度榜」，iframe 嵌 heat/index.html）；預覽 docs/preview/heat/ 同一段程式（--preview 只多 noindex＋預覽條＋EDM 卡預覽）；W 平日 07:40 產前一天、週末由週一回補 → allow 2",
-   "why": [
-    "讀不到內容日期（heat/asof.json key:asof）"
-   ],
+   "why": [],
    "cid": "heat_page",
+   "allow_until": null
+  },
+  {
+   "name": "逐字稿漏段每日補救（M87，Muse 排程）",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "Muse 排程 m87-gapfix-daily（每日台北 20:30，一班上限 20 場）",
+   "who": "Muse",
+   "note": "本機／外部產出（research/muse/gapfix/<日期>.md（CustomerServiceANDSales，muse/gapfix 分支）；每日 20:30），雲端讀不到，由 Muse 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；M95 登記；產出不在 StaticWebPage，雲端讀不到內容日期，freq=local 只登記不判停（用 td 會因 date=none 永久紅）；有沒有跑以產出檔 commit 時間判，逾 1 天沒新 commit 即漏班",
+   "why": [],
+   "cid": "muse_gapfix",
+   "allow_until": null
+  },
+  {
+   "name": "組合掃描一頁摘要（M89，Muse 排程）",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "Muse 排程（每週六台北 12:00，雲端 combo_scan.yml 10:13 跑完後）",
+   "who": "Muse",
+   "note": "本機／外部產出（research/muse/reports/combo_<日期>.md（CustomerServiceANDSales，muse/combo-weekly 分支）；每週六 12:00），雲端讀不到，由 Muse 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；M95 登記；產出不在 StaticWebPage，雲端讀不到內容日期，freq=local 只登記不判停；有沒有跑以產出檔 commit 時間判，逾 8 天沒新 commit 即漏班",
+   "why": [],
+   "cid": "muse_combo_weekly",
+   "allow_until": null
+  },
+  {
+   "name": "每日巡查（M14，Muse 排程）",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "Muse 排程（平日台北約 09:15＋15:21、週末約 12:35，另 R1–R13 收盤／夜盤複核）",
+   "who": "Muse",
+   "note": "本機／外部產出（research/muse/patrol/<日期>*.md（CustomerServiceANDSales，muse/patrol 分支）；每日（平日 2 班＋週末 1 班）），雲端讀不到，由 Muse 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；M95 登記；產出不在 StaticWebPage，雲端讀不到內容日期，freq=local 只登記不判停；有沒有跑以產出檔 commit 時間判，逾 1 天沒新 commit 即漏班",
+   "why": [],
+   "cid": "muse_patrol",
    "allow_until": null
   },
   {
@@ -6135,7 +6190,7 @@
    "stale": false,
    "owner": "W 本機 build_web.py（wave.stocks 烤進 _private/index_full.html）",
    "who": "W",
-   "note": "本機檔（_private/index_full.html（repo 之外、不推、不上 GitHub Pages）；跟著本機 build_web 每次建置），雲端讀不到，由 W 本機健康檢查判停；build_web.py：線上 web_data 沒有 wave.stocks，頁籤不會長出來；本機完整版有資料才出現。雲端讀不到，狀態看 W 心跳（docs/data/ops/local_W.json）",
+   "note": "本機／外部產出（_private/index_full.html（repo 之外、不推、不上 GitHub Pages）；跟著本機 build_web 每次建置），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；build_web.py：線上 web_data 沒有 wave.stocks，頁籤不會長出來；本機完整版有資料才出現。雲端讀不到，狀態看 W 心跳（docs/data/ops/local_W.json）",
    "why": [],
    "cid": "wave_stocks",
    "allow_until": null
@@ -6151,7 +6206,7 @@
    "stale": false,
    "owner": "S datafeed（feed.py／sjclient）",
    "who": "S",
-   "note": "本機檔（C:\\GEA_feed\\TXF_SJ.csv（S）；W 讀 C:\\GEA_feed_mirror\\TXF_SJ.csv；盤中每分鐘），雲端讀不到，由 S 本機健康檢查判停；盤中檔尾超過 5 分鐘沒長＝停；週度預烘、會員站盤中資金、W 影子比對都吃這份",
+   "note": "本機／外部產出（C:\\GEA_feed\\TXF_SJ.csv（S）；W 讀 C:\\GEA_feed_mirror\\TXF_SJ.csv；盤中每分鐘），雲端讀不到，由 S 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；盤中檔尾超過 5 分鐘沒長＝停；週度預烘、會員站盤中資金、W 影子比對都吃這份",
    "why": [],
    "cid": "s_txf_sj",
    "allow_until": null
@@ -6167,7 +6222,7 @@
    "stale": false,
    "owner": "S datafeed",
    "who": "S",
-   "note": "本機檔（\\\\192.168.60.190\\GEA_feed\\TXF_SJ.live.json；盤中每秒），雲端讀不到，由 S 本機健康檢查判停；會員站逐筆跳用（live_push 讀）",
+   "note": "本機／外部產出（\\\\192.168.60.190\\GEA_feed\\TXF_SJ.live.json；盤中每秒），雲端讀不到，由 S 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；會員站逐筆跳用（live_push 讀）",
    "why": [],
    "cid": "s_txf_live",
    "allow_until": null
@@ -6183,7 +6238,7 @@
    "stale": false,
    "owner": "S datafeed roll.py",
    "who": "S",
-   "note": "本機檔（C:\\GEA_feed\\TXF_SJ.state.json（S）；每月換月），雲端讀不到，由 S 本機健康檢查判停；換月後 rolls 要多一筆",
+   "note": "本機／外部產出（C:\\GEA_feed\\TXF_SJ.state.json（S）；每月換月），雲端讀不到，由 S 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；換月後 rolls 要多一筆",
    "why": [],
    "cid": "s_roll_state",
    "allow_until": null
@@ -6199,7 +6254,7 @@
    "stale": false,
    "owner": "S 排程 tools/mc_bar_check.py（13:50、05:05）",
    "who": "S",
-   "note": "本機檔（%LOCALAPPDATA%\\TS Support\\MultiCharts64\\…\\Logs；每交易日兩次），雲端讀不到，由 S 本機健康檢查判停；有跳號發 TG；這裡登記它有沒有在跑",
+   "note": "本機／外部產出（%LOCALAPPDATA%\\TS Support\\MultiCharts64\\…\\Logs；每交易日兩次），雲端讀不到，由 S 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；有跳號發 TG；這裡登記它有沒有在跑",
    "why": [],
    "cid": "s_mc_bar",
    "allow_until": null
@@ -6215,7 +6270,7 @@
    "stale": false,
    "owner": "S MultiCharts 寫檔指標",
    "who": "S",
-   "note": "本機檔（Z:\\CT\\<策略>.txt；盤中有訊號就寫），雲端讀不到，由 S 本機健康檢查判停；一行 9 欄，第 5 欄＝部位",
+   "note": "本機／外部產出（Z:\\CT\\<策略>.txt；盤中有訊號就寫），雲端讀不到，由 S 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；一行 9 欄，第 5 欄＝部位",
    "why": [],
    "cid": "s_ct_signal",
    "allow_until": null
@@ -6231,7 +6286,7 @@
    "stale": false,
    "owner": "W 本機排程 GEA TG警示日報（tools/tg_digest.py --send --json，每天 21:05，W 21:07 巡檢前）；各機總帳 C:\\GEA_feed\\tg_ledger\\ 由 git_guard 每日匯入 StaticWebPage data/tg_ledger/",
    "who": "W",
-   "note": "本機檔（C:\\GEA_feed\\tg_ledger\\（W、S 各自）；每天），雲端讀不到，由 W 本機健康檢查判停；E180 第一階段：雲端側程式已上 main，W／S 排程照 research/tg_monitor/W_SETUP.md 裝好才開始有資料",
+   "note": "本機／外部產出（C:\\GEA_feed\\tg_ledger\\（W、S 各自）；每天），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；E180 第一階段：雲端側程式已上 main，W／S 排程照 research/tg_monitor/W_SETUP.md 裝好才開始有資料",
    "why": [],
    "cid": "tg_ledger",
    "allow_until": null
@@ -6247,7 +6302,7 @@
    "stale": false,
    "owner": "S 本機 tools/task_health.py（07:00）",
    "who": "S",
-   "note": "本機檔（C:\\GEA_bake\\task_health.json（S）；每天），雲端讀不到，由 S 本機健康檢查判停；S 本機排程的總守門",
+   "note": "本機／外部產出（C:\\GEA_bake\\task_health.json（S）；每天），雲端讀不到，由 S 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；S 本機排程的總守門",
    "why": [],
    "cid": "s_task_health",
    "allow_until": null
@@ -6295,9 +6350,27 @@
    "stale": false,
    "owner": "雲端 flash_poll.yml research/flash/poll_once.py（每 5 分鐘）",
    "who": "雲端",
-   "note": "12-11 M11；SEC 在 Actions 無 GEA_SEC_UA 時跳過；seen 走 actions/cache 不進 repo；latest.json 內容變才 commit、同一小時最多 6 次",
+   "note": "12-11 M11；12-21 D10 加第 8 個 live 源 mops_material（觀測站重大訊息，只收澄清／列入／管制／辭任／解任／停牌／違約，imp 保底 45、tickers 掛代號；只有 Actions 打得到）＋M94 P0／P1 五家（證交所新聞稿、中央社產經、經濟日報、Yahoo 股市、MoneyDJ；標題＋連結）；同班另寫影子排序 v2 docs/data/flash/shadow_v2.json（不影響正式，對照表 tools/flash_shadow_cmp.py）；SEC 在 Actions 無 GEA_SEC_UA 時跳過；seen 走 actions/cache 不進 repo；latest.json 內容變才 commit、同一小時最多 6 次",
    "why": [],
    "cid": "flash_latest",
+   "allow_until": null
+  },
+  {
+   "name": "PTT Stock ≥50 推每日對照（快訊／產業訊息／熱度榜都沒有的列紅，D10）",
+   "path": "data/ptt_check/20*.json",
+   "date": null,
+   "freq": "td",
+   "allow": 1,
+   "lag_td": null,
+   "days": null,
+   "stale": true,
+   "owner": "雲端 ptt_check.yml tools/ptt_check.py（每天台北 23:50；PTT 只有 Actions 連得到）",
+   "who": "雲端",
+   "note": "12-21 D10（M92 第 4 項常態化）：逐篇對 docs/data/flash/latest.json、docs/data/news_live.json 當天到隔天中午每一版（git 歷史）與 heat_<日期>.json 前 10；red＝三處都沒有",
+   "why": [
+    "讀不到內容日期（data/ptt_check/20*.json fname）"
+   ],
+   "cid": "ptt_check",
    "allow_until": null
   },
   {
@@ -6415,26 +6488,18 @@
   {
    "name": "根因追蹤・跨日事件鏈",
    "path": "docs/data/root_cause/chains.json",
-   "date": "2026-12-18",
+   "date": "2026-12-21",
    "freq": "ev",
    "allow": 5,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 rc_chain.yml tools/rc_chain.py",
    "who": "雲端",
    "note": "E94；持續事件才有鏈（節點 < 3 網頁不顯示）",
    "why": [],
    "cid": "rc_chain",
-   "allow_until": null,
-   "up_info": [
-    {
-     "up": "rc_threads",
-     "first_newer": "2026-12-21",
-     "up_last": "2026-12-21",
-     "lag_td": 0
-    }
-   ]
+   "allow_until": null
   },
   {
    "name": "首頁報價列表（E114 正式 12-10，指數／全球市值前十大／台股 ADR／重要公司／原物料與加密／匯率與利率）",
@@ -6495,7 +6560,7 @@
    "stale": false,
    "owner": "W 本機排程 GEA 會員區更新（member_push.py）＋GEA 看盤即時（live_push.py）→ Cloudflare gea-member",
    "who": "W",
-   "note": "本機檔（Cloudflare D1／KV（雲端讀不到內容）；），雲端讀不到，由 W 本機健康檢查判停；盤中資金另有 live_watch（雲端每小時查）；部署 cloudflare_member.yml、截圖驗收 member_shot.yml（手動）",
+   "note": "本機／外部產出（Cloudflare D1／KV（雲端讀不到內容）；），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；盤中資金另有 live_watch（雲端每小時查）；部署 cloudflare_member.yml、截圖驗收 member_shot.yml（手動）",
    "why": [],
    "cid": "member_site",
    "allow_until": null
@@ -6695,11 +6760,11 @@
   {
    "name": "Threads 關鍵字搜尋（意見領袖／財經話題趨勢，預覽中）",
    "path": "docs/data/threads/index.json",
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 threads.yml tools/threads_search.py",
    "who": "雲端",
@@ -6752,7 +6817,7 @@
    "stale": false,
    "owner": "雲端 combo_scan.yml（週六 10:13；research/combo_scan/run.py 全格掃描）",
    "who": "雲端",
-   "note": "E176 12-18；讀程式 repo data/txf（不碰永豐）全格引擎重跑；12-19 新總指揮裁示：每日監控改 W 本機（combo_scan_daily），雲端只留週六掃描；12-21 E176e：週報加 singles_by_fam（各族單支前 10＋現用對照，scan.py），組合掃描頁「五之二、單支掃描」族別下拉、可排序、↗ 開原型研究；member_shot flow=single 驗",
+   "note": "E176 12-18；讀程式 repo data/txf（不碰永豐）全格引擎重跑；12-19 新總指揮裁示：每日監控改 W 本機（combo_scan_daily），雲端只留週六掃描；12-21 E176e：週報加 singles_by_fam（各族單支前 10＋現用對照，scan.py），組合掃描頁「五之二、單支掃描」族別下拉、可排序、↗ 開原型研究；member_shot flow=single 驗；12-21 E176f：週報加 candidates（候選組合 3 組＋PK01 對照，scan.py 4c），頁面「候選組合（12-21）」、member_shot flow=cand 驗",
    "why": [],
    "cid": "combo_scan",
    "allow_until": null
@@ -6768,7 +6833,7 @@
    "stale": false,
    "owner": "W 本機排程 GEA 組合每日監控（tools/combo_scan_daily.bat，每天 06:55，接 06:45 GEA 策略組合之後）",
    "who": "W",
-   "note": "本機檔（C:\\GEA_feed\\combo_scan\\data_adm_combo_scan.html；每天 06:55），雲端讀不到，由 W 本機健康檢查判停；12-19 新總指揮裁示；K 棒讀本機永豐鏡像 TXF_SJ（只讀不登入）；核對全過才用 member_push 上傳；沒過不上傳、發 TG；12-20 E176-W4：週報與每日同口徑（未平倉照收盤浮動計），同源重算每筆差 ≤ 1 點才過、跨源差 > 25 點才算沒過",
+   "note": "本機／外部產出（C:\\GEA_feed\\combo_scan\\data_adm_combo_scan.html；每天 06:55），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；12-19 新總指揮裁示；K 棒讀本機永豐鏡像 TXF_SJ（只讀不登入）；核對全過才用 member_push 上傳；沒過不上傳、發 TG；12-20 E176-W4：週報與每日同口徑（未平倉照收盤浮動計），同源重算每筆差 ≤ 1 點才過、跨源差 > 25 點才算沒過",
    "why": [],
    "cid": "combo_scan_daily",
    "allow_until": null
@@ -6822,7 +6887,7 @@
    "allow_until": null
   }
  ],
- "n_stale": 3,
+ "n_stale": 1,
  "tg_day": "2026-12-21",
  "fp": {
   "insider_mp": {
@@ -6830,7 +6895,7 @@
    "since": "2026-12-18"
   },
   "insider_rank": {
-   "h": "91eaaa0293acdfd3",
+   "h": "cb0f1eae54fff8e8",
    "since": "2026-12-21"
   }
  },

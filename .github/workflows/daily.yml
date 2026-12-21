@@ -434,13 +434,21 @@ jobs:
         id: pickedm
         working-directory: code
         continue-on-error: true
-        timeout-minutes: 7   # 12-04 雲端新41：加熱門個股期（期交所抓 20 日約 45 秒）5→7
+        timeout-minutes: 10   # 12-21 Muse：12-21 10:09 班跑 433 秒被 7 分鐘砍（平常 244～260 秒）；外部抓取慢一班就整份沿用上一份，放寬到 10
         env:
           PYTHONUNBUFFERED: "1"
           # 11-09（【舊】總指揮代推，雲端G2（六）2）：edm_fit_check 過半判超出＝檢查異常時要發 TG
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: python tools/pick_edm.py ../site ../site/docs/data/pick_edm.json
+
+      # 🟢 12-21（D16，Evans：「D16可以上正式」）：「今天」頁最重要 3～5 件事 → docs/data/today_top.json
+      #    只讀 market_alert／ir_alert／risk_alert／pick_edm（不打網路）；失敗不擋，頁面顯示「還沒產出」
+      - name: 今天最重要的事（today_top）
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python tools/today_top.py ../site --out=../site/docs/data/today_top.json
 
       # 🟢 11-16（雲端舊14，Evans 看過預覽 OK）：軌跡流向（動能轉折日＋族群動能流向＋量能／籌碼／估值／爆量圖層）→ docs/data/trail_flow.json
       #    只讀日K、法人、本益比與指數檔，不打網路；預覽同一支 tools/trail_flow.py；失敗不擋（網站沿用上一份）
