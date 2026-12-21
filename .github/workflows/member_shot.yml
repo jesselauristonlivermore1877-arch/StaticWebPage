@@ -19,7 +19,7 @@ on:
         required: false
         default: ""
       flow:
-        description: "single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
+        description: "kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
         required: false
         default: ""
 
@@ -169,6 +169,29 @@ jobs:
               await pg.screenshot({ path: "shots/single_2_lab.png", fullPage: true });
             }
             console.log(`${errs.length === e0 ? "✓" : "✗"} 單支掃描流程 JS 錯誤 ${errs.length - e0}`); if (errs.length !== e0) bad++;
+          }
+          // 12-21 W：訊號區「這段區間的績效」新兩格（風報比、MAR）：PK01 有數字、風報比＝淨利 ÷ 最大回撤手算一致
+          if ((process.env.FLOW || "").includes("kpi")) {
+            await pg.setViewportSize({ width: 1366, height: 900 });
+            const e0 = errs.length;
+            await pg.goto(BASE + "/?k=1", { waitUntil: "networkidle" }).catch(() => {});
+            await pg.locator("nav button[data-p='signal']").first().click(); await pg.waitForTimeout(4000);
+            await pg.waitForSelector("#spCb option:nth-child(3)", { state: "attached", timeout: 60000 });
+            await pg.selectOption("#spCb", "◆PK01"); await pg.waitForTimeout(6000);
+            const v = await pg.evaluate(() => {
+              const labs = ["淨利（點）", "最大回撤（逐筆）", "風報比（淨利 ÷ 最大回撤，點數）", "MAR（年化報酬 ÷ 最大回撤率）", "年化報酬（無槓桿、複利）"], o = {};
+              const all = [...document.querySelectorAll("#p-signal *")].filter(e => e.offsetParent && e.children.length === 0);
+              labs.forEach(l => { const e = all.find(x => x.textContent.trim() === l); if (!e) return; const box = e.parentElement; o[l] = box.textContent.replace(l, "").trim(); });
+              const e = all.find(x => x.textContent.trim() === labs[2]); if (e) { let c = e; for (let i = 0; i < 4 && c.parentElement; i++) c = c.parentElement; c.scrollIntoView(); }
+              return o; });
+            const num = t => t == null ? NaN : parseFloat(String(t).replace(/[,+%\s]/g, "").replace(/[^\d.\-]/g, ""));
+            const net = num(v["淨利（點）"]), mdd = Math.abs(num(v["最大回撤（逐筆）"])), rr = num(v["風報比（淨利 ÷ 最大回撤，點數）"]), mar = num(v["MAR（年化報酬 ÷ 最大回撤率）"]);
+            console.log(`KPI ${JSON.stringify(v)}`);
+            const ok1 = isFinite(rr) && isFinite(net) && mdd > 0 && Math.abs(rr - Math.round(net / mdd * 100) / 100) <= 0.011;
+            console.log(`${ok1 ? "✓" : "✗"} ◆PK01 風報比 ${rr}＝淨利 ${net} ÷ 最大回撤 ${mdd}＝${(net / mdd).toFixed(4)}`); if (!ok1) bad++;
+            console.log(`${isFinite(mar) ? "✓" : "✗"} ◆PK01 MAR ${v["MAR（年化報酬 ÷ 最大回撤率）"]}`); if (!isFinite(mar)) bad++;
+            await pg.screenshot({ path: "shots/kpi_pk01.png", fullPage: false });
+            console.log(`${errs.length === e0 ? "✓" : "✗"} KPI 流程 JS 錯誤 ${errs.length - e0}`); if (errs.length !== e0) bad++;
           }
           console.log("頁面 JS 錯誤：", errs.length ? errs.join(" | ") : "無");
           await b.close();
