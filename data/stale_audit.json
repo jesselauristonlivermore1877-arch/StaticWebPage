@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-21 09:21",
+ "asof": "2026-12-21 10:09",
  "first_stale": {
   "docs/data/weekly_ctx/index.json|市場脈絡週報（每週脈絡，E101）": "2026-12-21",
   "docs/data/pick_edm.json#cat:美股財報|EDM 分類「美股財報」整類 0 張": "2026-12-21",
@@ -322,11 +322,11 @@
   {
    "name": "意見領袖",
    "path": "docs/data/kol.json",
-   "date": "2026-12-19",
+   "date": "2026-12-21",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 2,
+   "days": 0,
    "stale": false,
    "owner": "雲端 kol.yml",
    "who": "雲端",
@@ -334,7 +334,7 @@
    "why": [],
    "cid": "kol",
    "allow_until": null,
-   "at": "2026-12-20"
+   "at": "2026-12-21"
   },
   {
    "name": "即時信息流",
@@ -3871,11 +3871,11 @@
   {
    "name": "EDM 意見領袖・股癌〔kol_gooaye〕",
    "path": "docs/data/pick_edm.json#kol_gooaye",
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -3890,11 +3890,11 @@
   {
    "name": "EDM 意見領袖・哈利說〔kol_harry〕",
    "path": "docs/data/pick_edm.json#kol_harry",
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -3909,11 +3909,11 @@
   {
    "name": "EDM 意見領袖・游庭皓的財經皓角〔kol_yutinghao〕",
    "path": "docs/data/pick_edm.json#kol_yutinghao",
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -6415,18 +6415,26 @@
   {
    "name": "根因追蹤・跨日事件鏈",
    "path": "docs/data/root_cause/chains.json",
-   "date": "2026-12-21",
+   "date": "2026-12-18",
    "freq": "ev",
    "allow": 5,
    "lag_td": 0,
-   "days": 0,
+   "days": 3,
    "stale": false,
    "owner": "雲端 rc_chain.yml tools/rc_chain.py",
    "who": "雲端",
    "note": "E94；持續事件才有鏈（節點 < 3 網頁不顯示）",
    "why": [],
    "cid": "rc_chain",
-   "allow_until": null
+   "allow_until": null,
+   "up_info": [
+    {
+     "up": "rc_threads",
+     "first_newer": "2026-12-21",
+     "up_last": "2026-12-21",
+     "lag_td": 0
+    }
+   ]
   },
   {
    "name": "首頁報價列表（E114 正式 12-10，指數／全球市值前十大／台股 ADR／重要公司／原物料與加密／匯率與利率）",
@@ -6607,11 +6615,11 @@
   {
    "name": "個股篩選統計（web_data.screen）",
    "path": "data/web_data.json",
-   "date": "2026-12-18",
+   "date": "2026-12-21",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 3,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "雲端",
@@ -6744,7 +6752,7 @@
    "stale": false,
    "owner": "雲端 combo_scan.yml（週六 10:13；research/combo_scan/run.py 全格掃描）",
    "who": "雲端",
-   "note": "E176 12-18；讀程式 repo data/txf（不碰永豐）全格引擎重跑；12-19 新總指揮裁示：每日監控改 W 本機（combo_scan_daily），雲端只留週六掃描",
+   "note": "E176 12-18；讀程式 repo data/txf（不碰永豐）全格引擎重跑；12-19 新總指揮裁示：每日監控改 W 本機（combo_scan_daily），雲端只留週六掃描；12-21 E176e：週報加 singles_by_fam（各族單支前 10＋現用對照，scan.py），組合掃描頁「五之二、單支掃描」族別下拉、可排序、↗ 開原型研究；member_shot flow=single 驗",
    "why": [],
    "cid": "combo_scan",
    "allow_until": null
@@ -6822,7 +6830,7 @@
    "since": "2026-12-18"
   },
   "insider_rank": {
-   "h": "cb0f1eae54fff8e8",
+   "h": "91eaaa0293acdfd3",
    "since": "2026-12-21"
   }
  },
