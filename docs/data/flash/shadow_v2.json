@@ -1,10 +1,10 @@
 {
- "asof": "2026-12-21T06:31+00:00",
+ "asof": "2026-12-21T07:03+00:00",
  "rule": "影子排序 v2（D10／M94）：官方 40＋來源家數×8（上限 40）＋PTT ≥50 推 10／≥100 推 20＋意見領袖 5；同事件一卡；快訊＋產業訊息＋美國官方互通。不影響正式快訊。",
  "inputs": {
   "news_live": 15814,
   "us_official": 115,
-  "ptt": 1,
+  "ptt": 2,
   "kol_names": 0
  },
  "count": 50,
@@ -363,6 +363,29 @@
   {
    "score": 48,
    "why": "官方 +40（公開資訊觀測站）；1 家 +8",
+   "title": "川湖（2059）公告本公司獨立董事逝世解任",
+   "title_zh": "川湖（2059）公告本公司獨立董事逝世解任",
+   "src": "公開資訊觀測站",
+   "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+   "official": true,
+   "n_src": 1,
+   "srcs": [
+    "公開資訊觀測站"
+   ],
+   "codes": [
+    "2059"
+   ],
+   "ptt": null,
+   "ptt_title": null,
+   "pools": [
+    "快訊"
+   ],
+   "latest": "2026-12-21T06:32+00:00",
+   "also": []
+  },
+  {
+   "score": 48,
+   "why": "官方 +40（公開資訊觀測站）；1 家 +8",
    "title": "德晉（3466）公告本公司法人董事及其代表人辭任",
    "title_zh": "德晉（3466）公告本公司法人董事及其代表人辭任",
    "src": "公開資訊觀測站",
@@ -667,58 +690,6 @@
      "t": "〈國泰金經濟調查〉景氣樂觀情緒降溫 逾半民眾估年終獎金領1至3個月",
      "src": "鉅亨",
      "u": "https://news.cnyes.com/news/id/6700083"
-    }
-   ]
-  },
-  {
-   "score": 24,
-   "why": "3 家 +24",
-   "title": "聯發科7/13~12/18租賃高鐵新竹車站特定區車站專用區辦公室之裝修工程，計約9.31億元",
-   "title_zh": "聯發科7/13~12/18租賃高鐵新竹車站特定區車站專用區辦公室之裝修工程，計約9.31億元",
-   "src": "Yahoo 股市",
-   "u": "https://tw.stock.yahoo.com/news/%E8%81%AF%E7%99%BC%E7%A7%917-13-12-18%E7%A7%9F%E8%B3%83%E9%AB%98%E9%90%B5%E6%96%B0%E7%AB%B9%E8%BB%8A%E7%AB%99%E7%89%B9%E5%AE%9A%E5%8D%80%E8%BB%8A%E7%AB%99%E5%B0%88%E7%94%A8%E5%8D%80%E8%BE%A6%E5%85%AC%E5%AE%A4%E4%B9%8B%E8%A3%9D%E4%BF%AE%E5%B7%A5%E7%A8%8B-%E8%A8%88%E7%B4%849-014000792.html",
-   "official": false,
-   "n_src": 3,
-   "srcs": [
-    "MoneyDJ",
-    "Yahoo 股市",
-    "公開資訊觀測站"
-   ],
-   "codes": [
-    "2454"
-   ],
-   "ptt": null,
-   "ptt_title": null,
-   "pools": [
-    "快訊",
-    "產業訊息"
-   ],
-   "latest": "2026-12-21T01:40+00:00",
-   "also": [
-    {
-     "t": "聯發科子公司高鐵新竹車站特定區專(二)地上權案之裝修工程等，合計約11.05億元",
-     "src": "Yahoo 股市",
-     "u": "https://tw.stock.yahoo.com/news/%E8%81%AF%E7%99%BC%E7%A7%91%E5%AD%90%E5%85%AC%E5%8F%B8%E9%AB%98%E9%90%B5%E6%96%B0%E7%AB%B9%E8%BB%8A%E7%AB%99%E7%89%B9%E5%AE%9A%E5%8D%80%E5%B0%88-%E4%BA%8C-%E5%9C%B0%E4%B8%8A%E6%AC%8A%E6%A1%88%E4%B9%8B%E8%A3%9D%E4%BF%AE%E5%B7%A5%E7%A8%8B%E7%AD%89-%E5%90%88%E8%A8%88%E7%B4%8411-05%E5%84%84%E5%85%83-014000455.html"
-    },
-    {
-     "t": "聯發科（2454）公告本公司租賃辦公室裝修採購",
-     "src": "公開資訊觀測站",
-     "u": "https://mopsov.twse.com.tw/mops/web/t05st02"
-    },
-    {
-     "t": "聯發科公告本公司租賃辦公室裝修採購- 新聞",
-     "src": "MoneyDJ",
-     "u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQ0kwU0pYcUM1TkQ0ZWhnOXVKOFUzWkE1RV9CQ3ZabzFjNFdwVldjZ21sc1NINmlaa0VDUHBKdHZqQWEzRUZfNXNPRzc2QW5HeE5lVHJtai1PLXFMLTFJTVpJLTcwTUtRS1QzYmMzNHFaelVYTGN3ZUU5X2tZQ1NFT3RRR3dwUUxoQVFtd1UyQW82UQ?oc=5"
-    },
-    {
-     "t": "聯發科7/13~12/18租賃高鐵新竹車站特定區車站專用區辦公室之裝修工程，計約9.31億元- 新聞",
-     "src": "MoneyDJ",
-     "u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNY0U2b0VjdjBoQ1ZFRVNkWVNIU095WVNtUVcxVW5qaXhGUTRVQ0wtOGU4QWtUdFBVT1ZsSDM3VnFWZXkwNHZvVkJxMnU2cEJOYzFJX05wb3pxZkhPOUxrOE9UaFlyNVJzRU9lLWRzM0RXaVlsTU44ZndHRzA2azJHdzhLUW00V1dubE40YU5qaDVLQQ?oc=5"
-    },
-    {
-     "t": "聯發科子公司高鐵新竹車站特定區專(二)地上權案之裝修工程等，合計約11.05億元- 新聞",
-     "src": "MoneyDJ",
-     "u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOaF9MVVVkcDZQeEpYVy0zVXJ5Y3Y0enNqcWpoRGtwN21GMEpGSGtkelRyN1BZbTdRc0lPT2hmY05Ud29MVHZuX0U2cWhqVERPR1FLaXlORUR1eC1BT3hBSE45bjRqRDdwcUZac3k2b2EzSUQ1azlsMzhZWFMxc1lTZXQ1TFFCMm54cXpjNFFYYVFEdw?oc=5"
     }
    ]
   },
@@ -2152,296 +2123,296 @@
   {
    "rank": 2,
    "title": "川普一句「晶片台灣、中國製造」掀波瀾！台積電遭捲地緣政治疑慮仍奪成交王　「這檔」Q3營收躋身全球IC設計前5受矚",
-   "imp_decayed": 48.8,
+   "imp_decayed": 48.4,
    "src": "yahoo_tw_stock"
   },
   {
    "rank": 3,
-   "title": "沛亨（6291）公告本公司獨立董事辭任",
-   "imp_decayed": 45.0,
-   "src": "mops_material"
-  },
-  {
-   "rank": 4,
-   "title": "沛亨（6291）公告本公司獨立董事辭任功能性委員會職務",
-   "imp_decayed": 45.0,
-   "src": "mops_material"
-  },
-  {
-   "rank": 5,
    "title": "2027通膨無處可避！小摩示警：企業漲價＋川普新關稅雙重夾擊  Fed進退兩難",
    "imp_decayed": 45.0,
    "src": "cnyes_api"
   },
   {
+   "rank": 4,
+   "title": "川湖（2059）公告本公司獨立董事逝世解任",
+   "imp_decayed": 45.0,
+   "src": "mops_material"
+  },
+  {
+   "rank": 5,
+   "title": "沛亨（6291）公告本公司獨立董事辭任",
+   "imp_decayed": 44.9,
+   "src": "mops_material"
+  },
+  {
    "rank": 6,
-   "title": "啟碁（6285）依臺灣證券交易所指示澄清媒體報導",
-   "imp_decayed": 43.8,
+   "title": "沛亨（6291）公告本公司獨立董事辭任功能性委員會職務",
+   "imp_decayed": 44.9,
    "src": "mops_material"
   },
   {
    "rank": 7,
-   "title": "高力（8996）澄清115年12月21日經濟日報B01版報導",
-   "imp_decayed": 43.7,
+   "title": "啟碁（6285）依臺灣證券交易所指示澄清媒體報導",
+   "imp_decayed": 43.5,
    "src": "mops_material"
   },
   {
    "rank": 8,
-   "title": "穩懋（3105）澄清媒體報導",
-   "imp_decayed": 43.0,
+   "title": "高力（8996）澄清115年12月21日經濟日報B01版報導",
+   "imp_decayed": 43.4,
    "src": "mops_material"
   },
   {
    "rank": 9,
-   "title": "安特羅（6564）應主管機關要求，發佈重大訊息，澄清媒體報導",
-   "imp_decayed": 42.6,
+   "title": "穩懋（3105）澄清媒體報導",
+   "imp_decayed": 42.7,
    "src": "mops_material"
   },
   {
    "rank": 10,
+   "title": "安特羅（6564）應主管機關要求，發佈重大訊息，澄清媒體報導",
+   "imp_decayed": 42.3,
+   "src": "mops_material"
+  },
+  {
+   "rank": 11,
    "title": "〈台股盤後〉電子權值股領軍網通、資安與機器人強勢反攻 大漲1083點重返3萬9",
    "imp_decayed": 35.0,
    "src": "cnyes_rss"
   },
   {
-   "rank": 11,
-   "title": "〈焦點股〉三五族5檔飆漲半根漲停板 受惠切入低軌衛星、光通訊資料中心",
-   "imp_decayed": 34.9,
-   "src": "cnyes_rss"
-  },
-  {
    "rank": 12,
-   "title": "〈焦點股〉營邦今年營收確定創高、三大產品展望正面 漲逾半根停板",
+   "title": "〈焦點股〉三五族5檔飆漲半根漲停板 受惠切入低軌衛星、光通訊資料中心",
    "imp_decayed": 34.6,
    "src": "cnyes_rss"
   },
   {
    "rank": 13,
-   "title": "〈焦點股〉QKD有望成為商用新寵兒 光通訊華星光領4檔亮燈衝漲停",
-   "imp_decayed": 34.4,
+   "title": "〈焦點股〉營邦今年營收確定創高、三大產品展望正面 漲逾半根停板",
+   "imp_decayed": 34.3,
    "src": "cnyes_rss"
   },
   {
    "rank": 14,
-   "title": "〈焦點股〉00411A、00988A盤中唯二漲逾5% 稱霸主動式ETF",
-   "imp_decayed": 34.0,
+   "title": "〈焦點股〉QKD有望成為商用新寵兒 光通訊華星光領4檔亮燈衝漲停",
+   "imp_decayed": 34.2,
    "src": "cnyes_rss"
   },
   {
    "rank": 15,
-   "title": "〈焦點股〉藥華藥Ropeg PV、ET雙引擎續發威 漲逾半根停板站回1300元關卡",
-   "imp_decayed": 33.7,
+   "title": "〈焦點股〉00411A、00988A盤中唯二漲逾5% 稱霸主動式ETF",
+   "imp_decayed": 33.8,
    "src": "cnyes_rss"
   },
   {
    "rank": 16,
-   "title": "施崇棠：華碩主動暫停出貨至美國出口管制東南亞D：1國家",
-   "imp_decayed": 33.6,
-   "src": "cna_aie"
-  },
-  {
-   "rank": 17,
-   "title": "盤中速報 - 集中市場加權指數上漲1155.99點至39593.37點，漲幅3.01%",
-   "imp_decayed": 33.5,
+   "title": "〈焦點股〉藥華藥Ropeg PV、ET雙引擎續發威 漲逾半根停板站回1300元關卡",
+   "imp_decayed": 33.4,
    "src": "cnyes_rss"
   },
   {
+   "rank": 17,
+   "title": "施崇棠：華碩主動暫停出貨至美國出口管制東南亞D：1國家",
+   "imp_decayed": 33.2,
+   "src": "cna_aie"
+  },
+  {
    "rank": 18,
-   "title": "盤中速報 - 集中市場加權指數上漲767.19點至39204.57點，漲幅2%",
+   "title": "盤中速報 - 集中市場加權指數上漲1155.99點至39593.37點，漲幅3.01%",
    "imp_decayed": 33.2,
    "src": "cnyes_rss"
   },
   {
    "rank": 19,
-   "title": "高盛估明年底油價跌至70多美元 上半年仍有三大上漲風險",
-   "imp_decayed": 29.9,
-   "src": "cnyes_api"
+   "title": "盤中速報 - 集中市場加權指數上漲767.19點至39204.57點，漲幅2%",
+   "imp_decayed": 32.9,
+   "src": "cnyes_rss"
   },
   {
    "rank": 20,
    "title": "航運股為何大漲？散裝運價、貨櫃長約價明年雙雙看升",
-   "imp_decayed": 29.4,
+   "imp_decayed": 29.2,
    "src": "udn_money"
   },
   {
    "rank": 21,
    "title": "中信金股價呈現「KD黃金交叉」站穩5日線挑戰10日線反壓",
-   "imp_decayed": 29.1,
+   "imp_decayed": 28.9,
    "src": "udn_money"
   },
   {
    "rank": 22,
    "title": "〈熱門股〉受惠機器人商業化發展前景看好 和椿周漲31.59%站回季線",
-   "imp_decayed": 26.9,
+   "imp_decayed": 26.7,
    "src": "cnyes_rss"
   },
   {
    "rank": 23,
-   "title": "交易習慣被AI摸透？僅7分鐘破解個資 KPMG點出量子密碼時代3大威脅",
+   "title": "台股機器人吸金！晶片含量逼近L3自駕車 PwC估半導體上看2.69兆美元",
    "imp_decayed": 20.0,
-   "src": "cnyes_api"
+   "src": "cnyes_rss"
   },
   {
    "rank": 24,
-   "title": "矽谷大佬「2027年AI能力暴增10倍」長文爆紅！稱99%的人還活在過去  馬斯克也贊同",
-   "imp_decayed": 20.0,
+   "title": "交易習慣被AI摸透？僅7分鐘破解個資 KPMG點出量子密碼時代3大威脅",
+   "imp_decayed": 19.8,
    "src": "cnyes_api"
   },
   {
    "rank": 25,
-   "title": "德晉（3466）澄清媒體報導本公司遭美國商務部列入出口管制實體清單之事宜",
-   "imp_decayed": 19.1,
-   "src": "mops_material"
+   "title": "矽谷大佬「2027年AI能力暴增10倍」長文爆紅！稱99%的人還活在過去  馬斯克也贊同",
+   "imp_decayed": 19.8,
+   "src": "cnyes_api"
   },
   {
    "rank": 26,
-   "title": "智邦（2345）澄清12/19鉅亨網對本公司之報導",
-   "imp_decayed": 17.6,
+   "title": "德晉（3466）澄清媒體報導本公司遭美國商務部列入出口管制實體清單之事宜",
+   "imp_decayed": 18.7,
    "src": "mops_material"
   },
   {
    "rank": 27,
-   "title": "(Research Paper) IMES DPS: Monetary-Fiscal Nexus and Unintended Equilibria",
-   "imp_decayed": 14.3,
-   "src": "boj_whatsnew"
+   "title": "智邦（2345）澄清12/19鉅亨網對本公司之報導",
+   "imp_decayed": 17.3,
+   "src": "mops_material"
   },
   {
    "rank": 28,
-   "title": "(Research Paper) IMES DPS: Supply Shocks and Inflationary Pressures in Global Value Chains: The Role of Network Centrality",
-   "imp_decayed": 14.3,
+   "title": "(Research Paper) IMES DPS: Monetary-Fiscal Nexus and Unintended Equilibria",
+   "imp_decayed": 14.1,
    "src": "boj_whatsnew"
   },
   {
    "rank": 29,
-   "title": "Statistics on Securities Financing Transactions in Japan",
-   "imp_decayed": 13.8,
+   "title": "(Research Paper) IMES DPS: Supply Shocks and Inflationary Pressures in Global Value Chains: The Role of Network Centrality",
+   "imp_decayed": 14.1,
    "src": "boj_whatsnew"
   },
   {
    "rank": 30,
-   "title": "台股震盪他靠「這檔」狂賺35萬！今一字漲停9千張買單排隊搶　網勸：小心飆漲後腰斬",
-   "imp_decayed": 10.0,
-   "src": "yahoo_tw_stock"
+   "title": "Statistics on Securities Financing Transactions in Japan",
+   "imp_decayed": 13.7,
+   "src": "boj_whatsnew"
   },
   {
    "rank": 31,
-   "title": "台股上沖下洗嚇不跑散戶！ 18檔ETF股東數創新高 「這檔」奪冠",
-   "imp_decayed": 10.0,
-   "src": "yahoo_tw_stock"
-  },
-  {
-   "rank": 32,
-   "title": "台股收漲1083.31點　收39520.69點",
-   "imp_decayed": 10.0,
-   "src": "yahoo_tw_stock"
-  },
-  {
-   "rank": 33,
    "title": "網路泡沫、金融海嘯都跌逾5成！他好奇台股現在為何不再腰斬　網揭背後原因",
    "imp_decayed": 10.0,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 34,
+   "rank": 32,
    "title": "台股大漲1083點收39520點連4紅　收復月線",
    "imp_decayed": 10.0,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 35,
+   "rank": 33,
    "title": "台股連4紅、累漲逾3400點！今飆1083點站穩39K　台積電勁揚70元收2195元",
    "imp_decayed": 10.0,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 36,
+   "rank": 34,
    "title": "台股收漲1083點重回39K 台積電2195元 2大權值股飆5％",
    "imp_decayed": 10.0,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 37,
+   "rank": 35,
    "title": "台積電勁揚70元領軍！台股終場狂飆1083點　站穩3萬9大關",
    "imp_decayed": 10.0,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 38,
+   "rank": 36,
    "title": "台股3萬9千點回來了！終場勁揚1083點　台積電漲70元、台達電、聯發科漲逾5%",
    "imp_decayed": 10.0,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 39,
+   "rank": 37,
    "title": "台股收盤／台積電大漲70元！台股噴1083點　資安這14檔好搶眼",
    "imp_decayed": 10.0,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 40,
+   "rank": 38,
    "title": "台股漲1083.31點",
    "imp_decayed": 10.0,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 41,
+   "rank": 39,
    "title": "台股強勢反攻站回39K！終場大漲1083點 台積電收漲70元",
    "imp_decayed": 10.0,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 42,
+   "rank": 40,
    "title": "台股大漲1083點！資安、機器人點火 聯發科、台達電噴5%",
    "imp_decayed": 10.0,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 43,
+   "rank": 41,
    "title": "台積電快變全民持股！股東近340萬人、大戶悄悄減碼 專家揭玄機",
    "imp_decayed": 10.0,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 44,
+   "rank": 42,
    "title": "1月台股期指漲1144點",
    "imp_decayed": 10.0,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 45,
+   "rank": 43,
    "title": "【台股期指】1月台股期指漲1144點",
    "imp_decayed": 10.0,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 46,
+   "rank": 44,
    "title": "離4萬大關差一步　台股收39520點、上漲2.8%",
    "imp_decayed": 10.0,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 47,
+   "rank": 45,
    "title": "巴菲特遺囑惹議 1600億美元財富流向讓馬斯克直呼「令人不安」",
    "imp_decayed": 10.0,
    "src": "cnyes_api"
   },
   {
-   "rank": 48,
-   "title": "台灣FPGA第一股瑞宇將登創新板",
+   "rank": 46,
+   "title": "台股強彈1083點瀕臨40000點大關　資安生醫族群帶勁",
    "imp_decayed": 10.0,
-   "src": "udn_money"
+   "src": "yahoo_tw_stock"
+  },
+  {
+   "rank": 47,
+   "title": "台股三腳貓行情發威！哲哲：看好年底神龍擺尾、雞排兌現時間曝光",
+   "imp_decayed": 10.0,
+   "src": "yahoo_tw_stock"
+  },
+  {
+   "rank": 48,
+   "title": "台股前10大漲跌點「今年20占17」！阮慕驊：足以寫入歷史",
+   "imp_decayed": 10.0,
+   "src": "yahoo_tw_stock"
   },
   {
    "rank": 49,
-   "title": "研華飆漲停853元創天價！帶動凌華、立端、其陽等 IPC 族群齊亮燈",
+   "title": "盤後／台股漲1083點成交量卻萎縮　原因是它",
    "imp_decayed": 10.0,
-   "src": "udn_money"
+   "src": "yahoo_tw_stock"
   },
   {
    "rank": 50,
-   "title": "國泰世華網銀與智能助理「阿發」傳遭攻擊！緊急暫停部分服務、無個資外洩",
+   "title": "台股勁揚1083點！專家高喊：「W底」就差最後一哩路　點名「這1關鍵」仍是最大考驗",
    "imp_decayed": 10.0,
-   "src": "cnyes_rss"
+   "src": "yahoo_tw_stock"
   }
  ]
 }
