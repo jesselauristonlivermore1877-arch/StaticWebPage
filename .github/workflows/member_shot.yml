@@ -19,7 +19,7 @@ on:
         required: false
         default: ""
       flow:
-        description: "cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
+        description: "clab＝原型研究組合清單面板（E176h 測試頁）點列換組；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
         required: false
         default: ""
 
@@ -228,6 +228,38 @@ jobs:
             console.log(`${errs.length === e0 ? "✓" : "✗"} 候選流程 JS 錯誤 ${errs.length - e0}`); if (errs.length !== e0) bad++;
           }
           console.log("頁面 JS 錯誤：", errs.length ? errs.join(" | ") : "無");
+          // 12-21 W E176h：原型研究「組合清單」面板（測試頁 data_adm_pv_combo_lab.html）→ 兩種寬度：點「掃描組合」第一列，K 棒／權益／績效卡要真的換成那組（前後截圖對照）
+          if ((process.env.FLOW || "").includes("clab")) {
+            for (const w of [375, 1366]) {
+              await pg.setViewportSize({ width: w, height: w < 500 ? 844 : 900 });
+              const e0 = errs.length;
+              const r = await pg.goto(BASE + "/data_adm_pv_combo_lab.html", { waitUntil: "networkidle" }).catch(() => null);
+              console.log(`${r && r.status() === 200 ? "✓" : "✗"} ${w}px 測試頁 HTTP ${r ? r.status() : "失敗"}`);
+              await pg.locator("nav button[data-p='lab']").first().click().catch(() => {});
+              await pg.waitForSelector("#gclLab tr.r", { state: "visible", timeout: 60000 }).catch(() => {});
+              await pg.waitForTimeout(4000);
+              const sig = () => pg.evaluate(() => ({ labs: (typeof LABS !== "undefined" ? LABS : []).join(","), kpi: (document.getElementById("sKpi") || {}).innerText || "",
+                eq: ((document.querySelector("#sEq svg path:last-of-type") || {}).getAttribute ? document.querySelector("#sEq svg path:last-of-type").getAttribute("d") || "" : "").slice(-80),
+                sw: document.documentElement.scrollWidth > window.innerWidth + 1 }));
+              const s0 = await sig();
+              await pg.locator("#gclLab").scrollIntoViewIfNeeded().catch(() => {});
+              await pg.screenshot({ path: `shots/clab_before_${w}.png`, fullPage: false });
+              await pg.locator("#gclLab .gcl-tabs button[data-t='scan_c']").click();
+              const row = pg.locator("#gclLab tr.r").first();
+              const want = await row.evaluate(tr => tr.querySelector("td.nm").innerText.split("\n")[0]);
+              await row.click();
+              await pg.waitForFunction(k => (document.getElementById("sKpi") || {}).innerText !== k, s0.kpi, { timeout: 60000 }).catch(() => {});
+              await pg.waitForTimeout(3000);
+              const s1 = await sig();
+              const sel = await pg.evaluate(() => { const t = document.querySelector("#gclLab tr.sel td.nm"); return t ? t.innerText.split("\n")[0] : ""; });
+              await pg.screenshot({ path: `shots/clab_after_${w}.png`, fullPage: true });
+              const g = s1.labs && s1.labs !== s0.labs && s1.kpi !== s0.kpi && s1.eq !== s0.eq && sel === want && !s1.sw && errs.length === e0;
+              console.log(`${g ? "✓" : "✗"} ${w}px 點「${want}」：成分 ${s0.labs.split(",").length}→${s1.labs.split(",").length} 支（${s1.labs}）；績效卡${s1.kpi !== s0.kpi ? "有換" : "沒換"}；權益曲線${s1.eq !== s0.eq ? "有換" : "沒換"}；標亮「${sel}」；${s1.sw ? "⚠ 有橫向捲動" : "沒有橫向捲動"}；JS 錯誤 ${errs.length - e0}`);
+              console.log(`   前：${s0.kpi.replace(/\s+/g, " ").slice(0, 120)}`);
+              console.log(`   後：${s1.kpi.replace(/\s+/g, " ").slice(0, 120)}`);
+              if (!g) bad++;
+            }
+          }
           await b.close();
           process.exit(bad ? 1 : 0);
           JS
