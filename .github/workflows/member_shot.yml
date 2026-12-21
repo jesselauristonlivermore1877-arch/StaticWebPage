@@ -19,7 +19,7 @@ on:
         required: false
         default: ""
       flow:
-        description: "kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
+        description: "cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
         required: false
         default: ""
 
@@ -201,6 +201,31 @@ jobs:
             if (await all()) { const c = await read(); console.log(`KPI 單支 C:5_10 全部 ${JSON.stringify(c)}`); if (!c["淨利（點）"]) bad++; }
             await pg.screenshot({ path: "shots/kpi_c5_10.png", fullPage: false });
             console.log(`${errs.length === e0 ? "✓" : "✗"} KPI 流程 JS 錯誤 ${errs.length - e0}`); if (errs.length !== e0) bad++;
+          }
+          // 12-21 W E176f：組合掃描頁「候選組合（12-21）」：每組 ↗ 開原型研究、口數卡出現且數字隨組合不同、JS 0
+          if ((process.env.FLOW || "").includes("cand")) {
+            await pg.setViewportSize({ width: 1366, height: 900 });
+            const e0 = errs.length;
+            const r = await pg.goto(BASE + "/data_adm_combo_scan.html", { waitUntil: "networkidle" }).catch(() => null);
+            const L = await pg.evaluate(() => { const h = [...document.querySelectorAll("h2")].find(x => x.textContent.startsWith("候選組合")); if (!h) return null;
+              let t = h.nextElementSibling; while (t && !t.querySelector("table")) t = t.nextElementSibling; if (!t) return [];
+              h.scrollIntoView(); return [...t.querySelectorAll("tbody tr")].map(tr => { const a = tr.querySelector("a"); return [a.textContent.trim(), a.getAttribute("href"), [...tr.querySelectorAll("td")].slice(2, 5).map(x => x.textContent).join("／")]; }); });
+            console.log(`組合掃描 HTTP ${r ? r.status() : "失敗"}；候選組合 ${JSON.stringify(L)}`);
+            if (!L || !L.length) { console.log("✗ 找不到候選組合一節"); bad++; }
+            await pg.screenshot({ path: "shots/cand_0_table.png", fullPage: false });
+            let prev = null;
+            for (const [i, x] of (L || []).entries()) {
+              await pg.goto(BASE + "/" + x[1].replace("index.html", "index.html?c=" + i), { waitUntil: "networkidle" }).catch(() => {});
+              await pg.waitForFunction(() => { const c = document.getElementById("clmCard"); return c && c.style.display !== "none" && c.querySelector(".cl-k b"); }, null, { timeout: 45000 }).catch(() => {});
+              await pg.waitForTimeout(1500);
+              const c = await pg.evaluate(() => { const c = document.getElementById("clmCard"); return c && c.style.display !== "none" ? { h: Math.round(c.getBoundingClientRect().height), k: [...c.querySelectorAll(".cl-k b")].map(b => b.textContent).join("/"), n: (typeof LABS !== "undefined" ? LABS.length : 0) } : null; });
+              const t = await pg.evaluate(() => document.body.innerText);
+              const ok = c && c.h > 50 && !/載不到/.test(t) && (!prev || c.k !== prev.k);
+              console.log(`${ok ? "✓" : "✗"} ${x[0]} ↗：${c ? `研究組合 ${c.n} 支、口數卡高 ${c.h}、${c.k}` : "沒有卡"}（風報比 全期／樣本內／樣本外 ${x[2]}）`); if (!ok) bad++;
+              prev = c;
+              if (i === 0) await pg.screenshot({ path: "shots/cand_1_lab.png", fullPage: true });
+            }
+            console.log(`${errs.length === e0 ? "✓" : "✗"} 候選流程 JS 錯誤 ${errs.length - e0}`); if (errs.length !== e0) bad++;
           }
           console.log("頁面 JS 錯誤：", errs.length ? errs.join(" | ") : "無");
           await b.close();
