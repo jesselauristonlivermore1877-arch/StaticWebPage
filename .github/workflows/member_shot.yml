@@ -291,6 +291,7 @@ jobs:
               await pg.waitForFunction(() => typeof BOOT !== "undefined" && BOOT, null, { timeout: 60000 }).catch(() => {}); await pg.evaluate(() => BOOT).catch(() => {});
               await pg.locator("#nav button[data-p='signal']").first().click().catch(() => {});
               await pg.waitForFunction(() => document.querySelectorAll("#sTr tr").length > 2, null, { timeout: 60000 }).catch(() => {});
+              await pg.waitForFunction(() => [...document.querySelectorAll("details")].some(x => /實際口數/.test((x.querySelector("summary") || {}).textContent || "")), null, { timeout: 60000 }).catch(() => {});
               const one = async k => { await pg.evaluate(k => { sWhich = k; try { sStats(); sEq(); } catch (e) {}
                   const d = [...document.querySelectorAll("details")].find(x => /實際口數/.test((x.querySelector("summary") || {}).textContent || "")); if (d && !d.open) { d.open = true; d.dispatchEvent(new Event("toggle")); }
                   window._lvLast = null; if (window.clmSync) clmSync(); }, k);
@@ -298,11 +299,11 @@ jobs:
                 return pg.evaluate(() => { const R = window._lvLast; if (!R) return null; const w = R.raw; let dmis = 0, nd = 0;
                   for (let j = w.a; j <= w.b; j++) { if (!w.dn[j]) continue; nd++; if (Math.abs(w.gL.p[j] + w.gS.p[j] - w.g.p[j]) > 1) dmis++; }
                   const bs = R.B.reduce((t, b) => t + b.sum, 0), lv = document.querySelector(".lv");
-                  return { which: sWhich, n: (STRATS[sWhich] || []).length, days: R.D.length, nd, A: R.A, E: Math.round(R.E), diff: Math.round(R.diff), pct: R.pct == null ? null : Math.round(R.pct * 10) / 10, Lb: Math.round(R.Lb * 100) / 100,
+                  return { which: sWhich, n: (STRATS[sWhich] || []).length, days: R.D.length, nd, txt: lv ? lv.innerText.replace(/\s+/g, " ").slice(0, 420) : "", A: R.A, E: Math.round(R.E), diff: Math.round(R.diff), pct: R.pct == null ? null : Math.round(R.pct * 10) / 10, Lb: Math.round(R.Lb * 100) / 100,
                            mddA: R.mddA, mddE: Math.round(R.mddE), L: [R.L.n, R.L.wn, R.L.ln, R.L.wl && +R.L.wl.toFixed(2), R.L.ll && +R.L.ll.toFixed(2), R.L.wr && +R.L.wr.toFixed(1), R.L.sum],
                            S: [R.S.n, R.S.wn, R.S.ln, R.S.wl && +R.S.wl.toFixed(2), R.S.ll && +R.S.ll.toFixed(2), R.S.wr && +R.S.wr.toFixed(1), R.S.sum], B: R.B.map(b => [b.t, b.n, b.sum]),
                            dmis, sideOK: Math.abs(R.L.sum + R.S.sum - R.A) <= 2, bOK: Math.abs(bs - R.A) <= 1, lvW: lv ? lv.scrollWidth <= lv.clientWidth + 1 : false, sw: document.documentElement.scrollWidth > innerWidth + 1 }; }); };
-              const A = await one("GEA5"), C = await one("組合");
+              const C = await one("組合"), A = await one("GEA5");   // 先組合再單支（口數卡等第一次載完）
               await pg.evaluate(() => { const c = document.querySelector(".lv"); if (c) c.scrollIntoView(); }); await pg.screenshot({ path: `shots/lever_${w}.png` }).catch(() => {});
               const js = errs.length - e0;
               const g = (r ? r.status() : 0) === 200 && A && A.diff === 0 && A.dmis === 0 && C && C.n > 1 && C.dmis === 0 && C.sideOK && C.bOK && C.lvW && !C.sw && js === 0;
