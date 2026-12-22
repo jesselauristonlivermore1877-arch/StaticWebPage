@@ -1,0 +1,145 @@
+# bugscan.yml ─ 全站掃描（E182，W 12-22；EPSON 總指揮派，期限 12-25）
+#   Evans 12-22：「今天好不容易掃兩大平台把問題都抓出來 你要讓MUSE做每天這件事情嗎??」→ 定：每天由程式掃，Muse 巡查只讀結果、報新增。
+#   什麼時候跑：晚上那班「每日戰情更新」跑完（台北 21:00 以後、今天還沒掃過才跑）；23:47 排程補一次（今天已掃過就跳過）；也可手動。
+#   做什麼（全部只讀）：
+#     戰情站：CustomerServiceANDSales research/bugscan/scan_public.js（1366、375，每個頁籤／子列，按鈕都點一次）＋scan_shell.js（直達連結、搜尋、個股框、頁首按鈕）
+#     會員站：叫 member_shot.yml who=admin flow=fresh,bugscan（實登；寫入請求一律攔下）；fresh＝口數卡區間、訊號區最後一根、資料截至
+#     合併：tools/bugscan_merge.py → docs/data/bugscan.json（紅／黃／灰、比昨天多的、資料落後）；維運牆後台「全站掃描」格由 ops_wall.yml 下一班讀它亮燈。
+name: 全站掃描
+
+on:
+  workflow_run:
+    workflows: ["每日戰情更新"]
+    types: [completed]
+  schedule:
+    - cron: "47 15 * * *"     # 台北 23:47 補一次
+  workflow_dispatch:
+
+concurrency:
+  group: bugscan
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/data/bugscan.json
+          sparse-checkout-cone-mode: false
+      - id: g
+        run: |
+          H=$(TZ=Asia/Taipei date +%H); D=$(TZ=Asia/Taipei date +%F)
+          L=$(python3 -c "import json;print(json.load(open('docs/data/bugscan.json',encoding='utf-8')).get('date',''))" 2>/dev/null || true)
+          go=true
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            [ "${{ github.event.workflow_run.conclusion }}" = "cancelled" ] && go=false
+            [ "$H" -lt 21 ] && go=false
+          fi
+          [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "$L" = "$D" ] && go=false
+          echo "台北 $D $H 時；上次掃描 $L；事件 ${{ github.event_name }} → go=$go"
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
+  public:
+    needs: gate
+    if: ${{ needs.gate.outputs.go == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { kind: pub, w: 1366 }
+          - { kind: pub, w: 375 }
+          - { kind: shell, w: 1366 }
+          - { kind: shell, w: 375 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          path: code
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          sparse-checkout: research/bugscan
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 裝 Playwright（只裝 chromium）
+        run: |
+          cd code && npm init -y >/dev/null && npm i --no-save playwright@1 >/dev/null
+          npx playwright install --with-deps chromium || { sleep 30; npx playwright install --with-deps chromium; }
+      - name: 等 Pages 上線
+        if: ${{ github.event_name == 'workflow_run' }}
+        run: sleep 180
+      - name: 掃描（${{ matrix.kind }} ${{ matrix.w }}）
+        run: |
+          mkdir -p out && cd code
+          t0=$(date +%s)
+          if [ "${{ matrix.kind }}" = pub ]; then
+            node research/bugscan/scan_public.js --width ${{ matrix.w }} --out ../out/pub_${{ matrix.w }}.json --workers 4 | tail -n 60 || echo "::warning::scan_public 結束碼非 0"
+          else
+            node research/bugscan/scan_shell.js --width ${{ matrix.w }} --out ../out/shell_${{ matrix.w }}.json --shots ../out/shell_shots | tail -n 80 || echo "::warning::scan_shell 結束碼非 0"
+          fi
+          echo "耗時 $(( $(date +%s) - t0 )) 秒"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bugscan_${{ matrix.kind }}_${{ matrix.w }}
+          path: out/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  member:
+    needs: gate
+    if: ${{ needs.gate.outputs.go == 'true' }}
+    uses: ./.github/workflows/member_shot.yml
+    with:
+      who: admin
+      flow: fresh,bugscan
+    secrets: inherit
+
+  merge:
+    needs: [gate, public, member]
+    if: ${{ always() && needs.gate.outputs.go == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          path: code
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          sparse-checkout: |
+            tools/bugscan_merge.py
+            tools/ops_wall.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: 合併 → docs/data/bugscan.json
+        run: |
+          ls -R art | head -n 40
+          M="art/member_shot_admin_${{ github.run_id }}"
+          python3 code/tools/bugscan_merge.py --site site \
+            --pub art/bugscan_pub_1366/pub_1366.json --pub art/bugscan_pub_375/pub_375.json \
+            --shell art/bugscan_shell_1366/shell_1366.json --shell art/bugscan_shell_375/shell_375.json \
+            --member "$M/bugscan.json" --fresh "$M/fresh.json" \
+            --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --write | tee summary.txt
+          head -n 1 summary.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: commit＋push
+        run: |
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/bugscan.json
+          git diff --cached --quiet && { echo "沒有變動"; exit 0; }
+          git commit -q -m "data: 全站掃描 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((2**i)); done

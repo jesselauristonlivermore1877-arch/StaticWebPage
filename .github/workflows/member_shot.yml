@@ -8,6 +8,21 @@
 name: 會員站驗收截圖
 
 on:
+  # 12-22 W E182：bugscan.yml（全站掃描，每天排程）用 workflow_call 叫這支跑 who=admin flow=fresh,bugscan，輸入與手動相同
+  workflow_call:
+    inputs:
+      who:
+        type: string
+        required: false
+        default: "member"
+      extra:
+        type: string
+        required: false
+        default: ""
+      flow:
+        type: string
+        required: false
+        default: ""
   workflow_dispatch:
     inputs:
       who:
@@ -19,7 +34,7 @@ on:
         required: false
         default: ""
       flow:
-        description: "bugscan＝逐頁掃 bug、bugdiag＝查 bugscan 抓到的部位／訊號紀錄（都只讀；寫入請求一律攔下）；clab＝原型研究組合清單面板（E176h 測試頁）點列換組、clabprod＝同一流程跑正式頁；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
+        description: "fresh＝資料新鮮度（口數卡區間、訊號區最後一根、資料截至；E182）；bugscan＝逐頁掃 bug、bugdiag＝查 bugscan 抓到的部位／訊號紀錄（都只讀；寫入請求一律攔下）；clab＝原型研究組合清單面板（E176h 測試頁）點列換組、clabprod＝同一流程跑正式頁；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
         required: false
         default: ""
 
@@ -172,6 +187,29 @@ jobs:
               console.log("   核對差前 12（差、組、欄位、索引）：" + JSON.stringify(R.det));
               if (!g) bad++;
             }
+          }
+          // 12-22 W E182（總指揮加項：資料新鮮度）：flow=fresh → 記頁首「資料截至」、訊號區選第一個 ◆ 組合後的口數卡區間（含盤中即時至）、#sLiveTag「最後一根」。
+          //   只讀，寫 shots/fresh.json；判斷落後幾個交易日由 CustomerServiceANDSales tools/bugscan_merge.py 做（今天口數卡停在 12-21 那種）。
+          if ((process.env.FLOW || "").includes("fresh")) {
+            const F = { when: new Date().toISOString(), items: [] };
+            for (const w of [1366, 375]) {
+              await pg.setViewportSize({ width: w, height: w < 500 ? 844 : 900 }); const e0 = errs.length;
+              await pg.goto(BASE + "/", { waitUntil: "networkidle" }).catch(() => {}); await pg.waitForTimeout(2500);
+              await pg.locator("nav button[data-p='signal']").first().click().catch(() => {}); await pg.waitForTimeout(4000);
+              await pg.waitForSelector("#spCb option:nth-child(3)", { state: "attached", timeout: 60000 }).catch(() => {});
+              const opt = await pg.evaluate(() => [...document.querySelectorAll("#spCb option")].map(o => o.value).filter(v => v.startsWith("◆"))).catch(() => []);
+              if (opt[0]) await pg.selectOption("#spCb", opt[0]).catch(() => {});
+              await pg.waitForFunction(() => { const c = document.getElementById("clmCard"); return c && c.style.display !== "none" && c.querySelector(".cl-k b"); }, null, { timeout: 45000 }).catch(() => {});
+              await pg.waitForFunction(() => /最後一根/.test((document.getElementById("sLiveTag") || {}).textContent || ""), null, { timeout: 20000 }).catch(() => {});
+              await pg.waitForTimeout(2500);
+              const r = await pg.evaluate(() => { const c = document.getElementById("clmCard"), t = c && c.style.display !== "none" ? c.innerText : "";
+                return { now: new Date().toLocaleString("sv", { timeZone: "Asia/Taipei" }).slice(0, 16), dataEnd: ((document.getElementById("dataEnd") || {}).textContent || "").trim(),
+                         rng: (t.match(/回測 [^）]*?～[^（]*(（盤中即時至 [^）]*）)?/) || [""])[0], card: !!t, combo: (document.getElementById("spCb") || {}).value || "",
+                         liveTag: ((document.getElementById("sLiveTag") || {}).textContent || "").trim().slice(0, 80) }; }).catch(e => ({ err: String(e).slice(0, 200) }));
+              F.items.push({ w, ...r, js: errs.length - e0 });
+              console.log(`資料新鮮度 ${w}px：頁首「資料截至 ${r.dataEnd}」｜口數卡（${r.combo}）${r.rng || "沒有卡"}｜訊號區 ${r.liveTag || "（沒有即時標籤）"}｜JS ${errs.length - e0}`);
+            }
+            fs.writeFileSync("shots/fresh.json", JSON.stringify(F));
           }
           // 12-21 W E176e：組合掃描頁「單支掃描（各族前 10）」：SW1 分頁有前 10＋現用列、↗ 可開原型研究（有口數卡）、JS 0
           if ((process.env.FLOW || "").includes("single")) {
