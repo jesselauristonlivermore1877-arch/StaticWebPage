@@ -3,7 +3,7 @@
 #   讀法：不登入會員站（不佔會員裝置名額），用既有 CLOUDFLARE_API_TOKEN 以 wrangler 直接讀 D1 gea-member 的 livek（k=dash），
 #   解 gzip JSON → 資料時間＝max(現貨 breadth 最後一列時間, 台指期最後一分鐘)，日期＝live.date。
 #   比較基準：min(現在, 13:45)。資料日不是今天、或落後 > 15 分鐘 → TG；結果寫 data/live_watch.json（停更總表 tools/stale_audit.py 讀）。
-#   休市日：先查證交所 OpenAPI 休市表，休市就不檢查（查不到當開市）。
+#   休市日：先查證交所今年的休市表，休市就不檢查（查不到當開市）。
 name: 盤中資金停更監看
 
 on:
@@ -78,16 +78,21 @@ jobs:
               except Exception as e:
                   _tgl(msg, False, type(e).__name__); raise
               _tgl(msg, True)
-          # 休市日（證交所 OpenAPI；查不到當開市）
+          # 休市日（證交所；查不到當開市）
+          #   12-22 deut-JESSE：原本的 openapi 不帶年份，年底就只剩明年的表（12-22 實測只有 2027），會漏掉 12-25 行憲紀念日而誤報停更
+          #   → 改用帶 date=<年>0101 的網址抓今年（同 datafeed/holidays.py）。
           closed = False
           try:
-              H = json.load(urllib.request.urlopen("https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule", timeout=20))
-              roc = "%d%02d%02d" % (today.year - 1911, today.month, today.day)
-              hit = [h for h in H if str(h.get("Date", "")) == roc]
-              closed = bool(hit) and not any("開始交易" in str(h.get("Name", "")) or "最後交易" in str(h.get("Name", "")) for h in hit)
-              print("休市表：%s" % (hit or "今天不在表上"))
+              rq = urllib.request.Request("https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?response=json&date=%d0101" % today.year,
+                                          headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+              H = [x for x in json.load(urllib.request.urlopen(rq, timeout=20)).get("data") or [] if str(x[0])[:4] == str(today.year)]
+              if not H:
+                  raise ValueError("表裡沒有 %d 年" % today.year)
+              hit = [x[:2] for x in H if str(x[0])[:10] == today.isoformat()]
+              closed = bool(hit) and not any("開始交易" in str(x[1]) or "最後交易" in str(x[1]) for x in hit)
+              print("休市表 %d 年 %d 列：%s" % (today.year, len(H), hit or "今天不在表上"))
           except Exception as e:
-              print("休市表查不到（當開市）：%r" % e)
+              print("::warning::休市表查不到（當開市）：%r" % e)
           # 12-04 W（E89）：GitHub 排程常延遲到收盤後甚至隔天清晨（12-02 00:41、12-03 06:06 才跑）→ 開盤前檢查必然「資料日不是今天」、誤報停更。
           #   08:46 以前、或 14:30 以後已經有當天正常紀錄的，不判停（盤後資料不再更新是正常的）。
           pre = now.hour * 60 + now.minute < 8 * 60 + 46
