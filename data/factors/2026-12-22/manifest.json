@@ -1,22 +1,22 @@
 {
  "version": 1,
  "date": "2026-12-22",
- "built_at": "2026-12-22T21:35:29+08:00",
+ "built_at": "2026-12-22T22:25:32+08:00",
  "builder": "CustomerServiceANDSales/tools/factor_snapshot.py",
- "run": "51062076869",
+ "run": "51072291971",
  "rule": "只存當天看得到的值；回測一律用 tools/factor_pit.py load(date, factors) 讀，不讀現在的 docs/data。",
  "files": {
   "stocks.json.gz": {
-   "bytes": 125672,
-   "raw": 1090795,
-   "sha256": "ed2b9c1e346dd0cd9f149711d8cc40d782a4effed823326b308b93041a718fc1",
+   "bytes": 124064,
+   "raw": 1090606,
+   "sha256": "3a56204f8fe8388c74cd93718b2fe13f0ae7185f32159dc2b6b5b1b46401189d",
    "n_rows": 3379,
    "n_cols": 59
   },
   "sectors.json.gz": {
-   "bytes": 1928,
-   "raw": 3695,
-   "sha256": "0992c70dcfac2e399dc71f8d6722b9d1944c6dbd5611f9db91f5d4814d1c2737",
+   "bytes": 1924,
+   "raw": 3700,
+   "sha256": "d6f680f8fd4d741f0b0331ef26a2311513e7729553d81725fda58fe9ebc32221",
    "n_rows": 27,
    "n_cols": 20
   }
@@ -111,8 +111,8 @@
    "name": "量化評分",
    "file": "data/web_data.json",
    "ok": true,
-   "bytes": 1557637,
-   "sha256": "383454843558c94519197e06d3784e7bba8e1cae7956dd073731a7f7b47bdd86",
+   "bytes": 1558970,
+   "sha256": "39a4dec111ec28dcf1c09111ae8738154687c9611b312425fb0382c233245076",
    "asof": "2026-12-22",
    "cols": null,
    "n": 253,
@@ -188,9 +188,9 @@
    "name": "外資持股融資",
    "file": "data/stock_extra.json",
    "ok": true,
-   "bytes": 2202909,
-   "sha256": "5d4a8922a0970d589f338a3a3fc146d85d2615262c1ecf137384ba7632d38fe7",
-   "asof": "2026-12-21",
+   "bytes": 2209323,
+   "sha256": "6d593b501810716d1cdb771ae50be866ca9a6b969221a6220fdefbb92f5885f3",
+   "asof": "2026-12-22",
    "cols": null,
    "n": 1999,
    "n_sec": 0
@@ -199,11 +199,11 @@
    "name": "AI研究報告",
    "file": "docs/data/company_reports.json",
    "ok": true,
-   "bytes": 3960711,
-   "sha256": "e7d10f3427040757a02c5e65cd33a2f28c113c4b7b378373fe842d2ad1ba3296",
-   "asof": "2026-12-21",
+   "bytes": 3997543,
+   "sha256": "47d0ccea26208c4aed0b5891df6d829d7f34b5d7a7f5d812f500dde0532260a9",
+   "asof": "2026-12-22",
    "cols": null,
-   "n": 129,
+   "n": 130,
    "n_sec": 0
   }
  ]
