@@ -1,15 +1,21 @@
 {
-"asof": "2026-12-22T13:52+00:00",
+"asof": "2026-12-22T14:02+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。同一事件第一次出現就定版，之後改判 ver+1、舊版留 hist；boot＝影子開跑當下已在的卡（first_seen 不是真的首見，事後打分不算）。",
 "count": {
-"events": 50,
-"judged": 23,
+"events": 57,
+"judged": 24,
 "tg_candidate": 3,
-"new": 0,
-"rejudged": 1
+"new": 7,
+"rejudged": 0
 },
 "by_rule": {
+"R00": {
+"n": 7,
+"dir": {
+"unknown": 7
+}
+},
 "R01": {
 "n": 2,
 "dir": {
@@ -26,12 +32,6 @@
 "n": 6,
 "dir": {
 "neg": 6
-}
-},
-"R00": {
-"n": 6,
-"dir": {
-"unknown": 6
 }
 },
 "R10": {
@@ -55,6 +55,192 @@
 },
 "events": [
 {
+"id": "J12222202-000",
+"first_seen": "2026-12-22T14:02+00:00",
+"boot": null,
+"keys": [
+"威剛:公告本公司董事會決議通過增資子公司ADATAQUANTUMCORESDN.",
+"威剛董事會通過增資子公司ADATAQUANTUMCORESDN.BHD.，計4.",
+"威剛（3260）公告本公司董事會決議買回庫藏股",
+"威剛（3260）公告本公司董事會決議通過增資子公司ADATAQUANTUMCOR"
+],
+"ver": 1,
+"hist": [],
+"title": "威剛（3260）公告本公司董事會決議買回庫藏股",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"3260"
+],
+"latest": "2026-12-21T10:07+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "3260",
+"name": "威剛",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-22T14:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222202-001",
+"first_seen": "2026-12-22T14:02+00:00",
+"boot": null,
+"keys": [
+"傳英特爾向陸爭取AI晶片訂單已獲三大陸企200萬顆採購承諾|全球財經|全球",
+"英特爾傳取得中國逾200萬顆AI晶片採購承諾，潛在規模上看220億美元",
+"英特爾搶攻中國市場路透：獲逾200萬顆AI晶片採購承諾",
+"英特爾趁亂搶佔輝達中國市場？路透：阿里、騰訊承諾採購逾200萬顆新AI晶片|李靖",
+"路透：英特爾AI晶片獲中國大額採購承諾趁輝達受挫搶攻市場",
+"輝達中國生意遇亂流！英特爾趁勢搶客220億美元AI晶片商機浮現"
+],
+"ver": 0,
+"hist": [],
+"title": "傳英特爾向陸爭取AI晶片訂單已獲三大陸企200萬顆採購承諾| 全球財經| 全球",
+"title_en": null,
+"src": "聯合新聞網",
+"u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5odnpxYU9kcVVCQjlveEVVVDFYWXJxX25FM1lMS1dxWlhJX2xfNVZvX0NhRmFremh4TXlpeXBLVzZOWDJtZ3NGanp6UTV1UXlr?oc=5",
+"score": 20,
+"official": false,
+"n_src": 6,
+"codes": [],
+"latest": "2026-12-22T13:35+00:00",
+"last_seen": "2026-12-22T14:02+00:00"
+},
+{
+"id": "J12222202-002",
+"first_seen": "2026-12-22T14:02+00:00",
+"boot": null,
+"keys": [
+"Indiannonprofitaskscompetitionregulatort",
+"MicrosoftCEOSatyaNadellaCallsforEarliera",
+"MicrosoftCEOblastsAIlabsforcreatingacybe",
+"Microsofttocompletepost-quantumcryptogra",
+"‘WhyBuyFireExtinguisherFromArsonists?’Mi"
+],
+"ver": 0,
+"hist": [],
+"title": "‘Why Buy Fire Extinguisher From Arsonists?’ Microsoft CEO Calls for Affordable AI Access As Cyber Risks Grow — Bill Ackman Calls It ‘Compelling Case’",
+"title_en": null,
+"src": "Yahoo Finance",
+"u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQUGY1aEpLYlM2cURLVV9LUWtsb2hfaHo3dWt0TnZLQjROckFjWWFzMldxSE4xbUEwLTJXaXQ0UDlyVDdpbTVWdTFkekZtSWlrVEVwaVhxTFprZHB4eTNkS3g5RmdMUE0tNnR0b0NfdHl6OXdvdnYxRmViU09PaHlSZDVJOVVBOFFKWXc4UHNXWDBPUHRHaFZpSTBwdVBRRk9S?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-22T13:33+00:00",
+"last_seen": "2026-12-22T14:02+00:00"
+},
+{
+"id": "J12222202-003",
+"first_seen": "2026-12-22T14:02+00:00",
+"boot": null,
+"keys": [
+"AmazonopensuptoAIagentswithInstinctdeal",
+"AmazonopensuptooutsideAIshoppingagents—a",
+"Themarketlookstomakeitfourinarow—plus,Am"
+],
+"ver": 0,
+"hist": [],
+"title": "Amazon opens up to outside AI shopping agents — as long as they show its ads and leave out rivals",
+"title_en": null,
+"src": "Yahoo Finance",
+"u": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPallLSmdqRVlMNUhSeTczU242ZVpfZlIzUEZkRkpLR1FiTmxFV3hjeDVTNXZLUl95MjZBWGtMWlNkdFdhbEZ1TWszbGtlNHp5QVBmNEtJRnZCRm5ObVNuNjl5ZjVxS3dkcnp4dFkxUDVKdVpZUlh1Wmhya2FWMk1jeGdtZmxrVFpIUXgtN01Pd2ZtVklSWXJKbnRqOXExcTFmLVo5eFplYS1DZHBfbURtYlQxcjhxR0tqazdEVy1Eb1V6NEU0RFFVcUJaMkhBNng1eGt4UTNDYzlLSmwxc2JDN3VQc2h6LUFObWJkVg?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-22T13:26+00:00",
+"last_seen": "2026-12-22T14:02+00:00"
+},
+{
+"id": "J12222202-004",
+"first_seen": "2026-12-22T14:02+00:00",
+"boot": null,
+"keys": [
+"ChinaWarnsAgainst'SiliconCurtain'asUSTig",
+"ChinaWarnsAgainstAI‘SiliconCurtain’asUSP",
+"ChinaWarnsof‘SiliconCurtain’asUSMovesonE",
+"ChinawarnsofcountermeasuresifU.S.enactsC",
+"ChinawarnsofcountermeasuresifUSproceedsw"
+],
+"ver": 0,
+"hist": [],
+"title": "China Warns of ‘Silicon Curtain’ as US Moves on Export Controls",
+"title_en": null,
+"src": "彭博",
+"u": "https://www.bloomberg.com/news/articles/2026-12-21/china-warns-of-silicon-curtain-as-us-moves-on-export-controls",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-22T13:19+00:00",
+"last_seen": "2026-12-22T14:02+00:00"
+},
+{
+"id": "J12222202-005",
+"first_seen": "2026-12-22T14:02+00:00",
+"boot": null,
+"keys": [
+"AIexportcurbshitglobalchipstocks,sparkdi",
+"ChipstocksfallonUSexportcurbs",
+"Europeansharesup,USstockssettofallonUSch"
+],
+"ver": 0,
+"hist": [],
+"title": "Chip stocks fall on US export curbs",
+"title_en": null,
+"src": "金融時報",
+"u": "https://www.ft.com/content/e067585f-172f-41df-9175-4821b3e83215?syn-25a6b1a6=1",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-22T13:15+00:00",
+"last_seen": "2026-12-22T14:02+00:00"
+},
+{
+"id": "J12222202-006",
+"first_seen": "2026-12-22T14:02+00:00",
+"boot": null,
+"keys": [
+"NewIsraeliPMEisenkottomeetTrumpforfirstt",
+"NewIsraeliPMGadiEisenkottomeetDonaldTrum",
+"Trump,Eisenkottomeetforfirsttime,withIra"
+],
+"ver": 0,
+"hist": [],
+"title": "Trump, Eisenkot to meet for first time, with Iran and Gaza on agenda",
+"title_en": null,
+"src": "路透",
+"u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSlEtMXNhVDdYLVlwX0Z2M2hVLTFuTXo4eDJTOEZMVkdSdlNaVWphXzluUFpRdEw4SUhWWnZSb180dmtEVnhOYTRvaFV6U3B6NEJ1M0xVelhuQ3dsYURBcWNtWkhsV2dnbExhTEc3TEVNRUpLa2VyanBDbkYwTXM3VjdCYlp0ODdTQVREX2pNXzFkcHEyUlJ3?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-22T12:11+00:00",
+"last_seen": "2026-12-22T14:02+00:00"
+},
+{
 "id": "J12222142-000",
 "first_seen": "2026-12-22T13:42+00:00",
 "boot": true,
@@ -65,12 +251,13 @@
 "捲入美出口管制名單風波智邦澄清「未遭列管」、全面停用華運物流",
 "美出口管制黑名單出爐！台灣12個實體入列別名也受管制？一次看懂BIS規定",
 "美嚴抓出口違規10台企、2台灣人列管制清單",
+"美國眾院331比0通過AI晶片管制法案中國半導體行業協會發聲明",
 "美擴大晶片出口管制「黑名單」台灣上榜占逾1/4",
 "美晶片出口管制添AI疑慮股匯齊挫新台幣終止連2升"
 ],
 "ver": 1,
 "hist": [],
-"title": "美出口管制黑名單出爐！台灣12個實體入列 別名也受管制？一次看懂BIS規定",
+"title": "美國眾院331比0通過AI晶片管制法案 中國半導體行業協會發聲明",
 "title_en": "Additions and Revisions to the Entity List",
 "src": "Federal Register",
 "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list",
@@ -78,8 +265,8 @@
 "official": true,
 "n_src": 20,
 "codes": [],
-"latest": "2026-12-22T12:57+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"latest": "2026-12-22T14:00+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -127,7 +314,7 @@
 "8996"
 ],
 "latest": "2026-12-21T03:39+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -171,7 +358,7 @@
 "3466"
 ],
 "latest": "2026-12-21T06:04+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -218,7 +405,7 @@
 "6842"
 ],
 "latest": "2026-12-22T02:59+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -266,7 +453,7 @@
 "7729"
 ],
 "latest": "2026-12-21T10:04+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -311,7 +498,7 @@
 "3518"
 ],
 "latest": "2026-12-21T08:56+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -358,7 +545,7 @@
 "2059"
 ],
 "latest": "2026-12-21T06:39+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -405,7 +592,7 @@
 "6285"
 ],
 "latest": "2026-12-21T03:49+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -450,7 +637,7 @@
 "3105"
 ],
 "latest": "2026-12-21T02:29+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -541,7 +728,7 @@
 "7898"
 ],
 "latest": "2026-12-22T12:03+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -585,7 +772,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T00:00+08:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -629,7 +816,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T00:00+08:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -665,7 +852,7 @@
 "6214"
 ],
 "latest": "2026-12-21T13:20+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -713,7 +900,7 @@
 "6021"
 ],
 "latest": "2026-12-21T11:09+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -759,7 +946,7 @@
 "6696"
 ],
 "latest": "2026-12-21T10:50+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -803,7 +990,7 @@
 "7895"
 ],
 "latest": "2026-12-21T10:14+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -847,7 +1034,7 @@
 "3252"
 ],
 "latest": "2026-12-21T09:49+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -891,7 +1078,7 @@
 "7878"
 ],
 "latest": "2026-12-21T09:38+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -935,7 +1122,7 @@
 "6535"
 ],
 "latest": "2026-12-21T08:50+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -984,7 +1171,7 @@
 "6291"
 ],
 "latest": "2026-12-21T07:08+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1036,7 +1223,7 @@
 "2317"
 ],
 "latest": "2026-12-22T08:59+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -1112,8 +1299,8 @@
 "codes": [
 "2330"
 ],
-"latest": "2026-12-22T13:16+00:00",
-"last_seen": "2026-12-22T13:52+00:00",
+"latest": "2026-12-22T13:45+00:00",
+"last_seen": "2026-12-22T14:02+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -1158,7 +1345,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T11:41+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-024",
@@ -1179,7 +1366,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T09:36+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-025",
@@ -1199,7 +1386,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T09:33+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-026",
@@ -1219,7 +1406,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T08:52+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-027",
@@ -1239,7 +1426,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T03:27+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-028",
@@ -1259,7 +1446,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:35+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-029",
@@ -1280,7 +1467,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:30+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-030",
@@ -1300,7 +1487,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:03+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-031",
@@ -1320,7 +1507,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T23:46+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-032",
@@ -1341,7 +1528,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T23:19+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-033",
@@ -1361,7 +1548,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T23:07+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-034",
@@ -1381,7 +1568,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T09:28+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-035",
@@ -1402,7 +1589,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-22T03:11+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-036",
@@ -1423,7 +1610,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-21T10:08+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-037",
@@ -1444,7 +1631,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-21T08:46+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-038",
@@ -1465,7 +1652,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-22T12:48+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-039",
@@ -1488,7 +1675,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-22T12:47+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-040",
@@ -1500,6 +1687,7 @@
 "CongresspassessweepingAIchipandtoolexpor",
 "FirstFT:USlawmakersbackcurbsonAIchipexpo",
 "FirstFT:USlawmakerspasssweepingcontrolso",
+"USCongressPassesSweepingAIChipExportCont",
 "USCongresspassessweepingcontrolsonchipex",
 "USlawmakerspassbilltighteningAIchipexpor",
 "USlawmakersvoteforsweepingcontrolsonAIch"
@@ -1515,7 +1703,7 @@
 "n_src": 6,
 "codes": [],
 "latest": "2026-12-22T12:47+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-041",
@@ -1529,16 +1717,16 @@
 ],
 "ver": 0,
 "hist": [],
-"title": "禁售燃油汽機車? 交通部澄清：不會禁售、將以2040年車輛電動化為目標努力",
+"title": "2040年全面禁售燃油汽機車？交通部5大澄清| 生活",
 "title_en": null,
-"src": "鉅亨",
-"u": "https://news.cnyes.com/news/id/6701784",
+"src": "三立新聞",
+"u": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1aeDlWSUZEV0x6UkNNSWNLNng2TFZXd2NVdzgwUlhPbW5oLVdRUnZDUUVoM1lTQzYwb09rSEtOQmhtbXJucGx0cg?oc=5",
 "score": 20,
 "official": false,
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-22T12:34+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-042",
@@ -1562,7 +1750,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-22T12:30+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-043",
@@ -1586,7 +1774,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-22T12:13+00:00",
-"last_seen": "2026-12-22T13:52+00:00"
+"last_seen": "2026-12-22T14:02+00:00"
 },
 {
 "id": "J12222142-044",
