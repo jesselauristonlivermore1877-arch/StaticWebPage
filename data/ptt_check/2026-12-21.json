@@ -1,39 +1,23 @@
 {
  "date": "2026-12-21",
- "asof": "2026-12-21T22:47+00:00",
+ "asof": "2026-12-22T04:23+00:00",
  "rule": "PTT Stock 當天 ≥50 推（爆＝100）逐篇對 市場快訊／產業訊息（當天 00:00～隔天 12:00 台北每一版）／熱度榜前 10；三處都沒有＝red（只算 [新聞][情報][公告][轉錄][爆料]，心得、閒聊、標的、請益照列不標紅）。對到＝去分類標頭後二元字相似 ≥ 0.30，或同代號／公司名且相似 ≥ 0.15；產業訊息 rg ≤ 30 算前段",
  "sources": {
-  "ptt": "PTT Stock 翻 5 頁抓 57 篇；complete=True",
-  "flash_versions": 114,
+  "ptt": "PTT Stock 翻 6 頁抓 57 篇；complete=True",
+  "flash_versions": 136,
   "flash_history": true,
-  "news_versions": 55,
+  "news_versions": 66,
   "news_history": true,
-  "heat": null,
-  "heat_complete": null
+  "heat": "heat_2026-12-21.json",
+  "heat_complete": true
  },
- "count": 15,
- "red": 2,
+ "count": 18,
+ "red": 1,
  "items": [
   {
    "title": "[新聞] 台積電流量大 台男0經驗赴美開餐廳 2周業",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797836502.A.EED.html",
-   "push": 78,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": true
-  },
-  {
-   "title": "[情報] 2545 皇翔 賣國巨,聯發科合計約賠3.077億",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1797848745.A.570.html",
-   "push": 74,
+   "push": 79,
    "flash": {
     "hit": false
    },
@@ -74,7 +58,7 @@
   {
    "title": "[新聞] 台股大漲千點！郭哲榮喊「年底44000就滿分",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797839938.A.9B3.html",
-   "push": 84,
+   "push": 86,
    "flash": {
     "hit": true,
     "title": "台股大漲千點！郭哲榮喊「年底44000就滿分」9檔黑馬曝光",
@@ -91,7 +75,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 2,
+    "topic": "台股"
    },
    "newsy": true,
    "red": false
@@ -116,6 +102,33 @@
     "front": true
    },
    "heat": {
+    "hit": true,
+    "rank": 9,
+    "topic": "德晉"
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[情報] 2545 皇翔 賣國巨,聯發科合計約賠3.077億",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797848745.A.570.html",
+   "push": 77,
+   "flash": {
+    "hit": true,
+    "title": "皇翔處分聯發科90張，損失約3665萬元",
+    "sim": 0.158,
+    "imp": 10.0,
+    "src": "yahoo_tw_stock"
+   },
+   "news": {
+    "hit": true,
+    "title": "皇翔處分聯發科90張，損失約3665萬元",
+    "sim": 0.158,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
     "hit": false
    },
    "newsy": true,
@@ -124,7 +137,7 @@
   {
    "title": "[新聞] 美參院通過史上最強AI晶片出口管制！防堵",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797813899.A.EFA.html",
-   "push": 72,
+   "push": 73,
    "flash": {
     "hit": true,
     "title": "美參院通過史上最強AI晶片出口管制！防堵中國取得先進技術  鎖定輝達Blackwell、ASML設備",
@@ -141,7 +154,36 @@
     "front": true
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 7,
+    "topic": "晶片"
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[情報] OpenAI 發佈會設計ASIC的新模型：ADA",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797868054.A.BAA.html",
+   "push": 66,
+   "flash": {
+    "hit": true,
+    "title": "OpenAI內部模型開放了！Voyager邀請制 GPT-Ada能設計晶片控制機器人",
+    "sim": 0.305,
+    "imp": 20.0,
+    "src": "cnyes_api"
+   },
+   "news": {
+    "hit": true,
+    "title": "OpenAI神祕模型GPT-Ada曝光！已能挑戰晶片設計與機器人操作",
+    "sim": 0.346,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": true,
+    "rank": 10,
+    "topic": "OpenAI"
    },
    "newsy": true,
    "red": false
@@ -149,7 +191,7 @@
   {
    "title": "[新聞] 群聯搶攻後量子資安商機 揮軍 IP 授權",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797843424.A.AC2.html",
-   "push": 63,
+   "push": 64,
    "flash": {
     "hit": true,
     "title": "群聯搶攻後量子資安商機 揮軍 IP 授權",
@@ -166,7 +208,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 8,
+    "topic": "群聯"
    },
    "newsy": true,
    "red": false
@@ -174,7 +218,7 @@
   {
    "title": "[新聞] 放空被罵爆！陳嘉偉YouTube遭檢舉下架　本人嗆：收",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797861172.A.69B.html",
-   "push": 52,
+   "push": 62,
    "flash": {
     "hit": true,
     "title": "放空被罵爆！陳嘉偉YouTube遭檢舉下架　本人嗆：收掉了台股不會跌嗎？",
@@ -187,6 +231,28 @@
    },
    "heat": {
     "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 陳嘉偉突曬「放空13檔」喊不怕人看！台股",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797865119.A.E4A.html",
+   "push": 54,
+   "flash": {
+    "hit": true,
+    "title": "陳嘉偉突曬「放空13檔」喊不怕人看！台股漲1083點也沒壓力　認了YT頻道遭關閉：有在修",
+    "sim": 0.593,
+    "imp": 10.0,
+    "src": "yahoo_tw_stock"
+   },
+   "news": {
+    "hit": false
+   },
+   "heat": {
+    "hit": true,
+    "rank": 2,
+    "topic": "台股"
    },
    "newsy": true,
    "red": false
@@ -225,8 +291,8 @@
    },
    "news": {
     "hit": true,
-    "title": "12/21上市外資及陸資買超排行前20名",
-    "sim": 0.667,
+    "title": "12/21上市外資賣超排行前20名",
+    "sim": 0.741,
     "rg": null,
     "rk": null,
     "front": false
@@ -257,7 +323,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 2,
+    "topic": "台股"
    },
    "newsy": true,
    "red": false
@@ -284,13 +352,18 @@
    "push": 100,
    "flash": {
     "hit": true,
-    "title": "1221 權傾多空",
-    "sim": 0.333,
+    "title": "美股重點新聞摘要2026年12月22日",
+    "sim": 0.345,
     "imp": 10.0,
-    "src": "udn_money"
+    "src": "cnyes_api"
    },
    "news": {
-    "hit": false
+    "hit": true,
+    "title": "12/21上市外資賣超排行前20名",
+    "sim": 0.308,
+    "rg": null,
+    "rk": null,
+    "front": false
    },
    "heat": {
     "hit": false
@@ -320,10 +393,31 @@
    "push": 100,
    "flash": {
     "hit": true,
-    "title": "1221 權傾多空",
-    "sim": 0.333,
+    "title": "美股重點新聞摘要2026年12月22日",
+    "sim": 0.345,
     "imp": 10.0,
-    "src": "udn_money"
+    "src": "cnyes_api"
+   },
+   "news": {
+    "hit": true,
+    "title": "12/21上市外資賣超排行前20名",
+    "sim": 0.308,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": false,
+   "red": false
+  },
+  {
+   "title": "[標的] 如果用槓桿賺0056高股息利差",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797865869.A.3B1.html",
+   "push": 56,
+   "flash": {
+    "hit": false
    },
    "news": {
     "hit": false
