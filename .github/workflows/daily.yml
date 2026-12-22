@@ -542,6 +542,14 @@ jobs:
         run: |
           python tools/factor_snapshot.py ../site || { echo "::warning::因子快照失敗或部分來源沒抽到（看這一步的 log）"; echo "因子快照失敗或部分來源沒抽到（回測樣本這天缺欄）" >> "$RUNNER_TEMP/soft_fail.txt"; }
 
+      # 「今天」頁第二版的小檔（約 4KB）：時間表、族群強弱、處置、主動式 ETF 同方向、高級風險公告 → docs/data/today_v2.json
+      #    放在所有資料步驟之後；只讀已產出的檔，另外只查一次證交所休市日曆；失敗不擋，頁面會寫「這一份沒載到」
+      - name: 今天頁資料（today_v2）
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python tools/today_v2.py ../site --out=../site/docs/data/today_v2.json
+
       # 健康檢查放在提交之前，而且允許它擋下這次更新：
       # 數字荒謬時，寧可網站停在昨天的正確資料，也不要蓋上今天的錯誤資料。
       # （只有「不可能的數字」才會 exit 1；缺漏只是警告，不會擋。）
