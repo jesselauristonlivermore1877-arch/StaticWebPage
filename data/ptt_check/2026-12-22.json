@@ -1,23 +1,23 @@
 {
  "date": "2026-12-22",
- "asof": "2026-12-22T11:23+00:00",
+ "asof": "2026-12-22T16:04+00:00",
  "rule": "PTT Stock 當天 ≥50 推（爆＝100）逐篇對 市場快訊／產業訊息（當天 00:00～隔天 12:00 台北每一版）／熱度榜前 10；三處都沒有＝red（只算 [新聞][情報][公告][轉錄][爆料]，心得、閒聊、標的、請益照列不標紅）。對到＝去分類標頭後二元字相似 ≥ 0.30，或同代號／公司名且相似 ≥ 0.15；產業訊息 rg ≤ 30 算前段",
  "sources": {
-  "ptt": "PTT Stock 翻 4 頁抓 43 篇；complete=True",
-  "flash_versions": 77,
+  "ptt": "PTT Stock 翻 6 頁抓 68 篇；complete=True",
+  "flash_versions": 97,
   "flash_history": true,
-  "news_versions": 36,
+  "news_versions": 46,
   "news_history": true,
   "heat": null,
   "heat_complete": null
  },
- "count": 20,
- "red": 2,
+ "count": 24,
+ "red": 3,
  "items": [
   {
    "title": "[新聞] 關稅都擋不住歐洲人買中國車！中國汽車11月歐洲銷量翻倍",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797918789.A.92F.html",
-   "push": 68,
+   "push": 69,
    "flash": {
     "hit": false
    },
@@ -33,7 +33,7 @@
   {
    "title": "[新聞] 凱基投顧：估恐慌性殺盤近尾聲 台股有望",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797920606.A.21B.html",
-   "push": 67,
+   "push": 68,
    "flash": {
     "hit": false
    },
@@ -45,6 +45,43 @@
    },
    "newsy": true,
    "red": true
+  },
+  {
+   "title": "Re: [新聞] 特朗普：臺積電將在美國生產全球首",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797939468.A.E2C.html",
+   "push": 59,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": true
+  },
+  {
+   "title": "[新聞] 美參眾兩院一致通過也沒用？川普一招恐讓",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797922512.A.7FD.html",
+   "push": 100,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "美參眾兩院一致通過也沒用？川普一招恐讓晶片管制法案從頭再來",
+    "sim": 0.773,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
   },
   {
    "title": "[情報] 115年12月22日 三大法人買賣金額統計表",
@@ -59,6 +96,27 @@
    },
    "news": {
     "hit": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 趁輝達陷困境…英特爾搶攻大陸市場 獲逾2",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797936026.A.C60.html",
+   "push": 100,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "趁輝達陷困境…英特爾搶攻大陸市場 獲逾200萬顆AI晶片採購承諾",
+    "sim": 0.739,
+    "rg": 1,
+    "rk": 10,
+    "front": true
    },
    "heat": {
     "hit": false
@@ -113,30 +171,9 @@
    "red": false
   },
   {
-   "title": "[新聞] 美參眾兩院一致通過也沒用？川普一招恐讓",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1797922512.A.7FD.html",
-   "push": 97,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": true,
-    "title": "美參眾兩院一致通過也沒用？川普一招恐讓晶片管制法案從頭再來",
-    "sim": 0.773,
-    "rg": null,
-    "rk": null,
-    "front": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": false
-  },
-  {
    "title": "[新聞] 安心法說會／總座喊話：摩斯漢堡不漲價",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797928322.A.714.html",
-   "push": 83,
+   "push": 97,
    "flash": {
     "hit": false
    },
@@ -155,9 +192,50 @@
    "red": false
   },
   {
+   "title": "[新聞] AI網攻引爆紙本復甦？影印機大廠全錄飆",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797942590.A.1A5.html",
+   "push": 72,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "AI網攻引紙本復甦？影印機大廠全錄飆漲42% 這些公司也可能意外受惠",
+    "sim": 0.638,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 郭哲榮傻眼：台股沒救了？突公開0050成本",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797944141.A.FA9.html",
+   "push": 68,
+   "flash": {
+    "hit": true,
+    "title": "郭哲榮傻眼：台股沒救了？突公開0050成本價「踏我的血前進」　欽點16檔喊跌無可跌",
+    "sim": 0.679,
+    "imp": 10.0,
+    "src": "yahoo_tw_stock"
+   },
+   "news": {
+    "hit": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
    "title": "[新聞] 才買不到一週！《大賣空》貝瑞清倉輝達 A",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797898925.A.07A.html",
-   "push": 65,
+   "push": 66,
    "flash": {
     "hit": true,
     "title": "才買不到一週！《大賣空》貝瑞清倉輝達 考慮放空Anthropic",
@@ -180,20 +258,20 @@
    "red": false
   },
   {
-   "title": "Re: [情報] OpenAI 發佈會設計ASIC的新模型：ADA",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1797927851.A.2E5.html",
-   "push": 60,
+   "title": "[新聞] OpenAI新王牌GPT-Ada登場！能設計晶片",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797929522.A.2A3.html",
+   "push": 64,
    "flash": {
     "hit": true,
-    "title": "OpenAI內部模型開放了！Voyager邀請制 GPT-Ada能設計晶片控制機器人",
-    "sim": 0.305,
+    "title": "OpenAI新王牌GPT-Ada登場！能設計晶片、操控機器人 還能幫企業省下7成硬體費",
+    "sim": 0.449,
     "imp": 20.0,
     "src": "cnyes_api"
    },
    "news": {
     "hit": true,
-    "title": "OpenAI神祕模型GPT-Ada曝光！已能挑戰晶片設計與機器人操作",
-    "sim": 0.346,
+    "title": "OpenAI新王牌GPT-Ada登場！能設計晶片、操控機器人 還能幫企業省下7成硬體費",
+    "sim": 0.449,
     "rg": null,
     "rk": null,
     "front": false
@@ -207,7 +285,7 @@
   {
    "title": "[新聞] 美國會通過兩大晶片禁令 中國怒批「瘋狂",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797927003.A.0F2.html",
-   "push": 56,
+   "push": 63,
    "flash": {
     "hit": true,
     "title": "美國會通過兩大晶片禁令 中國怒批「瘋狂設限」揚言報復",
@@ -230,16 +308,20 @@
    "red": false
   },
   {
-   "title": "Re: [情報] OpenAI 發佈會設計ASIC的新模型：AD",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1797910567.A.638.html",
-   "push": 56,
+   "title": "Re: [情報] OpenAI 發佈會設計ASIC的新模型：ADA",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797927851.A.2E5.html",
+   "push": 59,
    "flash": {
-    "hit": false
+    "hit": true,
+    "title": "OpenAI內部模型開放了！Voyager邀請制 GPT-Ada能設計晶片控制機器人",
+    "sim": 0.305,
+    "imp": 20.0,
+    "src": "cnyes_api"
    },
    "news": {
     "hit": true,
     "title": "OpenAI神祕模型GPT-Ada曝光！已能挑戰晶片設計與機器人操作",
-    "sim": 0.314,
+    "sim": 0.346,
     "rg": null,
     "rk": null,
     "front": false
@@ -251,20 +333,16 @@
    "red": false
   },
   {
-   "title": "[新聞] OpenAI新王牌GPT-Ada登場！能設計晶片",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1797929522.A.2A3.html",
-   "push": 52,
+   "title": "Re: [情報] OpenAI 發佈會設計ASIC的新模型：AD",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797910567.A.638.html",
+   "push": 56,
    "flash": {
-    "hit": true,
-    "title": "OpenAI新王牌GPT-Ada登場！能設計晶片、操控機器人 還能幫企業省下7成硬體費",
-    "sim": 0.449,
-    "imp": 20.0,
-    "src": "cnyes_api"
+    "hit": false
    },
    "news": {
     "hit": true,
-    "title": "OpenAI新王牌GPT-Ada登場！能設計晶片、操控機器人 還能幫企業省下7成硬體費",
-    "sim": 0.449,
+    "title": "OpenAI神祕模型GPT-Ada曝光！已能挑戰晶片設計與機器人操作",
+    "sim": 0.314,
     "rg": null,
     "rk": null,
     "front": false
@@ -381,7 +459,7 @@
   {
    "title": "[心得] 現在大盤的k線形態幾乎複製2008崩盤前",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797918263.A.861.html",
-   "push": 85,
+   "push": 89,
    "flash": {
     "hit": false
    },
@@ -397,7 +475,7 @@
   {
    "title": "[心得] 剩下晶圓代工和記憶體ai取代不了嗎?",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797929725.A.1C1.html",
-   "push": 69,
+   "push": 76,
    "flash": {
     "hit": false
    },
