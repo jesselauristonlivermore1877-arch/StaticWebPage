@@ -34,7 +34,7 @@ on:
         required: false
         default: ""
       flow:
-        description: "labpos＝原型研究現用 26 支部位 vs 即時層（E184）；fresh＝資料新鮮度（口數卡區間、訊號區最後一根、資料截至；E183）；bugscan＝逐頁掃 bug、bugdiag＝查 bugscan 抓到的部位／訊號紀錄（都只讀；寫入請求一律攔下）；clab＝原型研究組合清單面板（E176h 測試頁）點列換組、clabprod＝同一流程跑正式頁；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
+        description: "panel＝組合掃描器條件面板預覽（E186）；labpos＝原型研究現用 26 支部位 vs 即時層（E184）；fresh＝資料新鮮度（口數卡區間、訊號區最後一根、資料截至；E183）；bugscan＝逐頁掃 bug、bugdiag＝查 bugscan 抓到的部位／訊號紀錄（都只讀；寫入請求一律攔下）；clab＝原型研究組合清單面板（E176h 測試頁）點列換組、clabprod＝同一流程跑正式頁；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
         required: false
         default: ""
 
@@ -210,6 +210,32 @@ jobs:
               console.log(`資料新鮮度 ${w}px：頁首「資料截至 ${r.dataEnd}」｜口數卡（${r.combo}）${r.rng || "沒有卡"}｜訊號區 ${r.liveTag || "（沒有即時標籤）"}｜JS ${errs.length - e0}`);
             }
             fs.writeFileSync("shots/fresh.json", JSON.stringify(F));
+          }
+          // 12-22 W E186（Evans 構想 I7）：flow=panel → 組合掃描器「條件面板」預覽 data_adm_pv_combo_panel.html，1366／375 各一次：
+          //   載入、四個預設鈕（自訂沒存過會提示）、改一格門檻看數字有沒有跟著變、橫向捲動、JS 錯誤、↗ 連結格式。存到帳號會被攔（寫入請求一律攔），只看按鈕在。
+          if ((process.env.FLOW || "").includes("panel")) {
+            for (const w of [1366, 375]) {
+              await pg.setViewportSize({ width: w, height: w > 900 ? 900 : 812 }); const e0 = errs.length;
+              const r = await pg.goto(BASE + "/data_adm_pv_combo_panel.html", { waitUntil: "networkidle" }).catch(() => null);
+              await pg.waitForFunction(() => /過單支條件/.test((document.querySelector("#kpi") || {}).textContent || ""), null, { timeout: 30000 }).catch(() => {});
+              const K = () => pg.evaluate(() => (document.querySelector("#kpi") || {}).innerText.replace(/\n/g, " "));
+              const R = { w, http: r ? r.status() : 0, src: await pg.evaluate(() => (document.querySelector("#src") || {}).textContent), pre: {} };
+              for (const p of ["evans", "loose", "oos", "mine"]) { await pg.click(`#pre [data-p='${p}']`).catch(() => {}); await pg.waitForTimeout(400); R.pre[p] = (await K()) + "｜" + (await pg.evaluate(() => document.querySelector("#msg").textContent)); }
+              await pg.click("#pre [data-p='evans']").catch(() => {}); await pg.waitForTimeout(300);
+              const k0 = await K(); await pg.fill("input[data-v='posy']", "6").catch(() => {}); await pg.dispatchEvent("input[data-v='posy']", "change").catch(() => {}); await pg.waitForTimeout(400);
+              R.edit = { before: k0, after: await K(), custom: await pg.evaluate(() => !document.querySelector("#pre .on")) };
+              await pg.click("#pre [data-p='evans']").catch(() => {}); await pg.waitForTimeout(300);
+              Object.assign(R, await pg.evaluate(() => ({ sw: document.documentElement.scrollWidth > innerWidth + 1, rules: document.querySelectorAll("#L .rule").length,
+                fam_rows: document.querySelectorAll("#fun tr").length - 2, singles: document.querySelectorAll("#sg tr").length - 1,
+                lab: (document.querySelector("#sg a") || {}).getAttribute ? document.querySelector("#sg a").getAttribute("href") : null,
+                combo_lab: (document.querySelector("#cb a") || {}).getAttribute ? document.querySelector("#cb a").getAttribute("href") : null, save: !!document.querySelector("#save") })));
+              R.js = errs.length - e0; R.kpi = await K();
+              const g = R.http === 200 && /700 過單支條件/.test(R.kpi) && R.fam_rows === 18 && R.singles > 0 && !R.sw && R.js === 0 && R.edit.before !== R.edit.after && R.edit.custom && /^index\.html#lab=/.test(R.lab || "");
+              console.log(`${g ? "✓" : "✗"} ${w}px 條件面板：HTTP ${R.http}｜${R.kpi}｜條件 ${R.rules} 列、族 ${R.fam_rows} 列、單支 ${R.singles} 列｜改「年份 4→6」${R.edit.before} → ${R.edit.after}（變自訂 ${R.edit.custom}）｜${R.sw ? "⚠ 橫向捲動" : "無橫向捲動"}｜JS ${R.js}｜↗ ${R.lab}`);
+              for (const p in R.pre) console.log(`     預設 ${p}：${R.pre[p]}`);
+              fs.writeFileSync(`shots/panel_${w}.json`, JSON.stringify(R));
+              await pg.screenshot({ path: `shots/panel_${w}.png`, fullPage: w < 900 }).catch(() => {});
+            }
           }
           // 12-22 W E184／E183：flow=labpos → 原型研究逐支載入現用 26 支（advisor_pack/names.json；頁面有 LIVE_OF 就用頁面的），
           //   比「原型研究算出的目前部位」vs「即時層（LIVE_S，中繼的正式訊號）目前部位」，不一致＝原型研究數字算錯（E184：HYB_S3 沒接 12-22 的 5 筆）。只讀，寫 shots/labpos.json。
