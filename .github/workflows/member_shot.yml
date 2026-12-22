@@ -273,7 +273,9 @@ jobs:
                             lab_today: lab ? lab.filter(t => T(t[0]).slice(0, 10) === day || (t[2] != null && T(t[2]).slice(0, 10) === day)).length : null,
                             live_pos: lv ? pos(lv) : null, live_last: last(lv), live_today: lv ? lv.filter(t => T(t[0]).slice(0, 10) === day || (t[2] != null && T(t[2]).slice(0, 10) === day)).length : null });
               }
-              return { ok, day, live_end: (() => { try { return T(LIVE_S.end); } catch (e) { return null; } })(), b0: (() => { try { return T(B0.t); } catch (e) { return null; } })(), page_map: typeof LIVE_OF !== "undefined", rows };
+              const since = Date.parse("2026-12-01T00:00:00+08:00") / 1000, live_tr = {};   // 12-23 W E189：會員站即時層逐筆（26 支＋GEA5／6），給五環節對帳用
+              try { for (const c of new Set(Object.values(NMP).concat(["GEA5", "GEA6"]))) { const v = LIVE_S.s[c]; if (v) live_tr[c] = v.filter(t => t[0] >= since || (t[2] != null && t[2] >= since)); } } catch (e) {}
+              return { live_tr, ok, day, live_end: (() => { try { return T(LIVE_S.end); } catch (e) { return null; } })(), b0: (() => { try { return T(B0.t); } catch (e) { return null; } })(), page_map: typeof LIVE_OF !== "undefined", rows };
             }, NM).catch(e => ({ err: String(e).slice(0, 300), rows: [] }));
             L.when = new Date().toISOString(); L.js = errs.length - e0;
             fs.writeFileSync("shots/labpos.json", JSON.stringify(L));
