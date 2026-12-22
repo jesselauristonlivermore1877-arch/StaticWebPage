@@ -42,9 +42,24 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # 11-01（W，18:55 第 2 項）：company_verify 會寫／重寫每篇的 .verify.json；只 add company_reports.json 時，
           #   重寫過的舊 .verify.json 留在工作區 → pull --rebase「You have unstaged changes」→ 10-31 14:34 起連 7 次推不上（2327、2337…5876 都沒上架）
-          git add docs/data/company_reports.json data/company_report/*.verify.json
-          git status --short | head -20
-          if git diff --staged --quiet; then echo "company_reports.json 沒有變化"; exit 0; fi
-          git commit -m "data: 公司產業報告上網頁 $(TZ=Asia/Taipei date '+%F %H:%M')"
-          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
-          exit 1
+          # 12-22（Evans「修這兩個根因」）：company_reports.json 是整包打包檔，別班同時推就 rebase 衝突；舊寫法沒 abort，三次重試都卡在
+          #   rebase 中途（12-21 21:56）。改成：沒衝突照舊 rebase 後推；有衝突就 abort、reset 到最新 main、重跑同一道打包關卡（約 1 分鐘）再推。
+          save() {
+            git add docs/data/company_reports.json data/company_report/*.verify.json
+            git status --short | head -20
+            if git diff --staged --quiet; then echo "company_reports.json 沒有變化"; exit 0; fi
+            git commit -qm "data: 公司產業報告上網頁 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          }
+          save
+          for i in 1 2 3 4 5; do
+            if ! git pull -q --rebase origin main; then
+              echo "第 $i 次：rebase 衝突，同步最新 main 重新打包"
+              git rebase --abort 2>/dev/null || true
+              git fetch -q origin main && git reset -q --hard origin/main && git clean -fdq data/company_report || { sleep 5; continue; }
+              (cd ../code && python company_verify.py ../site/data ../site/docs/data/company_reports.json) || { echo "✗ 重新打包失敗"; exit 1; }
+              save
+            fi
+            if git push -q origin HEAD:main; then echo "✓ 第 $i 次推上 main"; exit 0; fi
+            sleep 5
+          done
+          echo "✗ 推不上 main（重試 5 次）"; exit 1

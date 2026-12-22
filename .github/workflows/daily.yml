@@ -425,6 +425,16 @@ jobs:
         run: |
           python tools/maint_120.py --site ../site --art docs/data/art/maint_120.json || { echo "::warning::維持率門檻情境研究核對沒過或失敗（網站沿用上一份）"; echo "維持率門檻情境研究核對沒過或失敗（網站沿用上一份）" >> "$RUNNER_TEMP/soft_fail.txt"; }
 
+      # 🟢 11-16（雲端舊14，Evans 看過預覽 OK）：軌跡流向（動能轉折日＋族群動能流向＋量能／籌碼／估值／爆量圖層）→ docs/data/trail_flow.json
+      #    只讀日K、法人、本益比與指數檔，不打網路；預覽同一支 tools/trail_flow.py；失敗不擋（網站沿用上一份）
+      #    12-22（Evans「修這兩個根因」）：移到「選股 EDM」之前——tf_turn／tf_chip 卡拿 trail_flow.json 跟這一班的 stock_bars／chips_daily 核對，
+      #    排在後面會讀到上一班的 trail_flow → 日期或籌碼對不上、卡被擋。
+      - name: 軌跡流向（市場）
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python tools/trail_flow.py ../site ../site/docs/data/trail_flow.json
+
       # 🟢 10-29 晚（總指揮 雲端 1，Evans 核准）：選股 EDM（網站「量化 EDM」）→ docs/data/pick_edm.json＋docs/data/edm_hist/<資料日>.json（11-06 C8：歷史只存資料，保留 90 天）。
       #    11-06（C7）：排在主動式 ETF 日報之後，「主動式 ETF 每日操作」卡才讀得到這一班的 aetf_daily.json。
       #    料全部是上面各步剛寫好的檔（web_data、radar、trail、rrg、chips、chips_daily、etf_flow、stock_bars、lookup），不打網路；
@@ -449,14 +459,6 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python tools/today_top.py ../site --out=../site/docs/data/today_top.json
-
-      # 🟢 11-16（雲端舊14，Evans 看過預覽 OK）：軌跡流向（動能轉折日＋族群動能流向＋量能／籌碼／估值／爆量圖層）→ docs/data/trail_flow.json
-      #    只讀日K、法人、本益比與指數檔，不打網路；預覽同一支 tools/trail_flow.py；失敗不擋（網站沿用上一份）
-      - name: 軌跡流向（市場）
-        working-directory: code
-        continue-on-error: true
-        timeout-minutes: 5
-        run: python tools/trail_flow.py ../site ../site/docs/data/trail_flow.json
 
       # 🟢 12-04（雲端新41，【新】總指揮轉 Evans「可以推上去」）：族群動態三圖子標籤「族群｜個股｜個股期｜小型個股期」→ docs/data/sector_sub.json
       #    讀上面剛寫好的 radar、trail、rrg、stock_bars、web_data、daily.npz（個股＝sector_map 253 檔），另抓期交所 futDataDown＋OpenAPI 核對熱門個股期；
