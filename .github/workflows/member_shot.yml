@@ -19,7 +19,7 @@ on:
         required: false
         default: ""
       flow:
-        description: "clab＝原型研究組合清單面板（E176h 測試頁）點列換組、clabprod＝同一流程跑正式頁；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
+        description: "bugscan＝逐頁掃 bug（只讀；寫入請求一律攔下）；clab＝原型研究組合清單面板（E176h 測試頁）點列換組、clabprod＝同一流程跑正式頁；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
         required: false
         default: ""
 
@@ -33,7 +33,7 @@ concurrency:
 jobs:
   shot:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -261,6 +261,81 @@ jobs:
               console.log(`   後：${s1.kpi.replace(/\s+/g, " ").slice(0, 120)}`);
               if (!g) bad++;
             }
+          }
+          // 12-22 JESSE「新模型測試 2」：flow=bugscan 逐頁掃 bug。只讀：登入後所有非 GET 的 /api/ 請求一律攔下回空物件，不會改到版面、名單、套餐、價格。
+          //   不按：登出、儲存、刪除、推出成套餐、綁定、列印、上傳等按鈕。管理頁只記錯誤，不存文字也不截圖（有客戶資料）；選單區、訊號紀錄不截圖。
+          if ((process.env.FLOW || "").includes("bugscan")) {
+            const R = { when: new Date().toISOString(), pages: [] }, S = { cons: [], http: [], blocked: [] };
+            await ctx.route("**/*", r => { const q = r.request(); if (q.method() === "GET" || q.method() === "HEAD") return r.continue(); S.blocked.push([Date.now(), q.method() + " " + new URL(q.url()).pathname]); return r.fulfill({ status: 200, contentType: "application/json", body: "{}" }); });
+            const SKIP = /登出|儲存|刪除|推出|綁定|列印|上傳|新增|開通|延長|停用|復原|重設|連結|全部回到原價|加入會員|QR/;
+            const INS = () => {
+              const BAD = /(^|[^A-Za-z_])(NaN|undefined|Infinity|\[object Object\]|Invalid Date)([^A-Za-z_]|$)/, vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+              const sel = e => e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : "");
+              const C = document.querySelector(".page.on") || document.body, o = { bad: [], svg: [], img: [], over: [], empty: [], fail: [] };
+              const tw = document.createTreeWalker(C, NodeFilter.SHOW_TEXT); let n;
+              while ((n = tw.nextNode())) { const e = n.parentElement; if (!e || /SCRIPT|STYLE/.test(e.tagName) || !vis(e)) continue; if (BAD.test(n.data)) o.bad.push([n.data.trim().slice(0, 60), sel(e)]); if (/載不到|載入失敗|讀不到|讀取失敗|沒有畫出來/.test(n.data)) o.fail.push([n.data.trim().slice(0, 120), sel(e)]); }
+              for (const e of C.querySelectorAll("svg *")) for (const a of e.attributes) if (/NaN|undefined|Infinity/.test(a.value)) { o.svg.push([e.tagName, a.name, a.value.slice(0, 40), sel(e.closest("svg"))]); break; }
+              for (const i of C.querySelectorAll("img")) if (i.complete && !i.naturalWidth && vis(i)) o.img.push(i.getAttribute("src").slice(0, 100));
+              const vw = document.documentElement.clientWidth; o.pageOver = document.documentElement.scrollWidth - vw;
+              for (const e of C.querySelectorAll("*")) { if (o.over.length > 11) break; const r = e.getBoundingClientRect(); if (!r.width || r.right <= vw + 2 || (e.closest("svg") && e.tagName !== "svg")) continue; let ok = false; for (let q = e.parentElement; q && q !== document.body; q = q.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(q).overflowX)) { ok = true; break; } if (!ok && ![...e.children].some(c => c.getBoundingClientRect().right > vw + 2)) o.over.push([sel(e), Math.round(r.right - vw)]); }
+              for (const c of C.querySelectorAll(".card")) if (vis(c)) { const h = c.querySelector("h3"); const rest = c.innerText.replace(h ? h.innerText : "", "").trim(); if (rest.length < 3 && !c.querySelector("svg,canvas,img,iframe,input,select")) o.empty.push(sel(c) + " " + (h ? h.innerText.slice(0, 30) : "")); }
+              o.len = (C.innerText || "").length; return o; };
+            const quiet = async (ms = 6000) => { await pg.waitForLoadState("networkidle", { timeout: ms }).catch(() => {}); await pg.waitForTimeout(700); };
+            pg.on("console", m => { if (m.type() === "error") S.cons.push([Date.now(), m.text().slice(0, 240)]); });
+            pg.on("pageerror", e => S.cons.push([Date.now(), "pageerror " + String(e.stack || e).slice(0, 400)]));
+            pg.on("dialog", d => { S.cons.push([Date.now(), "dialog " + d.message().slice(0, 120)]); d.dismiss().catch(() => {}); });
+            pg.on("response", r => { if (r.status() >= 400) S.http.push([Date.now(), r.status() + " " + r.url().replace(BASE, "").slice(0, 140)]); });
+            pg.on("requestfailed", r => { const e = (r.failure() || {}).errorText || ""; if (!/ABORTED/.test(e)) S.http.push([Date.now(), "failed " + e + " " + r.url().replace(BASE, "").slice(0, 140)]); });
+            const since = (k, t) => S[k].filter(x => x[0] >= t).map(x => x[1]);
+            const PAGES = [["watch"], ["flow"], ["replay", "live"], ["replay", "full"], ["signal"], ["lab"], ["menu"], ["livelog"], ["combo"], ["admin"]];
+            const run = async (w, q, list) => {
+              await pg.setViewportSize({ width: w, height: w < 500 ? 812 : 900 });
+              let t0 = Date.now(); await pg.goto(BASE + "/" + q, { waitUntil: "domcontentloaded" }); await quiet(12000);
+              const head = await pg.evaluate(() => ({ end: (document.getElementById("dataEnd") || {}).textContent, tabs: [...document.querySelectorAll("#nav button")].filter(b => b.offsetParent).map(b => b.textContent.trim()) }));
+              R.pages.push({ w, q, pg: "開站", secs: Math.round((Date.now() - t0) / 1000), head, cons: since("cons", t0), http: since("http", t0) });
+              for (const [p, sub] of list) {
+                t0 = Date.now(); const priv = p === "admin", noshot = priv || p === "menu" || p === "livelog";
+                const btn = pg.locator(`#nav button[data-p='${p}']`).first();
+                if (!(await btn.isVisible().catch(() => false))) { R.pages.push({ w, q, pg: p, err: "頁籤看不到" }); continue; }
+                await btn.click(); if (sub) await pg.click(`[data-rpv='${sub}']`).catch(() => {}); await quiet(15000); await pg.waitForTimeout(2000);
+                const rec = { w, q, pg: p + (sub ? "/" + sub : ""), ms: Date.now() - t0, main: await pg.evaluate(INS), cons: since("cons", t0), http: since("http", t0), clicks: [] };
+                if (priv) { rec.main.bad = rec.main.bad.map(x => [x[0].match(/NaN|undefined|Infinity|object Object|Invalid Date/)[0], x[1]]); rec.main.fail = rec.main.fail.map(x => x[1]);
+                  rec.sys = await pg.evaluate(() => ({ hd: (document.getElementById("tsHd") || {}).textContent, red: [...document.querySelectorAll("#tsT tr")].filter(r => /異常|✗/.test(r.textContent) || r.querySelector(".up,.bad")).map(r => r.textContent.trim().slice(0, 140)).slice(0, 12), n: document.querySelectorAll("#tsT tr").length })); }
+                const frs = pg.frames().slice(1); rec.frames = [];
+                if (["replay", "livelog", "combo"].includes(p)) for (const f of frs) { const v = await f.frameElement().then(e => e.isVisible()).catch(() => false); if (!v) continue; const x = await f.evaluate(INS).catch(e => ({ err: String(e).slice(0, 80) })); x.dates = await f.evaluate(() => [...new Set(document.body.innerText.match(/20\d\d-\d\d-\d\d( \d\d:\d\d)?/g) || [])].sort().slice(-3)).catch(() => []); rec.frames.push(x); }
+                if (p === "signal" || p === "lab") rec.sig = await pg.evaluate(() => ["sPos", "sOpen", "sLast", "sYtd", "sPosNote", "sLiveTag"].map(i => i + "=" + ((document.getElementById(i) || {}).textContent || "").slice(0, 80)));
+                if (!noshot) await pg.screenshot({ path: `shots/bug_${p}${sub || ""}_${w}${q ? "_as" : ""}.png`, fullPage: true }).catch(() => {});
+                if (!priv) {
+                  const targets = ["replay", "livelog", "combo"].includes(p) ? await Promise.all(frs.map(async f => (await f.frameElement().then(e => e.isVisible()).catch(() => false)) ? f : null)).then(a => a.filter(Boolean)) : [pg.mainFrame()];
+                  for (const f of targets) {
+                    const cs = await f.evaluate(() => { const C = document.querySelector(".page.on") || document.body, seen = {}, out = []; [...C.querySelectorAll("button,select,summary,[role=button],[onclick],input[type=checkbox],input[type=radio],th")].forEach((e, i) => { const r = e.getBoundingClientRect(); if (!r.width || e.disabled || (e.tagName === "TH" && !e.onclick)) return; e.setAttribute("data-bs", i); const k = e.tagName + "|" + (e.id || e.className || "").toString().replace(/\b(on|sel|cur)\b/g, "").trim() + "|" + ((e.parentElement || {}).id || ""); seen[k] = (seen[k] || 0) + 1; if (seen[k] <= 3) out.push([i, (e.id ? "#" + e.id : e.tagName.toLowerCase() + "." + String(e.className).slice(0, 20)) + "<" + ((e.parentElement || {}).id || ""), (e.tagName === "SELECT" ? "下拉" : e.textContent.trim()).slice(0, 30), (e.getAttribute("onclick") || "").slice(0, 40), /\b(on|sel|cur|active)\b/.test(e.className)]); }); return out; }).catch(() => []);
+                    rec.nctrl = (rec.nctrl || 0) + cs.length;
+                    for (const [i, sel, txt, oc, on] of cs.slice(0, w > 500 ? 60 : 25)) {
+                      if (SKIP.test(txt) || /logout|Save|Delete|print|pkNew|Mine|promote/i.test(oc)) continue;
+                      const t = Date.now();
+                      const st = await f.evaluate(i => { const e = document.querySelector(`[data-bs="${i}"]`); if (!e || !e.getBoundingClientRect().width) return "不見";
+                        if (window.__o) window.__o.disconnect(); window.__n = 0; window.__o = new MutationObserver(m => window.__n += m.length); window.__o.observe(document, { subtree: true, childList: true, attributes: true, characterData: true, attributeFilter: ["class", "style", "hidden", "open", "d", "aria-expanded"] });
+                        window.__c = [...document.querySelectorAll("canvas")].slice(0, 12).map(c => { try { return c.toDataURL().length; } catch (x) { return 0; } }).join();
+                        if (e.tagName === "SELECT") { if (e.options.length < 2) return "單一"; e.selectedIndex = (e.selectedIndex + 1) % e.options.length; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); } else e.click(); return ""; }, i).catch(e => "執行失敗 " + String(e).slice(0, 80));
+                      if (st) continue;
+                      await pg.waitForTimeout(250); await pg.waitForLoadState("networkidle", { timeout: 700 }).catch(() => {});
+                      const c = await f.evaluate(() => ({ n: window.__n, cv: window.__c !== [...document.querySelectorAll("canvas")].slice(0, 12).map(c => { try { return c.toDataURL().length; } catch (x) { return 0; } }).join() })).catch(() => ({ n: -1 }));
+                      const a = await f.evaluate(INS).catch(() => null), e = since("cons", t), h = since("http", t), r = { sel, txt, on };
+                      if (!c.n && !c.cv) r.dead = true; if (e.length) r.cons = e.slice(0, 4); if (h.length) r.http = h.slice(0, 4);
+                      const b0 = f === pg.mainFrame() ? rec.main : rec.frames[0] || rec.main;
+                      if (a) { if (a.bad.length > b0.bad.length) r.bad = a.bad.slice(0, 4); if (a.svg.length > b0.svg.length) r.svg = a.svg.slice(0, 3); if (a.fail.length > b0.fail.length) r.fail = a.fail.slice(0, 3); if (a.pageOver > Math.max(2, b0.pageOver + 2)) { r.pageOver = a.pageOver; r.over = a.over.slice(0, 4); } }
+                      if (Object.keys(r).length > 3) rec.clicks.push(r);
+                      await pg.keyboard.press("Escape").catch(() => {}); await pg.evaluate(() => { try { closeModal(); } catch (e) {} }).catch(() => {});
+                      if (!(await pg.evaluate(p => document.querySelector(`#nav button[data-p="${p}"]`).classList.contains("on"), p).catch(() => true))) { await btn.click(); await quiet(3000); }
+                    }
+                  }
+                }
+                R.pages.push(rec); fs.writeFileSync("shots/bugscan.json", JSON.stringify(R));
+                console.log(`掃 ${w}px${q} ${rec.pg}：橫向 ${rec.main.pageOver}、壞字 ${rec.main.bad.length}、JS ${rec.cons.length}、HTTP ${rec.http.length}、控制項 ${rec.nctrl || 0}（異常 ${rec.clicks.length}）`);
+              }
+            };
+            await run(1366, "", PAGES); await run(375, "", PAGES); await run(375, "?as=GEA5,GEA6", [["watch"], ["flow"], ["replay", "live"], ["signal"]]);
+            R.blocked = [...new Set(S.blocked.map(x => x[1]))]; fs.writeFileSync("shots/bugscan.json", JSON.stringify(R)); console.log("攔下的寫入請求：", R.blocked.join("、") || "無");
           }
           await b.close();
           process.exit(bad ? 1 : 0);
