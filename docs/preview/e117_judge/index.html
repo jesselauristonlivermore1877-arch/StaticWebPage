@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E117 即時快訊判讀（預覽・影子跑）</title><style>
+:root{--bg:#f6f5f1;--ink:#1d1d1b;--ink2:#5c5b57;--line:#dcd9d0;--acc:#b0842f;--card:#fff;--up:#E5484D;--down:#12A366;--mix:#8e4ec6;--neu:#8b8a85}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--ink:#ecebe7;--ink2:#a4a29c;--line:#34363b;--acc:#d6a54a;--card:#1f2125;--neu:#8f8e89}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:20px 14px 60px;overflow-wrap:anywhere}
+h1{font-size:21px;margin:0 0 2px}.m{color:var(--ink2);font-size:13px;margin:0 0 12px}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.chip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;background:var(--card)}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.flt button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.flt button.on{border-color:var(--acc);color:var(--acc);font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}}
+.col h2{font-size:16px;margin:0 0 8px}.feed{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;max-height:1400px;overflow:auto}
+.fi{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.fi:last-child{border:0}.fi .t{color:var(--ink2);font-size:12px;margin-right:6px}
+.fi.j{font-weight:600}.fi.j::before{content:"●";color:var(--acc);margin-right:4px;font-size:11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.hd{display:flex;gap:8px;align-items:flex-start}.ttl{flex:1;font-weight:700;font-size:15px}.ttl a{color:inherit;text-decoration:none}.ttl a:hover{text-decoration:underline}
+.bd{flex:none;border-radius:6px;padding:1px 9px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+.bd.pos{background:var(--up)}.bd.neg{background:var(--down)}.bd.neutral{background:var(--neu)}.bd.mixed{background:var(--mix)}.bd.unknown{background:transparent;color:var(--ink2);border:1.5px dashed var(--ink2)}
+.why{margin:5px 0 4px;font-size:14px}.cf{font-weight:700;margin-right:4px}
+.tg{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.tt{font-size:12.5px;border-radius:5px;padding:0 7px;border:1px solid var(--line)}
+.tt.pos{color:var(--up);border-color:var(--up)}.tt.neg{color:var(--down);border-color:var(--down)}.tt.mixed{color:var(--mix);border-color:var(--mix)}.tt.neutral,.tt.unknown{color:var(--ink2)}
+.tt .r{opacity:.75;margin-right:3px}.th{background:var(--acc);color:#fff;border-radius:4px;padding:0 4px;margin-left:3px;font-size:11px}
+.meta{color:var(--ink2);font-size:12.5px}.meta b{color:var(--ink)}.hist{color:var(--ink2);font-size:12.5px;margin-top:4px;border-top:1px dashed var(--line);padding-top:4px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--ink2);margin-top:14px}
+.empty{color:var(--ink2);padding:20px;text-align:center}
+</style></head><body><main>
+<h1>E117 即時快訊判讀（預覽・影子跑）</h1>
+<p class="m" id="asof">讀取中…</p>
+<div class="sum" id="sum"></div>
+<div class="flt" id="flt"></div>
+<div class="grid"><div class="col"><h2>快訊流（正式快訊最新 50 則；● 有判讀卡）</h2><div class="feed" id="feed"></div></div>
+<div class="col"><h2>判讀卡</h2><div id="cards"></div></div></div>
+<div class="note">
+<b>這是什麼</b>：快訊事件卡（影子排序 v2）依規則表 R01～R14 自動判讀「偏多／偏空／中性／多空交雜／待確認」、影響標的與信心，不用大模型、不寫買賣字眼；判不出就標待確認，不硬套。
+顏色照台股慣例：偏多紅、偏空綠、中性灰、多空交雜紫、待確認虛線框。<br>
+<b>信心</b>＝規則基礎分＋官方來源 15＋來源 ≥5 家 10＋標題有數字 10（上限 95；待確認最多 30），高 ≥70、中 40～69、低 &lt;40。這是規則分數，不是機率。<br>
+<b>影子跑</b>：目前只記錄、<b>不發 TG</b>（「TG 候選」只是標記符合規格條件：分數 ≥56、信心 ≥70、方向不是中性或待確認）。同一事件第一次出現就定版，之後有新資訊改判才出新版、舊版保留。
+事後打分（+15／+60 分、收盤，個股扣大盤）要等累積行情後另外跑，命中率出來前不調權重、不上 TG。<br>
+規格：CustomerServiceANDSales research/muse/E117_spec.md；程式：research/flash/judge.py（每次快訊輪詢寫影子 v2 時一起跑）；資料：docs/data/flash/e117_judge.json。
+</div>
+</main><script>
+"use strict";
+const $ = s => document.querySelector(s), esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const TPE = s => { if (!s) return ""; const d = new Date(s); return isNaN(d) ? s : new Date(d.getTime() + 8 * 3600e3).toISOString().slice(5, 16).replace("T", " "); };
+const DZ = { pos: "偏多", neg: "偏空", neutral: "中性", mixed: "多空交雜", unknown: "待確認" }, ROLE = { direct: "個股", sector: "族群", index: "大盤" };
+const HZ = { intraday: "盤中反應", "1d": "隔日", event: "下一個交易時段" };
+let J = null, F = "dir";
+const FL = [["dir", "有方向（偏多／偏空／交雜）"], ["all", "全部判讀"], ["tg", "TG 候選（不送）"], ["neu", "中性"], ["unk", "待確認"]];
+function pick(e) { const j = e.j; if (!j) return false; return F === "all" || (F === "dir" && /pos|neg|mixed/.test(j.judge_dir)) || (F === "tg" && j.tg_candidate) || (F === "neu" && j.judge_dir === "neutral") || (F === "unk" && j.judge_dir === "unknown"); }
+function card(e) {
+  const j = e.j, T = (j.judge_targets || []).map(t => `<span class="tt ${esc(t.dir)}"><span class="r">${ROLE[t.role] || ""}</span>${esc(t.name || t.code)}${t.code && t.name && t.role === "direct" ? " " + esc(t.code) : ""} ${DZ[t.dir] || ""}${t.theme ? '<span class="th">題材</span>' : ""}</span>`).join("");
+  const H = (e.hist || []).map(h => `v${h.ver}：${DZ[h.judge_dir] || ""} ${h.judge_conf}（${esc(h.judge_rule)}，${TPE(h.judge_ts)}）`).join("；");
+  return `<div class="card"><div class="hd"><span class="bd ${esc(j.judge_dir)}">${DZ[j.judge_dir]}</span><div class="ttl">${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</div></div>
+  <div class="why"><span class="cf">信心 ${j.judge_conf_lv} ${j.judge_conf}</span>${esc(j.judge_why)}${(j.judge_plus || []).length ? `<span class="meta">（${esc(j.judge_plus.join("、"))}）</span>` : ""}</div>
+  ${T ? `<div class="tg">${T}</div>` : ""}
+  <div class="meta">首見 <b>${TPE(e.first_seen)}</b>${e.boot ? "（影子開跑時已在，不計分）" : ""}・判讀 ${TPE(j.judge_ts)}・${HZ[j.judge_horizon] || ""}・熱度 ${e.score}（${e.official ? "官方、" : ""}${e.n_src} 家）・${esc(e.src || "")}${j.tg_candidate ? "・<b>TG 候選（影子不送）</b>" : ""}・事後打分：${j.score_after ? esc(JSON.stringify(j.score_after)) : "還沒跑"}</div>
+  ${H ? `<div class="hist">改判紀錄（v${e.ver} 是目前版）：${H}</div>` : ""}</div>`;
+}
+function draw() {
+  $("#flt").innerHTML = FL.map(([k, n]) => `<button data-k="${k}" class="${k === F ? "on" : ""}">${n}（${J.events.filter(e => { const f0 = F; F = k; const r = pick(e); F = f0; return r; }).length}）</button>`).join("");
+  $("#flt").querySelectorAll("button").forEach(b => b.onclick = () => { F = b.dataset.k; draw(); });
+  const L = J.events.filter(pick);
+  $("#cards").innerHTML = L.length ? L.map(card).join("") : '<div class="empty">這個篩選目前沒有卡</div>';
+}
+(async () => {
+  try {
+    J = await fetch("../../data/flash/e117_judge.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  } catch (e) { $("#asof").textContent = "判讀資料讀不到（" + e.message + "）"; return; }
+  const c = J.count || {}, R = Object.entries(J.by_rule || {}).sort((a, b) => b[1].n - a[1].n);
+  $("#asof").textContent = `判讀總帳更新 ${TPE(J.asof)}（台北）｜近 14 天事件 ${c.events}、判讀 ${c.judged}、TG 候選 ${c.tg_candidate}（影子不送）`;
+  $("#sum").innerHTML = R.map(([k, v]) => `<span class="chip">${esc(k)}：${v.n}（${Object.entries(v.dir).map(([d, n]) => (DZ[d] || d) + n).join("、")}）</span>`).join("");
+  draw();
+  try {
+    const L = await fetch("../../data/flash/latest.json", { cache: "no-store" }).then(r => r.json()), keys = new Set();
+    J.events.forEach(e => e.j && (e.keys || []).forEach(k => keys.add(k)));
+    $("#feed").innerHTML = (L.items || []).slice(0, 50).map(x => { const t = x.title || x.t || "", k = t.replace(/\s+/g, "").slice(0, 40);
+      return `<div class="fi${keys.has(k) ? " j" : ""}"><span class="t">${TPE(x.ts_pub || x.pub || x.ts)}</span>${x.url || x.u ? `<a href="${esc(x.url || x.u)}" target="_blank" rel="noopener" style="color:inherit">${esc(t)}</a>` : esc(t)}</div>`; }).join("") || '<div class="empty">快訊讀不到</div>';
+  } catch (e) { $("#feed").innerHTML = '<div class="empty">快訊讀不到</div>'; }
+})();
+</script></body></html>

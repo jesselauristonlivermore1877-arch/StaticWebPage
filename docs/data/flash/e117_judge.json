@@ -1,0 +1,1705 @@
+{
+"asof": "2026-12-22T13:42+00:00",
+"spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
+"rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。同一事件第一次出現就定版，之後改判 ver+1、舊版留 hist；boot＝影子開跑當下已在的卡（first_seen 不是真的首見，事後打分不算）。",
+"count": {
+"events": 50,
+"judged": 23,
+"tg_candidate": 3,
+"new": 50,
+"rejudged": 0
+},
+"by_rule": {
+"R01": {
+"n": 2,
+"dir": {
+"mixed": 2
+}
+},
+"R02": {
+"n": 5,
+"dir": {
+"unknown": 5
+}
+},
+"R07": {
+"n": 6,
+"dir": {
+"neg": 6
+}
+},
+"R00": {
+"n": 6,
+"dir": {
+"unknown": 6
+}
+},
+"R10": {
+"n": 2,
+"dir": {
+"neutral": 2
+}
+},
+"R03": {
+"n": 1,
+"dir": {
+"neg": 1
+}
+},
+"R09": {
+"n": 1,
+"dir": {
+"neutral": 1
+}
+}
+},
+"events": [
+{
+"id": "J12222142-000",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"AdditionsandRevisionstotheEntityList",
+"Nvidia-backedUbitusaddedtoUSEntityList,c",
+"優必達遭納入美國實體管制清單恐掀寒蟬效應|產業熱點|產業",
+"捲入美出口管制名單風波智邦澄清「未遭列管」、全面停用華運物流",
+"美出口管制黑名單出爐！台灣12個實體入列別名也受管制？一次看懂BIS規定",
+"美嚴抓出口違規10台企、2台灣人列管制清單",
+"美擴大晶片出口管制「黑名單」台灣上榜占逾1/4",
+"美晶片出口管制添AI疑慮股匯齊挫新台幣終止連2升"
+],
+"ver": 1,
+"hist": [],
+"title": "美出口管制黑名單出爐！台灣12個實體入列 別名也受管制？一次看懂BIS規定",
+"title_en": "Additions and Revisions to the Entity List",
+"src": "Federal Register",
+"u": "https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list",
+"score": 80,
+"official": true,
+"n_src": 20,
+"codes": [],
+"latest": "2026-12-22T12:57+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "mixed",
+"judge_dir_zh": "多空交雜",
+"judge_targets": [
+{
+"code": "TAIEX",
+"name": "加權指數",
+"market": "",
+"role": "index",
+"dir": "mixed"
+}
+],
+"judge_conf": 95,
+"judge_conf_lv": "高",
+"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
+"judge_rule": "R01",
+"judge_plus": [
+"官方+15",
+"20家+10"
+],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": true,
+"score_after": null
+}
+},
+{
+"id": "J12222142-001",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"高力澄清115年12月21日經濟日報B01版報導-新聞",
+"高力（8996）澄清115年12月21日經濟日報B01版報導"
+],
+"ver": 1,
+"hist": [],
+"title": "高力（8996）澄清115年12月21日經濟日報B01版報導",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 76,
+"official": true,
+"n_src": 2,
+"codes": [
+"8996"
+],
+"latest": "2026-12-21T03:39+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "8996",
+"name": "高力",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 25,
+"judge_conf_lv": "低",
+"judge_why": "R02：澄清媒體報導，內文方向未知、不判",
+"judge_rule": "R02",
+"judge_plus": [],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-002",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"德晉（3466）公告本公司法人董事及其代表人辭任"
+],
+"ver": 1,
+"hist": [],
+"title": "德晉（3466）公告本公司法人董事及其代表人辭任",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 58,
+"official": true,
+"n_src": 1,
+"codes": [
+"3466"
+],
+"latest": "2026-12-21T06:04+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "3466",
+"name": "德晉",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R07：停牌／違約／董監經理人異動／財報延後→個股偏空",
+"judge_rule": "R07",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": true,
+"score_after": null
+}
+},
+{
+"id": "J12222142-003",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"瑞宇澄清媒體報導-頭條新聞-新聞",
+"瑞宇（6842）澄清媒體報導"
+],
+"ver": 1,
+"hist": [],
+"title": "瑞宇（6842）澄清媒體報導",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 56,
+"official": true,
+"n_src": 2,
+"codes": [
+"6842"
+],
+"latest": "2026-12-22T02:59+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "6842",
+"name": "瑞宇",
+"market": "興櫃",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 25,
+"judge_conf_lv": "低",
+"judge_why": "R02：澄清媒體報導，內文方向未知、不判",
+"judge_rule": "R02",
+"judge_plus": [],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-004",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"仲恩生醫本公司股票初次上市前現金增資發行新股暨暫定承銷價相關事宜-頭條新聞-新聞",
+"仲恩生醫（7729）本公司股票初次上市前現金增資發行新股暨暫定承銷價相關事宜",
+"碩正科技公告本公司股票初次上櫃前現金增資認股繳款期間暨暫定承銷價相關事宜-頭條新",
+"碩正科技（7669）公告本公司股票初次上櫃前現金增資認股繳款期間暨暫定承銷價相關"
+],
+"ver": 1,
+"hist": [],
+"title": "仲恩生醫（7729）本公司股票初次上市前現金增資發行新股暨暫定承銷價相關事宜",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 56,
+"official": true,
+"n_src": 2,
+"codes": [
+"7669",
+"7729"
+],
+"latest": "2026-12-21T10:04+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "7729",
+"name": "仲恩生醫",
+"market": "興櫃",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-005",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"柏騰代子公司精密國際投資有限公司公告簽署有關處分其子公司柏騰(內江)光電科技有限",
+"柏騰（3518）代子公司精密國際投資有限公司公告簽署有關處分其子公司柏騰(內江)"
+],
+"ver": 1,
+"hist": [],
+"title": "柏騰（3518）代子公司精密國際投資有限公司公告簽署有關處分其子公司柏騰(內江)光電科技有限公司全部股權之意向書",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 56,
+"official": true,
+"n_src": 2,
+"codes": [
+"3518"
+],
+"latest": "2026-12-21T08:56+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "3518",
+"name": "柏騰",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 70,
+"judge_conf_lv": "高",
+"judge_why": "R10：資本支出／租賃／併購金額公告，無獲利對照→中性",
+"judge_rule": "R10",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-006",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"川湖公告本公司獨立董事逝世解任-頭條新聞-新聞",
+"川湖（2059）公告本公司獨立董事逝世解任"
+],
+"ver": 1,
+"hist": [],
+"title": "川湖（2059）公告本公司獨立董事逝世解任",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 56,
+"official": true,
+"n_src": 2,
+"codes": [
+"2059"
+],
+"latest": "2026-12-21T06:39+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "2059",
+"name": "川湖",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R07：停牌／違約／董監經理人異動／財報延後→個股偏空",
+"judge_rule": "R07",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": true,
+"score_after": null
+}
+},
+{
+"id": "J12222142-007",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"啟碁依臺灣證券交易所指示澄清媒體報導-新聞",
+"啟碁（6285）依臺灣證券交易所指示澄清媒體報導"
+],
+"ver": 1,
+"hist": [],
+"title": "啟碁（6285）依臺灣證券交易所指示澄清媒體報導",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 56,
+"official": true,
+"n_src": 2,
+"codes": [
+"6285"
+],
+"latest": "2026-12-21T03:49+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "6285",
+"name": "啟碁",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 25,
+"judge_conf_lv": "低",
+"judge_why": "R02：澄清媒體報導，內文方向未知、不判",
+"judge_rule": "R02",
+"judge_plus": [],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-008",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"穩懋澄清媒體報導-新聞",
+"穩懋（3105）澄清媒體報導"
+],
+"ver": 1,
+"hist": [],
+"title": "穩懋（3105）澄清媒體報導",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 56,
+"official": true,
+"n_src": 2,
+"codes": [
+"3105"
+],
+"latest": "2026-12-21T02:29+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "3105",
+"name": "穩懋",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 25,
+"judge_conf_lv": "低",
+"judge_why": "R02：澄清媒體報導，內文方向未知、不判",
+"judge_rule": "R02",
+"judge_plus": [],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-009",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"安特羅應主管機關要求，發佈重大訊息，澄清媒體報導-新聞",
+"安特羅（6564）應主管機關要求，發佈重大訊息，澄清媒體報導"
+],
+"ver": 1,
+"hist": [],
+"title": "安特羅（6564）應主管機關要求，發佈重大訊息，澄清媒體報導",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 56,
+"official": true,
+"n_src": 2,
+"codes": [
+"6564"
+],
+"latest": "2026-12-21T01:54+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "6564",
+"name": "安特羅",
+"market": "興櫃",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 25,
+"judge_conf_lv": "低",
+"judge_why": "R02：澄清媒體報導，內文方向未知、不判",
+"judge_rule": "R02",
+"judge_plus": [],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-010",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"乾瞻（7898）公告本公司董事長辭任",
+"宇辰系統（7813）公告本公司董事辭任"
+],
+"ver": 1,
+"hist": [],
+"title": "宇辰系統（7813）公告本公司董事辭任",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"7813",
+"7898"
+],
+"latest": "2026-12-22T12:03+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "7813",
+"name": "宇辰系統",
+"market": "興櫃",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R07：停牌／違約／董監經理人異動／財報延後→個股偏空",
+"judge_rule": "R07",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-011",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"NoticeofOFACSanctionsAction"
+],
+"ver": 1,
+"hist": [],
+"title": "Notice of OFAC Sanctions Action",
+"title_en": null,
+"src": "Federal Register",
+"u": "https://www.federalregister.gov/documents/2026/12/21/2026-25859/notice-of-ofac-sanctions-action",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-22T00:00+08:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "mixed",
+"judge_dir_zh": "多空交雜",
+"judge_targets": [
+{
+"code": "TAIEX",
+"name": "加權指數",
+"market": "",
+"role": "index",
+"dir": "mixed"
+}
+],
+"judge_conf": 85,
+"judge_conf_lv": "高",
+"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
+"judge_rule": "R01",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-012",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"DPASDirectiveAllocationOrderandAdditiona"
+],
+"ver": 1,
+"hist": [],
+"title": "DPAS Directive Allocation Order and Additional Requirements for Recoverable Critical Minerals and Materials; Correction",
+"title_en": null,
+"src": "Federal Register",
+"u": "https://www.federalregister.gov/documents/2026/12/22/2026-26073/dpas-directive-allocation-order-and-additional-requirements-for-recoverable-critical-minerals-and",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-22T00:00+08:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-013",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"精誠（6214）公告本公司董事因轉讓持股超過選任時所持有之公司股份數額二分之一當"
+],
+"ver": 1,
+"hist": [],
+"title": "精誠（6214）公告本公司董事因轉讓持股超過選任時所持有之公司股份數額二分之一當然解任",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"6214"
+],
+"latest": "2026-12-21T13:20+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "6214",
+"name": "精誠",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R07：停牌／違約／董監經理人異動／財報延後→個股偏空",
+"judge_rule": "R07",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-014",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"同致（3552）公告本公司發生資通安全事件",
+"美好證（6021）公告本公司發生資通安全事件"
+],
+"ver": 1,
+"hist": [],
+"title": "美好證（6021）公告本公司發生資通安全事件",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"3552",
+"6021"
+],
+"latest": "2026-12-21T11:09+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "6021",
+"name": "美好證",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 70,
+"judge_conf_lv": "高",
+"judge_why": "R03：資安事件→個股短線偏空",
+"judge_rule": "R03",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-015",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"仁新*（6696）公告LBS-007急性白血病之第一/二期臨床試驗設計變更，獲台"
+],
+"ver": 1,
+"hist": [],
+"title": "仁新*（6696）公告LBS-007急性白血病之第一/二期臨床試驗設計變更，獲台灣衛生福利部食品藥物管理署(TFDA)核准",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"6696"
+],
+"latest": "2026-12-21T10:50+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "6696",
+"name": "仁新*",
+"market": "興櫃",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-016",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"元進莊（7895）公告本公司董事會決議辦理初次上櫃前現金增資發行新股"
+],
+"ver": 1,
+"hist": [],
+"title": "元進莊（7895）公告本公司董事會決議辦理初次上櫃前現金增資發行新股",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"7895"
+],
+"latest": "2026-12-21T10:14+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "7895",
+"name": "元進莊",
+"market": "興櫃",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-017",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"海灣（3252）公告本公司已對獨立董事黃正聰提出刑事告訴"
+],
+"ver": 1,
+"hist": [],
+"title": "海灣（3252）公告本公司已對獨立董事黃正聰提出刑事告訴",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"3252"
+],
+"latest": "2026-12-21T09:49+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "3252",
+"name": "海灣",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-018",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"藥祇（7878）本公司新藥PS1用於第二型糖尿病之台灣二期臨床試驗IND申請，今"
+],
+"ver": 1,
+"hist": [],
+"title": "藥祇（7878）本公司新藥PS1用於第二型糖尿病之台灣二期臨床試驗IND申請，今日已獲得台灣衛生福利部食品藥物管理署(TFDA)核准",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"7878"
+],
+"latest": "2026-12-21T09:38+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "7878",
+"name": "藥祇",
+"market": "興櫃",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-019",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"順藥（6535）公告本公司獨立董事暨審計委員會委員辭任(補充)"
+],
+"ver": 1,
+"hist": [],
+"title": "順藥（6535）公告本公司獨立董事暨審計委員會委員辭任(補充)",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"6535"
+],
+"latest": "2026-12-21T08:50+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "6535",
+"name": "順藥",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R07：停牌／違約／董監經理人異動／財報延後→個股偏空",
+"judge_rule": "R07",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-020",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"巨宇翔（2760）公告本公司獨立董事辭任",
+"沛亨（6291）公告本公司獨立董事辭任",
+"沛亨（6291）公告本公司獨立董事辭任功能性委員會職務"
+],
+"ver": 1,
+"hist": [],
+"title": "沛亨（6291）公告本公司獨立董事辭任",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"2760",
+"6291"
+],
+"latest": "2026-12-21T07:08+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "6291",
+"name": "沛亨",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R07：停牌／違約／董監經理人異動／財報延後→個股偏空",
+"judge_rule": "R07",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-021",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"鴻海攜旗下廣宇結盟川崎重工在台成立合資公司攻AI機器人",
+"鴻海旗下廣宇攜手川崎重工在台成立AI機器人合資公司",
+"鴻海與旗下廣宇攜手川崎重工在台設AI機器人合資公司",
+"鴻海與旗下廣宇攜手川崎重工在台設AI機器人合資公司|產經",
+"鴻海集團攜手川崎重工在台成立AI機器人合資公司-科技脈動-新聞",
+"鴻海集團旗下廣宇與川崎重工簽署MOU，在台成立AI機器人合資公司"
+],
+"ver": 1,
+"hist": [],
+"title": "鴻海集團旗下廣宇與川崎重工簽署MOU，在台成立AI機器人合資公司",
+"title_en": null,
+"src": "Yahoo 股市",
+"u": "https://tw.stock.yahoo.com/news/%E9%B4%BB%E6%B5%B7%E9%9B%86%E5%9C%98%E6%97%97%E4%B8%8B%E5%BB%A3%E5%AE%87%E8%88%87%E5%B7%9D%E5%B4%8E%E9%87%8D%E5%B7%A5%E7%B0%BD%E7%BD%B2mou-%E5%9C%A8%E5%8F%B0%E6%88%90%E7%AB%8Bai%E6%A9%9F%E5%99%A8%E4%BA%BA%E5%90%88%E8%B3%87%E5%85%AC%E5%8F%B8-071838677.html",
+"score": 40,
+"official": false,
+"n_src": 5,
+"codes": [
+"2317"
+],
+"latest": "2026-12-22T08:59+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "2317",
+"name": "鴻海",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 65,
+"judge_conf_lv": "中",
+"judge_why": "R10：資本支出／租賃／併購金額公告，無獲利對照→中性",
+"judge_rule": "R10",
+"judge_plus": [
+"5家+10"
+],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-022",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"台股下挫853點！台積電跌50元網通「4檔」逆勢收漲停",
+"台股收盤／跌853點收38,667點跌幅2.15%台積電跌2.27%",
+"台股收跌853點！月線、39都失守台積電跌50元",
+"台股跌853點收38667點台積電跌50元",
+"台股重挫853點失守3萬9、月線台積電跌50元電子權值股賣壓湧現"
+],
+"ver": 1,
+"hist": [],
+"title": "台股跌853點收38667點　台積電跌50元",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5607/9955417",
+"score": 32,
+"official": false,
+"n_src": 4,
+"codes": [
+"2330"
+],
+"latest": "2026-12-22T07:51+00:00",
+"last_seen": "2026-12-22T13:42+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 80,
+"judge_conf_lv": "高",
+"judge_why": "R09：盤勢報導（已反應），不追判方向",
+"judge_rule": "R09",
+"judge_plus": [
+"有數字+10"
+],
+"judge_ts": "2026-12-22T13:42+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12222142-023",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"副總遭爆婚外情！不倫女下屬7年華碩發聲了"
+],
+"ver": 0,
+"hist": [],
+"title": "副總遭爆婚外情！不倫女下屬7年 華碩發聲了",
+"title_en": null,
+"src": "東森財經新聞",
+"u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1PdXg3a1VVa2ZMLURGM0Y4MmFaZFhEVTVJS2ZNX0JhMkQwOGc3ZnBQS1hHbkN1bVQzV3A4emwtNzZyZzItR3NtQmxDRHV5ZWpDX19fMg?oc=5",
+"score": 28,
+"official": false,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-22T11:41+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-024",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"快訊／集團副總裁疑與已婚女下屬遭爆不倫華碩回應了",
+"才剛豪發17億尾牙！華碩副總裁疑與已婚女下屬爆不倫公司回應了"
+],
+"ver": 0,
+"hist": [],
+"title": "才剛豪發17億尾牙！華碩副總裁疑與已婚女下屬爆不倫 公司回應了",
+"title_en": null,
+"src": "三立新聞",
+"u": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBod1lsQXRfUWp4M09tWmhBeGVPaGhPT2FTR0w5N1pweGIwS1ZXNTRjTER1NTZiTmpxdWk4LUx5U3lUV3hxZm5BWtIBTEFVX3lxTE92Tzh2YXhwMFZYUkRWUkdvc0VYM3BqdTlzaEFQRks5Y25oa3hxWG95RTlfTEdlUUY1N28yaVBlcGJiTVIyNTluVGstT0k?oc=5",
+"score": 28,
+"official": false,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-22T09:36+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-025",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"華碩全球副總裁和女下屬爆不倫戀華碩正式回應了"
+],
+"ver": 0,
+"hist": [],
+"title": "華碩全球副總裁和女下屬爆不倫戀 華碩正式回應了",
+"title_en": null,
+"src": "自由財經",
+"u": "https://ec.ltn.com.tw/article/breakingnews/5680641",
+"score": 28,
+"official": false,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-22T09:33+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-026",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"華碩驚爆高層不倫戀副總裁偷吃已婚女下屬"
+],
+"ver": 0,
+"hist": [],
+"title": "華碩驚爆高層不倫戀 副總裁偷吃已婚女下屬",
+"title_en": null,
+"src": "聯合新聞網",
+"u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9qQ1djUWE2RjUyOUxVcnRneWxmRnNpMzMwTTlPb3hvdWhUSlZkdFJWcmU4V0poWF9rdTFXNUg2aEZna2N1eXdrWXV0NXBEMjVj0gFWQVVfeXFMTUxCSUFZYUVVOVV6aVdHczl6OWliSXR6R3dGdzh3R0I3ZW1rd3U1eDJ6elZGSzNGSmJhRzAzV0JUb1pHcS1VSkxkakNTMl9pd0thYWttUHc?oc=5",
+"score": 28,
+"official": false,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-22T08:52+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-027",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"華碩萬年課長爆不倫高層變「地下副總裁」公司最新說法曝"
+],
+"ver": 0,
+"hist": [],
+"title": "華碩萬年課長爆不倫高層變「地下副總裁」公司最新說法曝",
+"title_en": null,
+"src": "東森財經新聞",
+"u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9oSmlrMkVLTjc2Y3FUVUo0clE3UWhuN1dENExCcEduellfSXl1dVlsZ3VaSXkxcXNVRUNub1pzNU1mY2NoMi1zdXdPYk5pR0E3THF6bW1nQQ?oc=5",
+"score": 28,
+"official": false,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-22T03:27+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-028",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"華碩副總張權德爆外遇「已婚女下屬」7年不倫戀被曝光-生活"
+],
+"ver": 0,
+"hist": [],
+"title": "華碩副總張權德爆外遇「已婚女下屬」 7年不倫戀被曝光- 生活",
+"title_en": null,
+"src": "中時新聞網",
+"u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9wSWh4dGo3NlFoMXZFd2RxSnhwb2R3RXBMLVotSk1Tdm5RV25IUXcwdmRodGE0bC00ZkdFRExUS1IxNGtlWVFQbzlMTi1lZDNiM2JKTGl0RlNRN1BGN0RnLXIyZXgwMjBpaWlPYm9B?oc=5",
+"score": 28,
+"official": false,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-22T01:35+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-029",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"華碩全球副總裁驚爆不倫人妻女下屬被酸地下副總裁",
+"華碩全球副總裁驚爆不淪人妻女下屬被酸地下副總裁"
+],
+"ver": 0,
+"hist": [],
+"title": "華碩全球副總裁驚爆不淪人妻 女下屬被酸地下副總裁",
+"title_en": null,
+"src": "自由財經",
+"u": "https://ec.ltn.com.tw/article/breakingnews/5679971",
+"score": 28,
+"official": false,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-22T01:30+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-030",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"華碩副總裁不倫3／大A哥罩「萬年課長」官位直升團隊血汗被她拿去邀功|財經"
+],
+"ver": 0,
+"hist": [],
+"title": "華碩副總裁不倫3／大A哥罩「萬年課長」官位直升團隊血汗被她拿去邀功| 財經",
+"title_en": null,
+"src": "三立新聞",
+"u": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9lNTRBY21EOW5zTVRHcTh2aHFWOFJTeUMwR1VzUVNUNDVDUDlBemZWQkNHbjY1S0NKNUdTWEsxalNDbTZKaTdndw?oc=5",
+"score": 28,
+"official": false,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-22T01:03+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-031",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"華碩副總裁不倫2／健身房約跑越走越近2人共處一室關門拉簾一待3小時"
+],
+"ver": 0,
+"hist": [],
+"title": "華碩副總裁不倫2／健身房約跑越走越近 2人共處一室關門拉簾一待3小時",
+"title_en": null,
+"src": "三立新聞",
+"u": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5ObEZvQUNES0gzUGozS0FCeUl0TUlFS1djdW1zTlI5OEI5NG1PRXpmRGRtV3R2ckJPTlRwQlYzZ3llVjM1Mjc2eA?oc=5",
+"score": 28,
+"official": false,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-21T23:46+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-032",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"華碩副總裁不倫／人妻下屬遭酸「全球地下副總裁」挨控以私害公他回應|首頁",
+"華碩副總裁不倫／外遇人妻下屬遭控以私害公直擊華碩副總裁婚外同居|財經"
+],
+"ver": 0,
+"hist": [],
+"title": "華碩副總裁不倫／外遇人妻下屬遭控以私害公直擊華碩副總裁婚外同居| 財經",
+"title_en": null,
+"src": "三立新聞",
+"u": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE92RUI0aXlvWC1oQ2djVUVBbnRSdTlvSHhyeHpyVDlzbGJlR3Y2cHZoRkh4dmtuVzVFX09zd2JiODJ1T3QwMFM2Ug?oc=5",
+"score": 28,
+"official": false,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-21T23:19+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-033",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"華碩副總裁不倫1／偷情7年多人知曉張權德拿鑰匙進吳仙惠公寓連宿2晚"
+],
+"ver": 0,
+"hist": [],
+"title": "華碩副總裁不倫1／偷情7年多人知曉 張權德拿鑰匙進吳仙惠公寓連宿2晚",
+"title_en": null,
+"src": "三立新聞",
+"u": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9tUzV5d3ozUFdtdjczdlJNWldyRmR2ODZ6T3NTVS1HOHN5cWtCblgyczlrNVVtTWZEbndpNXdaUGw2NzZDbjdBWg?oc=5",
+"score": 28,
+"official": false,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-21T23:07+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-034",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"東典光電:本公司經櫃買中心同意，自115年12月22日起恢復交易"
+],
+"ver": 0,
+"hist": [],
+"title": "東典光電:本公司經櫃買中心同意，自115年12月22日起恢復交易",
+"title_en": null,
+"src": "鉅亨",
+"u": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1OTFNPS1B6OGtFZnllVVJoZFhsY3pVTjk3SDhTSjA3b2Qyc0hERHhKSlY4X09QMHl6elA1WWdrMUVHN25RYm5tVVk4MlVud1U?oc=5",
+"score": 28,
+"official": false,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-21T09:28+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-035",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"《大賣空》貝瑞5天清倉輝達！放空AnthropicPalantir也遭狙擊",
+"才買不到一週！《大賣空》貝瑞清倉輝達考慮放空Anthropic"
+],
+"ver": 0,
+"hist": [],
+"title": "才買不到一週！《大賣空》貝瑞清倉輝達 考慮放空Anthropic",
+"title_en": null,
+"src": "鉅亨",
+"u": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE95SGQwY2o0MEVBZkV2dENja3k4S2NvRWZEdDJ5dzl0U2tiY2t2QTNSek5QSTdNSDF2UEo5ZjVlOS1KNkE0OHczdkMxdXpzQzg?oc=5",
+"score": 26,
+"official": false,
+"n_src": 2,
+"codes": [],
+"latest": "2026-12-22T03:11+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-036",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"外資熱錢回流！新台幣連2紅收33.032元",
+"熱錢回流股匯雙漲新台幣連2升收33.032元"
+],
+"ver": 0,
+"hist": [],
+"title": "熱錢回流股匯雙漲 新台幣連2升收33.032元",
+"title_en": null,
+"src": "聯合新聞網",
+"u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBKNnRZOHZHazRCRmdHaTlLcWZuMXRWdEw5OC1ISDZBZVdDUlJ5LUVqM1c3R0lTZ0U1cHA1dzJCRVd6NXB3dElnTF9JWjBDZ2tF?oc=5",
+"score": 26,
+"official": false,
+"n_src": 2,
+"codes": [],
+"latest": "2026-12-21T10:08+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-037",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"群聯後量子加密晶片量產搶攻SSD、IP授權雙商機",
+"群聯搶攻後量子資安商機多款SSD控制晶片量產、跨足IP授權"
+],
+"ver": 0,
+"hist": [],
+"title": "群聯後量子加密晶片量產 搶攻SSD、IP授權雙商機",
+"title_en": null,
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261221701276-430502",
+"score": 26,
+"official": false,
+"n_src": 2,
+"codes": [],
+"latest": "2026-12-21T08:46+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-038",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"遭指壓低匯率、阻擋主權基金央行駁斥：與事實不符",
+"遭質疑壓抑匯率、不贊同主權基金央行駁：與事實不符"
+],
+"ver": 0,
+"hist": [],
+"title": "遭質疑壓抑匯率、不贊同主權基金 央行駁：與事實不符",
+"title_en": null,
+"src": "中央社",
+"u": "https://www.cna.com.tw/news/afe/202612220276.aspx",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-22T12:48+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-039",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"DroneStrikeinIraqKillsSeveralIranians",
+"DronestrikeinIraqkillsKataebHezbollahcom",
+"IranblamesUSfordronestrikeinIraqthatkill",
+"KataebHezbollahcommander,3Iranianskilled"
+],
+"ver": 0,
+"hist": [],
+"title": "Kataeb Hezbollah commander, 3 Iranians killed in Iraq drone strike",
+"title_en": null,
+"src": "法新社",
+"u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPT2p0cE4xU2pTNkVpTlIxS0RDNEQtS1hPSVhZZDNXLU5iVEk3a3R1N0ZKM18tUGEwVVFtQXhlVzJpVVlvOU9qRk5lYUdfSXhTa041QVFaVFUyMlJIRTNiNU9CaG94S1BhcmdzMUFfSVpGQ2RDaXlZMG96QWxQM1lmMU9KWnQ4WGdVZER2SmQ3dEhEemVfR1BoWkVNbzdzbTFKNU8yNTlxMEtlLVNZWWlMbnByVHlENTZqZk53Vg?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-22T12:47+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-040",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"AsianstocksfallaschipmakersretreatafterU",
+"Chinasummonsitschipmakersoverthreatfromn",
+"CongresspassessweepingAIchipandtoolexpor",
+"FirstFT:USlawmakersbackcurbsonAIchipexpo",
+"FirstFT:USlawmakerspasssweepingcontrolso",
+"USCongresspassessweepingcontrolsonchipex",
+"USlawmakerspassbilltighteningAIchipexpor",
+"USlawmakersvoteforsweepingcontrolsonAIch"
+],
+"ver": 0,
+"hist": [],
+"title": "FirstFT: US lawmakers pass sweeping controls on AI chip exports to China",
+"title_en": null,
+"src": "金融時報",
+"u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNGVUQmQ5bW5CX2l4X19TaU9NallmMk1zRUVnNWNNM3plMDdXQWVLNGh4N2E1bmg4VTFGVmpsQmVLYm5mVk5JRC15aGZsWmY2QW5tekNvNnJ3MW0tY0Fxb3BqVF9Qem50QXRGblM5ekhOYVEwcWxZUkM4OEozZ3hWMV8zOGw?oc=5",
+"score": 20,
+"official": false,
+"n_src": 6,
+"codes": [],
+"latest": "2026-12-22T12:47+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-041",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"2040年全面禁售燃油汽機車？交通部5大澄清|生活",
+"2040禁售燃油汽機車？網傳2030限制審驗…交通部5點澄清：2050非退場期限",
+"交通部澄清無禁售燃油汽機車政策！重申2040電動車市售比100%非禁售時程|交通",
+"禁售燃油汽機車?交通部澄清：不會禁售、將以2040年車輛電動化為目標努力"
+],
+"ver": 0,
+"hist": [],
+"title": "禁售燃油汽機車? 交通部澄清：不會禁售、將以2040年車輛電動化為目標努力",
+"title_en": null,
+"src": "鉅亨",
+"u": "https://news.cnyes.com/news/id/6701784",
+"score": 20,
+"official": false,
+"n_src": 4,
+"codes": [],
+"latest": "2026-12-22T12:34+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-042",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"\"Iletyoudown\":HuangapologizestoNvidiasta",
+"ForbesDaily:JensenHuang’sMessageToNvidia",
+"JensenHuangTellsNvidiaEmployeesHeLetThem",
+"NvidiaCEOJensenHuangAddressesEmployeesIn",
+"NvidiaCEOJensenHuangapologizesagain,says"
+],
+"ver": 0,
+"hist": [],
+"title": "Nvidia CEO Jensen Huang apologizes again, says he's 'all in' with year-end message to employees",
+"title_en": null,
+"src": "Yahoo Finance",
+"u": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPRlA5XzZscDM4eGIxa1lRZXBJbWplcTdLVWh6QTQwS3AtdEJSNV9iZE1CTnpxajM1clNuTGJJRnUxMFJ6NmNrdlBfSTFrRjZlYWJNTzVzVTdtdmxqeEdxWVNPSGd1OWw1QUtYdzNkejJhM2JNX2NmZUVxN2RLeFRIWGhDUFBtZnNtQVJpVTNQVXl5MWhXcVUyYTUtNUNUbUxScFZRcl8zTmtHRV83ZTh0Tm43VndSdXA0bXhTTlZ3LU15Vkg3ZWVneVJMa0lrU2E1NkFNT2o1OFZubXBBQmI2NDloOFlSQQ?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-22T12:30+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-043",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"2SpaceXsharesarriveinmillionsofTrumpAcco",
+"ElonMuskJustGaveAway$1.5BillionofSpaceXS",
+"Musk,SpaceXdonatesharestomorethan9millio",
+"TrumpAccounts:ElonMusk'sSpaceXgivesmilli",
+"TrumpSaysEvenHis‘WorstEnemies’LikeTrumpA"
+],
+"ver": 0,
+"hist": [],
+"title": "Trump Says Even His ‘Worst Enemies’ Like Trump Accounts as Elon Musk, SpaceX Deliver $20 Billion Stock Gift",
+"title_en": null,
+"src": "Yahoo Finance",
+"u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMU1JRU5LM21RTFJDUlB6NEg0Qi1OZC1IYkIxZUdhR3ZIS3BvTmZjY0ltS0s4SHplb043bGQ2b2h2MUxpU2l5WUt1WGJNZTdSZk83ODhnalJHRmlzODZ3UWkwczlYSjZHLWctNFBfU09DU1JRc2pvUGZ0enYzT0lGUmpEQjhkV0xjcXVpd1BYUkNiMVVWcTN2WERR?oc=5",
+"score": 20,
+"official": false,
+"n_src": 4,
+"codes": [],
+"latest": "2026-12-22T12:13+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-044",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"11月失業率3.31%創26年同月最低主計總處估12月續降",
+"11月失業率降至3.31％創26年同月最低",
+"主計總處：11月失業率3.31％近26年同月最低",
+"勞動市場穩健台灣11月失業率3.31%創近26年同期低",
+"連三降11月失業率降至3.31%-頭條新聞-新聞"
+],
+"ver": 0,
+"hist": [],
+"title": "勞動市場穩健 台灣11月失業率3.31% 創近26年同期低",
+"title_en": null,
+"src": "鉅亨",
+"u": "https://news.cnyes.com/news/id/6701762",
+"score": 20,
+"official": false,
+"n_src": 5,
+"codes": [],
+"latest": "2026-12-22T12:06+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-045",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"CongressjustmadeithardertosellNvidiachip",
+"JensenHuangToldCongressThatNvidiaMayRent",
+"Nvidia’sBoardTellsCongressItHadtoBringJe"
+],
+"ver": 0,
+"hist": [],
+"title": "Nvidia’s Board Tells Congress It Had to Bring Jensen Huang Back",
+"title_en": null,
+"src": "紐約時報",
+"u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQV25fVnVib3kwRXpDYmFKSXlsNVJ6UklxdE56aXpWdDFrU1dRWS1PRVZmQmlQaklpaUppWEU3Yk8xMVhQM0R6VGw0dGtXdTVxMjJYdFlxLTNYeWM1X3NCNGxhMUU3QWhkWEludUtjRU05S0FGc0ZJUkI2R3JOMkE1d2V5TlBGTzVPTlV1LTB2VnotX2swVXhj?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-22T11:50+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-046",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"創見連續20年入選台灣25大國際品牌品牌價值成長38%居冠|全球中央",
+"創見連續20年榮獲「台灣25大國際品牌」品牌價值增幅居冠"
+],
+"ver": 0,
+"hist": [],
+"title": "創見連續20年榮獲「台灣25大國際品牌」品牌價值增幅居冠",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5612/9956197",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-22T19:50+08:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-047",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"FormerdiplomatonTrump'smeetingwithIsrael",
+"Israel'snewprimeministerdiscussesGazapea",
+"Israel'snewprimeministertomeetwithTrump",
+"IsraeliprimeministertodiscussIran,securi",
+"Israeliprimeministertodiscusssecurity,re"
+],
+"ver": 0,
+"hist": [],
+"title": "Israel's new prime minister discusses Gaza peace plan before trip to US for a meeting with Trump",
+"title_en": null,
+"src": "華盛頓郵報",
+"u": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQM0pPZURRTzZSWGpuYnRSZ21faDItck1IckRnMnRZZVZGaG1CZWItcmlOcG5NeDJuLUdHZzdpcmxrWlZiemdvN1VNRTNGcWIxa3IwNGNyX0hHVFBNSGctVEtyQmdrMEFoU3hXRGlsWkl0T2JmeHNGWlhtMVpqLVBxT0JxWG0tZGhILWplZEV6OVN3dGxxUjZNdEhZYmVsbGQwSzZlNzRkS3NMd3RpSnpJTXltbEtoZDE1VDVncjNLYUJaVVFkcUpaQUpLMEFSRllCUU83dXNR?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-22T11:47+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-048",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"Dollarfallsasmarketawaitsinflationdata,m",
+"Dollarnudgesdownasmarketawaitsinflationd",
+"GoldFallsAheadofU.S.InflationData",
+"GoldedgeshigherastradersawaitU.S.inflati",
+"Goldholdssteadyasmarketsawaitinflationda",
+"GoldmutedasmarketsawaitinflationdataforF",
+"GoldrisesonsofterdollaraheadofkeyUSinfla",
+"TSXfuturesadvanceamidbasemetalsstrength;"
+],
+"ver": 0,
+"hist": [],
+"title": "Gold edges higher as traders await U.S. inflation data, assess dollar strength",
+"title_en": null,
+"src": "Yahoo Finance",
+"u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUzk3a0htblhPc0pIUTYwVGxVX1ZsNG5Za1JaTDBoQU10TVFWMi13R1hkUU5oV21Nay0yWEdQMlVpTjBmc3Zsa0E3aXBWV3BjOVpuUDdzY2JkdEs1STd0SFJGTlBZeEVuZTI4VnJLZ0xfZVoxcmRCeVJubGtmWlEtc3pMWVBsRGtsSzlIaWxCWExBYl9NZnlRVHFYcjhZRVdxNnBv?oc=5",
+"score": 20,
+"official": false,
+"n_src": 4,
+"codes": [],
+"latest": "2026-12-22T11:29+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+},
+{
+"id": "J12222142-049",
+"first_seen": "2026-12-22T13:42+00:00",
+"boot": true,
+"keys": [
+"Ukraine’sambassadortoUKsubmitsresignatio",
+"ZelenskywarnedofpreparationsfornewRussia",
+"ZelenskyyNamesGavryshasUkraine’sNextAmba",
+"ZelenskyycoordinateswithNATOchief,announ",
+"ZelenskyydismissesUkrainianambassadorsto"
+],
+"ver": 0,
+"hist": [],
+"title": "Ukraine’s ambassador to UK submits resignation amid strained ties with Zelenskyy: Report",
+"title_en": null,
+"src": "安納托利亞通訊社",
+"u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdXY0UkJQcTREVGd4OTQ5ZVo5Sm9mV0xBdEhieXhVckdpcFpCOVNTenQxV3ZiYzR5eGVvUGV4TWNUNFFfLWc3cGVWcmpEeVF2Um9lRUxTSzdORjFHSkRtVldENG5GTERFUnhMb3J6YjVQZ09palVnamVpZDg1RGlUNGRaeDNqN3k3alctTndsMEFQRVpRcjFqX2EtSV9jWlA3VFdqTnRSUDlqTENPY01RUFFCQ1MwZFhDdnNOVl9DVG0zUk9o?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-22T11:28+00:00",
+"last_seen": "2026-12-22T13:42+00:00"
+}
+]
+}
