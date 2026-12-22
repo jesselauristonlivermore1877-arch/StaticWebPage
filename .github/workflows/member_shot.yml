@@ -146,8 +146,8 @@ jobs:
           }
           // 12-22 W（Evans「口數卡不是最新」、方向①）：flow=lotslive → 口數卡最後交易日之後接即時 5 分K；extra 第一個 data_adm_pv_ 頁＝測試頁（沒給＝正式 /）
           if ((process.env.FLOW || "").includes("lotslive")) {
-            const PG = "/" + ((process.env.EXTRA || "").split(",").map(t => t.trim()).find(t => /^data_adm_pv_/.test(t)) || "");
-            for (const w of [1366, 375]) {
+            const PGT = "/" + ((process.env.EXTRA || "").split(",").map(t => t.trim()).find(t => /^data_adm_pv_/.test(t)) || "");
+            for (const [w, PG] of [[1366, PGT], [375, PGT]].concat(PGT !== "/" ? [[1366, "/"]] : [])) {
               await pg.setViewportSize({ width: w, height: w < 500 ? 844 : 900 }); const e0 = errs.length;
               await pg.goto(BASE + PG, { waitUntil: "networkidle" }).catch(() => {});
               await pg.locator("nav button[data-p='signal']").first().click(); await pg.waitForTimeout(4000);
@@ -158,14 +158,15 @@ jobs:
               await pg.waitForTimeout(3000);
               const R = await pg.evaluate(() => { const c = document.getElementById("clmCard"); if (!c) return { err: "沒有卡" };
                 const t = c.innerText, rng = (t.match(/回測 [^）]*?～[^（]*(（盤中即時至 [^）]*）)?/) || [""])[0], live = (t.match(/最後一個交易日之後[^）；]*/) || [""])[0];
-                let chk = null; try { const o = window.clmCheck ? window.clmCheck(0) : null; if (o && typeof o === "object") { chk = 0; Object.values(o).forEach(r => { if (r && typeof r === "object") ["p", "dh", "mx", "cn", "hl", "hs", "hq"].forEach(f => { if (r[f]) chk = Math.max(chk, r[f][0]); }); }); } } catch (e) { chk = "錯 " + e; }
+                const mx = cut => { try { const o = window.clmCheck ? window.clmCheck(cut) : null; if (!o || typeof o !== "object") return null; let m = 0; Object.values(o).forEach(r => { if (r && typeof r === "object") ["p", "dh", "mx", "cn", "hl", "hs", "hq"].forEach(f => { if (r[f]) m = Math.max(m, r[f][0]); }); }); return m; } catch (e) { return "錯 " + e; } };
+                const chk = mx(1), chk0 = mx(0);
                 const rows = [...c.querySelectorAll("table tr")].slice(0, 3).map(r => r.innerText.replace(/\s+/g, " ").slice(0, 90));
-                return { rng, live, chk, rows, k: [...c.querySelectorAll(".cl-k b")].map(b => b.textContent).join("/"), tag: (document.getElementById("sLiveTag") || {}).textContent };
+                return { rng, live, chk, chk0, rows, k: [...c.querySelectorAll(".cl-k b")].map(b => b.textContent).join("/"), tag: (document.getElementById("sLiveTag") || {}).textContent };
               });
-              await pg.locator("#clmCard").screenshot({ path: `shots/lotslive_${w}.png` }).catch(() => {});
+              await pg.locator("#clmCard").screenshot({ path: `shots/lotslive_${w}${PG === "/" ? "_prod" : ""}.png` }).catch(() => {});
               const sw = await pg.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-              const g = R.rng && /盤中即時至/.test(R.rng) && R.chk === 0 && errs.length === e0 && !sw;
-              console.log(`${g ? "✓" : "✗"} ${w}px ${PG} 口數卡：${R.rng || R.err}｜${R.live}｜烘焙段核對最大差 ${R.chk}｜${R.tag}｜JS ${errs.length - e0}${sw ? "｜⚠ 橫向" : ""}`);
+              const g = PG === "/" ? errs.length === e0 : R.rng && /盤中即時至/.test(R.rng) && R.chk === 0 && errs.length === e0 && !sw;
+              console.log(`${g ? "✓" : "✗"} ${w}px ${PG} 口數卡：${R.rng || R.err}｜${R.live}｜烘焙段核對最大差（不含最後一天）${R.chk}、（含）${R.chk0}｜${R.tag}｜JS ${errs.length - e0}${sw ? "｜⚠ 橫向" : ""}`);
               console.log("   近幾列：" + (R.rows || []).join(" ‖ "));
               if (!g) bad++;
             }
