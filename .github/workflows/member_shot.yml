@@ -34,7 +34,7 @@ on:
         required: false
         default: ""
       flow:
-        description: "fresh＝資料新鮮度（口數卡區間、訊號區最後一根、資料截至；E183）；bugscan＝逐頁掃 bug、bugdiag＝查 bugscan 抓到的部位／訊號紀錄（都只讀；寫入請求一律攔下）；clab＝原型研究組合清單面板（E176h 測試頁）點列換組、clabprod＝同一流程跑正式頁；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
+        description: "labpos＝原型研究現用 26 支部位 vs 即時層（E184）；fresh＝資料新鮮度（口數卡區間、訊號區最後一根、資料截至；E183）；bugscan＝逐頁掃 bug、bugdiag＝查 bugscan 抓到的部位／訊號紀錄（都只讀；寫入請求一律攔下）；clab＝原型研究組合清單面板（E176h 測試頁）點列換組、clabprod＝同一流程跑正式頁；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
         required: false
         default: ""
 
@@ -210,6 +210,38 @@ jobs:
               console.log(`資料新鮮度 ${w}px：頁首「資料截至 ${r.dataEnd}」｜口數卡（${r.combo}）${r.rng || "沒有卡"}｜訊號區 ${r.liveTag || "（沒有即時標籤）"}｜JS ${errs.length - e0}`);
             }
             fs.writeFileSync("shots/fresh.json", JSON.stringify(F));
+          }
+          // 12-22 W E184／E183：flow=labpos → 原型研究逐支載入現用 26 支（advisor_pack/names.json；頁面有 LIVE_OF 就用頁面的），
+          //   比「原型研究算出的目前部位」vs「即時層（LIVE_S，中繼的正式訊號）目前部位」，不一致＝原型研究數字算錯（E184：HYB_S3 沒接 12-22 的 5 筆）。只讀，寫 shots/labpos.json。
+          if ((process.env.FLOW || "").includes("labpos")) {
+            const NM = {"c:12_7": "GEA5", "c:5_5": "GEA6", "c:3_12": "GEA_PROTO_L1", "f:SW1:5_9": "GEA_SWING_L1", "f:SF1S:15_8": "GEA_FLASH_L1", "f:SF1S:11_8": "GEA_FLASH_L2", "f:SF1S:11_6": "GEA_FLASH_L3", "f:SF5S:15_8": "GEA_FLASH5_L1", "f:SF1M:13_8": "GEA_FLASHX_L1", "f:SF1M:9_6": "GEA_FLASHX_L2", "f:SF5M:13_8": "GEA_FLASHX5_L1", "f:SFKS:3_7": "GEA_NUKE_L1", "f:SFKS:2_15": "GEA_NUKE_L2", "f:SFKS:7_42": "GEA_NUKE_L3", "f:SFKS:3_15": "GEA_NUKE_L4", "f:SFKM:3_15": "GEA_NUKEX_L1", "f:SQL:13_26": "GEA_SQZ_L1", "f:SQS:16_5": "GEA_SQZ_S1", "f:SH:9_9": "GEA_HYB_S1", "f:SH:12_10": "GEA_HYB_S2", "f:SH:13_10": "GEA_HYB_S3", "f:SH:16_11": "GEA_HYB_S4", "f:SC3:12_9": "GEA_HYBC_S1", "f:SC3:9_12": "GEA_HYBC_S2", "f:SHD:12_10": "GEA_HEAD_S1", "f:SWS:12_9": "GEA_SWING_S1"};
+            await pg.setViewportSize({ width: 1366, height: 900 }); const e0 = errs.length;
+            await pg.goto(BASE + "/", { waitUntil: "networkidle" }).catch(() => {}); await pg.waitForTimeout(2500);
+            await pg.locator("nav button[data-p='lab']").first().click().catch(() => {});
+            const L = await pg.evaluate(async NM0 => {
+              const sl = ms => new Promise(r => setTimeout(r, ms));
+              for (let k = 0; k < 90; k++) { try { if (B0 && LIVE_S && DAYX && FAMS) break; } catch (e) {} await sl(1000); }
+              const ok = (() => { try { return { B0: !!B0, LIVE: !!LIVE_S, DAYX: !!DAYX, FAMS: !!FAMS }; } catch (e) { return { err: String(e) }; } })();
+              const NMP = (typeof LIVE_OF !== "undefined" && LIVE_OF) || NM0, T = x => x == null ? null : new Date(x * 1000).toISOString().slice(0, 16).replace("T", " ");
+              const pos = L => { const t = L && L.length ? L[L.length - 1] : null; return t && t[2] == null ? Math.sign(t[4]) : 0; };
+              const last = L => { const t = L && L.length ? L[L.length - 1] : null; return t ? [T(t[0]), t[1], T(t[2]), t[4]] : null; };
+              const day = (() => { try { return T(LIVE_S.end).slice(0, 10); } catch (e) { return ""; } })(), rows = [];
+              for (const [id, code] of Object.entries(NMP)) {
+                let lab = null, err = "";
+                try { if (await labLoad(id)) lab = S.strats[id] && S.strats[id].trades; else err = "載不到"; } catch (e) { err = String(e).slice(0, 120); }
+                const lv = LIVE_S && LIVE_S.s ? LIVE_S.s[code] : null;
+                rows.push({ id, code, err, lc: (() => { try { return liveCode(id); } catch (e) { return "錯"; } })(), lab_pos: lab ? pos(lab) : null, lab_last: last(lab),
+                            lab_today: lab ? lab.filter(t => T(t[0]).slice(0, 10) === day || (t[2] != null && T(t[2]).slice(0, 10) === day)).length : null,
+                            live_pos: lv ? pos(lv) : null, live_last: last(lv), live_today: lv ? lv.filter(t => T(t[0]).slice(0, 10) === day || (t[2] != null && T(t[2]).slice(0, 10) === day)).length : null });
+              }
+              return { ok, day, live_end: (() => { try { return T(LIVE_S.end); } catch (e) { return null; } })(), b0: (() => { try { return T(B0.t); } catch (e) { return null; } })(), page_map: typeof LIVE_OF !== "undefined", rows };
+            }, NM).catch(e => ({ err: String(e).slice(0, 300), rows: [] }));
+            L.when = new Date().toISOString(); L.js = errs.length - e0;
+            fs.writeFileSync("shots/labpos.json", JSON.stringify(L));
+            const bad = (L.rows || []).filter(r => r.err || r.live_pos == null ? !!r.err : r.lab_pos !== r.live_pos);
+            console.log(`原型研究部位核對：${(L.rows || []).length} 支，即時層至 ${L.live_end}，烘焙 B0 ${L.b0}，頁面對照表 ${L.page_map ? "有" : "沒有（用 workflow 內建）"}，對不上 ${bad.length} 支 ${JSON.stringify(L.ok || L.err)}`);
+            for (const r of L.rows || []) console.log(`   ${r.lab_pos === r.live_pos || r.live_pos == null ? "✓" : "✗"} ${r.code} ${r.id}（liveCode=${r.lc}）原型研究 ${r.lab_pos}｜最後 ${JSON.stringify(r.lab_last)}｜今天 ${r.lab_today} 筆 ‖ 即時層 ${r.live_pos}｜最後 ${JSON.stringify(r.live_last)}｜今天 ${r.live_today} 筆 ${r.err}`);
+            await pg.screenshot({ path: "shots/labpos.png" }).catch(() => {});
           }
           // 12-21 W E176e：組合掃描頁「單支掃描（各族前 10）」：SW1 分頁有前 10＋現用列、↗ 可開原型研究（有口數卡）、JS 0
           if ((process.env.FLOW || "").includes("single")) {
