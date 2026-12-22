@@ -232,17 +232,18 @@ jobs:
               R.ui = await pg.evaluate(() => {                                      // 12-22 Evans 改兩點：單支／組合頂部切換、欄名排序（數字照數值）
                 const col = (sel, k) => [...document.querySelector(sel).rows].slice(1).filter(r => !r.classList.contains("tot")).map(r => parseFloat(r.cells[k].textContent.replace(/,/g, "")));
                 const mono = (a, d) => a.every((x, i) => !i || (d < 0 ? a[i - 1] >= x : a[i - 1] <= x));
-                const o = { tab0: !document.querySelector("#pane_sg").hidden && document.querySelector("#pane_cb").hidden };
+                const vis = t => ["fun", "sg", "cb"].map(x => !document.querySelector("#pane_" + x).hidden === (x === t)).every(Boolean);   // 12-23 Evans：三顆切換鈕
+                const o = { tab0: vis("fun") }; document.querySelector("#tabs [data-t='sg']").click(); o.tabS = vis("sg");
                 const th = document.querySelector("#sg table").rows[0].cells[6]; th.click(); o.desc = mono(col("#sg table", 6), -1); th.click(); o.asc = mono(col("#sg table", 6), 1);
                 const ft = document.querySelector("#fun table"); ft.rows[0].cells[1].click(); o.fun = ft.rows[1].classList.contains("tot") && mono(col("#fun table", 1), -1);
-                document.querySelector("#tabs [data-t='cb']").click(); o.tab1 = document.querySelector("#pane_sg").hidden && !document.querySelector("#pane_cb").hidden;
+                document.querySelector("#tabs [data-t='cb']").click(); o.tab1 = vis("cb");
                 const ct = document.querySelector("#cb table"); ct.rows[0].cells[4].click(); o.cb = mono(col("#cb table", 4), -1);
                 o.tabs = [...document.querySelectorAll("#tabs button")].map(x => x.textContent).join("／");
-                document.querySelector("#tabs [data-t='sg']").click(); return o; });
+                document.querySelector("#tabs [data-t='fun']").click(); o.tab2 = vis("fun"); return o; });
               await pg.screenshot({ path: `shots/panel_${w}_tabs.png` }).catch(() => {});
               R.js = errs.length - e0; R.kpi = await K();
-              const u = R.ui || {}, gu = u.tab0 && u.tab1 && u.desc && u.asc && u.fun && u.cb;
-              console.log(`${gu ? "✓" : "✗"} ${w}px 切換與排序：${u.tabs}｜切換 ${u.tab0}/${u.tab1}｜全期淨利 降冪 ${u.desc}、升冪 ${u.asc}｜漏斗格數降冪（合計固定在上）${u.fun}｜組合風報比降冪 ${u.cb}`);
+              const u = R.ui || {}, gu = u.tab0 && u.tabS && u.tab1 && u.tab2 && u.desc && u.asc && u.fun && u.cb;
+              console.log(`${gu ? "✓" : "✗"} ${w}px 切換與排序：${u.tabs}｜三鈕切換（預設剩幾格／單支／組合／回剩幾格）${u.tab0}/${u.tabS}/${u.tab1}/${u.tab2}｜全期淨利 降冪 ${u.desc}、升冪 ${u.asc}｜漏斗格數降冪（合計固定在上）${u.fun}｜組合風報比降冪 ${u.cb}`);
               const g = gu && R.http === 200 && /700 過單支條件/.test(R.kpi) && R.fam_rows === 18 && R.singles > 0 && !R.sw && R.js === 0 && R.edit.before !== R.edit.after && R.edit.custom && /^index\.html#lab=/.test(R.lab || "");
               console.log(`${g ? "✓" : "✗"} ${w}px 條件面板：HTTP ${R.http}｜${R.kpi}｜條件 ${R.rules} 列、族 ${R.fam_rows} 列、單支 ${R.singles} 列｜改「年份 4→6」${R.edit.before} → ${R.edit.after}（變自訂 ${R.edit.custom}）｜${R.sw ? "⚠ 橫向捲動" : "無橫向捲動"}｜JS ${R.js}｜↗ ${R.lab}`);
               for (const p in R.pre) console.log(`     預設 ${p}：${R.pre[p]}`);
