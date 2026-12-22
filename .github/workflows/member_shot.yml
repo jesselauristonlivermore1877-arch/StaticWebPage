@@ -278,6 +278,32 @@ jobs:
             const g = X.http === 200 && X.optSWS && X.optSFS && !X.optSH && X.noteSWS && !X.noteSH && X.nameSWS && !X.nameSH && X.sigS1 && !X.sigHYB && X.panel && X.panel.SWS && !X.panel.SH && X.js === 0;
             console.log(`${g ? "✓" : "✗"} 停損口徑標示預覽：${JSON.stringify(X)}`); if (!g) bad++;
           }
+          // 12-23 W（Evans 定）：flow=price3 → 預覽頁 data_adm_pv_price3.html：交易明細分「訊號價／實際成交價／回測價」三欄、權益曲線加「已平倉」同色虛線＋圖例。只讀。
+          if ((process.env.FLOW || "").includes("price3")) {
+            for (const w of [1366, 375]) {
+              await pg.setViewportSize({ width: w, height: w > 900 ? 900 : 812 }); const e0 = errs.length;
+              const r = await pg.goto(BASE + "/data_adm_pv_price3.html", { waitUntil: "networkidle" }).catch(() => null); await pg.waitForTimeout(2500);
+              await pg.locator("nav button[data-p='signal']").first().click().catch(() => {});
+              await pg.waitForFunction(() => document.querySelectorAll("#sTr tr").length > 2 && typeof SIGPX !== "undefined" && SIGPX, null, { timeout: 45000 }).catch(() => {});
+              await pg.evaluate(() => { try { sFrom = Date.parse("2026-12-01T00:00:00Z") / 1000; sStats(); sEq(); } catch (e) {} }); await pg.waitForTimeout(800);
+              const one = async () => pg.evaluate(() => {
+                const H = [...document.querySelectorAll("#sTr tr:first-child th")].map(x => x.textContent), rows = [...document.querySelectorAll("#sTr tr")].slice(1);
+                const col = n => H.indexOf(n), cnt = n => rows.filter(x => (x.cells[col(n)] || {}).textContent.trim()).length;
+                const leg = (document.querySelector("#sEqLeg") || {}).textContent || "", cl = eqCl ? eqCl.data() : [], a = eqS ? eqS.data() : [];
+                return { which: sWhich, n: (STRATS[sWhich] || []).length, H: H.join("／"), rows: rows.length, sig_in: cnt("進場訊號價"), fill_in: cnt("進場實際成交價"), bt_in: cnt("進場回測價"),
+                         sample: rows.slice(0, 3).map(x => [...x.cells].map(c => c.textContent).join("|")), leg, cl_n: cl.length, eq_n: a.length,
+                         cl_last: cl.length ? cl[cl.length - 1].value : null, eq_last: a.length ? a[a.length - 1].value : null, sw: document.documentElement.scrollWidth > innerWidth + 1 }; });
+              const A = await one();
+              const combo = await pg.evaluate(() => { const e = Object.entries(STRATS).find(([k, v]) => v.length > 1); if (!e) return null; sWhich = e[0]; try { sFrom = Date.parse("2026-12-01T00:00:00Z") / 1000; sStats(); sEq(); } catch (x) {} return e[0]; });
+              await pg.waitForTimeout(800); const C = combo ? await one() : null;
+              await pg.evaluate(() => { const c = document.querySelector("#sEqCard"); if (c) c.scrollIntoView(); });
+              await pg.screenshot({ path: `shots/price3_${w}.png` }).catch(() => {});
+              await pg.evaluate(() => { const c = document.querySelector("#sTr"); if (c) c.scrollIntoView(); }); await pg.screenshot({ path: `shots/price3_${w}_tr.png` }).catch(() => {});
+              const js = errs.length - e0, ok = x => x && /進場訊號價.*進場實際成交價.*進場回測價.*出場訊號價.*出場實際成交價.*出場回測價/.test(x.H) && x.sig_in > 0 && x.fill_in === 0 && x.bt_in === x.rows && /實線＝含未平倉/.test(x.leg) && /虛線＝已平倉/.test(x.leg) && x.cl_n === x.eq_n && x.cl_n > 0;
+              const g = (r ? r.status() : 0) === 200 && ok(A) && (!C || ok(C)) && js === 0;
+              console.log(`${g ? "✓" : "✗"} ${w}px 三種價格＋已平倉虛線：單支 ${JSON.stringify(A)}｜組合 ${JSON.stringify(C)}｜JS ${js}`); if (!g) bad++;
+            }
+          }
           // 12-22 W E184／E183：flow=labpos → 原型研究逐支載入現用 26 支（advisor_pack/names.json；頁面有 LIVE_OF 就用頁面的），
           //   比「原型研究算出的目前部位」vs「即時層（LIVE_S，中繼的正式訊號）目前部位」，不一致＝原型研究數字算錯（E184：HYB_S3 沒接 12-22 的 5 筆）。只讀，寫 shots/labpos.json。
           if ((process.env.FLOW || "").includes("labpos")) {
