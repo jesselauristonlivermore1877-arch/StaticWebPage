@@ -263,7 +263,7 @@ jobs:
               for (let k = 0; k < 60; k++) { try { if (FAMS && document.querySelector("#hFam option")) break; } catch (e) {} await sl(1000); }
               try { famPick("SWS"); await sl(1500); if (!document.querySelector("#hFam option[value='SWS']") && typeof famUI === "function") famUI(); } catch (e) {}   // 族選單在 FAMS 載入後才建（famPick 會載）
               const opt = v => ((document.querySelector(`#hFam option[value='${v}']`) || {}).textContent || "");
-              const o = { optSWS: opt("SWS").includes(T), optSFS: opt("SFS").includes(T), optSH: opt("SH").includes(T), nopt: document.querySelectorAll("#hFam option").length, optTxt: opt("SWS").slice(0, 60),
+              const o = { optSWS: opt("SWS").includes(T), optSFS: !document.querySelector("#hFam option[value='SFS']") || opt("SFS").includes(T),   /* 原型研究沒有 SFS 族（只在組合掃描面板）→ 沒有就不算 */ optSH: opt("SH").includes(T), nopt: document.querySelectorAll("#hFam option").length, optTxt: opt("SWS").slice(0, 60),
                           dbg: { fams: typeof FAMS === "undefined" ? "undef" : FAMS ? (FAMS.fams || []).length : null, lab: document.querySelector("#p-signal") && document.querySelector("#p-signal").classList.contains("lab"), hFam: (document.querySelector("#hFam") || {}).outerHTML ? document.querySelector("#hFam").outerHTML.slice(0, 120) : "無" } };
               try { famPick("SWS"); await sl(800); o.noteSWS = $("#hNote").textContent.includes(T); o.noteTxt = $("#hNote").textContent.slice(0, 90);
                     famPick("SH"); await sl(800); o.noteSH = $("#hNote").textContent.includes(T); } catch (e) { o.err = String(e).slice(0, 150); }
