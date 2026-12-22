@@ -8,7 +8,7 @@
 name: 會員站驗收截圖
 
 on:
-  # 12-22 W E182：bugscan.yml（全站掃描，每天排程）用 workflow_call 叫這支跑 who=admin flow=fresh,bugscan，輸入與手動相同
+  # 12-22 W E183：bugscan.yml（全站掃描，每天排程）用 workflow_call 叫這支跑 who=admin flow=fresh,bugscan，輸入與手動相同
   workflow_call:
     inputs:
       who:
@@ -34,7 +34,7 @@ on:
         required: false
         default: ""
       flow:
-        description: "fresh＝資料新鮮度（口數卡區間、訊號區最後一根、資料截至；E182）；bugscan＝逐頁掃 bug、bugdiag＝查 bugscan 抓到的部位／訊號紀錄（都只讀；寫入請求一律攔下）；clab＝原型研究組合清單面板（E176h 測試頁）點列換組、clabprod＝同一流程跑正式頁；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
+        description: "fresh＝資料新鮮度（口數卡區間、訊號區最後一根、資料截至；E183）；bugscan＝逐頁掃 bug、bugdiag＝查 bugscan 抓到的部位／訊號紀錄（都只讀；寫入請求一律攔下）；clab＝原型研究組合清單面板（E176h 測試頁）點列換組、clabprod＝同一流程跑正式頁；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
         required: false
         default: ""
 
@@ -188,7 +188,7 @@ jobs:
               if (!g) bad++;
             }
           }
-          // 12-22 W E182（總指揮加項：資料新鮮度）：flow=fresh → 記頁首「資料截至」、訊號區選第一個 ◆ 組合後的口數卡區間（含盤中即時至）、#sLiveTag「最後一根」。
+          // 12-22 W E183（總指揮加項：資料新鮮度）：flow=fresh → 記頁首「資料截至」、訊號區選第一個 ◆ 組合後的口數卡區間（含盤中即時至）、#sLiveTag「最後一根」。
           //   只讀，寫 shots/fresh.json；判斷落後幾個交易日由 CustomerServiceANDSales tools/bugscan_merge.py 做（今天口數卡停在 12-21 那種）。
           if ((process.env.FLOW || "").includes("fresh")) {
             const F = { when: new Date().toISOString(), items: [] };
