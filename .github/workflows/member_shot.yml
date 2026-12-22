@@ -144,6 +144,32 @@ jobs:
             } else { console.log("✗ 找不到單支 ↗"); bad++; }
             console.log(`${errs.length === e0 ? "✓" : "✗"} 口數流程 JS 錯誤 ${errs.length - e0}`); if (errs.length !== e0) bad++;
           }
+          // 12-22 W（Evans「口數卡不是最新」、方向①）：flow=lotslive → 口數卡最後交易日之後接即時 5 分K；extra 第一個 data_adm_pv_ 頁＝測試頁（沒給＝正式 /）
+          if ((process.env.FLOW || "").includes("lotslive")) {
+            const PG = "/" + ((process.env.EXTRA || "").split(",").map(t => t.trim()).find(t => /^data_adm_pv_/.test(t)) || "");
+            for (const w of [1366, 375]) {
+              await pg.setViewportSize({ width: w, height: w < 500 ? 844 : 900 }); const e0 = errs.length;
+              await pg.goto(BASE + PG, { waitUntil: "networkidle" }).catch(() => {});
+              await pg.locator("nav button[data-p='signal']").first().click(); await pg.waitForTimeout(4000);
+              await pg.waitForSelector("#spCb option:nth-child(3)", { state: "attached", timeout: 60000 }).catch(() => {});
+              const opt = await pg.evaluate(() => [...document.querySelectorAll("#spCb option")].map(o => o.value).filter(v => v.startsWith("◆")));
+              if (opt[0]) await pg.selectOption("#spCb", opt[0]);
+              await pg.waitForFunction(() => { const c = document.getElementById("clmCard"); return c && c.style.display !== "none" && c.querySelector(".cl-k b"); }, null, { timeout: 45000 }).catch(() => {});
+              await pg.waitForTimeout(3000);
+              const R = await pg.evaluate(() => { const c = document.getElementById("clmCard"); if (!c) return { err: "沒有卡" };
+                const t = c.innerText, rng = (t.match(/回測 [^）]*?～[^（]*(（盤中即時至 [^）]*）)?/) || [""])[0], live = (t.match(/最後一個交易日之後[^）；]*/) || [""])[0];
+                let chk = null; try { const o = window.clmCheck ? window.clmCheck(0) : null; if (o && typeof o === "object") { chk = 0; Object.values(o).forEach(r => { if (r && typeof r === "object") ["p", "dh", "mx", "cn", "hl", "hs", "hq"].forEach(f => { if (r[f]) chk = Math.max(chk, r[f][0]); }); }); } } catch (e) { chk = "錯 " + e; }
+                const rows = [...c.querySelectorAll("table tr")].slice(0, 3).map(r => r.innerText.replace(/\s+/g, " ").slice(0, 90));
+                return { rng, live, chk, rows, k: [...c.querySelectorAll(".cl-k b")].map(b => b.textContent).join("/"), tag: (document.getElementById("sLiveTag") || {}).textContent };
+              });
+              await pg.locator("#clmCard").screenshot({ path: `shots/lotslive_${w}.png` }).catch(() => {});
+              const sw = await pg.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+              const g = R.rng && /盤中即時至/.test(R.rng) && R.chk === 0 && errs.length === e0 && !sw;
+              console.log(`${g ? "✓" : "✗"} ${w}px ${PG} 口數卡：${R.rng || R.err}｜${R.live}｜烘焙段核對最大差 ${R.chk}｜${R.tag}｜JS ${errs.length - e0}${sw ? "｜⚠ 橫向" : ""}`);
+              console.log("   近幾列：" + (R.rows || []).join(" ‖ "));
+              if (!g) bad++;
+            }
+          }
           // 12-21 W E176e：組合掃描頁「單支掃描（各族前 10）」：SW1 分頁有前 10＋現用列、↗ 可開原型研究（有口數卡）、JS 0
           if ((process.env.FLOW || "").includes("single")) {
             await pg.setViewportSize({ width: 1366, height: 900 });
