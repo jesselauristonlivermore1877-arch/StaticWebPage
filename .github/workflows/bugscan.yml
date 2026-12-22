@@ -4,6 +4,7 @@
 #   做什麼（全部只讀）：
 #     戰情站：CustomerServiceANDSales research/bugscan/scan_public.js（1366、375，每個頁籤／子列，按鈕都點一次）＋scan_shell.js（直達連結、搜尋、個股框、頁首按鈕）
 #     會員站：叫 member_shot.yml who=admin flow=fresh,labpos,bugscan（實登；寫入請求一律攔下）；fresh＝口數卡區間、訊號區最後一根、資料截至；
+#       chain（E189）＝程式 repo data/live_log/chain.json（W 14:05 後實盤訊號 vs 回測近 3 交易日；待查、結算日前後 MC 歷史沒還原、價格基準差 > 50 點亮紅）
 #       labpos（E184）＝原型研究現用 26 支部位 vs 即時層，對不上亮紅（數字算錯讓程式抓、不靠 Evans）
 #     合併：tools/bugscan_merge.py → docs/data/bugscan.json（紅／黃／灰、比昨天多的、資料落後）；維運牆後台「全站掃描」格由 ops_wall.yml 下一班讀它亮燈。
 name: 全站掃描
@@ -121,6 +122,7 @@ jobs:
           sparse-checkout: |
             tools/bugscan_merge.py
             tools/ops_wall.py
+            data/live_log/chain.json
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
@@ -133,6 +135,7 @@ jobs:
             --pub art/bugscan_pub_1366/pub_1366.json --pub art/bugscan_pub_375/pub_375.json \
             --shell art/bugscan_shell_1366/shell_1366.json --shell art/bugscan_shell_375/shell_375.json \
             --member "$M/bugscan.json" --fresh "$M/fresh.json" --labpos "$M/labpos.json" \
+            --chain code/data/live_log/chain.json \
             --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --write | tee summary.txt
           head -n 1 summary.txt >> "$GITHUB_STEP_SUMMARY"
       - name: commit＋push
