@@ -124,6 +124,7 @@ jobs:
             tools/bugscan_merge.py
             tools/ops_wall.py
             data/live_log/chain.json
+            data/flash_miss.json
             tools/el_set_scan.py
             advisor_pack/**/*.el
             strategies/mc_src/**/*.el
@@ -140,7 +141,7 @@ jobs:
             --pub art/bugscan_pub_1366/pub_1366.json --pub art/bugscan_pub_375/pub_375.json \
             --shell art/bugscan_shell_1366/shell_1366.json --shell art/bugscan_shell_375/shell_375.json \
             --member "$M/bugscan.json" --fresh "$M/fresh.json" --labpos "$M/labpos.json" \
-            --chain code/data/live_log/chain.json --elset elset.json \
+            --chain code/data/live_log/chain.json --elset elset.json --flashmiss code/data/flash_miss.json \
             --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --write | tee summary.txt
           head -n 1 summary.txt >> "$GITHUB_STEP_SUMMARY"
       - name: commit＋push
