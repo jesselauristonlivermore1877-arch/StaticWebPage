@@ -8,6 +8,26 @@
    "gemini-omni-1.1-flash": {
     "at": "12-22 08:26",
     "why": "{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: "
+   },
+   "gemini-3.7-flash": {
+    "at": "12-22 08:57",
+    "why": "{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: "
+   },
+   "gemini-flash-latest": {
+    "at": "12-22 08:58",
+    "why": "{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: "
+   },
+   "gemini-3.8-flash": {
+    "at": "12-22 08:58",
+    "why": "{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: "
+   },
+   "gemini-3-flash-preview": {
+    "at": "12-22 09:01",
+    "why": "{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: "
+   },
+   "gemini-omni-flash-preview": {
+    "at": "12-22 09:01",
+    "why": "{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: "
    }
   }
  },
@@ -259,19 +279,21 @@
   },
   "2026-12-22": {
    "gemini-3.8-flash": {
-    "req": 7,
-    "tok": 30872
+    "req": 10,
+    "tok": 30872,
+    "e429": 1
    },
    "gemini-3.7-flash": {
-    "req": 6,
-    "tok": 26238
+    "req": 8,
+    "tok": 26238,
+    "e429": 1
    },
    "gemini-3.6-flash": {
-    "req": 4,
+    "req": 11,
     "tok": 0
    },
    "gemini-3.5-flash": {
-    "req": 4,
+    "req": 8,
     "tok": 0
    },
    "gemini-omni-1.2-flash": {
@@ -285,23 +307,38 @@
     "e429": 1
    },
    "gemini-flash-latest": {
-    "req": 4,
-    "tok": 0
+    "req": 6,
+    "tok": 0,
+    "e429": 1
    },
    "gemini-3-flash-preview": {
-    "req": 18,
-    "tok": 414357
+    "req": 22,
+    "tok": 456112,
+    "e429": 1
+   },
+   "gemini-omni-flash-preview": {
+    "req": 1,
+    "tok": 0,
+    "e429": 1
+   },
+   "gemini-3.5-flash-lite": {
+    "req": 2,
+    "tok": 26227
    }
   }
  },
  "tpm": [
   [
-   1797929346.3153784,
-   19846
+   1797930093.736136,
+   6913
   ],
   [
-   1797929399.8849306,
-   16668
+   1797930112.1163254,
+   9625
+  ],
+  [
+   1797930135.7929723,
+   16602
   ]
  ]
 }
