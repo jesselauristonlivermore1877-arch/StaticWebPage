@@ -19,7 +19,7 @@ on:
         required: false
         default: ""
       flow:
-        description: "bugscan＝逐頁掃 bug（只讀；寫入請求一律攔下）；clab＝原型研究組合清單面板（E176h 測試頁）點列換組、clabprod＝同一流程跑正式頁；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
+        description: "bugscan＝逐頁掃 bug、bugdiag＝查 bugscan 抓到的部位／訊號紀錄（都只讀；寫入請求一律攔下）；clab＝原型研究組合清單面板（E176h 測試頁）點列換組、clabprod＝同一流程跑正式頁；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
         required: false
         default: ""
 
@@ -70,7 +70,7 @@ jobs:
           if (!ok) { await pg.screenshot({ path: "shots/login_fail.png" }); await b.close(); process.exit(1); }
           const tabs = [["watch", "看盤區"], ["signal", "訊號區"], ["flow", "盤中資金"]];
           let bad = 0;
-          for (const w of [390, 768, 1366]) {
+          for (const w of (process.env.FLOW || "").includes("bugdiag") ? [] : [390, 768, 1366]) {
             await pg.setViewportSize({ width: w, height: w < 500 ? 844 : w < 1000 ? 1024 : 900 });
             await pg.goto(BASE + "/", { waitUntil: "networkidle" }).catch(() => {});
             await pg.waitForTimeout(2500);
@@ -336,6 +336,27 @@ jobs:
             };
             await run(1366, "", PAGES); await run(375, "", PAGES); await run(375, "?as=GEA5,GEA6", [["watch"], ["flow"], ["replay", "live"], ["signal"]]);
             R.blocked = [...new Set(S.blocked.map(x => x[1]))]; fs.writeFileSync("shots/bugscan.json", JSON.stringify(R)); console.log("攔下的寫入請求：", R.blocked.join("、") || "無");
+          }
+          // 12-22 JESSE：flow=bugdiag 查 bugscan 抓到的四件（只讀，寫入請求一樣攔下）：部位少一筆（即時層↔烘焙↔畫面）、訊號紀錄整頁空、復盤 NaN、訊號區 ＋／－
+          if ((process.env.FLOW || "").includes("bugdiag")) {
+            const X = { when: new Date().toISOString() }, E = [];
+            await ctx.route("**/*", r => { const q = r.request(); return q.method() === "GET" || q.method() === "HEAD" ? r.continue() : r.fulfill({ status: 200, contentType: "application/json", body: "{}" }); });
+            pg.on("pageerror", e => E.push(String(e.stack || e).slice(0, 600)));
+            await pg.setViewportSize({ width: 1366, height: 900 });
+            const SIG = () => pg.evaluate(() => { const T = x => x == null ? null : new Date(x * 1000).toISOString().slice(5, 16), last = L => L && L.length ? L.slice(-2).map(t => [T(t[0]), t[1], T(t[2]), t[3], t[4]]) : null;
+              const o = { now: new Date().toLocaleString("sv"), B0: B0 && T(B0.t), live: LIVE_S ? { cut: T(LIVE_S.cut), end: T(LIVE_S.end), keys: Object.keys(LIVE_S.s).length } : null, dayx: DAYX ? { base: DAYX.base.length, baseLast: DAYX.base[DAYX.base.length - 1], ext: DAYX.ext } : null, st: {}, which: sWhich, strats: STRATS[sWhich], ui: ["sPos", "sPosNote", "sLiveTag", "sOpen"].map(i => document.getElementById(i).textContent) };
+              const ids = new Set([...Object.keys(S.strats), ...(LIVE_S ? Object.keys(LIVE_S.s) : [])]);
+              ids.forEach(k => { const st = S.strats[k], lv = LIVE_S && LIVE_S.s[liveCode(k)]; o.st[k] = { live: last(lv), base: st && last(st.base || st.trades), page: st && last(st.trades), d0: st && st.d0 && st.d0.length, d0Last: st && st.d0 && st.d0[st.d0.length - 1] }; }); return o; }).catch(e => ({ err: String(e).slice(0, 300) }));
+            for (const q of ["", "?as=GEA5,GEA6"]) {
+              await pg.goto(BASE + "/" + q, { waitUntil: "domcontentloaded" }); await pg.waitForTimeout(4000);
+              await pg.locator("#nav button[data-p='signal']").first().click(); await pg.waitForTimeout(9000); const a = await SIG(); await pg.waitForTimeout(16000); const b = await SIG();
+              X["signal" + q] = [a, b]; await pg.screenshot({ path: `shots/diag_signal${q ? "_as" : ""}.png` });
+              for (const id of ["GEA5", "GEA6"]) if (!q) { X["pick_" + id] = await pg.evaluate(id => { const s = [...document.querySelectorAll("#p-signal select")].find(x => [...x.options].some(o => o.value === id)); if (!s) return "沒有下拉"; s.value = id; s.dispatchEvent(new Event("change", { bubbles: true })); return s.id; }, id); await pg.waitForTimeout(2500); X["ui_" + id] = (await SIG()).ui; }
+              if (!q) X.zoom = await pg.evaluate(async () => { const R = () => { try { return [sc.timeScale().getVisibleLogicalRange()]; } catch (e) { return String(e).slice(0, 100); } }, o = [R()]; for (const k of [0.5, 0.5, 2, 2, 2, 2]) { sZoom(k); await new Promise(r => setTimeout(r, 400)); o.push([k, R()]); } return o; }).catch(e => String(e).slice(0, 200));
+            }
+            X.livelog = await pg.evaluate(async () => { const t = await fetch("data_adm_livelog.html", { cache: "no-store" }).then(r => r.text()); const i = t.indexOf("const D="), j = t.indexOf("\n", i), D = JSON.parse(t.slice(i + 8, j).replace(/;\s*$/, "").replace(/;const .*$/, "")), K = {}; D.days.forEach(d => Object.keys(d.s).forEach(k => { (K[k] = K[k] || []).push(d.d); })); return { gen: D.gen, n: D.days.length, start: D.start, last: D.days.slice(-2).map(d => [d.d, Object.keys(d.s)]), keys: Object.entries(K).map(([k, v]) => [k, v.length, v[v.length - 1]]), NM: (t.match(/NM\s*=\s*\{[^}]*\}/) || [""])[0].slice(0, 900), one: t.slice(t.indexOf("function one(k)"), t.indexOf("function one(k)") + 260) }; }).catch(e => String(e).slice(0, 300));
+            X.tasks = await pg.evaluate(async () => { const j = await fetch("data_adm_tasks.json", { cache: "no-store" }).then(r => r.json()); const L = Object.values(j).find(Array.isArray) || []; return L.filter(x => x.bad || x.err || x.ok === false || x.ok === 0).map(x => JSON.stringify(x).slice(0, 200)).slice(0, 8); }).catch(e => String(e).slice(0, 200));
+            X.errs = E; fs.writeFileSync("shots/bugdiag.json", JSON.stringify(X, null, 1)); console.log("bugdiag 完成，JS 錯誤", E.length);
           }
           await b.close();
           process.exit(bad ? 1 : 0);
