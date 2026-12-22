@@ -255,13 +255,16 @@ jobs:
           if ((process.env.FLOW || "").includes("stopfix")) {
             await pg.setViewportSize({ width: 1366, height: 900 }); const e0 = errs.length;
             const r = await pg.goto(BASE + "/data_adm_pv_stopfix.html", { waitUntil: "networkidle" }).catch(() => null); await pg.waitForTimeout(2500);
+            await pg.waitForFunction(() => typeof BOOT !== "undefined" && BOOT, null, { timeout: 60000 }).catch(() => {}); await pg.evaluate(() => BOOT).catch(() => {});
             await pg.locator("#nav button[data-p='lab']").first().click().catch(() => {});
+            await pg.waitForFunction(() => document.querySelectorAll("#hFam option").length > 1, null, { timeout: 60000 }).catch(() => {});
             const X = await pg.evaluate(async () => {
               const sl = ms => new Promise(r => setTimeout(r, ms)), T = "停損口徑修正中";
               for (let k = 0; k < 60; k++) { try { if (FAMS && document.querySelector("#hFam option")) break; } catch (e) {} await sl(1000); }
               try { famPick("SWS"); await sl(1500); if (!document.querySelector("#hFam option[value='SWS']") && typeof famUI === "function") famUI(); } catch (e) {}   // 族選單在 FAMS 載入後才建（famPick 會載）
               const opt = v => ((document.querySelector(`#hFam option[value='${v}']`) || {}).textContent || "");
-              const o = { optSWS: opt("SWS").includes(T), optSFS: opt("SFS").includes(T), optSH: opt("SH").includes(T), nopt: document.querySelectorAll("#hFam option").length, optTxt: opt("SWS").slice(0, 60) };
+              const o = { optSWS: opt("SWS").includes(T), optSFS: opt("SFS").includes(T), optSH: opt("SH").includes(T), nopt: document.querySelectorAll("#hFam option").length, optTxt: opt("SWS").slice(0, 60),
+                          dbg: { fams: typeof FAMS === "undefined" ? "undef" : FAMS ? (FAMS.fams || []).length : null, lab: document.querySelector("#p-signal") && document.querySelector("#p-signal").classList.contains("lab"), hFam: (document.querySelector("#hFam") || {}).outerHTML ? document.querySelector("#hFam").outerHTML.slice(0, 120) : "無" } };
               try { famPick("SWS"); await sl(800); o.noteSWS = $("#hNote").textContent.includes(T); o.noteTxt = $("#hNote").textContent.slice(0, 90);
                     famPick("SH"); await sl(800); o.noteSH = $("#hNote").textContent.includes(T); } catch (e) { o.err = String(e).slice(0, 150); }
               try { o.nameSWS = labName("f:SWS:12_9").includes(T); o.nameSH = labName("f:SH:9_9").includes(T); } catch (e) { o.err2 = String(e).slice(0, 150); }
@@ -284,15 +287,15 @@ jobs:
             for (const w of [1366, 375]) {
               await pg.setViewportSize({ width: w, height: w > 900 ? 900 : 812 }); const e0 = errs.length;
               const r = await pg.goto(BASE + "/data_adm_pv_price3.html", { waitUntil: "networkidle" }).catch(() => null); await pg.waitForTimeout(2500);
+              await pg.waitForFunction(() => typeof BOOT !== "undefined" && BOOT, null, { timeout: 60000 }).catch(() => {}); await pg.evaluate(() => BOOT).catch(() => {});
               await pg.locator("#nav button[data-p='signal']").first().click().catch(() => {});
-              await pg.evaluate(async () => { try { await sInit(); } catch (e) {} });
               await pg.waitForFunction(() => document.querySelectorAll("#sTr tr").length > 2 && typeof SIGPX !== "undefined" && SIGPX, null, { timeout: 45000 }).catch(() => {});
               await pg.evaluate(() => { try { sFrom = Date.parse("2026-12-01T00:00:00Z") / 1000; sStats(); sEq(); } catch (e) {} }); await pg.waitForTimeout(800);
               const one = async () => pg.evaluate(() => {
                 const H = [...document.querySelectorAll("#sTr tr:first-child th")].map(x => x.textContent), rows = [...document.querySelectorAll("#sTr tr")].slice(1);
                 const col = n => H.indexOf(n), cnt = n => rows.filter(x => (x.cells[col(n)] || {}).textContent.trim()).length;
                 const leg = (document.querySelector("#sEqLeg") || {}).textContent || "", cl = eqCl ? eqCl.data() : [], a = eqS ? eqS.data() : [];
-                return { which: sWhich, n: (STRATS[sWhich] || []).length, H: H.join("／"), rows: rows.length, sig_in: cnt("進場訊號價"), fill_in: cnt("進場實際成交價"), bt_in: cnt("進場回測價"),
+                return { which: sWhich, n: (STRATS[sWhich] || []).length, sk: Object.keys(S.strats || {}).length, sigpx: SIGPX ? Object.keys(SIGPX.sig || {}).length : null, H: H.join("／"), rows: rows.length, sig_in: cnt("進場訊號價"), fill_in: cnt("進場實際成交價"), bt_in: cnt("進場回測價"),
                          sample: rows.slice(0, 3).map(x => [...x.cells].map(c => c.textContent).join("|")), leg, cl_n: cl.length, eq_n: a.length,
                          cl_last: cl.length ? cl[cl.length - 1].value : null, eq_last: a.length ? a[a.length - 1].value : null, sw: document.documentElement.scrollWidth > innerWidth + 1 }; });
               const A = await one();
