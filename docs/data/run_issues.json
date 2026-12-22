@@ -1,23 +1,9 @@
 {
- "asof": "2026-12-23 00:31",
- "run_url": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51102516879",
- "n": 1,
- "items": [
-  {
-   "item": "法人隔日校正沒完成",
-   "why": "前一交易日法人數字沿用當晚那一版",
-   "src": "soft_fail",
-   "streak": 1,
-   "since": "2026-12-23 00:31",
-   "log": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51102516879"
-  }
- ],
+ "asof": "2026-12-23 01:03",
+ "run_url": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51112164625",
+ "n": 0,
+ "items": [],
  "runs": [
-  {
-   "at": "2026-12-20 22:11",
-   "url": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/50632497523",
-   "keys": []
-  },
   {
    "at": "2026-12-21 02:21",
    "url": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/50658649528",
@@ -135,6 +121,11 @@
    "keys": [
     "法人隔日校正沒完成"
    ]
+  },
+  {
+   "at": "2026-12-23 01:03",
+   "url": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51112164625",
+   "keys": []
   }
  ],
  "rule": "每日戰情更新這一班「失敗不擋、沿用上一份」的項目（soft_fail.txt＋只印 ::warning:: 的 run_warn.txt＋continue-on-error 步驟失敗）；streak＝連續幾班同一項（≥2 監控牆亮紅）。程式 CustomerServiceANDSales tools/run_issues.py"

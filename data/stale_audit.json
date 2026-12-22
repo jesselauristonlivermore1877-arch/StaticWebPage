@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-23 00:31",
+ "asof": "2026-12-23 01:03",
  "first_stale": {
   "docs/data/pick_edm.json#wcall|EDM 權證籌碼・認購・認購權證〔wcall〕": "2026-12-23",
   "docs/data/pick_edm.json#wchip|EDM 權證籌碼・權證籌碼〔wchip〕": "2026-12-23",
@@ -115,35 +115,27 @@
   {
    "name": "產業動向",
    "path": "data/industry_notes/*.md",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "ev",
    "allow": 5,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 GEA 法說報告（ir_report_watch）／gemini_watch",
    "who": "W",
    "note": "上游：法說簡報",
    "why": [],
    "cid": "industry_notes",
-   "allow_until": null,
-   "up_info": [
-    {
-     "up": "ir_slides",
-     "first_newer": "2026-12-23",
-     "up_last": "2026-12-23",
-     "lag_td": 0
-    }
-   ]
+   "allow_until": null
   },
   {
    "name": "產業動向（網站檔）",
    "path": "docs/data/industry_notes.json",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "ev",
    "allow": 5,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml industry_notes.py",
    "who": "雲端",
@@ -526,11 +518,11 @@
   {
    "name": "盤勢緊急通知",
    "path": "docs/data/market_alert.json",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 market_alert",
    "who": "W",
@@ -686,11 +678,11 @@
   {
    "name": "分析師共識",
    "path": "docs/data/analyst.json",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml／backfill_extra.yml broker.py",
    "who": "雲端",
@@ -718,11 +710,11 @@
   {
    "name": "注意股",
    "path": "docs/data/attention.json",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml attention.py",
    "who": "雲端",
@@ -2487,7 +2479,7 @@
    "block_streak": null
   },
   {
-   "name": "EDM 主動式 ETF・00983A・中信ARK基因〔aetf_f_00983A〕",
+   "name": "EDM 主動式 ETF・00983A・中信ARK創新〔aetf_f_00983A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00983A",
    "date": "2026-12-21",
    "freq": "td",
@@ -2525,7 +2517,7 @@
    "block_streak": null
   },
   {
-   "name": "EDM 主動式 ETF・00985A・野村臺灣50〔aetf_f_00985A〕",
+   "name": "EDM 主動式 ETF・00985A・野村台灣50〔aetf_f_00985A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00985A",
    "date": "2026-12-22",
    "freq": "td",
@@ -2639,7 +2631,7 @@
    "block_streak": null
   },
   {
-   "name": "EDM 主動式 ETF・00991A・復華成長〔aetf_f_00991A〕",
+   "name": "EDM 主動式 ETF・00991A・復華未來50〔aetf_f_00991A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00991A",
    "date": "2026-12-22",
    "freq": "td",
@@ -2715,7 +2707,7 @@
    "block_streak": null
   },
   {
-   "name": "EDM 主動式 ETF・00995A・中信ARK創新〔aetf_f_00995A〕",
+   "name": "EDM 主動式 ETF・00995A・中信台灣卓越〔aetf_f_00995A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00995A",
    "date": "2026-12-22",
    "freq": "td",
@@ -2734,7 +2726,7 @@
    "block_streak": null
   },
   {
-   "name": "EDM 主動式 ETF・00996A・兆豐台灣〔aetf_f_00996A〕",
+   "name": "EDM 主動式 ETF・00996A・兆豐台灣豐收〔aetf_f_00996A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00996A",
    "date": "2026-12-21",
    "freq": "td",
@@ -3420,11 +3412,11 @@
   {
    "name": "EDM 關注度排行・關注度排行〔attn〕",
    "path": "docs/data/pick_edm.json#attn",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -3838,11 +3830,11 @@
   {
    "name": "EDM 財務面選股・財務面〔fin〕",
    "path": "docs/data/pick_edm.json#fin",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -4102,7 +4094,7 @@
    "block_streak": null
   },
   {
-   "name": "EDM 盤勢・今日盤勢〔market〕",
+   "name": "EDM 盤勢・最新盤勢〔market〕",
    "path": "docs/data/pick_edm.json#market",
    "date": "2026-12-22",
    "freq": "td",
@@ -4427,11 +4419,11 @@
   {
    "name": "EDM 產業動向・AI 研究報告・產業研究〔res〕",
    "path": "docs/data/pick_edm.json#res",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -6107,11 +6099,11 @@
   {
    "name": "維運監控牆（E97）",
    "path": "docs/data/ops_wall.json",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 ops_wall.yml tools/ops_wall.py",
    "who": "雲端",
