@@ -24,7 +24,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75   # 12-23 W：加 E186 面板（e103_mode＋e186_panel）
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,11 +67,20 @@ jobs:
           [ -n "${{ github.event.inputs.end }}" ] && args+=(--end "${{ github.event.inputs.end }}")
           python research/combo_scan/run.py "${args[@]}" || echo "::warning::組合掃描有核對沒過（照產、見 json 的 fail 與報告最上方）"
           ls -la research/combo_scan/out/
+      - name: 條件面板資料（E186，12-23 Evans 點頭；W 每天 06:55 combo_scan_daily 上傳會員站管理者頁）
+        working-directory: code
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python research/combo_scan/e103_mode.py research/combo_scan/cache/scan.pkl || echo "::warning::E103 模式組合沒跑完（面板沿用上週）"
+          python research/combo_scan/e186_panel.py research/combo_scan/cache/scan.pkl --out research/combo_scan/out/data_adm_pv_combo_panel.bin || echo "::warning::條件面板資料沒產（面板沿用上週）"
+          ls -la research/combo_scan/out/ | tail -n 5
       - name: 推上（本 repo data/combo_scan/）
         working-directory: site
         run: |
           mkdir -p data/combo_scan
           cp ../code/research/combo_scan/out/scan_*.json ../code/research/combo_scan/out/data_adm_combo_scan.html data/combo_scan/
+          cp ../code/research/combo_scan/out/data_adm_pv_combo_panel.bin data/combo_scan/ 2>/dev/null || echo "條件面板資料這週沒產"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/combo_scan
