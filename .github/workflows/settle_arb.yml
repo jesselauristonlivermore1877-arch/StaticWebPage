@@ -8,6 +8,7 @@ name: 結算套利存檔
 on:
   schedule:
     - cron: "13 9 * * 1-5"    # 台北 17:13（結算價約 14:30 公布、逐筆檔當晚可下載）
+    - cron: "13 13 * * 1-5"   # 台北 21:13 備援班（12-23 W：12-22 那班遇 GitHub 當機在 checkout 失敗；中繼只補「沒跑」不補「跑了失敗」；fetch.py daily 只補缺的，重跑無害）
   workflow_dispatch:
     inputs:
       day:
