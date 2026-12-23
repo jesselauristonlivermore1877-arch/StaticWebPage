@@ -26,6 +26,7 @@ on:
 
 permissions:
   contents: write
+  actions: write      # 12-23 W：寫完頁叫登入閘掃描
 
 concurrency:
   group: root-cause
@@ -81,3 +82,8 @@ jobs:
           git commit -qm "data: 根因深層解讀預覽 ${{ inputs.tw }} 第 ${{ inputs.cand }} 名（$(TZ=Asia/Taipei date '+%F %H:%M')）"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((2 ** i)); done
           exit 1
+      - name: 登入閘重鎖（12-23 W：workflow_run 不一定接得到 → 寫完頁直接叫登入閘掃描；每小時 :17 兜底）
+        if: always() && vars.GATE_ON == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run login_gate.yml -R "${{ github.repository }}" || echo "⚠ 叫不動登入閘掃描（每小時 :17 兜底）"

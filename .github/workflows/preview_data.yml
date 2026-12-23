@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  actions: write      # 12-23 W：寫完頁叫登入閘掃描
 
 concurrency:
   group: daily-build
@@ -101,3 +102,8 @@ jobs:
             exit 1
           fi
           git push origin HEAD:main
+      - name: 登入閘重鎖（12-23 W：workflow_run 不一定接得到 → 寫完頁直接叫登入閘掃描；每小時 :17 兜底）
+        if: always() && vars.GATE_ON == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run login_gate.yml -R "${{ github.repository }}" || echo "⚠ 叫不動登入閘掃描（每小時 :17 兜底）"

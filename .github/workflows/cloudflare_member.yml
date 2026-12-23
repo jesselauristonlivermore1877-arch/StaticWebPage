@@ -183,7 +183,7 @@ jobs:
           json.dump(s, open("/tmp/sec.json", "w"))
           PY
           wrangler secret bulk /tmp/sec.json; rm -f /tmp/sec.json
-          sleep 15
+          sleep 60   # 12-23 W：15 秒會撞到新舊版本並存（部署後測試 4 項 404），加長到 60
       - name: 自動測試
         if: inputs.mode != 'rescue' && inputs.mode != 'testpage'
         run: |

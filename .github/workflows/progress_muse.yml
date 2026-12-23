@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write      # 12-23 W：寫完頁叫登入閘掃描
 concurrency: progress_muse
 jobs:
   build:
@@ -41,3 +42,8 @@ jobs:
           git add $D
           git commit -qm "data: Muse 版進度表預覽（muse/progress $SHA）"
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: 登入閘重鎖（12-23 W：workflow_run 不一定接得到 → 寫完頁直接叫登入閘掃描；每小時 :17 兜底）
+        if: always() && vars.GATE_ON == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run login_gate.yml -R "${{ github.repository }}" || echo "⚠ 叫不動登入閘掃描（每小時 :17 兜底）"
