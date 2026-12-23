@@ -187,8 +187,8 @@ jobs:
               const R = [];
               await pg.locator("nav button[data-p='signal']").first().click().catch(() => {}); await pg.waitForTimeout(3000);
               await pg.waitForSelector("#spCb option:nth-child(3)", { state: "attached", timeout: 60000 }).catch(() => {});
-              const one = await pg.evaluate(() => [...document.querySelectorAll("#spCb option")].map(o => o.value).filter(v => v && !v.startsWith("◆")));   // 頁面會記住上次選的組合 → 明確選一支單支
-              if (one[0]) { await pg.selectOption("#spCb", one[0]); await pg.waitForTimeout(4000); }
+              const one = await pg.evaluate(() => [...document.querySelectorAll("#spOne option")].map(o => o.value).filter(v => v && !v.startsWith("◆") && v !== "組合"));   // 頁面會記住上次選的組合 → 從單支選單 #spOne 明確選一支
+              if (one[0]) { await pg.selectOption("#spOne", one[0]); await pg.waitForTimeout(4000); }
               R.push(await chk("單支 " + (one[0] || "?")));
               const opt = await pg.evaluate(() => [...document.querySelectorAll("#spCb option")].map(o => o.value).filter(v => v.startsWith("◆")));
               if (opt[0]) { await pg.selectOption("#spCb", opt[0]); await pg.waitForTimeout(4000); R.push(await chk("組合")); }
