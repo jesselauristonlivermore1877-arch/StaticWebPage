@@ -269,6 +269,16 @@ jobs:
             const ok = all.st === 200 && all.k && all.k.length === na && na > 0 && g5.k && g5.k.join() === (aj.sig.GEA5 ? "GEA5" : "") && g56.k && g56.k.every(x => x === "GEA5" || x === "GEA6") && none.k && none.k.length === 0;
             console.log(`${ok ? "✓" : "✗"} 訊號價依訂閱過濾：管理檔 ${na} 支｜管理者 ${all.st} ${all.k ? all.k.length : "—"} 支（view ${JSON.stringify(all.view)}）｜?as=GEA5 → ${JSON.stringify(g5.k)}｜?as=GEA5,GEA6 → ${JSON.stringify(g56.k)}｜?as=none → ${JSON.stringify(none.k)}`);
             if (!ok) bad++;
+            // 頁面端（12-23 晚 Evans「切換依訂閱顯示訊號」）：正式 index.html 讀 data_sub_sigpx.json → SIGPX 只含看得到的策略
+            const pq = await ctx.newPage(); const pv = {};
+            for (const q of ["", "?as=GEA5", "?as=none"]) {
+              await pq.goto(BASE + "/index.html" + q, { waitUntil: "networkidle" }).catch(() => null); await pq.waitForTimeout(3000);
+              pv[q || "管理者"] = await pq.evaluate(() => typeof SIGPX === "undefined" ? "無變數" : SIGPX && SIGPX.sig ? Object.keys(SIGPX.sig).sort() : null).catch(e => "錯：" + String(e).slice(0, 80));
+            }
+            const okp = Array.isArray(pv["管理者"]) && pv["管理者"].length === na && JSON.stringify(pv["?as=GEA5"]) === JSON.stringify(g5.k) && Array.isArray(pv["?as=none"]) && pv["?as=none"].length === 0;
+            console.log(`${okp ? "✓" : "✗"} 頁面訊號價依訂閱：管理者 ${Array.isArray(pv["管理者"]) ? pv["管理者"].length + " 支" : JSON.stringify(pv["管理者"])}｜?as=GEA5 → ${JSON.stringify(pv["?as=GEA5"])}｜?as=none → ${JSON.stringify(pv["?as=none"])}`);
+            if (!okp) bad++;
+            await pq.close();
           }
           // 12-23 晚 W：price3／lever／stopfix 上正式後，flow 加 live（例 price3live,leverlive,stopfixlive）＝同一套檢查改開正式 index.html
           // 12-23 W E193：flow=stopfix → 預覽頁 data_adm_pv_stopfix.html（＝index.html＋「停損口徑修正中」標示）：SWS／SFS 族選單、族說明、格名、GEA_SWING_S1 名稱有標示，其他族沒有；條件面板 SWS 列有標示。只讀。
