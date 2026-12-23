@@ -1,8 +1,17 @@
 {
- "asof": "2026-12-24 00:13",
- "run_url": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51372434335",
- "n": 0,
- "items": [],
+ "asof": "2026-12-24 00:42",
+ "run_url": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51378158564",
+ "n": 1,
+ "items": [
+  {
+   "item": "法人隔日校正沒完成",
+   "why": "前一交易日法人數字沿用當晚那一版",
+   "src": "soft_fail",
+   "streak": 1,
+   "since": "2026-12-24 00:42",
+   "log": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51378158564"
+  }
+ ],
  "runs": [
   {
    "at": "2026-12-21 18:45",
@@ -120,9 +129,11 @@
    ]
   },
   {
-   "at": "2026-12-24 00:13",
-   "url": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51372434335",
-   "keys": []
+   "at": "2026-12-24 00:42",
+   "url": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51378158564",
+   "keys": [
+    "法人隔日校正沒完成"
+   ]
   }
  ],
  "rule": "每日戰情更新這一班「失敗不擋、沿用上一份」的項目（soft_fail.txt＋只印 ::warning:: 的 run_warn.txt＋continue-on-error 步驟失敗）；streak＝連續幾班同一項（≥2 監控牆亮紅）。程式 CustomerServiceANDSales tools/run_issues.py"
