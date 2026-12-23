@@ -280,6 +280,22 @@ jobs:
             if (!okp) bad++;
             await pq.close();
           }
+          // 12-23 晚 W：flow=settle → 看盤區「結算價計算」卡（E198 上正式）：卡片有數字、橫幅、圖線，1366／375 不橫捲、JS 0 錯
+          if ((process.env.FLOW || "").includes("settle")) {
+            for (const w of [1366, 375]) {
+              const pq = await ctx.newPage(); const e0 = []; pq.on("pageerror", e => e0.push(String(e).slice(0, 120)));
+              await pq.setViewportSize({ width: w, height: 900 });
+              await pq.goto(BASE + "/index.html", { waitUntil: "networkidle" }).catch(() => null); await pq.waitForTimeout(3000);
+              await pq.evaluate(() => { const d = document.querySelector("#stcDet"); if (d) d.open = true; });
+              await pq.waitForFunction(() => document.querySelector("#stcBox .stc-big"), null, { timeout: 30000 }).catch(() => {});
+              const r = await pq.evaluate(() => { const b = document.querySelector("#stcBox"); return b ? { big: (b.querySelector(".stc-big") || {}).textContent || "", ban: ((b.querySelector(".stc-ban") || {}).textContent || "").slice(0, 70), sum: (document.querySelector("#stcSum") || {}).textContent, lines: b.querySelectorAll("polyline").length, arb: !!b.querySelector(".stc-arb"), sw: document.documentElement.scrollWidth } : null; });
+              await pq.evaluate(() => document.querySelector("#stcDet") && document.querySelector("#stcDet").scrollIntoView()); await pq.screenshot({ path: `shots/settle_${w}.png` }).catch(() => {});
+              const ok = r && /\d/.test(r.big) && r.lines >= 5 && r.arb && r.sw <= w + 1 && !e0.length;
+              console.log(`${ok ? "✓" : "✗"} ${w}px 結算價卡：${JSON.stringify(r)}｜JS ${e0.length ? e0.join(" | ") : 0}`);
+              if (!ok) bad++;
+              await pq.close();
+            }
+          }
           // 12-23 晚 W：price3／lever／stopfix 上正式後，flow 加 live（例 price3live,leverlive,stopfixlive）＝同一套檢查改開正式 index.html
           // 12-23 W E193：flow=stopfix → 預覽頁 data_adm_pv_stopfix.html（＝index.html＋「停損口徑修正中」標示）：SWS／SFS 族選單、族說明、格名、GEA_SWING_S1 名稱有標示，其他族沒有；條件面板 SWS 列有標示。只讀。
           if ((process.env.FLOW || "").includes("stopfix")) {
