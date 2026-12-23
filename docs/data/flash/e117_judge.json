@@ -1,15 +1,21 @@
 {
-"asof": "2026-12-23T10:32+00:00",
+"asof": "2026-12-23T11:01+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。同一事件第一次出現就定版，之後改判 ver+1、舊版留 hist；boot＝影子開跑當下已在的卡（first_seen 不是真的首見，事後打分不算）。",
 "count": {
-"events": 185,
-"judged": 59,
+"events": 186,
+"judged": 60,
 "tg_candidate": 2,
-"new": 2,
+"new": 1,
 "rejudged": 2
 },
 "by_rule": {
+"R07": {
+"n": 8,
+"dir": {
+"neg": 8
+}
+},
 "R10": {
 "n": 6,
 "dir": {
@@ -26,12 +32,6 @@
 "n": 1,
 "dir": {
 "neg": 1
-}
-},
-"R07": {
-"n": 7,
-"dir": {
-"neg": 7
 }
 },
 "R02": {
@@ -67,6 +67,52 @@
 },
 "events": [
 {
+"id": "J12231901-000",
+"first_seen": "2026-12-23T11:01+00:00",
+"boot": null,
+"keys": [
+"阿瘦（8443）公告本公司執行長解任"
+],
+"ver": 1,
+"hist": [],
+"title": "阿瘦（8443）公告本公司執行長解任",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"8443"
+],
+"latest": "2026-12-23T10:37+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "8443",
+"name": "阿瘦",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R07：停牌／違約／董監經理人異動／財報延後→個股偏空",
+"judge_rule": "R07",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-23T11:01+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
 "id": "J12231832-000",
 "first_seen": "2026-12-23T10:32+00:00",
 "boot": null,
@@ -86,7 +132,7 @@
 "9957"
 ],
 "latest": "2026-12-23T10:29+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -139,7 +185,7 @@
 "8046"
 ],
 "latest": "2026-12-23T18:27+08:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -206,7 +252,7 @@
 "2330"
 ],
 "latest": "2026-12-23T08:51+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -250,7 +296,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-23T10:07+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12231817-002",
@@ -293,7 +339,7 @@
 "2023"
 ],
 "latest": "2026-12-23T09:47+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -341,7 +387,7 @@
 "6005"
 ],
 "latest": "2026-12-23T17:36+08:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -387,7 +433,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-23T09:30+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12231717-000",
@@ -463,7 +509,7 @@
 "2756"
 ],
 "latest": "2026-12-23T08:39+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -509,7 +555,7 @@
 "3259"
 ],
 "latest": "2026-12-23T07:29+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -555,7 +601,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-23T17:14+08:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12231702-000",
@@ -601,7 +647,7 @@
 "6279"
 ],
 "latest": "2026-12-23T08:53+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -656,7 +702,7 @@
 "2449"
 ],
 "latest": "2026-12-23T17:42+08:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -704,7 +750,7 @@
 "7883"
 ],
 "latest": "2026-12-23T08:14+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -750,7 +796,7 @@
 "2412"
 ],
 "latest": "2026-12-23T07:11+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -907,7 +953,7 @@
 "2454"
 ],
 "latest": "2026-12-23T06:42+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1225,7 +1271,7 @@
 "n_src": 7,
 "codes": [],
 "latest": "2026-12-23T09:31+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": null
 },
 {
@@ -1277,7 +1323,7 @@
 "2540"
 ],
 "latest": "2026-12-23T08:29+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1416,7 +1462,7 @@
 "2883"
 ],
 "latest": "2026-12-23T05:01+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1554,7 +1600,7 @@
 "4540"
 ],
 "latest": "2026-12-23T04:04+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1599,7 +1645,7 @@
 "6753"
 ],
 "latest": "2026-12-23T03:44+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1667,7 +1713,7 @@
 "2454"
 ],
 "latest": "2026-12-23T03:39+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1827,7 +1873,7 @@
 "2330"
 ],
 "latest": "2026-12-23T08:00+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1872,7 +1918,7 @@
 "9802"
 ],
 "latest": "2026-12-23T03:34+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2002,7 +2048,7 @@
 "2428"
 ],
 "latest": "2026-12-23T02:54+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2046,7 +2092,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-23T02:22+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12231046-001",
@@ -2384,10 +2430,12 @@
 "first_seen": "2026-12-23T00:17+00:00",
 "boot": null,
 "keys": [
+"FormerU.S.ambassadortoIsraelonGadiEisenk",
 "GadiEisenkotmeetsDonaldTrumptorebootUS-I",
 "Macronsays‘returntowar’withIranisnotsolu",
 "TrumpHostsEisenkotatMar-a-Lago,WithIrana",
 "TrumpSaysNoImmediatePlantoHitIranAfterMe",
+"TrumpandIsraeliLeaderEisenkotSayMeetingi",
 "Trumpsays'noimmediateplan'fornewstrikeso"
 ],
 "ver": 0,
@@ -2398,10 +2446,10 @@
 "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYTE3N2pnSHIyRmtEejlSUFhZallmZ3lGSnlVVzZldE80VlF1LU5HRk0wOGdBM1MtbkdwdGpNNWx6b3ZxeWtTcWZuRk93YVdndzY2VmlQczFIR0NkTVZnNXU5ZXNUc05pbDB0QXhJakk0MmZFLVNoMHBhV05Mck4yT1BVSW5IUExVdE9kWHhYS094U21KQUI2cW00MmZ2M2FFOURoaW5rUW0yM09LcXl0akE1R1lwQlM2Qk5qRzhLd0c?oc=5",
 "score": 20,
 "official": false,
-"n_src": 5,
+"n_src": 6,
 "codes": [],
-"latest": "2026-12-23T00:39+00:00",
-"last_seen": "2026-12-23T02:57+00:00"
+"latest": "2026-12-23T09:41+00:00",
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12230747-000",
@@ -2447,7 +2495,7 @@
 "2330"
 ],
 "latest": "2026-12-23T06:02+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2768,7 +2816,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T16:15-05:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3058,7 +3106,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T17:09+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12230247-001",
@@ -3575,7 +3623,7 @@
 "2890"
 ],
 "latest": "2026-12-22T17:48+08:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3646,7 +3694,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-23T10:05+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12230142-002",
@@ -3694,7 +3742,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T05:25+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12230017-001",
@@ -4226,59 +4274,8 @@
 "美國實體清單增列10台企台灣經濟部啟動晶片轉運調查",
 "美國新增出口管制實體清單台灣10企業入列、多檔台股ETF換股生效本週投資人得留意"
 ],
-"ver": 126,
+"ver": 128,
 "hist": [
-{
-"judge_dir": "mixed",
-"judge_dir_zh": "多空交雜",
-"judge_targets": [
-{
-"code": "TAIEX",
-"name": "加權指數",
-"market": "",
-"role": "index",
-"dir": "mixed"
-}
-],
-"judge_conf": 95,
-"judge_conf_lv": "高",
-"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
-"judge_rule": "R01",
-"judge_plus": [
-"官方+15",
-"12家+10"
-],
-"judge_ts": "2026-12-23T10:02+00:00",
-"judge_horizon": "event",
-"tg_candidate": true,
-"score_after": null,
-"ver": 121
-},
-{
-"judge_dir": "neutral",
-"judge_dir_zh": "中性",
-"judge_targets": [
-{
-"code": "2330",
-"name": "台積電",
-"market": "",
-"role": "direct",
-"dir": "neutral"
-}
-],
-"judge_conf": 80,
-"judge_conf_lv": "高",
-"judge_why": "R09：盤勢報導（已反應），不追判方向",
-"judge_rule": "R09",
-"judge_plus": [
-"21家+10"
-],
-"judge_ts": "2026-12-23T10:02+00:00",
-"judge_horizon": "event",
-"tg_candidate": false,
-"score_after": null,
-"ver": 122
-},
 {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -4355,21 +4352,8 @@
 "tg_candidate": true,
 "score_after": null,
 "ver": 125
-}
-],
-"title": "智邦衰捲美國出口管制風暴！股價慘摜跌停、載板與CCL倒一片",
-"title_en": null,
-"src": "新頭殼",
-"u": "https://newtalk.tw/news/view/2026-12-22/1078217",
-"score": 40,
-"official": false,
-"n_src": 21,
-"codes": [
-"2330"
-],
-"latest": "2026-12-23T17:43+08:00",
-"last_seen": "2026-12-23T10:32+00:00",
-"j": {
+},
+{
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
 "judge_targets": [
@@ -4389,6 +4373,70 @@
 "21家+10"
 ],
 "judge_ts": "2026-12-23T10:32+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"ver": 126
+},
+{
+"judge_dir": "mixed",
+"judge_dir_zh": "多空交雜",
+"judge_targets": [
+{
+"code": "TAIEX",
+"name": "加權指數",
+"market": "",
+"role": "index",
+"dir": "mixed"
+}
+],
+"judge_conf": 95,
+"judge_conf_lv": "高",
+"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
+"judge_rule": "R01",
+"judge_plus": [
+"官方+15",
+"12家+10"
+],
+"judge_ts": "2026-12-23T11:01+00:00",
+"judge_horizon": "event",
+"tg_candidate": true,
+"score_after": null,
+"ver": 127
+}
+],
+"title": "智邦衰捲美國出口管制風暴！股價慘摜跌停、載板與CCL倒一片",
+"title_en": null,
+"src": "新頭殼",
+"u": "https://newtalk.tw/news/view/2026-12-22/1078217",
+"score": 40,
+"official": false,
+"n_src": 21,
+"codes": [
+"2330"
+],
+"latest": "2026-12-23T17:43+08:00",
+"last_seen": "2026-12-23T11:01+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 80,
+"judge_conf_lv": "高",
+"judge_why": "R09：盤勢報導（已反應），不追判方向",
+"judge_rule": "R09",
+"judge_plus": [
+"21家+10"
+],
+"judge_ts": "2026-12-23T11:01+00:00",
 "judge_horizon": "event",
 "tg_candidate": false,
 "score_after": null
@@ -4506,7 +4554,7 @@
 "6842"
 ],
 "latest": "2026-12-22T02:59+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4833,7 +4881,7 @@
 "7898"
 ],
 "latest": "2026-12-23T08:14+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -5518,7 +5566,7 @@
 "2454"
 ],
 "latest": "2026-12-23T09:22+00:00",
-"last_seen": "2026-12-23T10:32+00:00",
+"last_seen": "2026-12-23T11:01+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -5563,7 +5611,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T11:41+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12222142-024",
@@ -5584,7 +5632,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T09:36+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12222142-025",
@@ -5604,7 +5652,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T09:33+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12222142-026",
@@ -5624,7 +5672,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T08:52+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12222142-027",
@@ -5644,7 +5692,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T03:27+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12222142-028",
@@ -5664,7 +5712,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:35+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12222142-029",
@@ -5685,7 +5733,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:30+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12222142-030",
@@ -5705,7 +5753,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:03+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12222142-031",
@@ -5725,7 +5773,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T23:46+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12222142-032",
@@ -5746,7 +5794,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T23:19+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12222142-033",
@@ -5766,7 +5814,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T23:07+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12222142-034",
@@ -5807,7 +5855,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-22T03:11+00:00",
-"last_seen": "2026-12-23T10:32+00:00"
+"last_seen": "2026-12-23T11:01+00:00"
 },
 {
 "id": "J12222142-036",
