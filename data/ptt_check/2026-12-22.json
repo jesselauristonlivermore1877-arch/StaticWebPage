@@ -1,55 +1,23 @@
 {
  "date": "2026-12-22",
- "asof": "2026-12-22T21:07+00:00",
+ "asof": "2026-12-23T04:23+00:00",
  "rule": "PTT Stock 當天 ≥50 推（爆＝100）逐篇對 市場快訊／產業訊息（當天 00:00～隔天 12:00 台北每一版）／熱度榜前 10；三處都沒有＝red（只算 [新聞][情報][公告][轉錄][爆料]，心得、閒聊、標的、請益照列不標紅）。對到＝去分類標頭後二元字相似 ≥ 0.30，或同代號／公司名且相似 ≥ 0.15；產業訊息 rg ≤ 30 算前段",
  "sources": {
-  "ptt": "PTT Stock 翻 6 頁抓 68 篇；complete=True",
-  "flash_versions": 116,
+  "ptt": "PTT Stock 翻 8 頁抓 68 篇；complete=True",
+  "flash_versions": 143,
   "flash_history": true,
-  "news_versions": 51,
+  "news_versions": 64,
   "news_history": true,
-  "heat": null,
-  "heat_complete": null
+  "heat": "heat_2026-12-22.json",
+  "heat_complete": true
  },
  "count": 25,
- "red": 3,
+ "red": 1,
  "items": [
   {
    "title": "[新聞] 關稅都擋不住歐洲人買中國車！中國汽車11月歐洲銷量翻倍",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797918789.A.92F.html",
-   "push": 69,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": true
-  },
-  {
-   "title": "[新聞] 凱基投顧：估恐慌性殺盤近尾聲 台股有望",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1797920606.A.21B.html",
-   "push": 69,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": true
-  },
-  {
-   "title": "Re: [新聞] 特朗普：臺積電將在美國生產全球首",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1797939468.A.E2C.html",
-   "push": 61,
+   "push": 70,
    "flash": {
     "hit": false
    },
@@ -78,7 +46,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 10,
+    "topic": "川普"
    },
    "newsy": true,
    "red": false
@@ -115,11 +85,13 @@
     "title": "趁輝達陷困境…英特爾搶攻大陸市場 獲逾200萬顆AI晶片採購承諾",
     "sim": 0.739,
     "rg": 1,
-    "rk": 10,
+    "rk": 14,
     "front": true
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 2,
+    "topic": "黃仁勳"
    },
    "newsy": true,
    "red": false
@@ -173,7 +145,7 @@
   {
    "title": "[新聞] 安心法說會／總座喊話：摩斯漢堡不漲價",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797928322.A.714.html",
-   "push": 97,
+   "push": 99,
    "flash": {
     "hit": true,
     "title": "安心：摩斯漢堡不漲價",
@@ -190,7 +162,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 8,
+    "topic": "法說"
    },
    "newsy": true,
    "red": false
@@ -198,7 +172,7 @@
   {
    "title": "[新聞] 郭哲榮傻眼：台股沒救了？突公開0050成本",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797944141.A.FA9.html",
-   "push": 77,
+   "push": 90,
    "flash": {
     "hit": true,
     "title": "郭哲榮傻眼：台股沒救了？突公開0050成本價「踏我的血前進」　欽點16檔喊跌無可跌",
@@ -210,7 +184,9 @@
     "hit": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 9,
+    "topic": "元大台灣50"
    },
    "newsy": true,
    "red": false
@@ -218,7 +194,7 @@
   {
    "title": "[新聞] AI網攻引爆紙本復甦？影印機大廠全錄飆",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797942590.A.1A5.html",
-   "push": 74,
+   "push": 80,
    "flash": {
     "hit": false
    },
@@ -231,7 +207,63 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 5,
+    "topic": "AI"
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 凱基投顧：估恐慌性殺盤近尾聲 台股有望",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797920606.A.21B.html",
+   "push": 68,
+   "flash": {
+    "hit": true,
+    "title": "台股又跌近千點 凱基給這些偏多理由 料恐慌殺盤近尾聲",
+    "sim": 0.359,
+    "imp": 45.0,
+    "src": "cnyes_api"
+   },
+   "news": {
+    "hit": true,
+    "title": "《台北股市》凱基投顧：恐慌性殺盤近尾聲台股有望重返多頭",
+    "sim": 0.718,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": true,
+    "rank": 4,
+    "topic": "台股"
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] OpenAI新王牌GPT-Ada登場！能設計晶片",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797929522.A.2A3.html",
+   "push": 67,
+   "flash": {
+    "hit": true,
+    "title": "OpenAI新王牌GPT-Ada登場！能設計晶片、操控機器人 還能幫企業省下7成硬體費",
+    "sim": 0.449,
+    "imp": 40.0,
+    "src": "cnyes_api"
+   },
+   "news": {
+    "hit": true,
+    "title": "OpenAI新王牌GPT-Ada登場！能設計晶片、操控機器人 還能幫企業省下7成硬體費",
+    "sim": 0.449,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": true,
+    "rank": 3,
+    "topic": "OpenAI"
    },
    "newsy": true,
    "red": false
@@ -239,7 +271,7 @@
   {
    "title": "[新聞] 才買不到一週！《大賣空》貝瑞清倉輝達 A",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797898925.A.07A.html",
-   "push": 66,
+   "push": 67,
    "flash": {
     "hit": true,
     "title": "才買不到一週！《大賣空》貝瑞清倉輝達 考慮放空Anthropic",
@@ -262,20 +294,16 @@
    "red": false
   },
   {
-   "title": "[新聞] OpenAI新王牌GPT-Ada登場！能設計晶片",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1797929522.A.2A3.html",
-   "push": 65,
+   "title": "Re: [新聞] 特朗普：臺積電將在美國生產全球首",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797939468.A.E2C.html",
+   "push": 66,
    "flash": {
-    "hit": true,
-    "title": "OpenAI新王牌GPT-Ada登場！能設計晶片、操控機器人 還能幫企業省下7成硬體費",
-    "sim": 0.449,
-    "imp": 40.0,
-    "src": "cnyes_api"
+    "hit": false
    },
    "news": {
     "hit": true,
-    "title": "OpenAI新王牌GPT-Ada登場！能設計晶片、操控機器人 還能幫企業省下7成硬體費",
-    "sim": 0.449,
+    "title": "川普點名台積電：美國很快能生產全球50%晶片",
+    "sim": 0.303,
     "rg": null,
     "rk": null,
     "front": false
@@ -289,7 +317,7 @@
   {
    "title": "[新聞] 美國會通過兩大晶片禁令 中國怒批「瘋狂",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797927003.A.0F2.html",
-   "push": 62,
+   "push": 63,
    "flash": {
     "hit": true,
     "title": "美國會通過兩大晶片禁令 中國怒批「瘋狂設限」揚言報復",
@@ -312,6 +340,33 @@
    "red": false
   },
   {
+   "title": "[新聞] OpenAI突破輝達「軟體護城河」 讓AMD晶片",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797952109.A.690.html",
+   "push": 59,
+   "flash": {
+    "hit": true,
+    "title": "OpenAI突破輝達「軟體護城河」 讓AMD晶片性價比超車2倍",
+    "sim": 0.851,
+    "imp": 40.0,
+    "src": "cnyes_api"
+   },
+   "news": {
+    "hit": true,
+    "title": "OpenAI突破輝達「軟體護城河」 讓AMD晶片性價比超車2倍",
+    "sim": 0.851,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": true,
+    "rank": 3,
+    "topic": "OpenAI"
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
    "title": "Re: [情報] OpenAI 發佈會設計ASIC的新模型：ADA",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797927851.A.2E5.html",
    "push": 59,
@@ -324,14 +379,16 @@
    },
    "news": {
     "hit": true,
-    "title": "OpenAI神祕模型GPT-Ada曝光！已能挑戰晶片設計與機器人操作",
-    "sim": 0.346,
+    "title": "OpenAI新模型讓機器人研究者慌了",
+    "sim": 0.368,
     "rg": null,
     "rk": null,
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 3,
+    "topic": "OpenAI"
    },
    "newsy": true,
    "red": false
@@ -345,39 +402,16 @@
    },
    "news": {
     "hit": true,
-    "title": "OpenAI神祕模型GPT-Ada曝光！已能挑戰晶片設計與機器人操作",
-    "sim": 0.314,
+    "title": "OpenAI新模型讓機器人研究者慌了",
+    "sim": 0.378,
     "rg": null,
     "rk": null,
     "front": false
    },
    "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": false
-  },
-  {
-   "title": "[新聞] OpenAI突破輝達「軟體護城河」 讓AMD晶片",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1797952109.A.690.html",
-   "push": 53,
-   "flash": {
     "hit": true,
-    "title": "OpenAI突破輝達「軟體護城河」 讓AMD晶片性價比超車2倍",
-    "sim": 0.851,
-    "imp": 40.0,
-    "src": "cnyes_api"
-   },
-   "news": {
-    "hit": true,
-    "title": "OpenAI突破輝達「軟體護城河」 讓AMD晶片性價比超車2倍",
-    "sim": 0.851,
-    "rg": null,
-    "rk": null,
-    "front": false
-   },
-   "heat": {
-    "hit": false
+    "rank": 3,
+    "topic": "OpenAI"
    },
    "newsy": true,
    "red": false
@@ -448,8 +482,8 @@
    },
    "news": {
     "hit": true,
-    "title": "台股開盤跌226.14點",
-    "sim": 0.3,
+    "title": "鈺齊-KY 澄清2026/12/22經濟日報及2026/12/23工商時報有關報導",
+    "sim": 0.324,
     "rg": null,
     "rk": null,
     "front": false
@@ -473,8 +507,8 @@
    },
    "news": {
     "hit": true,
-    "title": "台股開盤跌226.14點",
-    "sim": 0.3,
+    "title": "鈺齊-KY 澄清2026/12/22經濟日報及2026/12/23工商時報有關報導",
+    "sim": 0.324,
     "rg": null,
     "rk": null,
     "front": false
@@ -488,15 +522,22 @@
   {
    "title": "[心得] 現在大盤的k線形態幾乎複製2008崩盤前",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797918263.A.861.html",
-   "push": 92,
+   "push": 93,
    "flash": {
     "hit": false
    },
    "news": {
-    "hit": false
+    "hit": true,
+    "title": "台股恐重演2008年金融海嘯？他比對K線揭3大相似處喊明年首季還有逃命波",
+    "sim": 0.151,
+    "rg": null,
+    "rk": null,
+    "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 7,
+    "topic": "大盤"
    },
    "newsy": false,
    "red": false
@@ -520,7 +561,7 @@
   {
    "title": "[心得] 搞不懂大家在怕什麼？現在是AI革命ing",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797915142.A.3EE.html",
-   "push": 61,
+   "push": 59,
    "flash": {
     "hit": false
    },
