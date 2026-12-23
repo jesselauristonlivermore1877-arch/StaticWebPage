@@ -163,6 +163,45 @@ jobs:
           // 12-22 W（Evans「口數卡不是最新」、方向①）：flow=lotslive → 口數卡最後交易日之後接即時 5 分K；extra 第一個 data_adm_pv_ 頁＝測試頁（沒給＝正式 /）
           // 口數卡核對差值的已知原因（12-23 W）：grp＝組名 regex、days＝交易日、why＝原因與出處；沒列的差一律黃，查清楚再補
           const LOTS_KNOWN = [];
+          // 12-24 W（總指揮：Evans 選權益曲線 C）：flow=eqrng → 正式 index.html，375／1366 各自重新開頁（先回空白頁），
+          //   單支、組合、原型研究三處：預設可見約 6 個月、有區間鈕、沒有 A／B／C 預覽鈕、選取區間底色是面積圖；點「1 年」後重畫（sEq）仍是 1 年
+          if ((process.env.FLOW || "").includes("eqrng")) {
+            for (const w of [375, 1366]) {
+              await pg.goto("about:blank").catch(() => {});
+              await pg.setViewportSize({ width: w, height: w < 500 ? 844 : 900 }); const e0 = errs.length;
+              const r = await pg.goto(BASE + "/index.html", { waitUntil: "networkidle" }).catch(() => null);
+              await pg.waitForFunction(() => typeof BOOT !== "undefined" && BOOT, null, { timeout: 60000 }).catch(() => {}); await pg.evaluate(() => BOOT).catch(() => {});
+              const chk = async (where) => {
+                await pg.waitForFunction(() => typeof eqS !== "undefined" && eqS && eqS.data().length > 50 && document.getElementById("sEqRng"), null, { timeout: 60000 }).catch(() => {});
+                await pg.waitForTimeout(2000);
+                return pg.evaluate(async (where) => {
+                  const sl = ms => new Promise(r => setTimeout(r, ms));
+                  const mon = () => { const v = eqc.timeScale().getVisibleRange(); if (!v) return null; const a = new Date(v.from), b = new Date(v.to); return Math.round((b - a) / 864e5 / 30.44 * 10) / 10; };
+                  const o = { where, def: mon(), btn: [...document.querySelectorAll("#sEqRng button")].map(b => b.textContent + (b.classList.contains("on") ? "*" : "")).join("/"),
+                              abc: !!document.getElementById("eqAltBar"), leg: ((document.getElementById("sEqLeg") || {}).textContent || "").slice(0, 90),
+                              band: eqBand && eqBand.seriesType ? eqBand.seriesType() : "?", sub: (document.getElementById("sTitle") || document.querySelector("#p-signal h2") || {}).textContent };
+                  const b1 = [...document.querySelectorAll("#sEqRng button")].find(b => b.dataset.r === "1y"); if (b1) { b1.click(); await sl(1500); o.y1 = mon(); sEq(); await sl(1800); o.y1redraw = mon(); }
+                  const b6 = [...document.querySelectorAll("#sEqRng button")].find(b => b.dataset.r === "6m"); if (b6) { b6.click(); await sl(800); }
+                  return o; }, where).catch(e => ({ where, err: String(e).slice(0, 200) }));
+              };
+              const R = [];
+              await pg.locator("nav button[data-p='signal']").first().click().catch(() => {}); await pg.waitForTimeout(3000);
+              R.push(await chk("單支"));
+              await pg.waitForSelector("#spCb option:nth-child(3)", { state: "attached", timeout: 60000 }).catch(() => {});
+              const opt = await pg.evaluate(() => [...document.querySelectorAll("#spCb option")].map(o => o.value).filter(v => v.startsWith("◆")));
+              if (opt[0]) { await pg.selectOption("#spCb", opt[0]); await pg.waitForTimeout(4000); R.push(await chk("組合")); }
+              await pg.locator("nav button[data-p='lab']").first().click().catch(() => {}); await pg.waitForTimeout(6000);
+              R.push(await chk("原型研究"));
+              await pg.evaluate(() => { const c = document.getElementById("sEqCard"); if (c) c.scrollIntoView({ block: "center" }); }).catch(() => {}); await pg.waitForTimeout(800);
+              await pg.locator("#sEqCard").screenshot({ path: `shots/eqrng_${w}.png` }).catch(() => {});
+              for (const o of R) {
+                const ok = !o.err && o.def >= 5 && o.def <= 7.5 && /6 個月\*/.test(o.btn) && !o.abc && o.band === "Area" && o.y1 >= 11 && o.y1 <= 13.5 && o.y1redraw >= 11 && o.y1redraw <= 13.5;
+                console.log(`${ok ? "✓" : "✗"} ${w}px 權益曲線區間（${o.where}）：HTTP ${r ? r.status() : "失敗"}｜預設可見 ${o.def} 個月｜鈕 ${o.btn}｜A/B/C 鈕 ${o.abc ? "有✗" : "無"}｜底色 ${o.band}｜點 1 年 ${o.y1}、重畫後 ${o.y1redraw}｜圖例 ${o.leg}${o.err ? "｜錯 " + o.err : ""}`);
+                if (!ok) bad++;
+              }
+              console.log(`${errs.length === e0 ? "✓" : "✗"} ${w}px 權益曲線區間 JS 錯誤 ${errs.length - e0}`); if (errs.length !== e0) bad++;
+            }
+          }
           if ((process.env.FLOW || "").includes("lotslive")) {
             const PGT = "/" + ((process.env.EXTRA || "").split(",").map(t => t.trim()).find(t => /^data_adm_pv_/.test(t)) || "");
             for (const [w, PG] of [[1366, PGT], [375, PGT]].concat(PGT !== "/" ? [[1366, "/"]] : [])) {
