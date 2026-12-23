@@ -10,6 +10,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 h2{font-size:17px;margin:0 0 6px} .u{margin:0 0 4px;overflow-wrap:anywhere} .u a{color:var(--acc);font-weight:700}
 .b{margin:0 0 6px;color:var(--ink2);font-size:13px} ul{margin:6px 0 0;padding-left:20px} li{margin:3px 0;overflow-wrap:anywhere}
 </style></head><body><main><h1>待審預覽</h1>
+<section><h2>【12-23 晚】W：戰情站登入閘（整頁加密）預覽</h2><p class="b">Evans 12-23 晚：「我要做登入頁面了…這樣就可以阻擋有網址的人但擋不了公開REPO」。整頁 AES 加密，輸入密碼才解開、可記住 30 天；網址與 #深連結不變。<b>擋不住 data/*.json 直連與公開 repo</b>。密碼與評估（影響清單、維運牆搬會員站、回滾）在 CustomerServiceANDSales research/login_gate/EVAL.md。沒動正式。</p><ul><li><a href="login_gate/">登入閘預覽（內容＝目前正式戰情站）</a></li></ul></section>
 <section><h2>【12-22】E117 即時快訊判讀（影子跑，W）</h2><p class="b">Evans 12-22：「記得給我看E117預覽」。規格 research/muse/E117_spec.md（Muse，總指揮驗收）；程式 research/flash/judge.py，每次快訊輪詢寫影子排序時一起判讀，寫 docs/data/flash/e117_judge.json。只記錄、不發 TG、不寫買賣字眼；命中率出來前不改分類權重。</p><ul><li><b>預覽</b>：<a href="e117_judge/">e117_judge/</a> —— 真實快訊的判讀卡：方向徽章（偏多紅／偏空綠／中性灰／交雜紫／待確認虛線）、信心高中低、命中規則 R01～R14、影響標的（個股／族群／大盤、題材），左邊快訊流、右邊判讀卡，可篩「有方向／TG 候選（不送）／中性／待確認」。</li><li>事後打分（+15／+60 分、收盤，個股扣大盤）要累積行情後另跑，週報再出命中率。</li></ul></section>
 <section><h2>【12-22】「今天」頁三個方案＋戰情站版面診斷</h2><p class="b">Evans 12-22：「『今天』我覺得放的內容…這不是我想看的」。跟正式站同一段程式、用線上正式資料，只多 noindex。</p><ul><li><b>預覽</b>：<a href="today_v2/#go/tab/今天">今天頁三方案</a> —— 上面按鈕切換：A 精簡版（五行）｜B 交易員版（盤中盯盤）｜C 建議版（為什麼動 → 變了什麼 → 接下來）。Evans 12-22 選 C，等合併上正式</li><li><b>診斷</b>：<a href="today_v2/diag.html">前 10 個最影響閱讀的問題</a> —— 每個附截圖位置、改法、做了沒</li></ul></section>
 
