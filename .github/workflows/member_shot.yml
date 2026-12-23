@@ -160,6 +160,8 @@ jobs:
             console.log(`${errs.length === e0 ? "✓" : "✗"} 口數流程 JS 錯誤 ${errs.length - e0}`); if (errs.length !== e0) bad++;
           }
           // 12-22 W（Evans「口數卡不是最新」、方向①）：flow=lotslive → 口數卡最後交易日之後接即時 5 分K；extra 第一個 data_adm_pv_ 頁＝測試頁（沒給＝正式 /）
+          // 口數卡核對差值的已知原因（12-23 W）：grp＝組名 regex、days＝交易日、why＝原因與出處；沒列的差一律黃，查清楚再補
+          const LOTS_KNOWN = [];
           if ((process.env.FLOW || "").includes("lotslive")) {
             const PGT = "/" + ((process.env.EXTRA || "").split(",").map(t => t.trim()).find(t => /^data_adm_pv_/.test(t)) || "");
             for (const [w, PG] of [[1366, PGT], [375, PGT]].concat(PGT !== "/" ? [[1366, "/"]] : [])) {
@@ -171,20 +173,27 @@ jobs:
               if (opt[0]) await pg.selectOption("#spCb", opt[0]);
               await pg.waitForFunction(() => { const c = document.getElementById("clmCard"); return c && c.style.display !== "none" && c.querySelector(".cl-k b"); }, null, { timeout: 45000 }).catch(() => {});
               await pg.waitForTimeout(3000);
-              const R = await pg.evaluate(() => { const c = document.getElementById("clmCard"); if (!c) return { err: "沒有卡" };
+              const R = await pg.evaluate(async (KNOWN) => { const c = document.getElementById("clmCard"); if (!c) return { err: "沒有卡" };
                 const t = c.innerText, rng = (t.match(/回測 [^）]*?～[^（]*(（盤中即時至 [^）]*）)?/) || [""])[0], live = (t.match(/最後一個交易日之後[^）；]*/) || [""])[0];
                 const mx = cut => { try { const o = window.clmCheck ? window.clmCheck(cut) : null; if (!o || typeof o !== "object") return null; let m = 0; Object.values(o).forEach(r => { if (r && typeof r === "object") ["p", "dh", "mx", "cn", "hl", "hs", "hq"].forEach(f => { if (r[f]) m = Math.max(m, r[f][0]); }); }); return m; } catch (e) { return "錯 " + e; } };
                 const chk = mx(1), chk0 = mx(0);
-                let det = []; try { const o = window.clmCheck(0), J = window.__clmJ; Object.entries(o).forEach(([nm, r]) => { if (r && typeof r === "object") ["p", "dh", "mx", "cn", "hl", "hs", "hq"].forEach(f => { if (r[f] && r[f][0] > 0) det.push([r[f][0], nm, f, r[f][1]]); }); }); det.sort((a, b) => b[0] - a[0]); det = det.slice(0, 12); } catch (e) { det = ["錯 " + e]; }
+                // 12-23 W（總指揮：差值有已知原因才 ✓、沒有就黃）：逐項差（不含最後一天，同 chk）帶日期（整點欄對回交易日），對 KNOWN 已知原因
+                let det = []; try { const o = window.clmCheck(1), J = await fetch(typeof CL_SRC === "string" ? CL_SRC : "data/combo_lots.json").then(r => r.json()).catch(() => ({})), D = J.days || [], HD = (J.h || {}).day || [];
+                  Object.entries(o).forEach(([nm, r]) => { if (r && typeof r === "object") ["p", "dh", "mx", "cn", "hl", "hs", "hq"].forEach(f => { if (r[f] && r[f][0] > 0) {
+                    const day = D[f[0] === "h" ? HD[r[f][1]] : r[f][1]] || "?", k = KNOWN.find(x => new RegExp(x.grp).test(nm) && x.days.includes(day));
+                    det.push({ d: r[f][0], grp: nm, f, day, why: k ? k.why : "" }); } }); });
+                  det.sort((a, b) => b.d - a.d); } catch (e) { det = [{ d: -1, grp: "錯 " + e, f: "", day: "", why: "" }]; }
                 const rows = [...c.querySelectorAll("table tr")].slice(0, 3).map(r => r.innerText.replace(/\s+/g, " ").slice(0, 90));
                 return { rng, live, chk, chk0, det, rows, k: [...c.querySelectorAll(".cl-k b")].map(b => b.textContent).join("/"), tag: (document.getElementById("sLiveTag") || {}).textContent };
-              });
+              }, LOTS_KNOWN);
               await pg.locator("#clmCard").screenshot({ path: `shots/lotslive_${w}${PG === "/" ? "_prod" : ""}.png` }).catch(() => {});
               const sw = await pg.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-              const g = PG === "/" ? errs.length === e0 : R.rng && /盤中即時至/.test(R.rng) && R.chk === 0 && errs.length === e0 && !sw;
-              console.log(`${g ? "✓" : "✗"} ${w}px ${PG} 口數卡：${R.rng || R.err}｜${R.live}｜烘焙段核對最大差（不含最後一天）${R.chk}、（含）${R.chk0}｜${R.tag}｜JS ${errs.length - e0}${sw ? "｜⚠ 橫向" : ""}`);
+              const unk = (R.det || []).filter(x => !x.why), chkOK = R.chk === 0 || !unk.length;
+              const g = PG === "/" ? errs.length === e0 : R.rng && /盤中即時至/.test(R.rng) && chkOK && errs.length === e0 && !sw;
+              const y = g && !chkOK;                                    // 正式頁：有原因不明的差 → 黃（⚠），不算失敗
+              console.log(`${!g ? "✗" : y ? "⚠" : "✓"} ${w}px ${PG} 口數卡：${R.rng || R.err}｜${R.live}｜烘焙段核對最大差（不含最後一天）${R.chk}、（含）${R.chk0}｜差值 ${(R.det || []).length} 項、原因不明 ${unk.length} 項｜${R.tag}｜JS ${errs.length - e0}${sw ? "｜⚠ 橫向" : ""}`);
               console.log("   近幾列：" + (R.rows || []).join(" ‖ "));
-              console.log("   核對差前 12（差、組、欄位、索引）：" + JSON.stringify(R.det));
+              (R.det || []).slice(0, 12).forEach(x => console.log(`   ${x.why ? "· 已知" : "⚠ 不明"} 差 ${x.d}｜${x.grp}｜${x.f}｜${x.day}${x.why ? "｜" + x.why : ""}`));
               if (!g) bad++;
             }
           }
