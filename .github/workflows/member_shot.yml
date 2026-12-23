@@ -186,12 +186,17 @@ jobs:
               };
               const R = [];
               await pg.locator("nav button[data-p='signal']").first().click().catch(() => {}); await pg.waitForTimeout(3000);
-              R.push(await chk("單支"));
               await pg.waitForSelector("#spCb option:nth-child(3)", { state: "attached", timeout: 60000 }).catch(() => {});
+              const one = await pg.evaluate(() => [...document.querySelectorAll("#spCb option")].map(o => o.value).filter(v => v && !v.startsWith("◆")));   // 頁面會記住上次選的組合 → 明確選一支單支
+              if (one[0]) { await pg.selectOption("#spCb", one[0]); await pg.waitForTimeout(4000); }
+              R.push(await chk("單支 " + (one[0] || "?")));
               const opt = await pg.evaluate(() => [...document.querySelectorAll("#spCb option")].map(o => o.value).filter(v => v.startsWith("◆")));
               if (opt[0]) { await pg.selectOption("#spCb", opt[0]); await pg.waitForTimeout(4000); R.push(await chk("組合")); }
-              await pg.locator("nav button[data-p='lab']").first().click().catch(() => {}); await pg.waitForTimeout(6000);
-              R.push(await chk("原型研究"));
+              const hasLab = await pg.locator("nav button[data-p='lab']").count();
+              if (hasLab) { await pg.locator("nav button[data-p='lab']").first().click().catch(() => {}); await pg.waitForTimeout(8000);
+                const inLab = await pg.evaluate(() => { const p = document.querySelector("#p-signal"); return !!(p && p.classList.contains("lab")); });
+                const o = await chk("原型研究"); o.where += inLab ? "（已在原型研究頁）" : "（✗ 沒切到原型研究頁）"; if (!inLab) o.err = "沒切到原型研究頁"; R.push(o); }
+              else console.log(`· ${w}px 這個身分沒有原型研究頁（管理者才有），略過`);
               await pg.evaluate(() => { const c = document.getElementById("sEqCard"); if (c) c.scrollIntoView({ block: "center" }); }).catch(() => {}); await pg.waitForTimeout(800);
               await pg.locator("#sEqCard").screenshot({ path: `shots/eqrng_${w}.png` }).catch(() => {});
               for (const o of R) {
