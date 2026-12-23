@@ -1,19 +1,19 @@
 {
-"asof": "2026-12-23T06:47+00:00",
+"asof": "2026-12-23T07:17+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。同一事件第一次出現就定版，之後改判 ver+1、舊版留 hist；boot＝影子開跑當下已在的卡（first_seen 不是真的首見，事後打分不算）。",
 "count": {
-"events": 161,
-"judged": 47,
+"events": 164,
+"judged": 48,
 "tg_candidate": 2,
-"new": 2,
+"new": 3,
 "rejudged": 2
 },
 "by_rule": {
 "R00": {
-"n": 23,
+"n": 24,
 "dir": {
-"unknown": 23
+"unknown": 24
 }
 },
 "R02": {
@@ -23,9 +23,9 @@
 }
 },
 "R09": {
-"n": 2,
+"n": 3,
 "dir": {
-"neutral": 2
+"neutral": 3
 }
 },
 "R13": {
@@ -38,12 +38,6 @@
 "n": 2,
 "dir": {
 "neg": 2
-}
-},
-"R11": {
-"n": 1,
-"dir": {
-"neg": 1
 }
 },
 "R07": {
@@ -67,6 +61,95 @@
 },
 "events": [
 {
+"id": "J12231517-000",
+"first_seen": "2026-12-23T07:17+00:00",
+"boot": null,
+"keys": [
+"台股命運與輝達同步！謝金河點名1人退休，背後訊號值得玩味",
+"輝達與台股如命運共同體謝金河點名1人退休訊號值得玩味|產業動態|財經"
+],
+"ver": 0,
+"hist": [],
+"title": "輝達與台股如命運共同體 謝金河點名1人退休訊號值得玩味 | 產業動態 | 財經",
+"title_en": null,
+"src": "NOWnews",
+"u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9VRERvbXl2aGVLa0UyVHhtRk0yTEpzVHN2VXBIMnBxQUFxazZsTGJIN1N1QmVGQ1FjOUZYSXBYTWVBZVlVdUlOY0hTNGU?oc=5",
+"score": 26,
+"official": false,
+"n_src": 2,
+"codes": [],
+"latest": "2026-12-23T02:42+00:00",
+"last_seen": "2026-12-23T07:17+00:00"
+},
+{
+"id": "J12231517-001",
+"first_seen": "2026-12-23T07:17+00:00",
+"boot": null,
+"keys": [
+"櫃買永續債發行金額達標！明年招手聯發科",
+"聯發科在台要用債券籌資了！聯發科明年或首發公司債、永續債規劃中",
+"聯發科明年有望發公司債後續再評估永續債"
+],
+"ver": 1,
+"hist": [],
+"title": "聯發科在台要用債券籌資了！ 聯發科明年或首發公司債、永續債規劃中",
+"title_en": null,
+"src": "Yahoo 股市",
+"u": "https://tw.news.yahoo.com/%E8%81%AF%E7%99%BC%E7%A7%91%E5%9C%A8%E5%8F%B0%E8%A6%81%E7%94%A8%E5%82%B5%E5%88%B8%E7%B1%8C%E8%B3%87%E4%BA%86-%E8%81%AF%E7%99%BC%E7%A7%91%E6%98%8E%E5%B9%B4%E6%88%96%E9%A6%96%E7%99%BC%E5%85%AC%E5%8F%B8%E5%82%B5-%E6%B0%B8%E7%BA%8C%E5%82%B5%E8%A6%8F%E5%8A%83%E4%B8%AD-024828429.html",
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"2454"
+],
+"latest": "2026-12-23T06:42+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2454",
+"name": "聯發科",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-23T07:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12231517-002",
+"first_seen": "2026-12-23T07:17+00:00",
+"boot": null,
+"keys": [
+"Hezbollahstepsupanti-governmentprotestsi",
+"HezbollahsupportersandLebanesesecurityfo",
+"HezbollahsupportersclashwithLebanesesecu"
+],
+"ver": 0,
+"hist": [],
+"title": "Hezbollah supporters and Lebanese security forces clash near government headquarters in Beirut",
+"title_en": null,
+"src": "美聯社",
+"u": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNVnRRNkpZNS1nLWE4VzFmY3czd09tS3ZxUzZfNnBmUFBhOWdtRVR5YnBDdFZsMXNYODdSc0FlaEdoYndBUWVPb2g5NThGcWNJQ3ljTE5LOTF6WE9wRXR4WTNEMU5UeHBTZnF0ZHBkUFlvcmo2XzVVWWZWaVZ6Um16dGJFbWF3eWYtbkZYd0w1cEVkblRhYm9QdzJMdzJKSU1KV0R0bXAyUmRfbFFsd1l0ZUM3ODJGV2gwRGlHeEdGNi1aZHFHWlZPV1pOek52bVZLTGtvNENhcXdEYzhHeWprQXhsX005Slk?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-23T06:45+00:00",
+"last_seen": "2026-12-23T07:17+00:00"
+},
+{
 "id": "J12231447-000",
 "first_seen": "2026-12-23T06:47+00:00",
 "boot": null,
@@ -84,7 +167,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T06:23+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12231447-001",
@@ -106,7 +189,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-23T14:35+08:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12231417-000",
@@ -191,7 +274,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-23T12:33+08:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12231342-001",
@@ -211,7 +294,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T04:29+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12231342-002",
@@ -231,7 +314,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T12:20+08:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12231342-003",
@@ -272,7 +355,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-23T10:23+08:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12231317-000",
@@ -317,7 +400,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-23T05:22+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -380,8 +463,8 @@
 "codes": [
 "2540"
 ],
-"latest": "2026-12-23T06:14+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"latest": "2026-12-23T14:56+08:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -520,7 +603,7 @@
 "2883"
 ],
 "latest": "2026-12-23T05:01+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -656,7 +739,7 @@
 "4540"
 ],
 "latest": "2026-12-23T04:04+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -701,7 +784,7 @@
 "6753"
 ],
 "latest": "2026-12-23T03:44+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -745,7 +828,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-23T14:18+08:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12231151-002",
@@ -769,7 +852,7 @@
 "2454"
 ],
 "latest": "2026-12-23T03:39+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -821,6 +904,7 @@
 "boot": null,
 "keys": [
 "國安基金曾5天內大虧92%？阮清華：9次護盤全獲利",
+"國安基金曾「5天虧92%」？阮清華澄清：全獲利出場",
 "國安基金曾護盤5天慘賠92％？阮清華揭真相9次救市全獲利",
 "國安基金首次護盤大虧9成？阮清華：9次護盤退場均獲利"
 ],
@@ -832,10 +916,10 @@
 "u": "https://www.cna.com.tw/news/afe/202612230047.aspx",
 "score": 20,
 "official": false,
-"n_src": 3,
+"n_src": 4,
 "codes": [],
-"latest": "2026-12-23T03:25+00:00",
-"last_seen": "2026-12-23T04:52+00:00"
+"latest": "2026-12-23T06:45+00:00",
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12231151-005",
@@ -880,7 +964,7 @@
 "4540"
 ],
 "latest": "2026-12-23T11:21+08:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -971,7 +1055,7 @@
 "9802"
 ],
 "latest": "2026-12-23T03:34+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1101,7 +1185,7 @@
 "2428"
 ],
 "latest": "2026-12-23T02:54+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1145,7 +1229,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-23T02:22+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12231046-001",
@@ -1545,7 +1629,7 @@
 "2330"
 ],
 "latest": "2026-12-23T06:02+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1866,7 +1950,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T16:15-05:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1928,7 +2012,7 @@
 "2882"
 ],
 "latest": "2026-12-22T20:10+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1975,7 +2059,7 @@
 "6271"
 ],
 "latest": "2026-12-23T02:37+08:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2155,7 +2239,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T17:09+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12230247-001",
@@ -2512,7 +2596,7 @@
 "2412"
 ],
 "latest": "2026-12-23T03:00+08:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2625,7 +2709,7 @@
 "2881"
 ],
 "latest": "2026-12-22T18:55+08:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2672,7 +2756,7 @@
 "2890"
 ],
 "latest": "2026-12-22T09:48+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2790,7 +2874,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T05:25+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12230017-001",
@@ -2817,7 +2901,7 @@
 "2753"
 ],
 "latest": "2026-12-23T09:08+08:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3293,6 +3377,7 @@
 "keys": [
 "AdditionsandRevisionstotheEntityList",
 "Nvidia-backedUbitusaddedtoUSEntityList,c",
+"《台股瞭望台》美眾院過晶片法案對中管制再升級等5則",
 "優必達遭納入美國實體管制清單恐掀寒蟬效應|產業熱點|產業",
 "台企「長頴」列美黑名單AIT半年前早示警：涉2億美元輝達晶片走私-國際",
 "台灣10企業、2人遭列美國黑名單！胡采蘋點名「這公司」曾獲輝達投資：太像Mega",
@@ -3301,6 +3386,7 @@
 "周末精選／普發萬元最快1月底前入帳美國安黑名單驚見十台廠、記憶體三陰影籠罩|政經",
 "川普質疑晶片出口管制法案！警告晶片股恐大跌未承諾簽署",
 "從輝達B300到物流報關！他拆解美國黑名單驚見台灣AI灰色轉運鏈",
+"德晉科技遭列管制清單和海投資火速辭董事及法人代表",
 "捲入美出口管制名單風波智邦澄清「未遭列管」、全面停用華運物流",
 "晶片出口管制法案衝擊AI類股美股開低",
 "晶片出口管制添變數！美股收跌台積電ADR摔逾3%",
@@ -3318,64 +3404,10 @@
 "美國會通過「史上最嚴」晶片出口管制法案經濟部回應了",
 "美國會通過晶片出口管制法案經部：台廠將與客戶遵守法規",
 "美國眾院331比0通過AI晶片管制法案中國半導體行業協會發聲明",
-"美擴大晶片出口管制「黑名單」台灣上榜占逾1/4",
-"美晶片出口管制添AI疑慮股匯齊挫新台幣終止連2升",
-"美最新出口黑名單台灣10企業2人入列"
+"美擴大晶片出口管制「黑名單」台灣上榜占逾1/4"
 ],
-"ver": 100,
+"ver": 102,
 "hist": [
-{
-"judge_dir": "mixed",
-"judge_dir_zh": "多空交雜",
-"judge_targets": [
-{
-"code": "TAIEX",
-"name": "加權指數",
-"market": "",
-"role": "index",
-"dir": "mixed"
-}
-],
-"judge_conf": 95,
-"judge_conf_lv": "高",
-"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
-"judge_rule": "R01",
-"judge_plus": [
-"官方+15",
-"11家+10"
-],
-"judge_ts": "2026-12-23T05:58+00:00",
-"judge_horizon": "event",
-"tg_candidate": true,
-"score_after": null,
-"ver": 95
-},
-{
-"judge_dir": "neutral",
-"judge_dir_zh": "中性",
-"judge_targets": [
-{
-"code": "2330",
-"name": "台積電",
-"market": "",
-"role": "direct",
-"dir": "neutral"
-}
-],
-"judge_conf": 90,
-"judge_conf_lv": "高",
-"judge_why": "R09：盤勢報導（已反應），不追判方向",
-"judge_rule": "R09",
-"judge_plus": [
-"21家+10",
-"有數字+10"
-],
-"judge_ts": "2026-12-23T05:58+00:00",
-"judge_horizon": "event",
-"tg_candidate": false,
-"score_after": null,
-"ver": 96
-},
 {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -3453,21 +3485,8 @@
 "tg_candidate": true,
 "score_after": null,
 "ver": 99
-}
-],
-"title": "美眾院331比0無異議通過晶片出口管制法案阻AI技術流向中國！川普擬否決",
-"title_en": null,
-"src": "新頭殼",
-"u": "https://newtalk.tw/news/view/2026-12-22/1078175",
-"score": 40,
-"official": false,
-"n_src": 21,
-"codes": [
-"2330"
-],
-"latest": "2026-12-23T14:43+08:00",
-"last_seen": "2026-12-23T06:47+00:00",
-"j": {
+},
+{
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
 "judge_targets": [
@@ -3494,6 +3513,70 @@
 "21家+10"
 ],
 "judge_ts": "2026-12-23T06:47+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"ver": 100
+},
+{
+"judge_dir": "mixed",
+"judge_dir_zh": "多空交雜",
+"judge_targets": [
+{
+"code": "TAIEX",
+"name": "加權指數",
+"market": "",
+"role": "index",
+"dir": "mixed"
+}
+],
+"judge_conf": 95,
+"judge_conf_lv": "高",
+"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
+"judge_rule": "R01",
+"judge_plus": [
+"官方+15",
+"12家+10"
+],
+"judge_ts": "2026-12-23T07:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": true,
+"score_after": null,
+"ver": 101
+}
+],
+"title": "智邦衰捲美國出口管制風暴！股價慘摜跌停、載板與CCL倒一片",
+"title_en": null,
+"src": "新頭殼",
+"u": "https://newtalk.tw/news/view/2026-12-22/1078217",
+"score": 40,
+"official": false,
+"n_src": 21,
+"codes": [
+"2330"
+],
+"latest": "2026-12-23T14:43+08:00",
+"last_seen": "2026-12-23T07:17+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 80,
+"judge_conf_lv": "高",
+"judge_why": "R09：盤勢報導（已反應），不追判方向",
+"judge_rule": "R09",
+"judge_plus": [
+"21家+10"
+],
+"judge_ts": "2026-12-23T07:17+00:00",
 "judge_horizon": "event",
 "tg_candidate": false,
 "score_after": null
@@ -3611,7 +3694,7 @@
 "6842"
 ],
 "latest": "2026-12-22T02:59+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3922,7 +4005,7 @@
 ],
 "ver": 1,
 "hist": [],
-"title": "乾瞻（7898）公告本公司董事長辭任",
+"title": "宇辰系統（7813）公告本公司董事辭任",
 "title_en": null,
 "src": "公開資訊觀測站",
 "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
@@ -3930,10 +4013,11 @@
 "official": true,
 "n_src": 1,
 "codes": [
+"7813",
 "7898"
 ],
 "latest": "2026-12-22T12:03+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -4473,7 +4557,7 @@
 "2317"
 ],
 "latest": "2026-12-22T08:59+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -4521,6 +4605,7 @@
 "抱緊台積電大腿！「這大廠」在手訂單飆1709億目標價上看400元",
 "美晶片管制法案衝擊AI產業前景！美股費半重挫4.57％台積電ADR跌3.06%",
 "美股早盤／晶片管制法案引擔憂！美股3跌1漲「費半重挫5%」ASML跌5%、台積電",
+"美股進場良機來了？外媒曝台積電內部人士最近在「這價位」買進",
 "美股｜晶片管制法重擊三大指數連4紅止步費半崩4.6％台積電ADR跌逾3％",
 "聯電ADR22日下跌0.50美元跌幅3.77%折台股84.52元",
 "證實晶片管制法案送上桌川普稱「再看看」、又提台積電擴廠"
@@ -4610,14 +4695,14 @@
 "u": "https://tw.stock.yahoo.com/news/38k%E6%81%90%E4%B8%8D%E4%BF%9D-%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4%E6%80%A5%E6%AE%BA%E9%80%BE800%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E7%9B%A4%E5%89%8D%E8%B7%8C5-131612421.html",
 "score": 40,
 "official": false,
-"n_src": 12,
+"n_src": 13,
 "codes": [
 "2308",
 "2330",
 "2454"
 ],
-"latest": "2026-12-23T14:24+08:00",
-"last_seen": "2026-12-23T06:47+00:00",
+"latest": "2026-12-23T06:49+00:00",
+"last_seen": "2026-12-23T07:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -4662,7 +4747,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T11:41+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12222142-024",
@@ -4683,7 +4768,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T09:36+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12222142-025",
@@ -4703,7 +4788,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T09:33+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12222142-026",
@@ -4723,7 +4808,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T08:52+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12222142-027",
@@ -4743,7 +4828,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T03:27+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12222142-028",
@@ -4763,7 +4848,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:35+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12222142-029",
@@ -4784,7 +4869,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:30+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12222142-030",
@@ -4804,7 +4889,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:03+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12222142-031",
@@ -4824,7 +4909,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T23:46+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12222142-032",
@@ -4845,7 +4930,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T23:19+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12222142-033",
@@ -4865,7 +4950,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T23:07+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12222142-034",
@@ -4906,7 +4991,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-22T03:11+00:00",
-"last_seen": "2026-12-23T06:47+00:00"
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12222142-036",
@@ -5035,22 +5120,23 @@
 "boot": true,
 "keys": [
 "2040年全面禁售燃油汽機車？交通部5大澄清|生活",
+"2040年禁售燃油汽機車？交通部5大澄清：不禁售、不限購傳言源自車安中心討論方案",
 "2040禁售燃油汽機車？網傳2030限制審驗…交通部5點澄清：2050非退場期限",
 "交通部澄清無禁售燃油汽機車政策！重申2040電動車市售比100%非禁售時程|交通",
 "禁售燃油汽機車?交通部澄清：不會禁售、將以2040年車輛電動化為目標努力"
 ],
 "ver": 0,
 "hist": [],
-"title": "2040年全面禁售燃油汽機車？交通部5大澄清| 生活",
+"title": "禁售燃油汽機車? 交通部澄清：不會禁售、將以2040年車輛電動化為目標努力",
 "title_en": null,
-"src": "三立新聞",
-"u": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1aeDlWSUZEV0x6UkNNSWNLNng2TFZXd2NVdzgwUlhPbW5oLVdRUnZDUUVoM1lTQzYwb09rSEtOQmhtbXJucGx0cg?oc=5",
+"src": "鉅亨",
+"u": "https://news.cnyes.com/news/id/6701784",
 "score": 20,
 "official": false,
-"n_src": 4,
+"n_src": 5,
 "codes": [],
-"latest": "2026-12-22T12:34+00:00",
-"last_seen": "2026-12-22T15:02+00:00"
+"latest": "2026-12-23T06:46+00:00",
+"last_seen": "2026-12-23T07:17+00:00"
 },
 {
 "id": "J12222142-042",
