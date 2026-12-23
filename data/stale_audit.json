@@ -1,6 +1,8 @@
 {
- "asof": "2026-12-23 22:08",
- "first_stale": {},
+ "asof": "2026-12-23 22:40",
+ "first_stale": {
+  "docs/data/pick_edm.json#aetf_h_00415A|EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕": "2026-12-23"
+ },
  "rows": [
   {
    "name": "新聞重要度評分（M18＋M22，週報必收 Top 10 依據）",
@@ -166,11 +168,11 @@
   {
    "name": "法說目標帳本",
    "path": "docs/data/ir/targets.json",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "freq": "ev",
    "allow": 15,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml ir_targets.py（原料：W 逐字稿）",
    "who": "雲端",
@@ -179,15 +181,7 @@
    "cid": "ir_targets",
    "allow_until": null,
    "paused": false,
-   "at": "2026-12-23",
-   "up_info": [
-    {
-     "up": "ir_tr",
-     "first_newer": "2026-12-22",
-     "up_last": "2026-12-22",
-     "lag_td": 1
-    }
-   ]
+   "at": "2026-12-23"
   },
   {
    "name": "法說重磅",
@@ -3046,12 +3040,12 @@
   {
    "name": "EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00415A",
-   "date": "2026-12-23",
+   "date": "2026-12-21",
    "freq": "td",
    "allow": 0,
-   "lag_td": 0,
-   "days": 0,
-   "stale": false,
+   "lag_td": 1,
+   "days": 2,
+   "stale": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
    "note": "",
@@ -4450,7 +4444,7 @@
    "block_streak": null
   },
   {
-   "name": "EDM 根因追蹤・12/23 台股重挫〔rc_root〕",
+   "name": "EDM 根因追蹤〔rc_root〕",
    "path": "docs/data/pick_edm.json#rc_root",
    "date": "2026-12-23",
    "freq": "td",
@@ -4460,13 +4454,13 @@
    "stale": false,
    "owner": "雲端 root_cause.yml＋雲端 daily.yml（每日戰情更新） tools/pick_edm.py（root_cause_edm）",
    "who": "雲端",
-   "note": "",
+   "note": "今天核對沒過、沒出卡（上次通過 12-23）：費城半導體 2026-12-22 漲跌：卡上 -4.57／重算 None",
    "why": [],
-   "blocked": false,
+   "blocked": true,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 1
   },
   {
    "name": "EDM 產業動向・AI 研究報告・產業研究〔res〕",
@@ -4623,11 +4617,11 @@
   {
    "name": "EDM 上櫃借券・上櫃借券〔sbl_otc〕",
    "path": "docs/data/pick_edm.json#sbl_otc",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -4680,11 +4674,11 @@
   {
    "name": "EDM 融資 × 指數 × 體感・市場體感〔senti_mf〕",
    "path": "docs/data/pick_edm.json#senti_mf",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_sentiment）",
    "who": "雲端",
@@ -5862,11 +5856,11 @@
   {
    "name": "研究文：維持率 120／斷頭賣壓／換月價差",
    "path": "docs/data/art/maint_120.json",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml tools/maint_120.py",
    "who": "雲端",
@@ -7220,7 +7214,7 @@
    "paused": false
   }
  ],
- "n_stale": 0,
+ "n_stale": 1,
  "tg_day": "2026-12-23",
  "fp": {
   "insider_mp": {
