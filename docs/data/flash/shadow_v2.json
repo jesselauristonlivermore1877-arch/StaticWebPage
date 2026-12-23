@@ -1,8 +1,8 @@
 {
- "asof": "2026-12-23T04:02+00:00",
+ "asof": "2026-12-23T04:16+00:00",
  "rule": "影子排序 v2（D10／M94）：官方 40＋來源家數×8（上限 40）＋PTT ≥50 推 10／≥100 推 20＋意見領袖 5；同事件一卡；快訊＋產業訊息＋美國官方互通。不影響正式快訊。",
  "inputs": {
-  "news_live": 22771,
+  "news_live": 23018,
   "us_official": 117,
   "ptt": 32,
   "kol_names": 0
@@ -11,17 +11,18 @@
  "cards": [
   {
    "score": 80,
-   "why": "官方 +40（Federal Register）；11 家 +40",
+   "why": "官方 +40（Federal Register）；12 家 +40",
    "title": "Additions and Revisions to the Entity List",
    "title_zh": "美出口管制黑名單出爐！台灣12個實體入列 別名也受管制？一次看懂BIS規定",
    "src": "Federal Register",
    "u": "https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list",
    "official": true,
-   "n_src": 11,
+   "n_src": 12,
    "srcs": [
     "DIGITIMES",
     "ETtoday",
     "Federal Register",
+    "MoneyDJ",
     "Yahoo 股市",
     "三立新聞",
     "中時新聞網",
@@ -81,6 +82,78 @@
   {
    "score": 56,
    "why": "官方 +40（公開資訊觀測站）；2 家 +16",
+   "title": "龍德造船（6753）澄清媒體報導",
+   "title_zh": "龍德造船（6753）澄清媒體報導",
+   "src": "公開資訊觀測站",
+   "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+   "official": true,
+   "n_src": 2,
+   "srcs": [
+    "MoneyDJ",
+    "公開資訊觀測站"
+   ],
+   "codes": [
+    "6753"
+   ],
+   "ptt": null,
+   "ptt_title": null,
+   "pools": [
+    "快訊",
+    "產業訊息"
+   ],
+   "latest": "2026-12-23T03:44+00:00",
+   "also": [
+    {
+     "t": "龍德造船（6753）澄清媒體報導",
+     "src": "公開資訊觀測站",
+     "u": "https://mopsov.twse.com.tw/mops/web/t05st02"
+    },
+    {
+     "t": "龍德造船 澄清媒體報導 - 頭條新聞 - 新聞",
+     "src": "MoneyDJ",
+     "u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVHBrYktUT1lTaDBYS1pQekRnQmx1enpvb0dmbU1mM2Q3NlA2Z21BM0VWS0pFbkxGa1lIVk1DckVXRXhiRUo0YklfNHZSX2NJdEoyN1M5ZktfQ19GNF9JcW16bzJtcmdJd0djOF9rQ05tbUtjUWJISF9MOGI2bjRrNzRveVV5RFRvNW5ZMWgzU0hOZw?oc=5"
+    }
+   ]
+  },
+  {
+   "score": 56,
+   "why": "官方 +40（公開資訊觀測站）；2 家 +16",
+   "title": "鈺齊-KY（9802）澄清2026/12/22經濟日報及2026/12/23工商時報有關報導",
+   "title_zh": "鈺齊-KY（9802）澄清2026/12/22經濟日報及2026/12/23工商時報有關報導",
+   "src": "公開資訊觀測站",
+   "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+   "official": true,
+   "n_src": 2,
+   "srcs": [
+    "MoneyDJ",
+    "公開資訊觀測站"
+   ],
+   "codes": [
+    "9802"
+   ],
+   "ptt": null,
+   "ptt_title": null,
+   "pools": [
+    "快訊",
+    "產業訊息"
+   ],
+   "latest": "2026-12-23T03:34+00:00",
+   "also": [
+    {
+     "t": "鈺齊-KY（9802）澄清2026/12/22經濟日報及2026/12/23工商時報有關報導",
+     "src": "公開資訊觀測站",
+     "u": "https://mopsov.twse.com.tw/mops/web/t05st02"
+    },
+    {
+     "t": "鈺齊-KY 澄清2026/12/22經濟日報及2026/12/23工商時報有關報導 - 頭條新聞 - 新聞",
+     "src": "MoneyDJ",
+     "u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUk1ZTEtuYTdPWWh2bUdfSlpWMDZEcng3eGJhM1pGYTd0dV91OVJwU2RSUWM4X3JDa0VhamwwQ0EyaDhyZnlLRFRDeXZOcDVFVmU1OTd0RkRydFZ5Mm5yTlBmMDBfNy1rMnprLU1NX0dxR0lXRVZnb2RWVFJ3N21BdUZPQXFCcms1c0JsZFRHZk9hZw?oc=5"
+    }
+   ]
+  },
+  {
+   "score": 56,
+   "why": "官方 +40（公開資訊觀測站）；2 家 +16",
    "title": "興勤（2428）澄清經濟日報報導",
    "title_zh": "興勤（2428）澄清經濟日報報導",
    "src": "公開資訊觀測站",
@@ -133,16 +206,10 @@
    "ptt": null,
    "ptt_title": null,
    "pools": [
-    "快訊",
     "產業訊息"
    ],
    "latest": "2026-12-22T02:59+00:00",
    "also": [
-    {
-     "t": "瑞宇（6842）澄清媒體報導",
-     "src": "公開資訊觀測站",
-     "u": "https://mopsov.twse.com.tw/mops/web/t05st02"
-    },
     {
      "t": "瑞宇 澄清媒體報導 - 頭條新聞 - 新聞",
      "src": "MoneyDJ",
@@ -168,59 +235,13 @@
    "ptt": null,
    "ptt_title": null,
    "pools": [
-    "快訊"
-   ],
-   "latest": "2026-12-23T03:59+00:00",
-   "also": []
-  },
-  {
-   "score": 48,
-   "why": "官方 +40（公開資訊觀測站）；1 家 +8",
-   "title": "龍德造船（6753）澄清媒體報導",
-   "title_zh": "龍德造船（6753）澄清媒體報導",
-   "src": "公開資訊觀測站",
-   "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
-   "official": true,
-   "n_src": 1,
-   "srcs": [
-    "公開資訊觀測站"
-   ],
-   "codes": [
-    "6753"
-   ],
-   "ptt": null,
-   "ptt_title": null,
-   "pools": [
-    "快訊"
-   ],
-   "latest": "2026-12-23T03:39+00:00",
-   "also": []
-  },
-  {
-   "score": 48,
-   "why": "官方 +40（公開資訊觀測站）；1 家 +8",
-   "title": "鈺齊-KY（9802）澄清2026/12/22經濟日報及2026/12/23工商時報有關報導",
-   "title_zh": "鈺齊-KY（9802）澄清2026/12/22經濟日報及2026/12/23工商時報有關報導",
-   "src": "公開資訊觀測站",
-   "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
-   "official": true,
-   "n_src": 1,
-   "srcs": [
-    "公開資訊觀測站"
-   ],
-   "codes": [
-    "9802"
-   ],
-   "ptt": null,
-   "ptt_title": null,
-   "pools": [
     "快訊",
     "產業訊息"
    ],
-   "latest": "2026-12-23T03:25+00:00",
+   "latest": "2026-12-23T03:59+00:00",
    "also": [
     {
-     "t": "鈺齊-KY（9802）澄清2026/12/22經濟日報及2026/12/23工商時報有關報導",
+     "t": "全球傳動（4540）澄清115/12/23工商時報報導",
      "src": "公開資訊觀測站",
      "u": "https://mopsov.twse.com.tw/mops/web/t05st02"
     }
@@ -261,8 +282,8 @@
   {
    "score": 48,
    "why": "官方 +40（公開資訊觀測站）；1 家 +8",
-   "title": "宇辰系統（7813）公告本公司董事辭任",
-   "title_zh": "宇辰系統（7813）公告本公司董事辭任",
+   "title": "乾瞻（7898）公告本公司董事長辭任",
+   "title_zh": "乾瞻（7898）公告本公司董事長辭任",
    "src": "公開資訊觀測站",
    "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
    "official": true,
@@ -271,7 +292,6 @@
     "公開資訊觀測站"
    ],
    "codes": [
-    "7813",
     "7898"
    ],
    "ptt": null,
@@ -280,11 +300,84 @@
     "快訊"
    ],
    "latest": "2026-12-22T12:03+00:00",
+   "also": []
+  },
+  {
+   "score": 40,
+   "why": "20 家 +40",
+   "title": "美眾院全票通過晶片出口管制法案 美股主指多收漲、台積電ADR上漲0.84％",
+   "title_zh": "美眾院全票通過晶片出口管制法案 美股主指多收漲、台積電ADR上漲0.84％",
+   "src": "新頭殼",
+   "u": "https://newtalk.tw/news/view/2026-12-22/1078154",
+   "official": false,
+   "n_src": 20,
+   "srcs": [
+    "BBC",
+    "DIGITIMES",
+    "ETtoday",
+    "MarketWatch",
+    "MoneyDJ",
+    "Yahoo Finance",
+    "Yahoo 股市",
+    "三立新聞",
+    "中央社",
+    "中時新聞網",
+    "工商時報",
+    "新頭殼",
+    "東森財經新聞",
+    "科技新報",
+    "經濟日報",
+    "聯合新聞網",
+    "自由財經",
+    "財訊",
+    "鉅亨",
+    "風傳媒"
+   ],
+   "codes": [
+    "2330"
+   ],
+   "ptt": null,
+   "ptt_title": null,
+   "pools": [
+    "快訊",
+    "產業訊息"
+   ],
+   "latest": "2026-12-23T04:00+00:00",
    "also": [
     {
-     "t": "乾瞻（7898）公告本公司董事長辭任",
-     "src": "公開資訊觀測站",
-     "u": "https://mopsov.twse.com.tw/mops/web/t05st02"
+     "t": "美眾院331比0無異議通過晶片出口管制法案阻AI技術流向中國！川普擬否決",
+     "src": "新頭殼",
+     "u": "https://newtalk.tw/news/view/2026-12-22/1078175"
+    },
+    {
+     "t": "智邦衰捲美國出口管制風暴！股價慘摜跌停、載板與CCL倒一片",
+     "src": "新頭殼",
+     "u": "https://newtalk.tw/news/view/2026-12-22/1078217"
+    },
+    {
+     "t": "美國會通過晶片出口管制法案 經部：台廠將與客戶遵守法規",
+     "src": "中央社",
+     "u": "https://www.cna.com.tw/news/afe/202612220154.aspx"
+    },
+    {
+     "t": "美國會通過「史上最嚴」晶片出口管制法案  經濟部回應了",
+     "src": "新頭殼",
+     "u": "https://newtalk.tw/news/view/2026-12-22/1078266"
+    },
+    {
+     "t": "美晶片出口管制添AI疑慮 股匯齊挫新台幣終止連2升",
+     "src": "中央社",
+     "u": "https://www.cna.com.tw/news/afe/202612220249.aspx"
+    },
+    {
+     "t": "晶片出口管制法案衝擊AI類股　美股開低",
+     "src": "經濟日報",
+     "u": "https://money.udn.com/money/story/123398/9956486"
+    },
+    {
+     "t": "晶片出口管制添變數！美股收跌　台積電ADR摔逾3%",
+     "src": "Yahoo 股市",
+     "u": "https://tw.news.yahoo.com/%E6%99%B6%E7%89%87%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%E6%B7%BB%E8%AE%8A%E6%95%B8-%E7%BE%8E%E8%82%A1%E6%94%B6%E8%B7%8C-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E6%91%94%E9%80%BE3-230226118.html"
     }
    ]
   },
@@ -355,85 +448,6 @@
      "t": "川普點名台積電！預言美國將包辦全球50%晶片生產",
      "src": "鉅亨",
      "u": "https://news.cnyes.com/news/id/6702135"
-    }
-   ]
-  },
-  {
-   "score": 40,
-   "why": "20 家 +40",
-   "title": "美眾院全票通過晶片出口管制法案 美股主指多收漲、台積電ADR上漲0.84％",
-   "title_zh": "美眾院全票通過晶片出口管制法案 美股主指多收漲、台積電ADR上漲0.84％",
-   "src": "新頭殼",
-   "u": "https://newtalk.tw/news/view/2026-12-22/1078154",
-   "official": false,
-   "n_src": 20,
-   "srcs": [
-    "BBC",
-    "DIGITIMES",
-    "ETtoday",
-    "MarketWatch",
-    "MoneyDJ",
-    "Yahoo Finance",
-    "Yahoo 股市",
-    "三立新聞",
-    "中央社",
-    "中時新聞網",
-    "工商時報",
-    "新頭殼",
-    "東森財經新聞",
-    "科技新報",
-    "經濟日報",
-    "聯合新聞網",
-    "自由財經",
-    "財訊",
-    "鉅亨",
-    "風傳媒"
-   ],
-   "codes": [
-    "2330"
-   ],
-   "ptt": null,
-   "ptt_title": null,
-   "pools": [
-    "快訊",
-    "產業訊息"
-   ],
-   "latest": "2026-12-23T02:55+00:00",
-   "also": [
-    {
-     "t": "美眾院331比0無異議通過晶片出口管制法案阻AI技術流向中國！川普擬否決",
-     "src": "新頭殼",
-     "u": "https://newtalk.tw/news/view/2026-12-22/1078175"
-    },
-    {
-     "t": "智邦衰捲美國出口管制風暴！股價慘摜跌停、載板與CCL倒一片",
-     "src": "新頭殼",
-     "u": "https://newtalk.tw/news/view/2026-12-22/1078217"
-    },
-    {
-     "t": "美國會通過晶片出口管制法案 經部：台廠將與客戶遵守法規",
-     "src": "中央社",
-     "u": "https://www.cna.com.tw/news/afe/202612220154.aspx"
-    },
-    {
-     "t": "美國會通過「史上最嚴」晶片出口管制法案  經濟部回應了",
-     "src": "新頭殼",
-     "u": "https://newtalk.tw/news/view/2026-12-22/1078266"
-    },
-    {
-     "t": "美晶片出口管制添AI疑慮 股匯齊挫新台幣終止連2升",
-     "src": "中央社",
-     "u": "https://www.cna.com.tw/news/afe/202612220249.aspx"
-    },
-    {
-     "t": "晶片出口管制法案衝擊AI類股　美股開低",
-     "src": "經濟日報",
-     "u": "https://money.udn.com/money/story/123398/9956486"
-    },
-    {
-     "t": "晶片出口管制添變數！美股收跌　台積電ADR摔逾3%",
-     "src": "Yahoo 股市",
-     "u": "https://tw.news.yahoo.com/%E6%99%B6%E7%89%87%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%E6%B7%BB%E8%AE%8A%E6%95%B8-%E7%BE%8E%E8%82%A1%E6%94%B6%E8%B7%8C-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E6%91%94%E9%80%BE3-230226118.html"
     }
    ]
   },
@@ -990,35 +1004,6 @@
   },
   {
    "score": 26,
-   "why": "2 家 +16（無台股代號上限 20）；PTT 60 推 +10",
-   "title": "拿美國晶片打美軍！紐時揭伊朗無人機裝輝達晶片",
-   "title_zh": "拿美國晶片打美軍！紐時揭伊朗無人機裝輝達晶片",
-   "src": "經濟日報",
-   "u": "https://money.udn.com/money/story/5599/9957004",
-   "official": false,
-   "n_src": 2,
-   "srcs": [
-    "經濟日報",
-    "聯合新聞網"
-   ],
-   "codes": [],
-   "ptt": 60,
-   "ptt_title": "[新聞] 伊朗無人機中搜出「輝達晶片」！",
-   "pools": [
-    "快訊",
-    "產業訊息"
-   ],
-   "latest": "2026-12-23T09:53+08:00",
-   "also": [
-    {
-     "t": "拿美國晶片打美軍！紐時揭伊朗無人機裝輝達晶片| 國際焦點| 全球",
-     "src": "聯合新聞網",
-     "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAwQ0JBdDZnYlFjQ04wZ0lHWTJaWkpzejFxbjRFUDBiU1AxcmNZT0N3bEtkcXdYaGtOOEdYeHJzbmx2d1dBV2J5bFEzbVBKNU1CaFBF?oc=5"
-    }
-   ]
-  },
-  {
-   "score": 26,
    "why": "2 家 +16（無台股代號上限 20）；PTT 66 推 +10",
    "title": "才買不到一週！《大賣空》貝瑞清倉輝達 考慮放空Anthropic",
    "title_zh": "才買不到一週！《大賣空》貝瑞清倉輝達 考慮放空Anthropic",
@@ -1048,6 +1033,48 @@
   {
    "score": 24,
    "why": "3 家 +24",
+   "title": "拓展區塊鏈金融發展 凱基金、幣安、BNB Chain 三方簽署 MOU",
+   "title_zh": "拓展區塊鏈金融發展 凱基金、幣安、BNB Chain 三方簽署 MOU",
+   "src": "經濟日報",
+   "u": "https://money.udn.com/money/story/5613/9957221",
+   "official": false,
+   "n_src": 3,
+   "srcs": [
+    "MoneyDJ",
+    "三立新聞",
+    "經濟日報"
+   ],
+   "codes": [
+    "2883"
+   ],
+   "ptt": null,
+   "ptt_title": null,
+   "pools": [
+    "快訊",
+    "產業訊息"
+   ],
+   "latest": "2026-12-23T04:03+00:00",
+   "also": [
+    {
+     "t": "幣安、凱基金控與 BNB Chain 簽署 MOU 共探代幣化與數位資產解決方案",
+     "src": "經濟日報",
+     "u": "https://money.udn.com/money/story/5613/9957297"
+    },
+    {
+     "t": "幣安、凱基金控與BNB Chain簽合作備忘錄 探索代幣化、數位資產解決方案",
+     "src": "三立新聞",
+     "u": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBId0tJNjdmV2IyR2VWT2t1UzRPUkFtNzJ5cllZS0I0Y3dMb0ZpM0xYVXRXTWJkUVVFVkQ2SzlXaGJ5YlVNTGx0c9IBTEFVX3lxTE4zdXVSalBEYnp4WTZVemlYeW5tanR6MmplYnRuRkxjeTBCOEk3Z29Nb19xVUJYd0JlRl9PaVNaVmxLeWlHRTVZV0RkdUQ?oc=5"
+    },
+    {
+     "t": "凱基金攜幣安/BNB Chain 拓展區塊鏈金融版圖 - 頭條新聞 - 新聞",
+     "src": "MoneyDJ",
+     "u": "https://news.google.com/rss/articles/CBMifkFVX3lxTE90ZlFKQ095Vnp0STdjQ1ZvR1FNWjFqNm9VYmQ3SVR6aUVaRWd3OHVFUHVhelFOUm1MMWRibUlWSjVFVERHbVd1d0lDUlV3eDdiclBYRjdpVDV0XzdfUUJHMTFJSjBwTlBVbjdWeDhTQzRvVTRQSU5KUEVacVo1UQ?oc=5"
+    }
+   ]
+  },
+  {
+   "score": 24,
+   "why": "3 家 +24",
    "title": "【別再只盯輝達！】ASIC超車GPU！聯發科、世芯、創意三大天王，誰是2027最大贏家？",
    "title_zh": "【別再只盯輝達！】ASIC超車GPU！聯發科、世芯、創意三大天王，誰是2027最大贏家？",
    "src": "鉅亨",
@@ -1068,7 +1095,7 @@
     "快訊",
     "產業訊息"
    ],
-   "latest": "2026-12-23T03:37+00:00",
+   "latest": "2026-12-23T03:39+00:00",
    "also": [
     {
      "t": "ASIC全員重挫！聯發科大跌5.5%狂炸181億元　世芯、創意同步跌停噴逾110億元",
@@ -1089,6 +1116,11 @@
      "t": "江國中｜ASIC首度超車GPU！聯發科、世芯、創意三大天王怎麼選？還有這檔列入觀察名單",
      "src": "工商時報",
      "u": "https://www.ctee.com.tw/news/20261223700708-430205"
+    },
+    {
+     "t": "ASIC全員重挫！聯發科大跌5.5%狂炸181億元 世芯、創意同步跌停噴逾110億元",
+     "src": "Yahoo 股市",
+     "u": "https://news.google.com/rss/articles/CBMioAJBVV95cUxQaG9JdHpuVEhBM09ycnpCZllJcU9CX3BGRGcyTmRGd3JqWHNfTlpBVlZRRVFZdmhkbnhJR0hJQUdEM0p3ZXhrMURFR2VNbE9tdnJvRlZ0MWlkQnY3aTRmUHpVa0c4eTJ4QzV5LWw5SVV1Q25mTW1va2JoSUZHQ2gxRTE0TDMtUExYVFI1QkdjZjB3a0x1TFR2bFF3QXVvUEpscEdhWkxCTldZdnhyZUJPSkdZT1JFSURfcXh3bVdFbDhWWWNBUDRDRFBPM3NDLXBVRGlYNHpOV0p3ZFB1R1dNcTJGb1lzLUpSdUN1UTYxclF0cmg3WjZVNDd4QndlU3dpTTdiaS1KTjl6eDRhSkF2eE9MVnQ5YVlaOEw2TWsyVlM?oc=5"
     }
    ]
   },
@@ -1474,6 +1506,267 @@
   },
   {
    "score": 20,
+   "why": "6 家 +20（無台股代號上限 20）",
+   "title": "Zelenskyy claims first successful strike on Russian target using Ukrainian-made ballistic missile",
+   "title_zh": "Zelenskyy claims first successful strike on Russian target using Ukrainian-made ballistic missile",
+   "src": "華盛頓郵報",
+   "u": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQSm1lcWNDZWFzeU9lTUhMUW1CQlN4OW1NRG01ZWxhQUliVEowRjVtQ0RIaXZ5bFpNQklVRG9YdGNCbXlMa05Oam9pbnMyb21oNDJSWWxZdEFQb3BfX1BXY2dycTRiNUgwNEVteEhVNWVtU0ZfYUwyUEZVZHAxMnVsblBPNmNfSlVudjhIZkFnSHZUNzBwbUwxQWhYR0NCdHNmdVYySTlnMUk0TFdRQXUyMTNqZ0hwQlZ0NThROENFNzl6Z0VqNkQyNzNHd3FOUTB5VVBKNXlITQ?oc=5",
+   "official": false,
+   "n_src": 6,
+   "srcs": [
+    "ABC News",
+    "BBC",
+    "美聯社",
+    "華盛頓郵報",
+    "衛報",
+    "路透"
+   ],
+   "codes": [],
+   "ptt": null,
+   "ptt_title": null,
+   "pools": [
+    "產業訊息"
+   ],
+   "latest": "2026-12-23T03:54+00:00",
+   "also": [
+    {
+     "t": "Ukraine claims first successful FP-7 ballistic missile strike",
+     "src": "路透",
+     "u": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVDlVd1VsVUJROXpTOHJJOUdTUXBzbWM1Wm5ENjFQcHoyNUZIckw0SWI4aDVuemZvcmQwblZQRDdUeGlzazBSaFhNR0hGOWFQLUhQaC03S0JGMlY3cEpwSjZXRl84bktnUG5QVkhZc1VHMGxfMFVOUnJ1VXh5UXlRLVlaeEpmTWN3cHF3TlpRMHA2UkV2R1g0cW1oNUNhRUNRZ2ZOWHdOWlZLY1RzYW5yejVfcnEzQjhGWFRyZ2dPMXdPdw?oc=5"
+    },
+    {
+     "t": "Video posted by Ukrainian President purported to show first combat use of Ukrain",
+     "src": "美聯社",
+     "u": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQaTd1MnZuakd3X0hVSXB0eXF4RmZZTFdGY2ZOVElNay1xQ3Z4Q3o5dC1NbWFfY3lWN3ZVUWxuTWxCVVNmbmI4LTBsbk1jQXp0Vm9aRFZaRk1tZU1iWFZRSkVueHVnZExrUC1pLVNoajhSMWsyUEJYVFVnLVM1RWhyMGxpc1g4eXBCdWltQ0pOeEd3UGtQcEJPeE1UUTYybVdoM2FkSlJocnd1SlNUUzRsdVNNdDJJUnNqSEZaSVZPN0ZaakNhT2hJdS01bGxKel9BODNFa2h5WnBDMnlWN3R1a214WGd4S3NwOVVkMURFY2lUNzBJZzhv?oc=5"
+    },
+    {
+     "t": "First Ukrainian-made missile used to strike Russian target",
+     "src": "ABC News",
+     "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ3Fla3lrQy1DMEZWUmRaUlZWc0tfMzNreHQtbGdiNmk2QTc3a2xkNHF6XzQzeFY4OU9mRkhPcmEyb3VOTFVpTkZFekVwTEtVNk9ETWtoTjJEMWoyVXFxQXNNMWJuTmFxTXNGQUZBb0pBVEtha2dPNGZobXFMNEtFbnc2NThudjdwZ19XQW5OWlpNRElUaUVCUkg0ZmZwYWR1ajFhM1g1T0FzTnAtWmFvVFJR?oc=5"
+    },
+    {
+     "t": "Zelenskyy claims first Ukrainian-made missile used to strike Russia",
+     "src": "ABC News",
+     "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ3Fla3lrQy1DMEZWUmRaUlZWc0tfMzNreHQtbGdiNmk2QTc3a2xkNHF6XzQzeFY4OU9mRkhPcmEyb3VOTFVpTkZFekVwTEtVNk9ETWtoTjJEMWoyVXFxQXNNMWJuTmFxTXNGQUZBb0pBVEtha2dPNGZobXFMNEtFbnc2NThudjdwZ19XQW5OWlpNRElUaUVCUkg0ZmZwYWR1ajFhM1g1T0FzTnAtWmFvVFJR?oc=5"
+    },
+    {
+     "t": "Ukraine war briefing: Kyiv strikes Russia with first locally made ballistic miss",
+     "src": "衛報",
+     "u": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOZTZlVWFlUjYtT0pEU29QbnZzNGV2MWVWQnNzN2tNeWdSMUpqNWs0dExlZ20yZ3kza2R0X1MwcERQdHljWVp1d1A3amJ5by1mdVZVMkZ5Wi1IZ2JHSUpnU08yeG50bDZlVGhYVVZZZ2w2VXZ3TGRkUzZHQUFmRHdORXJUWF8xa0txemFiV2JRVm5jbUN1NXFmUzk5QXRBS1JUbGNqOHIySFYyR3ppeE1RX29XcjlMYUdyQ3pVcEwyMG9RMmE5dFdVVDdZc0piTDNCT0JiSG9GTVZSYmI3cFYtZVc2MFJkeFl6cDlz?oc=5"
+    },
+    {
+     "t": "Russian air strikes kill at least seven in Ukraine on eve of Christmas ceasefire",
+     "src": "BBC",
+     "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9vLVRuRGk0dWYzcU1OZTQ0eXNDc0w1b1NtYWhkOVl5OWg1UU5rdF9jZU54eV9JLW5ZRDJPN01xZHBsNHQ3TE1Yc19uRUV0XzF5Z2oxMExnMm5vMm1rMEE?oc=5"
+    }
+   ]
+  },
+  {
+   "score": 20,
+   "why": "3 家 +20（無台股代號上限 20）",
+   "title": "破110萬台電腦中了！跳「我不是機器人」別急驗證：密碼恐被偷走",
+   "title_zh": "破110萬台電腦中了！跳「我不是機器人」別急驗證：密碼恐被偷走",
+   "src": "ETtoday",
+   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9pdjFIWTJNYVhaUG9sNW1jejRsYU43U1JqV2hQSGVwUFMwLVV6anhnNDNfdGRSVHVIMXhGNkZZdFN0RmtlSkpBMDJRUmg2Nm9YTEFOSUd6NUxYN0wyQnfSAUtBVV95cUxOSnpGTjNNSjJ0SWRVekZvYkRNOEdURmxsamg2OVJ3LThTQVhPRnB6SW9YWll5Y2xneUMxeUVjZ18yMlVNUnd2YnhzZW8?oc=5",
+   "official": false,
+   "n_src": 3,
+   "srcs": [
+    "ETtoday",
+    "三立新聞",
+    "中時新聞網"
+   ],
+   "codes": [],
+   "ptt": null,
+   "ptt_title": null,
+   "pools": [
+    "產業訊息"
+   ],
+   "latest": "2026-12-23T03:53+00:00",
+   "also": [
+    {
+     "t": "網頁突跳「我不是機器人」別急驗證！密碼恐遭竊逾110萬台電腦中招- 生活",
+     "src": "中時新聞網",
+     "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9JcTdJYmR3NFJIdHdHUUplUjUyT2FKZnc4UF84TzdWai0zNG5xTk5QUXZSTG16NWwtbHFrOS1DUHVTT19PNXRTcThrRW5LVFhpbzZJOWhOd3NBZlZQdGRHS0xQUFpudXcwcmZla2ZR?oc=5"
+    },
+    {
+     "t": "突跳出「我不是機器人」別急驗證！密碼恐被偷光 110萬台電腦中招",
+     "src": "三立新聞",
+     "u": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9PTE43UkVGaG9KQ3JRcGRQLS11c0hyVlBUeTk0QVZ0RGdkWDhnVnBSWHJ2X2xaTHZsLVJ1eDlvM1ZHR2pHbmdIUNIBTEFVX3lxTE5FVUdoTGRzM2dJT0U2Y0x6QnFUN0ZHQnRSelc0OVA3R3JFd2luVmZiZWx4amF1UVdZMDVUbHN3QmVwMnpuM0k4Zi1ONjQ?oc=5"
+    }
+   ]
+  },
+  {
+   "score": 20,
+   "why": "3 家 +20（無台股代號上限 20）",
+   "title": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade",
+   "title_zh": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade",
+   "src": "路透",
+   "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5",
+   "official": false,
+   "n_src": 3,
+   "srcs": [
+    "CNBC",
+    "天下雜誌",
+    "路透"
+   ],
+   "codes": [],
+   "ptt": null,
+   "ptt_title": null,
+   "pools": [
+    "產業訊息"
+   ],
+   "latest": "2026-12-23T03:51+00:00",
+   "also": [
+    {
+     "t": "S&P Downgrades Nvidia Over Export Controls and Governance｜Daily News Digest｜2026",
+     "src": "天下雜誌",
+     "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5RUUtST1ItVjd6dHhtcHhXMjJBeFRSMGtOV1NJRzVfbGJwcGV2cE9TX25TRWlyaHhGanVDX1FSV0pOMzBMZno1d1JoRUlwTW1OWk9tNlVtUFBkenFYX1luakphY000bVk?oc=5"
+    },
+    {
+     "t": "AI Watch: Nvidia downgrade, US chip export bill, OpenAI and Anthropic reshape th",
+     "src": "CNBC",
+     "u": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPTEc2MV9MUW9oTnI5d1l1b2ZGcHRjMktOYVlzWTB5VzVkU0VGMUpfUFdJYmFBWWRhZEluRExFcFRtZnp4ZFNxVS1LTTZEVE05T1hua09ySjA2YUx4aUtjVGtZR0h0RFN4bUxVNzkyT3BrM3ZoZlV6RGN1c3plcEplbFRmLWZiMS16NmNmRDRvdlR4V1pvWHFmSllUY0czcnlRZ2ZJM0lBeDUyNFJEZXhWSklBVjNkUW9mbEsxaHdJTF9qWlg0bDJ3U0lCOHpNcTBHTFhtX0hwUkRwc0JQNGhjeF9xcHZoR0MzUWJv0gHwAUFVX3lxTE40ZDFwOXI2eE1pckh2ME95cDAyaHJIMGdoemw3am84WndQNjdZTGpqckZxUW1ydFU0NUpuX0ppMVBxQ0FzVzY5cjJOS0dtb3oyYWs0ckx5elFNLVN5QWtfODdkOEJ4Z2pBRGtMMTlxNWxOYjBRejA5RzRuRTlSWXpCNzdtUzg3M1ZFZjFJSjdMNzVtM3dEb2tsc0IySDRJREpid2w4dC03dUlvSTVNeTJyMHczVENpS0V1T2g1Nk9IMlhULUpYem9WLTRqUHRfNjJaUjRmQjRpbVc3alNQRkdTNXh4N0o3ZjV3X0NNS3pWeg?oc=5"
+    }
+   ]
+  },
+  {
+   "score": 20,
+   "why": "3 家 +20（無台股代號上限 20）",
+   "title": "羊年生肖套幣今起預購 每套2450元、限量7萬套",
+   "title_zh": "羊年生肖套幣今起預購 每套2450元、限量7萬套",
+   "src": "中央社",
+   "u": "https://www.cna.com.tw/news/afe/202612230066.aspx",
+   "official": false,
+   "n_src": 3,
+   "srcs": [
+    "中央社",
+    "工商時報",
+    "聯合新聞網"
+   ],
+   "codes": [],
+   "ptt": null,
+   "ptt_title": null,
+   "pools": [
+    "快訊",
+    "產業訊息"
+   ],
+   "latest": "2026-12-23T03:48+00:00",
+   "also": [
+    {
+     "t": "限量7萬套！羊年生肖套幣今起預購 每套2,450元",
+     "src": "工商時報",
+     "u": "https://www.ctee.com.tw/news/20261223700866-430301"
+    },
+    {
+     "t": "央行羊年生肖套幣今起網路預購 每套2450元、限量7萬套",
+     "src": "聯合新聞網",
+     "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBUS1U1ckJLajdYVUVYUWRtX25GLTMtaG1pSlZoZ2htN09OdF80R0VxeFFTZnVyVHBLUWtDOWU1bmlPUkdPLVNrR2pPb2dXWTRL0gFWQVVfeXFMTUdOR1dReEE0YnpMWFNCNktGV0tpSnl1WHBFY0c5ckNFa1FyX2FlTUo1X09OWkV2VmM5Q01zRFBpbnV3aFdhUVNZRkc4RjZ2NzdHa0RkMUE?oc=5"
+    }
+   ]
+  },
+  {
+   "score": 20,
+   "why": "3 家 +20（無台股代號上限 20）",
+   "title": "South Korea’s central bank hits out at government over possible relocation",
+   "title_zh": "South Korea’s central bank hits out at government over possible relocation",
+   "src": "金融時報",
+   "u": "https://www.ft.com/content/164307d7-c695-4afb-b435-a33891216744",
+   "official": false,
+   "n_src": 3,
+   "srcs": [
+    "日經",
+    "路透",
+    "金融時報"
+   ],
+   "codes": [],
+   "ptt": null,
+   "ptt_title": null,
+   "pools": [
+    "產業訊息"
+   ],
+   "latest": "2026-12-23T03:42+00:00",
+   "also": [
+    {
+     "t": "South Korea to move central bank outside Seoul in relocation drive",
+     "src": "路透",
+     "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSU5pdmk5OFMzbWxmTjR0OGpkLUI0dUptTXhNTERlQkl0c3dqSzFIbTdCTlBDc3k0QTZvX01GRV9sTDc3QnNBTS1rU2xjVUJFMXZ1bFB3TmI1X2VxbTZJcHV2TERRb05RWXZPcUQyNnh0c3VveUpyQTF4dWNyXzFqNVU3Q042UWNDU3NfNjE4MjdqaFhWOFU5aUVWVmJIUVMweTRmZ0dad2JYYi0wd1E?oc=5"
+    },
+    {
+     "t": "South Korean government says central bank to leave Seoul",
+     "src": "日經",
+     "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcEJiOUNIbkFRejliMEpOZGJRV3B3My1GMXhreTJlQzVRM2JjMXFxdGN4WUxmdDhzQ0hIbkhDR2Q5MkpNZFRXcjdvOHJzQnFoNk12QWNwWlZxdGFUaHFyYnlDMTNRMV9tazE0Q3ZzQmlZMjBRSDdwQ1FsaU5zaHZDVldKOU9fci1BNVNZd0N1Vm1RSzJvQnJVdHhmclZuTUFHOHdSNg?oc=5"
+    },
+    {
+     "t": "Bank of Korea staff vow ‘all-out war’ as government confirms relocation plan",
+     "src": "金融時報",
+     "u": "https://www.ft.com/content/14b9284d-d695-4181-9170-3ea171a21ad4?syn-25a6b1a6=1"
+    }
+   ]
+  },
+  {
+   "score": 20,
+   "why": "6 家 +20（無台股代號上限 20）",
+   "title": "Trump has first face-to-face meeting with new Israeli PM Eisenkot since his coalition ousted Netanyahu - ABC News",
+   "title_zh": "Trump has first face-to-face meeting with new Israeli PM Eisenkot since his coalition ousted Netanyahu - ABC News",
+   "src": "ABC News",
+   "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZGtjMk1KLXBOdHNXVWdwSUpvT0l1OEV3RmY0LTlPQ2RWYU5aWWZ4VXFYOXJ5SF9xMl9jdXlIaHVqeERIcHdZal92ZGpxdExIUWd0WS1oOGRNWkNjZFhRbFRPZy1QZm9YREd1eFdxN21nYlVNNC1CdEVFenFUTVRhTUhQTmZhcU1HZlE0WUNqR0dmYndZaUVJNElTVdIBoAFBVV95cUxOVVRLZXpDOVhRQXRZTUsyZ25FVEVIYTlWZlhjOUdlckV2OWhZdm5ZdDlwTWg5aThQdFZyaEJlc2J6OU12cXBOemg2TERiSDVrNXpfTl9WMVEwSWJqMWdfZjcwcXB0TzRpN0E3MGVNTEdpZjhIbXlBckxQQ1BFSFl0WHExbEpkM2xvaHJiZVI3M1FzWW5yNV9DZkJ1R2ltODVM?oc=5",
+   "official": false,
+   "n_src": 6,
+   "srcs": [
+    "ABC News",
+    "彭博",
+    "日經",
+    "紐約時報",
+    "美聯社",
+    "路透"
+   ],
+   "codes": [],
+   "ptt": null,
+   "ptt_title": null,
+   "pools": [
+    "產業訊息"
+   ],
+   "latest": "2026-12-23T03:36+00:00",
+   "also": [
+    {
+     "t": "Video Trump meets new Israeli Prime Minister Gadi Eisenkot for high-stakes talks",
+     "src": "ABC News",
+     "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9MRFVCXzV5dHJGbXRuSHlXazY2c0N6MUs3NUtVRFhHMEptVjFSU3hLWnh5WGZKX3VMTm0walhiNzYwb1REbTZ3WFBZazk?oc=5"
+    },
+    {
+     "t": "Trump and Israel's Eisenkot meet to discuss Iran, Gaza and Syria in their first ",
+     "src": "美聯社",
+     "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMzM0eEFlamJsZVN3d2lJZEljTjBBM2g4Z1BFRWZnbHBBdWdPeFp6NEIyZ1lWNFlzazRBMkN5S0FoVFlRR2NZdDQ5TTNQU05SSkh4eVh3SmlyS3hzMXJjNzBDcWpPQjlrVWlPWlNLMVhxbUdod25kNXduSXVSN291d3BHa0NtQjVXZFl1ZzZKZ0NzdEd0MWdIR1VlSl9QQQ?oc=5"
+    },
+    {
+     "t": "Trump greets Israel's Eisenkot before first face-to-face talks",
+     "src": "路透",
+     "u": "https://news.google.com/rss/articles/CBMieEFVX3lxTE90c20xZGNEdmhSRGYwOFlNOTVqWlRDLTh5QUN4cGZyWlUzakI3YUVSRGZ6bDNOb25wb2Z1b3cySXBseVM1bTBDaEhMaVRldXMyaDJFYjJaRGJKUEFWd1ZvS182V0NuRDVSZ3FMSDFTMERUSW5jaXBnNw?oc=5"
+    },
+    {
+     "t": "Trump and Israel's Eisenkot meet in first face-to-face talks",
+     "src": "日經",
+     "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQVzJzeEsyNk5BZS1neG12aVhlajJXTmY3WHNmam9JYlFZRnZuZXU5bzNpUnNYeEJCMlN5S202R092YzFBWUwtTE5FNG96dGFpTml3MVVWazI2QWd0TW41S0ZjaGd0bU81cDVRaGEwTExsVUc5UHpkbGkwT01rWVdRczA0M1dFeXFMVGRMTVJZaDBueVlhZTR5S0ZHd20ySE43b1RWejVnNmc5RmRNNjM3TXhmWEVlZ0FK?oc=5"
+    },
+    {
+     "t": "Video Trump meets with new Israel Prime Minister Eisenkot amid growing tensions ",
+     "src": "ABC News",
+     "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1NeEU3T2hPQ256eVQ1UHA0aVBsSWFrOXlpVnh5SzMwUkZHV25leFJ5b3VBSktnR3lzNmJKaW9QZVBES2gteDdPVVFFc3k?oc=5"
+    },
+    {
+     "t": "Trump, After Meeting With Israel’s Eisenkot, Warns Iran to ‘Behave’",
+     "src": "紐約時報",
+     "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQRTdWNGhJYjFkZnRHUm9LUldfY2Q3QlZMajlkUmZoRnNudHJJWGI1eEt1QUZXOTdOMzFsVHZ3ZTcyVmlub3BHS05UcGxvczZwNVlGc09LQi1jT0JaaTI5ejZfS2RfUWd2NzJYVEQtRktBckhuZEI2SW5yUVFSLTdBbmttamRNUnhC?oc=5"
+    },
+    {
+     "t": "Trump Meets with Israeli PM Eisenkot",
+     "src": "彭博",
+     "u": "https://www.bloomberg.com/news/videos/2026-12-23/trump-meets-with-israeli-pm-eisenkot-video"
+    }
+   ]
+  },
+  {
+   "score": 20,
    "why": "3 家 +20（無台股代號上限 20）",
    "title": "美時首項505(b)(2)癌症新藥獲美藥證 搶攻20億美元市場",
    "title_zh": "美時首項505(b)(2)癌症新藥獲美藥證 搶攻20億美元市場",
@@ -1652,403 +1945,115 @@
      "u": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA2cVVZcTE0cGtXWmFPUnB1T0RQY3BodzdMNUl4LXBjRTl2ak5rUDZhUW1LN0dQc1F0d09iUWJFcUZNVkpCSGRaOVVNbXdfMWM?oc=5"
     }
    ]
-  },
-  {
-   "score": 20,
-   "why": "13 家 +20（無台股代號上限 20）",
-   "title": "輝達信評遭降至AA-！標普點名兩大風險 不排除再降級",
-   "title_zh": "輝達信評遭降至AA-！標普點名兩大風險 不排除再降級",
-   "src": "鉅亨",
-   "u": "https://news.cnyes.com/news/id/6702012",
-   "official": false,
-   "n_src": 13,
-   "srcs": [
-    "CNBC",
-    "DIGITIMES",
-    "ETtoday",
-    "MoneyDJ",
-    "Yahoo Finance",
-    "Yahoo 股市",
-    "三立新聞",
-    "工商時報",
-    "彭博",
-    "標普全球",
-    "華爾街日報",
-    "路透",
-    "鉅亨"
-   ],
-   "codes": [],
-   "ptt": null,
-   "ptt_title": null,
-   "pools": [
-    "快訊",
-    "產業訊息"
-   ],
-   "latest": "2026-12-23T03:14+00:00",
-   "also": [
-    {
-     "t": "輝達信用評等遭降至「AA-」 標普點名2大風險成隱患",
-     "src": "工商時報",
-     "u": "https://www.ctee.com.tw/news/20261223700396-430702"
-    },
-    {
-     "t": "Nvidia credit rating cut by S&P because of ‘potential export-control violations’",
-     "src": "CNBC",
-     "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RdTBXR2hJbm15YlV1QUFEbmM5cTNRRGxnTHk2aHhnVVdnNmtxTVlEcDVCTDZoRlI2OHNnMXpCWkttS2tSb3FSSVVYenBBdE1feXZnNl9rLXpMMmtRRVZia2hHUm5jS3pQdUHSAW9BVV95cUxPaUJianFBNmk3VUtIV0FJWEhuVTl2czc3d051VUF4WE5QdDFwOWFFMGJHaFoySXZleHpfNnRfdzZlQ2I5cVBTUE9OWFZkRUVNd01KQjJlN1VDLUhjNHNBQnRKbDJ4Z0loUEdZYWwyUWs?oc=5"
-    },
-    {
-     "t": "S&P downgrades Nvidia rating to 'AA-'",
-     "src": "路透",
-     "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTHY0MV9sMHRpdVFMSUtKWl92cnpqSjJmc1dLVHVGN1dhLUNNNEpqMEY1eWxKaHowb3IwOW1Ha3lhQXVuUUp2LWpseHRHRVdlNDY2NUotX29YU0UtVlRTaHI1Zm1TR01uNkR0b2RESEF6ZG1hNWJrX1JSc2JNd1JPLTFPdGs?oc=5"
-    },
-    {
-     "t": "Nvidia credit rating lowered by S&P",
-     "src": "CNBC",
-     "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPY0tDdWdoNFNsMXhRdVdfUVEzWHBtZnNfU2JGOTlYbDlDRF9JdDZIUWlEdEN3R05xT21ZcEhwYkYxTWJCRFZTQ01fajFKQzd0UEllZlRLUERFWlZvd0EzYUNuNldYLXhpTUhDUE1wbDdyZmdXcHFWNGZnZW9SWW1qRUYwOA?oc=5"
-    },
-    {
-     "t": "Nvidia’s Credit Rating Cut by S&P on Senior Management ‘Failure’",
-     "src": "彭博",
-     "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZmQwS2djVjJiTjg5OS1fNllGT1BaQmtINnA3UU1mQ0oxaVYwZWlSV0pZcEJrRzZTSHhIMXp0eHNJM1dsVndHdDBxMlI2Tzc3amZ3TlBPRUNybklxdEh3X0JkQ3gxTnR2SzdEa3MwVXMwX1lsalh2MENodG55c1lpVXV0VHdJTjVEOGhTNDRfbmlVT1BFcWRYbml1SFNjSjktYTVyWlBFZzJmdy1DbE1NUUw5VQ?oc=5"
-    },
-    {
-     "t": "Nvidia’s Credit Rating Cut by S&P on Management ‘Failure’",
-     "src": "彭博",
-     "u": "https://www.bloomberg.com/news/articles/2026-12-22/nvidia-s-credit-rating-cut-by-s-p-on-senior-management-failure"
-    },
-    {
-     "t": "Nvidia stock extends losses as S&P cuts chip giant's credit rating",
-     "src": "Yahoo Finance",
-     "u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPOTgtWWhBWnRXRFJscFJpTUFfNzF6NW5NcGppaUt6LWxPaEVBcS1ZWUFjUlNvczE1Sm5VZFhSblcxWmNTd3kwTU5mUWhsLWxMMG1OVFE1ejdFcnpNMHZpVHNXV3E2ZjRjZzk5N3hDNVpWMmZzUFJOSVVORGZkaVZqdEpXcjlFc0xianFuY2sxMEtmcWxaWU80SE9MSzNBYWl6b05HSlpFSUI2YXVsRVZEMGJGaU5RWk8xaFJRWmpB?oc=5"
-    }
-   ]
-  },
-  {
-   "score": 20,
-   "why": "3 家 +20（無台股代號上限 20）",
-   "title": "Bank of Korea fights plan to move it out of Seoul",
-   "title_zh": "Bank of Korea fights plan to move it out of Seoul",
-   "src": "金融時報",
-   "u": "https://www.ft.com/content/164307d7-c695-4afb-b435-a33891216744",
-   "official": false,
-   "n_src": 3,
-   "srcs": [
-    "Barron's",
-    "日經",
-    "金融時報"
-   ],
-   "codes": [],
-   "ptt": null,
-   "ptt_title": null,
-   "pools": [
-    "產業訊息"
-   ],
-   "latest": "2026-12-23T03:12+00:00",
-   "also": [
-    {
-     "t": "Bank of Korea staff cry foul over proposed move out of Seoul",
-     "src": "日經",
-     "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ0VhOWFNTXE1c1R1T0g4LWxBVk5PNXdxSzhDVlJSM3NHa2g3NjIwNlV1NEVzVjI0MFFheG9INVRhWHdlQUdpSmtqWG50cmVIZjl5MTNTaUpRS1llRW5DbmlDWUtod015d3hkMXBITmoxNGF4TUFsYzBKc29LT09YOWRyUHlSd01PeTBqZkRVNUpCVWRsb3EzLTRFRlBXSGkwSmtEYjhqS2ZNdw?oc=5"
-    },
-    {
-     "t": "South Korea Announces Plans To Move Central Bank Out Of Seoul",
-     "src": "Barron's",
-     "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPaHlrQ2M5R3RiaV9Za2FqY212b0NIUlUtMGZkbS15UmxwVlpzY2dBclpsdXJPSWxoWFVDYW5xRFdjT2x6SGhsaTZTOElGTEkzSTUwVE4zeTZ4ZWNMU3BGVjNDWVZTc0FNRjdWaXZ2MTFUTEhLV3lpdlVLbzV0VnhtdWpoS0hocUNhMUpwSTEzamZiU21ZUlMyX0pIN2xYZGVv?oc=5"
-    }
-   ]
-  },
-  {
-   "score": 20,
-   "why": "5 家 +20（無台股代號上限 20）",
-   "title": "Trump says ‘no immediate plan’ to take new military action in Iran with Israel",
-   "title_zh": "Trump says ‘no immediate plan’ to take new military action in Iran with Israel",
-   "src": "金融時報",
-   "u": "https://www.ft.com/content/2d65f671-24d0-4da1-8c87-6622fef0db52?syn-25a6b1a6=1",
-   "official": false,
-   "n_src": 5,
-   "srcs": [
-    "ABC News",
-    "BBC",
-    "CNBC",
-    "安納托利亞通訊社",
-    "金融時報"
-   ],
-   "codes": [],
-   "ptt": null,
-   "ptt_title": null,
-   "pools": [
-    "產業訊息"
-   ],
-   "latest": "2026-12-23T02:46+00:00",
-   "also": [
-    {
-     "t": "Trump says there is ‘no immediate plan’ for Iran",
-     "src": "安納托利亞通訊社",
-     "u": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbW53VnJwQWpFaklaRmR5UFpISHZjMDVqc2ZvckRsWDhTQVd0am9tVDBJQ3RDZFo5NldQLVVPOTF2LW4tVW51VUlFTHQxR3g0QnR6M1JxcHlVNmZ6Y1JCUFZ6YlN5TkpfTWdWTWJDbGFWaFRyS0NHajZleU1JVVE1c2dFQjFpcElBQ0sxdg?oc=5"
-    },
-    {
-     "t": "Trump says 'no immediate plan' for Iran after meeting Israel's new PM",
-     "src": "ABC News",
-     "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcFh0eFlScGN2X2tOcG5xaU82UWFnSFRwMTN0T3ZnNkJxcEFxSEhFSkstbWFGdDRwNG00NWg1YzI2OWR4a3d3SVR5LTYwc3VvTlV0b2hhWDNmcDZuTnljX0FOUkdmcV9aUWI0cW91ZW9paWNCb0paUEluX3VsNW8tU2I2WmQtZGl1SGV3WFdVcmlMX1ZrUlRZMURCZG1ISVZ4YjZWRFVvY2NHLTQ?oc=5"
-    },
-    {
-     "t": "No immediate plan for further military action in Iran, says Trump after Eisenkot",
-     "src": "BBC",
-     "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBNX0hHV1h4VzlTNDZ6Zzd1d2tTOU1WZFVXLXdPd2RSd1ZDZ3ZocU5YYzRualloWTlSTDI2OWwwSHcxTkNoZkFqYXNmTk5kSDFYUTVoR3RUakVkLUk?oc=5"
-    },
-    {
-     "t": "Trump says 'no immediate plan' for new military action against Iran",
-     "src": "CNBC",
-     "u": "https://news.google.com/rss/articles/CBMiekFVX3lxTE81Nm0yZTBVU09EUE45bGlKLS1vX1REQi1wVDJGTjJRckhzLVE0cndmWGpkanpDUW9wdzM5Q2VrbzZyOGpUQ19FZFhJWkozR1RyTmllZC1OMG1acEp3NlhFNkZLQWNkU2ZzamVWcFAwUS1XRHVuR3k2Q2tn0gF_QVVfeXFMTXNXRzdDY1dfSjJ2MklwalRGcl9FdmkyemRiN3pNNXZIX0M0SFVPTnZqR0hqOXFPTzF2a1ZxSTN3MTU3UG5mOEhNcmxPWTRjbGZNeWJTTlhIR2ZqSk11X2Y0aXdSazZtTHd0cHc5U2tDN2VFaTNSUjVKbDNkTkN6MA?oc=5"
-    }
-   ]
-  },
-  {
-   "score": 20,
-   "why": "3 家 +20（無台股代號上限 20）",
-   "title": "台股月線攻防戰 多因子策略搶搭輪動行情",
-   "title_zh": "台股月線攻防戰 多因子策略搶搭輪動行情",
-   "src": "經濟日報",
-   "u": "https://money.udn.com/money/story/5607/9956821",
-   "official": false,
-   "n_src": 3,
-   "srcs": [
-    "MoneyDJ",
-    "經濟日報",
-    "聯合新聞網"
-   ],
-   "codes": [],
-   "ptt": null,
-   "ptt_title": null,
-   "pools": [
-    "快訊",
-    "產業訊息"
-   ],
-   "latest": "2026-12-23T02:39+00:00",
-   "also": [
-    {
-     "t": "台股月線攻防戰 多因子策略搶搭輪動行情",
-     "src": "聯合新聞網",
-     "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAxV01HMmVMbGZQZkRHUHZQbUJVMUVXajAxYUVldmdDR1dJZHI2MGp3OUNMT2NmbmZZRzRXVG5mTm5Rd1RfQzVRUWhMV3R0ZmhI0gFWQVVfeXFMTnI0RUppcDdfYVZxUDNoUWRELURGYmdmOFliRGc2WWxNTWhkRzRHQlVhbUs3cGp2WTdjVWZoUVlHSkJtTWlvUk1WdVloWGhCaUNabUlRQ1E?oc=5"
-    },
-    {
-     "t": "台股大漲收復月線!多因子策略搶搭輪動行情",
-     "src": "MoneyDJ",
-     "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVTRyenpFTVpxWk5waHdLb2NySXZfbVRYb1lBdEhVNW81VjhVckU5VE5CZVdFYTliRkJFYnJmS09IbFhRVUx1bElhNVRQN0FQM2xKWDRFTWg5RDZ6eUV6bE5kNHNSX0NsaGNITnV3Y1ZoWTJVZEhPbm1fZmwzT1hDbUdUaG9vRW9TMWYxNnB4bVpZbUU?oc=5"
-    }
-   ]
-  },
-  {
-   "score": 20,
-   "why": "5 家 +20（無台股代號上限 20）",
-   "title": "標普將輝達信評降1級至AA-展望負面 點名監督與治理缺失",
-   "title_zh": "標普將輝達信評降1級至AA-展望負面 點名監督與治理缺失",
-   "src": "經濟日報",
-   "u": "https://money.udn.com/money/story/123398/9956721",
-   "official": false,
-   "n_src": 5,
-   "srcs": [
-    "ETtoday",
-    "MoneyDJ",
-    "Yahoo Finance",
-    "標普全球",
-    "經濟日報"
-   ],
-   "codes": [],
-   "ptt": null,
-   "ptt_title": null,
-   "pools": [
-    "快訊",
-    "產業訊息"
-   ],
-   "latest": "2026-12-23T02:24+00:00",
-   "also": [
-    {
-     "t": "Chip Operating Margins Are Forecast to Hit 60% Next Year, “Double the Previous P",
-     "src": "Yahoo Finance",
-     "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNNC1YSUVUZVltSEhYUDllVUJlengxd2VDWk5MVmtXNm9yR2UtaGhJOWwyaUZnQUxqc29TNE5LdkdZOTI3WXpxNU53WFU2SWJYNW5Oc01ZYTczbTlpTHpTRE9XNkUxTkJRb1lXYl8tWm9BSzNMWTVXX2sxR3hPeVVjZzBQZmlNVTB4a3hUR2w1Y215eGpLa2xQT3Jqei04NnF1bXc?oc=5"
-    },
-    {
-     "t": "NVIDIA Corp. Rating Lowered To 'AA-' On Elevated M&G Risk; Outlook Negative",
-     "src": "標普全球",
-     "u": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQUWhWTHR0MndGeTVSTXRqV0VfUWVRNW9CRXRLdjRENElaQUR3RFhtdU9CZnhuVWFoNzlNSmZLLW96bFZIaVJ4eng2d2FERC01M0FtQ3lMdVVYbFZ3YTd3Tmw4bUo3QVdMa3F2UzloaE1jQkJhOE5pU1ljdnZ5Y2M3dTd6R1BjM3NIUXc?oc=5"
-    },
-    {
-     "t": "標普將輝達信評降1級至AA-展望負面 點名監督與治理缺失",
-     "src": "經濟日報",
-     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE80bUhNeEM1YjRJdlFFMEdEWGxpaWRhNF85OXRoa29hQWptczZmblEwY1VUNTNabURUSlNTcDJoeUtoRnJoNE00NGRJVnNjV09sSjE2MEo4UkY4UdIBX0FVX3lxTE1xd1E4NVF0SURQdFBKU3ZoYmJJUkRJTHRyVm84THJwLURRYkZES21ld0FPVzN0TTJNMTU2clB0d0lDcm1udzRpbW1vcnFURF9yR1VjeEJhYXo5c2ZhdWRv?oc=5"
-    },
-    {
-     "t": "輝達遭調降信評跌4.6% 美股四大指數收黑 - 頭條新聞 - 新聞",
-     "src": "MoneyDJ",
-     "u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPYXVNdzZTV3RMX1NseU9QZVM1eUV2Sk1sSm1QUVl4VkcxT0lwZm5xaUNPOWFyYWFBTEtVdWN2b3pJTWJ2TmZjWWJVck1lempJdF81VE9iV1hOWFpCcUZhdnZMWmdlZkkydDdjek5GRXdYOEIyUERxODRtSmxtTUJBM2VjOUlIcld1dDJYcEhFbHE3UQ?oc=5"
-    },
-    {
-     "t": "標普調降輝達信評至AA-、展望負向 點名晶片出口與高層監督風險",
-     "src": "ETtoday",
-     "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE10ZWJ0Qk96R1E5X1VWeFRmcjc0OWRPWThZa2Y5UC1VaXMtN1l5S1ptdVBuclJZZUZNR2p5aFlWRFFuOWN4MXphdlFsMUxrYS1TSXfSAVBBVV95cUxQTVlsYThoMnoyemwxNGwyNEw3SlR0eDR5MHFLZkpaUktvMFp2OXM2V3pOcmlwcGVvMmpQem1qYlRRMzNhd0pPT09fdDM4TGU1Tw?oc=5"
-    }
-   ]
-  },
-  {
-   "score": 20,
-   "why": "5 家 +20（無台股代號上限 20）",
-   "title": "Zelenskyy claims first successful strike on Russian target using Ukrainian-made ballistic missile",
-   "title_zh": "Zelenskyy claims first successful strike on Russian target using Ukrainian-made ballistic missile",
-   "src": "華盛頓郵報",
-   "u": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQSm1lcWNDZWFzeU9lTUhMUW1CQlN4OW1NRG01ZWxhQUliVEowRjVtQ0RIaXZ5bFpNQklVRG9YdGNCbXlMa05Oam9pbnMyb21oNDJSWWxZdEFQb3BfX1BXY2dycTRiNUgwNEVteEhVNWVtU0ZfYUwyUEZVZHAxMnVsblBPNmNfSlVudjhIZkFnSHZUNzBwbUwxQWhYR0NCdHNmdVYySTlnMUk0TFdRQXUyMTNqZ0hwQlZ0NThROENFNzl6Z0VqNkQyNzNHd3FOUTB5VVBKNXlITQ?oc=5",
-   "official": false,
-   "n_src": 5,
-   "srcs": [
-    "ABC News",
-    "美聯社",
-    "華盛頓郵報",
-    "衛報",
-    "路透"
-   ],
-   "codes": [],
-   "ptt": null,
-   "ptt_title": null,
-   "pools": [
-    "產業訊息"
-   ],
-   "latest": "2026-12-23T02:21+00:00",
-   "also": [
-    {
-     "t": "Ukraine claims first successful FP-7 ballistic missile strike",
-     "src": "路透",
-     "u": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVDlVd1VsVUJROXpTOHJJOUdTUXBzbWM1Wm5ENjFQcHoyNUZIckw0SWI4aDVuemZvcmQwblZQRDdUeGlzazBSaFhNR0hGOWFQLUhQaC03S0JGMlY3cEpwSjZXRl84bktnUG5QVkhZc1VHMGxfMFVOUnJ1VXh5UXlRLVlaeEpmTWN3cHF3TlpRMHA2UkV2R1g0cW1oNUNhRUNRZ2ZOWHdOWlZLY1RzYW5yejVfcnEzQjhGWFRyZ2dPMXdPdw?oc=5"
-    },
-    {
-     "t": "Video posted by Ukrainian President purported to show first combat use of Ukrain",
-     "src": "美聯社",
-     "u": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQaTd1MnZuakd3X0hVSXB0eXF4RmZZTFdGY2ZOVElNay1xQ3Z4Q3o5dC1NbWFfY3lWN3ZVUWxuTWxCVVNmbmI4LTBsbk1jQXp0Vm9aRFZaRk1tZU1iWFZRSkVueHVnZExrUC1pLVNoajhSMWsyUEJYVFVnLVM1RWhyMGxpc1g4eXBCdWltQ0pOeEd3UGtQcEJPeE1UUTYybVdoM2FkSlJocnd1SlNUUzRsdVNNdDJJUnNqSEZaSVZPN0ZaakNhT2hJdS01bGxKel9BODNFa2h5WnBDMnlWN3R1a214WGd4S3NwOVVkMURFY2lUNzBJZzhv?oc=5"
-    },
-    {
-     "t": "First Ukrainian-made missile used to strike Russian target",
-     "src": "ABC News",
-     "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ3Fla3lrQy1DMEZWUmRaUlZWc0tfMzNreHQtbGdiNmk2QTc3a2xkNHF6XzQzeFY4OU9mRkhPcmEyb3VOTFVpTkZFekVwTEtVNk9ETWtoTjJEMWoyVXFxQXNNMWJuTmFxTXNGQUZBb0pBVEtha2dPNGZobXFMNEtFbnc2NThudjdwZ19XQW5OWlpNRElUaUVCUkg0ZmZwYWR1ajFhM1g1T0FzTnAtWmFvVFJR?oc=5"
-    },
-    {
-     "t": "Zelenskyy claims first Ukrainian-made missile used to strike Russia",
-     "src": "ABC News",
-     "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ3Fla3lrQy1DMEZWUmRaUlZWc0tfMzNreHQtbGdiNmk2QTc3a2xkNHF6XzQzeFY4OU9mRkhPcmEyb3VOTFVpTkZFekVwTEtVNk9ETWtoTjJEMWoyVXFxQXNNMWJuTmFxTXNGQUZBb0pBVEtha2dPNGZobXFMNEtFbnc2NThudjdwZ19XQW5OWlpNRElUaUVCUkg0ZmZwYWR1ajFhM1g1T0FzTnAtWmFvVFJR?oc=5"
-    },
-    {
-     "t": "Ukraine war briefing: Kyiv strikes Russia with first locally made ballistic miss",
-     "src": "衛報",
-     "u": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOZTZlVWFlUjYtT0pEU29QbnZzNGV2MWVWQnNzN2tNeWdSMUpqNWs0dExlZ20yZ3kza2R0X1MwcERQdHljWVp1d1A3amJ5by1mdVZVMkZ5Wi1IZ2JHSUpnU08yeG50bDZlVGhYVVZZZ2w2VXZ3TGRkUzZHQUFmRHdORXJUWF8xa0txemFiV2JRVm5jbUN1NXFmUzk5QXRBS1JUbGNqOHIySFYyR3ppeE1RX29XcjlMYUdyQ3pVcEwyMG9RMmE5dFdVVDdZc0piTDNCT0JiSG9GTVZSYmI3cFYtZVc2MFJkeFl6cDlz?oc=5"
-    }
-   ]
   }
  ],
  "old_top": [
   {
    "rank": 1,
-   "title": "美收緊輝達晶片管制 中企加速轉用國產晶片",
-   "imp_decayed": 53.8,
-   "src": "ctee_relay"
-  },
-  {
-   "rank": 2,
-   "title": "台股兩天狂殺逾2,000點 輝達遭降評、晶片禁令夾擊 AI 大軍",
-   "imp_decayed": 53.8,
+   "title": "美晶片管制升級 輝達短期衝擊有限、美光可望受惠 誰最傷？",
+   "imp_decayed": 53.6,
    "src": "udn_money"
   },
   {
+   "rank": 2,
+   "title": "美收緊輝達晶片管制 中企加速轉用國產晶片",
+   "imp_decayed": 53.6,
+   "src": "ctee_relay"
+  },
+  {
    "rank": 3,
-   "title": "美晶片管制升級 輝達短期衝擊有限、美光可望受惠 誰最傷？",
-   "imp_decayed": 53.7,
+   "title": "台股兩天狂殺逾2,000點 輝達遭降評、晶片禁令夾擊 AI 大軍",
+   "imp_decayed": 53.6,
    "src": "udn_money"
   },
   {
    "rank": 4,
    "title": "紐時：伊朗無人機驚見輝達晶片　美出口管制受考驗",
-   "imp_decayed": 53.0,
+   "imp_decayed": 52.8,
    "src": "udn_money"
   },
   {
    "rank": 5,
    "title": "台積電跌破五日線！美晶片管制＋OpenAI大砍硬體支出衝擊 分析師：2000元有撐",
-   "imp_decayed": 52.7,
+   "imp_decayed": 52.5,
    "src": "yahoo_tw_stock"
   },
   {
    "rank": 6,
    "title": "美眾院通過晶片出口管制法案！台股下跌129點　台積電開盤價曝光",
-   "imp_decayed": 52.6,
+   "imp_decayed": 52.4,
    "src": "yahoo_tw_stock"
   },
   {
    "rank": 7,
-   "title": "證實晶片管制法案送上桌　川普稱「再看看」、又提台積電擴廠",
-   "imp_decayed": 51.5,
+   "title": "美晶片管制法案衝擊AI產業前景！美股費半重挫4.57％ 台積電ADR跌3.06%",
+   "imp_decayed": 51.4,
    "src": "yahoo_tw_stock"
   },
   {
    "rank": 8,
-   "title": "川普質疑晶片出口管制法案！警告晶片股恐大跌 未承諾簽署",
-   "imp_decayed": 51.5,
-   "src": "cnyes_api"
+   "title": "證實晶片管制法案送上桌　川普稱「再看看」、又提台積電擴廠",
+   "imp_decayed": 51.3,
+   "src": "yahoo_tw_stock"
   },
   {
    "rank": 9,
-   "title": "美晶片管制法案衝擊AI產業前景！美股費半重挫4.57％ 台積電ADR跌3.06%",
-   "imp_decayed": 51.5,
-   "src": "yahoo_tw_stock"
+   "title": "川普質疑晶片出口管制法案！警告晶片股恐大跌 未承諾簽署",
+   "imp_decayed": 51.3,
+   "src": "cnyes_api"
   },
   {
    "rank": 10,
    "title": "晶片出口管制添變數！美股收跌　台積電ADR摔逾3%",
-   "imp_decayed": 51.0,
+   "imp_decayed": 50.8,
    "src": "yahoo_tw_stock"
   },
   {
    "rank": 11,
    "title": "美升級晶片管制 血染輝達等半導體股 中國是否報復成最大懸念",
-   "imp_decayed": 50.8,
+   "imp_decayed": 50.6,
    "src": "cnyes_api"
   },
   {
    "rank": 12,
    "title": "美股｜晶片管制法重擊 三大指數連4紅止步 費半崩4.6％ 台積電ADR跌逾3％",
-   "imp_decayed": 50.7,
+   "imp_decayed": 50.5,
    "src": "ctee_relay"
   },
   {
    "rank": 13,
    "title": "美升級晶片管制！三星、SK海力士輸中設備許可年底到期 「續證」添變數",
-   "imp_decayed": 50.6,
+   "imp_decayed": 50.4,
    "src": "cnyes_api"
   },
   {
    "rank": 14,
    "title": "黃仁勳揭輝達緊急接班計畫！暗示自己離卸任還很久",
-   "imp_decayed": 49.8,
+   "imp_decayed": 49.6,
    "src": "cnyes_api"
   },
   {
    "rank": 15,
    "title": "防堵AI晶片流入中國！黃仁勳曝輝達「首次延攬美情報界老將」將擴編團隊",
-   "imp_decayed": 49.8,
+   "imp_decayed": 49.6,
    "src": "cnyes_api"
   },
   {
    "rank": 16,
    "title": "看懂台積電1》營收破5兆　美元營收5年拚3倍",
-   "imp_decayed": 47.2,
+   "imp_decayed": 47.0,
    "src": "yahoo_tw_stock"
   },
   {
    "rank": 17,
    "title": "輝達信評遭降至AA-！標普點名兩大風險 不排除再降級",
-   "imp_decayed": 46.9,
+   "imp_decayed": 46.7,
    "src": "cnyes_api"
   },
   {
    "rank": 18,
    "title": "輝達部分AI晶片只租不賣！黃仁勳揭防堵外流新招 一路追蹤到報廢",
-   "imp_decayed": 45.2,
+   "imp_decayed": 45.0,
    "src": "cnyes_api"
   },
   {
@@ -2077,169 +2082,169 @@
   },
   {
    "rank": 23,
-   "title": "美收緊晶片管制　衝擊恐擴大波及設備商及美國盟友",
-   "imp_decayed": 45.0,
-   "src": "udn_money"
-  },
-  {
-   "rank": 24,
    "title": "金廈機場協議兩岸解讀有別...國台辦稱「這事」仍是協商基礎",
    "imp_decayed": 45.0,
    "src": "udn_money"
   },
   {
+   "rank": 24,
+   "title": "美加大晶片管制　中國半導體協會喊話反制後刪聲明",
+   "imp_decayed": 44.8,
+   "src": "udn_money"
+  },
+  {
    "rank": 25,
-   "title": "興勤（2428）澄清經濟日報報導",
-   "imp_decayed": 44.9,
-   "src": "mops_material"
+   "title": "美收緊晶片管制　衝擊恐擴大波及設備商及美國盟友",
+   "imp_decayed": 44.8,
+   "src": "udn_money"
   },
   {
    "rank": 26,
    "title": "晶片管制連累台股跌超千點　撐盤王者曝",
-   "imp_decayed": 44.9,
+   "imp_decayed": 44.7,
    "src": "yahoo_tw_stock"
   },
   {
    "rank": 27,
-   "title": "美加大晶片管制　中國半導體協會喊話反制後刪聲明",
-   "imp_decayed": 44.9,
-   "src": "udn_money"
+   "title": "興勤（2428）澄清經濟日報報導",
+   "imp_decayed": 44.7,
+   "src": "mops_material"
   },
   {
    "rank": 28,
    "title": "美股早盤／晶片管制法案引擔憂！美股3跌1漲「費半重挫5%」　ASML跌5%、台積電ADR也跌4%",
-   "imp_decayed": 44.7,
+   "imp_decayed": 44.5,
    "src": "yahoo_tw_stock"
   },
   {
    "rank": 29,
    "title": "〈美股早盤〉美對中晶片管制再升級！那指、標普雙雙開低 年底行情遇亂流",
-   "imp_decayed": 44.6,
+   "imp_decayed": 44.4,
    "src": "cnyes_api"
   },
   {
    "rank": 30,
    "title": "台股又暴跌千點！晶片管制重創 AI 股 兩族群逆勢突圍",
-   "imp_decayed": 44.6,
+   "imp_decayed": 44.4,
    "src": "udn_money"
   },
   {
    "rank": 31,
    "title": "台股又跌近千點 凱基給這些偏多理由 料恐慌殺盤近尾聲",
-   "imp_decayed": 44.5,
+   "imp_decayed": 44.3,
    "src": "cnyes_api"
   },
   {
    "rank": 32,
    "title": "川普還沒簽字 晶片股先倒一片！輝達盤前跌逾4%、ASML警告恐適得其反",
-   "imp_decayed": 44.3,
+   "imp_decayed": 44.1,
    "src": "cnyes_api"
   },
   {
    "rank": 33,
-   "title": "〈台股開盤〉美國晶片管制電子股走弱 早盤跌逾400點死守38000點大關",
-   "imp_decayed": 44.0,
-   "src": "cnyes_rss"
+   "title": "川普尚未點頭！晶片管制法案衝擊台日半導體股、韓股逆勢漲2%",
+   "imp_decayed": 43.8,
+   "src": "newtalk_news"
   },
   {
    "rank": 34,
-   "title": "川普尚未點頭！晶片管制法案衝擊台日半導體股、韓股逆勢漲2%",
-   "imp_decayed": 43.9,
-   "src": "newtalk_news"
+   "title": "〈台股開盤〉美國晶片管制電子股走弱 早盤跌逾400點死守38000點大關",
+   "imp_decayed": 43.8,
+   "src": "cnyes_rss"
   },
   {
    "rank": 35,
    "title": "美晶片管制法案只差川普簽字！為何歐盟不滿、南韓卻鬆口氣？",
-   "imp_decayed": 43.8,
+   "imp_decayed": 43.6,
    "src": "cnyes_api"
   },
   {
    "rank": 36,
    "title": "美國晶片管制引爆半導體風暴？台股早盤下跌約400點",
-   "imp_decayed": 43.8,
+   "imp_decayed": 43.6,
    "src": "yahoo_tw_stock"
   },
   {
    "rank": 37,
-   "title": "美國祭史上最嚴晶片管制！美中休兵恐只剩關稅 習近平會再打稀土牌？",
-   "imp_decayed": 43.7,
-   "src": "cnyes_api"
-  },
-  {
-   "rank": 38,
    "title": "川普憂晶片出口管制法案傷害產業　是否簽署「再看看」",
-   "imp_decayed": 43.7,
+   "imp_decayed": 43.6,
    "src": "udn_money"
   },
   {
-   "rank": 39,
-   "title": "輝達盤前重挫5%！美國會通過對中晶片管制法案 全球半導體股掀賣壓",
-   "imp_decayed": 43.4,
+   "rank": 38,
+   "title": "美國祭史上最嚴晶片管制！美中休兵恐只剩關稅 習近平會再打稀土牌？",
+   "imp_decayed": 43.5,
    "src": "cnyes_api"
   },
   {
-   "rank": 40,
+   "rank": 39,
    "title": "晶片出口管制升級台股挫！　郭明錤：美國還有升級空間、1月股市風險增",
-   "imp_decayed": 43.4,
+   "imp_decayed": 43.3,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 41,
-   "title": "美股期指反彈 川普說對晶片管制法有疑慮 擔心股價崩、傷害美晶片業",
+   "rank": 40,
+   "title": "輝達盤前重挫5%！美國會通過對中晶片管制法案 全球半導體股掀賣壓",
    "imp_decayed": 43.2,
+   "src": "cnyes_api"
+  },
+  {
+   "rank": 41,
+   "title": "簽不簽再看看？川普對晶片出口管制法案有疑慮 受訪親曝原因",
+   "imp_decayed": 43.0,
    "src": "udn_money"
   },
   {
    "rank": 42,
-   "title": "簽不簽再看看？川普對晶片出口管制法案有疑慮 受訪親曝原因",
-   "imp_decayed": 43.1,
+   "title": "美股期指反彈 川普說對晶片管制法有疑慮 擔心股價崩、傷害美晶片業",
+   "imp_decayed": 43.0,
    "src": "udn_money"
   },
   {
    "rank": 43,
-   "title": "黃仁勳復職後首度受訪！喊「100%回歸」 承諾嚴防晶片走私",
-   "imp_decayed": 43.0,
-   "src": "cnyes_api"
-  },
-  {
-   "rank": 44,
    "title": "《台股瞭望台》美眾院過晶片法案 對中管制再升級等5則",
-   "imp_decayed": 43.0,
+   "imp_decayed": 42.9,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 45,
+   "rank": 44,
    "title": "白宮尚未回應晶片管制法案 市場觀望川普後續動作",
-   "imp_decayed": 43.0,
+   "imp_decayed": 42.9,
    "src": "cna_aie"
   },
   {
-   "rank": 46,
+   "rank": 45,
    "title": "美國推動晶片出口管制　歐盟重申溝通並捍衛正當利益",
-   "imp_decayed": 43.0,
+   "imp_decayed": 42.9,
    "src": "udn_money"
+  },
+  {
+   "rank": 46,
+   "title": "黃仁勳復職後首度受訪！喊「100%回歸」 承諾嚴防晶片走私",
+   "imp_decayed": 42.8,
+   "src": "cnyes_api"
   },
   {
    "rank": 47,
    "title": "美最嚴晶片管制法 川普還沒簽！僅回覆「再看看」",
-   "imp_decayed": 42.8,
+   "imp_decayed": 42.6,
    "src": "ctee_relay"
   },
   {
    "rank": 48,
    "title": "川普說「再看看」！不動用否決權就能封殺美晶片出口管制法案？",
-   "imp_decayed": 42.6,
+   "imp_decayed": 42.5,
    "src": "udn_money"
   },
   {
    "rank": 49,
    "title": "《美股》出口管制重創AI股、費半 稀土股逆勢飆",
-   "imp_decayed": 42.4,
+   "imp_decayed": 42.2,
    "src": "ctee_relay"
   },
   {
    "rank": 50,
-   "title": "美國會通過AI晶片管制法案 輝達獲利恐遭打壓、美中貿易休戰添變數",
+   "title": "黃仁勳佈局太空算力！輝達Kyber Galaxy擬2027升空　單星性能達單塊H100 GPU的900倍",
    "imp_decayed": 40.0,
    "src": "cnyes_api"
   }
