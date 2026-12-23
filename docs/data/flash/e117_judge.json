@@ -1,25 +1,25 @@
 {
-"asof": "2026-12-23T10:02+00:00",
+"asof": "2026-12-23T10:17+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。同一事件第一次出現就定版，之後改判 ver+1、舊版留 hist；boot＝影子開跑當下已在的卡（first_seen 不是真的首見，事後打分不算）。",
 "count": {
-"events": 180,
+"events": 183,
 "judged": 57,
 "tg_candidate": 2,
-"new": 1,
-"rejudged": 2
+"new": 3,
+"rejudged": 3
 },
 "by_rule": {
-"R10": {
-"n": 5,
-"dir": {
-"neutral": 5
-}
-},
 "R00": {
 "n": 28,
 "dir": {
 "unknown": 28
+}
+},
+"R10": {
+"n": 5,
+"dir": {
+"neutral": 5
 }
 },
 "R08": {
@@ -67,6 +67,95 @@
 },
 "events": [
 {
+"id": "J12231817-000",
+"first_seen": "2026-12-23T10:17+00:00",
+"boot": null,
+"keys": [
+"台積電發行116年度第1期無擔保普通公司債，合計69億元",
+"台積電發行116年度第1期無擔保普通公司債，合計69億元-頭條新聞-新聞",
+"台積電（2330）公告本公司116年度第1期無擔保普通公司債(綠色債券)主要發行"
+],
+"ver": 1,
+"hist": [],
+"title": "台積電發行116年度第1期無擔保普通公司債，合計69億元",
+"title_en": null,
+"src": "Yahoo 股市",
+"u": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%99%BC%E8%A1%8C116%E5%B9%B4%E5%BA%A6%E7%AC%AC1%E6%9C%9F%E7%84%A1%E6%93%94%E4%BF%9D%E6%99%AE%E9%80%9A%E5%85%AC%E5%8F%B8%E5%82%B5-%E5%90%88%E8%A8%8869%E5%84%84%E5%85%83-085100784.html",
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"2330"
+],
+"latest": "2026-12-23T08:51+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-23T10:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12231817-001",
+"first_seen": "2026-12-23T10:17+00:00",
+"boot": null,
+"keys": [
+"11架次共機越中線配合共艦擾台國軍嚴密監控應處",
+"18架次共機越中線配合共艦戰備警巡國軍嚴密監控",
+"18架次共機越中線配合共艦戰備警巡國軍嚴密監控|軍事|要聞"
+],
+"ver": 0,
+"hist": [],
+"title": "18架次共機越中線配合共艦戰備警巡　國軍嚴密監控",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/7307/9958453",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-23T10:07+00:00",
+"last_seen": "2026-12-23T10:17+00:00"
+},
+{
+"id": "J12231817-002",
+"first_seen": "2026-12-23T10:17+00:00",
+"boot": null,
+"keys": [
+"全社會防衛韌性會議24日登場明年防災士拚40萬人",
+"聚焦六大主軸！全社會防衛韌性升級明年防災士拚40萬人"
+],
+"ver": 0,
+"hist": [],
+"title": "聚焦六大主軸！全社會防衛韌性升級 明年防災士拚40萬人",
+"title_en": null,
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261223701640-430104",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-23T17:14+08:00",
+"last_seen": "2026-12-23T10:17+00:00"
+},
+{
 "id": "J12231802-000",
 "first_seen": "2026-12-23T10:02+00:00",
 "boot": null,
@@ -86,7 +175,7 @@
 "2023"
 ],
 "latest": "2026-12-23T09:47+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -134,7 +223,7 @@
 "6005"
 ],
 "latest": "2026-12-23T17:36+08:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -177,10 +266,10 @@
 "u": "https://www.cna.com.tw/news/afe/202612230248.aspx",
 "score": 20,
 "official": false,
-"n_src": 4,
+"n_src": 5,
 "codes": [],
-"latest": "2026-12-23T17:19+08:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"latest": "2026-12-23T09:30+00:00",
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12231717-000",
@@ -256,7 +345,7 @@
 "2756"
 ],
 "latest": "2026-12-23T08:39+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -302,7 +391,7 @@
 "3259"
 ],
 "latest": "2026-12-23T07:29+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -331,6 +420,7 @@
 "first_seen": "2026-12-23T09:17+00:00",
 "boot": null,
 "keys": [
+"AI動能強強滾！11月工業生產年增29.38%、連33紅表現優於預期",
 "AI動能強強滾！11月工業生產指數年增29.38%、連33紅表現優於預期",
 "AI需求仍強勁11月工業生產指數年增29.38%連21紅",
 "AI需求仍強勁11月工業生產指數年增29.38%連33紅",
@@ -347,7 +437,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-23T17:14+08:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12231702-000",
@@ -393,7 +483,7 @@
 "6279"
 ],
 "latest": "2026-12-23T08:53+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -448,7 +538,7 @@
 "2449"
 ],
 "latest": "2026-12-23T17:42+08:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -496,7 +586,7 @@
 "7883"
 ],
 "latest": "2026-12-23T08:14+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -542,7 +632,7 @@
 "2412"
 ],
 "latest": "2026-12-23T07:11+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -699,7 +789,7 @@
 "2454"
 ],
 "latest": "2026-12-23T06:42+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -983,25 +1073,16 @@
 "first_seen": "2026-12-23T05:17+00:00",
 "boot": null,
 "keys": [
+"《財政》立院財委會初審通過國安基金規模擴增至1兆元",
 "國安基金條例初審通過規模增至一兆元力拚年底完成三讀",
 "立院初審通過國安基金可護盤規模翻倍至1兆元",
 "立院初審通過國安基金規模增至1兆估年底前可完成三讀",
 "立院初審通過國安基金規模提高至1兆-頭條新聞-新聞",
 "立院初審通過國安基金護盤銀彈增至1兆"
 ],
-"ver": 1,
-"hist": [],
-"title": "立院初審通過國安基金規模增至1兆 估年底前可完成三讀",
-"title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/7307/9957484",
-"score": 40,
-"official": false,
-"n_src": 6,
-"codes": [],
-"latest": "2026-12-23T05:22+00:00",
-"last_seen": "2026-12-23T07:32+00:00",
-"j": {
+"ver": 2,
+"hist": [
+{
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
 "judge_targets": [],
@@ -1013,8 +1094,21 @@
 "judge_ts": "2026-12-23T05:17+00:00",
 "judge_horizon": "intraday",
 "tg_candidate": false,
-"score_after": null
+"score_after": null,
+"ver": 1
 }
+],
+"title": "立院初審通過國安基金規模增至1兆 估年底前可完成三讀",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/7307/9957484",
+"score": 20,
+"official": false,
+"n_src": 7,
+"codes": [],
+"latest": "2026-12-23T09:31+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
+"j": null
 },
 {
 "id": "J12231317-002",
@@ -1065,7 +1159,7 @@
 "2540"
 ],
 "latest": "2026-12-23T08:29+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1204,7 +1298,7 @@
 "2883"
 ],
 "latest": "2026-12-23T05:01+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1342,7 +1436,7 @@
 "4540"
 ],
 "latest": "2026-12-23T04:04+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1387,7 +1481,7 @@
 "6753"
 ],
 "latest": "2026-12-23T03:44+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1455,7 +1549,7 @@
 "2454"
 ],
 "latest": "2026-12-23T03:39+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1615,7 +1709,7 @@
 "2330"
 ],
 "latest": "2026-12-23T08:00+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1660,7 +1754,7 @@
 "9802"
 ],
 "latest": "2026-12-23T03:34+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1790,7 +1884,7 @@
 "2428"
 ],
 "latest": "2026-12-23T02:54+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1834,7 +1928,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-23T02:22+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12231046-001",
@@ -2235,7 +2329,7 @@
 "2330"
 ],
 "latest": "2026-12-23T06:02+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2556,7 +2650,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T16:15-05:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2619,7 +2713,7 @@
 "2882"
 ],
 "latest": "2026-12-22T21:30+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2666,7 +2760,7 @@
 "6271"
 ],
 "latest": "2026-12-23T02:37+08:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2846,7 +2940,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T17:09+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12230247-001",
@@ -3316,7 +3410,7 @@
 "2881"
 ],
 "latest": "2026-12-22T18:55+08:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3363,7 +3457,7 @@
 "2890"
 ],
 "latest": "2026-12-22T17:48+08:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3420,6 +3514,7 @@
 "NasdaqFuturesFallasCongressMovestoRestri",
 "S&P500,Nasdaqfuturesdipaschipexport-cont",
 "S&P500,Nasdaqfuturesslipaschipexport-con",
+"StockMarketToday:StockFuturesTickUp,butC",
 "U.S.stockfuturessteadyafterWallStdecline"
 ],
 "ver": 0,
@@ -3432,8 +3527,8 @@
 "official": false,
 "n_src": 5,
 "codes": [],
-"latest": "2026-12-23T00:58+00:00",
-"last_seen": "2026-12-23T02:57+00:00"
+"latest": "2026-12-23T10:05+00:00",
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12230142-002",
@@ -3481,7 +3576,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T05:25+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12230017-001",
@@ -4013,59 +4108,8 @@
 "美國新增實體出口管制清單日本3家企業入列",
 "美國晶片管制再出重拳！10家台廠遭列黑名單、經濟部將調查台股上漲近500點"
 ],
-"ver": 122,
+"ver": 124,
 "hist": [
-{
-"judge_dir": "mixed",
-"judge_dir_zh": "多空交雜",
-"judge_targets": [
-{
-"code": "TAIEX",
-"name": "加權指數",
-"market": "",
-"role": "index",
-"dir": "mixed"
-}
-],
-"judge_conf": 95,
-"judge_conf_lv": "高",
-"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
-"judge_rule": "R01",
-"judge_plus": [
-"官方+15",
-"12家+10"
-],
-"judge_ts": "2026-12-23T09:32+00:00",
-"judge_horizon": "event",
-"tg_candidate": true,
-"score_after": null,
-"ver": 117
-},
-{
-"judge_dir": "neutral",
-"judge_dir_zh": "中性",
-"judge_targets": [
-{
-"code": "2330",
-"name": "台積電",
-"market": "",
-"role": "direct",
-"dir": "neutral"
-}
-],
-"judge_conf": 80,
-"judge_conf_lv": "高",
-"judge_why": "R09：盤勢報導（已反應），不追判方向",
-"judge_rule": "R09",
-"judge_plus": [
-"21家+10"
-],
-"judge_ts": "2026-12-23T09:32+00:00",
-"judge_horizon": "event",
-"tg_candidate": false,
-"score_after": null,
-"ver": 118
-},
 {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -4142,21 +4186,8 @@
 "tg_candidate": true,
 "score_after": null,
 "ver": 121
-}
-],
-"title": "智邦衰捲美國出口管制風暴！股價慘摜跌停、載板與CCL倒一片",
-"title_en": null,
-"src": "新頭殼",
-"u": "https://newtalk.tw/news/view/2026-12-22/1078217",
-"score": 40,
-"official": false,
-"n_src": 21,
-"codes": [
-"2330"
-],
-"latest": "2026-12-23T17:43+08:00",
-"last_seen": "2026-12-23T10:02+00:00",
-"j": {
+},
+{
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
 "judge_targets": [
@@ -4176,6 +4207,70 @@
 "21家+10"
 ],
 "judge_ts": "2026-12-23T10:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"ver": 122
+},
+{
+"judge_dir": "mixed",
+"judge_dir_zh": "多空交雜",
+"judge_targets": [
+{
+"code": "TAIEX",
+"name": "加權指數",
+"market": "",
+"role": "index",
+"dir": "mixed"
+}
+],
+"judge_conf": 95,
+"judge_conf_lv": "高",
+"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
+"judge_rule": "R01",
+"judge_plus": [
+"官方+15",
+"12家+10"
+],
+"judge_ts": "2026-12-23T10:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": true,
+"score_after": null,
+"ver": 123
+}
+],
+"title": "智邦衰捲美國出口管制風暴！股價慘摜跌停、載板與CCL倒一片",
+"title_en": null,
+"src": "新頭殼",
+"u": "https://newtalk.tw/news/view/2026-12-22/1078217",
+"score": 40,
+"official": false,
+"n_src": 21,
+"codes": [
+"2330"
+],
+"latest": "2026-12-23T17:43+08:00",
+"last_seen": "2026-12-23T10:17+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 80,
+"judge_conf_lv": "高",
+"judge_why": "R09：盤勢報導（已反應），不追判方向",
+"judge_rule": "R09",
+"judge_plus": [
+"21家+10"
+],
+"judge_ts": "2026-12-23T10:17+00:00",
 "judge_horizon": "event",
 "tg_candidate": false,
 "score_after": null
@@ -4293,7 +4388,7 @@
 "6842"
 ],
 "latest": "2026-12-22T02:59+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4620,7 +4715,7 @@
 "7898"
 ],
 "latest": "2026-12-23T08:14+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -5305,7 +5400,7 @@
 "2454"
 ],
 "latest": "2026-12-23T09:22+00:00",
-"last_seen": "2026-12-23T10:02+00:00",
+"last_seen": "2026-12-23T10:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -5350,7 +5445,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T11:41+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12222142-024",
@@ -5371,7 +5466,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T09:36+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12222142-025",
@@ -5391,7 +5486,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T09:33+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12222142-026",
@@ -5411,7 +5506,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T08:52+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12222142-027",
@@ -5431,7 +5526,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T03:27+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12222142-028",
@@ -5451,7 +5546,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:35+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12222142-029",
@@ -5472,7 +5567,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:30+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12222142-030",
@@ -5492,7 +5587,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:03+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12222142-031",
@@ -5512,7 +5607,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T23:46+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12222142-032",
@@ -5533,7 +5628,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T23:19+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12222142-033",
@@ -5553,7 +5648,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T23:07+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12222142-034",
@@ -5594,7 +5689,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-22T03:11+00:00",
-"last_seen": "2026-12-23T10:02+00:00"
+"last_seen": "2026-12-23T10:17+00:00"
 },
 {
 "id": "J12222142-036",
