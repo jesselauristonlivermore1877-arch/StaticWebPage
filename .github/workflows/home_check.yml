@@ -1,0 +1,83 @@
+# home_check.yml ─ 正式站首頁報價列逐檔核對（12-24 W，總指揮急件「首頁指數漲跌錯」第 5 項）
+#   只讀：打開正式站首頁（登入閘用 secret GATE_PW 解，同 site_smoke），讀 #bc-home 報價列每一檔的價格、漲跌、漲跌幅、提示（含昨收日期），
+#   跟同一時間 Pages 上的 docs/data/quote_list.json、world_idx.json 比對；截圖存 artifact。不寫 repo、不發 TG。
+name: 首頁報價核對
+
+on:
+  workflow_dispatch:
+    inputs:
+      keys:
+        description: "要特別列出的鍵（逗號分隔）；空白＝全部"
+        required: false
+        default: "TWII,SOX,NQ,YM,KS11,N225,SPX,T4,TSM"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 裝 Playwright
+        run: |
+          mkdir w && cd w && npm init -y >/dev/null && npm i --no-save playwright@1 >/dev/null
+          npx playwright install --with-deps chromium || { sleep 30; npx playwright install --with-deps chromium; }
+      - name: 核對
+        env:
+          GATE_PW: ${{ secrets.GATE_PW }}
+          KEYS: ${{ github.event.inputs.keys }}
+        run: |
+          cd w && mkdir -p shots && cat > c.js <<'EOF'
+          const { chromium } = require("playwright");
+          const BASE = "https://jesselauristonlivermore1877-arch.github.io/StaticWebPage/";
+          (async () => {
+            const br = await chromium.launch(); let bad = 0;
+            for (const w of [1366, 390]) {
+              const ctx = await br.newContext({ viewport: { width: w, height: 900 } });
+              if (process.env.GATE_PW) await ctx.addInitScript(pw => { window.GEA_GATE_PW = pw; }, process.env.GATE_PW);
+              const pg = await ctx.newPage(); const errs = [];
+              pg.on("pageerror", e => errs.push(String(e).slice(0, 160)));
+              await pg.goto(BASE + "?t=" + Date.now(), { waitUntil: "networkidle" }).catch(e => console.log("goto", e.message));
+              await pg.waitForSelector("#bc-home .ql-r", { timeout: 90000 }).catch(() => {});
+              await pg.waitForTimeout(2000);
+              const R = await pg.evaluate(async () => {
+                const Q = await fetch("data/quote_list.json?t=" + Date.now()).then(r => r.json()).catch(() => null);
+                const WI = await fetch("data/world_idx.json?t=" + Date.now()).then(r => r.json()).catch(() => null);
+                const M = {}; (Q ? Q.groups : []).forEach(g => g.items.forEach(x => { M[x.nm + "|" + x.code] = x; }));
+                const rows = [...document.querySelectorAll("#bc-home .ql-r")].map(b => {
+                  const nm = (b.querySelector(".ql-nm") || {}).textContent, cd = ((b.querySelector(".ql-cd") || {}).firstChild || {}).textContent;
+                  const x = M[nm + "|" + cd] || {};
+                  return { k: x.k, nm, v: (b.querySelector(".ql-v") || {}).textContent, pc: (b.querySelector(".ql-pc") || {}).textContent, title: b.title,
+                           pd: x.pd, prev: x.prev, last: x.last, pct: x.pct, fill: x.fill ? Object.keys(x.fill).join(",") : "" };
+                });
+                return { qasof: Q && Q.asof, wasof: WI && WI.asof, wi: WI ? Object.fromEntries(Object.entries(WI.idx).map(([k, x]) => [k, [x.prev_date, x.prev, x.date, x.last, x.pct]])) : null, rows };
+              });
+              console.log(`== ${w}px quote_list ${R.qasof}｜world_idx ${R.wasof}｜報價列 ${R.rows.length} 檔｜JS 錯誤 ${errs.length} ${errs.join(" | ")}`);
+              if (w === 1366) for (const [k, v] of Object.entries(R.wi || {})) console.log(`   world_idx ${k}：昨收 ${v[0]} ${v[1]} → ${v[2]} ${v[3]}｜${v[4] == null ? "不顯示" : v[4] + "%"}`);
+              const KEYS = (process.env.KEYS || "").split(",").map(s => s.trim()).filter(Boolean);
+              for (const r of R.rows) {
+                const pctTxt = r.pct == null ? "" : Math.abs(r.pct).toFixed(2) + "%";
+                const dirOK = r.pct == null ? !/%/.test(r.pc || "") : ((r.pct >= 0) === /▲/.test(r.pc || "")) && (r.pc || "").replace(/,/g, "").includes(pctTxt);
+                const pdOK = r.k === "BTC" || /昨收 \d{4}-\d\d-\d\d/.test(r.title || "");
+                const ok = dirOK && pdOK; if (!ok) bad++;
+                if (w === 1366 && (!KEYS.length || KEYS.includes(r.k) || !ok))
+                  console.log(`${ok ? "✓" : "✗"} ${r.k} ${r.nm}：畫面 ${r.v} ${r.pc}｜檔案 昨收 ${r.pd} ${r.prev} → ${r.last}（${r.pct == null ? "—" : r.pct.toFixed(2) + "%"}）${r.fill ? "｜補 " + r.fill : ""}｜提示「${(r.title || "").slice(0, 110)}」`);
+              }
+              if (w !== 1366) console.log(`   ${w}px：${R.rows.filter(r => r.pc).length} 檔有漲跌`);
+              await pg.locator("#bc-home").screenshot({ path: `shots/home_ql_${w}.png` }).catch(() => {});
+              if (errs.length) bad++;
+              await ctx.close();
+            }
+            await br.close(); console.log(bad ? `✗ 共 ${bad} 處不對` : "✓ 全部對"); process.exit(bad ? 1 : 0);
+          })();
+          EOF
+          node c.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home_check
+          path: w/shots
