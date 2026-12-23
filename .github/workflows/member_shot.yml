@@ -261,6 +261,15 @@ jobs:
               await pg.screenshot({ path: `shots/panel_${w}.png`, fullPage: w < 900 }).catch(() => {});
             }
           }
+          // 12-23 晚 W：flow=sigpxsub → 訊號價依訂閱伺服器端過濾（/data_sub_sigpx.json）：管理者全部、?as=GEA5 只有 GEA5、?as=none 0 支、管理檔數量對得上
+          if ((process.env.FLOW || "").includes("sigpxsub")) {
+            const get = async q => { const r = await ctx.request.get(BASE + "/data_sub_sigpx.json" + q); let j = null; try { j = await r.json(); } catch (e) {} return { st: r.status(), k: j && j.sig ? Object.keys(j.sig).sort() : null, view: j && j.view }; };
+            const adm = await ctx.request.get(BASE + "/data_adm_sigpx.json"); const aj = adm.status() === 200 ? await adm.json() : null; const na = aj ? Object.keys(aj.sig || {}).length : -1;
+            const all = await get(""), g5 = await get("?as=GEA5"), g56 = await get("?as=GEA5,GEA6"), none = await get("?as=none");
+            const ok = all.st === 200 && all.k && all.k.length === na && na > 0 && g5.k && g5.k.join() === (aj.sig.GEA5 ? "GEA5" : "") && g56.k && g56.k.every(x => x === "GEA5" || x === "GEA6") && none.k && none.k.length === 0;
+            console.log(`${ok ? "✓" : "✗"} 訊號價依訂閱過濾：管理檔 ${na} 支｜管理者 ${all.st} ${all.k ? all.k.length : "—"} 支（view ${JSON.stringify(all.view)}）｜?as=GEA5 → ${JSON.stringify(g5.k)}｜?as=GEA5,GEA6 → ${JSON.stringify(g56.k)}｜?as=none → ${JSON.stringify(none.k)}`);
+            if (!ok) bad++;
+          }
           // 12-23 晚 W：price3／lever／stopfix 上正式後，flow 加 live（例 price3live,leverlive,stopfixlive）＝同一套檢查改開正式 index.html
           // 12-23 W E193：flow=stopfix → 預覽頁 data_adm_pv_stopfix.html（＝index.html＋「停損口徑修正中」標示）：SWS／SFS 族選單、族說明、格名、GEA_SWING_S1 名稱有標示，其他族沒有；條件面板 SWS 列有標示。只讀。
           if ((process.env.FLOW || "").includes("stopfix")) {
