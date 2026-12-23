@@ -192,7 +192,7 @@ jobs:
               R.push(await chk("單支 " + (one[0] || "?")));
               const opt = await pg.evaluate(() => [...document.querySelectorAll("#spCb option")].map(o => o.value).filter(v => v.startsWith("◆")));
               if (opt[0]) { await pg.selectOption("#spCb", opt[0]); await pg.waitForTimeout(4000); R.push(await chk("組合")); }
-              const hasLab = await pg.locator("nav button[data-p='lab']").count();
+              const hasLab = await pg.locator("nav button[data-p='lab']").first().isVisible().catch(() => false);   // 會員身分按鈕在 DOM 但隱藏（只有管理者看得到原型研究）
               if (hasLab) { await pg.locator("nav button[data-p='lab']").first().click().catch(() => {}); await pg.waitForTimeout(8000);
                 const inLab = await pg.evaluate(() => { const p = document.querySelector("#p-signal"); return !!(p && p.classList.contains("lab")); });
                 const o = await chk("原型研究"); o.where += inLab ? "（已在原型研究頁）" : "（✗ 沒切到原型研究頁）"; if (!inLab) o.err = "沒切到原型研究頁"; R.push(o); }
