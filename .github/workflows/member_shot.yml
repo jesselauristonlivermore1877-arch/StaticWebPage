@@ -105,6 +105,7 @@ jobs:
             for (const w of [375, 1366]) {
               await pg.setViewportSize({ width: w, height: w < 500 ? 844 : 900 });
               const n0 = errs.length;
+              await pg.goto("about:blank").catch(() => {});   // 12-24 W（總指揮）：同一網址第二次開（只換寬度）是同頁跳轉、goto 回 null → 誤判 HTTP 失敗；先回空白頁，每次都是真的載入
               const r = await pg.goto(BASE + "/" + x, { waitUntil: "networkidle" }).catch(e => null);
               const st = r ? r.status() : "失敗";
               await pg.waitForTimeout(3000);
