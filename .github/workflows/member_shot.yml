@@ -207,6 +207,35 @@ jobs:
               console.log(`${errs.length === e0 ? "✓" : "✗"} ${w}px 權益曲線區間 JS 錯誤 ${errs.length - e0}`); if (errs.length !== e0) bad++;
             }
           }
+          // 12-24 W（Evans「等口數改名每天固定口數」）：flow=lvword → 正式 index.html＋extra 的 data_adm_pv_ 預覽頁，375／1366、單支與組合，
+          //   口數卡＋伸縮槓桿分析整區（含收起的明細、title 提示）不得有「等口數」或前面不是「每天」的「固定口數」，且要看到「每天固定口數」
+          if ((process.env.FLOW || "").includes("lvword")) {
+            const PGS = ["/index.html"].concat((process.env.EXTRA || "").split(",").map(t => t.trim()).filter(t => /^data_adm_pv_/.test(t)).map(t => "/" + t));
+            for (const PG of PGS) for (const w of [1366, 375]) {
+              await pg.goto("about:blank").catch(() => {});
+              await pg.setViewportSize({ width: w, height: w < 500 ? 844 : 900 }); const e0 = errs.length;
+              const r = await pg.goto(BASE + PG, { waitUntil: "networkidle" }).catch(() => null);
+              await pg.locator("nav button[data-p='signal']").first().click().catch(() => {}); await pg.waitForTimeout(3000);
+              await pg.waitForSelector("#spCb option:nth-child(3)", { state: "attached", timeout: 60000 }).catch(() => {});
+              const one = await pg.evaluate(() => [...document.querySelectorAll("#spOne option")].map(o => o.value).filter(v => v && !v.startsWith("◆") && v !== "組合"));
+              const cb = await pg.evaluate(() => [...document.querySelectorAll("#spCb option")].map(o => o.value).filter(v => v.startsWith("◆")));
+              for (const [nm, sel, v] of [["單支 " + (one[0] || "?"), "#spOne", one[0]], ["組合", "#spCb", cb[0]]]) {
+                if (!v) { console.log(`✗ ${w}px ${PG} ${nm}：選單沒有值`); bad++; continue; }
+                await pg.selectOption(sel, v).catch(() => {});
+                await pg.waitForFunction(() => /伸縮槓桿/.test((document.getElementById("p-signal") || {}).textContent || ""), null, { timeout: 60000 }).catch(() => {});
+                await pg.waitForTimeout(2500);
+                const o = await pg.evaluate(() => { const P = document.getElementById("p-signal"); if (!P) return { err: "沒有 #p-signal" };
+                  const t = P.textContent + " " + [...P.querySelectorAll("[title]")].map(x => x.getAttribute("title")).join(" ");
+                  const old = (t.match(/等口數|(?<!每天)固定口數/g) || []).length, neu = (t.match(/每天固定口數/g) || []).length;
+                  const i = t.indexOf("每天固定口數"); return { old, neu, lv: /伸縮槓桿/.test(t), ctx: i < 0 ? "" : t.slice(Math.max(0, i - 20), i + 30).replace(/\s+/g, " ") }; }).catch(e => ({ err: String(e).slice(0, 160) }));
+                const ok = !o.err && o.lv && o.old === 0 && o.neu >= 2;
+                console.log(`${ok ? "✓" : "✗"} ${w}px ${PG} ${nm}：HTTP ${r ? r.status() : "失敗"}｜伸縮槓桿區 ${o.lv ? "有" : "無✗"}｜舊字 ${o.old}｜每天固定口數 ${o.neu} 處｜${o.ctx || o.err || ""}`); if (!ok) bad++;
+                if (nm === "組合") { await pg.evaluate(() => { const c = [...document.querySelectorAll("#p-signal .lv")][0]; if (c) c.scrollIntoView({ block: "center" }); }).catch(() => {}); await pg.waitForTimeout(600);
+                  await pg.screenshot({ path: `shots/lvword_${w}${PG.replace(/[\/.]/g, "_")}.png` }).catch(() => {}); }
+              }
+              console.log(`${errs.length === e0 ? "✓" : "✗"} ${w}px ${PG} 改名檢查 JS 錯誤 ${errs.length - e0}`); if (errs.length !== e0) bad++;
+            }
+          }
           if ((process.env.FLOW || "").includes("lotslive")) {
             const PGT = "/" + ((process.env.EXTRA || "").split(",").map(t => t.trim()).find(t => /^data_adm_pv_/.test(t)) || "");
             for (const [w, PG] of [[1366, PGT], [375, PGT]].concat(PGT !== "/" ? [[1366, "/"]] : [])) {
