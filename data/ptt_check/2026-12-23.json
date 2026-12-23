@@ -1,17 +1,17 @@
 {
  "date": "2026-12-23",
- "asof": "2026-12-23T11:23+00:00",
+ "asof": "2026-12-23T16:03+00:00",
  "rule": "PTT Stock 當天 ≥50 推（爆＝100）逐篇對 市場快訊／產業訊息（當天 00:00～隔天 12:00 台北每一版）／熱度榜前 10；三處都沒有＝red（只算 [新聞][情報][公告][轉錄][爆料]，心得、閒聊、標的、請益照列不標紅）。對到＝去分類標頭後二元字相似 ≥ 0.30，或同代號／公司名且相似 ≥ 0.15；產業訊息 rg ≤ 30 算前段",
  "sources": {
-  "ptt": "PTT Stock 翻 5 頁抓 72 篇；complete=True",
-  "flash_versions": 74,
+  "ptt": "PTT Stock 翻 6 頁抓 92 篇；complete=True",
+  "flash_versions": 92,
   "flash_history": true,
-  "news_versions": 35,
+  "news_versions": 46,
   "news_history": true,
   "heat": null,
   "heat_complete": null
  },
- "count": 19,
+ "count": 22,
  "red": 2,
  "items": [
   {
@@ -33,7 +33,7 @@
   {
    "title": "[新聞] 「全台股ETF」明年要來了！ 確定不配息",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797995959.A.97B.html",
-   "push": 96,
+   "push": 97,
    "flash": {
     "hit": false
    },
@@ -93,37 +93,20 @@
    "red": false
   },
   {
-   "title": "[新聞] 國安基金首次護盤慘虧500億元？操盤手親",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1797997707.A.A7E.html",
-   "push": 97,
+   "title": "[新聞] 川普稱晶片出口法案可能引發貿易摩擦",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798025742.A.F29.html",
+   "push": 98,
    "flash": {
-    "hit": false
+    "hit": true,
+    "title": "美晶片管制法案 川普：可能引發大規模貿易戰",
+    "sim": 0.412,
+    "imp": 45.0,
+    "src": "udn_money"
    },
    "news": {
     "hit": true,
-    "title": "國安基金首次護盤大虧9成？阮清華：9次護盤退場均獲利",
-    "sim": 0.359,
-    "rg": 26,
-    "rk": 6,
-    "front": true
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": false
-  },
-  {
-   "title": "[新聞] 謝金河：台股命運與輝達同步 最壞的已經",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798007473.A.B61.html",
-   "push": 95,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": true,
-    "title": "謝金河：台股命運與輝達同步 最壞的已經過去了？",
-    "sim": 0.914,
+    "title": "美晶片管制法案 川普：可能引發大規模貿易戰",
+    "sim": 0.412,
     "rg": null,
     "rk": null,
     "front": false
@@ -137,7 +120,7 @@
   {
    "title": "[新聞] 「最近感覺像被公車撞」黃仁勳親曝輝達已",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798005177.A.7A0.html",
-   "push": 94,
+   "push": 98,
    "flash": {
     "hit": false
    },
@@ -156,9 +139,51 @@
    "red": false
   },
   {
+   "title": "[新聞] 謝金河：台股命運與輝達同步 最壞的已經",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798007473.A.B61.html",
+   "push": 97,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "謝金河：台股命運與輝達同步 最壞的已經過去了？",
+    "sim": 0.914,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 國安基金首次護盤慘虧500億元？操盤手親",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797997707.A.A7E.html",
+   "push": 97,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "立委問大賠500億？ 國安基金不忍了：前3次護盤獲利186億元",
+    "sim": 0.4,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
    "title": "[新聞] 黃仁勳發年終員工信 輝達 2027 要從地球",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798011813.A.40D.html",
-   "push": 88,
+   "push": 92,
    "flash": {
     "hit": true,
     "title": "得力看好2027市況改善",
@@ -183,7 +208,7 @@
   {
    "title": "[新聞]黃: NV將打造全球規模最大經常性營收事業",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797987929.A.6C3.html",
-   "push": 77,
+   "push": 78,
    "flash": {
     "hit": false
    },
@@ -204,7 +229,7 @@
   {
    "title": "[情報] 1223 上市外資買賣超排行",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798013719.A.727.html",
-   "push": 70,
+   "push": 74,
    "flash": {
     "hit": false
    },
@@ -248,9 +273,34 @@
    "red": false
   },
   {
+   "title": "[情報] 美國11月核心PCE數據",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798033386.A.3C9.html",
+   "push": 63,
+   "flash": {
+    "hit": true,
+    "title": "美國11月核心PCE創3年新高 支持聯準會進一步升息",
+    "sim": 0.514,
+    "imp": 50.0,
+    "src": "ctee_relay"
+   },
+   "news": {
+    "hit": true,
+    "title": "美國11月核心PCE創3年新高 支持聯準會進一步升息",
+    "sim": 0.514,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
    "title": "[新聞] AI疑慮被誇大了？台積電2董事砸近2640萬",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798008593.A.1B6.html",
-   "push": 57,
+   "push": 60,
    "flash": {
     "hit": false
    },
@@ -258,6 +308,27 @@
     "hit": true,
     "title": "AI疑慮被誇大了？台積電2董事砸近2640萬元加碼自家股票 美財經作家揭美股3大看漲訊號",
     "sim": 0.656,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 金融海嘯恐再現？台股走勢「神似2008年」",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798014227.A.1FE.html",
+   "push": 54,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "金融海嘯恐再現？台股走勢「神似2008年」 專家曝真正危機：想都不敢想",
+    "sim": 0.739,
     "rg": null,
     "rk": null,
     "front": false
@@ -362,8 +433,8 @@
   },
   {
    "title": "Re: [請益] 美國這次禁半導體生產設備",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1797975384.A.50F.html",
-   "push": 74,
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798014492.A.4F1.html",
+   "push": 77,
    "flash": {
     "hit": false
    },
@@ -383,8 +454,8 @@
   },
   {
    "title": "Re: [請益] 美國這次禁半導體生產設備",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798014492.A.4F1.html",
-   "push": 67,
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797975384.A.50F.html",
+   "push": 75,
    "flash": {
     "hit": false
    },
