@@ -261,10 +261,11 @@ jobs:
               await pg.screenshot({ path: `shots/panel_${w}.png`, fullPage: w < 900 }).catch(() => {});
             }
           }
+          // 12-23 晚 W：price3／lever／stopfix 上正式後，flow 加 live（例 price3live,leverlive,stopfixlive）＝同一套檢查改開正式 index.html
           // 12-23 W E193：flow=stopfix → 預覽頁 data_adm_pv_stopfix.html（＝index.html＋「停損口徑修正中」標示）：SWS／SFS 族選單、族說明、格名、GEA_SWING_S1 名稱有標示，其他族沒有；條件面板 SWS 列有標示。只讀。
           if ((process.env.FLOW || "").includes("stopfix")) {
             await pg.setViewportSize({ width: 1366, height: 900 }); const e0 = errs.length;
-            const r = await pg.goto(BASE + "/data_adm_pv_stopfix.html", { waitUntil: "networkidle" }).catch(() => null); await pg.waitForTimeout(2500);
+            const r = await pg.goto(BASE + "/" + ((process.env.FLOW || "").includes("stopfixlive") ? "index.html" : "data_adm_pv_stopfix.html"), { waitUntil: "networkidle" }).catch(() => null); await pg.waitForTimeout(2500);
             await pg.waitForFunction(() => typeof BOOT !== "undefined" && BOOT, null, { timeout: 60000 }).catch(() => {}); await pg.evaluate(() => BOOT).catch(() => {});
             await pg.locator("#nav button[data-p='lab']").first().click().catch(() => {});
             await pg.waitForFunction(() => document.querySelectorAll("#hFam option").length > 1, null, { timeout: 60000 }).catch(() => {});
@@ -297,7 +298,7 @@ jobs:
           if ((process.env.FLOW || "").includes("lever")) {
             for (const w of [1366, 375]) {
               await pg.setViewportSize({ width: w, height: w > 900 ? 900 : 812 }); const e0 = errs.length;
-              const r = await pg.goto(BASE + "/data_adm_pv_lever.html", { waitUntil: "networkidle" }).catch(() => null); await pg.waitForTimeout(2500);
+              const r = await pg.goto(BASE + "/" + ((process.env.FLOW || "").includes("leverlive") ? "index.html" : "data_adm_pv_lever.html"), { waitUntil: "networkidle" }).catch(() => null); await pg.waitForTimeout(2500);
               await pg.waitForFunction(() => typeof BOOT !== "undefined" && BOOT, null, { timeout: 60000 }).catch(() => {}); await pg.evaluate(() => BOOT).catch(() => {});
               await pg.locator("#nav button[data-p='signal']").first().click().catch(() => {});
               await pg.waitForFunction(() => document.querySelectorAll("#sTr tr").length > 2, null, { timeout: 60000 }).catch(() => {});
@@ -312,11 +313,12 @@ jobs:
                   return { which: sWhich, n: (STRATS[sWhich] || []).length, days: R.D.length, nd, txt: lv ? lv.innerText.replace(/\s+/g, " ").slice(0, 420) : "", A: R.A, E: Math.round(R.E), diff: Math.round(R.diff), pct: R.pct == null ? null : Math.round(R.pct * 10) / 10, Lb: Math.round(R.Lb * 100) / 100,
                            mddA: R.mddA, mddE: Math.round(R.mddE), L: [R.L.n, R.L.wn, R.L.ln, R.L.wl && +R.L.wl.toFixed(2), R.L.ll && +R.L.ll.toFixed(2), R.L.wr && +R.L.wr.toFixed(1), R.L.sum],
                            S: [R.S.n, R.S.wn, R.S.ln, R.S.wl && +R.S.wl.toFixed(2), R.S.ll && +R.S.ll.toFixed(2), R.S.wr && +R.S.wr.toFixed(1), R.S.sum], B: R.B.map(b => [b.t, b.n, b.sum]),
+                           x1: R.X1 ? [R.X1.day, R.X1.top, Math.round(R.X1.A), Math.round(R.X1.E), Math.round(R.X1.diff)] : null, x1txt: /拿掉最賺一天後/.test(lv ? lv.innerText : ""),
                            dmis, sideOK: Math.abs(R.L.sum + R.S.sum - R.A) <= 2, bOK: Math.abs(bs - R.A) <= 1, lvW: lv ? lv.scrollWidth <= lv.clientWidth + 1 : false, sw: document.documentElement.scrollWidth > innerWidth + 1 }; }); };
               const C = await one("組合"), A = await one("GEA5");   // 先組合再單支（口數卡等第一次載完）
               await pg.evaluate(() => { const c = document.querySelector(".lv"); if (c) c.scrollIntoView(); }); await pg.screenshot({ path: `shots/lever_${w}.png` }).catch(() => {});
               const js = errs.length - e0;
-              const g = (r ? r.status() : 0) === 200 && A && A.diff === 0 && A.dmis === 0 && C && C.n > 1 && C.dmis === 0 && C.sideOK && C.bOK && C.lvW && !C.sw && js === 0;
+              const g = (r ? r.status() : 0) === 200 && A && A.diff === 0 && A.dmis === 0 && C && C.n > 1 && C.dmis === 0 && (!(process.env.FLOW || "").includes("leverlive") || (C.x1 && C.x1txt)) && C.sideOK && C.bOK && C.lvW && !C.sw && js === 0;
               console.log(`${g ? "✓" : "✗"} ${w}px 伸縮槓桿效果分析：單支 ${JSON.stringify(A)}｜組合 ${JSON.stringify(C)}｜JS ${js}`); if (!g) bad++;
             }
           }
@@ -324,7 +326,7 @@ jobs:
           if ((process.env.FLOW || "").includes("price3")) {
             for (const w of [1366, 375]) {
               await pg.setViewportSize({ width: w, height: w > 900 ? 900 : 812 }); const e0 = errs.length;
-              const r = await pg.goto(BASE + "/data_adm_pv_price3.html", { waitUntil: "networkidle" }).catch(() => null); await pg.waitForTimeout(2500);
+              const r = await pg.goto(BASE + "/" + ((process.env.FLOW || "").includes("price3live") ? "index.html" : "data_adm_pv_price3.html"), { waitUntil: "networkidle" }).catch(() => null); await pg.waitForTimeout(2500);
               await pg.waitForFunction(() => typeof BOOT !== "undefined" && BOOT, null, { timeout: 60000 }).catch(() => {}); await pg.evaluate(() => BOOT).catch(() => {});
               await pg.locator("#nav button[data-p='signal']").first().click().catch(() => {});
               await pg.waitForFunction(() => document.querySelectorAll("#sTr tr").length > 2 && typeof SIGPX !== "undefined" && SIGPX, null, { timeout: 45000 }).catch(() => {});
