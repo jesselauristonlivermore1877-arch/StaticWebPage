@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-24 04:11",
+ "asof": "2026-12-24 05:30",
  "first_stale": {
   "data/combo_scan/scan_*.json|組合自動掃描（E176，會員站原型研究全格點 → 單支前 20、組合前 5、E103 同格式報告）": "2026-12-24"
  },
@@ -4981,7 +4981,7 @@
    "block_streak": null
   },
   {
-   "name": "EDM 本週市場主軸・本週主軸〔theme_week〕",
+   "name": "EDM 本週市場主軸・AI 燒錢，〔theme_week〕",
    "path": "docs/data/pick_edm.json#theme_week",
    "date": "2026-12-23",
    "freq": "wk",
@@ -6085,11 +6085,11 @@
   {
    "name": "尾部相依現行組合（程式績效）",
    "path": "docs/data/tail_combo.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 每週 tools/tail_combo.py（perf_legs）→ 雲端 build_web 複製",
    "who": "W",
@@ -6119,11 +6119,11 @@
   {
    "name": "正式站巡檢",
    "path": "docs/data/site_smoke.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 site_smoke.yml",
    "who": "雲端",
@@ -6204,11 +6204,11 @@
   {
    "name": "全站掃描（E183：戰情站＋會員站每日掃 bug＋資料新鮮度）",
    "path": "docs/data/bugscan.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 bugscan.yml（research/bugscan/scan_public.js 1366／375＋scan_shell.js＋member_shot.yml who=admin flow=fresh,bugscan → tools/bugscan_merge.py）",
    "who": "雲端",
@@ -6644,11 +6644,11 @@
   {
    "name": "美國國會聽證行程（congress.gov 官方 API；總經行事曆併入檔 cal.json）",
    "path": "docs/data/api_feeds/hearings.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 api_feeds.yml tools/api_feeds.py congress（10 小時一次）",
    "who": "雲端",
