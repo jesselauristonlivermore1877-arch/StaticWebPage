@@ -1,15 +1,21 @@
 {
-"asof": "2026-12-23T11:01+00:00",
+"asof": "2026-12-23T11:17+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。同一事件第一次出現就定版，之後改判 ver+1、舊版留 hist；boot＝影子開跑當下已在的卡（first_seen 不是真的首見，事後打分不算）。",
 "count": {
-"events": 186,
-"judged": 60,
+"events": 191,
+"judged": 62,
 "tg_candidate": 2,
-"new": 1,
+"new": 5,
 "rejudged": 2
 },
 "by_rule": {
+"R00": {
+"n": 31,
+"dir": {
+"unknown": 31
+}
+},
 "R07": {
 "n": 8,
 "dir": {
@@ -20,12 +26,6 @@
 "n": 6,
 "dir": {
 "neutral": 6
-}
-},
-"R00": {
-"n": 29,
-"dir": {
-"unknown": 29
 }
 },
 "R08": {
@@ -67,6 +67,164 @@
 },
 "events": [
 {
+"id": "J12231917-000",
+"first_seen": "2026-12-23T11:17+00:00",
+"boot": null,
+"keys": [
+"長榮航砸2236億元大採購搶進16架波音787-9",
+"長榮航砸逾2,300億元大購機增購16架波音787-9客機",
+"長榮航砸重金增購16架波音787-9夢幻客機"
+],
+"ver": 1,
+"hist": [],
+"title": "長榮航砸逾2,300億元大購機增購16架波音787-9客機",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5612/9958403",
+"score": 32,
+"official": false,
+"n_src": 4,
+"codes": [
+"2618"
+],
+"latest": "2026-12-23T10:56+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2618",
+"name": "長榮航",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-23T11:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12231917-001",
+"first_seen": "2026-12-23T11:17+00:00",
+"boot": null,
+"keys": [
+"中石化因應關廠認列資產減損約42億元",
+"中石化配合轉型策略及營運調整依國際會計準則認列資產減損41.95億元"
+],
+"ver": 1,
+"hist": [],
+"title": "中石化配合轉型策略及營運調整 依國際會計準則認列資產減損41.95億元",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5612/9958506",
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"1314"
+],
+"latest": "2026-12-23T18:24+08:00",
+"last_seen": "2026-12-23T11:17+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "1314",
+"name": "中石化",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-23T11:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12231917-002",
+"first_seen": "2026-12-23T11:17+00:00",
+"boot": null,
+"keys": [
+"《金融》國壽擔任召集單位台灣保險大語言模型啟動",
+"台灣保險大語言模型啟動逾30家業者響應",
+"國泰人壽擔任召集單位台灣保險大語言模型啟動"
+],
+"ver": 0,
+"hist": [],
+"title": "國泰人壽擔任召集單位 台灣保險大語言模型啟動",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5648/9958578",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-23T19:08+08:00",
+"last_seen": "2026-12-23T11:17+00:00"
+},
+{
+"id": "J12231917-003",
+"first_seen": "2026-12-23T11:17+00:00",
+"boot": null,
+"keys": [
+"ChinaMullsRareEarthCurbsOverUSChipBill,R",
+"ChinaWeighsNewRareEarthExportControlsOve",
+"EXCLUSIVE:Chinaweighsbroaderrareearthexp"
+],
+"ver": 0,
+"hist": [],
+"title": "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say",
+"title_en": null,
+"src": "路透",
+"u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3BseWtsOFN5NzhOcW1UMzVnMXE4RmlUWHluSlhweWtDMGNpOUQxaGRnYkJNUHpid2JmSldSeUV1SDBkWFVDZ1JfNnBWOGFCMzJwS1k4UHJjY2YwR3BaN3EweU9FbnVhSXl5SW9YMGNoamdhV3BvNE9JWjF0WVdXaDhLR1cwbEJrcjNEVVFZWDFIeGMzYlFJTDhEUzhwak9odEtBYno4akY0TGtmQTA1NWZRUl9MUWlCbjZCalFraTJGd19hMnc?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-23T11:04+00:00",
+"last_seen": "2026-12-23T11:17+00:00"
+},
+{
+"id": "J12231917-004",
+"first_seen": "2026-12-23T11:17+00:00",
+"boot": null,
+"keys": [
+"RussialaunchesheavymissileattackonUkrain",
+"Russianstrikeskillatleast10inUkraineonev",
+"RussiastrikeUkraine:Atleast10pipodiefore",
+"Ukraine:WavesofRussianmissileslaunchesho"
+],
+"ver": 0,
+"hist": [],
+"title": "Russia launches heavy missile attack on Ukraine hours before Christmas ceasefire",
+"title_en": null,
+"src": "路透",
+"u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPelVOcUJIZU1CdndDc0kweGRNUkxSUWdFUjZrUWUzUFpYekhMSEdxa3Mta0NLLTdvQmpGdWUwNks5d3p4MHZJME1KZHl1Z1dadzJ4Y1VmVW5JLXo0V0h5STJ1Mk5LbVVYTGJWNjhQbElRSjF6QW1FS2RTQW5sdHl6LXlweVdCa1lPSW5NREI3Nmd4NHRUZFllT3VMeXdMYXFmZE1udXpCMmlNdDBkY1AwSVBoQ201N2lDaWZZeUZ3N09VSjB6?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-23T10:54+00:00",
+"last_seen": "2026-12-23T11:17+00:00"
+},
+{
 "id": "J12231901-000",
 "first_seen": "2026-12-23T11:01+00:00",
 "boot": null,
@@ -86,7 +244,7 @@
 "8443"
 ],
 "latest": "2026-12-23T10:37+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -132,7 +290,7 @@
 "9957"
 ],
 "latest": "2026-12-23T10:29+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -175,9 +333,9 @@
 "title_en": null,
 "src": "工商時報",
 "u": "https://www.ctee.com.tw/news/20261223700761-430201",
-"score": 24,
+"score": 32,
 "official": false,
-"n_src": 3,
+"n_src": 4,
 "codes": [
 "2383",
 "3037",
@@ -185,7 +343,7 @@
 "8046"
 ],
 "latest": "2026-12-23T18:27+08:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -252,7 +410,7 @@
 "2330"
 ],
 "latest": "2026-12-23T08:51+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -339,7 +497,7 @@
 "2023"
 ],
 "latest": "2026-12-23T09:47+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -387,7 +545,7 @@
 "6005"
 ],
 "latest": "2026-12-23T17:36+08:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -509,7 +667,7 @@
 "2756"
 ],
 "latest": "2026-12-23T08:39+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -555,7 +713,7 @@
 "3259"
 ],
 "latest": "2026-12-23T07:29+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -647,7 +805,7 @@
 "6279"
 ],
 "latest": "2026-12-23T08:53+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -702,7 +860,7 @@
 "2449"
 ],
 "latest": "2026-12-23T17:42+08:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -750,7 +908,7 @@
 "7883"
 ],
 "latest": "2026-12-23T08:14+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -796,7 +954,7 @@
 "2412"
 ],
 "latest": "2026-12-23T07:11+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -953,7 +1111,7 @@
 "2454"
 ],
 "latest": "2026-12-23T06:42+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1323,7 +1481,7 @@
 "2540"
 ],
 "latest": "2026-12-23T08:29+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1462,7 +1620,7 @@
 "2883"
 ],
 "latest": "2026-12-23T05:01+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1600,7 +1758,7 @@
 "4540"
 ],
 "latest": "2026-12-23T04:04+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1645,7 +1803,7 @@
 "6753"
 ],
 "latest": "2026-12-23T03:44+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1713,7 +1871,7 @@
 "2454"
 ],
 "latest": "2026-12-23T03:39+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1873,7 +2031,7 @@
 "2330"
 ],
 "latest": "2026-12-23T08:00+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1918,7 +2076,7 @@
 "9802"
 ],
 "latest": "2026-12-23T03:34+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2048,7 +2206,7 @@
 "2428"
 ],
 "latest": "2026-12-23T02:54+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2092,7 +2250,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-23T02:22+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12231046-001",
@@ -2120,6 +2278,7 @@
 "first_seen": "2026-12-23T02:46+00:00",
 "boot": null,
 "keys": [
+"ChinaConsidersRareEarthExportBanAsTrumpD",
 "TrumpSaysHe’s‘LookingAt’BillCurbingChipE",
 "TrumpSignalsReservationonChinaChipCurbs",
 "Trumpsays,'We'llsee'whenaskedifhewillsig",
@@ -2134,10 +2293,10 @@
 "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRG5ndkFpRDZLazdoTGV6elNnZnptV0I5UHp3STdHVXU1dFpzUUtOYl9oNVRJc2tmallWSTg3elVOSHhtTVNpQTlENWV3WFVHYWU4ZEF1TWhrT0RXQ2VtX3MweE5IRU54WGJGeGMzTFowQ2dyNTAtRURhSU1HdUdfMmMxbHlNMHdUTVF1TDJ1dVljdDZJdmZiM29TdnZMUmxxZ1lqSS13WEdqNE9VWkNDeEdEbUlfN0I5OWpv?oc=5",
 "score": 20,
 "official": false,
-"n_src": 3,
+"n_src": 4,
 "codes": [],
-"latest": "2026-12-23T07:10+00:00",
-"last_seen": "2026-12-23T08:47+00:00"
+"latest": "2026-12-23T10:45+00:00",
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12231046-003",
@@ -2495,7 +2654,7 @@
 "2330"
 ],
 "latest": "2026-12-23T06:02+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2816,7 +2975,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T16:15-05:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3106,7 +3265,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T17:09+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12230247-001",
@@ -3623,7 +3782,7 @@
 "2890"
 ],
 "latest": "2026-12-22T17:48+08:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3742,7 +3901,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T05:25+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12230017-001",
@@ -4102,6 +4261,7 @@
 "英特爾傳取得中國逾200萬顆AI晶片採購承諾，潛在規模上看220億美元",
 "英特爾搶攻中國市場路透：獲逾200萬顆AI晶片採購承諾",
 "英特爾趁亂搶佔輝達中國市場？路透：阿里、騰訊承諾採購逾200萬顆新AI晶片|李靖",
+"路透揭露：中國字節、阿里、騰訊擬向英特爾採購價值220億美元新款AI晶片",
 "路透：英特爾AI晶片獲中國大額採購承諾趁輝達受挫搶攻市場",
 "輝達中國生意遇亂流！英特爾趁勢搶客220億美元AI晶片商機浮現",
 "防堵AI晶片流入中國！黃仁勳曝輝達「首次延攬美情報界老將」將擴編團隊"
@@ -4114,10 +4274,10 @@
 "u": "https://news.cnyes.com/news/id/6702078",
 "score": 20,
 "official": false,
-"n_src": 7,
+"n_src": 8,
 "codes": [],
-"latest": "2026-12-23T01:04+00:00",
-"last_seen": "2026-12-23T03:12+00:00"
+"latest": "2026-12-23T19:04+08:00",
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12222202-002",
@@ -4274,59 +4434,8 @@
 "美國實體清單增列10台企台灣經濟部啟動晶片轉運調查",
 "美國新增出口管制實體清單台灣10企業入列、多檔台股ETF換股生效本週投資人得留意"
 ],
-"ver": 128,
+"ver": 130,
 "hist": [
-{
-"judge_dir": "mixed",
-"judge_dir_zh": "多空交雜",
-"judge_targets": [
-{
-"code": "TAIEX",
-"name": "加權指數",
-"market": "",
-"role": "index",
-"dir": "mixed"
-}
-],
-"judge_conf": 95,
-"judge_conf_lv": "高",
-"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
-"judge_rule": "R01",
-"judge_plus": [
-"官方+15",
-"12家+10"
-],
-"judge_ts": "2026-12-23T10:17+00:00",
-"judge_horizon": "event",
-"tg_candidate": true,
-"score_after": null,
-"ver": 123
-},
-{
-"judge_dir": "neutral",
-"judge_dir_zh": "中性",
-"judge_targets": [
-{
-"code": "2330",
-"name": "台積電",
-"market": "",
-"role": "direct",
-"dir": "neutral"
-}
-],
-"judge_conf": 80,
-"judge_conf_lv": "高",
-"judge_why": "R09：盤勢報導（已反應），不追判方向",
-"judge_rule": "R09",
-"judge_plus": [
-"21家+10"
-],
-"judge_ts": "2026-12-23T10:17+00:00",
-"judge_horizon": "event",
-"tg_candidate": false,
-"score_after": null,
-"ver": 124
-},
 {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -4403,21 +4512,8 @@
 "tg_candidate": true,
 "score_after": null,
 "ver": 127
-}
-],
-"title": "智邦衰捲美國出口管制風暴！股價慘摜跌停、載板與CCL倒一片",
-"title_en": null,
-"src": "新頭殼",
-"u": "https://newtalk.tw/news/view/2026-12-22/1078217",
-"score": 40,
-"official": false,
-"n_src": 21,
-"codes": [
-"2330"
-],
-"latest": "2026-12-23T17:43+08:00",
-"last_seen": "2026-12-23T11:01+00:00",
-"j": {
+},
+{
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
 "judge_targets": [
@@ -4437,6 +4533,70 @@
 "21家+10"
 ],
 "judge_ts": "2026-12-23T11:01+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"ver": 128
+},
+{
+"judge_dir": "mixed",
+"judge_dir_zh": "多空交雜",
+"judge_targets": [
+{
+"code": "TAIEX",
+"name": "加權指數",
+"market": "",
+"role": "index",
+"dir": "mixed"
+}
+],
+"judge_conf": 95,
+"judge_conf_lv": "高",
+"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
+"judge_rule": "R01",
+"judge_plus": [
+"官方+15",
+"12家+10"
+],
+"judge_ts": "2026-12-23T11:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": true,
+"score_after": null,
+"ver": 129
+}
+],
+"title": "智邦衰捲美國出口管制風暴！股價慘摜跌停、載板與CCL倒一片",
+"title_en": null,
+"src": "新頭殼",
+"u": "https://newtalk.tw/news/view/2026-12-22/1078217",
+"score": 40,
+"official": false,
+"n_src": 21,
+"codes": [
+"2330"
+],
+"latest": "2026-12-23T17:43+08:00",
+"last_seen": "2026-12-23T11:17+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 80,
+"judge_conf_lv": "高",
+"judge_why": "R09：盤勢報導（已反應），不追判方向",
+"judge_rule": "R09",
+"judge_plus": [
+"21家+10"
+],
+"judge_ts": "2026-12-23T11:17+00:00",
 "judge_horizon": "event",
 "tg_candidate": false,
 "score_after": null
@@ -4554,7 +4714,7 @@
 "6842"
 ],
 "latest": "2026-12-22T02:59+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4881,7 +5041,7 @@
 "7898"
 ],
 "latest": "2026-12-23T08:14+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -5566,7 +5726,7 @@
 "2454"
 ],
 "latest": "2026-12-23T09:22+00:00",
-"last_seen": "2026-12-23T11:01+00:00",
+"last_seen": "2026-12-23T11:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -5611,7 +5771,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T11:41+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12222142-024",
@@ -5632,7 +5792,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T09:36+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12222142-025",
@@ -5652,7 +5812,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T09:33+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12222142-026",
@@ -5672,7 +5832,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T08:52+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12222142-027",
@@ -5692,7 +5852,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T03:27+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12222142-028",
@@ -5712,7 +5872,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:35+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12222142-029",
@@ -5733,7 +5893,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:30+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12222142-030",
@@ -5753,7 +5913,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-22T01:03+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12222142-031",
@@ -5773,7 +5933,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T23:46+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12222142-032",
@@ -5794,7 +5954,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-21T23:19+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12222142-033",
@@ -5855,7 +6015,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-22T03:11+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
+"last_seen": "2026-12-23T11:17+00:00"
 },
 {
 "id": "J12222142-036",
