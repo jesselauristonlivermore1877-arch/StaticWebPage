@@ -169,10 +169,15 @@ t("價格還原成測試前", JSON.stringify(pnow ? {strat: pnow.strat, infra: p
 // 訂閱（Evans 10-19）：沒訂的策略資料 403、訂了才拿得到、"*"＝全部、原型研究完整版只給管理者
 for (const [n, b] of [["data_s_ZZA.js", "window.A=1"], ["data_s_ZZB.js", "window.B=1"], ["data_adm_zz.js", "window.X=1"]])
   await go("/api/admin/file?name=" + n, {method: "PUT", headers: {...A, "x-ct": "text/javascript; charset=utf-8"}, body: b});
+await go("/api/admin/file?name=data_adm_zzsig.json", {method: "PUT", headers: {...A, "x-ct": "application/json; charset=utf-8"}, body: JSON.stringify({made: 1, sig: {ZZA: [[1, 1, 100, 1]], ZZB: [[2, -1, 200, 2]]}})});
+const sk = async (c, q = "") => { const x = await go("/data_sub_zzsig.json" + q, {headers: {cookie: c}}); return x.status === 200 ? Object.keys((await x.json()).sig).sort().join(",") : "HTTP " + x.status; };
 const st = async n => (await go("/" + n, {headers: {cookie: neu.cookie}})).status;
 t("沒訂閱：策略資料 403", (await st("data_s_ZZA.js")) === 403);
 r = await go("/api/admin/members", {method: "PATCH", headers: {...A, "content-type": "application/json"}, body: JSON.stringify({id: mem.id, subs: "ZZA"})});
 t("訂 ZZA：拿得到 ZZA、拿不到 ZZB", (await st("data_s_ZZA.js")) === 200 && (await st("data_s_ZZB.js")) === 403);
+t("訂 ZZA：訊號價只下發 ZZA（伺服器端過濾）", (await sk(neu.cookie)) === "ZZA", await sk(neu.cookie));
+t("會員帶 ?as 無效（不能看沒訂的）", (await sk(neu.cookie, "?as=ZZB")) === "ZZA", await sk(neu.cookie, "?as=ZZB"));
+t("不在白名單的 data_sub_ 一律 404", (await st("data_sub_zz.json")) === 404);
 r = await go("/api/me", {headers: {cookie: neu.cookie}});
 t("/api/me 帶訂閱", JSON.stringify((await r.json()).subs) === '["ZZA"]');
 r = await go("/api/admin/members", {method: "PATCH", headers: {...A, "content-type": "application/json"}, body: JSON.stringify({id: mem.id, subs: "*"})});
@@ -184,6 +189,8 @@ r = await go("/api/admin/members", {headers: A});
 t("會員列表帶訂閱欄", ((await r.json()).members.find(m => m.id === mem.id) || {}).subs === "*");
 r = await go("/api/admin/members", {method: "PATCH", headers: {...A, "content-type": "application/json"}, body: JSON.stringify({id: mem.id, admin: true})});
 t("管理者拿得到原型研究完整版", (await st("data_adm_zz.js")) === 200);
+t("管理者訊號價看全部", (await sk(neu.cookie)) === "ZZA,ZZB", await sk(neu.cookie));
+t("管理者 ?as=ZZB 模擬只看 ZZB、?as=none 看不到", (await sk(neu.cookie, "?as=ZZB")) === "ZZB" && (await sk(neu.cookie, "?as=none")) === "", (await sk(neu.cookie, "?as=ZZB")) + "｜" + (await sk(neu.cookie, "?as=none")));
 // 12-10 E116 顧問角色（members.admin＝2）：沒填訂閱＝*、/api/me role＝advisor、策略檔拿得到、原型研究完整版與所有 /api/admin/* 都擋、不能自己升管理者
 r = await go("/api/admin/members", {method: "POST", headers: {...A, "content-type": "application/json"}, body: JSON.stringify({name: "自動測試顧問", contact: "test", exp: day(1), admin: 2})});
 const adv = await r.json(), sv = await login(adv.link || "https://x/?k=0");
@@ -193,6 +200,7 @@ r = await go("/api/me", {headers: {cookie: sv.cookie}}); const am = await r.json
 t("顧問 /api/me：role advisor、admin false、訂閱 *", am.role === "advisor" && am.admin === false && JSON.stringify(am.subs) === '["*"]', JSON.stringify(am));
 t("顧問拿得到策略資料", (await sta("data_s_ZZA.js")) === 200 && (await sta("data_s_ZZB.js")) === 200);
 t("顧問拿不到原型研究完整版", (await sta("data_adm_zz.js")) === 403);
+t("顧問（訂閱 *）訊號價看全部", (await sk(sv.cookie)) === "ZZA,ZZB", await sk(sv.cookie));
 let advAdm = [];
 for (const p of ["/api/admin/members", "/api/admin/packages", "/api/admin/prices", "/api/admin/strategies"]) advAdm.push((await go(p, {headers: {cookie: sv.cookie, ...PJ}})).status);
 t("顧問打 /api/admin/* 全部擋", advAdm.every(x => x === 401 || x === 403), advAdm.join(","));
@@ -229,7 +237,7 @@ t("刪測試顧問（含回收桶永久刪除）", r.status === 200, "HTTP " + r
   r = await go("/api/admin/packages", {method: "PUT", headers: {...A, "content-type": "application/json"}, body: JSON.stringify(ko ? ko.packages : [])});
   const kn = await (await go("/api/packages", {headers: NC})).json();
   t("套餐還原成測試前", JSON.stringify(kn ? kn.packages : null) === JSON.stringify(ko ? ko.packages.map(p => Object.assign({}, p, {on: p.on !== false})) : null), ko ? ko.packages.length + " 組" : "（原本沒有自訂套餐）"); }
-for (const n of ["data_s_ZZA.js", "data_s_ZZB.js", "data_adm_zz.js"]) await go("/api/admin/file?name=" + n, {method: "DELETE", headers: A});
+for (const n of ["data_s_ZZA.js", "data_s_ZZB.js", "data_adm_zz.js", "data_adm_zzsig.json"]) await go("/api/admin/file?name=" + n, {method: "DELETE", headers: A});
 
 // 防誤刪（10-29 晚【新】總指揮一）：自己、Evans、最後一個管理員擋下；軟刪除＋回收桶＋還原；救援只認 header 的 ADMIN_TOKEN
 const EV = "c00f2e16a59e", J = {"content-type": "application/json"};

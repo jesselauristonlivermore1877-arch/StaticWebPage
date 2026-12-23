@@ -69,6 +69,21 @@ async function fileGet(env, name, metaOnly = false) {
   const str = r.results.map(x => x.data).join("");
   return {meta: m, body: m.enc === "t" ? str : unb64(str)};
 }
+// 12-23 Evans（經總指揮）：訊號價本來就是給已訂閱的、管理者看全部 → 伺服器端依訂閱過濾後下發，沒訂的策略不送出（不是前端藏）。
+//   /data_sub_<k>.json ＝ D1 的 data_adm_<k>.json 只留 {made, sig 裡已訂閱的策略代碼}；k 只認白名單（zzsig＝test.mjs 自測用，不碰正式檔）。
+//   管理者可帶 ?as=GEA5,GEA6（?as=none＝沒訂閱）模擬會員視角，方便實登驗收；會員帶 ?as 無效。
+const SUB_FILES = {sigpx: 1, zzsig: 1};
+async function subFile(req, env, s, k) {
+  const r = await fileGet(env, "data_adm_" + k + ".json");
+  if (!r) return json({error: "找不到"}, 404);
+  let d;
+  try { d = JSON.parse(typeof r.body === "string" ? r.body : new TextDecoder().decode(r.body)); } catch (e) { return json({error: "檔案格式錯"}, 500); }
+  const as = s.admin === 1 ? new URL(req.url).searchParams.get("as") : null;
+  const subs = as != null ? as.split(",").map(x => x.trim()).filter(x => x && x !== "none") : subsOf(s);
+  const all = subs.includes("*"), sig = {};
+  for (const [c, v] of Object.entries(d.sig || {})) if (all || subs.includes(c)) sig[c] = v;
+  return json({made: d.made, sig, view: all ? "*" : subs});
+}
 let ready = false;
 async function init(env) {
   if (ready) return;
@@ -487,6 +502,8 @@ export default {
       if (!valid(s)) return expiredPage(s);
       const name = path === "/" ? "index.html" : decodeURIComponent(path.slice(1));
       if (!NAME_RE.test(name) || name.includes("..")) return new Response("找不到", {status: 404, headers: SEC});
+      const sm = name.match(/^data_sub_([a-z0-9]+)\.json$/);
+      if (sm) return SUB_FILES[sm[1]] ? subFile(req, env, s, sm[1]) : new Response("找不到", {status: 404, headers: SEC});
       return serveFile(req, env, s, name);
     } catch (e) {
       console.log("錯誤", path, e && e.stack || e);
