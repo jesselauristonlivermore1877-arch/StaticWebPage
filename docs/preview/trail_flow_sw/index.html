@@ -1,352 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>軌跡流向子切換（預覽）</title>
-<script>try{var q=new URLSearchParams(location.search).get("theme");if(q)document.documentElement.setAttribute("data-theme",q);}catch(e){}</script>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
 <style>
-:root{--up:#E5484D;--down:#12A366;--acc:#D9A441;--bg:#000;--surface:#111;--raise:#1E1E1E;--ink-1:#F5F5F5;--ink-2:#A3A3A3;--line:#2A2A2A}
-:root[data-theme="light"]{--up:#D92D33;--down:#0E8A55;--acc:#A8740F;--bg:#F4F6F4;--surface:#FFFFFF;--raise:#EEF0EE;--ink-1:#16181A;--ink-2:#5A6168;--line:#D5D9D5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink-1);font:15px/1.6 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-main{max-width:1400px;margin:0 auto;padding:16px}
-h1{font-size:20px;margin:4px 0}.pv{color:var(--ink-2);font-size:13px;border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin:8px 0 12px}
-.pv ul,.pv ol{margin:4px 0 0;padding-left:20px}.pv b{color:var(--ink-1)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--ink-2)}.tabs .on{color:var(--acc);border-color:var(--acc)}
-.th{float:right;border:1px solid var(--line);background:var(--raise);color:var(--ink-1);border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer}
-</style></head><body><main>
-<button class="th" id="th" type="button">切換淺色／深色</button>
-<h1>市場 ▸ 軌跡流向（子切換預覽）</h1>
-<div class="tabs"><span>市場結構轉變</span><span class="on">軌跡流向</span><span>融資×指數＋市場體感</span><span>點數貢獻</span><span>…</span></div>
-<div class="pv"><b>要看的重點</b>
-<ol><li>下方「族群流向」「族群 × 日熱力圖」「歷史統計」上面多一列子切換：<b>動能｜量能｜法人籌碼｜產業本益比</b>，預設動能（跟現在正式頁一樣）。上面的指數日K與圖層按鈕不變。</li>
-<li>量能、法人籌碼：算法跟動能一樣（族群日值 → 3 日平均 → 翻轉占比 → 全面轉折日），口徑＝族群頁軌跡同一份；全面轉折日跟上方「量能轉折」「籌碼轉折」圖層是<b>同一組日子</b>（程式直接共用）。唯一不同：動能門檻有最低 30%，量能／籌碼沒有（11-16 v2 先定的規則，沒改）。</li>
-<li>產業本益比：本益比沒有逐日翻轉，改畫「各族群本益比在自己歷史第幾分位」熱力圖（紅高綠低、≥ 80 紅框、≤ 20 綠框），資料＝族群頁「產業本益比」同一份 sector_pe.json；沒有轉折日、沒有翻轉統計，頁上有寫。</li>
-<li><b>名稱候選（請 Evans 選；預覽先不改名）</b>：族群頁也有一個「軌跡流向」，兩個同名容易混。候選：<b>①「轉折流向」</b>（強調全面轉折日）<b>②「族群轉折」</b>（強調很多族群同時翻轉）<b>③「同步轉折」</b>（強調同一天一起翻）。</li></ol>
-抽樣核對（另一份原始資料重算，核對不過的那一種按鈕不會出現）：<ul><li>量能：daily_raw 原始日K 重算 12 天 × 27 族，最大差 0.0000 pp（容許 0.02）；另有 17 天兩份檔的成交金額本身不一致（2026-09-11～2026-10-22，追蹤池合計差最大 4.6%），不拿來驗公式</li><li>法人籌碼：chips_daily.json 重算 12 天、324 格，最大差 0.0413%（容許 0.05）</li><li>產業本益比：val.npz＋sector_map.csv 重算 12 天、309 格，最大差 0.050 分位（容許 0.15）</li></ul>
-預覽頁（不從網站連過來）。資料由 tools/trail_flow.py build() 產生＝正式每日戰情更新同一段程式；畫面是 tfCard()＝套版後市場頁籤同一段程式。資料日 2026-11-26。</div>
-<div id="app"></div>
-</main><script>
-document.getElementById("th").onclick=function(){var r=document.documentElement,l=r.getAttribute("data-theme")==="light";var u=new URL(location.href);u.searchParams.set("theme",l?"dark":"light");location.href=u.toString();};
-/* 🟡 11-26（雲端新21，Evans「軌跡流向是屬於動能的 要做的子標籤切換動能 量能 法人籌碼 嗎? 產業本益比做得出來嗎??」）：
-   下方族群流向、族群×日熱力圖、歷史統計加子切換「動能｜量能｜法人籌碼｜產業本益比」（預設動能＝跟現在一樣）。
-   資料＝trail_flow.json 的 sw（tools/trail_flow.py build() 第六節）；沒有 sw 或某一種核對沒過 → 那顆按鈕不出現。預覽版，Evans 點頭才替換 template 的 TF_BEGIN～TF_END。 */
-function tfCard(url) {
-  const NS = "http://www.w3.org/2000/svg";
-  if (!document.getElementById("tf-css")) {
-    const st = document.createElement("style");
-    st.id = "tf-css";
-    st.textContent = `
-.tf-wrap{white-space:normal;color:var(--ink-1,#eee);max-width:1400px}
-.tf-sub{color:var(--ink-2,#a3a3a3);font-size:13px;line-height:1.6;margin:4px 0}
-.tf-h{font-size:16px;font-weight:700;margin:16px 0 6px}
-.tf-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
-.tf-btn{border:1px solid var(--line,#2a2a2a);background:var(--raise,#1e1e1e);color:var(--ink-1,#eee);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
-.tf-btn.on{border-color:var(--acc,#D9A441);color:var(--acc,#D9A441);font-weight:700}
-.tf-box{background:var(--surface,#111);border:1px solid var(--line,#2a2a2a);border-radius:10px;padding:10px 10px 6px;margin:8px 0}
-.tf-read{font-size:13px;min-height:20px;color:var(--ink-2,#a3a3a3);font-variant-numeric:tabular-nums}
-.tf-svg{width:100%;height:auto;display:block}
-.tf-tbl{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%;max-width:720px}
-.tf-tbl th,.tf-tbl td{border-bottom:1px solid var(--line,#2a2a2a);padding:4px 6px;text-align:right}
-.tf-tbl th:first-child,.tf-tbl td:first-child{text-align:left}
-.tf-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.tf-up{color:var(--up,#E5484D)}.tf-dn{color:var(--down,#12A366)}
-.tf-chip{display:inline-block;border:1px solid var(--line,#2a2a2a);border-radius:8px;padding:6px 10px;margin:4px 6px 4px 0;font-size:13px}
-.tf-chip b{font-size:15px}
-.tf-sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:18px 0 4px;padding:8px 10px;border:1px solid var(--line,#2a2a2a);border-radius:10px;background:var(--raise,#1e1e1e)}
-.tf-sw .tf-btn{background:var(--surface,#111)}`;
-    document.head.appendChild(st);
-  }
-  const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-  const sv = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
-  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-  const UP = css("--up") || "#E5484D", DN = css("--down") || "#12A366", ACC = css("--acc") || "#D9A441";
-  const INK2 = css("--ink-2") || "#a3a3a3", LINE = css("--line") || "#2a2a2a";
-  const LIGHT = document.documentElement.getAttribute("data-theme") === "light";
-  const TURN = LIGHT ? "#1A4FD8" : "#4DB2FF", TFBG = css("--bg") || (LIGHT ? "#F4F6F4" : "#000");
-  // 🟢 11-17（雲端新1 C44 追加，Evans「不想用紅綠K棒，用會員站看盤區的黑白配色」）：會員站 THEMES.bw＝漲空心白框、跌實心灰；淺色主題換深框
-  const KUP = LIGHT ? "#1F2937" : "#E6E6E6", KDN = LIGHT ? "#9AA3AE" : "#7C8591", KBG = css("--surface") || (LIGHT ? "#FFF" : "#111");
-  const pct = v => v == null ? "—" : (v * 100).toFixed(0) + "%";
-  const sg = v => v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(2) + "%";
-  const md = d => d.slice(5).replace("-", "/");
-
-  const root = mk("div", "tf-wrap", `<div class="tf-sub">載入中…</div>`);
-  fetch(url + (typeof _dv === "function" ? _dv() : ""), {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null).then(J => {
-    root.innerHTML = "";
-    if (!J || !J.dates) { root.appendChild(mk("div", "tf-sub", "軌跡流向資料還沒產生（每日戰情更新跑過就會有）。")); return; }
-    const J0 = J, N0 = J0.dates.length;
-    const lastT0 = (J0.turns || []).slice().sort((a, b) => b[0] - a[0])[0];
-    const narrow = (root.clientWidth || window.innerWidth) < 700;
-    let RNG = narrow ? 60 : 240;
-    const view = k => { const o = Math.max(0, N0 - k), cut = a => a.slice(o), sh = a => a.filter(t => t[0] >= o).map(t => [t[0] - o].concat(t.slice(1)));
-      const mv2 = a => (a || []).filter(i => i >= o).map(i => i - o);
-      const L2 = (J0.layers || []).map(q => Object.assign({}, q, {idx: mv2(q.idx), up: mv2(q.up), dn: mv2(q.dn)}));
-      return Object.assign({}, J0, {off: o, dates: cut(J0.dates), taiex: cut(J0.taiex), txf: cut(J0.txf), pos: cut(J0.pos), dn: cut(J0.dn), up: cut(J0.up),
-        heat: J0.heat.map(cut), turns: sh(J0.turns || []), layers: L2,
-        sw: Object.fromEntries(Object.entries(J0.sw || {}).map(([k2, q]) => [k2, Object.assign({}, q, {heat: (q.heat || []).map(cut),
-          pos: q.pos ? cut(q.pos) : null, dn: q.dn ? cut(q.dn) : null, up: q.up ? cut(q.up) : null, turns: q.turns ? sh(q.turns) : null})]))}); };
-    // 子切換：mom＝動能（頂層欄位）；其餘讀 J.sw[鍵]
-    const SWK = ["mom"].concat(["vol", "chip", "pe"].filter(k2 => (J0.sw || {})[k2]));
-    const SWN = {mom: "動能", vol: "量能", chip: "法人籌碼", pe: "產業本益比"};
-    let MODE = "mom";
-    const pick = J => MODE === "mom" ? Object.assign({name: "動能", unit: "%", rule: J0.rule, hs: 2.5}, J) : J.sw[MODE];
-
-    // ── 摘要 ──
-    const lastT = lastT0, n0last = N0 - 1;
-    root.appendChild(mk("div", "tf-sub", J.rule));
-    const chips = mk("div", "");
-    const last = n0last, today = J.dn[last] != null ? `<span class="tf-chip">${md(J.dates[last])}　向下翻轉 <b class="tf-dn">${pct(J.dn[last])}</b>　向上翻轉 <b class="tf-up">${pct(J.up[last])}</b>　動能為正 <b>${pct(J.pos[last])}</b>（${J.secs.length} 族）</span>` : "";
-    const lt = lastT ? `<span class="tf-chip">最近一次全面轉折：<b class="${lastT[1] > 0 ? "tf-up" : "tf-dn"}">${md(J.dates[lastT[0]])} ${lastT[1] > 0 ? "▲ 向上" : "▼ 向下"}</b>（${pct(lastT[2])} 族群同時翻轉）</span>` : "";
-    chips.innerHTML = today + lt;
-    root.appendChild(chips);
-
-    const rbar = mk("div", "tf-bar");
-    rbar.appendChild(mk("span", "tf-sub", "區間"));
-    const rb = {};
-    [60, 120, 240].forEach(k => { const b = mk("button", "tf-btn" + (k === RNG ? " on" : ""), "近 " + k + " 日"); rb[k] = b; rbar.appendChild(b);
-      b.onclick = () => { RNG = k; Object.keys(rb).forEach(q => rb[q].classList.toggle("on", +q === k)); draw(); }; });
-    root.appendChild(rbar);
-    const body = mk("div", "");
-    root.appendChild(body);
-    let SRC = "taiex";
-    const LY = {};
-    (J0.layers || []).forEach(q => { LY[q.key] = false; });
-    const LN = {}; (J0.layers || []).forEach(q => { LN[q.key] = q; });
-    function draw() {
-    body.innerHTML = "";
-    const J = view(RNG), n = J.dates.length;
-    const tmap = {}; (J.turns || []).forEach(t => { tmap[t[0]] = t; });
-    const WW = Math.max(340, Math.min(1000, Math.round(body.clientWidth || root.clientWidth || 1000) - 22));
-    const root2 = body;
-    // ── 日K＋轉折日 ──
-    root2.appendChild(mk("div", "tf-h", "指數日K × 動能轉折日"));
-    const bar = mk("div", "tf-bar");
-    const bT = mk("button", "tf-btn" + (SRC === "taiex" ? " on" : ""), "加權指數"), bF = mk("button", "tf-btn" + (SRC === "txf" ? " on" : ""), "台指期");
-    bar.append(bT, bF);
-    const lyBtn = {};
-    Object.keys(LY).forEach(k => { const b = mk("button", "tf-btn" + (LY[k] ? " on" : ""), "＋" + LN[k].name); lyBtn[k] = b; bar.appendChild(b); });
-    root2.appendChild(bar);
-    const kread = mk("div", "tf-read", "移到圖上看任一天");
-    const kbox = mk("div", "tf-box");
-    root2.appendChild(kbox);
-
-    // 圖層標記：[索引, 方向(+1 紅／−1 綠), 圖層, 說明]；爆量依「這張圖」收盤比前一日收盤分漲跌（不看 K 棒紅綠）
-    function layerMarks(J, K) {
-      const out = [];
-      const prevC = i => { if (i > 0) return K[i - 1] ? K[i - 1][3] : null;
-        const a = J0[SRC], g = J.off - 1; return g >= 0 && a[g] ? a[g][3] : (J0[SRC + "_prev"] ?? null); };
-      (J.layers || []).forEach(q => {
-        if (!LY[q.key]) return;
-        if (q.by_close) (q.idx || []).forEach(i => { const b = K[i], p = prevC(i); if (!b || p == null) return;
-          const r = (b[3] / p - 1) * 100; out.push([i, r >= 0 ? 1 : -1, q, `${q.name}收${r >= 0 ? "漲" : "跌"} ${(r >= 0 ? "+" : "") + r.toFixed(2)}%`]); });
-        (q.up || []).forEach(i => out.push([i, 1, q, q.rows[0][0]]));
-        (q.dn || []).forEach(i => out.push([i, -1, q, q.rows[1][0]]));
-      });
-      return out;
-    }
-    function drawK() {
-      kbox.innerHTML = "";
-      kbox.appendChild(kread);
-      const K = J[SRC] || [];
-      const W = WW, H = Math.round(WW < 600 ? 260 : 330), L = 4, R = 56, TOP = 22, BOT = 26, PW = W - L - R, PH = H - TOP - BOT;
-      let lo = Infinity, hi = -Infinity;
-      K.forEach(b => { if (b) { lo = Math.min(lo, b[2]); hi = Math.max(hi, b[1]); } });
-      if (!isFinite(lo)) { kbox.appendChild(mk("div", "tf-sub", "這段期間沒有資料。")); return; }
-      const nOn = Object.keys(LY).filter(k => LY[k]).length, pad = (hi - lo) * (0.08 + 0.05 * nOn); lo -= pad; hi += pad;
-      const X = i => L + (i + 0.5) * PW / n, Y = v => TOP + (hi - v) / (hi - lo) * PH, bw = Math.max(1, PW / n * 0.62);
-      const s = sv("svg", {class: "tf-svg", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": (SRC === "txf" ? "台指期" : "加權指數") + "日K與動能轉折日"});
-      for (let g = 0; g <= 4; g++) {
-        const v = lo + (hi - lo) * g / 4, y = Y(v);
-        s.appendChild(sv("line", {x1: L, x2: W - R, y1: y, y2: y, stroke: LINE, "stroke-width": 1}));
-        const t = sv("text", {x: W - R + 6, y: y + 4, "font-size": 12, fill: INK2}); t.textContent = Math.round(v).toLocaleString(); s.appendChild(t);
-      }
-            for (let i = 0; i < n; i += Math.ceil(n / (WW < 600 ? 4 : 6))) {
-        const t = sv("text", {x: X(i), y: H - 6, "font-size": 12, fill: INK2, "text-anchor": "middle"}); t.textContent = J.dates[i].slice(2, 7).replace("-", "/"); if (!i) t.setAttribute("text-anchor", "start"); s.appendChild(t);
-      }
-      // 轉折日藍色虛線（跟熱力格同一色），畫在K棒後面
-      (J.turns || []).forEach(t => { if (!K[t[0]]) return; const x = X(t[0]);
-        s.appendChild(sv("line", {x1: x, x2: x, y1: TOP, y2: H - BOT, stroke: TURN, "stroke-width": 2, "stroke-dasharray": "6 4", opacity: .9})); });
-      K.forEach((b, i) => {
-        if (!b) return;
-        const up = b[3] >= b[0], c = up ? KUP : KDN, hb = Math.max(1, Math.abs(Y(b[0]) - Y(b[3])));
-        s.appendChild(sv("line", {x1: X(i), x2: X(i), y1: Y(b[1]), y2: Y(b[2]), stroke: c, "stroke-width": 1}));
-        s.appendChild(up && bw >= 3 ? sv("rect", {x: X(i) - bw / 2 + .5, y: Y(Math.max(b[0], b[3])) + .5, width: bw - 1, height: Math.max(1, hb - 1), fill: KBG, stroke: c, "stroke-width": 1})
-                                    : sv("rect", {x: X(i) - bw / 2, y: Y(Math.max(b[0], b[3])), width: bw, height: hb, fill: c}));
-      });
-      (J.turns || []).forEach(t => {
-        const b = K[t[0]]; if (!b) return;
-        const x = X(t[0]);
-        if (t[1] < 0) { const y = Y(b[1]) - 6; s.appendChild(sv("path", {d: `M${x - 6},${y - 10}L${x + 6},${y - 10}L${x},${y}Z`, fill: DN})); }
-        else { const y = Y(b[2]) + 6; s.appendChild(sv("path", {d: `M${x - 6},${y + 10}L${x + 6},${y + 10}L${x},${y}Z`, fill: UP})); }
-      });
-      const marks = layerMarks(J, K);
-      const slotU = {}, slotD = {};
-      marks.forEach(([i, dir, q]) => { const b = K[i]; if (!b) return;
-        const x = X(i);
-        let y;
-        if (dir > 0) { const k2 = slotU[i] = (slotU[i] || 0) + 1; y = Y(b[2]) + 6 + (tmap[i] && tmap[i][1] > 0 ? 12 : 0) + k2 * 17 - 8; }
-        else { const k2 = slotD[i] = (slotD[i] || 0) + 1; y = Y(b[1]) - 6 - (tmap[i] && tmap[i][1] < 0 ? 12 : 0) - k2 * 17 + 8; }
-        s.appendChild(sv("circle", {cx: x, cy: y, r: 8, fill: dir > 0 ? UP : DN, stroke: "rgba(0,0,0,.55)", "stroke-width": 1}));
-        const t = sv("text", {x, y: y + 3.6, "font-size": 10, fill: "#fff", "text-anchor": "middle", "font-weight": 700}); t.textContent = q.ch; s.appendChild(t); });
-      const hl = sv("line", {x1: 0, x2: 0, y1: TOP, y2: H - BOT, stroke: INK2, "stroke-dasharray": "3 3", opacity: 0});
-      s.appendChild(hl);
-      const mv = ev => {
-        const r = s.getBoundingClientRect(), x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
-        const i = Math.max(0, Math.min(n - 1, Math.floor((x / r.width * W - L) / (PW / n))));
-        const b = K[i]; hl.setAttribute("x1", X(i)); hl.setAttribute("x2", X(i)); hl.setAttribute("opacity", 1);
-        const t = tmap[i];
-        kread.innerHTML = `${J.dates[i]}　` + (b ? `開 ${b[0].toLocaleString()}　高 ${b[1].toLocaleString()}　低 ${b[2].toLocaleString()}　收 ${b[3].toLocaleString()}` : "（無資料）") +
-          (t ? `　<b class="${t[1] > 0 ? "tf-up" : "tf-dn"}">${t[1] > 0 ? "▲ 全面向上轉折" : "▼ 全面向下轉折"} ${pct(t[2])}</b>` : "") +
-          marks.filter(m => m[0] === i).map(m => `　<b class="${m[1] > 0 ? "tf-up" : "tf-dn"}">［${m[2].ch}］${m[3]}</b>`).join("");
-      };
-      s.addEventListener("mousemove", mv); s.addEventListener("touchstart", mv, {passive: true});
-      kbox.appendChild(s);
-      const lg = mk("div", "tf-sub", `<b style="color:${TURN}">┆ 藍色虛線</b>＝全面轉折日：<span class="tf-dn">▼</span> 向下　<span class="tf-up">▲</span> 向上｜K棒：空心＝收漲、實心灰＝收跌` +
-        Object.keys(LY).filter(k => LY[k]).map(k => `<br>［${LN[k].ch}］${LN[k].name}：${LN[k].rule}`).join("") +
-        (SRC === "txf" ? `　｜台指期日K到 ${J.txf_last}（每週更新，最新幾天可能還沒有）` : ""));
-      kbox.appendChild(lg);
-    }
-    bT.onclick = () => { SRC = "taiex"; bT.classList.add("on"); bF.classList.remove("on"); drawK(); };
-    bF.onclick = () => { SRC = "txf"; bF.classList.add("on"); bT.classList.remove("on"); drawK(); };
-    Object.keys(lyBtn).forEach(k => { lyBtn[k].onclick = () => { LY[k] = !LY[k]; lyBtn[k].classList.toggle("on", LY[k]); drawK(); }; });
-    drawK();
-
-    // ── 子切換（只管下面兩段＋歷史統計；上面日K與圖層不受影響）──
-    const swb = mk("div", "tf-sw");
-    swb.appendChild(mk("span", "tf-sub", "下方看："));
-    SWK.forEach(k2 => { const b = mk("button", "tf-btn" + (MODE === k2 ? " on" : ""), SWN[k2]);
-      b.onclick = () => { MODE = k2; [...swb.querySelectorAll("button")].forEach(x => x.classList.toggle("on", x === b)); drawLower(); drawStat(); }; swb.appendChild(b); });
-    root2.appendChild(swb);
-    const lower = mk("div", "");
-    root2.appendChild(lower);
-    function drawLower() {
-    lower.innerHTML = "";
-    const M = pick(J), PE = MODE === "pe", nm = M.name;
-    const tmap = {}; (M.turns || []).forEach(t => { tmap[t[0]] = t; });
-    if (MODE !== "mom") lower.appendChild(mk("div", "tf-sub", M.rule));
-    const fmtv = v => v == null ? "—" : PE ? v.toFixed(0) + " 分位" : MODE === "chip" ? (v > 0 ? "+" : "") + v.toFixed(2) + "%" : MODE === "vol" ? (v > 0 ? "+" : "") + v.toFixed(2) + " pp" : sg(v);
-    const root2 = lower;
-    if (PE) {
-      root2.appendChild(mk("div", "tf-h", "族群本益比位階"));
-      root2.appendChild(mk("div", "tf-box", `<div class="tf-sub">本益比沒有「逐日翻正／翻負」，所以這裡沒有翻轉占比、沒有全面轉折日；直接看下面熱力圖每個族群在自己歷史的第幾分位（紅＝偏高、綠＝偏低，≥ 80 高檔、≤ 20 低檔，框線標出）。</div>`));
-    } else {
-    root2.appendChild(mk("div", "tf-h", `族群${nm}流向（每天有幾成族群同時翻轉）`));
-    const fread = mk("div", "tf-read", "移到圖上看任一天");
-    const fbox = mk("div", "tf-box");
-    fbox.appendChild(fread);
-    {
-      const W = WW, L = 4, R = 56, TOP = 10, P1 = 70, GAP = 24, P2 = 150, BOT = 26, H = TOP + P1 + GAP + P2 + BOT, PW = W - L - R;
-      const mid = TOP + P1 + GAP + P2 / 2;
-      const X = i => L + (i + 0.5) * PW / n, bw = Math.max(1, PW / n * 0.7);
-      const s = sv("svg", {class: "tf-svg", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "動能為正的族群占比與每日翻轉占比"});
-      const Yp = v => TOP + (1 - v) * P1, Yb = v => mid - v * P2 / 2;
-      const lab = (y, tx) => { const t = sv("text", {x: W - R + 6, y: y + 4, "font-size": 12, fill: INK2}); t.textContent = tx; s.appendChild(t); };
-      [[1, "100%"], [0.5, "50%"], [0, "0%"]].forEach(([v, lb]) => { s.appendChild(sv("line", {x1: L, x2: W - R, y1: Yp(v), y2: Yp(v), stroke: LINE, "stroke-width": 1})); lab(Yp(v), lb); });
-      [[1, "↑100%"], [0, "0"], [-1, "↓100%"]].forEach(([v, lb]) => { s.appendChild(sv("line", {x1: L, x2: W - R, y1: Yb(v), y2: Yb(v), stroke: LINE, "stroke-width": v === 0 ? 1.5 : 1})); lab(Yb(v), lb); });
-      [[M.thr[1], UP], [-M.thr[0], DN]].forEach(([v, c]) => s.appendChild(sv("line", {x1: L, x2: W - R, y1: Yb(v), y2: Yb(v), stroke: c, "stroke-dasharray": "5 4", opacity: .7})));
-      for (let i = 0; i < n; i++) {
-        if (M.up[i]) s.appendChild(sv("rect", {x: X(i) - bw / 2, y: Yb(M.up[i]), width: bw, height: M.up[i] * P2 / 2, fill: UP, opacity: tmap[i] && tmap[i][1] > 0 ? 1 : .4}));
-        if (M.dn[i]) s.appendChild(sv("rect", {x: X(i) - bw / 2, y: mid, width: bw, height: M.dn[i] * P2 / 2, fill: DN, opacity: tmap[i] && tmap[i][1] < 0 ? 1 : .4}));
-      }
-      let d = "";
-      M.pos.forEach((v, i) => { if (v != null) d += (d ? "L" : "M") + X(i).toFixed(1) + "," + Yp(v).toFixed(1); });
-      s.appendChild(sv("path", {d, fill: "none", stroke: ACC, "stroke-width": 1.6}));
-      for (let i = 0; i < n; i += Math.ceil(n / (WW < 600 ? 4 : 6))) {
-        const t = sv("text", {x: X(i), y: H - 6, "font-size": 12, fill: INK2, "text-anchor": i ? "middle" : "start"}); t.textContent = J.dates[i].slice(2, 7).replace("-", "/"); s.appendChild(t);
-      }
-      const mv = ev => {
-        const r = s.getBoundingClientRect(), x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
-        const i = Math.max(0, Math.min(n - 1, Math.floor((x / r.width * W - L) / (PW / n))));
-        fread.innerHTML = `${J.dates[i]}　<span class="tf-up">${MODE === "chip" ? "翻買" : "向上翻轉"} ${pct(M.up[i])}</span>　<span class="tf-dn">${MODE === "chip" ? "翻賣" : "向下翻轉"} ${pct(M.dn[i])}</span>　<span style="color:${ACC}">${nm}為正 ${pct(M.pos[i])}</span>` + (tmap[i] ? `　<b class="${tmap[i][1] > 0 ? "tf-up" : "tf-dn"}">${tmap[i][1] > 0 ? "▲ 全面向上" : "▼ 全面向下"}</b>` : "");
-      };
-      s.addEventListener("mousemove", mv); s.addEventListener("touchstart", mv, {passive: true});
-      fbox.appendChild(s);
-      fbox.appendChild(mk("div", "tf-sub", `上格金線＝3 日平均${nm}為正的族群占比。下格紅柱（往上）＝當天由負翻正的族群占比、綠柱（往下）＝由正翻負的占比；深色＝超過門檻（虛線）的全面轉折日。` +
-        (MODE === "mom" ? "" : `門檻跟上方「${MODE === "vol" ? "量能轉折" : "籌碼轉折"}」圖層同一組（全期第 95 百分位、不設最低）；動能另有最低 30% 的規定，所以兩者門檻高低不同。`)));
-    }
-    root2.appendChild(fbox);
-    }
-
-    // ── 熱力格 ──
-    root2.appendChild(mk("div", "tf-h", PE ? "族群 × 日　本益比在自己歷史的分位（紅高綠低）" : `族群 × 日　3 日平均${nm}（紅正綠負；藍色虛線＝全面轉折日）`));
-    const hread = mk("div", "tf-read", "移到格子上看族群與數值");
-    const hbox = mk("div", "tf-box");
-    hbox.appendChild(hread);
-    {
-      const m = J.secs.length, LB = WW < 600 ? 104 : 150, W = WW, R = 8, RH = WW < 600 ? 16 : 15, TOP = 16, BOT = 22, PW = W - LB - R, H = TOP + m * RH + BOT;
-      const cw = PW / n;
-      const s = sv("svg", {class: "tf-svg", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "族群動能熱力格"});
-      const col = v => v == null ? "transparent" : (PE ? (v >= 50 ? UP : DN) : (v >= 0 ? UP : DN));
-      const op = v => PE ? 0.08 + 0.92 * Math.min(1, Math.abs(v - 50) / 50) : 0.15 + 0.85 * Math.min(1, Math.abs(v) / (M.hs || 2.5));
-      J.secs.forEach((sec, r) => {
-        const t = sv("text", {x: LB - 6, y: TOP + r * RH + RH * .75, "font-size": WW < 600 ? 10.5 : 11.5, fill: INK2, "text-anchor": "end"}); t.textContent = WW < 600 && sec.length > 8 ? sec.slice(0, 8) + "…" : sec; s.appendChild(t);
-        (M.heat[r] || []).forEach((v, i) => {
-          if (v == null) return;
-          s.appendChild(sv("rect", {x: LB + i * cw, y: TOP + r * RH + 1, width: cw + .3, height: RH - 2, fill: col(v), opacity: op(v).toFixed(2)}));
-        });
-        // 產業本益比：≥ 80／≤ 20 的連續區段描框（高檔／低檔）
-        if (PE) { const hr = M.heat[r] || []; let a = -1;
-          for (let i = 0; i <= n; i++) { const z = i < n && hr[i] != null && (hr[i] >= 80 || hr[i] <= 20) ? (hr[i] >= 80 ? 1 : -1) : 0, pz = a >= 0 ? (hr[a] >= 80 ? 1 : -1) : 0;
-            if (a >= 0 && z !== pz) { s.appendChild(sv("rect", {x: LB + a * cw + .5, y: TOP + r * RH + 1.5, width: Math.max(1, (i - a) * cw - 1), height: RH - 3, fill: "none", stroke: pz > 0 ? UP : DN, "stroke-width": 1.2})); a = -1; }
-            if (a < 0 && z) a = i; } }
-      });
-      // 🟢 11-17（雲端新1 C44，Evans「虛線很不明顯」）：轉折線改藍色加粗虛線（紅底綠底都看得到）＋底下墊一層背景色描邊；方向改由上緣 ▲紅／▼綠 表示
-      (PE ? [] : (M.turns || [])).forEach(t => { const x = LB + (t[0] + .5) * cw;
-        s.appendChild(sv("line", {x1: x, x2: x, y1: TOP, y2: TOP + m * RH, stroke: TFBG, "stroke-width": 4, "stroke-dasharray": "6 4", opacity: .55}));
-        s.appendChild(sv("line", {x1: x, x2: x, y1: TOP, y2: TOP + m * RH, stroke: TURN, "stroke-width": 2.2, "stroke-dasharray": "6 4"}));
-        s.appendChild(sv("path", {d: t[1] > 0 ? `M${x - 5},${TOP - 2}L${x + 5},${TOP - 2}L${x},${TOP - 11}Z` : `M${x - 5},${TOP - 11}L${x + 5},${TOP - 11}L${x},${TOP - 2}Z`, fill: t[1] > 0 ? UP : DN})); });
-      for (let i = 0; i < n; i += Math.ceil(n / (WW < 600 ? 4 : 6))) {
-        const t = sv("text", {x: LB + (i + .5) * cw, y: H - 6, "font-size": 12, fill: INK2, "text-anchor": i ? "middle" : "start"}); t.textContent = J.dates[i].slice(2, 7).replace("-", "/"); s.appendChild(t);
-      }
-      const mv = ev => {
-        const r = s.getBoundingClientRect(), p = ev.touches ? ev.touches[0] : ev;
-        const x = (p.clientX - r.left) / r.width * W, y = (p.clientY - r.top) / r.height * H;
-        const i = Math.floor((x - LB) / cw), k = Math.floor((y - TOP) / RH);
-        if (i < 0 || i >= n || k < 0 || k >= m) return;
-        const v = (M.heat[k] || [])[i];
-        hread.innerHTML = `${J.dates[i]}　${J.secs[k]}${PE ? "" : `（${J.n_mem[k]} 檔）`}　${PE ? "本益比位於自己歷史" : "3 日平均" + nm} <b class="${(PE ? v >= 50 : v > 0) ? "tf-up" : "tf-dn"}">${fmtv(v)}</b>` +
-          (PE && v != null ? (v >= 80 ? "（高檔）" : v <= 20 ? "（低檔）" : "") : "") + (tmap[i] ? `　<b class="${tmap[i][1] > 0 ? "tf-up" : "tf-dn"}">${tmap[i][1] > 0 ? "▲ 全面向上" : "▼ 全面向下"}</b>` : "");
-      };
-      s.addEventListener("mousemove", mv); s.addEventListener("touchstart", mv, {passive: true});
-      hbox.appendChild(s);
-      hbox.appendChild(mk("div", "tf-sub", PE
-        ? `格子紅＝本益比在自己歷史 50 分位以上、綠＝以下，越深越極端；<span class="tf-up">紅框</span>＝≥ 80 高檔、<span class="tf-dn">綠框</span>＝≤ 20 低檔。空白＝歷史不滿 250 天或當天有本益比的成員不到 3 檔。沒有轉折日。`
-        : `<b style="color:${TURN}">┆ 藍色虛線</b>＝全面轉折日（很多族群同一天翻轉）；上緣 <span class="tf-up">▲</span> 向上轉折、<span class="tf-dn">▼</span> 向下轉折。格子紅＝3 日平均${nm}為正、綠＝為負，顏色越深數值越大。`));
-    }
-    root2.appendChild(hbox);
-    }
-    drawLower();
-    }
-    const statBox = mk("div", "");
-    draw();
-    let rz = null;
-    window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (root.isConnected) draw(); }, 250); });
-
-    // ── 歷史統計（依子切換）──
-    root.appendChild(statBox);
-    function drawStat() {
-    statBox.innerHTML = "";
-    const root = statBox;
-    root.appendChild(mk("div", "tf-h", `歷史統計${MODE === "mom" ? "" : "：" + SWN[MODE]}（${MODE === "chip" && J0.sw.chip.first ? "法人資料 " + J0.sw.chip.first + " 起" : J.first}～${J.asof}${MODE === "chip" ? "" : `，${J.days} 個交易日`}）`));
-    if (MODE === "pe") { root.appendChild(mk("div", "tf-sub", "產業本益比沒有逐日翻轉，所以沒有全面轉折日、也沒有翻轉統計。要看「估值高低檔」事件之後的加權表現，請切回「動能」看統計表的［估］兩列（那是上方圖層的口徑：追蹤池成員、各族群分位平均）。")); return; }
-    const pc = v => v == null ? "—" : (v >= 90 || v <= 10 ? `<b>${v}</b>` : v);
-    const st = (MODE === "mom" ? J.stat : J0.sw[MODE].stat) || {}, row = (nm, o) => o ? `<tr><td>${nm}</td><td>${o.n}</td><td>${sg(o.m5)}</td><td>${o.up5 ?? "—"}%</td><td>${pc(o.pct5)}</td><td>${sg(o.m20)}</td><td>${o.up20 ?? "—"}%</td><td>${pc(o.pct20)}</td></tr>` : "";
-    const base = st.down || {};
-    const tb = mk("div", "tf-scroll", `<table class="tf-tbl"><thead><tr><th>之後的加權指數</th><th>次數</th><th>5 日平均</th><th>5 日上漲機率</th><th>比隨機（分位）</th><th>20 日平均</th><th>20 日上漲機率</th><th>比隨機（分位）</th></tr></thead><tbody>` +
-      (MODE === "mom" ? row("▼ 全面向下轉折日", st.down) + row("▲ 全面向上轉折日", st.up) +
-        (J.layers || []).map(q => q.rows.map(r => row(`［${q.ch}］${r[0]}`, r[1])).join("")).join("")
-        : MODE === "chip" ? row("▲ 全面翻買日", st.up) + row("▼ 全面翻賣日", st.down) : row("▲ 量能全面翻正（資金湧入）", st.up) + row("▼ 量能全面翻負（資金退潮）", st.down)) +
-      `<tr><td>（對照）所有交易日</td><td>—</td><td>${sg(base.bm5)}</td><td>${base.bup5 ?? "—"}%</td><td>50</td><td>${sg(base.bm20)}</td><td>${base.bup20 ?? "—"}%</td><td>50</td></tr></tbody></table>`);
-    root.appendChild(tb);
-    const nts = (J.layers || []).filter(q => MODE === "mom" || q.key === MODE).flatMap(q => (q.notes || []).map(t => `［${q.ch}］${t}`));
-    if (nts.length) root.appendChild(mk("div", "tf-sub", nts.join("<br>")));
-    const p3 = J.pre3 || {};
-    root.appendChild(mk("div", "tf-sub", "怎麼看：「比隨機」＝事件之後的平均漲跌，放在同樣次數隨機抽日子（2,000 次）的第幾分位；50 附近＝跟隨便哪一天差不多，粗體（≥ 90 或 ≤ 10）才算明顯偏多或偏空。" +
-      (MODE !== "mom" ? `${SWN[MODE]}轉折日跟上方「${MODE === "vol" ? "量能轉折" : "籌碼轉折"}」圖層是同一組日子，所以這裡的數字跟「動能」頁統計表裡的［${MODE === "vol" ? "量" : "籌"}］兩列一樣。` : "") +
-      (MODE !== "mom" ? "" : `動能轉折日描述的是「族群同時轉向」這件事本身，之後的漲跌跟一般日子分不太出來：3 日平均要等動能真的翻過來才確認，向上轉折前 3 天加權平均已經先漲 ${sg(p3.up)}、向下轉折前 3 天已經先跌 ${sg(p3.down)}（一般 3 天 ${sg(p3.all)}），確認時大半段已經走完，所以是看盤時的結構提示，不是單獨的方向訊號。`) +
-      (J.foot ? "　" + J.foot : "")));
-    }
-    drawStat();
-  });
-  return root;
-}
-
-document.getElementById("app").appendChild(tfCard("data.json"));
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
+<script>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "6FizrVB1VUH+W0nc", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
 </script></body></html>

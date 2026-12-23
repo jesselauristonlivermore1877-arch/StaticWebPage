@@ -1,1 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>GEA 下單機三份使用說明 v20261127b</title><style>body{font-family:"Microsoft JhengHei",sans-serif;max-width:760px;margin:30px auto;padding:0 16px;line-height:1.7}li{margin:12px 0}small{color:#666}</style></head><body><h1>GEA 下單機使用說明（三份）v20261127b</h1><ol><li><a href="general/">GEA 下單機 使用說明（一般版：本機訊號）</a><br><small>適用對象：用自己電腦上 MultiCharts／CT PRO 的策略訊號檔，透過國票 API 自動下單的客戶（訊號在自己電腦上，不經過 GEA 雲端）</small></li><li><a href="vvip/">GEA 下單機 使用說明（VVIP 跟單版：GEA 跟單）</a><br><small>適用對象：訂閱 GEA 策略、由 GEA 雲端中繼送訊號自動跟單的 VVIP 客戶（需要營業員給的開通碼）</small></li><li><a href="author/">GEA 訊號傳送端 使用說明（策略作者）</a><br><small>適用對象：把自己的策略訊號送給 GEA 訂閱客戶的策略作者（需要 GEA 給的傳送端開通碼）</small></li></ol></body></html>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
+<style>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
+<script>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "8YRa4Cpsss76f1Kj", "ct": "7fYNtRcZOnnnLf2C4yAYK4Ld+7mbnI9yzkauEvDpuMEFRVP6mtTI7syd71k7cqGNMF8ZOXB4GJPHQUG4yEukX2ARJInXVrEOP4J1yqV9ZiALQCyjr5nr58Py6mM60J1NdzHY4mky2yZrV9/JaiOpDeOEZHrvGyFKp3nyXctJvEWgJL+RjnQ9pgZRV5pB4q0IwPQdhw0g5OgzO3qrR6R5JU4a5038eTXqMHu7uLf+aMcDPwWjGsQW0vEdqWhkH+5f7BW16ngUIBDJkK/3sCXaVzJsnr2HvHk3EWi2qxTqZpjuXIvRJ7HvLL2cydBWjKgwDxtj5HUaNw/WZ4G6DRskTVUVeRNp/wRwDoL3RewsU9PFdE71uaz1/uJQRWKU5xnxdiQJPwmW+Sg1Hn8Ior7dhGsge2m9RVSOhzgoQi5G+jVAN+a+4POs4/tc58eq+E1Qsmi97MSHBHt4EnAJHjGO5GBaqKCpwLAsa+juD9UVpGG2Plu9DQkg+VutQK0OEeXoMFnsOF7MHv1bq4PvYWvtC9mGwzXRP6qOa2z1pnnHpA6ifEo1BYmYx/+A68GrBukkqVIy+A4dkPSadqmr6ML/DdgmUI5+RClpUc2KYLrG7PTBXdnR0tpuIXDyMQn/SBbUgSxgYZwLRr3ZFpTTAKTTSB9PrlE6H40cdv2T1vLC+L5tWWzn66zzijJVluUZF7iy75AgKVxGdDj9JToBhFoNoVR9vNCAXMmPNR9oVYy0lmogjlw6/Vfz6wIcgLBnWX99cBqCqpT0I935RaWlJpXZdINDLpCPEG8t2e56auX/kccOR5BKw/BPkevDQEt+zL/r5LOOFgIT/nCnSIT8fHfjbFjuwOWJehlkK2tA1PPF3TDM1IeGm5pVdowl9ALbulOpB3L+9gDGkT1mZsyzuf0XIPsj1nm+eAQDqjb2I1zVX8VB+fa2xrEObUKxcwHVAEZFlMNVM5JdE7SEUyLMlFNS", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

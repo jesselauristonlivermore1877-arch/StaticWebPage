@@ -1,132 +1,51 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>策略風險×報酬散點</title><style>body{font-family:system-ui,'Noto Sans TC',sans-serif;margin:16px;background:#111;color:#eee}h1{font-size:20px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.card{display:block;background:#1c1c22;border:1px solid #333;border-radius:12px;padding:14px;color:#eee;text-decoration:none;cursor:pointer}.card:hover{border-color:#e0a93f}.card h3{margin:0 0 10px;font-size:14px;color:#bbb;font-weight:600}.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:5px 0;border-top:1px solid #26262e}.row:first-of-type{border-top:0}.big{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}.mid{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.sub{color:#999;font-size:11px}.up{color:#e5484d}.down{color:#30a46c}.flat{color:#aaa}.num{font-variant-numeric:tabular-nums}button{background:#26262e;color:#eee;border:1px solid #444;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}button.on{background:#e0a93f;color:#111;font-weight:700}.note{color:#999;font-size:12px;line-height:1.7}#dt{margin-top:12px;background:#1c1c22;border:1px solid #e0a93f;border-radius:12px;padding:14px}#dt h2{margin:0 0 4px;font-size:18px}#dt .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}#dt .kpi>div{background:#16161c;border-radius:8px;padding:8px 10px}#dt table{border-collapse:collapse;font-size:12px;width:100%;font-variant-numeric:tabular-nums}#dt th,#dt td{white-space:nowrap;padding:4px 6px;border-top:1px solid #26262e;text-align:right}#dt th:first-child,#dt td:first-child{text-align:left}#dt .chip{display:inline-block;background:#26262e;border-radius:999px;padding:3px 10px;margin:3px 4px 0 0;font-size:12px;cursor:pointer}#dt .chip:hover{background:#e0a93f;color:#111}.hint{color:#e0a93f;font-size:13px;margin-top:8px}circle.pt{cursor:pointer}svg text{pointer-events:none}</style></head>
-<body><h1>策略風險×報酬</h1><div id="root">載入中…</div>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
+<style>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
-const SVGNS="http://www.w3.org/2000/svg";
-const nf=(n,d=0)=>(n===null||n===undefined||Number.isNaN(n))?"—":Number(n).toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d});
-const sgn=(n,d=0)=>(n===null||n===undefined)?"—":(n>0?"+":"")+nf(n,d);
-const pc=(x,d=2)=>(x===null||x===undefined)?"—":(x>0?"+":"")+(x*100).toFixed(d)+"%";
-const cls=n=>n>0?"up":(n<0?"down":"flat");
-const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-const el=(t,c,h,s)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;if(s)e.style.cssText=s;return e;};
-const sv=(t,a)=>{const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
-const DATA="../../data/";
-const jf=async p=>{const r=await fetch(DATA+p,{cache:"no-cache"});if(!r.ok)throw new Error(p+" HTTP "+r.status);return r.json();};
-const root=document.getElementById("root");
-
-function w5Std(a){if(a.length<2)return NaN;const m=a.reduce((s,x)=>s+x,0)/a.length;return Math.sqrt(a.reduce((s,x)=>s+(x-m)*(x-m),0)/(a.length-1));}
-function w5Mdd(y,withZero){let pk=withZero?0:y[0],m=0;for(const v of y){if(v>pk)pk=v;if(pk-v>m)m=pk-v;}return m;}
-const GC_K={margin:701000,pv:200,slip:12};
-function w5Assemble(net,mdd,yrs,mh,y,k){
-  const cap=(mh+Math.sqrt(mh))*k.margin+1.5*Math.abs(mdd*k.pv);
-  const d=[];for(let i=1;i<y.length;i++)d.push(y[i]-y[i-1]);
-  return {cap,retPct:net*k.pv/cap*100,volPct:w5Std(d)*Math.sqrt(252)*k.pv/cap*100};
-}
-(async()=>{try{
- const J=await jf("gea_combos.json"); root.innerHTML="";
- const i1=J.dates.length-1;
- let i0=J.dates.findIndex(d=>d>=String(+J.dates[i1].slice(0,4)-1)+J.dates[i1].slice(4)); if(i0<1)i0=1;
- const stat=(daily,mh)=>{const d=daily.slice(i0,i1+1).map(v=>+v||0);
-   let c=0;const cum=[0,...d.map(v=>c+=v)];const mdd=w5Mdd(cum,true);const net=c;
-   const a=w5Assemble(net,mdd,1,mh,cum,GC_K);
-   return {net,mdd,cap:a.cap,retPct:a.retPct,volPct:a.volPct,sharpe:a.volPct?a.retPct/a.volPct:NaN};};
- const singles=Object.entries(J.strategies).map(([key,s])=>({id:key,fam:s.fam,side:s.side,src:s,kind:"single",daily:s.pnl,...stat(s.pnl,1)}));
- const combos=J.combos.map(g=>{const daily=g.eq.map((v,i)=>i?v-g.eq[i-1]:0);
-   return {id:g.name,fam:"組合",side:g.ls,src:g,kind:"combo",daily,...stat(daily,g.members.length)};});
- let sel=null;
- let mode="single";
- const bar=el("div","",undefined,"display:flex;gap:8px;margin:0 0 12px");
- const b1=el("button","","單支策略"),b2=el("button","","組合");
- bar.append(b1,b2); root.appendChild(bar);
- const chart=el("div"); root.appendChild(chart);
- const hint=el("div","hint","👆 點任一個點（或下面三張卡），下方展開那支策略的詳細資料。"); root.appendChild(hint);
- const dt=el("div"); dt.id="dt"; dt.style.display="none"; root.appendChild(dt);
- const cards=el("div","grid"); cards.style.marginTop="12px"; root.appendChild(cards);
- const COL=["#e5484d","#30a46c","#e0a93f","#6e9fff","#c084fc","#f472b6","#2dd4bf","#facc15","#94a3b8","#fb923c","#a3e635","#38bdf8"];
- function draw(){
-   b1.className=mode==="single"?"on":""; b2.className=mode==="combo"?"on":"";
-   const raw=mode==="single"?singles:combos;
-   const pts=raw.filter(p=>Number.isFinite(p.volPct)&&Number.isFinite(p.retPct));
-   const dropped=raw.length-pts.length;
-   const fams=[...new Set(pts.map(p=>p.fam))];
-   const W=1100,H=560,PL=76,PR=36,PT=34,PB=56;
-   const xmax=Math.max(...pts.map(p=>p.volPct),1)*1.12;
-   let ymin=Math.min(0,...pts.map(p=>p.retPct)),ymax=Math.max(...pts.map(p=>p.retPct),1);
-   const pad=(ymax-ymin)*0.1||1; ymin-=pad; ymax+=pad;
-   const X=v=>PL+v/xmax*(W-PL-PR), Y=v=>PT+(ymax-v)/(ymax-ymin)*(H-PT-PB);
-   const svg=sv("svg",{viewBox:`0 0 ${W} ${H}`,style:"width:100%;height:auto;background:#16161c;border-radius:12px"});
-   const line=(x1,y1,x2,y2,st)=>svg.appendChild(sv("line",{x1,y1,x2,y2,stroke:st||"#333"}));
-   const txt=(x,y,t,anch,fs)=>{const e=sv("text",{x,y,"text-anchor":anch||"middle",fill:"#aaa","font-size":fs||12});e.textContent=t;svg.appendChild(e);};
-   for(let i=0;i<=5;i++){const vx=xmax*i/5; line(X(vx),PT,X(vx),H-PB,"#24242c"); txt(X(vx),H-PB+20,nf(vx,0)+"%");}
-   for(let i=0;i<=5;i++){const vy=ymin+(ymax-ymin)*i/5; line(PL,Y(vy),W-PR,Y(vy),"#24242c"); txt(PL-8,Y(vy)+4,nf(vy,0)+"%","end");}
-   line(PL,Y(0),W-PR,Y(0),"#666");
-   txt(W/2,H-10,"近 1 年年化波動 %（逐日損益÷建議資金）");
-   const yt=sv("text",{x:20,y:H/2,"text-anchor":"middle",fill:"#aaa","font-size":12,transform:`rotate(-90 20 ${H/2})`});
-   yt.textContent="近 1 年報酬 %"; svg.appendChild(yt);
-   const placed=[];
-   const top5=new Set([...pts].sort((a,b)=>b.retPct-a.retPct).slice(0,5).map(p=>p.id));
-   pts.forEach(p=>{
-     const cx=X(p.volPct),cy=Y(p.retPct);
-     if(!Number.isFinite(cx)||!Number.isFinite(cy))return;
-     const on=sel===p.id;
-     if(on){svg.appendChild(sv("circle",{cx,cy,r:13,fill:"none",stroke:"#fff","stroke-width":2}));}
-     const c=sv("circle",{class:"pt",cx,cy,r:mode==="combo"?7:6,fill:COL[fams.indexOf(p.fam)%COL.length],opacity:sel&&!on?.45:.9,stroke:"#111","stroke-width":1});
-     const hit=sv("circle",{class:"pt",cx,cy,r:14,fill:"transparent"});
-     hit.onclick=c.onclick=()=>pick(p.id);
-     const t=sv("title");
-     t.textContent=`${p.id}（${p.fam}・${p.side}）報酬 ${nf(p.retPct,1)}%、波動 ${nf(p.volPct,1)}%、淨利 ${nf(p.net)} 點、回撤 ${nf(p.mdd)} 點、建議資金 $${nf(p.cap)}`;
-     c.appendChild(t); svg.appendChild(c); hit.appendChild(t.cloneNode(true)); svg.appendChild(hit);
-     if(top5.has(p.id)){ let ly=cy-12; while(placed.some(q=>Math.abs(q[0]-cx)<110&&Math.abs(q[1]-ly)<15)) ly-=15; placed.push([cx,ly]); txt(cx,ly,p.id,"middle",13); }   // 總指揮驗收：標籤重疊往上錯開
-   });
-   chart.innerHTML=""; chart.appendChild(svg);
-   chart.appendChild(el("div","note","顏色＝策略類型："+fams.map((f,i)=>`<span style="color:${COL[i%COL.length]}">●</span> ${esc(f)}`).join("　")+"　標籤只標報酬前 5，其他移到點上看。"));
-   const best=(k,dir)=>[...pts].sort((a,b)=>dir*(a[k]-b[k]))[0];
-   cards.innerHTML="";
-   [["報酬／波動最高",best("sharpe",-1),p=>nf(p.sharpe,2)],["回撤最淺",best("mdd",1),p=>nf(p.mdd)+" 點"],["報酬最高",best("retPct",-1),p=>nf(p.retPct,1)+"%"]]
-    .forEach(([t,p,f])=>{const cd=el("div","card",`<h3>${t}</h3><div class="big">${esc(p.id)}</div><div class="row"><span class="sub">${esc(p.fam)}</span><span class="mid num">${f(p)}</span></div>`);cd.onclick=()=>pick(p.id);cards.appendChild(cd);});
-   detail(pts);
-   const old=document.getElementById("sc-note"); if(old)old.remove();
-   const note=el("p","note",`區間 ${J.dates[i0]}～${J.dates[i1]}，每支 1 口、每筆扣 12 點。資本基準＝建議資金 (MH+√MH)×保證金 $701,000＋1.5×近1年最大回撤金額（1 點＝200 元；單支 MH=1、組合 MH=成分支數），與程式績效審核卡同一公式。報酬%＝近1年淨利×200÷建議資金；年化波動%＝逐日損益標準差×√252×200÷建議資金。${dropped?`無法計算 ${dropped} 支未畫。`:""}歷史回測統計，非投資建議。`);
-   note.id="sc-note"; root.appendChild(note);
- }
- function pick(id){
-   if(singles.some(p=>p.id===id)&&mode!=="single")mode="single";
-   else if(combos.some(p=>p.id===id)&&mode!=="combo")mode="combo";
-   sel=sel===id?null:id; draw();
-   if(sel)dt.scrollIntoView({behavior:"smooth",block:"nearest"});
- }
- function curve(daily){
-   const d=daily.slice(i0,i1+1).map(v=>+v||0); let c=0; const y=[0,...d.map(v=>c+=v)];
-   const W=1000,H=180,P=8, lo=Math.min(...y), hi=Math.max(...y), rg=(hi-lo)||1;
-   const X=i=>P+i/(y.length-1)*(W-2*P), Y=v=>P+(hi-v)/rg*(H-2*P);
-   let pk=-Infinity, dd=""; const ln=y.map((v,i)=>{pk=Math.max(pk,v); return (i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);}).join("");
-   pk=-Infinity; const top=y.map((v,i)=>{pk=Math.max(pk,v);return [X(i),Y(pk)];});
-   dd="M"+top.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join("L")+"L"+y.map((v,i)=>[X(i),Y(v)]).reverse().map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join("L")+"Z";
-   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#16161c;border-radius:8px"><line x1="${P}" x2="${W-P}" y1="${Y(0)}" y2="${Y(0)}" stroke="#555" stroke-dasharray="4 4"/><path d="${dd}" fill="#30a46c" opacity=".25"/><path d="${ln}" fill="none" stroke="#e0a93f" stroke-width="2"/></svg>`;
- }
- function detail(pts){
-   const p=pts.find(q=>q.id===sel);
-   if(!p){dt.style.display="none";dt.innerHTML="";hint.style.display="";return;}
-   hint.style.display="none"; dt.style.display="";
-   const s=p.src, rk=k=>[...pts].sort((a,b)=>b[k]-a[k]).findIndex(q=>q.id===p.id)+1, n=pts.length;
-   const k=(t,v,sub)=>`<div><div class="sub">${t}</div><div class="mid">${v}</div>${sub?`<div class="sub">${sub}</div>`:""}</div>`;
-   let h=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><h2>${esc(p.id)}</h2><div class="sub">${esc(p.fam)}・${esc(p.side)}${s.bar?"・"+esc(s.bar):""}</div></div><button id="dtx">收起 ✕</button></div>`;
-   h+=`<div class="kpi">${k("近 1 年報酬",`<span class="${cls(p.retPct)}">${nf(p.retPct,1)}%</span>`,`第 ${rk("retPct")} 名／${n}`)}${k("年化波動",nf(p.volPct,1)+"%")}${k("報酬÷波動",nf(p.sharpe,2),`第 ${rk("sharpe")} 名／${n}`)}${k("近 1 年淨利",`<span class="${cls(p.net)}">${sgn(p.net)} 點</span>`,"約 $"+nf(p.net*200))}${k("近 1 年最大回撤",nf(p.mdd)+" 點","約 $"+nf(p.mdd*200))}${k("建議資金","$"+nf(p.cap))}</div>`;
-   h+=`<div class="sub" style="margin:4px 0">近 1 年累積損益（點）：黃線＝累積，綠色陰影＝離前高的回撤</div>`+curve(p.daily);
-   if(p.kind==="single"){
-     h+=`<div class="kpi">${k("全期交易筆數",nf(s.trades))}${k("勝率",nf(s.win,1)+"%")}${k("獲利因子 PF",nf(s.PF,2))}${k("賺賠比",nf(s.payoff,2))}${k("平均每筆",nf(s.avg,1)+" 點")}${k("最多連虧",nf(s.max_consec_loss)+" 筆")}</div>`;
-   }else{
-     const L=s.lots||{};
-     h+=`<div class="kpi">${k("成分支數",s.members.length+" 支")}${k("平均淨部位",nf(L.net_abs,2)+" 口")}${k("最多同時多單",nf(L.max_long)+" 口")}${k("最多同時空單",nf(L.max_short)+" 口")}${k("空手時間",nf(L.flat,1)+"%")}${k("成分回撤加總 vs 組合",nf(s.sum_mdd)+" → "+nf(s.mdd)+" 點","分散效果")}</div>`;
-     h+=`<div class="sub">成分（點名字看單支）：</div><div>${s.members.map(m=>`<span class="chip" data-m="${esc(m)}">${esc(m)}</span>`).join("")}</div>`;
-   }
-   const ys=Object.entries(s.years||{});
-   if(ys.length){h+=`<div class="sub" style="margin:12px 0 4px">歷年淨利／最大回撤（點，全期回測）</div><div style="overflow-x:auto"><table><tr><th>年</th>${ys.map(([y])=>`<th>${y}</th>`).join("")}<th>合計</th></tr><tr><td>淨利</td>${ys.map(([,v])=>`<td class="${cls(v[0])}">${sgn(v[0])}</td>`).join("")}<td class="${cls(s.net)}">${sgn(s.net)}</td></tr><tr><td>最大回撤</td>${ys.map(([,v])=>`<td>${nf(v[1])}</td>`).join("")}<td>${nf(s.mdd)}</td></tr></table></div>`;}
-   dt.innerHTML=h;
-   dt.querySelector("#dtx").onclick=()=>{sel=null;draw();};
-   dt.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{sel=null;pick(c.dataset.m);});
- }
- b1.onclick=()=>{mode="single";sel=null;draw();}; b2.onclick=()=>{mode="combo";sel=null;draw();};
- draw();
-}catch(e){root.textContent="載入失敗："+e.message;console.error(e);}})();
-
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "8QZvHbSbvnVv1JI1", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
 </script></body></html>

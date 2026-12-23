@@ -1,214 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>盤中復盤</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
 <style>
-:root{--ir2-bg:#f6f5f1;--ir2-card:#fff;--ir2-ink:#1d1d1b;--ir2-ink2:#5c5b57;--ir2-line:#dcd9d0;--ir2-acc:#b0842f;--ir2-up:#c62828;--ir2-dn:#1b7f3b;--ir2-seg:#f1ede3;--ir2-sel:#f6e3b8;--ir2-ema:#7c3aed}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ir2-bg:#16171a;--ir2-card:#1f2125;--ir2-ink:#ecebe7;--ir2-ink2:#a4a29c;--ir2-line:#34363b;--ir2-acc:#d6a54a;--ir2-up:#ef5350;--ir2-dn:#4caf50;--ir2-seg:#26282d;--ir2-sel:#4a3f22;--ir2-ema:#b794f6}}
-:root[data-theme="dark"]{--ir2-bg:#16171a;--ir2-card:#1f2125;--ir2-ink:#ecebe7;--ir2-ink2:#a4a29c;--ir2-line:#34363b;--ir2-acc:#d6a54a;--ir2-up:#ef5350;--ir2-dn:#4caf50;--ir2-seg:#26282d;--ir2-sel:#4a3f22;--ir2-ema:#b794f6}
-body{margin:0;background:var(--ir2-bg);color:var(--ir2-ink);font:15px/1.6 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-.ir2-main{max-width:1100px;margin:0 auto;padding:18px 16px 50px}
-.ir2-h1{font-size:21px;margin:0 0 2px}
-.ir2-sub{color:var(--ir2-ink2);font-size:13px;margin:0 0 12px}
-.ir2-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
-.ir2-bar select,.ir2-bar input{font:inherit;padding:4px 8px;border:1px solid var(--ir2-line);border-radius:6px;background:var(--ir2-card);color:var(--ir2-ink)}
-.ir2-card{background:var(--ir2-card);border:1px solid var(--ir2-line);border-radius:10px;padding:12px 14px;margin:0 0 12px}
-.ir2-card h2{font-size:16px;margin:0 0 6px}
-.ir2-svg{width:100%;height:auto;display:block;touch-action:manipulation}
-.ir2-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
-.ir2-chip{border:1px solid var(--ir2-line);background:var(--ir2-card);color:var(--ir2-ink);border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer;white-space:nowrap}
-.ir2-chip.on{background:var(--ir2-sel);border-color:var(--ir2-acc)}
-.ir2-chip .x{margin-left:4px;color:var(--ir2-ink2)}
-.ir2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.ir2-tbl{width:100%;border-collapse:collapse;font-size:13px}
-.ir2-tbl th,.ir2-tbl td{padding:3px 4px;border-bottom:1px solid var(--ir2-line);text-align:right;white-space:nowrap}
-.ir2-tbl th:first-child,.ir2-tbl td:first-child{text-align:left;white-space:normal}
-.ir2-tbl tr.ir2-click{cursor:pointer}
-.ir2-tbl tr.ir2-click:hover{background:var(--ir2-seg)}
-.ir2-up{color:var(--ir2-up)} .ir2-dn{color:var(--ir2-dn)}
-.ir2-note{color:var(--ir2-ink2);font-size:12px;margin:6px 0 0}
-.ir2-foot{color:var(--ir2-ink2);font-size:12px;margin-top:18px;border-top:1px solid var(--ir2-line);padding-top:10px}
-.ir2-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ir2-ink2);margin:4px 0 0}
-.ir2-legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
-.ir2-tblwrap{overflow-x:auto}
-.ir2-obs{border-left:3px solid var(--ir2-acc);padding:6px 10px;margin:0 0 10px;background:var(--ir2-seg);border-radius:0 8px 8px 0}
-.ir2-obs q{display:block;font-weight:700;quotes:"「" "」"}
-.ir2-obs p{margin:4px 0 0;font-size:14px}
-.ir2-obs .ir2-see{color:var(--ir2-ink2);font-size:12px}
-.ir2-dom{display:inline-block;margin-left:4px;padding:0 5px;border-radius:4px;font-size:11px;background:#f59e0b22;color:#b45309;white-space:nowrap}
-.ir2-tag{display:inline-block;padding:0 6px;border-radius:4px;font-size:12px;white-space:nowrap}
-.ir2-tag.t0{background:#64748b22}.ir2-tag.t1{background:#2563eb22}.ir2-tag.t2{background:#d9770622}
-.ir2-m28{margin:6px 0 0;padding-left:18px;font-size:13px}
-.ir2-m28 li{margin:2px 0}
-</style></head>
-<body><main class="ir2-main">
-<h1 class="ir2-h1">盤中復盤：指數轉折段 × 族群／個股資金與價格</h1>
-<p class="ir2-sub">先看台指期當天被切成哪幾段，點一段看那段錢流進、流出哪些族群和個股、誰漲誰跌、有沒有一進一出的「蹺蹺板」；下方疊個股軌跡比強弱先後。</p>
-<div class="ir2-bar"><label>日期 <select id="ir2Day"></select></label><span id="ir2Info" class="ir2-sub" style="margin:0"></span></div>
-
-<section class="ir2-card" id="ir2ObsCard" hidden>
-<h2>Evans 盤中觀察 × 資料對照</h2>
-<div id="ir2Obs"></div>
-<p class="ir2-note">「帶我看」會切到對應的段落、把相關個股放進下方軌跡圖。觀察是單日描述，能不能當訊號看研究報告（research/seesaw/report.md）。</p>
-</section>
-
-<section class="ir2-card">
-<h2>台指期 1 分走勢與轉折段</h2>
-<svg id="ir2Fut" class="ir2-svg" viewBox="0 0 1000 300" role="img" aria-label="台指期 1 分走勢"></svg>
-<div class="ir2-legend"><span><i style="background:var(--ir2-ink)"></i>台指期（近月 1 分收盤）</span><span><i style="background:var(--ir2-ema)"></i>1 分 EMA271（含夜盤）</span><span id="ir2LgDay" hidden><i style="background:var(--ir2-ink2)"></i>對照：只算日盤</span><span>底色＝轉折段（點選）</span></div>
-<div id="ir2Segs" class="ir2-chips"></div>
-<p class="ir2-note" id="ir2FutNote"></p>
-</section>
-
-<section class="ir2-card">
-<h2 id="ir2SegTitle">段內資金與漲跌</h2>
-<div class="ir2-grid">
-<div class="ir2-tblwrap"><table class="ir2-tbl" id="ir2Gtop"></table></div>
-<div class="ir2-tblwrap"><table class="ir2-tbl" id="ir2Gbot"></table></div>
-<div class="ir2-tblwrap"><table class="ir2-tbl" id="ir2Stop"></table></div>
-<div class="ir2-tblwrap"><table class="ir2-tbl" id="ir2Sbot"></table></div>
-</div>
-<h2 style="margin-top:12px">蹺蹺板配對（同段一進一出、一強一弱）</h2>
-<div class="ir2-tblwrap"><table class="ir2-tbl" id="ir2Pairs"></table></div>
-<p class="ir2-note">淨買＝外盤成交金額減內盤（億元），段尾累計減段首前一分鐘累計；族群＝大類，漲跌取成員等權平均。「由 XX 主導」＝這一檔淨買超過整個族群淨額（同會員站即時資金流口徑）。漲停／跌停鎖住時的排隊成交也被算成外盤／內盤，會把一檔撐得很大。蹺蹺板＝淨買前 10 名且漲幅高於全部中位 × 淨賣前 10 名且漲幅低於中位。點表格裡的個股可加到下方軌跡圖。</p>
-</section>
-
-<section class="ir2-card">
-<h2>台指期 × 台積電：轉折誰先（M28 盤中部分併入）</h2>
-<p class="ir2-note" id="ir2LagSum" style="margin:0 0 6px"></p>
-<div class="ir2-tblwrap"><table class="ir2-tbl" id="ir2Lag"></table></div>
-<ul class="ir2-m28">
-<li>長期（2024～2026，M28）：同一分鐘一起動最多；有先後時<b>台指期先動、台積電後跟</b>（台積電起漲／起跌時台指期約 6～7 成已先動），台積電不是盤中領先指標。</li>
-<li>「台積電被壓／有撐」只說明<b>現在</b>指數漲跌是不是台積電帶的（台指期 30 分漲跌約一半由台積電解釋），預告接下來 15～60 分鐘樣本外沒過，扣成本沒有優勢 → 只當溫度計，不當進出場訊號。</li>
-<li>指數破底、台積電沒破 → 反拉機率跟一般破底一樣（約 85～90%），不是訊號。</li>
-</ul>
-</section>
-
-<section class="ir2-card" id="ir2W8Card" hidden>
-<h2>Evans 關注 8 檔 × 15 分 EMA23</h2>
-<div class="ir2-tblwrap"><table class="ir2-tbl" id="ir2W8"></table></div>
-<p class="ir2-note" id="ir2W8Note"></p>
-</section>
-
-<section class="ir2-card">
-<h2>個股軌跡（相對開盤 %）與 15 分 EMA23</h2>
-<div class="ir2-bar"><input id="ir2Add" list="ir2List" placeholder="輸入代號或名稱加入" style="min-width:200px"><datalist id="ir2List"></datalist><button class="ir2-chip" id="ir2Reset" type="button">重設成本段前 3 進／前 3 出＋台積電</button></div>
-<div id="ir2Pick" class="ir2-chips"></div>
-<svg id="ir2Stk" class="ir2-svg" viewBox="0 0 1000 320" role="img" aria-label="個股相對開盤報酬"></svg>
-<p class="ir2-note">實線＝相對當天第一筆成交價的漲跌；虛線＝同色 15 分 EMA23（每根 15 分K 收盤時的值，換成相對開盤 %）。實線變成一直線＝鎖漲跌停或那段沒成交。底色＝目前選的轉折段。</p>
-</section>
-
-<p class="ir2-note" id="ir2Check"></p>
-<div class="ir2-foot">資料：StaticWebPage data/intraday 盤中留底（權值 200 檔 1 分K、每分鐘外盤／內盤累計、breadth.csv 台指期）。程式：CustomerServiceANDSales research/seesaw/replay_build.py。量化整理，非投資建議。</div>
-</main>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
 (function(){
-var COLORS=["#2563eb","#d97706","#059669","#db2777","#7c3aed","#0891b2","#b45309","#4b5563","#dc2626","#65a30d"];
-var D=null, seg=0, picks=[];
-var $=function(id){return document.getElementById(id)};
-function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
-function cls(v){return v>0?"ir2-up":(v<0?"ir2-dn":"")}
-function f2(v){return (v>0?"+":"")+v.toFixed(2)}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function nm(c){var s=D.stocks[c];return s?s.n:c}
-function load(day){
-  fetch("data/"+day+".json").then(function(r){return r.json()}).then(function(j){
-    D=j;seg=0;
-    var best=0;D.segs.forEach(function(s,i){if(!s.whole&&Math.abs(s.fut)>Math.abs(D.segs[best].fut))best=i});seg=best;
-    var dl=$("ir2List");dl.innerHTML="";
-    Object.keys(D.stocks).forEach(function(c){var o=document.createElement("option");o.value=c+" "+D.stocks[c].n;dl.appendChild(o)});
-    $("ir2Info").textContent="轉折門檻：台指期反向 "+(D.zz*100).toFixed(1)+"%；共 "+D.segs.filter(function(s){return !s.whole}).length+" 段";
-    drawObs();drawLag();drawW8();
-    $("ir2Check").textContent="核對：全日淨買 vs flow_final（"+D.check.full_n+" 檔）最大差 "+D.check.full_max+" 億；各段前 3 進／前 3 出淨買 vs flow_final 逐分累計（"+D.check.seg_n+" 筆）平均差 "+D.check.seg_mean+" 億、相對差中位 "+(D.check.seg_rel_med*100).toFixed(1)+"%（同一來源、分鐘內取樣秒數不同）。EMA271："+D.ema_src+"。";
-    resetPicks();render();
-  });
-}
-function drawObs(){var N=D.notes||[];$("ir2ObsCard").hidden=!N.length;var h="";
-  N.forEach(function(o,k){h+='<div class="ir2-obs"><q>'+esc(o.q)+'</q><p>'+esc(o.a)+'</p><p class="ir2-see">頁上看：'+esc(o.see)+(o.picks.length||o.seg!=null?' <button type="button" class="ir2-chip" data-o="'+k+'">帶我看</button>':'')+'</p></div>'});
-  $("ir2Obs").innerHTML=h;Array.prototype.forEach.call($("ir2Obs").querySelectorAll("button[data-o]"),function(b){b.addEventListener("click",function(){var o=N[+b.getAttribute("data-o")];
-    if(o.seg!=null)seg=o.seg;render();if(o.picks.length){picks=o.picks.slice();drawStk()}var t=o.seg!=null?$("ir2SegTitle"):$("ir2Stk");t.scrollIntoView({behavior:"smooth",block:"start"})})});}
-function drawLag(){var L=D.lag||[],c={};L.forEach(function(r){c[r[4]]=(c[r[4]]||0)+1});
-  $("ir2LagSum").textContent=L.length?("今天 "+L.length+" 個轉折：台積電先 "+(c["台積電先"]||0)+"、同時 "+(c["同時"]||0)+"、台指期先 "+(c["台指期先"]||0)+"、±15 分沒對到 "+(c["沒對到"]||0)+"。台積電一檔 5 元常在同價位停幾分鐘，所以台積電轉折記成一段時間；台指期轉折落在段內＝同時。"):"今天沒有可比的轉折。";
-  var h='<tr><th>台指期轉折</th><th>台積電同向轉折</th><th>判定</th></tr>';
-  L.forEach(function(r){var k=r[4]=="台積電先"?"t2":(r[4]=="台指期先"?"t1":"t0");h+='<tr><td>'+r[0]+' '+r[1]+'點</td><td>'+(r[2]?(r[2]==r[3]?r[2]:r[2]+'–'+r[3]):'—')+'</td><td><span class="ir2-tag '+k+'">'+r[4]+'</span></td></tr>'});
-  $("ir2Lag").innerHTML=h;}
-function drawW8(){var W=D.w8||[];$("ir2W8Card").hidden=!W.length;if(!W.length)return;
-  var h='<tr><th>個股</th><th>高點後最低(分)</th><th>離線(ATR)</th><th>離線%</th><th>站回</th><th>收盤離線(ATR)</th></tr>';
-  W.forEach(function(r){var d=r[3],tag=d==null?"":(Math.abs(d)<=0.5?' <span class="ir2-tag t1">在線附近</span>':(d>0.5?' <span class="ir2-tag t0">一直在線上</span>':' <span class="ir2-tag t2">跌穿</span>'));
-    h+='<tr'+(D.stocks[r[0]]?' class="ir2-click" data-c="'+r[0]+'"':'')+'><td>'+esc(r[1])+tag+'</td><td>'+(r[2]||"")+'</td><td class="'+cls(d||0)+'">'+(d==null?"":f2(d))+'</td><td>'+(r[4]==null?"":f2(r[4])+'%')+'</td><td>'+esc(r[5]||"")+'</td><td class="'+cls(r[6]||0)+'">'+(r[6]==null?"":f2(r[6]))+'</td></tr>'});
-  $("ir2W8").innerHTML=h;Array.prototype.forEach.call($("ir2W8").querySelectorAll("tr[data-c]"),function(tr){tr.addEventListener("click",function(){addPick(tr.getAttribute("data-c"))})});
-  var t=D.t271;$("ir2W8Note").textContent="離線＝當天高點之後的最低點減 15 分 EMA23（盤中當下看得到的那條），以 15 分 ATR 為單位；±0.5 內算「在線附近」。站回＝之後第一根 15 分K 收盤在線上。"+(t?" 台指期 1 分 EMA271（這行是只算日盤口徑；上圖紫線是含夜盤）："+t["碰線"]+" 第一次碰線，"+t["最低點"]+" 最低 "+Math.round(t["低點"])+"，離線 "+Math.round(t["距離點"])+" 點（"+t["距離ATR"].toFixed(1)+" 個 15 分 ATR）。":"");}
-function resetPicks(){var s=D.segs[seg];picks=[];
-  s.stop.slice(0,3).forEach(function(r){picks.push(r[0])});s.sbot.slice(0,3).forEach(function(r){if(picks.indexOf(r[0])<0)picks.push(r[0])});
-  if(D.stocks["2330"]&&picks.indexOf("2330")<0)picks.unshift("2330");}
-function xy(n,W,H,pad){return function(i,v,lo,hi){return [pad.l+(W-pad.l-pad.r)*i/(n-1), pad.t+(H-pad.t-pad.b)*(1-(v-lo)/(hi-lo||1))]}}
-function axisT(svg,n,W,H,pad,ink2){var out="";for(var i=0;i<n;i++){var t=D.t[i];if(t.slice(3)=="00"||i==0){var x=pad.l+(W-pad.l-pad.r)*i/(n-1);out+='<line x1="'+x+'" x2="'+x+'" y1="'+pad.t+'" y2="'+(H-pad.b)+'" stroke="'+css("--ir2-line")+'" stroke-width="0.6"/><text x="'+x+'" y="'+(H-6)+'" font-size="12" text-anchor="middle" fill="'+ink2+'">'+t+'</text>'}}return out}
-function drawFut(){
-  var svg=$("ir2Fut"),W=1000,H=300,pad={l:56,r:10,t:14,b:24},n=D.t.length,ink=css("--ir2-ink"),ink2=css("--ir2-ink2");
-  var vals=D.fut.slice();if(D.ema)vals=vals.concat(D.ema);if(D.ema_day)vals=vals.concat(D.ema_day);$("ir2LgDay").hidden=!D.ema_day;var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);var m=(hi-lo)*0.06;lo-=m;hi+=m;
-  var P=xy(n,W,H,pad),s="";
-  D.segs.forEach(function(g,k){if(g.whole)return;var x0=P(Math.max(g.a-0.5,0),lo,lo,hi)[0],x1=P(Math.min(g.b+0.5,n-1),lo,lo,hi)[0];
-    s+='<rect data-seg="'+k+'" x="'+x0+'" y="'+pad.t+'" width="'+Math.max(x1-x0,1)+'" height="'+(H-pad.t-pad.b)+'" fill="'+(k==seg?css("--ir2-sel"):(k%2?css("--ir2-seg"):"transparent"))+'" style="cursor:pointer"/>'});
-  s+=axisT(svg,n,W,H,pad,ink2);
-  for(var q=0;q<=4;q++){var v=lo+(hi-lo)*q/4,y=P(0,v,lo,hi)[1];s+='<text x="'+(pad.l-4)+'" y="'+(y+4)+'" font-size="11" text-anchor="end" fill="'+ink2+'">'+Math.round(v)+'</text>'}
-  function path(a,col,dash){var d="";a.forEach(function(v,i){if(v==null)return;var p=P(i,v,lo,hi);d+=(d?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)});return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+(dash?1.6:1.8)+'"'+(dash?' stroke-dasharray="5 4"':'')+' pointer-events="none"/>'}
-  if(D.ema_day)s+=path(D.ema_day,ink2,true).replace('stroke-dasharray="5 4"','stroke-dasharray="2 4" opacity="0.8"');
-  if(D.ema)s+=path(D.ema,css("--ir2-ema"),true);
-  s+=path(D.fut,ink,false);
-  D.turns.forEach(function(i,k){if(k==0||k==D.turns.length-1)return;var p=P(i,D.fut[i],lo,hi),up=D.fut[i]>D.fut[D.turns[k-1]];
-    s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="'+(up?css("--ir2-up"):css("--ir2-dn"))+'" pointer-events="none"/><text x="'+p[0]+'" y="'+(up?p[1]-7:p[1]+15)+'" font-size="11" text-anchor="middle" fill="'+ink2+'" pointer-events="none">'+D.t[i]+'</text>'});
-  svg.innerHTML=s;
-  Array.prototype.forEach.call(svg.querySelectorAll("rect[data-seg]"),function(r){r.addEventListener("click",function(){pickSeg(+r.getAttribute("data-seg"))})});
-  var em=D.ema?D.ema:null;
-  $("ir2FutNote").textContent=em?("收盤 "+D.fut[n-1]+"，1 分 EMA271 "+Math.round(em[n-1])+"（"+(D.fut[n-1]>=em[n-1]?"線上":"線下")+"）"+(D.ema_day?"；只算日盤版 "+Math.round(D.ema_day[n-1]):"")):"EMA271 算不出";
-}
-function drawSegs(){var h="";var ord=D.segs.map(function(g,k){return k});ord.sort(function(a,b){return (D.segs[b].whole?1:0)-(D.segs[a].whole?1:0)||a-b});
-  ord.forEach(function(k){var g=D.segs[k];h+='<button type="button" class="ir2-chip'+(k==seg?" on":"")+'" data-k="'+k+'">'+(g.whole?"全日":g.ta+'–'+g.tb)+' <span class="'+cls(g.fut)+'">'+f2(g.fut)+'%</span></button>'});
-  $("ir2Segs").innerHTML=h;Array.prototype.forEach.call($("ir2Segs").children,function(b){b.addEventListener("click",function(){pickSeg(+b.getAttribute("data-k"))})});}
-function tbl(id,title,rows,kind){var h='<caption style="text-align:left;font-weight:700;padding-bottom:4px">'+title+'</caption><tr><th>'+(kind=="g"?"族群（檔數）":"個股")+'</th><th>淨買(億)</th><th>段內漲跌</th></tr>';
-  rows.forEach(function(r){if(kind=="g")h+='<tr><td>'+esc(r[0])+'（'+r[3]+'）'+(r[4]?'<span class="ir2-dom" title="這一檔的淨買超過整個族群淨額（其餘成員合計反方向）">由 '+esc(nm(r[4]))+' 主導</span>':'')+'</td><td class="'+cls(r[1])+'">'+f2(r[1])+'</td><td class="'+cls(r[2])+'">'+f2(r[2])+'%</td></tr>';
-    else h+='<tr class="ir2-click" data-c="'+r[0]+'"><td>'+r[0]+' '+esc(nm(r[0]))+'</td><td class="'+cls(r[1])+'">'+f2(r[1])+'</td><td class="'+cls(r[2])+'">'+f2(r[2])+'%</td></tr>'});
-  $(id).innerHTML=h;Array.prototype.forEach.call($(id).querySelectorAll("tr[data-c]"),function(tr){tr.addEventListener("click",function(){addPick(tr.getAttribute("data-c"))})});}
-function drawTables(){var g=D.segs[seg];
-  $("ir2SegTitle").innerHTML="段內資金與漲跌："+(g.whole?"全日 ":"")+g.ta+"–"+g.tb+"（台指期 <span class=\""+cls(g.fut)+"\">"+f2(g.fut)+"%、"+(g.pts>0?"+":"")+g.pts+" 點</span>；200 檔漲跌中位 "+f2(g.med)+"%）";
-  tbl("ir2Gtop","族群淨買最多",g.gtop,"g");tbl("ir2Gbot","族群淨買最少",g.gbot,"g");tbl("ir2Stop","個股淨買最多",g.stop,"s");tbl("ir2Sbot","個股淨買最少",g.sbot,"s");
-  var h='<tr><th>進（淨買、漲幅高於中位）</th><th>出（淨賣、漲幅低於中位）</th><th>淨買差(億)</th><th>漲跌差</th></tr>';
-  if(!g.pairs.length)h+='<tr><td colspan="4" style="text-align:left">這段沒有符合條件的配對（錢跟價格同方向，不是一進一出）</td></tr>';
-  g.pairs.forEach(function(p){var a=g.stop.concat([]).filter(function(r){return r[0]==p[0]})[0],b=g.sbot.filter(function(r){return r[0]==p[1]})[0];
-    var rb=a?a[2]:null,ra=b?b[2]:null;
-    h+='<tr class="ir2-click" data-a="'+p[0]+'" data-b="'+p[1]+'"><td>'+p[0]+' '+esc(nm(p[0]))+(rb!=null?' <span class="'+cls(rb)+'">'+f2(rb)+'%</span>':'')+'</td><td>'+p[1]+' '+esc(nm(p[1]))+(ra!=null?' <span class="'+cls(ra)+'">'+f2(ra)+'%</span>':'')+'</td><td>'+p[2].toFixed(2)+'</td><td>'+(rb!=null&&ra!=null?f2(rb-ra)+'%':'')+'</td></tr>'});
-  $("ir2Pairs").innerHTML=h;Array.prototype.forEach.call($("ir2Pairs").querySelectorAll("tr[data-a]"),function(tr){tr.addEventListener("click",function(){picks=[tr.getAttribute("data-a"),tr.getAttribute("data-b")];if(D.stocks["2330"]&&picks.indexOf("2330")<0)picks.push("2330");drawStk()})});}
-function addPick(c){if(!D.stocks[c])return;if(picks.indexOf(c)<0){picks.push(c);if(picks.length>10)picks.shift()}drawStk()}
-function drawStk(){
-  var h="";picks.forEach(function(c,i){h+='<span class="ir2-chip" style="border-color:'+COLORS[i%10]+'"><b style="color:'+COLORS[i%10]+'">●</b> '+c+' '+esc(nm(c))+'<span class="x" data-c="'+c+'" role="button" aria-label="移除">✕</span></span>'});
-  $("ir2Pick").innerHTML=h;Array.prototype.forEach.call($("ir2Pick").querySelectorAll(".x"),function(x){x.addEventListener("click",function(){picks=picks.filter(function(c){return c!=x.getAttribute("data-c")});drawStk()})});
-  var svg=$("ir2Stk"),W=1000,H=320,pad={l:46,r:10,t:12,b:24},n=D.t.length,ink2=css("--ir2-ink2");
-  var all=[];picks.forEach(function(c){var s=D.stocks[c];s.r.forEach(function(v){if(v!=null)all.push(v)});s.e.forEach(function(e){all.push(e[1])})});
-  if(!all.length){svg.innerHTML="";return}
-  var lo=Math.min.apply(null,all.concat([0])),hi=Math.max.apply(null,all.concat([0]));var m=(hi-lo)*0.06||0.5;lo-=m;hi+=m;
-  var P=xy(n,W,H,pad),s="",g=D.segs[seg];
-  var x0=P(Math.max(g.a-0.5,0),0,lo,hi)[0],x1=P(Math.min(g.b+0.5,n-1),0,lo,hi)[0];
-  s+='<rect x="'+x0+'" y="'+pad.t+'" width="'+(x1-x0)+'" height="'+(H-pad.t-pad.b)+'" fill="'+css("--ir2-sel")+'" opacity="0.7"/>';
-  s+=axisT(svg,n,W,H,pad,ink2);
-  var y0=P(0,0,lo,hi)[1];s+='<line x1="'+pad.l+'" x2="'+(W-pad.r)+'" y1="'+y0+'" y2="'+y0+'" stroke="'+ink2+'" stroke-width="0.8"/>';
-  for(var q=0;q<=4;q++){var v=lo+(hi-lo)*q/4,y=P(0,v,lo,hi)[1];s+='<text x="'+(pad.l-4)+'" y="'+(y+4)+'" font-size="11" text-anchor="end" fill="'+ink2+'">'+v.toFixed(1)+'%</text>'}
-  picks.forEach(function(c,k){var st=D.stocks[c],col=COLORS[k%10],d="";
-    st.r.forEach(function(v,i){if(v==null)return;var p=P(i,v,lo,hi);d+=(d?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)});
-    s+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.7"/>';
-    var e="";st.e.forEach(function(q){var i=Math.min((q[0]+1)*15-1,n-1);var p=P(i,q[1],lo,hi);e+=(e?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)});
-    if(e)s+='<path d="'+e+'" fill="none" stroke="'+col+'" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.9"/>';
-    var last=null;for(var i=st.r.length-1;i>=0;i--){if(st.r[i]!=null){last=i;break}}
-    if(last!=null){var p=P(last,st.r[last],lo,hi);s+='<text x="'+Math.min(p[0]+2,W-40)+'" y="'+(p[1]-3)+'" font-size="11" fill="'+col+'">'+esc(nm(c)).slice(0,4)+'</text>'}});
-  svg.innerHTML=s;
-}
-function pickSeg(k){seg=k;resetPicks();render()}
-function render(){drawFut();drawSegs();drawTables();drawStk()}
-$("ir2Add").addEventListener("change",function(){var v=this.value.trim().split(/\s+/)[0];var c=D.stocks[v]?v:Object.keys(D.stocks).filter(function(k){return D.stocks[k].n.indexOf(v)>=0})[0];if(c)addPick(c);this.value=""});
-$("ir2Reset").addEventListener("click",function(){resetPicks();drawStk()});
-$("ir2Day").addEventListener("change",function(){load(this.value)});
-fetch("data/days.json").then(function(r){return r.json()}).then(function(days){var sel=$("ir2Day");days.slice().reverse().forEach(function(d){var o=document.createElement("option");o.value=o.textContent=d;sel.appendChild(o)});load(days[days.length-1])});
-if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: dark)");(mq.addEventListener?mq.addEventListener("change",function(){if(D)render()}):mq.addListener(function(){if(D)render()}))}
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "V119dlHJI7wYosOx", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
 })();
-</script>
-</body></html>
+</script></body></html>

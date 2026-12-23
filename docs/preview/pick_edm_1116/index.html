@@ -1,14 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>EDM 預覽：歷史排行事件卡（加權大跌、外資大賣）、融資大減日、估值拆解（族群）、上櫃借券賣出餘額變化（正式版同一段程式）</title><style>
-body{margin:0;background:#EDE7DA;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1B2A4A}
-.w{max-width:1120px;margin:0 auto;padding:16px}
-.n{font-size:15px;line-height:1.7;background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:12px 16px;margin-bottom:14px}
-.n ul{margin:4px 0 0;padding-left:20px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr));gap:14px}
-.i{background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:10px;min-width:0}
-.i h2{font-size:17px;margin:2px 4px 8px}.i h2 a{font-size:13px;margin-left:8px;color:#8A6A2B}
-.i img{width:100%;height:auto;display:block;border-radius:8px}
-.c{font-size:13px;color:#6B6452;margin:6px 4px 0;overflow-wrap:anywhere}.c b.ok{color:#1E7B4F}.c b.ng{color:#C8361E}
-.c ul{margin:2px 0 0;padding-left:18px}
-</style></head><body><div class="w"><h1 style="font-size:22px">EDM 預覽：歷史排行事件卡（加權大跌、外資大賣）、融資大減日、估值拆解（族群）、上櫃借券賣出餘額變化（正式版同一段程式）</h1>
-<div class="n"><b>要看的重點</b><ul><li>歷史排行事件卡（Evans 11-16）：今天在全部歷史樣本排進前 10 名才出卡，表列前 10 名、★＝今天；之後 5／20 日用加權收盤算</li><li>加權大跌：1987 起，跌點、跌幅各一張前十（指數越高跌點越大，所以兩張都列）</li><li>外資大賣：樣本只從 2025-09-22 起（網站落地三大法人那天）；更長歷史要 W 本機用 BFI82U 慢補，補完名次會變</li><li>融資大減：歷次大減改成「歷史大減前十（依整波金額）」；樣本＝mkt_overlay 上市融資序列起點</li><li>事件卡各示範一天出卡、一天不出；數字都用另一份原始資料重算核對，沒過那張不出</li><li>沒有 force 類參數：預覽跟正式版走同一段 build()；Evans 點頭才接進每日戰情更新</li></ul></div><div class="g"><div class="i"><h2>加權大跌歷史前十（示範：條件成立，資料日 2026-11-16 出卡）<a href="tx_rank_y.png" download>下載 PNG</a></h2><a href="tx_rank_y.png"><img src="tx_rank_y.png" alt="歷史排行" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　csv 與 FMTQIK 重疊 75 天收盤一致、76 天漲跌點＝官方；今天收盤再跟 taiex_ohlc、web_data 核對<br>・正式版同一段 build()</div></div><div class="i"><h2>加權大跌歷史前十（示範：條件不成立，資料日 2026-11-13 不出）<a href="tx_rank_n.png" download>下載 PNG</a></h2><div class="c"><b class="ok">核對通過</b>　不出卡<br>・正式版同一段 build()，這天不出<br>・原因：資料日 2026-11-13 跌點第 10255 名、跌幅第 8806 名（都不在前 10）</div></div><div class="i"><h2>外資大賣歷史前十（示範：條件成立，資料日 2026-11-05 出卡）<a href="fi_rank_y.png" download>下載 PNG</a></h2><a href="fi_rank_y.png"><img src="fi_rank_y.png" alt="歷史排行" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　2026-10 外資合計 -9943.17 億 vs 財政部 -9943.16 億；11/01～11/06 外資合計 -5243.76 億 vs 財政部 -5244.00 億<br>・正式版同一段 build()</div></div><div class="i"><h2>外資大賣歷史前十（示範：條件不成立，資料日 2026-11-16 不出）<a href="fi_rank_n.png" download>下載 PNG</a></h2><div class="c"><b class="ok">核對通過</b>　不出卡<br>・正式版同一段 build()，這天不出<br>・原因：資料日 2026-11-16 外資 -702 億，賣超第 36 名（不在前 10）</div></div><div class="i"><h2>融資大減（示範：條件成立，資料日 2026-11-12 出卡）<a href="mf_cut_y.png" download>下載 PNG</a></h2><a href="mf_cut_y.png"><img src="mf_cut_y.png" alt="融資大減" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　上市 大減日 3 天另一份來源重算一致、13 天另一份沒資料；上櫃 大減日 6 天另一份來源重算一致、0 天另一份沒資料<br>・正式版同一段 build()</div></div><div class="i"><h2>融資大減（示範：條件不成立，資料日 2026-11-16 不出）<a href="mf_cut_n.png" download>下載 PNG</a></h2><div class="c"><b class="ok">核對通過</b>　不出卡<br>・正式版同一段 build()，這天不出<br>・原因：上市最近一個大減日 2026-11-06、上櫃 2026-11-06，都不在融資序列最後 5 個交易日內</div></div><div class="i"><h2>估值拆解（資料日 2026-11-16）<a href="vd_grp.png" download>下載 PNG</a></h2><a href="vd_grp.png"><img src="vd_grp.png" alt="估值拆解" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　14 個族群用成員兩端原始數字重算中位數、重判狀態；43 檔期末收盤對 daily.npz<br>・正式版同一段 build()</div></div><div class="i"><h2>上櫃借券（資料日 2026-11-16）<a href="sbl_otc.png" download>下載 PNG</a></h2><a href="sbl_otc.png"><img src="sbl_otc.png" alt="上櫃借券" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　818 檔餘額恆等式（前日＋賣出−還券＋調整）重算、12 檔前日餘額對前一份檔、10 檔收盤對 stock_bars<br>・正式版同一段 build()</div></div></div></div></body></html>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
+<style>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
+<script>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "Zl+CcPCT2B/glJns", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

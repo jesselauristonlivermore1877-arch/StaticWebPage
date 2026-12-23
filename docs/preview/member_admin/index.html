@@ -1,153 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>會員站管理頁整併</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
 <style>
-:root{--bg:#0b0f14;--card:#111821;--line:#26303d;--ink:#e6edf3;--ink2:#9fb0c2;--acc:#f2b632;--up:#e5484d;--dn:#2fb36b;--bad:#ff6b6b;--warn:#f2b632;--chip:#1a2330}
-:root[data-theme="light"]{--bg:#f6f5f1;--card:#fff;--line:#dcd9d0;--ink:#1d1d1b;--ink2:#5c5b57;--acc:#b0842f;--chip:#efece4}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
-main{max-width:1180px;margin:0 auto;padding:16px 16px 60px}
-h1{font-size:20px;margin:0 0 4px}h2{font-size:17px;margin:0 0 8px}h3{font-size:15px;margin:14px 0 6px}
-.m{color:var(--ink2);font-size:13px;margin:0 0 12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
-.note{color:var(--ink2);font-size:12.5px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-th{color:var(--ink2);font-weight:600;white-space:nowrap}
-td.num,th.num{text-align:right;white-space:nowrap}
-.ok{color:var(--dn);font-weight:700}.bad{color:var(--bad);font-weight:700}.dup{color:var(--warn);font-weight:700}
-.tag{display:inline-block;border-radius:999px;padding:0 8px;font-size:12px;border:1px solid var(--line);background:var(--chip);white-space:nowrap}
-.tag.fix{border-color:var(--dn);color:var(--dn)}.tag.merge{border-color:var(--warn);color:var(--warn)}.tag.drop{border-color:var(--bad);color:var(--bad)}.tag.ask{border-color:var(--acc);color:var(--acc)}
-button,select,input{font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
-button.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
-input[type=checkbox]{padding:0}
-nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:12px}
-nav.tabs button{white-space:nowrap}
-.sec{display:none}.sec.on{display:block}
-.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-.pk .card{margin:0;padding:10px 12px;cursor:pointer}.pk .card.off{opacity:.55}.pk .card.sel{border-color:var(--acc)}
-.sw{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.q li{margin:4px 0}
-.mut{color:var(--ink2)}
-@media (max-width:640px){main{padding:12px 12px 48px}th,td{padding:5px 6px}.hide-sm{display:none}}
-</style></head><body><main>
-<h1>會員站管理頁整併（預覽）</h1>
-<p class="m">W 11-12。全部是<b>假資料</b>，按鈕只在這頁有反應、不連任何伺服器。健檢是用本機模擬器（真正的 worker.js＋SQLite 假 D1、管理者假帳號）逐一點過；證據與行號在 TODO「W 11-12 會員站管理頁健檢與整併」。</p>
-
-<div class="card">
-<h2>要 Evans 決定</h2>
-<ol class="q">
-<li><b>策略「下架」的意思</b>：現在的上下架表對客戶<b>完全沒作用</b>（下面健檢第 1 列）。建議：下架＝<b>從客戶選單拿掉、不能再買</b>；已訂閱的客戶照常收訊號到到期日（跟套餐下架同一個規則）。另一種是「下架就連已訂閱的也看不到」。選哪個？</li>
-<li><b>「單獨看／加入組合」兩欄拿掉</b>：只影響管理者自己的訊號區按鈕，跟原型研究的研究組合重複。拿掉可以嗎？</li>
-<li><b>客戶開通改成選套餐</b>：現在開通只能手打策略代碼（GEA5,GEA6…）。建議加「選套餐」下拉，選了自動填代碼。要不要做？</li>
-<li><b>分區順序</b>：① 策略 → ② 套餐 → ③ 價格 → ④ 客戶與開通 → ⑤ 系統。客戶與開通要不要放第一個（最常用）？</li>
-</ol>
-</div>
-
-<nav class="tabs" id="tabs">
-<button class="on" data-s="health">健檢結果</button><button data-s="s1">① 策略</button><button data-s="s2">② 套餐</button><button data-s="s3">③ 價格</button><button data-s="s4">④ 客戶與開通</button><button data-s="s5">⑤ 系統</button>
-</nav>
-
-<section class="sec on" id="health">
-<div class="card">
-<h2>健檢結果（每個控制項都實際點過）</h2>
-<p class="note">「API」欄是本機模擬器印出的往返紀錄；「保存」＝重新整理後還在。壞掉的 4 項已經在本機修好、模擬器重測通過，<b>還沒上傳</b>，等這頁核准一起上。</p>
-<div class="scroll"><table>
-<tr><th>區塊</th><th>控制項</th><th>結果</th><th>證據（API／保存）</th><th>原因與位置</th><th>建議</th></tr>
-<tr><td rowspan="3">策略上下架</td><td>上架勾選、多空、單獨看、加入組合、名稱、備註、順序 ↑↓、刪除、新增一列、儲存</td><td class="ok">介面正常</td><td>PUT /api/admin/strategies → 200；重新整理後保存</td><td>—</td><td><span class="tag merge">合併</span> 見下兩列</td></tr>
-<tr><td>「下架」對客戶的效果</td><td class="bad">壞掉</td><td>GEA5 存成下架後，用訂閱 GEA5 的假會員登入，訊號區照樣出現 GEA5</td><td>一般會員的訊號區只看訂閱，完全不讀這張表（index.html <code>buildStrats()</code> 1882～1887 行）</td><td><span class="tag ask">待決定</span> 規則見上面第 1 題</td></tr>
-<tr><td>表上的策略清單</td><td class="bad">壞掉</td><td>正式站 /api/strategies 從沒存過 → 用網頁內建 5 列；實際有資料的 21 支裡只有 GEA5、GEA6 在表上</td><td>內建預設還是 10 月的「魚身／魚頭／魚尾」（index.html <code>REG_DEFAULT</code> 1872 行），這 3 支現在叫 PURE_BODY、MODE3_SNIPE、HYBRID，沒有對上</td><td><span class="tag fix">修</span> 自動列出全部有資料的策略；<span class="tag drop">拿掉</span> 3 列魚系列</td></tr>
-<tr><td>原型研究</td><td>「建立成策略並送管理頁」</td><td class="bad">壞掉 → 已修</td><td>上傳策略檔 PUT /api/admin/file → <b>401 需要管理權限</b>；正式站一個 data_s_LAB_* 都沒有</td><td>沒帶 x-gea、也不是 JSON，被 worker 的防偽造檢查擋下（index.html 2119 行）</td><td><span class="tag fix">修</span> 補 x-gea；修後 200</td></tr>
-<tr><td rowspan="2">價格（年費）</td><td>改策略／基礎必選年費、儲存、全部回到原價</td><td class="ok">正常</td><td>PUT /api/admin/prices → 200；保存</td><td>—</td><td>—</td></tr>
-<tr><td>套餐年費</td><td class="dup">重複 → 已修</td><td>價格表改套餐 99,999、套餐區仍顯示 383,544；之後在套餐區按儲存會蓋回去</td><td>同一個年費兩處都能改、各顯示各的（價格表 2716 行、套餐區 2617 行）</td><td><span class="tag merge">合併</span> 只在套餐區改，價格表不列套餐</td></tr>
-<tr><td rowspan="3">套餐</td><td>切換、依回測命名、改名、上下架、新增、刪除、儲存</td><td class="ok">正常</td><td>PUT /api/admin/packages → 200；保存</td><td>—</td><td>—</td></tr>
-<tr><td>按「新增套餐」沒勾策略就切走</td><td class="bad">壞掉 → 已修</td><td>之後<b>任何</b>套餐都存不進去：PUT → <b>400 套餐格式錯誤</b></td><td>空套餐留在清單裡一起送出，worker 要求每組 1～40 支，一筆不合整批擋（index.html <code>pkNew()</code>／<code>pkSave()</code>）</td><td><span class="tag fix">修</span> 沒勾策略的不送</td></tr>
-<tr><td>把研究組合推出成套餐</td><td class="ok">修後正常</td><td>4+2 七支：4 支用客戶選單代碼、3 支新建 LAB 策略（3 個檔＋策略表 200）、新套餐預設下架 200</td><td>原本卡在上面的 401</td><td><span class="tag merge">合併</span> 推出的套餐在 ② 套餐區管理</td></tr>
-<tr><td rowspan="2">客戶</td><td>新增、改到期日、改訂閱、停用／啟用、在新裝置登入、登出全部裝置、重發連結、刪除、還原</td><td class="ok">正常</td><td>POST／PATCH／DELETE /api/admin/members → 200；保存</td><td>—</td><td>—</td></tr>
-<tr><td>訂閱欄</td><td class="dup">缺口</td><td>只能手打策略代碼；套餐跟訂閱沒有連動</td><td>客戶買套餐後要自己對照代碼</td><td><span class="tag ask">待決定</span> 第 3 題</td></tr>
-<tr><td>系統</td><td>排程狀態、Cloudflare 用量</td><td class="ok">正常</td><td>正式站 data_adm_tasks.json 12:28 有更新；/api/admin/usage 200</td><td>—</td><td>收進最後一區</td></tr>
-</table></div>
-</div>
-</section>
-
-<section class="sec" id="s1"><div class="card">
-<h2>① 策略（客戶選單賣什麼）</h2>
-<p class="note">自動列出<b>全部有資料的策略</b>（客戶選單 21 支＋原型研究建立的 LAB_ 策略），不用再手動新增一列。上架＝出現在客戶選單、可以買；下架＝客戶選單看不到，<b>已訂閱的照常收訊號到到期日</b>（待 Evans 確認）。</p>
-<div class="row" style="margin:8px 0"><input id="q1" placeholder="搜尋代碼或名稱" style="min-width:180px"><span class="note" id="c1"></span></div>
-<div class="scroll"><table id="t1"></table></div>
-<div class="row" style="margin-top:8px"><button class="on" onclick="msg('m1','（預覽）已儲存：上下架改動 '+dirty1+' 項')">儲存</button><span class="note" id="m1"></span></div>
-</div></section>
-
-<section class="sec" id="s2"><div class="card">
-<h2>② 套餐（命名、內容、年費、上下架）</h2>
-<p class="note">年費只在這裡改（不再出現在價格表）。從原型研究「把目前研究組合推出成套餐」建的，會標「研究組合」、預設下架。點一張卡編輯。</p>
-<div class="row" style="margin:8px 0"><button onclick="pkFilter='all';r2()" id="f_all" class="on">全部</button><button onclick="pkFilter='on';r2()" id="f_on">上架中</button><button onclick="pkFilter='off';r2()" id="f_off">已下架</button><button onclick="newPk()">＋新增套餐</button></div>
-<div class="pk" id="pk"></div>
-<div class="card" id="ed" style="margin-top:10px">
-<div class="row"><input id="eName" style="flex:1;min-width:200px"><input id="eYear" type="number" style="width:130px"><label class="sw"><input type="checkbox" id="eOn"> <span id="eOnT">上架中</span></label></div>
-<textarea id="eDesc" rows="2" style="width:100%;margin-top:8px;font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:6px"></textarea>
-<div class="row" id="eCodes" style="margin-top:8px;gap:6px"></div>
-<div class="row" style="margin-top:8px"><button onclick="autoName()">依回測命名</button><button class="on" onclick="msg('m2','（預覽）已儲存「'+P[cur].name+'」')">儲存套餐</button><button onclick="delPk()">刪除</button><span class="note" id="m2"></span></div>
-</div>
-</div></section>
-
-<section class="sec" id="s3"><div class="card">
-<h2>③ 價格（策略、基礎必選）</h2>
-<p class="note">空白＝用報價單原價；月費＝年費 ÷ 12。套餐年費在 ② 改。</p>
-<div class="scroll"><table id="t3"></table></div>
-<div class="row" style="margin-top:8px"><button onclick="msg('m3','（預覽）全部回到原價')">全部回到原價</button><button class="on" onclick="msg('m3','（預覽）已儲存價格')">儲存價格</button><span class="note" id="m3"></span></div>
-</div></section>
-
-<section class="sec" id="s4"><div class="card">
-<h2>④ 客戶與開通</h2>
-<p class="note">新增會員產生專屬登入連結（只顯示一次）。訂閱可以<b>選套餐自動帶入代碼</b>（待決定），也可以手打代碼；* ＝全部。</p>
-<div class="row" style="margin:8px 0"><input placeholder="姓名" style="width:110px"><input placeholder="聯絡（LINE 或 Email）" style="width:170px"><input type="date" value="2026-12-31"><select id="subPk"><option value="">選套餐帶入…</option></select><input id="subTxt" placeholder="訂閱代碼" style="width:200px"><button class="on" onclick="msg('m4','（預覽）已新增，登入連結只顯示一次')">新增</button><span class="note" id="m4"></span></div>
-<div class="scroll"><table id="t4"></table></div>
-<p class="note" style="margin-top:8px">回收桶：刪除的會員保留 7 天，期間可一鍵還原。</p>
-</div></section>
-
-<section class="sec" id="s5"><div class="card">
-<h2>⑤ 系統</h2>
-<h3>排程狀態（W 主機）</h3><p class="note">更新於 11-12 12:28｜排程 62 個、常駐 4 個、<span class="ok">全部正常</span>（假資料）</p>
-<h3>Cloudflare 用量</h3><div class="scroll"><table><tr><th>日期（UTC）</th><th class="num">全部</th><th class="num">占額度</th><th class="num">輪詢</th><th class="num">上傳</th></tr><tr><td>2026-11-12</td><td class="num">31,204</td><td class="num">31.2%</td><td class="num">24,880</td><td class="num">5,410</td></tr><tr><td>2026-11-11</td><td class="num">42,118</td><td class="num">42.1%</td><td class="num">33,002</td><td class="num">7,350</td></tr></table></div>
-</div></section>
-
-<p class="m">預覽：只放假資料；核准後套進 CustomerServiceANDSales research/preview_b/index.html 的管理頁，連同 4 個修正一起上傳（上傳要 Evans 在 W 說「同意上傳」）。</p>
-</main>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
-"use strict";
-const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const msg=(id,t)=>{$("#"+id).textContent=t};
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id===b.dataset.s));history.replaceState(null,"","#"+b.dataset.s)});
-addEventListener("load",()=>{const b=document.querySelector(`#tabs button[data-s="${location.hash.slice(1)}"]`);if(b)b.click()});
-// 假資料
-const ST=[["GEA5","GEA 5 號 核心波段","多",1],["GEA6","GEA 6 號 波段","多",1],["SWING_1M","ExpRev Swing 1M","多",1],["SWING_5M","ExpRev Swing 5M","多",1],["SWING_5M_HPF","Swing 5M 高獲利因子","多",1],["PROTO_5M_BAL","Proto 5M 平衡","多",1],["SNIPE_STD_1M","SnipeFlash 標準 1M","多",1],["SNIPE_MAX_1M","SnipeFlash Max 1M","多",1],["SNIPE_1M5K_012","SnipeFlash 1M5K 0.12","多",1],["SQ_LONG_V2","SqBrk Long V2","多",1],["HYBRID_V2","空方 Hybrid V2","空",1],["HYBRID_V1","空方 Hybrid V1","空",1],["SQ_SHORT_V2","SqBrk Short V2","空",1],["MODE3_SNIPE","魚頭（Mode3）","空",0],["PURE_BODY","魚身","空",0],["LAB_SFKM_2_15","研究：1M5K Max -55／0.65","多",0],["LAB_SH_9_10","研究：Hybrid V2 0.45／0.5","空",0]].map(([code,name,side,on])=>({code,name,side,on:!!on,subs:Math.floor(Math.random()*6)}));
-let dirty1=0;
-function r1(){const q=($("#q1").value||"").toLowerCase(),L=ST.filter(s=>!q||(s.code+s.name).toLowerCase().includes(q));
- $("#c1").textContent=`共 ${ST.length} 支，上架 ${ST.filter(s=>s.on).length}`;
- $("#t1").innerHTML="<tr><th>上架</th><th>代碼</th><th>名稱</th><th>多空</th><th class='num'>訂閱人數</th><th class='hide-sm'>備註</th></tr>"+L.map(s=>`<tr><td><label class="sw"><input type="checkbox" data-c="${s.code}" ${s.on?"checked":""}> <span class="${s.on?"ok":"mut"}">${s.on?"上架":"下架"}</span></label></td><td>${s.code}</td><td>${esc(s.name)}${s.code.startsWith("LAB_")?' <span class="tag">研究</span>':""}</td><td>${s.side}</td><td class="num">${s.subs}</td><td class="hide-sm"><input style="width:140px" placeholder="備註"></td></tr>`).join("");
- $("#t1").querySelectorAll("[data-c]").forEach(c=>c.onchange=()=>{const s=ST.find(x=>x.code===c.dataset.c);if(!c.checked&&!confirm("下架「"+s.name+"」？客戶選單看不到；已訂閱的 "+s.subs+" 人照常服務到到期日。")){c.checked=true;return}s.on=c.checked;dirty1++;r1();msg("m1","（還沒儲存）")})}
-$("#q1").oninput=r1;r1();
-const P=[{name:"👑 套餐 C1：雙週期旗艦八核心",codes:["GEA5","SWING_1M","SWING_5M","SNIPE_STD_1M","SNIPE_MAX_1M","SNIPE_1M5K_012","HYBRID_V2","SQ_SHORT_V2"],year:383544,on:true},{name:"🔥 套餐 B：跨週期全能五天王",codes:["GEA5","SWING_5M","SNIPE_MAX_1M","SNIPE_1M5K_012","HYBRID_V2"],year:247200,on:true},{name:"🤝 套餐 A：波段雙王拍檔",codes:["GEA5","SWING_5M"],year:179216,on:true},{name:"⚔️ 套餐 S2：GEA5 + V2 雙引擎",codes:["GEA5","HYBRID_V2"],year:139216,on:false},{name:"我的組合 4+2",codes:["GEA5","GEA6","SWING_1M","LAB_SFKM_2_15","HYBRID_V2","LAB_SH_9_10"],year:0,on:false,src:"研究組合"}];
-let cur=0,pkFilter="all";
-function r2(){["all","on","off"].forEach(k=>$("#f_"+k).classList.toggle("on",k===pkFilter));
- $("#pk").innerHTML=P.map((p,i)=>({p,i})).filter(({p})=>pkFilter==="all"||(pkFilter==="on")===p.on).map(({p,i})=>`<div class="card ${p.on?"":"off"} ${i===cur?"sel":""}" data-i="${i}"><div class="row" style="justify-content:space-between"><b>${esc(p.name)}</b><span class="tag ${p.on?"fix":"drop"}">${p.on?"上架中":"已下架"}</span></div><div class="note">${p.codes.length} 支${p.src?"・研究組合推出":""}・年費 $${p.year.toLocaleString()}</div></div>`).join("");
- $("#pk").querySelectorAll("[data-i]").forEach(c=>c.onclick=()=>{cur=+c.dataset.i;r2()});
- const p=P[cur];if(!p)return;$("#eName").value=p.name;$("#eYear").value=p.year;$("#eOn").checked=p.on;$("#eOnT").textContent=p.on?"上架中":"已下架（客戶看不到）";$("#eDesc").value=p.src?"由研究組合推出。歷史估算不代表未來表現。":"";
- $("#eCodes").innerHTML=ST.map(s=>`<label class="tag"><input type="checkbox" data-pc="${s.code}" ${p.codes.includes(s.code)?"checked":""}> ${esc(s.name)}</label>`).join("");
- $("#eCodes").querySelectorAll("[data-pc]").forEach(c=>c.onchange=()=>{const k=c.dataset.pc;p.codes=c.checked?[...p.codes,k]:p.codes.filter(x=>x!==k);r2()});
- $("#subPk").innerHTML='<option value="">選套餐帶入…</option>'+P.filter(x=>x.on).map(x=>`<option>${esc(x.name)}</option>`).join("")}
-$("#eOn").onchange=()=>{const p=P[cur];if(!$("#eOn").checked&&!confirm("下架「"+p.name+"」？已訂閱的客戶照常服務到到期日。")){$("#eOn").checked=true;return}p.on=$("#eOn").checked;r2();msg("m2","（還沒儲存）")};
-$("#eName").oninput=()=>{P[cur].name=$("#eName").value;r2()};$("#eYear").oninput=()=>{P[cur].year=+$("#eYear").value||0;r2()};
-function newPk(){P.push({name:"新套餐",codes:[],year:0,on:true});cur=P.length-1;pkFilter="all";r2();msg("m2","勾至少 1 支策略才會存（沒勾的不送出）")}
-function delPk(){if(confirm("刪除「"+P[cur].name+"」？")){P.splice(cur,1);cur=0;r2()}}
-function autoName(){const p=P[cur],l=p.codes.map(c=>ST.find(s=>s.code===c)).filter(Boolean),L=l.filter(s=>s.side==="多").length;$("#eName").value=P[cur].name=`高風報比・${L} 多＋${l.length-L} 空`;r2()}
-r2();
-$("#subPk").onchange=e=>{const p=P.find(x=>x.name===e.target.value);$("#subTxt").value=p?p.codes.join(","):""};
-$("#t3").innerHTML="<tr><th>類別</th><th>項目</th><th class='num'>報價單年費</th><th>改成年費</th><th class='num'>月費</th></tr>"+ST.slice(0,8).map(s=>{const y=60000+s.code.length*4000;return `<tr><td>策略</td><td>${esc(s.name)}</td><td class="num">$${y.toLocaleString()}</td><td><input type="number" placeholder="${y}" style="width:110px"></td><td class="num">$${Math.round(y/12).toLocaleString()}</td></tr>`}).join("")+[["即時中繼與下單機",36000],["盤中資金與看盤區",24000]].map(([n,y])=>`<tr><td>基礎必選</td><td>${n}</td><td class="num">$${y.toLocaleString()}</td><td><input type="number" placeholder="${y}" style="width:110px"></td><td class="num">$${(y/12).toLocaleString()}</td></tr>`).join("");
-$("#t4").innerHTML="<tr><th>開通</th><th>姓名</th><th>到期日</th><th>訂閱</th><th>狀態</th><th class='hide-sm'>裝置</th><th></th></tr>"+[["王小明","2026-12-31","GEA5,HYBRID_V2",1],["陳大華","2027-03-31","*",1],["林測試","2026-10-31","GEA5",1],["張停用","2026-12-31","GEA6",0]].map(([n,e,s,on])=>{const ok=on&&e>="2026-11-12";return `<tr><td><input type="checkbox" ${on?"checked":""}></td><td>${n}</td><td><input type="date" value="${e}"></td><td><input value="${s}" style="width:130px"></td><td>${ok?'<span class="ok">可登入</span>':on?'<span class="bad">已到期</span>':'<span class="mut">停用</span>'}</td><td class="hide-sm num">2</td><td><button>在新裝置登入</button> <button>更多…</button></td></tr>`}).join("");
-</script>
-</body></html>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "vOUdNcnE/CJ50P5G", "ct": "Ge7SmgvFaoX8YBzfES9jC+GlZmzd3WsSgvxhaeYsLq4f4cWbXRX3ga9SltM7Sjo9okK3M4OXy/ESlJZKEQHs2WKqwqEyJOxb26TwJBNjSu+TYCrNREV3KpMp7to5bdX7In16kgJ42aMZukBA6fJ1GjgH3QTyws0K+Gs3YesGA+z+VXv1xT84ugStQZ8Cvi4U2He2gIxq/HvwlUmC5xALo74Kg/PW6IVPpFo0EpuQUgbA1oGhpea9GgU779mvhoFSVrfeI7F9xBAwYUrY/T/62Zw8xfGXjzQquILIYRZJ3Jnti6m1gRV9xz6PCEFxaPgGKvWfx2QWUfP238483iuvJDRec9kf7Q7AQmHdsKKRhJJimPtfl7j9stguCaRI4yCbKVtYsSor56kAe3w0yReOx7GxSZC2s/SW6cKFH3EyaO6RQUPQnDiAG9NySTuHFEdoMXeDLlqO+aCCyuo1rQXF7nG/i4uraeLPCtNYiiADOuQ6wBE3S7LiCOx8HR5MySWez/Mhnhw+p7iDM8sn5RUVUVJUSrda4OC4yz2BlNWVRsooFfvmxmdaJe1fBEBDdGz5MfgXyzES4t9s8xjGM+28rteZ8FqG5WmKV3ciDfpk1+YRjRjvVKiam0ztmzqdvxoB2asYUTKXwxs846OzrK6o/Z5SxmZXDUShssZyPCewKrnxjK2WY6+a/MqHyVGJs0YqLcW9uROz+EEwGAWShOl8Bx49S1PdBR/qbg91BnPy7y8XLwi0JWG1qRM7L2WBaZRkIN6QwdRe7ogb3CSVQXNiqNGh6R8gOrUmZebiBub5p3tlMAH/6iDQt5NYIpJzfDFxgAElrKlIhT7JdPh00WN4o+xM5GftdjJ1YUG3JqbGp1qvAe21kykXnYiFVMPcf2wT8SNiI5GIDU6kDukyLqbG2RQFZ8/JyvCV40q8mct/PK58l4qx21tDZh7Clgwvs4nCOUcXdPtT00UmoNT39XOvdi6HkEcLS8ghw2tgc/uKDHpsVktOK6hmNlp9bef6RXu/BxiwHrOx2y9wPyV/HDGauoK1xmwRUSldUDUtHXzGHLMftaKwGomRO16/6oJU+3p0ncj2m47trjtM2QxDw+gVgZOIjbG+2b9OXRUaJjDzTowBRN+xn76KJKWBoTxLdXpE8ayymNjFXbqDgtr0I1DUncmPlK9Sn3KgHUu23qBhY52LYlrvZyJ8E9pQy9xyeBvYGrGRVrm2DLBBmIysSJs/ayc63cU3kK0IF/sZJaSPTOqqQnk7Zq42CN8+HHQpqLGdbYulHgCjFyAgQsxwiu5A/mhWllbUqzogH9Pw4DXzVKiE5D1hOdgVuuMU2XT/kfQjZniDsR8mf5AS+vapIrkuXdtQiOdzTkLBi4YljPXEHpeFsbz+6yvN20FL0OMJ/u0w0frKe/sC2lIZhIen/8OtvkHfhDfUdWxkOeYTW13qmcmdek1HviGxSpVMZy58E6VJvSnmM5/dzi+hCscb4DHCkWHT80wcjaPJw0mqyAbPdqIKm2+dzArRjlI0AIF8H0MqcV/gvvRhrYEF3hyJDaA13MLZ6gbEoxnbRdpTcGi1A5hxr5mduiKWfOuRRbmy02gcuAT3li+oS0hgUA6rERi1rJhftn4edm8Aukmg6jmf/J6h4wy2YrjqSwPvUvViLByxwgxz1PJBDwhdWioI0DVbrik9zh4VwiWARDY/gIvzTzXty1wm42Hsz4nez0fI5w7ba5FfvQbcwRxo6GND0TK2wyOYL9RN3DjRhXGWJa4YCDXDEKnwGYeBAaE4XgvcNUezwayoDDOPnW+eLfApYzPQUxXKWc3Ov1n1O7ZMHvlZnlnIAXx574aJNRppsu/2C2XK7+X/am14UjbVzh48u9jmQyY8nlgA4rbUrpt7IMXe7/KkbKm+oXhfV+ZIssQH4u40foQwRHBt2hLHqfczIMJKXy3ne2vJVX3wQ82Maqo8GfQyBe42LhQx3HEBvX0YF+xwyzia4czXhQvmS/cHKZiDCZDsqYd/2MYF/ArpJd1IBbb7JPGGnEgkVoZzcYsyT5spK9yt/T8nPE3uW6ec1g9ywGkL2pIj6IPRt0+L34kbvc+UXAuPgXfH1ns1oRvq94KUr8+t25fJVzC08mVcOXMljrfYl5FAQrp7eZUPxzK0U2clej4o3rIYRxQ/QFn4qB3uA81t4QxkiQo6HDRC2hny+HKT8xQjsYZ+XVd1g5oHJnuJffaXt30D2uybIFf2L8Zn9mcW9rYwD/A71uVpwDy1VTIu3ByrMV9/6jlc+sH2Lsx7VdRtahbKIjVF8SqzAi+xgKPy8zX0Xe7QWIlk9+1hwZuJ7WoIcmXeFVskgI/cfXtOfodXsa0KJiejNPFIKYbMXHKWa82QUvi5/Cc+FR9lAEHXLai8bmQAavgQ8REAICTcNoMil4pwAbFfnWtfD89fW2oMBljgMbTlq0hAep59yIZJWOI69xBbic1QdzoXGFTaudX802lsJ2Cd+PsE32pW//uVkv+5Ek+sa/h2qGk53s7iZI/VJUvZEVUyCGwgxlHBY38arLjXJpP1mJ63OPazO8O7mHXZm6PorFIbOO6yCfAdWlxzB0RUvhWLGnA39X9Rem5UtSzOdIiXeEBMD1SQsddF/++ImyN1r2P9EHWeZokMOQSAlLrjUymDENauCBOQQHUQ2OpqbsR5Y/biuTEpdSJAfbroo0M/cLwzjXV08xCwCJs1EnjbNa6AfLw1/BaR65Ookf90sa1xuMuc105BeP/+Nk21UIWEwO5K327HuYhXxUf0Ii74+5qy7SVqipU8eirqh6DqrfNY86do6A8jvriNcKT63MAQeFtXQ1Di2EbuI0G6Fpbq0mo5hhxt1uRmI5AgF+Hr1aDmJOKs19NJOV18TDzM9n7UpKr2awiIXtgImqB5X7BaYZqHgMS3L+euWvvza3hYkKX/MMxxOgCGzSf24Co5ESdDrqGMEa3malDLJffMj5CsY3sP0T8K90JVfLpPJJVWlBcsx7UQCrHs1GVxXpF0hVeu5g1nDOf/DFqLlIhjd8eaSCvSPBk91ct3+S/uqe5VFkZpiv8rx962p+QVsJyONcKizaRyUAZAZ37uszxbaz+iCLTLOt4OAwTxaK+vXTouJts1ek2LaaCZEqv+l0wRSJZxWft+sE0TQRi7fFOivo2qAhxwkh8T+K+vIV8vyHMkRwkT7cF+hPwU/gPT30jjj5OQmXXb1aAyP9iBIAq81Gt3v6JnlsKZm3VeRDH5rRK6fsiyjClQ+8VBZQq0eRMcVSTArbcPBCkgiGcyshpfKytGG5t3e74Hvq6Gj9GMjlX8sxm8kMDtou8OMEK7h8gkCGdWkTfI6GsJpZo3+Ql72oOR0Mc0oTX0z+g6D/6l3gYnuO8vanoCOmuoxLAOYybnnhnyEeivhVgRhZ5nHNmziHBajuRaAhCze5qX75EtsocTeIxYLBRJtpWikY3TnkE6xkookKl43hLsAK/kczrmoszHCah5T8ryfbwbQBSDWxflLyxv10YDwXw0V2UQbn/6Fs760uAQ9jvD3PXTPnsFBtXHpYrPK/ulKksiZ1s5T/5seEf7/3yyzTnCeO0HpeRRKmT1UYLfd12np8Xh48m+WApCQNk+H0WlZbD7xKSSNgWzPz0QcvRbpEI1XO1rkm8Lr0GEqjFSy8gKaeYl7ZdU8MRC5ccTaWHzfMBruE1tdVIHVG0D74/9w92RkcxoaMCkvqVRN3uJwKGA94RdveXxdw3fciS+hKn3bfJr5KQ5AEgV7B6IMyCJNNkiSdmV02WpxR4LIh1OSJonACKU2zmlDyEjoeC2zkP+1/QD8lGcQvwnJt0ttIdT1WJCYK6ChzlNCgOAYkwHvTt1sF0KqKZ/WRUdCC3H0E7ySR30LRgoTOi3stNyoMDyh5eGYS52mAwbJNUr3JPeQr58ItChxwuPejweGPjqxR8Pbl245ZDErDgu2HmyACuFBAb27wbjnlyCfl8WE+q7e+CSF1YjDDyJPy+6am0LKCqiThSPzMrWy6JVFe8xSUxP8MrrcD20IvU3/ZazaM09sDpdE4HdbTi+ISanIkq8aBLSi8D2fiTfdbJVibKL36XvNRVl/DIb++u9hl2SSmTVgNqeiBolAngwTv4YmHaoRwFJeWA+p+Oz2pQQqB3+oQasAkJJZLyQoZXMrMnVQ80olfxx8npr58+22pQwFpQf6qHC1pi6Gf4G2BNGiRuVL6x1ZqxmOl8HxErj8cQXsxlTcYBdnn/jepXZ8vC2RywjugUTq513xJo+38a39EQD3EYVNLT2/B44MIeTmGxkVxn3W5yKkg/sdS+4wJchpz8nxGvXWeEJTaMt15cbYgm10L2zusUZi/A84vYj1Dcy99uRqtYsT2NJjfQT0p4hOqicur/1Hqcdw/3hCMCYd2DNvlZNnrEjTRR8aWkJRRVas0E5omssWi25jHWr1MaGoGyKuqaY6FD8kvrMW5g2U75MR1YzB69K/fR9FjW+C7RAtpb4sOgyTygigyewbGgBNfXlnWBhh76aN+s6pzHYoVfHGCNOR9H0U5FjUlSoVCnD+MhLcQ4dNpzJlkov+j9MRqGTPVwbG1gP5faPrCG2yuVdNIh/dmv5apbV0c+ZLsU9WfCYyF5XjMVnbFvoHKotaNL4dxG9wXHSOHTTfaBJV7x/W3+XDV5b56wRdW4wJU7UrRLSQqgF9sk5Di5M5O2wBwLVFqdyQ/C0+VO6GXqfm81PEtuQWvY0qpt3nKx8M3fmnVe/6FuG56AcxtR0qSEJhgUbFl7ezyhc7A6vUAf+Zc1UQX5Yek2KvPTsuCOo8g/M8PkiY9IBDrbP0DHVxyxxGjqGh8EPQNtgMbnsyPeYTjr49daNnQL1dICEhjgM/wiBmD1lt+z5bZexAKXoIksd0Jhwi13yRBXtZzlcmJtb4qPJ5m9TKd6z5/YTp6TKzIrxif3ZHJV9VN4z3b0Gu4trir1FVvE+E3TScahA36VP3mKzOTCfGfptEhBfe91cBzMIwtVVp66CaAN+54NPIAJjL5uA8Ba/UHDfSzko7D9M+AhhnLzZJDXehdnSxs3UmyQui8hDyGtNibMh5BBqEUd0MT+dGFJuKyHY1CTtyLcQQsXdEbihT/GIQwbvrk55VkE4soKyeETmxAKlsERxbT10vjwP/IapTgVAdJhgFIp2MgW4R+9aLzqTWol1p0wbNJOom2DulR1qAzLViVCxhe++rb20z3qQu/pPDrKitbREfrjYOnSZ/UmbwTbrbJyY6K+1aatsyCp0b+C2c/BwfiatJK5d5+aJovJkjKdZGt5XNz01aH5zjF/gsb7v5IZ0Mewm7ccMHgloba3KQ/ce9apZSogiM7AFkaXbJ1lU+OrXTZTlG12zFDHOPdz/1R3nKooglqzt1JjcGDbiYTCBolmiS43wsTcPBql6w+N0AAPXpeNJ4n0OPR6LG3jdVD2JwS/r+8PuAqfP6EZI0WUw5vGLBETEKtJKbHXtEFKHt8q5zRVMsHiCTjFiIVJlaiaUrEFkTHrYvJTJw0p/lLsDo/ZtXfbC9CSSZpb9T5xXte+oUsq6+0f6w5PXfYGtB1jVJ2eKu5N//51vOUFy++eplZADdZhkapXDZ4G3klanqFY5G8foP+2coPLzubuv+T1xC+84aS6WCnuMMDWxSH9a6ipc5vRSQI+OCCIsJgxgK4W5IkuOsTb8jj6IrHYIpBP6kxnnHlXdqPtH3JSbynlJTKMNFHmwFpRkcPm5hmnlr8zjW4uOTtvqIWpIpdCRht6YZiLuXN3Bqv8jg/OpT4PlQcwyqtFY5ybnDzeSc6TF4G+PWJRrpOYdtaNLsV8dXbsmGiWMA593Y0/2qF5j41Cf9OfZbTWNEw6GP4GMfT/wbhKWgLPEnNDI5+Xn4X/5Pp3ya1d2YVFWmybgYG3nfkkbSw/mgmkWG1YGUXYtrj1q4eOPU1hTjgDQxa59ZU9NoiCA8QJiCyKIK6AvW0rnIU9iME8Dcc2yTOkpgkXgX5a6n2f2Rg1QhTczwMqd/zkRAz7vcNG/RhDWg9dKvcWs6Zng4IeUE7xwlmGCxe2jCoZv6kN8hVYZXKeGRbnYzN4PExGhgfH/fxyrrBz5Gdn1lmWsbKMq133t68hZto98JS+7AUxX1gePpDlVBCPEMpJSr44leBeI1IrLTXNtYpHEirAbgnoQFdCG/f3hgxigm6NowxrNQmwZnHrBGFUKUClQ4ZtOyI8Z1T/sKJOF0xFqj2efKErMc+zotqLSYQtnfvtaa7vWlEYomv41CuTa9CZLeCK1U5qOBdPWlnTqyyaCIkV/2wloDWhED4ZvBFXKxjgGAtR0jLkbkRT+9T1G8neL27nA7cQyw8FAyj86nMGFO1cNNkK06URtMyyP52eeyQ1qFpshBaXUmfMX9N3xZlz+6r7csupZ05b9zCy5dxGW+iA+oT4/YEW/TWdACGRpQnxgXtUSb7i0mkni9llN7h3wuAEIr/iruMF32sNUwmgfeETn6zVTjmXyNaaMqYC561rVFuzBCAK3QplMyljkbE/9h+jch/1KV6WvFSao0gRRjKflnEhrHjSWPrZiAQeo8tv5ysBYZ3GstxsbhFzswkeigXjmD8HdGyG7UvXNtRMHiSJbIl73lPlmed/zt23IdaN4T+DklY1FSVaSO1049LpE8/O/OamWvhxYekVrLXBL2eIBOt9SLs44+EHjNKGy+cO0AMy+YJAalGUb8wMnnmzgVtnbI4uGpctlH9yoSz0kZaHno0mOkal+wZu2t017x25TZldM2ZO++shUU1ivBgxCwcrq46u2xN3PP6C5HFJQ9Q6fz0tAjkVkEOG3cJr72QkesdU6S8U9kc0dGIioipBYqJrgdKTY9LCaHMWXht3Gs4h3XjHm3eZUsIdNx9DQ6rcVhY9FQy4e/56nYh2/1qJeUsSKWUo5riD5CfY8vu3hR77vhqOSdmkVnPMmdJ2iiHHJZ5TKxgaKIIFogb9GK1MpFxzbGCiVopQ9B1MRJYjv6jxJ9W728XER7PaBoqOZvLp7l60I8Km1X88QwevOaSgoUHYRBS3NvkO9/CxpZQIzr8Wu5uNko+dio9WM6CUBNBIWIOC5Y5xSMt6ypn0Pt7M7kIeAFY1EXyrefQefrzj91mn/Du96ZqiPcTwQuEePsVWXPYiYwb6NssU9oBSeldylFvfumpt9OmzNGrhQLJOlRQfSjjTgymP4cB3Eya4Zte8JTnfc6xR2IeNE2BB140gGt6LcriEAnWfFcqeFQ82bZ8opJg//85PqmxcNc379CGFZ3JAhM56kF+hjEr+a4TdUL91o3wClXy/HHd4TEsvXXlIltqkTDcFLp+F9gyOeXVcYH3wYwF4R/sXFcIAHAizXafE2NG1ohk1N1MqlwLSHcQqGoXgRK6y4T4KO151SV8V63QfJDKo8IB81AaT4wcocY2cgQMfQzvD4hVnFCh1+81rb8TXmyQzYA8JcsTxfGdrL383rGnfWi9Jmxq0+q4cdv25tET+IWayCkPFcevKJWTzbDbX03cm1tybjMV+eksvWztXBZDyMwXgYWwU87R3ni+Wy2znJIPVMLxjUQEDnFmk7JpMKNqmSd31IUH2a/2Dy1yL9pl1/ZbwC8iR4JjdAW+Cs5YYLXrCgNJhD/AAKDvr/bB6v1S/7Ih+mVUebffcGRaMDnn74RHMv4UxCdB3ERwOr0C2V+rm9fHwf8FKy21PbUrO9OIQ4Gb68ZMRoPvSlYJlEnSCfe0MgL2GF8Z73vK7YFn697xOCTPFLHpeW7cRx8t0Ajk1V70oZQJATMlbJ8mnqH9H2/d5B3iapIadEu6SaCvRKmUWllZSDOuzEXfG7QAn36kZScAKB+oKAZFGpdJkSSBpxsnGjR0PPCrPsifKMBY+YKINBIg5jMboVUi52J3mjt3Pvxn6Y2K2cQ6s4JuHxEBzLqMfT3mrXy7hsC8UfSQtleF1ZAAF3YCumaUjnYoFXJiLGjKXObykTkexNmtMYOb5gKxL5cr7w/Krk5CzRlp0mLQiMibBvTbU2qKIeX8v/o47AjZcDX7yE/J72TO7QoVGwNLp6mixIxjblCRpdwbowu2SS1hA87i3h2BCLVHieK8hnTmg24ow+dJMp+ZIops2Kd83GBwANfLp8mBWgNDsOW6vB9VXNuwF7iri5Po14KX6D/gZqOmrEP+EKNszop9HLfcX8TcuHFI4TUFUjLwXPazsWqCWbwriQTfc+DPATQoIiQyHt9PFi3vN4qySQGstgvgJ4+1qHZzhhiSo1M+UrGmF15uxxUGAWls+zfklUpFxJL3XzeoYap0ObTmjGPaWpQ0Ib+9t6F8FKQ3ez3ULJjTV56czIdSLRBQELaqUWa7lN+12QGzW1yx/4des9K2KCKpcYdTSLfmpC0kF/c3/Xf39td5buScVWQ+kiCYAvnUFLhzJOVYk9a6taMZQwTuWCvzwExxYR8X9KYBJp1+BWywLcI21LMiMYrp/qP05tg5/uNGcNiqjCfhYQLLnEnKQZ9ZoF/92A/yykWxhz4N5phbni2LxNQbYuFCGzJRkJFiQtlqCbSXvn6OMKNhhuO0BywwPWZ2KuKZy+bayrFgIxGeuJuRL31h0Hp2opd8vvAivCdo4uOht3X8tJWPsrZHWo/zSdgBv+sdfe3TxOj2Z0TsP+rkwKM1NhwNTQO74r/Zyr7AcJwfgP8HMpm17ocwJFti6X767B5Rw5JsTc1Kvp+zXHiraVN2gdYdI3kBOsxpvjuWuXKiisQWiJbl+Ly35qoU7HAuZvPRnH6Be/RczGAFONKAUxy3KmNzn1dD8J9K6JVgB3d7flLWVCln8vJ1nZO4FIusA+pBg1UcP3IyyP2i8ibTUk5rfQeyveUG6vf7kiPjiFXi5unRqV+Vjq+6PoVt6uJ/Fzrktki9OSbAmgssU1x+xDrMRKbcYFbcRN3ui08R/VVoO8xLQGhJ//S65kcUdViw9V4BY+3KdgF3cnvI6YNZlVnLi+kWJ51VCSLJOcLBFUniuaG1r0SfzXR1Driu3FOT92l1ZLCf+Hw3dOd9NH6SDdZ3nd+0WCtO3IgLbxOfZ5tXvwLv5X+3yIpybGksRFiUyry2XlhKDsWRm5FOwUv5mo6VB6LJ87Gj5h3qyFSLdN3wA2/UczvDsDLw6TJ9H9x3yenV+lJe+CfbVgKFrdSpA5gof81c8w5FhgkDPlFErlMgJQLs9ARXWQi32SggGPmzhgY6O0tvMK6+muKvlGMjULuSqZ130MZqhm3KEOEejktlW/J6HCTmeBSAjfLBtaoJtNHTeZi8UbVukE/c8u5aADlYcvnSxT/T1X1h13TtRk269M1ivBlv9bUNfO3vxkxich3O1xBVxufK0FLYO5CZyFqsHDyti+YohwyzCmrsQzCvUwr2U1icE73SZCY8g6xiFgV3OUUtAtqomWQXRWe/HQKIX6iyP1V3vEIaVjEFJ5iWA8GtBVEPWYb7YhnbOCmOJhqKySqYR2gHG0bmazNKxx7VNLktx8QFhChOc0zvgasj8tcdxHBAHONcXPCYlyogVsyXHvW14Cbd6l3qJxg9Hv5zdrBji6mfjjJFx0ce3VmFH4A+QUTNfi57NRXyet8fGi/9H9voxSU/cmRgeXAEhHSBYDNjvczWzoyCyocOOG1xhYdw9J5FFCmU1Te88vRM2TPRIDO9K0k2xkoZ4yH0mai2achcFWcSV3/sMliCBeS2jxw1xmbe/dHtwub3ILWfoJBQSHbMkWEhIwpxda1rOiVNqVxNJxGgbkWK2VwQn8mFJXMWnz1CYhIvRItl3rqjfMfo8p2JHnooBKDbrso4knH/VNSvtJQCqGoIVJdzjmY9cuEyBQwIyYAVfOsckHMtPvueS1LNvwMd11m6AUb5JsQlzqAyy7JOhLD4qKSWiA0hxqOJVKadzmLlMPsOwzZgoFyCnx0vQ3oWDb8kJEC8VnojPTpfODEgiyY5vZ0SmFlz7PFwpvlN8snTdkq33pbp5puITtjHEO/vy82BtMGWVfZ2/zUG1qQmJfziwxi3dcfoSOdGyY3wUg/fJnjFSIYT7bd/Vd0nuInNkStJcDWI6XJsDpqBiYcDZ7YQ0FNPytJRENu5eVBueHWvh21gP0XhYMDHGpBdD4XM8MIfTbVa/2JoI4fMn5C5UWZ9xKqBz0HUMXUps0mjEVCgXQGNwJUkG/RZtv3DXTkJ06qnNrU11tT4YZKiyX5VgYV3CNXlbp69mHlpzdM1LHRxtCkuntW5WrV8yLYPFWo5GT+MFHEyPAPNtXa/r79iTKsV9t3Jh2rRwjLhZh4RbUStadoap/HBRYxZCg9v6Ac8JRc/jN8Qyj+iUmzIQVkgFmO7FKCIUso/tl5wgC3FFaEoeoyIINp5v3MJC6iK5dTi/jf1FfG2cjfnup/P+UrNJNEn6tj0RPICEwgUyoGPmDm1Kwa76k3mdaG0eTFZd6Wn83Md7Ag/w4e0TvcMW/XWILj1M6Rzgr9bOVrN+cEB65JnZ+urWL8xA6vvMKyvJM0KPAX8xtfbKoTDye/OdgkOl32x5JjoiQBXQtHk8xYqSuH3f79ogJF1PzJ/59yjBF3nVHqe1d8mDknB9yN79bcCVFxB0+I44PdJ/OdchXwwX12Mm7cpBy/E8SyBqHsXUM53D2Res6DjJVUO9GPKmbMI+DjeXOst0QwcMid+VK4xfm/sJfK0mVnpCChgEBBDRG+niNcdlIHwStK4+Ij6870PuXUp02qEeI5kXWncVE5c6hG0UWVIeFVTuIwGOrS2vC03un2EEHL8Pttf2N+C9hvYj2UOkb5S6E4r8rRv7qcxwLwLp5iFASLUKeRNgaGjQ5gaRr5EW5ozSvIF2kpwbHrnMxKLkOrF2wDxmxfGoMTITeoejSeCRuJPaYkpL8O6U/MT6o0Q71TOEBBuFOITIVQWyhEoPMANqLiF/0AW4wD3jI6FvSCfOny4eQ173FOk47Q168+DFQlPstoCIYeCnwb3cuHgj6hxXkbxCr96Ke/Z88fA==", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

@@ -1,195 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>組合審核</title>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
 <style>
-:root{--bg:#f6f5f1;--ink:#1d1d1b;--ink2:#5c5b57;--line:#dcd9d0;--acc:#b0842f;--card:#fff;--up:#d64545;--dn:#2f9e5b}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--ink:#ecebe7;--ink2:#a4a29c;--line:#34363b;--acc:#d6a54a;--card:#1f2125}}
-:root[data-theme="dark"]{--bg:#16171a;--ink:#ecebe7;--ink2:#a4a29c;--line:#34363b;--acc:#d6a54a;--card:#1f2125}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 system-ui,-apple-system,"Noto Sans TC",sans-serif}
-main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:22px;margin:0 0 4px}.m{color:var(--ink2);font-size:13px;margin:0 0 12px}
-section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
-h2{font-size:17px;margin:0 0 6px}h3{font-size:14px;margin:14px 0 4px}
-.b{color:var(--ink2);font-size:13px;margin:4px 0}
-.ca-t{width:100%;overflow-x:auto}
-table{border-collapse:collapse;font-size:12.5px;width:100%}
-th,td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:right;white-space:nowrap;vertical-align:top}
-th:first-child,td:first-child{text-align:left}
-td.w{white-space:normal;text-align:left;min-width:180px}
-th{color:var(--ink2);font-weight:600}
-small{color:var(--ink2)}
-.up{color:var(--up)}.dn{color:var(--dn)}
-ol,ul{margin:4px 0;padding-left:20px}li{margin:2px 0}
-</style></head><body><main>
-<h1>組合審核</h1>
-<p class="m">雲端AE 11-15 晚｜Evans 11-15 決定：以後組成組合一律用這套審核——年度捕捉率（點數 ÷ 台指期當年振幅）、多空拆解、全族同年比較（分辨行情與挑格）、同年一起虧、相鄰重複、一年情境。
-程式 CustomerServiceANDSales research/fundraise/combo_audit.py（清單＋口數 → md＋json）＋build_combo_audit_preview.py｜Gemini 0 次。公開頁只標會員站 id。</p>
-<section><h2>4p2（資料到 2026-11-07）</h2>
-<p class="b">產生 2026-11-15 15:30｜基準年 2020～2025｜倍數＝2026 捕捉率 ÷ 基準年中位捕捉率｜全部是歷史回測（會員站同一份格點），不是實盤。</p>
-<ol class="ca-c">
-<li><b>多空捕捉率</b>：多方基準年中位捕捉率 12.8%（2026 年 22.1%），空方 2.8%（2026 年 16.3%＝往年 6 倍）。</li>
-<li><b>同年一起虧</b>：2022（4／7 支虧，組合 -4,629 點）；<b>重複</b>：f:SH:9_9↔f:SH:9_10（每日相關 0.99）；<b>疑似挑格</b>：c:5_5、f:SW1:5_9、f:SH:13_10。</li>
-<li><b>一年情境（不是預測）</b>：振幅同今年 39,573 點、同去年 17,086 點、2022 型年 -16,337 點。</li></ol>
-<h3>1. 逐支與組合：年度點數（捕捉率）</h3><div class="ca-t"><table><tr><th>策略</th><th>口數</th><th>方向</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr>
-<tr><td>c:12_7</td><td>1</td><td>多</td><td class="up">3,041<br><small>5.2%</small></td><td class="up">2,985<br><small>4.2%</small></td><td class="dn">-1,541<br><small>-2.1%</small></td><td class="up">884<br><small>1.8%</small></td><td class="up">6,785<br><small>6.9%</small></td><td class="up">4,341<br><small>4.0%</small></td><td class="up">15,238<br><small>6.0%</small></td></tr>
-<tr><td>c:5_5</td><td>1</td><td>多</td><td class="up">1,425<br><small>2.4%</small></td><td class="up">1,927<br><small>2.7%</small></td><td class="dn">-1,274<br><small>-1.8%</small></td><td class="up">909<br><small>1.8%</small></td><td class="up">5,444<br><small>5.5%</small></td><td class="up">2,058<br><small>1.9%</small></td><td class="up">14,168<br><small>5.6%</small></td></tr>
-<tr><td>f:SW1:5_9</td><td>1</td><td>多</td><td class="up">1,435<br><small>2.5%</small></td><td class="up">1,613<br><small>2.3%</small></td><td class="dn">-2,481<br><small>-3.5%</small></td><td class="up">1,532<br><small>3.1%</small></td><td class="up">3,927<br><small>4.0%</small></td><td class="up">5,217<br><small>4.8%</small></td><td class="up">20,650<br><small>8.1%</small></td></tr>
-<tr><td>f:SFKM:2_15</td><td>1</td><td>多</td><td class="up">1,220<br><small>2.1%</small></td><td class="up">1,856<br><small>2.6%</small></td><td class="dn">-2,041<br><small>-2.8%</small></td><td class="up">3,392<br><small>6.8%</small></td><td class="up">5,154<br><small>5.2%</small></td><td class="up">3,150<br><small>2.9%</small></td><td class="up">5,978<br><small>2.4%</small></td></tr>
-<tr><td>f:SH:9_9</td><td>1</td><td>空</td><td class="up">1,057<br><small>1.8%</small></td><td class="up">512<br><small>0.7%</small></td><td class="up">1,058<br><small>1.5%</small></td><td class="dn">-1,237<br><small>-2.5%</small></td><td class="up">2,651<br><small>2.7%</small></td><td class="up">1,100<br><small>1.0%</small></td><td class="up">15,302<br><small>6.0%</small></td></tr>
-<tr><td>f:SH:9_10</td><td>1</td><td>空</td><td class="up">24<br><small>0.0%</small></td><td class="up">339<br><small>0.5%</small></td><td class="up">1,098<br><small>1.5%</small></td><td class="dn">-1,312<br><small>-2.6%</small></td><td class="up">2,351<br><small>2.4%</small></td><td class="up">1,342<br><small>1.2%</small></td><td class="up">15,636<br><small>6.2%</small></td></tr>
-<tr><td>f:SH:13_10</td><td>1</td><td>空</td><td class="up">1,977<br><small>3.4%</small></td><td class="dn">-249<br><small>-0.3%</small></td><td class="up">552<br><small>0.8%</small></td><td class="up">185<br><small>0.4%</small></td><td class="up">253<br><small>0.3%</small></td><td class="dn">-489<br><small>-0.5%</small></td><td class="up">10,506<br><small>4.1%</small></td></tr>
-<tr><td><b>組合</b></td><td></td><td></td><td class="up"><b>10,179</b><br><small>17.4%</small></td><td class="up"><b>8,983</b><br><small>12.7%</small></td><td class="dn"><b>-4,629</b><br><small>-6.4%</small></td><td class="up"><b>4,353</b><br><small>8.7%</small></td><td class="up"><b>26,565</b><br><small>26.9%</small></td><td class="up"><b>16,719</b><br><small>15.3%</small></td><td class="up"><b>97,478</b><br><small>38.4%</small></td></tr>
-<tr><td>振幅點數</td><td></td><td></td><td>58,549</td><td>70,588</td><td>71,874</td><td>49,852</td><td>98,728</td><td>109,527</td><td>253,675</td></tr></table></div>
-<h3>2. 多空拆解（逐筆依方向分開重算）</h3><div class="ca-t"><table><tr><th>方向</th><th>基準年中位</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr>
-<tr><td>多方</td><td>12.8%</td><td class="up">7,121<br><small>12.2%</small></td><td class="up">8,381<br><small>11.9%</small></td><td class="dn">-7,337<br><small>-10.2%</small></td><td class="up">6,717<br><small>13.5%</small></td><td class="up">21,310<br><small>21.6%</small></td><td class="up">14,766<br><small>13.5%</small></td><td class="up">56,034<br><small>22.1%</small></td></tr>
-<tr><td>空方</td><td>2.8%</td><td class="up">3,058<br><small>5.2%</small></td><td class="up">602<br><small>0.8%</small></td><td class="up">2,708<br><small>3.8%</small></td><td class="dn">-2,364<br><small>-4.7%</small></td><td class="up">5,255<br><small>5.3%</small></td><td class="up">1,953<br><small>1.8%</small></td><td class="up">41,444<br><small>16.3%</small></td></tr>
-</table></div>
-<h3>3. 全族同年比較（2026 倍數在族內的位置）</h3><p class="b">族中位倍數 ≥ 1.5＝整族行情放大；族內百分位 ≥ 80 且倍數 ≥ 族中位 × 1.5＝疑似挑格；基準年中位捕捉率 &lt; 0.5% 的倍數不穩。</p>
-<div class="ca-t"><table><tr><th>策略</th><th>基準年中位</th><th>2026 捕捉率</th><th>倍數</th><th>族中位</th><th>族 75 分位</th><th>族內百分位</th><th>判讀</th></tr>
-<tr><td>c:12_7</td><td>4.10%</td><td>6.01%</td><td>1.47</td><td>1.40</td><td>2.07</td><td>第 54</td><td class="w">無爆衝</td></tr>
-<tr><td>c:5_5</td><td>2.16%</td><td>5.59%</td><td>2.59</td><td>1.40</td><td>2.07</td><td>第 90</td><td class="w">疑似挑格</td></tr>
-<tr><td>f:SW1:5_9</td><td>2.76%</td><td>8.14%</td><td>2.95</td><td>1.71</td><td>2.49</td><td>第 84</td><td class="w">疑似挑格</td></tr>
-<tr><td>f:SFKM:2_15</td><td>2.75%</td><td>2.36%</td><td>0.86</td><td>0.62</td><td>0.74</td><td>第 95</td><td class="w">無爆衝</td></tr>
-<tr><td>f:SH:9_9</td><td>1.24%</td><td>6.03%</td><td>4.87</td><td>5.78</td><td>9.42</td><td>第 37</td><td class="w">行情</td></tr>
-<tr><td>f:SH:9_10</td><td>0.85%</td><td>6.16%</td><td>7.23</td><td>5.78</td><td>9.42</td><td>第 65</td><td class="w">行情</td></tr>
-<tr><td>f:SH:13_10</td><td>0.31%</td><td>4.14%</td><td>13.20</td><td>5.78</td><td>9.42</td><td>第 81</td><td class="w">疑似挑格（倍數不穩：基準年中位捕捉率 0.31% &lt; 0.5%）</td></tr>
-</table></div>
-<h3>4. 同年一起虧、相鄰重複</h3><ul>
-<li>2022 年：4／7 支虧（c:12_7、c:5_5、f:SW1:5_9、f:SFKM:2_15），組合 -4,629 點</li>
-<li>重複：f:SH:9_9 ↔ f:SH:9_10，每日損益相關 0.987、基準年年度點數相關 0.938（同族）</li>
-<li>年度相似：c:12_7 ↔ c:5_5，每日損益相關 0.775、基準年年度點數相關 0.960（同族）</li>
-<li class="b">「重複」＝每日損益相關 ≥ 0.95（等於同一格放多口）；「年度相似」＝基準年年度點數相關 ≥ 0.95，只當參考。</li></ul>
-<h3>5. 一年情境（⚠ 情境，不是預測）</h3><div class="ca-t"><table><tr><th>情境</th><th>振幅點數</th><th>多方捕捉率</th><th>空方捕捉率</th><th>多方</th><th>空方</th><th>合計</th></tr>
-<tr><td>振幅同今年</td><td>253,675</td><td>12.8%</td><td>2.8%</td><td class="up">32,521</td><td class="up">7,052</td><td class="up"><b>39,573</b></td></tr>
-<tr><td>振幅同去年</td><td>109,527</td><td>12.8%</td><td>2.8%</td><td class="up">14,041</td><td class="up">3,045</td><td class="up"><b>17,086</b></td></tr>
-<tr><td>2022 型年</td><td>253,675</td><td>-10.2%</td><td>3.8%</td><td class="dn">-25,900</td><td class="up">9,564</td><td class="dn"><b>-16,337</b></td></tr>
-</table></div><p class="b">振幅同今年／同去年＝基準年中位捕捉率 × 該年振幅；2022 型年＝多空各用 2022 年實際捕捉率 × 今年振幅。</p>
-<p class="b">核對：63 項（TODO 6926a98 逐年多空點數、perf_4p2 逐支逐年點數），最大差 0 點，通過。捕捉率：多方 2022 算出 -10.21%、TODO 寫 -10.1%（點數相同，TODO 進位寫錯）。</p>
-</section>
-<section><h2>A_4p2（資料到 2026-11-07）</h2>
-<p class="b">產生 2026-11-15 19:55｜基準年 2020～2025｜倍數＝2026 捕捉率 ÷ 基準年中位捕捉率｜全部是歷史回測（會員站同一份格點），不是實盤。</p>
-<ol class="ca-c">
-<li><b>多空捕捉率</b>：多方基準年中位捕捉率 12.8%（2026 年 22.1%），空方 2.8%（2026 年 16.3%＝往年 6 倍）。</li>
-<li><b>同年一起虧</b>：2022（4／7 支虧，組合 -4,629 點）；<b>重複</b>：f:SH:9_9↔f:SH:9_10（每日相關 0.99）；<b>疑似挑格</b>：c:5_5、f:SW1:5_9、f:SH:13_10。</li>
-<li><b>一年情境（不是預測）</b>：振幅同今年 39,573 點、同去年 17,086 點、2022 型年 -16,337 點。</li></ol>
-<h3>1. 逐支與組合：年度點數（捕捉率）</h3><div class="ca-t"><table><tr><th>策略</th><th>口數</th><th>方向</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr>
-<tr><td>c:12_7</td><td>1</td><td>多</td><td class="up">3,041<br><small>5.2%</small></td><td class="up">2,985<br><small>4.2%</small></td><td class="dn">-1,541<br><small>-2.1%</small></td><td class="up">884<br><small>1.8%</small></td><td class="up">6,785<br><small>6.9%</small></td><td class="up">4,341<br><small>4.0%</small></td><td class="up">15,238<br><small>6.0%</small></td></tr>
-<tr><td>c:5_5</td><td>1</td><td>多</td><td class="up">1,425<br><small>2.4%</small></td><td class="up">1,927<br><small>2.7%</small></td><td class="dn">-1,274<br><small>-1.8%</small></td><td class="up">909<br><small>1.8%</small></td><td class="up">5,444<br><small>5.5%</small></td><td class="up">2,058<br><small>1.9%</small></td><td class="up">14,168<br><small>5.6%</small></td></tr>
-<tr><td>f:SW1:5_9</td><td>1</td><td>多</td><td class="up">1,435<br><small>2.5%</small></td><td class="up">1,613<br><small>2.3%</small></td><td class="dn">-2,481<br><small>-3.5%</small></td><td class="up">1,532<br><small>3.1%</small></td><td class="up">3,927<br><small>4.0%</small></td><td class="up">5,217<br><small>4.8%</small></td><td class="up">20,650<br><small>8.1%</small></td></tr>
-<tr><td>f:SFKM:2_15</td><td>1</td><td>多</td><td class="up">1,220<br><small>2.1%</small></td><td class="up">1,856<br><small>2.6%</small></td><td class="dn">-2,041<br><small>-2.8%</small></td><td class="up">3,392<br><small>6.8%</small></td><td class="up">5,154<br><small>5.2%</small></td><td class="up">3,150<br><small>2.9%</small></td><td class="up">5,978<br><small>2.4%</small></td></tr>
-<tr><td>f:SH:9_9</td><td>1</td><td>空</td><td class="up">1,057<br><small>1.8%</small></td><td class="up">512<br><small>0.7%</small></td><td class="up">1,058<br><small>1.5%</small></td><td class="dn">-1,237<br><small>-2.5%</small></td><td class="up">2,651<br><small>2.7%</small></td><td class="up">1,100<br><small>1.0%</small></td><td class="up">15,302<br><small>6.0%</small></td></tr>
-<tr><td>f:SH:9_10</td><td>1</td><td>空</td><td class="up">24<br><small>0.0%</small></td><td class="up">339<br><small>0.5%</small></td><td class="up">1,098<br><small>1.5%</small></td><td class="dn">-1,312<br><small>-2.6%</small></td><td class="up">2,351<br><small>2.4%</small></td><td class="up">1,342<br><small>1.2%</small></td><td class="up">15,636<br><small>6.2%</small></td></tr>
-<tr><td>f:SH:13_10</td><td>1</td><td>空</td><td class="up">1,977<br><small>3.4%</small></td><td class="dn">-249<br><small>-0.3%</small></td><td class="up">552<br><small>0.8%</small></td><td class="up">185<br><small>0.4%</small></td><td class="up">253<br><small>0.3%</small></td><td class="dn">-489<br><small>-0.5%</small></td><td class="up">10,506<br><small>4.1%</small></td></tr>
-<tr><td><b>組合</b></td><td></td><td></td><td class="up"><b>10,179</b><br><small>17.4%</small></td><td class="up"><b>8,983</b><br><small>12.7%</small></td><td class="dn"><b>-4,629</b><br><small>-6.4%</small></td><td class="up"><b>4,353</b><br><small>8.7%</small></td><td class="up"><b>26,565</b><br><small>26.9%</small></td><td class="up"><b>16,719</b><br><small>15.3%</small></td><td class="up"><b>97,478</b><br><small>38.4%</small></td></tr>
-<tr><td>振幅點數</td><td></td><td></td><td>58,549</td><td>70,588</td><td>71,874</td><td>49,852</td><td>98,728</td><td>109,527</td><td>253,675</td></tr></table></div>
-<h3>2. 多空拆解（逐筆依方向分開重算）</h3><div class="ca-t"><table><tr><th>方向</th><th>基準年中位</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr>
-<tr><td>多方</td><td>12.8%</td><td class="up">7,121<br><small>12.2%</small></td><td class="up">8,381<br><small>11.9%</small></td><td class="dn">-7,337<br><small>-10.2%</small></td><td class="up">6,717<br><small>13.5%</small></td><td class="up">21,310<br><small>21.6%</small></td><td class="up">14,766<br><small>13.5%</small></td><td class="up">56,034<br><small>22.1%</small></td></tr>
-<tr><td>空方</td><td>2.8%</td><td class="up">3,058<br><small>5.2%</small></td><td class="up">602<br><small>0.8%</small></td><td class="up">2,708<br><small>3.8%</small></td><td class="dn">-2,364<br><small>-4.7%</small></td><td class="up">5,255<br><small>5.3%</small></td><td class="up">1,953<br><small>1.8%</small></td><td class="up">41,444<br><small>16.3%</small></td></tr>
-</table></div>
-<h3>3. 全族同年比較（2026 倍數在族內的位置）</h3><p class="b">族中位倍數 ≥ 1.5＝整族行情放大；族內百分位 ≥ 80 且倍數 ≥ 族中位 × 1.5＝疑似挑格；基準年中位捕捉率 &lt; 0.5% 的倍數不穩。</p>
-<div class="ca-t"><table><tr><th>策略</th><th>基準年中位</th><th>2026 捕捉率</th><th>倍數</th><th>族中位</th><th>族 75 分位</th><th>族內百分位</th><th>判讀</th></tr>
-<tr><td>c:12_7</td><td>4.10%</td><td>6.01%</td><td>1.47</td><td>1.40</td><td>2.07</td><td>第 54</td><td class="w">無爆衝</td></tr>
-<tr><td>c:5_5</td><td>2.16%</td><td>5.59%</td><td>2.59</td><td>1.40</td><td>2.07</td><td>第 90</td><td class="w">疑似挑格</td></tr>
-<tr><td>f:SW1:5_9</td><td>2.76%</td><td>8.14%</td><td>2.95</td><td>1.71</td><td>2.49</td><td>第 84</td><td class="w">疑似挑格</td></tr>
-<tr><td>f:SFKM:2_15</td><td>2.75%</td><td>2.36%</td><td>0.86</td><td>0.62</td><td>0.74</td><td>第 95</td><td class="w">無爆衝</td></tr>
-<tr><td>f:SH:9_9</td><td>1.24%</td><td>6.03%</td><td>4.87</td><td>5.78</td><td>9.42</td><td>第 37</td><td class="w">行情</td></tr>
-<tr><td>f:SH:9_10</td><td>0.85%</td><td>6.16%</td><td>7.23</td><td>5.78</td><td>9.42</td><td>第 65</td><td class="w">行情</td></tr>
-<tr><td>f:SH:13_10</td><td>0.31%</td><td>4.14%</td><td>13.20</td><td>5.78</td><td>9.42</td><td>第 81</td><td class="w">疑似挑格（倍數不穩：基準年中位捕捉率 0.31% &lt; 0.5%）</td></tr>
-</table></div>
-<h3>4. 同年一起虧、相鄰重複</h3><ul>
-<li>2022 年：4／7 支虧（c:12_7、c:5_5、f:SW1:5_9、f:SFKM:2_15），組合 -4,629 點</li>
-<li>重複：f:SH:9_9 ↔ f:SH:9_10，每日損益相關 0.987、基準年年度點數相關 0.938（同族）</li>
-<li>年度相似：c:12_7 ↔ c:5_5，每日損益相關 0.775、基準年年度點數相關 0.960（同族）</li>
-<li class="b">「重複」＝每日損益相關 ≥ 0.95（等於同一格放多口）；「年度相似」＝基準年年度點數相關 ≥ 0.95，只當參考。</li></ul>
-<h3>5. 一年情境（⚠ 情境，不是預測）</h3><div class="ca-t"><table><tr><th>情境</th><th>振幅點數</th><th>多方捕捉率</th><th>空方捕捉率</th><th>多方</th><th>空方</th><th>合計</th></tr>
-<tr><td>振幅同今年</td><td>253,675</td><td>12.8%</td><td>2.8%</td><td class="up">32,521</td><td class="up">7,052</td><td class="up"><b>39,573</b></td></tr>
-<tr><td>振幅同去年</td><td>109,527</td><td>12.8%</td><td>2.8%</td><td class="up">14,041</td><td class="up">3,045</td><td class="up"><b>17,086</b></td></tr>
-<tr><td>2022 型年</td><td>253,675</td><td>-10.2%</td><td>3.8%</td><td class="dn">-25,900</td><td class="up">9,564</td><td class="dn"><b>-16,337</b></td></tr>
-</table></div><p class="b">振幅同今年／同去年＝基準年中位捕捉率 × 該年振幅；2022 型年＝多空各用 2022 年實際捕捉率 × 今年振幅。</p>
-<p class="b">核對：63 項（TODO 6926a98 逐年多空點數、perf_4p2 逐支逐年點數），最大差 0 點，通過。捕捉率：多方 2022 算出 -10.21%、TODO 寫 -10.1%（點數相同，TODO 進位寫錯）。</p>
-</section>
-<section><h2>B_4p2_SFKS13_3（資料到 2026-11-07）</h2>
-<p class="b">產生 2026-11-15 19:55｜基準年 2020～2025｜倍數＝2026 捕捉率 ÷ 基準年中位捕捉率｜全部是歷史回測（會員站同一份格點），不是實盤。</p>
-<ol class="ca-c">
-<li><b>多空捕捉率</b>：多方基準年中位捕捉率 13.6%（2026 年 21.9%），空方 2.8%（2026 年 16.3%＝往年 6 倍）。</li>
-<li><b>同年一起虧</b>：2022（4／8 支虧，組合 -4,383 點）；<b>重複</b>：f:SH:9_9↔f:SH:9_10（每日相關 0.99）；<b>疑似挑格</b>：c:5_5、f:SW1:5_9、f:SH:13_10。</li>
-<li><b>一年情境（不是預測）</b>：振幅同今年 41,653 點、同去年 17,984 點、2022 型年 -15,474 點。</li></ol>
-<h3>1. 逐支與組合：年度點數（捕捉率）</h3><div class="ca-t"><table><tr><th>策略</th><th>口數</th><th>方向</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr>
-<tr><td>c:12_7</td><td>1</td><td>多</td><td class="up">3,041<br><small>5.2%</small></td><td class="up">2,985<br><small>4.2%</small></td><td class="dn">-1,541<br><small>-2.1%</small></td><td class="up">884<br><small>1.8%</small></td><td class="up">6,785<br><small>6.9%</small></td><td class="up">4,341<br><small>4.0%</small></td><td class="up">15,238<br><small>6.0%</small></td></tr>
-<tr><td>c:5_5</td><td>1</td><td>多</td><td class="up">1,425<br><small>2.4%</small></td><td class="up">1,927<br><small>2.7%</small></td><td class="dn">-1,274<br><small>-1.8%</small></td><td class="up">909<br><small>1.8%</small></td><td class="up">5,444<br><small>5.5%</small></td><td class="up">2,058<br><small>1.9%</small></td><td class="up">14,168<br><small>5.6%</small></td></tr>
-<tr><td>f:SW1:5_9</td><td>1</td><td>多</td><td class="up">1,435<br><small>2.5%</small></td><td class="up">1,613<br><small>2.3%</small></td><td class="dn">-2,481<br><small>-3.5%</small></td><td class="up">1,532<br><small>3.1%</small></td><td class="up">3,927<br><small>4.0%</small></td><td class="up">5,217<br><small>4.8%</small></td><td class="up">20,650<br><small>8.1%</small></td></tr>
-<tr><td>f:SFKM:2_15</td><td>1</td><td>多</td><td class="up">1,220<br><small>2.1%</small></td><td class="up">1,856<br><small>2.6%</small></td><td class="dn">-2,041<br><small>-2.8%</small></td><td class="up">3,392<br><small>6.8%</small></td><td class="up">5,154<br><small>5.2%</small></td><td class="up">3,150<br><small>2.9%</small></td><td class="up">5,978<br><small>2.4%</small></td></tr>
-<tr><td>f:SH:9_9</td><td>1</td><td>空</td><td class="up">1,057<br><small>1.8%</small></td><td class="up">512<br><small>0.7%</small></td><td class="up">1,058<br><small>1.5%</small></td><td class="dn">-1,237<br><small>-2.5%</small></td><td class="up">2,651<br><small>2.7%</small></td><td class="up">1,100<br><small>1.0%</small></td><td class="up">15,302<br><small>6.0%</small></td></tr>
-<tr><td>f:SH:9_10</td><td>1</td><td>空</td><td class="up">24<br><small>0.0%</small></td><td class="up">339<br><small>0.5%</small></td><td class="up">1,098<br><small>1.5%</small></td><td class="dn">-1,312<br><small>-2.6%</small></td><td class="up">2,351<br><small>2.4%</small></td><td class="up">1,342<br><small>1.2%</small></td><td class="up">15,636<br><small>6.2%</small></td></tr>
-<tr><td>f:SH:13_10</td><td>1</td><td>空</td><td class="up">1,977<br><small>3.4%</small></td><td class="dn">-249<br><small>-0.3%</small></td><td class="up">552<br><small>0.8%</small></td><td class="up">185<br><small>0.4%</small></td><td class="up">253<br><small>0.3%</small></td><td class="dn">-489<br><small>-0.5%</small></td><td class="up">10,506<br><small>4.1%</small></td></tr>
-<tr><td>f:SFKS:13_3</td><td>1</td><td>多</td><td class="up">43<br><small>0.1%</small></td><td class="up">1,361<br><small>1.9%</small></td><td class="up">246<br><small>0.3%</small></td><td class="up">0<br><small>0.0%</small></td><td class="up">4,248<br><small>4.3%</small></td><td class="up">1,778<br><small>1.6%</small></td><td class="dn">-499<br><small>-0.2%</small></td></tr>
-<tr><td><b>組合</b></td><td></td><td></td><td class="up"><b>10,222</b><br><small>17.5%</small></td><td class="up"><b>10,344</b><br><small>14.7%</small></td><td class="dn"><b>-4,383</b><br><small>-6.1%</small></td><td class="up"><b>4,353</b><br><small>8.7%</small></td><td class="up"><b>30,813</b><br><small>31.2%</small></td><td class="up"><b>18,497</b><br><small>16.9%</small></td><td class="up"><b>96,979</b><br><small>38.2%</small></td></tr>
-<tr><td>振幅點數</td><td></td><td></td><td>58,549</td><td>70,588</td><td>71,874</td><td>49,852</td><td>98,728</td><td>109,527</td><td>253,675</td></tr></table></div>
-<h3>2. 多空拆解（逐筆依方向分開重算）</h3><div class="ca-t"><table><tr><th>方向</th><th>基準年中位</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr>
-<tr><td>多方</td><td>13.6%</td><td class="up">7,164<br><small>12.2%</small></td><td class="up">9,742<br><small>13.8%</small></td><td class="dn">-7,091<br><small>-9.9%</small></td><td class="up">6,717<br><small>13.5%</small></td><td class="up">25,558<br><small>25.9%</small></td><td class="up">16,544<br><small>15.1%</small></td><td class="up">55,535<br><small>21.9%</small></td></tr>
-<tr><td>空方</td><td>2.8%</td><td class="up">3,058<br><small>5.2%</small></td><td class="up">602<br><small>0.8%</small></td><td class="up">2,708<br><small>3.8%</small></td><td class="dn">-2,364<br><small>-4.7%</small></td><td class="up">5,255<br><small>5.3%</small></td><td class="up">1,953<br><small>1.8%</small></td><td class="up">41,444<br><small>16.3%</small></td></tr>
-</table></div>
-<h3>3. 全族同年比較（2026 倍數在族內的位置）</h3><p class="b">族中位倍數 ≥ 1.5＝整族行情放大；族內百分位 ≥ 80 且倍數 ≥ 族中位 × 1.5＝疑似挑格；基準年中位捕捉率 &lt; 0.5% 的倍數不穩。</p>
-<div class="ca-t"><table><tr><th>策略</th><th>基準年中位</th><th>2026 捕捉率</th><th>倍數</th><th>族中位</th><th>族 75 分位</th><th>族內百分位</th><th>判讀</th></tr>
-<tr><td>c:12_7</td><td>4.10%</td><td>6.01%</td><td>1.47</td><td>1.40</td><td>2.07</td><td>第 54</td><td class="w">無爆衝</td></tr>
-<tr><td>c:5_5</td><td>2.16%</td><td>5.59%</td><td>2.59</td><td>1.40</td><td>2.07</td><td>第 90</td><td class="w">疑似挑格</td></tr>
-<tr><td>f:SW1:5_9</td><td>2.76%</td><td>8.14%</td><td>2.95</td><td>1.71</td><td>2.49</td><td>第 84</td><td class="w">疑似挑格</td></tr>
-<tr><td>f:SFKM:2_15</td><td>2.75%</td><td>2.36%</td><td>0.86</td><td>0.62</td><td>0.74</td><td>第 95</td><td class="w">無爆衝</td></tr>
-<tr><td>f:SH:9_9</td><td>1.24%</td><td>6.03%</td><td>4.87</td><td>5.78</td><td>9.42</td><td>第 37</td><td class="w">行情</td></tr>
-<tr><td>f:SH:9_10</td><td>0.85%</td><td>6.16%</td><td>7.23</td><td>5.78</td><td>9.42</td><td>第 65</td><td class="w">行情</td></tr>
-<tr><td>f:SH:13_10</td><td>0.31%</td><td>4.14%</td><td>13.20</td><td>5.78</td><td>9.42</td><td>第 81</td><td class="w">疑似挑格（倍數不穩：基準年中位捕捉率 0.31% &lt; 0.5%）</td></tr>
-<tr><td>f:SFKS:13_3</td><td>0.98%</td><td>-0.20%</td><td>-0.20</td><td>0.26</td><td>0.41</td><td>第 21</td><td class="w">無爆衝</td></tr>
-</table></div>
-<h3>4. 同年一起虧、相鄰重複</h3><ul>
-<li>2022 年：4／8 支虧（c:12_7、c:5_5、f:SW1:5_9、f:SFKM:2_15），組合 -4,383 點</li>
-<li>重複：f:SH:9_9 ↔ f:SH:9_10，每日損益相關 0.987、基準年年度點數相關 0.938（同族）</li>
-<li>年度相似：c:12_7 ↔ c:5_5，每日損益相關 0.775、基準年年度點數相關 0.960（同族）</li>
-<li class="b">「重複」＝每日損益相關 ≥ 0.95（等於同一格放多口）；「年度相似」＝基準年年度點數相關 ≥ 0.95，只當參考。</li></ul>
-<h3>5. 一年情境（⚠ 情境，不是預測）</h3><div class="ca-t"><table><tr><th>情境</th><th>振幅點數</th><th>多方捕捉率</th><th>空方捕捉率</th><th>多方</th><th>空方</th><th>合計</th></tr>
-<tr><td>振幅同今年</td><td>253,675</td><td>13.6%</td><td>2.8%</td><td class="up">34,601</td><td class="up">7,052</td><td class="up"><b>41,653</b></td></tr>
-<tr><td>振幅同去年</td><td>109,527</td><td>13.6%</td><td>2.8%</td><td class="up">14,939</td><td class="up">3,045</td><td class="up"><b>17,984</b></td></tr>
-<tr><td>2022 型年</td><td>253,675</td><td>-9.9%</td><td>3.8%</td><td class="dn">-25,038</td><td class="up">9,564</td><td class="dn"><b>-15,474</b></td></tr>
-</table></div><p class="b">振幅同今年／同去年＝基準年中位捕捉率 × 該年振幅；2022 型年＝多空各用 2022 年實際捕捉率 × 今年振幅。</p>
-</section>
-<section><h2>C_B_SH併一格（資料到 2026-11-07）</h2>
-<p class="b">產生 2026-11-15 19:55｜基準年 2020～2025｜倍數＝2026 捕捉率 ÷ 基準年中位捕捉率｜全部是歷史回測（會員站同一份格點），不是實盤。</p>
-<ol class="ca-c">
-<li><b>多空捕捉率</b>：多方基準年中位捕捉率 13.6%（2026 年 21.9%），空方 1.4%（2026 年 10.2%＝往年 7 倍）。</li>
-<li><b>同年一起虧</b>：2022（4／7 支虧，組合 -5,481 點）；<b>重複</b>：沒有；<b>疑似挑格</b>：c:5_5、f:SW1:5_9、f:SH:13_10。</li>
-<li><b>一年情境（不是預測）</b>：振幅同今年 38,153 點、同去年 16,473 點、2022 型年 -19,355 點。</li></ol>
-<h3>1. 逐支與組合：年度點數（捕捉率）</h3><div class="ca-t"><table><tr><th>策略</th><th>口數</th><th>方向</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr>
-<tr><td>c:12_7</td><td>1</td><td>多</td><td class="up">3,041<br><small>5.2%</small></td><td class="up">2,985<br><small>4.2%</small></td><td class="dn">-1,541<br><small>-2.1%</small></td><td class="up">884<br><small>1.8%</small></td><td class="up">6,785<br><small>6.9%</small></td><td class="up">4,341<br><small>4.0%</small></td><td class="up">15,238<br><small>6.0%</small></td></tr>
-<tr><td>c:5_5</td><td>1</td><td>多</td><td class="up">1,425<br><small>2.4%</small></td><td class="up">1,927<br><small>2.7%</small></td><td class="dn">-1,274<br><small>-1.8%</small></td><td class="up">909<br><small>1.8%</small></td><td class="up">5,444<br><small>5.5%</small></td><td class="up">2,058<br><small>1.9%</small></td><td class="up">14,168<br><small>5.6%</small></td></tr>
-<tr><td>f:SW1:5_9</td><td>1</td><td>多</td><td class="up">1,435<br><small>2.5%</small></td><td class="up">1,613<br><small>2.3%</small></td><td class="dn">-2,481<br><small>-3.5%</small></td><td class="up">1,532<br><small>3.1%</small></td><td class="up">3,927<br><small>4.0%</small></td><td class="up">5,217<br><small>4.8%</small></td><td class="up">20,650<br><small>8.1%</small></td></tr>
-<tr><td>f:SFKM:2_15</td><td>1</td><td>多</td><td class="up">1,220<br><small>2.1%</small></td><td class="up">1,856<br><small>2.6%</small></td><td class="dn">-2,041<br><small>-2.8%</small></td><td class="up">3,392<br><small>6.8%</small></td><td class="up">5,154<br><small>5.2%</small></td><td class="up">3,150<br><small>2.9%</small></td><td class="up">5,978<br><small>2.4%</small></td></tr>
-<tr><td>f:SH:9_9</td><td>1</td><td>空</td><td class="up">1,057<br><small>1.8%</small></td><td class="up">512<br><small>0.7%</small></td><td class="up">1,058<br><small>1.5%</small></td><td class="dn">-1,237<br><small>-2.5%</small></td><td class="up">2,651<br><small>2.7%</small></td><td class="up">1,100<br><small>1.0%</small></td><td class="up">15,302<br><small>6.0%</small></td></tr>
-<tr><td>f:SH:13_10</td><td>1</td><td>空</td><td class="up">1,977<br><small>3.4%</small></td><td class="dn">-249<br><small>-0.3%</small></td><td class="up">552<br><small>0.8%</small></td><td class="up">185<br><small>0.4%</small></td><td class="up">253<br><small>0.3%</small></td><td class="dn">-489<br><small>-0.5%</small></td><td class="up">10,506<br><small>4.1%</small></td></tr>
-<tr><td>f:SFKS:13_3</td><td>1</td><td>多</td><td class="up">43<br><small>0.1%</small></td><td class="up">1,361<br><small>1.9%</small></td><td class="up">246<br><small>0.3%</small></td><td class="up">0<br><small>0.0%</small></td><td class="up">4,248<br><small>4.3%</small></td><td class="up">1,778<br><small>1.6%</small></td><td class="dn">-499<br><small>-0.2%</small></td></tr>
-<tr><td><b>組合</b></td><td></td><td></td><td class="up"><b>10,198</b><br><small>17.4%</small></td><td class="up"><b>10,005</b><br><small>14.2%</small></td><td class="dn"><b>-5,481</b><br><small>-7.6%</small></td><td class="up"><b>5,665</b><br><small>11.4%</small></td><td class="up"><b>28,462</b><br><small>28.8%</small></td><td class="up"><b>17,155</b><br><small>15.7%</small></td><td class="up"><b>81,343</b><br><small>32.1%</small></td></tr>
-<tr><td>振幅點數</td><td></td><td></td><td>58,549</td><td>70,588</td><td>71,874</td><td>49,852</td><td>98,728</td><td>109,527</td><td>253,675</td></tr></table></div>
-<h3>2. 多空拆解（逐筆依方向分開重算）</h3><div class="ca-t"><table><tr><th>方向</th><th>基準年中位</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr>
-<tr><td>多方</td><td>13.6%</td><td class="up">7,164<br><small>12.2%</small></td><td class="up">9,742<br><small>13.8%</small></td><td class="dn">-7,091<br><small>-9.9%</small></td><td class="up">6,717<br><small>13.5%</small></td><td class="up">25,558<br><small>25.9%</small></td><td class="up">16,544<br><small>15.1%</small></td><td class="up">55,535<br><small>21.9%</small></td></tr>
-<tr><td>空方</td><td>1.4%</td><td class="up">3,034<br><small>5.2%</small></td><td class="up">263<br><small>0.4%</small></td><td class="up">1,610<br><small>2.2%</small></td><td class="dn">-1,052<br><small>-2.1%</small></td><td class="up">2,904<br><small>2.9%</small></td><td class="up">611<br><small>0.6%</small></td><td class="up">25,808<br><small>10.2%</small></td></tr>
-</table></div>
-<h3>3. 全族同年比較（2026 倍數在族內的位置）</h3><p class="b">族中位倍數 ≥ 1.5＝整族行情放大；族內百分位 ≥ 80 且倍數 ≥ 族中位 × 1.5＝疑似挑格；基準年中位捕捉率 &lt; 0.5% 的倍數不穩。</p>
-<div class="ca-t"><table><tr><th>策略</th><th>基準年中位</th><th>2026 捕捉率</th><th>倍數</th><th>族中位</th><th>族 75 分位</th><th>族內百分位</th><th>判讀</th></tr>
-<tr><td>c:12_7</td><td>4.10%</td><td>6.01%</td><td>1.47</td><td>1.40</td><td>2.07</td><td>第 54</td><td class="w">無爆衝</td></tr>
-<tr><td>c:5_5</td><td>2.16%</td><td>5.59%</td><td>2.59</td><td>1.40</td><td>2.07</td><td>第 90</td><td class="w">疑似挑格</td></tr>
-<tr><td>f:SW1:5_9</td><td>2.76%</td><td>8.14%</td><td>2.95</td><td>1.71</td><td>2.49</td><td>第 84</td><td class="w">疑似挑格</td></tr>
-<tr><td>f:SFKM:2_15</td><td>2.75%</td><td>2.36%</td><td>0.86</td><td>0.62</td><td>0.74</td><td>第 95</td><td class="w">無爆衝</td></tr>
-<tr><td>f:SH:9_9</td><td>1.24%</td><td>6.03%</td><td>4.87</td><td>5.78</td><td>9.42</td><td>第 37</td><td class="w">行情</td></tr>
-<tr><td>f:SH:13_10</td><td>0.31%</td><td>4.14%</td><td>13.20</td><td>5.78</td><td>9.42</td><td>第 81</td><td class="w">疑似挑格（倍數不穩：基準年中位捕捉率 0.31% &lt; 0.5%）</td></tr>
-<tr><td>f:SFKS:13_3</td><td>0.98%</td><td>-0.20%</td><td>-0.20</td><td>0.26</td><td>0.41</td><td>第 21</td><td class="w">無爆衝</td></tr>
-</table></div>
-<h3>4. 同年一起虧、相鄰重複</h3><ul>
-<li>2022 年：4／7 支虧（c:12_7、c:5_5、f:SW1:5_9、f:SFKM:2_15），組合 -5,481 點</li>
-<li>年度相似：c:12_7 ↔ c:5_5，每日損益相關 0.775、基準年年度點數相關 0.960（同族）</li>
-<li class="b">「重複」＝每日損益相關 ≥ 0.95（等於同一格放多口）；「年度相似」＝基準年年度點數相關 ≥ 0.95，只當參考。</li></ul>
-<h3>5. 一年情境（⚠ 情境，不是預測）</h3><div class="ca-t"><table><tr><th>情境</th><th>振幅點數</th><th>多方捕捉率</th><th>空方捕捉率</th><th>多方</th><th>空方</th><th>合計</th></tr>
-<tr><td>振幅同今年</td><td>253,675</td><td>13.6%</td><td>1.4%</td><td class="up">34,601</td><td class="up">3,551</td><td class="up"><b>38,153</b></td></tr>
-<tr><td>振幅同去年</td><td>109,527</td><td>13.6%</td><td>1.4%</td><td class="up">14,939</td><td class="up">1,533</td><td class="up"><b>16,473</b></td></tr>
-<tr><td>2022 型年</td><td>253,675</td><td>-9.9%</td><td>2.2%</td><td class="dn">-25,038</td><td class="up">5,682</td><td class="dn"><b>-19,355</b></td></tr>
-</table></div><p class="b">振幅同今年／同去年＝基準年中位捕捉率 × 該年振幅；2022 型年＝多空各用 2022 年實際捕捉率 × 今年振幅。</p>
-</section>
-</main></body></html>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
+<script>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "rJqZ2pTOrK+8J1wK", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

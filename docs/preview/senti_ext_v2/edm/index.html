@@ -1,14 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>極端情緒之後：個股／族群／個股期版 EDM 預覽（正式版同一段程式）</title><style>
-body{margin:0;background:#EDE7DA;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1B2A4A}
-.w{max-width:1120px;margin:0 auto;padding:16px}
-.n{font-size:15px;line-height:1.7;background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:12px 16px;margin-bottom:14px}
-.n ul{margin:4px 0 0;padding-left:20px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr));gap:14px}
-.i{background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:10px;min-width:0}
-.i h2{font-size:17px;margin:2px 4px 8px}.i h2 a{font-size:13px;margin-left:8px;color:#8A6A2B}
-.i img{width:100%;height:auto;display:block;border-radius:8px}
-.c{font-size:13px;color:#6B6452;margin:6px 4px 0;overflow-wrap:anywhere}.c b.ok{color:#1E7B4F}.c b.ng{color:#C8361E}
-.c ul{margin:2px 0 0;padding-left:18px}
-</style></head><body><div class="w"><h1 style="font-size:22px">極端情緒之後：個股／族群／個股期版 EDM 預覽（正式版同一段程式）</h1>
-<div class="n"><b>要看的重點</b><ul><li>門檻寫在 tools/senti_lv.py 檔頭（12-06 跑之前定，結果出來不回頭改）</li><li>每版兩種事件；統計表：全期／前段／後段 × 5 日、20 日，跟全部日子、隨機日子（2,000 次）比</li><li>「最近 5 個交易日觸發」是條件式：有才列名單；另一個資料日示範相反的樣子</li><li>頁尾「量化篩選結果，非投資建議」、不放目標價、評等、買賣字眼</li></ul></div><div class="g"><div class="i"><h2>極端情緒之後・個股（資料日 2026-12-04）<a href="senti_ext_s.png" download>下載 PNG</a></h2><a href="senti_ext_s.png"><img src="senti_ext_s.png" alt="極端情緒之後・個股" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　事件 A：187 檔用 stock_bars（近 240 日還原收盤、成交金額）逐日重判；之後 5／20 日 1287 筆重算；事件 B：543 個交易日官方融資原始檔逐日重判（前日＝官方前一日檔的今日餘額），官方事件旗標 1601 個；官方「前日餘額」欄被調整（合併、更正）1409 檔次，不當依據<br>・正式版同一段 build()，沒有 force 參數<br>・最近 5 個交易日觸發：有 → 列名單（條件成立的樣子）</div></div><div class="i"><h2>極端情緒之後・族群（資料日 2026-12-04）<a href="senti_ext_g.png" download>下載 PNG</a></h2><a href="senti_ext_g.png"><img src="senti_ext_g.png" alt="極端情緒之後・族群" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　族群中位數：10 個族群（成員全在 stock_bars）近 240 日用 stock_bars 還原收盤重算<br>・正式版同一段 build()，沒有 force 參數<br>・最近 5 個交易日觸發：有 → 列名單（條件成立的樣子）</div></div><div class="i"><h2>極端情緒之後・個股期（資料日 2026-12-04）<a href="senti_ext_f.png" download>下載 PNG</a></h2><a href="senti_ext_f.png"><img src="senti_ext_f.png" alt="極端情緒之後・個股期" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　事件 A：27 檔用 stock_bars（近 240 日還原收盤、成交金額）逐日重判；之後 5／20 日 191 筆重算；事件 B：543 個交易日官方融資原始檔逐日重判（前日＝官方前一日檔的今日餘額），官方事件旗標 207 個；官方「前日餘額」欄被調整（合併、更正）353 檔次，不當依據<br>・正式版同一段 build()，沒有 force 參數<br>・最近 5 個交易日觸發：沒有 → 寫「最近 5 個交易日沒有」（條件不成立的樣子）</div></div><div class="i"><h2>極端情緒之後・個股（另一個資料日 2026-12-03：示範條件成立）<a href="senti_ext_s_alt.png" download>下載 PNG</a></h2><a href="senti_ext_s_alt.png"><img src="senti_ext_s_alt.png" alt="極端情緒之後・個股" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　事件 A：187 檔用 stock_bars（近 239 日還原收盤、成交金額）逐日重判；之後 5／20 日 1261 筆重算；事件 B：542 個交易日官方融資原始檔逐日重判（前日＝官方前一日檔的今日餘額），官方事件旗標 1598 個；官方「前日餘額」欄被調整（合併、更正）1407 檔次，不當依據<br>・同一段 build()，只帶 asof＝2026-12-03</div></div><div class="i"><h2>極端情緒之後・族群（另一個資料日 2026-12-03：示範條件成立）<a href="senti_ext_g_alt.png" download>下載 PNG</a></h2><a href="senti_ext_g_alt.png"><img src="senti_ext_g_alt.png" alt="極端情緒之後・族群" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　族群中位數：10 個族群（成員全在 stock_bars）近 239 日用 stock_bars 還原收盤重算<br>・同一段 build()，只帶 asof＝2026-12-03</div></div><div class="i"><h2>極端情緒之後・個股期（另一個資料日 2026-12-03：示範條件成立）<a href="senti_ext_f_alt.png" download>下載 PNG</a></h2><a href="senti_ext_f_alt.png"><img src="senti_ext_f_alt.png" alt="極端情緒之後・個股期" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　事件 A：27 檔用 stock_bars（近 239 日還原收盤、成交金額）逐日重判；之後 5／20 日 187 筆重算；事件 B：542 個交易日官方融資原始檔逐日重判（前日＝官方前一日檔的今日餘額），官方事件旗標 207 個；官方「前日餘額」欄被調整（合併、更正）353 檔次，不當依據<br>・同一段 build()，只帶 asof＝2026-12-03</div></div></div></div></body></html>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
+<style>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
+<script>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "J2xj96UxgxUazZOH", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

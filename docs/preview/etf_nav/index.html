@@ -1,14 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>EDM 預覽：主動式 ETF 依基金（當天增減）＋依基金 vs 推估成本（每檔各一張，正式版同一段程式）</title><style>
-body{margin:0;background:#EDE7DA;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1B2A4A}
-.w{max-width:1120px;margin:0 auto;padding:16px}
-.n{font-size:15px;line-height:1.7;background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:12px 16px;margin-bottom:14px}
-.n ul{margin:4px 0 0;padding-left:20px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr));gap:14px}
-.i{background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:10px;min-width:0}
-.i h2{font-size:17px;margin:2px 4px 8px}.i h2 a{font-size:13px;margin-left:8px;color:#8A6A2B}
-.i img{width:100%;height:auto;display:block;border-radius:8px}
-.c{font-size:13px;color:#6B6452;margin:6px 4px 0;overflow-wrap:anywhere}.c b.ok{color:#1E7B4F}.c b.ng{color:#C8361E}
-.c ul{margin:2px 0 0;padding-left:18px}
-</style></head><body><div class="w"><h1 style="font-size:22px">EDM 預覽：主動式 ETF 依基金（當天增減）＋依基金 vs 推估成本（每檔各一張，正式版同一段程式）</h1>
-<div class="n"><b>要看的重點</b><ul><li>依基金（前 32 張）：網站「被最多主動式 ETF 持有的標的 › 依基金 › 單日」每檔基金卡的 EDM 版；每檔持股右邊＝當天增減張數、金額、操作（新進／加碼／減碼／出清）</li><li>持股與權重＝web_data.json etf.cross、金額＝etf_flow.json（網站同一份），張數＝PCF 原檔股數差；每筆金額都用 PCF 原檔 × daily.npz 收盤重算核對</li><li>依基金 vs 推估成本（後 29 張）：etf_cost.json 每檔基金：持股前 7 大距推估成本、套牢最深／獲利最多各 5 檔；標明「依申購買回清單回推，非基金公司公布數字」</li><li>推估成本核對：用 PCF 原檔＋daily.npz 成交均價另寫一段從頭重走，股數與成本逐檔比（差 ≤ 0.5%）</li><li>揭露落後的基金在日期旁標「揭露落後 N 日」（同 ETF 各檔日報）；核對沒過的那張不出</li><li>要 Evans 決定：放在量化 EDM 哪個子標籤（建議新開「ETF 依基金」「ETF 成本」兩個，理由見 TODO 舊33 段）</li><li>核對通過 61／61 張；Evans 點頭才接進每日戰情更新</li></ul></div><div class="g"><div class="i"><h2>主動式 ETF 依基金・00981A 統一台股增長（資料日 2026-12-07）<a href="aetf_h_00981A.png" download>下載 PNG</a></h2><a href="aetf_h_00981A.png"><img src="aetf_h_00981A.png" alt="主動式 ETF 依基金・00981A" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　00981A：1 筆金額用 PCF 原檔股數差 × daily.npz 收盤重算、標的集合比對、加總＝基金淨額；8 檔權重對 PCF 原檔<br>・正式版同一段 build()</div></div><div class="i"><h2>主動式 ETF 依基金・00406A 中信台灣收益（資料日 2026-12-07）<a href="aetf_h_00406A.png" download>下載 PNG</a></h2><a href="aetf_h_00406A.png"><img src="aetf_h_00406A.png" alt="主動式 ETF 依基金・00406A" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　00406A：3 筆金額用 PCF 原檔股數差 × daily.npz 收盤重算、標的集合比對、加總＝基金淨額；8 檔權重對 PCF 原檔<br>・正式版同一段 build()</div></div><div class="i"><h2>主動式 ETF 依基金・00991A 復華未來50（資料日 2026-12-07）<a href="aetf_h_00991A.png" download>下載 PNG</a></h2><a href="aetf_h_00991A.png"><img src="aetf_h_00991A.png" alt="主動式 ETF 依基金・00991A" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　00991A：14 筆金額用 PCF 原檔股數差 × daily.npz 收盤重算、標的集合比對、加總＝基金淨額；8 檔權重對 PCF 原檔<br>・正式版同一段 build()</div></div></body></html>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
+<style>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
+<script>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "OO39rK1cN61OKRm6", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

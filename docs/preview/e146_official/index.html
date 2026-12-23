@@ -1,48 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>預覽：新聞卡加「官方原文」（E146）</title><style>
-:root{--bg:#f6f5f1;--ink:#1d1d1b;--ink2:#5c5b57;--line:#dcd9d0;--acc:#D9A441;--up:#E5484D;--card:#fff;--off:#1f6feb}
-@media (prefers-color-scheme:dark){:root{--bg:#16171a;--ink:#ecebe7;--ink2:#a4a29c;--line:#34363b;--card:#1f2125;--off:#58a6ff}}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,-apple-system,"Noto Sans TC",sans-serif}
-main{max-width:900px;margin:0 auto;padding:20px 14px 60px} h1{font-size:20px;margin:0 0 4px} .m{color:var(--ink2);font-size:13px}
-h2{font-size:16px;margin:22px 0 6px} section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
-.nl-it{display:grid;grid-template-columns:92px 84px 1fr;gap:2px 8px;padding:6px 4px;border-bottom:1px solid var(--line);font-size:13.5px;align-items:baseline}
-.nl-it a{color:var(--ink);text-decoration:none} .nl-t{color:var(--ink2);font-variant-numeric:tabular-nums} .nl-src{color:var(--ink2)}
-.nl-sub{grid-column:3;color:var(--ink2);font-size:12px}
-/* ↓ 這兩條就是要加進 template 的 CSS */
-.nl-offtag{display:inline-block;border:1.5px solid var(--off);color:var(--off)!important;font-size:11px;font-weight:800;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
-.nl-offsub{color:var(--off)!important}
-.note{background:#fff8e6;border:1px solid #e8d49a;border-radius:8px;padding:8px 12px;font-size:13px;color:#5c4a12}
-@media (prefers-color-scheme:dark){.note{background:#2a2414;border-color:#5a4a20;color:#e8d49a}}
-</style></head><body><main>
-<h1>預覽：新聞卡加「官方原文」連結（E146）</h1>
-<p class="m">資料＝正式站 data/news_live.json（同一份，M29 us_official.match_official 掛上的 official_url／official_src／official_doc）。只列有配到官方文件的新聞。noindex，不從網站連過來。</p>
-<div class="note"><b>要決定：</b>① 標籤字樣用「官方原文」還是「相關官方文件」（說明：目前配對是「同主題」就掛，例如「中國疑藏 4 萬顆管制晶片」掛到 BIS 新規、鉅亨「以租代售」掛到戴爾新聞稿，文件跟新聞相關但不一定是這則新聞的原文；寫「相關官方文件」比較不會誤導）② 放標題後面（藍色小框）＋說明列再寫一次來源，可以嗎 ③ 要不要只在「配對有文件編號」（例：2026-25447）時才顯示，降低配錯風險</div>
-<h2>加上後（要上正式的樣子）</h2><section id="after"></section>
-<h2>現在（正式站目前的樣子）</h2><section id="before"></section>
-<p class="m" id="cnt"></p>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
+<style>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const tpe = s => { const d = new Date(s); return isNaN(d) ? "" : new Date(d.getTime() + 8 * 3600e3).toISOString().slice(5, 16).replace("T", " "); };
-const NL_GRADE = {A: "官方", B: "權威", C: "一般"};
-/* ↓ nlOff：要加進 template（nlItem 與分類列表兩處）的同一段程式 */
-function nlOff(x, where) {
-  if (!x.official_url) return "";
-  const lab = x.official_doc ? `官方原文 ${x.official_doc}` : "官方原文";
-  return where === "tag"
-    ? `<a class="nl-offtag" href="${esc(x.official_url)}" target="_blank" rel="noopener" title="${esc(x.official_src || "")}">📄 ${esc(lab)}</a>`
-    : `｜<a class="nl-offsub" href="${esc(x.official_url)}" target="_blank" rel="noopener">一手：${esc(x.official_src || "官方")}</a>`;
-}
-function card(x, withOff) {
-  const d = document.createElement("div"); d.className = "nl-it";
-  d.innerHTML = `<span class="nl-t">${esc(tpe(x.pub))}</span><span class="nl-src">${esc(x.src)}</span>` +
-    `<span><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>${withOff ? nlOff(x, "tag") : ""}</span>` +
-    `<small class="nl-sub">${x.grade ? `<b>${esc(x.grade)} ${esc(NL_GRADE[x.grade] || "")}</b>｜` : ""}${esc(x.cat || "")}${withOff ? nlOff(x, "sub") : ""}</small>`;
-  return d;
-}
-fetch("../../data/news_live.json", {cache: "no-cache"}).then(r => r.json()).then(J => {
-  const L = (J.items || []).filter(x => x.official_url).sort((a, b) => String(b.pub).localeCompare(String(a.pub)));
-  L.forEach(x => { document.getElementById("after").appendChild(card(x, true)); document.getElementById("before").appendChild(card(x, false)); });
-  document.getElementById("cnt").textContent = `資料時間 ${J.asof || ""}；全部 ${(J.items || []).length} 則，配到官方文件 ${L.length} 則。`;
-}).catch(e => { document.getElementById("after").textContent = "讀不到 data/news_live.json：" + e; });
-</script></main></body></html>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "iyfcNaSHepXHwmf9", "ct": "++wvcbDeQwgilZO0eWK3uF7KenzpwoA1iBkozc1HvNH+/eHfj4vpr4ZuopQDkmjCRyAWkZ6PDCDvL69dnESiqJ6+9IsfqZxh2+32ifFfpYLDA+hakK7pkHaf0yjOw5l6Nm5jjyZwUdk6tYRPp5RbFigh2o1J+XFfWkdyrxkBHmFX9t3U9w1uMaPKKwvKFHgLofO8D7igxAfhIshoMGKKCutDbMZfj3YTHRnL0KquIrZnjDxQZuybjdkl3FZInruP68zsgyne7WegyZ5VyOD6VOlVkx7d1qi2Zrn/lvYsSe55RJLPe9yN4N86EPz8NXf2B7O9UvVKkUTe9VumUKetC4SsPffa5DNDHzUNdE9TTLsAFujnkjc9PA7DAkXYwT3oVXoiaxOQZT1HM9D4HpwfhoTWbjt4xxpLTlnxCauLBpua7yH4ZM6lKPaE0LG0OGzX2kC6oQz9JOWeTrJc9Ug9u+X+ZYiIF6gKVXMdWw3A7HWaLkh0dHqUekFln3jHT6viwkTW3wlYWgVytoL6D/fbvA6ID79DCgDhfqzTyXOeQzAmdhnCAlkiHPfrmmeRms6gkO76w3KjvPoKDuo9KN0aRpq+SvWJi1xb0yk1ARHmco2996FIIpCRbwtTKVNFUExVWRYrWDR9T3GRPo5pC1x3QUupfOk36TqjupbTlof+DkGqlS6ZpGYzLMARRq2r0taz4B0l+inXVluAHwkN1kTPChrSAv59+wML69MaqQvT/JZ9abmCUxB7tNtrlBIsp85w2Y6zcdbOk+TUpxlEP33ubyoF/Zu+inH38LDZB7oyl10XUel2Qj/PsMBAMMwv9ORnehU9KfuipkNRPT0KBUQL8sH721Q0Jrf3pMWLM3WcatqGIlpMpuX+kdXLFWh/CK++jehzFs42OljAv3loJm8cOaqy/Ydzr6Vs6aePs1B2RP4p4buJaiZvIFPFYPlDyyrLe4wwjpvQKdvJ/CwnjXt8nGmuRblfwtlt7bu+UZKoBHZ1mJzLculC/2oBNBKvfgidZtWata/Rj7ERDjs/0WTIMtPprzPC4HOLjsiIRWFktJtSOFum6T2U9h161AWHCkXqLtzzDNNNqidDsyT41+syO81aKKB2utXGjX/H6nM+rJnHtDddBbutS4dRztCcnz258W2MUVkMrD4cndmaavoYGmAvuB2o/ePtGVUaBCxS2s0jcpXU2IdAWM1ejYiXP0f2n8bAMs7pmuMXnVsQo9NQ72wOSjvcs0Jn0sLsWfXeL31D0ybQLkDXKzp/zNB1XVDBO3pv2IfCItJfRAkm6+i2Z2i5tPI1FxvhsDxxRd1osZZNEgceXs+ov5jBjVCk1VNiSV1v7eMrQgqc9lfbYCaiY9a5+DaxqjhYPr2Sm2NOU1kM0gg7rU6JX3uQTHs1vhnqcfNzie+ejOwkpBzfkQQ0A0NZmDd2IUQobmnG1SVJ0a3dnhk9hb1q6YXXveSdwwZGUbMR1P4+0FHs63XBV6h02dxreUBxd75F/Htn/mu0Gv6obI25fVxwg46wvWerwvQBlWDhaQhibmXkPMuRnCsK/P66R4ofl2u7kt+TcigwPNom4J5VPJhjhe7gxtBAgS4WgUsMaDPNpms9TUfpTMI14J4uuaGdzhE6ZO/Tchi/pUPz/BE+/6uRM3VJnubhSHnX/Rm0fwMOQOtW6uCG/YGKWGryC2YwcVBRe1qBS4P3v9ob9EWCXiKEkB4D/3FX6UdvtXy78hTpkDUfQsLzn5P35FqSjnpC1A5lbWdopqIj3DSdq+3C/nCWMiz0LpzWvEsyB2zJNh0fJIneFsSCw5VDJf2YPZNXQ85wofLPL/pysZ1yge0NDRWSEvo51dO7cmEBK3TlujuIuCDufyk/Ngbd9acdRSYhfPCEZkv5Fcc5q3bnrWD2hSujZozwBYpWrHh4X9nlN4GlpGRlPci6ex/hK2Hrd2pN3QTQ2WI7PL762RNh6FdNkDb8/YvwRHQdXdlxMvOLXuTlqIWKHlEOJqj3qKuYwh25jEZgwNUuDiNsLMbRlE5tLZih3keCQoS5De9nkA+Kot1hYHkR9POrjhMdLSfPtafESG03j9od21x+2g8KOR4P28qWbwa3+A2QcEyKoiJMSyfxWahL3Km7UW9lzVF+t3Jg8VWGV0xgkddISvTKl9LcF3YjaVsHUXOCZrfZotonINXmLXdJ0+a+9A+78rEZDlZiHz8w5JT5bSWW/3yPmQCkMWAqse1BYXdcSs7IPiKz1tMhjvCKsXjnyPEdz4/17dnxnHf3A17ztDpDkzFLtrl+I4tp2tXHUCjSxjppA++IruBJ75wYmGRsKH1SLsAE5d833QUZotnG+jc6evNFIZ11NlNnfrr4Ere6yv9TydBECNZvI4BRFBO68TctX00gMvH+um3gy/MIbFD/Baej+Qg4kor4WFkPXt5d/O+UjlVq1uawb+bl/qCKw2ALh1Dtc3cmX7El33hdC+Sa7b3d6tPONQQg5LrCL1dheCblEDjHJdGqPC8dkwoEOLHaKTnXEC9Dy+WsPTOxsmPodsW1hip6uen6WRmKM6CRvQBSP2OfKae2gdKgmbRAnIj1QPJn1LBRkQqMZof0hVOwvVB/cBsfTq/WC1BoGJp1JtaIj7nTjI/eXEnauQT7Hz09+JnVgGx80T5oCPRvWnS4q6DRSTUdOoby8u/VOcuLIctAy9QHhk3xlbtBapKuNnphAV8iNYU6V6wBj2X1RRon9thscpr6kX9hcO+fB4Cq/hMY3ecnh2hPEcRDaAVXs45uhZ+2A2mqjVFZU7klyYal5L49DTr8O7+Xw5rJu41+CeZHwptQtn4lOKeJ9x67iyR0y+8o/5dA7uCmeRkKm20qSy9gvPZxkPDd1TycvSPQnKVG3NO24ObqDSZuJW7jRv9QW5hoiGbWTeVM3ElmScNvxgtRWFXcX5PhmQX5R4hcTvLlRMLcHc2Ew/KG93chOdFOrl553kYx6K58GPk8vxrCZld8vwZPzZGNSv7UqZSWTWwARCBfV4mL+BXm02LNDoySrI+wf7+7IfiQR205Rzi9YNjbuFZq3YtsBQdFT4oQIQFkVzeA11fE1fNCI2zoKsc+zoS4rYo/uGIYNd6P2akOQ5DELTk0IlzZWGzZ5/jzPmGh2ZgCW3qrafCa7k19xPg4RMIrxiMCndGl7QwglO50myni7sH/NrZ8qV7qGuira0SVr8XhIMt21TE1LoN3u30fSvWF7T6+GYODZ0D6fJ7eLOCrdY/Jf79da8+/XTS7MabaKL5hn1JLCxZWgKqtV7znoeGd3w7RELu/3VeVe/uYXNIIza8GQNVPjZnvmqCJw1O+qr9Sich3l0v02dpG/kIoTiXRV3DNA+fhW9G8mqPoms/oQxEgkcbLnhVYpgEeBP7MmH+gdidNSlCB5kkK11z/i7IKy2i4pCQcvk+rAsW6n8mKbzRx3XAxeZnTkpD3Jw==", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

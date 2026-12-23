@@ -1,16 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>金管會二度限空 EDM（11-19 發布日才出；預覽）</title><style>
-body{margin:0;background:#EDE7DA;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1B2A4A}
-.w{max-width:1120px;margin:0 auto;padding:16px}
-.n{font-size:15px;line-height:1.7;background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:12px 16px;margin-bottom:14px}
-.n ul{margin:4px 0 0;padding-left:20px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr));gap:14px}
-.i{background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:10px;min-width:0}
-.i h2{font-size:17px;margin:2px 4px 8px}.i h2 a{font-size:13px;margin-left:8px;color:#8A6A2B}
-.i img{width:100%;height:auto;display:block;border-radius:8px}
-.c{font-size:13px;color:#6B6452;margin:6px 4px 0;overflow-wrap:anywhere}.c b.ok{color:#1E7B4F}.c b.ng{color:#C8361E}
-.c ul{margin:2px 0 0;padding-left:18px}
-</style></head><body><div class="w"><h1 style="font-size:22px">金管會二度限空 EDM（11-19 發布日才出；預覽）</h1>
-<div class="n"><b>要看的重點</b><ul><li>11-19 資料日那份 EDM 出「金管會二度限空」一張（第一次核對全過就凍結成 data/edm_frozen/short_2026-11-19.json，同一天重跑不重算）</li><li>11-20 起的資料日：這張不出；11-06 國安基金＋限空令四張也從 11-19 起不再出（快照留著、網站「政策干預」頁照常每天更新）</li><li>下面兩段是同一段程式分別用資料日 11-19、11-20 跑的實際輸出</li><li>措施原文：<a href="https://www.fsc.gov.tw/ch/home.jsp?id=96&parentpath=0,2&mcustomize=news_view.jsp&dataserno=202611190001&dtable=News">金管會 2026-11-19 新聞稿</a></li></ul></div><h3>資料日 2026-11-19：policy_cards 輸出 1 張</h3><pre style="white-space:pre-wrap">  · 政策事件 EDM nsf_2026-11-06：發布日 2026-11-06 ≠ 本份資料日 2026-11-19 → 不出（只在發布當天那份出一次；快照留著）
-  ✓ nsf_short2：卡上 44 個數字逐一用 Yahoo 重算比對</pre><h3>資料日 2026-11-20：policy_cards 輸出 0 張</h3><pre style="white-space:pre-wrap">  · 政策事件 EDM nsf_2026-11-06：發布日 2026-11-06 ≠ 本份資料日 2026-11-20 → 不出（只在發布當天那份出一次；快照留著）
-  · 政策事件 EDM short_2026-11-19：發布日 2026-11-19 ≠ 本份資料日 2026-11-20 → 不出（只在發布當天那份出一次；快照留著）</pre><div class="g"><div class="i"><h2>資料日 2026-11-19（發布日）那份 EDM：出這張<a href="nsf_short2.png" download>下載 PNG</a></h2><a href="nsf_short2.png"><img src="nsf_short2.png" alt="政策干預" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　卡上 44 個數字逐一用 Yahoo 重算比對<br>・同一段程式 nsf_edm.policy_cards（pick_edm 正式版也呼叫它）<br>・核對：卡上 44 個數字逐一用 Yahoo 重算比對</div></div></div></div></body></html>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
+<style>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
+<script>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "dlzugPwTYf+B38bt", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

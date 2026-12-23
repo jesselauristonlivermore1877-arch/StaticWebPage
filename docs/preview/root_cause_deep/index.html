@@ -1,224 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>根因深層解讀</title>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
 <style>
-/* 預覽：根因追蹤「深層解讀」（雲端R 11-12）。資料＝同資料夾 <日期>.json，由 tools/root_cause_deep.py 產生（正式版同一段程式）。前綴 rd- */
-:root{--bg:#EDE7DA;--card:#fff;--ink:#1B2A4A;--ink2:#5d5a50;--line:#DDD4BF;--acc:#B8862B;--up:#C8361E;--dn:#1F7A4D;
-  --g1:#1F5FA8;--g1b:#E3EEFA;--g2:#8A6A2B;--g2b:#F6EBD3;--g3:#7A4A9C;--g3b:#F0E6F7;--bad:#9A2E1F;--badb:#FBE6E2}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--card:#1f2228;--ink:#ecebe7;--ink2:#a9a69e;--line:#363a42;--acc:#d6a54a;--up:#ff6b57;--dn:#4cc38a;
-  --g1:#8cbcf5;--g1b:#1d2d42;--g2:#e0bf7a;--g2b:#3a3020;--g3:#cfa6ee;--g3b:#33263f;--bad:#ff9d8f;--badb:#43231f}}
-:root[data-theme="dark"]{--bg:#15171b;--card:#1f2228;--ink:#ecebe7;--ink2:#a9a69e;--line:#363a42;--acc:#d6a54a;--up:#ff6b57;--dn:#4cc38a;
-  --g1:#8cbcf5;--g1b:#1d2d42;--g2:#e0bf7a;--g2b:#3a3020;--g3:#cfa6ee;--g3b:#33263f;--bad:#ff9d8f;--badb:#43231f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-.rd-wrap{max-width:980px;margin:0 auto;padding:16px 16px 60px}
-.rd-hd{background:linear-gradient(135deg,#1B2A4A 0%,#26406e 70%,#B8862B 140%);color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:14px}
-.rd-hd small{display:inline-block;background:#F3E3C0;color:#1B2A4A;font-weight:900;border-radius:6px;padding:1px 10px;font-size:13px}
-.rd-hd h1{font-size:22px;line-height:1.35;margin:8px 0 4px}
-.rd-hd p{margin:0;font-size:13px;opacity:.9}
-.rd-sel{margin-top:8px;font-size:13px}.rd-sel select{font:inherit;border-radius:6px;padding:2px 6px}
-.rd-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
-.rd-kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
-.rd-kpi b{display:block;font-size:24px;line-height:1.2}.rd-kpi span{font-size:12px;color:var(--ink2)}
-section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px;min-width:0}
-h2{font-size:17px;margin:0 0 8px;border-left:4px solid var(--acc);padding-left:8px}
-h2 small{font-size:12px;color:var(--ink2);font-weight:400;margin-left:6px}
-.rd-g{display:inline-block;font-size:12px;font-weight:900;border-radius:5px;padding:0 6px;margin-right:6px;white-space:nowrap;vertical-align:1px}
-.rd-g.g1{color:var(--g1);background:var(--g1b)}.rd-g.g2{color:var(--g2);background:var(--g2b)}.rd-g.g3{color:var(--g3);background:var(--g3b)}.rd-g.no{color:var(--bad);background:var(--badb)}
-.rd-li{border-top:1px dashed var(--line);padding:7px 0}.rd-li:first-of-type{border-top:0}
-.rd-t{color:var(--ink2);font-size:12px;margin-right:6px;white-space:nowrap}
-.rd-src{font-size:12px;color:var(--ink2);margin-top:2px;overflow-wrap:anywhere}.rd-src a{color:var(--acc)}
-.rd-hy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.rd-hy>div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
-.rd-hy h3{font-size:15px;margin:0 0 4px}.rd-hy h3 small{display:block;font-size:12px;color:var(--acc);font-weight:900}
-.rd-hy p{margin:0 0 6px;font-size:14px}
-.rd-hy ul{margin:2px 0 6px;padding-left:18px;font-size:13px}.rd-hy li{margin:2px 0}
-.rd-lab{font-size:12px;font-weight:900}.rd-lab.s{color:var(--up)}.rd-lab.a{color:var(--dn)}.rd-lab.m{color:var(--ink2)}
-.rd-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{border-collapse:collapse;font-size:13px;width:100%;min-width:max-content}
-th,td{padding:3px 7px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-size:12px;color:var(--ink2);font-weight:700}th:first-child,td:first-child{text-align:left}
-.up{color:var(--up)}.dn{color:var(--dn)}
-.rd-view{background:var(--g2b);border-radius:8px;padding:8px 10px;margin-top:10px;font-size:14px}
-.rd-note{font-size:12px;color:var(--ink2);margin:6px 0 0}
-.rd-foot{font-size:12px;color:var(--ink2);text-align:center;margin-top:18px}
-.rd-rule{font-size:13px;margin:0;padding-left:18px}.rd-rule li{margin:2px 0}
-.rd-empty{color:var(--ink2);font-size:14px}
-.rd-f-stage{font-size:13px;font-weight:900;color:var(--acc);margin:10px 0 2px;letter-spacing:.05em}
-.rd-f-stage:first-child{margin-top:0}
-.rd-f-tag{display:inline;font-size:11px;font-weight:700;border:1px solid var(--g1);color:var(--g1);border-radius:5px;padding:0 5px;margin-left:4px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.rd-f-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.rd-f-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.rd-f-card{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
-.rd-f-card h3{font-size:15px;margin:0 0 4px}
-.rd-f-card p{margin:0 0 6px;font-size:14px}
-.rd-f-q{font-size:13px;color:var(--ink2);margin:0 0 6px}
-.rd-f-off{background:var(--g1b);border-radius:6px;padding:6px 8px;margin:4px 0;font-size:14px}
-.rd-f-off details{font-size:12px;color:var(--ink2);margin-top:2px}.rd-f-off summary{cursor:pointer}
-.rd-f-ul{margin:2px 0 6px;padding-left:18px;font-size:13px}.rd-f-ul li{margin:3px 0;overflow-wrap:anywhere}
-.rd-f-key{background:var(--g2b);border-radius:8px;padding:8px 10px;margin-top:10px;font-size:14px}
-.rd-f-mk{font-size:11px;font-weight:900;color:var(--bad);white-space:nowrap}
-tr.rd-f-ev td{background:var(--badb)}
-@media (max-width:640px){.rd-f-g2,.rd-f-g3{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.rd-hy{grid-template-columns:minmax(0,1fr)}.rd-kpi b{font-size:20px}.rd-hd h1{font-size:19px}}
-</style></head><body><div class="rd-wrap" id="rd">載入中…</div>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
-(async () => {
-  const $ = document.getElementById("rd");
-  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-  const G = {"已證實": "g1", "媒體報導": "g2", "市場傳聞": "g3"};
-  const badge = g => `<span class="rd-g ${G[g] || "no"}">${esc(g || "未證實")}</span>`;
-  const sgn = (v, d = 2, u = "%") => v == null || isNaN(v) ? "—" : `<span class="${v > 0 ? "up" : v < 0 ? "dn" : ""}">${v > 0 ? "+" : ""}${Number(v).toFixed(d)}${u}</span>`;
-  const srcs = ev => (ev || []).map(e => `<a href="${esc(e.u)}" target="_blank" rel="noopener nofollow">${esc(e.src || "出處")}</a> ${esc(e.pub || "")}${e.auth ? "・" + esc(e.auth) : ""}${e.auto ? "（程式比對官方稿）" : ""}${!e.ok && e.title_ok ? "・標題核對（內文打不開）" : ""}${e.hedged ? "・轉述語氣" : ""}`).join("｜");
-  let idx;
-  try { idx = await (await fetch("index.json", {cache: "no-store"})).json(); } catch (e) { $.textContent = "讀不到 index.json：" + e; return; }
-  const L = (idx.list || []);
-  if (!L.length) { $.textContent = "還沒有資料"; return; }
-  const want = new URLSearchParams(location.search).get("d");
-  const day = (L.find(x => x.date === want) || L[0]).date;
-  let J;
-  try { J = await (await fetch(day + ".json", {cache: "no-store"})).json(); } catch (e) { $.textContent = "讀不到 " + day + ".json：" + e; return; }
-  const C = Object.fromEntries((J.claims || []).map(c => [c.id, c]));
-  const n = J.counts || {};
-  let h = `<div class="rd-hd"><small>預覽・根因追蹤 深層解讀</small><h1>${esc(J.base.title)}</h1>
-    <p>台股 ${esc(J.date_tw)}｜根因追蹤第 ${esc(J.base.rank)} 名（${esc(J.base.status)}${J.base.mode === "us_only" ? "・盤前班" : ""}）｜視窗 ${esc(J.window[0])}～${esc(J.window[1])}｜產出 ${esc((J.built || "").replace("T", " "))}</p>
-    ${L.length > 1 ? `<div class="rd-sel">其他日期：<select onchange="location.search='?d='+this.value">${L.map(x => `<option value="${esc(x.date)}"${x.date === day ? " selected" : ""}>${esc(x.date)} ${esc((x.title || "").slice(0, 24))}</option>`).join("")}</select></div>` : ""}</div>
-  <div class="rd-kpi"><div><b style="color:var(--g1)">${n["已證實"] || 0}</b><span>已證實</span></div><div><b style="color:var(--g2)">${n["媒體報導"] || 0}</b><span>媒體報導</span></div>
-    <div><b style="color:var(--g3)">${n["市場傳聞"] || 0}</b><span>市場傳聞</span></div><div><b style="color:var(--bad)">${n["擋掉"] || 0}</b><span>程式擋掉</span></div></div>`;
-  // 事件完整版（tools/rc_dossier.py → <日期>_full.json；沒有這個檔就不顯示）
-  let F = null;
-  try { const r = await fetch(day + "_full.json", {cache: "no-store"}); if (r.ok) F = await r.json(); } catch (e) { F = null; }
-  if (F) {
-    const A = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(t)}</a>`;
-    const conf = r => r.conf ? `<span class="rd-f-tag">官方已證實：${esc(r.conf.split("、").map(x => x.replace("官方已證實：", "")).join("、"))}（其餘為媒體報導）</span>` : "";
-    const med = r => `<li><span class="rd-t">${esc(r.t)}</span>${esc(r.text)}${conf(r)}<div class="rd-src">${A(r.u, r.src)}・權威媒體・${esc(r.check || "")}</div></li>`;
-    const offq = o => `<div class="rd-f-off">${badge("已證實")}${esc(o.zh)}<details><summary>官方原文（程式逐字核對）</summary>“${esc(o.quote)}” — ${A(o.u, o.src)}${o.date_us ? "（" + esc(o.date_lab || "美國日期") + " " + esc(o.date_us) + "）" : ""}</details></div>`;
-    h += `<section><h2>事件完整版<small>傳聞 → 董事會 → 官方宣布 → 接任安排；官方原文核到 ${F.official_n}／${F.official_total} 句・產出 ${esc((F.built || "").replace("T", " "))}</small></h2>`;
-    let cur = "";
-    for (const r of F.timeline || []) {
-      if (r.stage !== cur) { cur = r.stage; h += `<div class="rd-f-stage">▍${esc(cur)}</div>`; }
-      h += `<div class="rd-li"><span class="rd-t">${esc(r.t)}</span>${r.kind === "官方" ? badge("已證實") : '<span class="rd-g g2">權威媒體</span>'}${esc(r.text)}${conf(r)}` +
-        (r.quotes ? `<details class="rd-src"><summary>官方原文（${r.quotes.length} 句，程式逐字核對）</summary>${r.quotes.map(q => "“" + esc(q) + "”").join("<br>")}</details>` : "") +
-        `<div class="rd-src">${A(r.u, r.src)}・${esc(r.kind)}・${esc(r.check || "")}</div></div>`;
-    }
-    h += `<p class="rd-note">時間＝台北時間（官方稿只有美國日期的標「美國日期」）。含敏感字的媒體標題一律寫成「據〈媒體〉報導…官方未證實」；標「官方已證實」的，是標題裡的敏感字都已由官方原文核到。</p></section>`;
-    // 兩條起因
-    h += `<section><h2>兩條起因：各自的出處與查證狀態<small>官方原文核到才用肯定語氣；其餘只寫「據〈媒體〉報導」</small></h2><div class="rd-f-g2">` +
-      (F.causes || []).map(c => `<div class="rd-f-card"><h3>${esc(c.name)} ${c.status !== "官方核到" ? '<span class="rd-g no">官方未證實</span>' : c.note ? '<span class="rd-g g2">官方只證實部分</span>' : badge("已證實")}</h3>
-        ${c.note ? `<p class="rd-f-q">${esc(c.note)}</p>` : ""}
-        <div class="rd-lab s">官方怎麼說</div>${(c.official || []).map(offq).join("") || '<p class="rd-empty">官方沒有說法</p>'}
-        ${(c.rows || []).length ? `<div class="rd-lab m">其他說法（只有媒體報導）</div><ul class="rd-f-ul">${c.rows.map(r => `<li>${badge("媒體報導")}${esc(r.text)}<div class="rd-src">${r.srcs.map(g => A(g.u, g.src) + " " + esc(g.t)).join("｜")}</div></li>`).join("")}</ul>` : ""}
-        <div class="rd-lab m">權威媒體報導</div><p class="rd-f-q">證據池裡共 ${c.media_n} 則、${c.media_src_n} 家權威媒體。${c.earliest ? `最早一則：${esc(c.earliest.t)}・${A(c.earliest.u, c.earliest.src)}` : ""}</p>
-        <ul class="rd-f-ul">${(c.media || []).map(med).join("")}</ul></div>`).join("") + `</div>` +
-      (F.cause_link ? `<div class="rd-f-key"><b>辭任跟這兩條起因的關係：</b>${esc(F.cause_link.text)}<div class="rd-src">${A(F.cause_link.u, F.cause_link.src)}（程式查新聞稿全文）</div></div>` : "") + `</section>`;
-    // 市場傳聞（未證實）：逐條查證
-    for (const R of F.rumors || []) {
-      const st = c => c.status === "官方核到" || c.status === "官方紀錄核到" ? `<span class="rd-g g1">${esc(c.status)}</span>` : c.status === "權威媒體有報導" ? '<span class="rd-g g2">權威媒體有報導</span>' : '<span class="rd-g no">未證實</span>';
-      const S = R.src || {};
-      h += `<section><h2>市場傳聞（未證實）<small>非權威來源的說法，只列查證結果；不用肯定語氣、不點名個人</small></h2>
-        <div class="rd-f-card"><h3>據${esc(S.provider || "網路媒體")}報導「${esc(R.title)}」，官方未證實</h3>
-        <p class="rd-f-q">來源：${A(R.u, (S.provider || "") + "（Yahoo 新聞轉載）")}・${esc(R.pub || "")}・${esc(R.orig || "")}。${S.provider ? `「${esc(S.provider)}」${S.authority ? "在" : "<b>不在</b>"}本站共用權威名單。` : ""}</p>
-        <div class="rd-f-key" style="margin:0 0 8px"><b>傳聞內容摘要：</b>${esc(R.summary)}</div>
-        <div class="rd-lab m">文中線索逐條查證（${R.clues.length} 條；${R.clues.filter(c => c.status !== "未證實").length} 條有官方或權威出處）</div><ul class="rd-f-ul">` +
-        R.clues.map(c => `<li>${st(c)} ${esc(c.text)}<div class="rd-f-q" style="margin:2px 0 0">${esc(c.why)}</div>` +
-          (c.official || []).map(o => `<div class="rd-src">“${esc(o.quote)}” — ${A(o.u, o.src)}（${esc(o.date_lab || "")} ${esc(o.date_us || "")}）</div>`).join("") +
-          (c.fec ? `<div class="rd-src">${(c.fec.rows || []).map(x => `${esc(x.who)}：${x.amount.toLocaleString()} 美元（${esc(x.date)}）`).join("；")}${c.fec.ctx ? `。同一委員會同期直接捐款共 ${c.fec.ctx.n} 筆、${c.fec.ctx.sum.toLocaleString()} 美元${c.fec.ctx.both ? "，兩黨都有" : ""}` : ""}${c.fec.err ? "（FEC 查詢失敗：" + esc(c.fec.err) + "）" : ""} — ${A(c.fec.u, c.fec.src)}</div>` : "") +
-          (c.media || []).map(m => `<div class="rd-src">${esc(m.t)} ${A(m.u, m.src)}：${esc(m.text)}</div>`).join("") + `</li>`).join("") +
-        `</ul><p class="rd-note">${esc(R.note || "")}</p></div></section>`;
-    }
-    // 影響路徑
-    const M = F.market || {}, T = M.tw || {}, V = F.valuation || {};
-    const pdata = p => p.data === "tw" && T.ok ? `<div class="rd-f-key">本站資料：台廠供應鏈 ${T.n} 檔，${esc(T.base)}→${esc(T.days[T.days.length - 1])} 累計漲跌中位數 ${sgn(T.med_cum)}（同期加權指數 ${sgn(T.twii_cum)}）；官方宣布後第一個台股交易日（${esc(T.days[T.days.length - 1])}）上漲 ${T.n_up_last} 檔、下跌 ${T.n_dn_last} 檔。逐檔見下方「市場反應」。</div>`
-      : p.data === "val" && V.ok ? `<div class="rd-f-key">本站資料：${V.n} 檔有法人前瞻 EPS，事件前版本 ${esc(V.base_ver)} 到現在，${V.n_same} 檔沒變、${V.n_moved} 檔有變（見下方「前瞻估值」）。到目前為止，看不到法人因為這件事集體下修台廠前瞻 EPS。</div>`
-      : `<div class="rd-f-key">本站資料：這條路徑沒有可以量化的資料，只列權威報導。</div>`;
-    h += `<section><h2>對台廠供應鏈的影響路徑<small>官方說法＋權威報導＋本站資料；不寫推論、不寫本站目標價或買賣建議</small></h2><div class="${(F.paths || []).length === 3 ? "rd-f-g3" : "rd-f-g2"}">` +
-      (F.paths || []).map(p => `<div class="rd-f-card"><h3>${esc(p.name)} ${p.infer ? '<span class="rd-g no">推論・非事實</span>' : ""}</h3><p class="rd-f-q">${esc(p.q)}</p>
-        ${p.note ? `<div class="rd-f-key" style="margin:0 0 6px">${esc(p.note)}</div>` : ""}
-        ${(p.official || []).map(offq).join("")}
-        ${(p.kol || []).length ? `<div class="rd-lab m">意見領袖怎麼說（個人觀點、不是事實；原話由程式對逐字稿逐字核對，逐字稿是語音轉寫、可能有錯字）</div><ul class="rd-f-ul">${p.kol.map(k => `<li>${k.lab ? `<span class="rd-f-tag">${esc(k.lab)}</span> ` : ""}「${esc(k.quote)}」<div class="rd-src">${k.u ? A(k.u, k.src + " " + (k.ep || "")) : esc(k.src + " " + (k.ep || ""))}・${esc(k.date || "")}・節目時間 ${esc(k.t)}</div></li>`).join("")}</ul>` : ""}
-        <div class="rd-lab m">權威報導（候選 ${p.media_n} 則，列核對通過的 ${p.media.length} 則）</div><ul class="rd-f-ul">${p.media.map(med).join("") || "<li>沒有核對通過的權威報導</li>"}</ul>${pdata(p)}</div>`).join("") +
-      `</div><p class="rd-note">報導裡提到的分析師目標價、市值估計，是整理他人公開的說法（標出處與日期），非本站建議。</p></section>`;
-    // 市場反應
-    const mk = M.marks || {};
-    const usMark = d => Object.values(mk).filter(m => m.date_us && d === (M.us[0].rows.find(r => r.d >= m.date_us) || {}).d).map(m => m.lab);
-    const twMark = d => Object.values(mk).filter(m => m.date_us && d === ((T.days || []).find(x => x > m.date_us))).map(m => m.lab.split("（")[0] + "後");
-    h += `<section><h2>市場反應<small>只描述時間上的先後，不代表因果</small></h2>`;
-    for (const u of M.us || []) {
-      h += `<div class="rd-f-stage">▍${esc(u.name)}（${esc(u.sym)}，美股）</div><div class="rd-x"><table><tr><th>美國日期</th><th>開盤</th><th>開盤跳空</th><th>盤中最低</th><th>收盤</th><th>當日漲跌</th><th></th></tr>` +
-        u.rows.map(r => { const m = usMark(r.d); return `<tr class="${m.length ? "rd-f-ev" : ""}"><td>${esc(r.d)}</td><td>${r.o ?? "—"}</td><td>${sgn(r.gap)}</td><td>${r.l ?? "—"}（${sgn(r.low_pct)}）</td><td>${r.c}</td><td>${sgn(r.pct)}</td><td class="rd-f-mk">${esc(m.join("、"))}</td></tr>`; }).join("") +
-        `</table></div><p class="rd-note">${esc(u.check)}；跳空、盤中最低都是跟前一天收盤比。</p>`;
-    }
-    if ((M.sox || []).length) h += `<p class="rd-note">費城半導體指數：${M.sox.map(r => `${esc(r.d.slice(5))} ${sgn(r.pct)}`).join("、")}（yfinance）</p>`;
-    if (T.ok) {
-      const ds = T.days.slice(1);
-      h += `<div class="rd-f-stage">▍台廠供應鏈（${T.n} 檔，依 ${esc(T.base)}→${esc(T.days[T.days.length - 1])} 累計由弱到強）</div><div class="rd-x"><table>
-        <tr><th>個股</th><th>細類</th>${ds.map(d => `<th>${esc(d.slice(5))}${twMark(d).length ? `<br><span class="rd-f-mk">${esc(twMark(d).join("、"))}</span>` : ""}</th>`).join("")}<th>累計</th><th>${esc(T.base.slice(5))} 收盤</th><th>最新收盤</th></tr>
-        <tr><td><b>加權指數</b></td><td></td>${T.twii.slice(1).map(v => `<td>${sgn(v)}</td>`).join("")}<td>${sgn(T.twii_cum)}</td><td></td><td></td></tr>` +
-        T.rows.map(r => `<tr><td>${esc(r.code)} ${esc(r.name)}</td><td style="text-align:left">${esc(r.sub)}</td>${r.daily.slice(1).map(v => `<td>${sgn(v)}</td>`).join("")}<td>${sgn(r.cum)}</td><td>${r.base}</td><td>${r.last}</td></tr>`).join("") +
-        `</table></div><p class="rd-note">${esc(T.note)} ${esc(T.check)}。資料：daily.npz（證交所、櫃買中心日 K）。</p>`;
-    }
-    h += `</section>`;
-    // 前瞻估值
-    if (V.ok) {
-      const ys = V.years || [], mv = V.rows.filter(r => r.moved), st = V.rows.filter(r => !r.moved);
-      h += `<section><h2>前瞻估值：法人前瞻 EPS 有沒有下修<small>${esc(V.src)}</small></h2>
-        <p>事件前版本 ${esc(V.base_ver)} 跟現在（${esc(V.now_ver)}）比：${V.n} 檔有資料，<b>${V.n_same} 檔完全沒變</b>、${V.n_moved} 檔有變。</p>` +
-        (mv.length ? `<div class="rd-x"><table><tr><th>個股</th>${ys.map(y => `<th>${esc(y)} 年 EPS（家數）</th>`).join("")}</tr>` +
-          mv.map(r => `<tr><td>${esc(r.code)} ${esc(r.name)}</td>${r.cells.map(c => c ? `<td>${c.e0 ?? "—"}（${c.n0 ?? 0}）→ ${c.e1 ?? "—"}（${c.n1 ?? 0}）${c.d ? " " + sgn(c.d) : ""}</td>` : "<td>—</td>").join("")}</tr>`).join("") + `</table></div>` : "") +
-        `<p class="rd-note">有變的那幾檔，家數也變了＝新增或更新了報告，平均值才變動，不能直接歸因於這件事。沒變的：${st.map(r => esc(r.name)).join("、")}。</p></section>`;
-    }
-    if ((F.next || []).length) h += `<section><h2>接下來看什麼<small>只列官方已公布的時程</small></h2><ul class="rd-f-ul">${F.next.map(x => `<li>${badge("已證實")}${esc(x.t)}<div class="rd-src">${A(x.u, x.src)}</div></li>`).join("")}</ul></section>`;
-    h += `<section><h2>事件完整版的規則</h2><ul class="rd-rule">${Object.entries(F.rules || {}).map(([k, v]) => `<li><b>${esc(k)}</b>：${esc(v)}</li>`).join("")}</ul></section>`;
-  }
-  // 現在的狀態
-  h += `<section><h2>現在的狀態<small>只放有官方或權威媒體、程式核對通過的答案；其餘一律「官方未證實」</small></h2>` +
-    ((J.status || []).map(s => `<div class="rd-li"><b>${esc(s.q)}</b><br>${s.confirmed ? badge("已證實") : '<span class="rd-g no">官方未證實</span>'}${esc(s.text)}${s.claims && s.claims.length ? `<div class="rd-src">依據：${s.claims.map(id => esc(id)).join("、")}</div>` : ""}${(s.media || []).map(m => `<div class="rd-src" style="margin-top:4px">${badge("媒體報導")}${esc(m)}${(s.media_claims || []).length ? "（" + s.media_claims.map(id => esc(id)).join("、") + "）" : ""}</div>`).join("")}</div>`).join("") || '<p class="rd-empty">沒有資料</p>') + `</section>`;
-  // 官方發布（程式直接列，不經 AI）
-  if ((J.official_docs || []).length) h += `<section><h2>官方發布<small>程式從公司官網直接列（原文標題照抄、不經 AI）</small></h2>` +
-    J.official_docs.map(d => `<div class="rd-li"><span class="rd-t">${esc(d.pub)}</span>${badge("已證實")}<a href="${esc(d.u)}" target="_blank" rel="noopener nofollow">${esc(d.t)}</a><div class="rd-src">${esc(d.src)}・官方</div></div>`).join("") + `</section>`;
-  // 時間線
-  h += `<section><h2>事件時間線<small>每一句由程式打開出處核對後分級（台北時間）</small></h2>` +
-    ((J.claims || []).map(c => `<div class="rd-li"><span class="rd-t">${esc(c.id)}・${esc(c.time)}</span>${badge(c.grade)}${esc(c.text)}<div class="rd-src">${srcs(c.ev)}</div></div>`).join("") || '<p class="rd-empty">沒有核對通過的句子</p>') + `</section>`;
-  // 假說
-  const ref = ids => (ids || []).map(id => C[id] ? `<li>${badge(C[id].grade)}${esc(C[id].text)}<span class="rd-t"> ${esc(id)}</span></li>` : "").join("");
-  h += `<section><h2>深層解讀：四個假說並列<small>不下結論；每個假說列支持與反對的已核對句子、還缺的證據</small></h2><div class="rd-hy">` +
-    (J.hypotheses || []).map(x => `<div><h3><small>${esc(x.cat)}</small>${x.title ? esc(x.title) : x.title_blocked ? "（標題含敏感字，程式已擋）" : "（這次沒有足夠資料）"}</h3>
-      ${x.summary ? `<p>${esc(x.summary)}</p>` : x.summary_blocked ? '<p class="rd-note">說明含敏感字，程式已擋。</p>' : ""}
-      <div class="rd-lab s">支持的證據</div><ul>${ref(x.support) || "<li>（沒有核對通過的句子）</li>"}</ul>
-      <div class="rd-lab a">反對或對不上的證據</div><ul>${ref(x.against) || "<li>（沒有核對通過的句子）</li>"}</ul>
-      <div class="rd-lab m">還缺的證據</div><ul>${(x.missing || []).map(t => `<li>${esc(t)}</li>`).join("") || "<li>—</li>"}</ul>
-      ${x.dropped_ev ? `<p class="rd-note">另有 ${x.dropped_ev} 筆引用的句子沒通過核對，不列。</p>` : ""}</div>`).join("") + `</div></section>`;
-  // 市場傳聞
-  const rx = r => {
-    const R = r.reaction || {};
-    if (!R.ok) return `<p class="rd-note">市場反應：${esc(R.why || "無資料")}</p>`;
-    const rows = [{lab: R.in_session ? "傳聞出現時" : "下一個交易日開盤", t: R.at, fut: R.fut, breadth: R.breadth, ai: R.ai}].concat(R.pts || []);
-    return `${R.note ? `<p class="rd-note">${esc(R.note)}</p>` : ""}<div class="rd-x"><table><tr><th>時點</th><th>時間</th><th>台指期</th><th>變化</th><th>權值 200 廣度</th><th>AI 核心分數</th></tr>` +
-      rows.map(p => `<tr><td>${esc(p.lab)}</td><td>${esc(R.day)} ${esc(p.t)}</td><td>${p.fut != null ? Number(p.fut).toLocaleString() : "—"}</td><td>${p.chg != null ? sgn(p.chg, 0, " 點") + "（" + sgn(p.pct) + "）" : "—"}</td><td>${p.breadth != null && !isNaN(p.breadth) ? Number(p.breadth).toFixed(2) : "—"}</td><td>${p.ai != null && !isNaN(p.ai) ? Number(p.ai).toFixed(2) : "—"}</td></tr>`).join("") +
-      `</table></div>${R.low ? `<p class="rd-note">之後最低：${esc(R.low.t)} 台指期 ${Number(R.low.fut).toLocaleString()}（${sgn(R.low.chg, 0, " 點")}）</p>` : ""}<p class="rd-note">資料：${esc(R.src)}；廣度＝權值 200 上漲家數減下跌家數占比（−1～+1），AI 核心分數＝AI 核心股當下漲跌的綜合分數（−1～+1）。只描述時間上的先後，不代表傳聞就是原因。</p>`;
-  };
-  h += `<section><h2>市場傳聞<small>只寫「傳聞稱…，官方未證實」；附出現時間與我們盤中資料的市場反應</small></h2>` +
-    ((J.rumors || []).map(r => `<div class="rd-li">${badge("市場傳聞")}${esc(r.text)}<div class="rd-src">出現時間：${esc(r.seen)}（${esc(r.seen_how)}）${r.where ? "｜平台：" + esc(r.where) : ""}</div><div class="rd-src">${srcs(r.ev)}</div>${rx(r)}</div>`).join("") || '<p class="rd-empty">沒有通過格式與核對的傳聞</p>') + `</section>`;
-  // 台灣供應鏈
-  const S = J.supply_chain || {};
-  if ((S.days || []).length) {
-    const ds = S.days;
-    h += `<section><h2>台灣供應鏈：市場怎麼反應<small>只用資料庫算得出的數字；依視窗內累計漲跌由弱到強</small></h2>
-      <div class="rd-x"><table><tr><th>加權指數</th>${ds.map(d => `<th>${esc(d.slice(5))}</th>`).join("")}<th></th><th></th></tr>
-      <tr><td>當日漲跌</td>${(S.twii || []).map(x => `<td>${sgn(x.pct)}</td>`).join("")}<td></td><td></td></tr>
-      <tr><th>族群（漲跌中位數）</th>${ds.map(d => `<th>${esc(d.slice(5))}</th>`).join("")}<th>累計</th><th>外資合計（億）</th></tr>` +
-      S.rows.map(r => `<tr><td>${esc(r.sec)}</td>${r.cells.map(c => `<td>${sgn(c.pct)}</td>`).join("")}<td>${sgn(r.cum)}</td><td>${sgn(r.foreign_sum, 1, "")}</td></tr>`).join("") +
-      `</table></div><p class="rd-note">資料：${esc(S.src)}。${esc(S.note)}</p>` +
-      (J.tw_view ? `<div class="rd-view">${esc(J.tw_view)}<p class="rd-note">這是市場上的一種解讀，不是本站結論；不構成投資建議。</p></div>` : "") + `</section>`;
-  }
-  // 擋掉＋規則
-  const why = n["擋掉原因"] || {};
-  h += `<section><h2>程式擋掉的內容<small>原文只留在不對外的中間檔，這裡只列筆數與原因</small></h2>` +
-    (Object.keys(why).length ? `<ul class="rd-rule">${Object.entries(why).map(([k, v]) => `<li>${esc(k)}：${v} 筆</li>`).join("")}</ul>` : '<p class="rd-empty">沒有</p>') + `</section>`;
-  h += `<section><h2>分級與關卡規則<small>全部由程式判，不採用 Gemini 自己標的等級</small></h2><ul class="rd-rule">${Object.entries(J.rules || {}).map(([k, v]) => `<li><b>${esc(k)}</b>：${esc(v)}</li>`).join("")}</ul>
-    <p class="rd-note">出處：根因已核對 ${J.sources_n.E}、新聞列表 ${J.sources_n.N}、搜尋答案 ${J.sources_n.W}；公司官網網域（yfinance 登記）：${esc((J.official_domains || []).join("、") || "—")}。
-    Gemini：${(J.gemini || []).map(g => `${esc(g.task)} ${g.ok ? "✓" : "✗"} ${g.secs ?? "—"} 秒・${g.tokens ?? "—"} token・${esc(g.model || "")}`).join("｜")}</p></section>`;
-  h += `<p class="rd-foot">整理公開報導與官方文件，非投資建議；不寫目標價、評等、買賣建議。涉及個人的指控以官方證實為準。</p>`;
-  $.innerHTML = h;
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "l/odsRfbZYd72zHq", "ct": "4esOzDfIjV01m8jNMQQ5IEOtONHDrVe8gPjKVQ5pk0VbzeNB0c+P18Enk2GSxD6qYwkog9kbAqqJOUzE2v2ejhf9H1MwikeTBb4iwhBLDS1p/uYk+CdW2wPM/y//7fpLkL/+blyqMeTbZeGBfnH8AsGuEX7Fg2CwfQoRc27CC9htpTZiuF53UnfbQeu1QCnMz0VeysFMOxTyllrbdp+ro7yBD3PVZHDnBXFipc7h5KEPzUgoeWiesgw+3rkdkoDxt/6wN4FsNlv8C+WRMBgyIlpeKpkkiI+IC9xMaGsCh3BqsJClY/ELGTxO2J9cmXFhJ/vpjkbAPwjaj9P6/pZ7YhQmvaz+Gp5LVM790Dip3gajnXVRb+M0ZPXicweVbrsXS3P8U9F5XqlvzLLak3Il7ea1l2PqaIn9EE1V5ejeLx++qzKu+v/GHoTZ+wFaNx5YG4GfOBY2h2GeqUWiv/9gWw2rMFTtna6pJbZ66ZfD0PU8cp2fPCY1SrtBvWenmKnwcgzeuSls/T6qrUQCBEIG52UvvNtZ08BgpI37MHWQRMe0p70GkvA1csOtmf45vkLZA6xgzh/R1CqLsc63xeRiPJdxRwDBzEXxHEbjooFKS3ryc/aTdA2nq5UaJgfTIJlG72NvDRgI1IT+AJhh6gUgEsHzKWU7JcjtPoq6TLktoj5nlZwRke7FaWr/1mDjloD+TjEHzseeEzvJuY8Aww8DQIbsWD4hMD2t4eCNUV0dIHzv2O9WGG1Vr3hmNdNVKUX5qX2ok2m3ssoi+ihoTmShGQqazSdrTfB7z5+MwIBxH9TZ/DT/Lq7anr1FYuoFjmeAyQu3HiIxNN4PH1PatddGMOA5RhvwJ2vzTzAtXQN6dpeVC4b49/BuwLSdywQEhxDs40Q2A/DL1tf5qYdlh2E3d9rmxscG6i/TWknQ/6bID40tey3DGwG1Y6LW57UXz4To2RLfO6pniicl8KDVONKX4TYnRgv0m8cD8eQ48crg4DIRwjUYxT1oy2x9Q7vKLe7mQJaCtlOXvBg01cHArhpT4YoCASCKCpDMEfDXzHBGYbSwvZnX8Uo5DLL1LTuPgpAmAzVcpYVIk+6G163X1nf3AsDVLyY2JMBicrRydC8bLT2R+m4aaej0tgS4ETBWXpKtKO6uoKjnTUSNw0+sbVoq+5t1Za8tE1sPcILvJ1qpDor7Pty5IMcDEbsInLZugxDDZ8MQGsTxMLPDgJbxhzhjiciaCqVO8aRug8d6k2lCJZa57ApnNQmdV7j0sGqKnTeIZsDWpId8kcdMk1wG28bIoG9SVh3XcMraQdpZpCQLyC7DDZMu9Z6i0UhlGkWEa9GUYhxNh28rVa9QOkKCYxCVUNDvzoQ/kTcKApWfONx4sxdkND8YZWULeXu5ROUS4c2ExiiOFTVA8DJ3mSXyJGOWuIOc5vBYeP3XORn/yWdF5RaFjhn3D/frUl6zLUvkPMEohmHuZPnvSckAbRJ35RkM7NHC1MvzlqrNHtN4leILbIyQk6hZpOQfS3TITGbhTL2ge3404ZdLyTNckbZrHD36bLOJnohSXBSxvE4C23mTvOUnfs+a0XskIlrqrMEWk5sTPBNYp0tGIpgVUQuNX+TQ1pjVOUl1FweACZMvQcKHtxdNEPpH2ypTa31e0eVNJWTUXbhTxqaay0xpXVia+hcddxnF+ZmJIzsxBlrqkpSUM3X5AAYU0IYudWelY/bMkanqvHIeu30TUAUOWpz2m8rhZmJgnDENtffz8unJMU57AUtSLADl+Eik4t9x3y6vSh4ePtyJIUpuJTpqg4KeKBn9ZzSVWwkEkhHp++6SWOZaL5cjZiQCEt++dlWoewgR6jiBChDHJIjq3cbcxxD6up8vB7iZliMvqMfKyNnnprOaWLYcAE12haynj7bQN38aI10v2yef+JH4Ud86X44UjGQxf9Rj30QHR2Bp5uJOa1//LGqHDTIb59vddAdGpO/6yTUOoFuzDJP1VUteS4JSiQCc+N+bdE/lxCPgZGpX7WxVTdv4gQam4B/RFZn8CDIcPV6/4Co/LsdDLOkfpaK/myIpGx+V9ZbefPz5cH+iSb78qGHp+5nBhPoNEaz22VFb98w46iUkM3akASVg+xpiSq7zZyVIWbvb1Nip22Dz2MKTZoB4+Q7VMJ+I7JZCYySAvsZJwz/mPMCfS8IZm34+DkWqBqwHM2chZWwz8EXQ7xptyaJsP+ODDTyMl/5QkI6zzX+SeCkvxSB8k9A414tMRfGeId2hj6kkEheBwn+nJiXl7njAOdrjOy5EV/Wskr1oWBbfb04Wsy02jGN2jT2Q6GkZO7bhf/OamTLGrMYnlX5FpOyIzIqPMtnflZ+h1q7rNCpLBUeXZM7ztBdy2FvOnt9Mbnf6AXFiQ4nk2rODA4cLnxCQ3LSqHmiWuqz5Ib7XyQHSTxekSRzLv8BK088lztu4N+3g31zv3a0qxdbBDu9F65SfG1EzhaDb18XtvDHC3xie4TDZkv6jl+9ai0e+bHEjOHxlbiXUIOEOhUMzdU+7BT+5CNBQ+aTJ1zRfJVS0SaY093SbxWmYHJOgnU34amD5z2qUg0kS/CIq1f0150Oapz+Blbb1MeNzur2nxtuakoXgveHqsQVb31ZEZBSOsdSM5io9eZWtcz+h+nTtYTP1XYMxCrEUt5Kf4vOaeO9/vIQDiElkR4mzrvoTRFJPDym6Qd7sRGs0BVAlVvD6T5g7xL4tiLUCu0bU2qaXlUFexEJUmyE8/RjoI5l16UX1+0gIg8M35IdtzwEkkb5avEKB3PfQmDY4RxCpPU7DdDiDBi/MePFV3KYFM0ZGvzkBtjwbn/nYonC5zdCpzG4dT3UuzINrzIY2skGvaB7ll+5ihuxrRvzk2NVxacX1P9S+K9/zNYaWEKUjT5q0zZR48pocgRh/lCYq4/Dm9G5RegYHi1KbCnVY6MqRoWaz3K7UraE+dQCVb9z4lpt06IycrpjJN4twpfJ4DefHQv5MwWnVXWNim/yuL2uImkiidH4aIIHiNm1j7vjygQrGJtcOnf5L0w7MnqdYCfrlVEvghhZMflOYN3IDH6R5+Sx6iI/2sNR0FI5Mh1qgk5yyWoio7NLLORA8by4qpGKTHaAWO4nU6O7LiJhkmCxlLKupJlFfSOVIpAhGceKKlXo55j43fgXJs78T5qPsL/gv49xUHc1NtX2PNfZGG9Ermnb+nqjso69gJRZ9f8tKsuALbPOF1VQupWlYBJSMH7ajoN2cOwV1u+URhFia9LiNZ1ifGUXeqwaj/l1ktAmhs/l3LZIf5LYAnE9fLLOLMJJTbSnysO5CyhJDyDQyKZXDtI47FHgVA86oa3uplan2Kzf662+fQ3maVeukmCyvyAcq6vWRQPJ8/hLYugJKmNGH5WNYPjHFAqzzECGL+UMeMOHm4gdCedKAk684Y+QPa1qJ9mt9njnUHO/8UuJd+J6AD7t1syzKy3Kc+rh+9AV+KPj4NUZ5OcMuvnmFuI047v6msDrHQDUgdtAjCn4Y8E9fjIc5YEvMRqHc/nLtyEr5QaGQlX9CWbSLLeGswyZNAGKrGE+LVd3t17QrdhBbAZsIMUrMmNtewWeL9IarDT1xxmupRGcgh2i3lOYzLgudX9K/axeAI23rx45VkvD2IRLfdbeoZmek4oVnEcQDWGew6V40FxDodIE2zRYlAv1N+vGOYZ6y9fI8i1oUeYeevkXrcWgh9bqxlRKgkTdJTxck4T1BkFVYMqjX5e+lD8ojjvoxStRR6FQX/PcpGfbCpMY44ZYu5Gm5nbR5qHED9rXsdFJCDAWoycpMWteHTeSYZihMA8BqouBChOl0rBUYbRWeUJgNCwxWlG/V5K7bsa22NiUplxjkGTLKCycjUH99T2Y3dVCrh1TZEKAFaK6YQazMeLVhKsA/l+tjtk41rPyotWh+uO3UADqVjGjtW1V7AODQ8oikcQ0tpp3qsZY77tgYl1CPH0ZDnW1y/8UP+F6eqeD44yR+Yyy6kWdcm1CUwTHQzeftOeGwq1ABDZtyfmZEMt5409aDkFbXxx4XM/xj/BrUj8uPbgFzJ3z0eXfFMpLuPmR0tmTOYFaIj7xSfz4sw5O3FKxC7N5p7ocw/AHrzMtMlcja12xuLn0q2WKGZ0WWYg3POMukNigYVmqoAXWA/biRtiyjnj2eXNXiU4xab1SYbMtYYtecd819krYm1GIxEWSfy4pVnTjK/DTkjGURChuc/TaT8Aj8LB18+wMsZdYQHXPbphiziXLD7ZrQ57JFHHpcNm5hM1MTPqtD7+8PQO5wVJq99LDX4g6xsVR9Fx9mi72Bvn1jfmVAj4DZjrCVNVg+93i6xhL41+sMKcYqA60tMPmVkV8sMY7bDtJ6L9lfx52sYY0KowNLiadpZUij9ufJBr2v1PCo/m9I1NLzkzBSRQzo2GCnr5k8FonLpEY1rkH1+Ya+UWuhCtK8MtC+CXWbJ/fwZonKCFr8mNodP0n3ogSlRDPTKwBWFqsqYApT7SqDcsoi6XT6rCQU3mMXkKn+PuYCHcqMvjwMnlLgrhP8to+9v3VoiWPzkbq517q5QUoSckXOO2d2vntxEUC7IoLt7ds7u1m4+yetme1/tAnL8quTxDSYwEbVo9anE0lXLjhVyZTALBBBFnN36mNx+SMo/P2CCdgIz5LSuz8wiOGK8dU72Z2Lban/a/+33pb9YsMgMDUU37wdWAa9xywraorg7Cg1boz9bOcQ0k0wuwjis3PHCvmKFTduqkk6Ls2gyaylPP/EcJ3vB/PpZ4UHO5rs1haJntQT7VfKhPP1p84vYol8cXrcjiYNoOXiGIfsE4gEVW5bdWd2BXRYHZd8kkt7SJGNKKHxUOgbHFFtrI5rH9FJNiJ2BjuJp+pIE8j0W0klPuKr8hXZJKUWpB9NTMaV5qlzduKpfMjW2ojQiVne2CO5oUEfn2/IqtkvO3rqN+AOuXPpTk7eBhTCU6D49dwEtS31SApPrYaPlGC1vt2ODprLQ7NSplXkyquzFUMSFJFjqv9tut/lbqtswmn+OWW+r+GgMsn5FODL5SJNvcvl3XmKJhvIZLrhq3XJP6hmW5aFem737IgQv2CfE9Qc5bA27n19XKNfX8Ov5BfIbLOFE6xrmzTec9fOP2lMFgEsv65Pd5r8p62uIjA/BmUbmfpc0azfRRM7dXASjP/QNQHAF2VIvNtN/RQ2NVdZR1svdT6iqMKVrzjmGr3/1LubO44t0vmudxhiXS9jUPxMpzTAtM++qEa1pwnh/mIsb4MonuCFeEy5tNjHDxTDyZazCP1QvPncOhSK+JoOCL9YRdUlJs3ragm/4GrsZcHhL9eqCnp3bF4/X646FnRhaP4QntDkf3Xigrza7h/6xEdJ2XYqbPH/XX+11IlGeoKY1pAN4BVj+hX2mMyw29E5dpz26BnfXr86+If+Wnwji1twVPa2jBn0TEzSxIgMIeeIHhNm82WcKW5RB0TjwpCyyzAs8raxvChQR3N/sX9DfCyW4f704+jXG3CIbkJa9N5vVdAwg8I+xhtYhuO8VTu+/qyRJu/C1GtK0hfvhrSHi1Lny+ikfFj2mRMOyCOsEb5271m5reSwXlCHQh5RWUqM8arf4gi+dgTASwdc9Fqk8DnpiFE51E9e649mM74AdgpeckqVxQlpIyfJvxdFZkqjSO9N/0E6xqxV5kBrpBKFhP0+y8DuUdp/yxf/xnm4qtAE+WBhfNhqz4Oj11CmoTuyfqIeHngNbzof6LY0MOaEoSbuNwYG7plZan9c7M98pAQ0Og5LXKLV11i6cf+fEJNuFeMPpE89X09kK/CyYrGHwBSI77ikef1XTsXohkNCCvh375zBg3/TBtBpjO8Z3wNkZJsJ2TXPfkm9e4VzrQv07unQGeISFEzMhCyEmLyF9Qzgbs08hyj4TQ6+ySe0PxjcGqzl/XDKFbxiMCiHxybSz/wg5WgwUTSY+WYAp7iY4aOOfJ6eQhKx2mLirmC0wE+luuk6496L3y5m0ARE8wqB8OTLzrxM498esm1SPo9xa8qY4DThkpfwXca7b64/4Okk+PGieF2uhyi6MP9A+YoZxNIGX7LfoTcWBQlpPuJ1Zjol4a/gXFrF8Cz7lDK11FZgiILdiXAki79Y7OpY+IluDMA7fKSSy7jrbHDn6dMahq3LYLIUFeWKSb3DSMKC0kBzajgHwtD0CbGcuoNT+lEYUaRGs/hbnhdAkINhGHkRQSw1rpFLkODV/NsdxrU7Ec0GZ9abTrTgUvENvSbcOOt+tKqA+VaCKS61+tZse1iGv/T0GT9NOO9Las1c2KK18BZw0V0p1A8883RrRq9n0lpfomP8mfWSV1CMDcpnz4xsr0pK4oR8+Q6UE4VR0WLzpfS/jin+lESkUUCKGEAmnfqzbMAdoTsSQ04yP8eQmzKY4p2cmlvZfjCPD/SWHx4johTRAgXFlYijgdlnHnGMShItiGePdkN0K/0kPvHC2fjjeFPdZlOuWn5geDNDEP0afLVbds0siRQoA30dD4v+Zab7tOqa94mWqtDiTWe4YC4Ri3DZq1x+sR3xjtUQUOG5W4DMcOQ7Ied2UXjH5sVEurZ94hTX/If0FDgF4S4hHRSWsrYwwNlixEufceiPrA/U3YPFjq8X/XmI1dH+g18K6wKETV6x91HMsX2r5z8Yx39Yg02tVrIe5hPQw76fhQgf0Q1KrcgtF7qJoU2qO9xzvmpVHHmj+6ha87KEAdh8Qv56GfI5zAVFHqLWiFbyJiPSe3qZNLdwAngb9T13btXMlmF1UN7l7eNQZqQfYg2/EZDzAC2nWsrisjtfpaGUFEkVASEdsgbMYMSlAGjVQhplobeq4VGbE1jCICnbKm5YHu6qQUsl+qa1zrObsVYExV/T8J2PNYcAeQchq/ZPU4yGLe93kbe+LA7KK9Rih+J/SmJN1CSTPgVrUoBLb5kcoZP8R91jICGEYgfzhCt/AD86eqKuLcKqyyquXhW+N99MQcOKg9mKOaq6ERm3UGYI/abbF0J2GAjsJK8AamxIrVKz9L7sgnoYzBd8hVbgLRUiicGg8xWdPXAM03jxfr8B92OoRb2LLdW72HYYIn/hSQIRHbVSoG8PsrWJlIsvYoNqfnrbKLXNWgugsR7wbocRiM9dIXew2pHZVWMasi/4xWTi8/14ljt5+uPNIvJp6t6QdbYYLqRnLwEaP4cL3qt89L/Bt+0vbhaeVuFlaYWds1gdCVS2rFodz4WK8XfshWVQyiZAnZ/XuwnDtzsmfQN9ROoXdA4SBwrkxbn9FZjbQMYWfsrWVP5yumc63SXgNXhzFt09Yl4uVf8fj3jlLLtSS0hg04811eotdQWAWZIGuTtw1VHrQXb8wXTAtMfOPT3DOsmN1SB/ifXpwJSLtPYwyJhNIyiG4i3OH+ZKjwtYLU/U/ME4gUWBNBjWiqWgTJzlFQVuQ0epgaG3MAQ9ubVyawJZNmyWQ8QQt7U1M5WxeL2BhdS+JW8shipE1uRZxrTelpJRDJ0cewQGlDyksPE9iM9pcqqji+LqQSAHL649bFBJZD5C5mKNI8gYF8OihBVPPYSMDrFWT3bSHYpj8N2dUUH88GWgUv3XC49WjOOPgvCG3YEV9GKIr9VKk+gqdAyTwmt4aaE8Db9y1nwn6B/e9wSR39FkgntY38zxvNZh02YmFU7l59CSu4hIi0Kv1AKJ7wdD0EHlAtafFqkcNuVRtln/vJGCurA+GOjoVSWqcNSZjhexIgcoybBDGryguGS8yuBd7wE1nn8v/lLrm6+YWZUwjou0HOtz7TzIAyQV/G3+YYTIh8XkwAcCC1USNCkWRH9nhtGdM/dtNrkRWXVtzh//V7zG6d/74L12Fp8+H3U2Vdo4DgP1ccGrYhMYaXWG6VU3hulEU9FYBqX8cTcRdEEHPUnnnU9bHGVTKb3lw4Jd+dbni04/RsSlU4MM990k+C5sqTxj3zovElWoiEdy5AKpUiYGYrrDSFTBaQWRx1GGVnnshvf2fw0MQvSeoBh4DjRoMbXz904N5MTlESyOexvc1cNUEMXV3YxNLzkrnthtc87m1s/djtXqepa6PwkTIzmXly/SHc6I5SjubkfjCo+o7b4oDqHmcgfBwS1UNKaRXL/ezNbpcKK2uPduTarGVcisvXj1aKt3XjiIihQDz2sxI+EVsJCHdMx/5/xzQQLX1eQxN72l3EJa5v2SKChnAHYYpCQiwyJ2K34mdRuIIpLJWQXmDdu36yabmCUN9yHBifYguVE+PrC/rTX/hU8HiLEFCzSnOYv1qCnsok/9mwkzWlere81RJY9k4yoVOoQam5K6BrjzE7T89LwAf7ybQOVYrRsmYgBlh+L0eddwSl5YudMIEzv2xob29b3YOOo6Qpj+gUj/yBsC9tE3J7VUM3M5aoOdwOPMKGEQzjgfVs2/H6P5SWUDCRtb8hyVTD8rDcWW4kWcp9+ppvZXxdy7ppAS8gzbyxb1Nz5Qsp0uTdNtq1M2xOubudeSDAXjb/l59COCOtvWywXdIirdUpzHH9KgZEoIpzUEI7birP/H6iRcOfm0QMd3M8pztSmhKbO1oe7VtV/RYQgPfXwxDmTmSuKF4QfmEJDD2PNYZ8F3GdAbmbyJVR564W9FWousoMxJ/nJgtjx8UnTlxOwgBOqRd2Wv4Z6QgnoTDuxqZgZBARtr/UTsmysUy1ClIPD8ua0joqajJTxv3h3LcGp3MAhLkB6s2onIUvUe8GaHNlbwRNUA2iEZpeBe9lK209rKTgvj8fHCNsW3idsPyW15xIdJkOOJez4C1xM4Qe4GgAsMGrVnCc/F+EXWbGmt+JAXAmU0jRdQKAHLzCK85nt95qQd/ogir9uZ3YD9g2LHypkbaA1555LC+PEz8kQfrpr59UvT+XfV778x2yy7Cac8/9hwq5frtT5GQcJpEhD1/IY/0INn8nGeDvV3c/80rdPT5fNMirlYnbPetIZPMzewVDKaYBYY3j9xOos2PuvcN3N8lK6/8bDcTILSR9Ea4/jngOKjYLTsr/R03QVq9gxJfbBc1BkXeS2ESj2UIs41Rsp6VCd9xqy0RibcHhFCtDDQSprH4r78r6w88Gt5u2Q0k47JL9IaySrhkWntJ4CaSJspbPD/yXhxK07kSdmDf+xswfJWO7LuN9R4/hr4ifeTWIxpY2keaejNblfRUWkCeM+qstn5GUGYyx3bVPWL+GqMN1skjAc23w4thjZbqiz6BgLrdAUDe+FPdNoTgrm79+islB7S8ioObO+sYvKGT9znITrJ5/QgyhHlAxg11XoIFIxWevVBgUxaM2LyQ9a2bKgCmtxb5K6uFyhUkirLPIeuVQBjBunhPx45HrYR+s+IdWFdOErnMUbeKDS+Q2WvmGyEI3OrJvcJZVpDvn0ONKJxAX9leZGWl7kQJqTFkBKPYqyhZ1krw7/ZksgyHWpF7dOytr1IhU9Imkyvmek1mW34NMjq5jxBtxc+pJrUxki/2YR0lVGeV9etOYW8Mobqe4hJLRRLercqW0X7ulNLMwutDV7rzdLq/0GZDTDEeP4VW5gvybCjVUDeou1mtuBs9NVyf7iucsoSp5J9hjuCTgm3YYT5KX0+go8fNEVJ3ohapK03sy4ViF+HBo7WkWgewJIBo14nwNd8BiFBcKOXMGHe/V8zf/L0ZdP+GcV+BfuJ57rGIxz9QZWQmSn7lo0HTudQTugtILjd6mABYqXkhgJkKqpDsnf0XN/5q155P3HlEVqKxS2JMRfTpmI27DEd3jvX9Y48DFKEtQaSZYkPQHImLcbPSxDxQ7x7HZ071/Nept3v8HsA7VWzP2FJNSgzFY2i+WMS+ggx5b3y+452xskxhPfBIhg2LYocFPl8YDD7v3TM7VHlLkSsyKOCRMobc21bZKNNKhTaEjZYtKAlHA2zhBD4SYH838RS0cwhPb5BEMDH5WdiWzVSiHhC3wOFpCpLI9x6v8ARqnjIreG6hJfRaNMnB8ChnTxmXKdiksdCR9DcBjlvuD9JHZpOspkeQ76uyifXf2/N3wUcaa/At/Bn92hQCObzbC9EcWulMBLc+FJntQBgRpJaecfONHuog9Rh9etKNCA0fMqlQJBYn05+OHkrIwQHBAAczu4KidX9bsTxGW/DuwtilQWqPufD+eE6vSscv26XIZWBR2EpGvDCXo8lN3vZexKa0327V3++uKvMHB7qlaE4f2VRDQOORuDY6lnTNyLzUf7BCsjvPiDAMllTHBeT3YjVxU3DW5fT4yxXgVx2+iZxciZJHpfLpCTDW3iIlHSI/cvJ2mtPFuabqHMLFHYd67Bk1xKHC1Hafuo03bnY1XDZFK9r7Pzvt5m1GQeSMXdItbS0On23rlNxB2msd2V8/ThKDVnA2U9SJAd3UYzhiVnZ77t8DcyGvOq2sUihS6qW7cEluy/06I19THlUoJaEUTxsx3jv2B3QoyYHOf7fE60nGRLqnSc8Lezl8+UxPkxc48myCKmxvnsygehh1mrPJDQVLNWVGGbi/3fFyYmC5Aer61OPOVtkh/b759RgjIgrDgkyHlWX+sp72/SWB3n8NSeAP2fjAm5NdqxCDvu2k3tSBzmq+Hu0mwU+urR+4fDjVtO8ORx4g/MhAB31BQFCAHiDzRP6cmGAcDMFGFOnFhpgKV6vwBy0OZhwgQuGaatJ4GoKmcM7TMAFVXPRnouypIokwtMXideRxEYgOXxKvaT45n9/qG/Ta2PzrcdRHVCu3ywmPDgYq1MEMU/F6HKw67KJkL3GK/fQP5kU9wgaxNX+RxO34IXGECBPEyKTtz7vIJ1smoqtCusIKo7BtYatnBdRwWv8dFLPb4vB/8WZlN0ij9jbjVSD5eO7/1sds1s8GC2PfvYR3Im8JIT0H47ZO5f1H8Qu9nSAf88mqVquFx6shNaDiYw+OcH49HHlETF0Q97iPl09k1R9ZCg7DL1QeUQZTjcgNs1efNyVQTKWTfiMxsqd+vZtBJs7UQ54WI+OH2nyeq0lorhyRyHnGSCZB0Ep9lqNJKIPI/w7f2WkiNLUPxQkuh1z/PqYbsl9lDmL5EpLWMzA2DixeHKCHhu//0p+VLeS8kyYPUBbQk48J9eUke9fNwkVDHFeCB49B/3hsaXiJ9yvCQILA9YNj/iS1B+ZV0T89xD3KY8nXGYx/ZwxT4TIZ/BnuoagDYjpTkn6EOi+0Nh9Ce+adh7LfzSrM5TrLolRmmjiRxWh8iHAlXf/CTHlHdEK+I9S+fxKJ5an2sfHp9n+aH/fmoaHp+MVuWEpGjJfmB5CMEaPfrBXjGepXozwsAAkSJ6MKxKZCgZKfULeww4evwyTfEbH5dwkkqk9WGy6pVeFc1Y1uYMqxVZ2BaRIXWczuyoNQijJM6uEyBL/CMVRdj5ZKmo7wwf42WYUMpAGki5ehrTMIPSkLShEKMJKZtoD9du5nyD/sRQ4l6xzA2KhxnsWb/WvsSmZvv40CfAiF+C7qHXUXrDziKGK+w0zlNypOZB3P5++wgbCptnqf92H3ZYN2CmM7hloISfgd/WOHUWPLPuHSWCZbyw92vMQN+5/c2tnWrsLekWQASX1551T1JqDl9wY6x4fdiLFa+qmPFEVX4ljXShXq7GNMTBm7h2wepFaYpaJIFrx2mlxwdZQqyo2mCT9vByzaoxZZewyJrKYYJQBXJkeqAwoRD9D3fxN1laLbrbNvMxCkrFxKATVdrWBDmv1+8O3AQm9dVmy+uVMHknBO2X8kiHH4QvCbCOedCPaVLSyfL3M0kgod2lweeCyblCHQdV8DLN6O4HomMEN/lbIFzJMb5c976gGboge+QFyJ41HeK9uAHCP8UlsHNeF6DQhviPTxEftAxTAO8adYnc6BZTxq9RjbAoKs0fpetsTdjw3Q28DglZdsmEt/fkcZF6oSspyO+NItJjHuA9Zps2VwMvRIu5Lvpg7ce/R6MBQGsMyr/Dh6bfUcSsbXMBhwMT3JJCpnFAjbEfgKjdzIuQWpJ2RT6YOjYan0nCWUXkwysKff1IYEYexZtFv27BRyn1HkBwEHn99qHItbXvFRZHHIBkjsoPq6ZP7ngu1szWyivpcb8zpmSDohr3vrClAsYAcLL+eeDEm6/AeKwhUkutsb6mCOiXk1ANrRJaBXzd4YPeC+7KCBhrNpg7PAe9JUDjJzIreGXve0ZMrpvfm0La/lskekSsSqBu94j1EEIwvWXrhyTNbxe7xzOeQTpncxZiw4OiFm0bsYV8mHU/awCpdVV/GAMw7zN9uHeGjgQ6CGiUbE+eQmV2GORX5auCqEA/BXFv3cdYCtnQPWXYALBQ+Np2nQ+zrALIFZ6hLoczTGO/H1Ek7djCYAnwwd1rZjqWj+76Vtu40shb3KRBlp9Zadsvey9gR0zR34SWB96muVolb9TsihvJah5zGf+s37xzep0Gpw1Z4pjBk74yAyLd2R7yR29yCoB3I7NXdDJLtfLbn7+poCVBQeU90eBfKSnqBYkEjsd6/smskAzG9FzAHzXAuxo1fMfF/mJ17Y9C5owVSCj9LRAxhoeMhkf5PICB2DNh4pojX/yUkm8WPcJBjFRdZAfchBpVAr32bv20ZOIJ0URrGC5W14x2czh+nd39kblYGDcXLiEwtbUkg63ZxBqsA+Qfpw+aV1xUw8/D9rGpOcMKg3bvS0TQ6UTtosoZ4bZSgwC3ifC0Au+gbZnSccQB4i9xdpAvk4V6HXqc3/IcrbnUn8USiKsh/7ZSRTORgcZBuVhGu5s/yGAqvWe/HEryB3lklnMzY7We5hkL7Yil0Zangec3AE/3eK4iUVslnl4wsDPehHBc2dyVsh36evmCKZdivx614yujzjQtxyo3yoVRFWwuLLv8giEJEwzizHmnVYvstCmiAFWCCxLjUokqLWOCAD/0OJuaQqh4tZYErzFplElYfv803ulB2hlaqZ2Y5lPX3rL/G/tBAupazUbOR7NdA//zFx5mgP9ssA1veuy50ktEB9Iy8z3mltZFJbKxg0gL/VwV4p2kzDcWkrA8AbZZxm6Jcjh15GL5zo1JKiMkbyKVrb6W/B1o06w6ytyViZm3z/rYDpRDb0y4bgRwE2TVc0UE9ztT260AYKZCna3MuDNU4ziLzbxJAVoE/G+ZY2fHtFtfdbhW3ZJ19SmPeESla2TuAs2g1+mMVRuyPyWzqsD4sLD+Q+ZvG0PdsKgsdfCQo6A==", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
 })();
 </script></body></html>

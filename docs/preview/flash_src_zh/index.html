@@ -1,57 +1,51 @@
-<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name="robots" content="noindex,nofollow"><title>快訊來源中文名預覽</title>
-<style>body{font-family:sans-serif;background:#111;color:#eee;padding:20px}table{border-collapse:collapse}td,th{border:1px solid #444;padding:6px 10px}</style>
-<h1>快訊來源欄改中文名（預覽，Evans 點頭才改正式）</h1>
-<p>資料：docs/data/flash/latest.json asof 2026-12-17T01:06:40.751453+00:00，最新 50 則。對照表放 template.html，沒有對照照原樣。</p>
-<pre>const FLASH_SRC_ZH={"cnyes_rss": "鉅亨網・台股", "cnyes_api": "鉅亨網・即時", "cbc_news": "中央銀行", "boj_whatsnew": "日本央行", "ecb_press": "歐洲央行", "fed_press": "聯準會", "sec_edgar_8k": "SEC 8-K", "api_eia_wpsr": "EIA 石油週報", "api_congress_hearings": "美國國會聽證", "api_yt_new": "YouTube 新片", "reuters": "路透", "Reuters": "路透", "bloomberg": "彭博", "Bloomberg": "彭博"};
-const flashSrcZh=s=&gt;FLASH_SRC_ZH[s]||s;</pre>
-<table><tr><th>現在（英文代碼）</th><th>改後（中文名）</th><th>標題</th></tr><tr><td>api_congress_hearings</td><td>美國國會聽證</td><td>An oversight hearing to examine U.S. export controls.</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>〈台股開盤〉美國PPI超預期升息疑慮升溫 台積電跌破2000元 大盤跌逾千點失守3萬5</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>盤中速報 - 集中市場加權指數上漲738.44點至37604.96點，漲幅2%</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>盤中速報 - 櫃買市場加權指數上漲7.31點至298.23點，漲幅2.51%</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>盤中速報 - 櫃買市場加權指數上漲8.72點至299.64點，漲幅3%</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>台股大V轉外資竟買超不到1億元  外資連2賣台積電、倒貨3檔金融股</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>台股帶量V轉翻紅 外資小買0.55億、三大法人聯手買超43.55億元</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>〈台股盤後〉台股上演大V轉奇蹟日 盤中強拉2100點收漲764點</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>盤中速報 - 集中市場加權指數上漲723.05點至36825.11點，漲幅2%</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>〈焦點股〉買盤湧進 緯穎亮紅燈站回1500元關卡拚收復月線</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>盤中速報 - 櫃買市場加權指數上漲9.2點至289.97點，漲幅3.28%</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>盤中速報 - 櫃買市場加權指數上漲8.41點至289.18點，漲幅3%</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>盤中速報 - 集中市場加權指數上漲783.94點至36886點，漲幅2.17%</td></tr>
-<tr><td>cnyes_api</td><td>鉅亨網・台股</td><td>美股不打烊首周成績單！夜盤成交406億美元 僅占日盤0.83% 輝達最熱門</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>盤中速報 - 櫃買市場加權指數上漲5.63點至286.4點，漲幅2.01%</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>盤中速報 - 集中市場加權指數下跌-1087.58點至35014.48點，跌幅3.01%</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>盤中速報 - 櫃買市場加權指數下跌-6.07點至274.7點，跌幅2.16%</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>盤中速報 - 集中市場加權指數下跌-726.23點至35375.83點，跌幅2.01%</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>盤中速報 - 櫃買市場加權指數下跌-8.46點至272.31點，跌幅3.01%</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>〈台幣〉貶轉升升值2分 仍壓在33元下等待央行利率決策</td></tr>
-<tr><td>cbc_news</td><td>中央銀行</td><td>財115-7期（364天期）國庫券開標結果</td></tr>
-<tr><td>api_congress_hearings</td><td>美國國會聽證</td><td>American Strength and Our Enduring Competition with the CCP</td></tr>
-<tr><td>cnyes_api</td><td>鉅亨網・台股</td><td>價值逾2億美元輝達晶片遭竊！加州警追回2輛聯結車逮2人</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>《路透》：SpaceX攜手博通自研AI晶片！擬交台積電代工</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>鴻海旗下亞灣超算砸273億元 向戴爾採購設備擴充AI算力</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>搶攻AI記憶體商機！兆豐銀主辦宇瞻50億元聯貸 超額認購1.43倍</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>AI融資烏雲籠罩市場憂影響AI產業 童子賢重申AI重要性</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>台鋼3.0啟動 集結五虎攻光通訊生態系 友訊扮出海口明年Q4啟動出貨</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>鼎基明年成長樂觀獲利衝新高 切入先進製程、低軌衛星應用</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>NASDAQ 100年度換股！Anthropic入列、CoreWeave遭剔除 AI布局從算力延伸至應用</td></tr>
-<tr><td>boj_whatsnew</td><td>日本央行</td><td>Flow of Funds Accounts (3rd Quarter 2026, Preliminary Figures)</td></tr>
-<tr><td>boj_whatsnew</td><td>日本央行</td><td>BOJ Current Account Balances by Sector (Nov.)</td></tr>
-<tr><td>cnyes_api</td><td>鉅亨網・台股</td><td>歐洲央行今晚3度升息幾成定局！存款利率料升至2.75% 明年恐再升至3%</td></tr>
-<tr><td>cnyes_api</td><td>鉅亨網・台股</td><td>美股重點新聞摘要2026年12月16日</td></tr>
-<tr><td>cnyes_api</td><td>鉅亨網・台股</td><td>歐洲央行史上最年輕總裁！西班牙籍戴柯斯明年2月接棒拉加德 迎戰高通膨挑戰</td></tr>
-<tr><td>cnyes_api</td><td>鉅亨網・台股</td><td>輝達RTX 3070 Ti復產懸了！傳「新顯卡」用的是4年前庫存晶片</td></tr>
-<tr><td>cnyes_api</td><td>鉅亨網・台股</td><td>中美需求雙弱 精品寒冬沒完！歐洲奢侈品股跌至4年低點 自高點回落近40%</td></tr>
-<tr><td>cnyes_api</td><td>鉅亨網・台股</td><td>輝達反彈3.4%！《大賣空》貝瑞出清買入看漲選擇權　但仍打算在「這價位」附近做空</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>鉅亨速報 - Factset 最新調查：環宇-KY(4991-TW)目標價調降至477.5元，幅度約12.39%</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>鉅亨速報 - Factset 最新調查：國巨(2327-TW)目標價調降至826元，幅度約5.06%</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>鉅亨速報 - Factset 最新調查：華城(1519-TW)目標價調降至780元，幅度約4.88%</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>鉅亨速報 - Factset 最新調查：全新(2455-TW)目標價調降至490元，幅度約11.31%</td></tr>
-<tr><td>cnyes_api</td><td>鉅亨網・台股</td><td>美元指數衝106.6 狂飆21個月高點！日元貶破162 日銀升息也擋不住！</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>〈中信金併安泰銀〉隆力兩階段處分估拿回112億元 徐世偉曝三大股東點頭關鍵原因</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>台積電砸518億美元擴張美日版圖 推升前11月整體對外投資爆增93.84%</td></tr>
-<tr><td>cbc_news</td><td>中央銀行</td><td>115年11月銀行辦理人民幣業務概況</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>中信金併安泰銀先短借付現金、明年Q3辦現增償還 3/12股臨會審議</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>道瓊、那指今年漲幅全吐光！台股大漲27.3% 居19項指數之首</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>央行會議明登場 三三會林伯豐：傳產大環境仍艱辛、籲不應升息</td></tr>
-<tr><td>cnyes_rss</td><td>鉅亨網・台股</td><td>美選後產業大洗牌！台經院張建一：加密貨幣與AI監管趨嚴 綠能將「重返榮耀」</td></tr>
-</table></html>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
+<style>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
+<script>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "9JKrgYSu6JzZYXic", "ct": "Qmcl6ZSOgOvFxoxJAFIhtcbgLb8R1glu2dPr+yjL6qHwTxl78VTD2u5QiATgUywgZnN0YeCgAPJ0DiCzTyeYfwM2DsrqopBYyY/wnFK7MSdXaZORY1wLW1seEyITJA89pQYLEYu8Kkb5qNnNjFDKxGncqH1W9hUthF8V7EFj4u0GDS3ar5W0fyGvOFspsmnFYPDatES8BXJYcKjmmBGE8BsXMl7n6s9zCM0NNkgmJ+ZrZxlxjUdMSazLndpv46QrRyqQEeonmb0Ki/hX7r3Jxgopk5WlAs3/svMiqlZFZysq00TBVC2ewul0d8GynIprswvon7ZZ/KAMvwQVO2v7d5JZIlJsE/7KjGckNSPJBP8zKRgjfzr7DuYYxbpLDyRB1YGlzY3Ib/CHpa3wH0512uXM/WBaEv8/pSVLUpB2iBjwcoQ48byhRKegsFWSAZC0WlWcsRMOVywAtd43sX92V40vsQTEBIQa1Z5oVFCFoJBGO2G9a+VtQoPvcES7CzLtnwWF4VNaWHiuJqAsvgMemQC8F+oSBzQ51YnwSPGsnh/IHOKZ/XfXH88+I/W9fYdAaYmnG3vs4SJ+bZIXw/O3psAhcV1z0SALXt+/2kVVcItWG1PclFnIvooEPDzlyWCJMIGVZjwUSs4E685iJi7iP7bgXeA0ydvHMdW2YzjxMZ9Q2BDIrzDg/wxHz5CNSxJnQ2TuebR7TQOIxoOznZ73VoYWAoaIrp3QQepzPu/CtGk+qFtaAgLqNwHLVAQUhh5DVac24VaZNghXQlbUP7UhRhL+oPxWwVUAwrYd8dmhyiK85F+5A0CtQKHn3aKdNPSM8PsS7X1lGhoKcNcruZkKuE+4gCegyRYei4SNiUBEib5NACXo5zC2PNnfHOkrufiwQgm36LT5jX+qb9mBrF+NlIkFAxCM3ZvO+b2PknzPQLM0Ls3o2ZsLdHpqsIPLRROFHF3tG36hA5lw8FkR2Xz60RzHWzX1JIrVQ2cUxDsEowV0HqtbHa5zvzgrqvOsUaz1u9eNwugOShg8M6vmlAkKpbOY4wA6D4/DJtyunJuPxb5gC09kgMOwN89Ktu6ZJCAkb/fiiLHSYJtQTXkBtv21uQBdkGkwnVT/zGa4vaMQhL98DinM/2okhTQVGlcmHMgYSvhlHxvS/ebFDvtsQ0iHRQ/fkmi1nejSxotn92/c6brRJNJ8lZTGZ42XaYrx1L3nflhg2sqpnaHZfolfVhmdnKWMKgUgBhOwW3/4eYUoaOydu9dK9/O19PsHGfDTb/93p9tacee/RcFJxV/uZlGDa5o5FfPbDrh7sSbO28RF21sLKnxJw8Rd3oxBYyq8n6UIMb25iH7fTAOSG8Wc3eqMNadW9aKhli2EDCLbGq+9iEPuYFzlwyK7qFcnNE+2X//6DBIAgoH1Qvs4MbiFOtXGCvp5w15bndnKMNbLntfG5l8f92JWKuWl1hzgY7xXsMxANuukvwevjUMprxi1hPtJ9QBruDrtXM9NUAk9q9oEFQsg90LTwTNgztP8RUXA07lXnujHaQomrzpzE+YywifdSNDiDSVvx/UTZEdC7WdttyFV7JhxSPQXFfPZeWv+SXPsvmP1OmGncZtFivzhKsFy1FJkofD/khnWVRBRhxe3XCYsci/cMZbwrnuNhacPSCKleoxltG5HfI0zIg63SIyudKWEXn/M5yMWWUfjR30hFR0SaFlCUdVSGk2Bxg3ZtmHSKFQafavs5ZoRlOaSkopsbb0pnzZ3DtMZJ5k/rjoAO2nUgg2L2pidBDjENSDTEKAXqcRMdE7y3cID9NQUrRmt1gWpVn/iXpKPHJRZaGkuSbJldjaIF+UFKu6z8lK3LU0KSqDIhu/bK4EzNl/gIMnFF1ubw/G+LP3MeEMNf56GOVCeFHAFLPnMealCH4hyms1OkdmU3DZ3ilO8fRX78f8TTgvlyMyf4QR/eu0T7Z6FnMWe+5Op6dNLp8Z3ftGiebP8Fp67XtE098O40JoRpZettI7r9T2fSvrpSIAoentoREgQjf5VVKMBnuP0Nn+ppNJsItKGBQOqrG4F1d9/6AS1JvlfXrDsXA27o4wpimI/afxAOM6FkoGYivu/m6YEKW2ZTRWxtfzQcxBSZNM0r8D6i91r2mEzKQxit1hdeKW/r9OGOLsyhrr3NRis8Pv7rT/tF0MrQwE6+hZ1hqUHR+RD2H55hHfzcppHS2nNTGp4gjZN568z0els1c2LdlX7+7K3nl+/hUQn70QcxLESb6boKeyc1dgBG0HC6Qcy6QKWYa+2a+3AFpr4wDOI+pUzH00zYQNIASVoi9z5eRBapp3z1T055ieDu1tXwS8opVs6LmiApk1VLm1uw8pOu4TF23bqGkFg5iVZiIHk/qzT6O+kh5hrEYvzkeyY0My1ZrYmBnekitJh27ypeQWrQBYyc7HwN/SphrxV9inL2naG5NJcR0dP9t2VBK5NK07IBxMMZmHtLOfIdmEcj6mn6RPY1jgnN/RQg9aLX7JZcXRZtJuCnLu3R4Js70X07LRkzbmo6IB7P1U4en7+V46rO/N+DFiG2wZDBb5JYd9GPqrGARUdb8IQ0tJRq/JkjhSv9jjGX1ALNKSeojVGvJPSGVGBW/HrWn3WP0fAmjcK2H0hdGBU37Y7aGKsNYsWx0OF4j2E3Nq+T8bj9N16wCllBaAoSHPEFBtCOEn2X4Ivdhj+1bSufIuG6XE4mqCFLP32JVY6w+/TJON2rM29dtlgQNHjTJXf07/ufK4euJVXYX3Y/g3p0IAH9NqsvoBLuCajccoqpY7NmD06xbxH8FT4L21VB+XOOjdzWQ/51hw4a5H17kxBWPmY17IdHKLKDxtbx8i68KThrnLKrsdr54bItMAUM3krcKVTjhXrJmqha1xl66ULirLT3mMDK0vD3ZU75AU4uPZRtv0HcdK3NwDnleBD5ve9DCi9VevQA1vdpyZbj9FHoAduSluMGHeLNz/g6PG9RqdcxAHsjPrrq7wklo5eorHjFXp+M1oBCA8/KtDOaNZU+7MFvW7to6yczyYzjbMXAwCbLIFjRMli+GaC1INq7mzBZY8Lfl/McdAW57PzlS3yvS8q9RqhFgBgIlUF/+OTb9Or3ixXufIL7pq044snxzBT12ReVf5ZWssTo50ezSzB01sgAD6S+q/LPxAB9jFxF8TicqbqBErAdn3Ed6HpMC0fZBQbkJWnE1Bj5T5MaxiZAuprlq8NhDSwG4KoIelkefcoNYHGznTympZmAJ61kixxl3J1PfEWlCZYm+kbfD2YbzEyUKAjzljfGZswxq43VY0ezxQj9xzmgdH3oYW3OmNiizy0e1hT7hpF5j/eKZrZYj5ktLl7CjcZpPK9r2eIuWPemvJA1cDSPBxzAirelPBzzsnix1gpSTVe7oS2I6THbpT6MvuTEX8xIJP3BiJlIDvn6mclZ6R78o/8n/d6i+qjqOCtMiq6+ztbLI1yfGmC0k+iLH4eozWFV2AXGNS+Yu7KESIrYrNHWgIXaGRclntOpJUFkkdgy1IlLcvwv40YOsLVBN4+gOoWT4vkr5XCZm3p0ZSH+JAj0gM3kBXob4M51rimctLFLkJu+SnZepEjEbsyW/HZBgAGNCOBDdzBeQzVYgiKavFeYpYOxqpMbLJ0IfX+zmAtN7xIuFIlPlmF1V/LpvieK6z8Zi+9KSRVvLWFYHw+q/HX0HABEPXhQW+iYncHLQ3JjNAyqzwzUaeFpKKMTXV3uKaLJiHhBVXKUff/NkK13h5bj5/9oWDUWnUME4FwDREcMeZ3+iL/+wfhfQUFSsZJHkaEyxbd9WvCmZ+odSEkIGkXRS4kMQsvAoZJ7beoTPBnblzPX37TT/3f+KKFHzUCz9vwI6i86cpEs7ZL6JNMt4oQMOEt1FpxpYbcUFBlgmNg4ytXeQh6nD5JP05f/YS4bVyJPlY3eJP8I01/WuHksKurOpGjTtU2Kcmel5wA2DFWBpzEiH0I/T1GEsZOx6RUODtfQvQmfgm7F+ARTtqcmQZtVxp2yvaMZl+mXV1Q/ZrojtGV/HG7Ik8NVWwi5XN1iKp6aVkE2GFnVYDvcszFkgmCIf+l8Jx6bIHpLu2rKRnWvw9wrUE0h3wsVwg+EYxugtS2vzaeK6SGg2YnakObFB0790GVJUsEuaetvISBhpZkhx1U3Bs2PpdrWwnLUQIj2T6UlIGh7pgpkk9lf9/nLpL0X7JYeVktXd7UcnvV+wYH0pxXTY8H4qErd2GdpWA6iyCSJ1+w/r2tYBaQKq4RC0Ztme+fGAmOmeiFXMZwgPX6Rv6gavOi6fStEp1vlzrqX/gbXCXPDbkrOdgk2ndILM8f+x/oVPiugExLq1YqTY6YQZJTPf/9vjSu5eu2apMVDUfJEKv8Z6Gusy38z9cP39bGzNcKKnDRMm8sI7cI6LLp", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

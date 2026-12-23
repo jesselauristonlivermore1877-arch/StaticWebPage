@@ -1,70 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>看盤區切換商品（預覽）</title>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
 <style>
-:root{--bg:#0d1117;--card:#161c24;--ink:#e6e8eb;--ink2:#9aa3ad;--line:#26303d;--acc:#d6a54a;--ax:#5080ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,-apple-system,"Noto Sans TC",sans-serif}
-.ws-main{max-width:1200px;margin:0 auto;padding:14px 16px 40px}
-.ws-pv{background:#2e2715;border:1px solid #a67c2c;border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:10px}
-.ws-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.ws-bar select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:15px}
-.ws-bar button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 12px;font-size:14px;cursor:pointer}
-.ws-bar button.on{background:var(--acc);border-color:var(--acc);color:#111;font-weight:700}
-.ws-bar label{color:var(--ink2);font-size:13px;display:flex;gap:4px;align-items:center}
-#wsChart{height:560px;background:var(--card);border:1px solid var(--line);border-radius:10px}
-.ws-note{color:var(--ink2);font-size:12.5px;margin-top:8px;white-space:normal}
-.ws-lg{display:inline-block;width:18px;height:3px;background:var(--ax);vertical-align:middle;margin-right:4px}
-@media (max-width:600px){#wsChart{height:420px}}
-</style></head><body><main class="ws-main">
-<div class="ws-pv"><b>預覽（Evans 看）</b>：看盤區台指期圖加商品選單，切換後畫同樣的 K 線＋GEA 重力軸（同一套計算、參數不變），目視重力軸突破位置。資料到 <span id="wsAt"></span>。</div>
-<div class="ws-bar">
-  <select id="wsSym"></select>
-  <span id="wsPer"></span>
-  <label><input type="checkbox" id="wsX" checked>標出收盤上穿／下穿重力軸</label>
-</div>
-<div id="wsChart"></div>
-<div class="ws-note"><span class="ws-lg"></span>重力軸（長期高低點的正中間，價格在上偏多、在下偏空）。▲＝收盤由下往上穿過重力軸、▼＝由上往下。<br>
-<span id="wsSrc"></span><br>
-個股一天只有日盤約 270 根 1 分K，台指期日夜盤約 1,140 根；同樣的根數長度在個股上涵蓋的天數比較多（這次照 Evans 指示先不改參數）。重力軸前段算不滿長度的部分留白。</div>
-</main>
-<script src="lw.js"></script>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
-var D, chart, cs, ax, sym = "TXF", per = "5";
-function fmt(t) { var d = new Date(t * 1000); function z(n) { return (n < 10 ? "0" : "") + n; }
-  return (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + " " + z(d.getUTCHours()) + ":" + z(d.getUTCMinutes()); }
-function draw() {
-  var S = D.syms[sym], P = S.p[per];
-  var k = [], a = [], m = [];
-  for (var i = 0; i < P.t.length; i++) {
-    k.push({time: P.t[i], open: P.o[i], high: P.h[i], low: P.l[i], close: P.c[i]});
-    if (P.ax[i] != null) a.push({time: P.t[i], value: P.ax[i]});
-    if (P.x[i] && document.getElementById("wsX").checked)
-      m.push(P.x[i] > 0 ? {time: P.t[i], position: "belowBar", color: "#ff5a5a", shape: "arrowUp", text: ""}
-                        : {time: P.t[i], position: "aboveBar", color: "#3cc878", shape: "arrowDown", text: ""});
-  }
-  cs.setData(k); ax.setData(a);
-  if (window._mk) window._mk.setMarkers(m); else window._mk = LightweightCharts.createSeriesMarkers(cs, m);
-  chart.timeScale().fitContent();
-  document.getElementById("wsSrc").textContent = S.name + "：" + S.src;
-}
-fetch("data.json", {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (d) {
-  D = d; document.getElementById("wsAt").textContent = d.made;
-  var sel = document.getElementById("wsSym");
-  d.order.forEach(function (c) { var o = document.createElement("option"); o.value = c; o.textContent = d.syms[c].name; sel.appendChild(o); });
-  sel.onchange = function () { sym = sel.value; draw(); };
-  var pb = document.getElementById("wsPer");
-  d.periods.forEach(function (p) { var b = document.createElement("button"); b.textContent = p + " 分"; b.className = String(p) === per ? "on" : "";
-    b.onclick = function () { per = String(p); [].forEach.call(pb.children, function (x) { x.className = x === b ? "on" : ""; }); draw(); }; pb.appendChild(b); });
-  document.getElementById("wsX").onchange = draw;
-  var el = document.getElementById("wsChart");
-  chart = LightweightCharts.createChart(el, {autoSize: true, layout: {background: {color: "#161c24"}, textColor: "#9aa3ad"},
-    grid: {vertLines: {color: "#1f2733"}, horzLines: {color: "#1f2733"}}, rightPriceScale: {borderColor: "#26303d"},
-    timeScale: {borderColor: "#26303d", timeVisible: true, tickMarkFormatter: function (t) { return fmt(t); }},
-    localization: {timeFormatter: fmt}});
-  cs = chart.addSeries(LightweightCharts.CandlestickSeries, {upColor: "#ff5a5a", downColor: "#3cc878", borderUpColor: "#ff5a5a",
-    borderDownColor: "#3cc878", wickUpColor: "#ff5a5a", wickDownColor: "#3cc878"});
-  ax = chart.addSeries(LightweightCharts.LineSeries, {color: "#5080ff", lineWidth: 2, priceLineVisible: false, lastValueVisible: true});
-  draw();
-}).catch(function (e) { document.getElementById("wsChart").textContent = "資料載入失敗：" + e; });
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "WIYDgAQfO0G7WsHe", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
 </script></body></html>

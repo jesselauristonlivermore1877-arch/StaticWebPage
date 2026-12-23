@@ -1,101 +1,51 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>GEA 管理（預覽）</title>
-<!-- 11-05 重出：下面第一段 <style> 是正式頁原樣（一字未改）；第二段只有這次新功能那一小塊（pv- 前綴）。資料全部是示意。 -->
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
 <style>
-:root{--bg:#0b0f14;--panel:#121821;--panel2:#18202b;--line:#26303d;--tx:#d5dde7;--mut:#8593a3;--acc:#f0b429;--up:#e5484d;--dn:#2fb36b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
-header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#0e141c;border-bottom:1px solid var(--line);position:sticky;top:0}
-header b{color:var(--acc)}main{padding:12px 16px;max-width:1400px}
-button,select,input{font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
-button{cursor:pointer}button:hover{border-color:var(--acc)}button.pri{background:var(--acc);color:#111;font-weight:700}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}.card h3{margin:0 0 8px;font-size:15px}
-table{border-collapse:collapse;width:100%}th,td{padding:4px 8px;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap;text-align:left}th{color:var(--mut);font-weight:500}
-.scroll{overflow:auto}.note{font-size:12px;color:var(--mut)}.ok{color:var(--dn)}.bad{color:var(--up)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tag{display:inline-block;padding:0 8px;border-radius:10px;font-size:12px;border:1px solid var(--line)}.on{background:#123222;border-color:#1f6b45}.off{background:#3a1717;border-color:#7a2a2a}
-.test{background:#3a2a05;color:#ffd77a}input[type=checkbox]{accent-color:var(--acc)}
-#tokbox{background:#2b2410;padding:8px;border-radius:8px;margin-top:6px}
-.big{font-size:26px;letter-spacing:3px;color:var(--acc);font-weight:700}textarea{font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--line);border-radius:6px;width:100%;padding:6px}
-.nf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;align-items:end}.nf label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:2px}
-.idm{font-family:Consolas,monospace}details summary{cursor:pointer;color:var(--mut);font-size:12px}
-@media (max-width:760px){
-  header{padding:8px 12px}main{padding:10px 12px}
-  #usT tr:first-child{display:none}#usT tr{display:block;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:6px}
-  #usT td{display:flex;gap:8px;border:0;white-space:normal;padding:3px 4px}#usT td::before{content:attr(data-l);color:var(--mut);min-width:64px;flex:none}
-  #usT td input{width:100%!important}
-}
-</style>
-<style>
-/* 11-05 預覽新增（只有這一塊）：/admin 頁籤列 */
-.pv-tabs{display:flex;gap:6px;flex-wrap:wrap}.pv-tabs button.on{background:var(--acc);color:#111;font-weight:700;border-color:var(--acc)}
-</style>
-</head>
-<body>
-<header>
-  <b>GEA 管理</b>
-  <span class="pv-tabs"><button class="on">客戶</button><button>策略上下架</button><button>原型研究</button><button>客戶選單（價格／套餐）</button><button>看盤區用量</button></span>
-  <span class="tag test">預覽・示意資料（11-05 重出）</span>
-  <span style="margin-left:auto" class="row"><button class="pri">用 TG 登入</button><button>登出</button></span>
-</header>
-<main>
-  <div class="card"><h3>2 管理頁統一：唯一入口＝中繼 /admin（11-05 重出：中繼管理頁正式樣式）</h3>
-    <div class="note">所有名字、代號、日期都是示意資料。Evans 11-05 已裁示：① 看盤區會員和下單機客戶合成「同一筆客戶資料」，訂閱只改一次、兩邊都生效；② 中繼連不上時，看盤區用最後一份快取、最多 10 分鐘；③ 兩邊資料不一致以中繼為準。<b>程式要等 Evans 看完這份預覽點頭才動</b>；部署【待 Evans 同意】。客戶網址那一頁（會員站樣式）在 <a href="member.html">member.html</a>。</div></div>
-  <div class="card"><h3>新增客戶 → 產生開通碼</h3>
-    <div class="nf">
-      <label>代號（英數；空白＝自動）<input value="c_demo04"></label>
-      <label>備註（姓名）<input value="張示意"></label>
-      <label>聯絡<input value="LINE：demo"></label>
-      <label>開始日<input type="date" value="2026-11-06"></label>
-      <label>到期日<input type="date" value="2027-11-05"></label>
-    </div>
-    <div class="row" style="margin-top:8px"><span class="note">訂閱（已上架）</span><span class="row"><label><input type="checkbox"> 全部</label> <label><input type="checkbox" checked> GEA5</label> <label><input type="checkbox" checked> GEA6</label></span></div>
-    <div class="row" style="margin-top:8px"><button class="pri">產生開通碼</button><span class="note">一次產出兩樣：下單機開通碼（8 碼、24 小時、一次）＋看盤區專屬登入連結；同一個客戶代號。這頁只有這一顆「產生開通碼」。</span></div>
-  </div>
-  <div class="card"><h3>客戶（一個人一列：下單機＋看盤區）</h3>
-    <div class="scroll"><table id="usT">
-      <tr><th>代號</th><th>備註</th><th>訂閱（改一次兩邊生效）</th><th>開始</th><th>到期</th><th>狀態</th><th>下單機</th><th>看盤區裝置</th><th></th></tr>
-      <tr><td data-l="代號"><b>c_demo01</b></td><td data-l="備註">王示意</td><td data-l="訂閱">GEA5、GEA6</td><td data-l="開始">2026-11-01</td><td data-l="到期">2027-12-31</td><td data-l="狀態"><span class="ok">正常</span></td><td data-l="下單機">d8｜<span class="ok">● 在線</span>｜最後對帳 13:46</td><td data-l="看盤區">2 台（手機、筆電）</td><td data-l=""><button>儲存</button> <button>重新產生開通碼</button> <button>踢裝置</button> <button>在新裝置登入</button> <button>停用</button></td></tr>
-      <tr><td data-l="代號"><b>c_demo02</b></td><td data-l="備註">陳示意</td><td data-l="訂閱">GEA5</td><td data-l="開始">2026-11-05</td><td data-l="到期">2026-12-31</td><td data-l="狀態"><span class="ok">正常</span></td><td data-l="下單機"><span class="note">還沒開通（開通碼待用到 11-06 14:00）</span></td><td data-l="看盤區">1 台</td><td data-l=""><button>儲存</button> <button>重新產生開通碼</button> <button>踢裝置</button> <button>在新裝置登入</button> <button>停用</button></td></tr>
-      <tr><td data-l="代號"><b>c_demo03</b></td><td data-l="備註">林示意</td><td data-l="訂閱"><span class="note">（只看盤區，沒訂策略）</span></td><td data-l="開始">2026-01-01</td><td data-l="到期">2026-06-30</td><td data-l="狀態"><span class="bad">已到期</span></td><td data-l="下單機">—</td><td data-l="看盤區">0 台</td><td data-l=""><button>儲存</button> <button>延期</button></td></tr>
-    </table></div>
-    <div class="note">停用／到期：下單機停收新訊號（不平倉）、看盤區登不進去，同一個開關。防誤刪規則照舊（不能停用自己與 Evans、最後一個管理員）；刪除是軟刪除、7 天內可還原。</div>
-  </div>
-  <div class="card"><h3>策略上下架（唯一開關＝中繼 strategies.listed）</h3>
-    <div class="scroll"><table><tr><th>策略</th><th>上架</th><th>訂閱人數</th><th>最後訊號</th></tr>
-      <tr><td><b>GEA5</b></td><td><span class="tag on">上架中</span> <button>下架</button></td><td>12</td><td>11-05 13:44</td></tr>
-      <tr><td><b>GEA_S_V2</b></td><td><span class="tag off">下架</span> <button>上架</button></td><td>0</td><td>11-05 10:12</td></tr></table></div>
-    <div class="note">按一次：下單機（即時、快照、補發）和看盤區訊號區同時生效；看盤區原本自己那份上下架表（會員站 conf「strategies」）停用、改讀這裡。</div>
-  </div>
-  <details class="card"><summary>進階（只給訊號主機）— 預設收起來</summary>
-    <div style="margin-top:8px"><h3>傳送端（訊號主機；管理者開通碼）</h3>
-    <div class="row"><input value="signal_host" style="width:200px"><button class="pri">產生管理者開通碼（傳送端）</button><span class="note">⚠ 只給要當傳送端的電腦，不要轉給客戶。</span></div>
-    <div class="note" style="margin-top:6px">另收在這裡：備用管理 token 登入、重發 token、模擬「誰會收到」、測試頻道、連續下單風控參數（跟現在中繼管理頁同一套）。</div></div></details>
-  <div class="card"><h3>資料流：哪一張表是唯一來源</h3>
-    <div class="scroll"><table>
-      <tr><th>資料</th><th>唯一來源</th><th>誰讀</th></tr>
-      <tr><td>客戶（代號、姓名、聯絡、訂閱、開始／到期、啟用、下單機版本、最後對帳）</td><td>中繼 gea 頻道 <code>users</code>（新增欄位 web_ok、contact）</td><td>下單機轉送；會員站每次從中繼讀（快取 60 秒）</td></tr>
-      <tr><td>策略上下架</td><td>中繼 <code>strategies.listed</code></td><td>下單機轉送／快照／補發；看盤區訊號區（不再讀 conf）</td></tr>
-      <tr><td>登入用的東西（裝置 sessions、登入連結雜湊、LINE 綁定、版面 prefs、檔案）</td><td>會員站 D1</td><td>只有會員站；以同一個客戶代號對應</td></tr>
-    </table></div>
-    <div class="note">改一次、兩邊生效：/admin 改訂閱 → 中繼 users.subs → 下單機下一筆訊號照新訂閱；看盤區 60 秒內照新訂閱開放 data_s_&lt;策略&gt;。<br>
-    <b>中繼連不上（Evans 11-05 定案）</b>：看盤區用最後一份快取，最多 10 分鐘；超過就當「暫時無法驗證」，只給看盤區、不給訊號資料。</div>
-  </div>
-  <div class="card"><h3>會員和下單機客戶合成一筆（Evans 已裁示，照這個做）</h3>
-    <div class="note" style="font-size:13px;color:var(--tx)">
-    1. <b>以中繼 users 為主表</b>，加欄位 web_ok（看盤區能不能登入）、contact；會員站 members 加 cust_id 指向中繼代號，原本的 subs、exp、on_ 改成「只讀快取」。<br>
-    2. <b>會員站讀中繼</b>：Worker 對 Worker 呼叫（service binding，不經公開網路）GET /admin/customer?id=，回訂閱、到期、啟用、上架清單；快取 60 秒。<br>
-    3. <b>合併既有資料（一次性，先乾跑）</b>：用姓名＋聯絡配對，印「配對成功／只在一邊／兩邊訂閱或到期不一樣」三張表給 Evans 看；<b>不一樣的以中繼為準（Evans 11-05 定案）</b>，Evans 點頭才寫入。只在看盤區的會員在中繼補建一筆（subs 照會員站、不發開通碼）。<br>
-    4. <b>管理功能搬家</b>：會員站的會員管理、原型研究、客戶選單都搬到中繼 /admin；會員站管理 API 保留給 /admin 呼叫，管理頁籤拿掉。<br>
-    5. <b>開通碼</b>：/admin 只留「產生開通碼」；客戶列表那顆叫「重新產生開通碼」；傳送端收進「進階」。TG「/開通碼」照舊。<br>
-    6. <b>測試</b>：中繼 test.mjs＋會員站 test.mjs 加：改訂閱一次兩邊生效、下架一次兩邊不見、停用一次兩邊擋、客戶網址看不到三個頁籤（打網址 403）、訊號區只出現已訂閱的策略。全過才請 Evans 同意部署。</div>
-  </div>
-</main>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
-
-</script>
-</body>
-</html>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "FS2zRzmptVJvqAFa", "ct": "wJpvvzjRt93gSKX/7crFZJN562Hd4tEzgSWoRHQj1UIn/2fN3gHn+KnXke8Z9U/bLpHSrL4cvlJqlDhKKR9VRYAYhAtjO0XiPwet+pzbmBcbEphhNyPKzPkne44cjuBu4o6MSNS1L+mTL0Ej+UZ14SdPShcsiEuCJQxhKe30i1D65YW4PjG4TPHaC1EWwm+nxfbtsyoQp03a6E0ZsTuR8CV2eIazXkjDq/CoyKGxeNJzJRX806xrjrIpnDkqie2YRflK3IpMVAXaMzbwQfvJgXTjbyR6PrDQvy4/3kJpVJHHo1kekb9a35U9kZvSh7Ngv9fSJ6PbSksmKUsQiM1hMwFyP1VNvzYXWbmE/efqH1AxE0lJtJBuOM9CuPo31PrF6huTFtI2s/Wd1+7y1bsU7AOHcNyZBxyPTGl2flPmc/RwTWaW/9KUek9jtiUMNp0fJnqdyVZEaAtxcsFGSxPdlPuFCtxPU7HDQ60dlGwsYHIKB8qw+1wqSsUoykui3woWYfTXg+dxZt4rbsDFI0ZgIeIlHmE/CrvVd7cOmjDBGaO3Zm/gU84AcBOcaoSuNFY9ZJ7A7Nb6derDapY4BFIDFdhdmmUhaeKBvfMvPF5C5up6v5JkaFAi6VCnxGVy/e4heqU7USZdwO77w8CKtZ6rnw1XStS0RI4z/9bUz5kL/PNPe30BLqi3LhZFifYpudWU510CIzTI3vLeVUnutQ1WDTYvCAuIyuhIcJ8FLAD94q34NQQG6VZJz6ME60A9IWSvMxMB4gEBjzK46VScno/ChSo69PcpHzeZAkTMrIAh5nMJ78ZivB/UNcMQMzTFIeY2emGnY9DKFbjZxMAzgATaNGtglw6SQMc41QD/eFIdnLOecFBcGnVGsex94FKtxIlJwcvax8a9MtdNU7ORrS5f1WVz+i9rjDV+hUBRfwdelq9O6fJBXSOyXRTrmp1rwoT4/sI197nd7vA+GJipesjZrRRRGO9n6kgNIuI/RFnm6Y4zTwC3sZ9NMUjlgy9v7WyYmTva1ThjedIbvWTvHS/4Szrvp117Dud9FC9QoFBUqTzShP+/FcSHqddvkUdqApzKTuMy5628pyTCTHCmp97OpKjfhWCGFJB6Vwvr/EKfn16fuZctlorkSBWIzTuubAS+9jco7jMPuOl5KHmaIYjN00xk0/37EznbhYu2bEOmYgGi6HhbhJF81gH+Voyy7ZF5arD+0/4UO/INHCjHCUGW1LDjJK09kLEGXsjdj6vatvJlXqntlPp96ciDgnKwrBp5MlQXVtYIoqglZtvk9GVinDGRcbOYYf7KNdRqkhM/SKKa8onnJw/ISZNVKNqSCcrvahU8MhOuGadKdZRAH4HAeKinY+oK7fm2vFsvhjPpp1VfTiHK4LRue9Sb1/lTG/mGcL8nty2kzYQh2HL6dDlA/KTOjZJmVyJBAoX6UX9mpyt7nyyLRJ+rC/DdS+SYsA0rd7ItepAGTm30Hn6j2m6JskDud63NqiBjYFQoNoPMCjZd62ufxMkFnbXYoBiNcJlDoU/vjN67lrEv+L0TTrMWgr/kXKqcf3p5jy6vsdQNuByNIZRn5FXJPXWx6RTCE/kFGdbwe2Z0q7Jji1/0d9vFoaih4OzjPfT5z65M/Cyfug1XSzcL9NQu2ax8l9SnaVVjcELD7HT/bhoM7afjwtO0lQ9l5CPngBiCEpH4mf4EXxX8Ty2mYYG4apWQ+NdL6TGahlwM9eXh1nqhrzzY0giJmcXZb6kQrGT8+w9aflbV37HgoJy+9xsb6r9+Xd4UVZ0ym+T7VX2d8sBSZgzr5MyrBfa4fdRqBMAhZBADN8jaAwX3KyIiI/MFgex/Utqx5Dkp9fNZ8i9LwBWg6RMPScF1z1FOrcPeo1qTlQqPQr6MYFcONxY8csQMBrh33LIKvKTaqxw24VmlwlQ8dW4c4ePOCqU8vt/psONSIeuaxMdcDa1QOc1qg8bdOO/q178+0XKzwP0h1984RTgXEAfGwSyPUzTKYgB1RmjVtk+Zgg8yMhrwE1ZkHjnasp6azog5QlUlAlGf4PzjTQWdUeFHEDaC8kQwtpvwgHoHXJXm4XAxkhe/ZduuXg5bWeikPSmoe2zEuyCLzwvTNzTGRNkUtuw3449a3x14mJdjX7qAwMTQJEvnoG1NMoyAAgoPTMntV+zZvSsTJxPOdPqUGM/BWUxxDbclnNUm2CaOEQYDkhiso1FaTXHL+a+yNnR0z3+u5Mb1a3+m+PCfq9Wrk+m3fpIuHxz4WyqrnUqqAxftqW9Gu7UsPg6I2PGLtdpVFPxFM6+MS4O9kUEuKVQzo5d/1nn+cp0nVBRqU3/jg10gwl0XTxPX1xjHjaTxNYyZVyPGH4Y2eTZnGKOwiDm3HzSsOPzLkPOUNIJXX1dNEWx/oTcH9akh331ZfDea7TfUigGrC5JaqwIlvW8hIEAcp3lwP7hoMa93QylUpUZ2phss8mBPC3nEgqRfkgdgsdcR2X+3WUpGWR8QvtnNVkpTGgN+phK+b4JWACGLqZDQc/vr4N8R7WttTBHSqu7anRGQ3CpcqEj1uchzZRsPOPbTnYw0801lxL4sfUWZrxCXmyMs7WY4Zr546kRumt/6XqJudt/5LBpFkuZrPCLOOPm98tz5N5ZSMV31E55ipqEF5O5Z0jf3v5qz1kIewcJs1rUCd8AJPW2aehwOZb3R/ZsZsGtPS6QDeVORc+cp+7t5qxUCeZLxn6l9hty/ASrkmkrwE/gZP4S9GQaVDEBiRDeN6+33OcRfo95dRniRS/l3AMR8e8KeWRFtAm/UMVWfgfgHdFp1rUomzWZsQANrMKvFrhGgzHz6fR1lk51XCCakGSeeWCkoi4KJH2I1cs3VDT9AVfndCdu57xisbdvEEIOvdDdbdIdsZO2xCz4cyBRMOOjyl+YD9F/KIM2SrZn2zRrPRAFl2dCgmHoxi5sd+ErJZh6rdTrjeFxl12HjeV6kUPe6cWM5lkfzf/NdKVXG2C4eopZc1lObQK+G/J1xVFuO+JjOwYPdeXDYeeOXDt/Rr1T9iMkBaoJcPr43vVr4r/XGHk2LrSx7RQCTjZNbyRyKuiggpQLxEkq0H3srZXSvuDvDQPJtR7Jb2egTzb8G80uJyS2tnsEL8uWmBivl2iUZNyqggZ5qwa8BctlY5SoR5FBMhuUChk2WCdjcMJbaSBQAZ6zqKS8tMkQIRfudGRy00XdwCJspexMFV0LpfGGUFldZqZ8p8oYPXvFfhsQahA/kpAuosKkB5MmI5c9O7+MQPS7iy/8WfZZFTDltXYljy9HtBsIU2e8q+enz9OrO6fAegyA6klbEokjMX1tYvC2igtGEIPJzayihoblZxtUI2LxKvKTiRcBXefCF4Lo+pHuOpsDZ64P0rhgyORs2vRw2/ZW7gG2MB0w+shqHTh3zTCrQtpBIkIIwTAXExiv8Om73fssz1tKCe13bE/qsjceImUCmufmqXTjYBPQ7IAe4fzLLOWNPX+PTUPtmIrDSrsG5Hke+0muYswGiE8wexXAsm46+6s4VMpN5Km2gT7/oX3OemaCH5trQUD05SBsPxNS5CHwbEJ2MsQcGTfPn0mccF2Eb+zlpfw+dbAt4ED8m3y/6RUn99uFKmtPtcWGHdleu/WxwU86Zq1MNZdqpRLnyEvbPb9Cy7eVSoclIult1g1sDMC6r7zOMj+WqtTbizSjVd/cbnZXXSVgWgeYBX31dI00CHtfwQQDLtsk6Qsig7WXC4UZwJPUXHOmT768QbE6DAOhqfdAZ9T0+P+wLNHZNQ9ByDbC1mZ63yHNc+ml5qxznwaSfAJSvzMEiU+7+gX1FYz0AfIV1o4U5HRuOsg02O2bfg5PisPemMmDhioUlx+3Ch0iHXU92HHpXVPoSm599Wxa3SSL89ixp1AR3kml8h+BG/72c++WK7GEmRn0D7JAUYXdAEJNXfsDj9xxv67iT2ClvCDKsFrGVI0xvKF5Zbg9ZYL7Wb7rLbIOhfNAhdTfPHlBPEOVTcZlHlg12+2ubSTJHsERUCPUmLexJYxGA4Krd3hhAE2fGEX6HVE/oqD7r2l8ipiRf4vdQmSZi/vDh6nV+NaNsKmsncnvHCwqBuREvtqdzrr4v5HBDc7KjPdbUbcGKPIe9mVBzZDDAhdHw0ai50ChKUuNUZzaeCteKW/DBffOaujkEF2OgvY2YpHKItJeVbpFraSZ61eLJrMAgskOmK8d6a0HmmsERigngrU/NgpDPT+FU/JBeLEw2Z8fYEWIhuKGba3scCUkfX0ynBSlGdxbyt8+xKiXIBa37Pp4AQN04UR5iXD3T7jczkWKDIJpNZpAAGWBQLfw7djmKU/W8CNsBDlLUWjP/USEP9WWhee4QskYVl6YKA//yBXVDxFeQJ0njoBJE/O1R8vzSAXtnMzU2h2dBfeidgWLciUd+sXw8tRks02PCJHZYPCzZUWDAcWt5mlIO1zgYKE/iuM1f7rUxWLJpDA2n06Dk9FTSKx401atb/rifxoq/iZxWai3OJyVhuxnmRKKI33/F0gy60kF4LYTbxtAGRY00BC8NZrk8FqeDpyinuh/Q90zTmyIFGI64Ug+xNItPivTVvUIwPsd2eVDxxwjyQbv/4mGnvTjuwKVSqc7yKB7DXddkNFOkwSfZeEYNdiuVUeaYKF+vAGLYHyIe7bTcRf4V2pWqZ6twVYy7pnFg6siroZZHQJr6NnOZ6NPK+/2O0lSCID34m1UEC1+5pk5cEEVGjukKVJyTDsyLdagP4ACWHY/B3fqpPCKEoI2eXmuDlxGXewdW603DkATx5RQidv1sxJyhjNLxk5nDj1SFKroqgfUr1EIAlffUcKnTpqjkv7euwTL2jVuRkF7xQTHOgGwRkkUGlrP5OvPPRzEGYHsQLg4lrgBHs7wqP3USsAhppdp6ZElpqGHg1WkHONPGZr2ihU8xwepHmxZwTTIdE2qU1/jUvD56/AijuDgJ3H2dDF8g7qwLowD98ODjDE77TyJmkDzVgCtEwLAgDGUxBI74YkpZl6dciIO10ciLdGEkpN4J0J4YTkLANKnhYxUNVqQBlck24vLgRKvtzfK5HtsZ/868ar1qfuYCuF25Z1OkF1kqdVPxZa577siS8R/Qw1Qd+RYCD8sl9Pr/MabOeVAKlr2nviHgAv20fxOhOHT4xZLze4meQbNoE7J8OEu6zfqShERxcSfx/Gq1upCKL4MSwpuiV+39UH5P+cdg8VBqDLKyOnk1E0+3WATDd4VTnWjgTrWBXzaGr6msC9JOucMhzhGjfix5pSCqB20OO7/Se6PCsC6Sdsy4xR7D6IlyAldqEYuFSGMUvjOkX7roar9IakCEj3Cd6eHsF1IDsiUnmkR12jsSMdG1P86e8hF7bN1h5gImk91cOAL73wGA48rGvn4iaWi3HNBAlhgBVs6STYwnwU5bCuu9iekljMU62CTdCCEG1KrwS8yVuduiqW10OG3+diLy7B5F/VqjYZfKinITl48xBpc6oywmFkNKSfkpP/o5XAbSDVxxlTxDpzbtKgaN6QkNHOBgRUDPn2+Sbq3tqjMaY3Fpie4CH3kZHi4go4nQbN7P/IQwgpihYXePKt4OT2Zp+BA4p2m3OijDmhFjChoCdoDWzwXJ33Ur0wg4FSxH+PsnpdvFZUz7EpzqWskZnwjJ4iBKUD961dbFSHzax8qXl5FqursnCmIUQkaXrGqRf5TAH+RJelyRr2jUWQIQfa9ydUb9Yf9cDz/bTqIk44EzeAeoWVkwuUQXaXzbnlZOpYrMFUS2fCzvkSN+89bhqn5IMsp9f4TDObQ88TIaVeh22ux+0KzrjjvksdEvBf1y36WJvA/TDa4itudI+8li3WsVvS6ou6yoKzlJq3jxmbDofy/p6EpNm32gH9k/h7K0t+oOZVXgCkdzzyI/CBMy/d7yTcjbMs1h0+Ml5VCawton9SYoy/vdH5w/lO3y3RivYgl5QtI9YwkjRgDMY+roByL9mTlHO4zgncaEZMJiXOq24rk1hHPJKIA1QkBPZQr2r9dhCZfv5uK86PG1J/nZt7CKVxvpv9iiUYObB8ndTRS3jJjGb2+66val3A+nZxflGaLHz/eI/bFm6QqIoNZRhX5YGHInov9eRfr5/PoywV2fj0inwY+Q5VIbXIVUH8lWhE3SEbG8N8KhRHjYonWPvdOTaQlV2pfYy9I55A==", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

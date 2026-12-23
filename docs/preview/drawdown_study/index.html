@@ -1,71 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>跌三成是不是底｜樣片預覽</title>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
 <style>
-:root{--bg:#fff;--fg:#1d2330;--sub:#5b6478;--line:#e3e6ee;--hl:#fff4c2;--acc:#b07800}
-@media (prefers-color-scheme:dark){:root{--bg:#12161f;--fg:#eceff5;--sub:#9aa3b6;--line:#2a3142;--hl:#4a3f12;--acc:#ffc400}}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Noto Sans TC",sans-serif;line-height:1.6}
-main{max-width:1100px;margin:auto;padding:16px} h1{font-size:1.5rem} h2{border-top:2px solid var(--line);padding-top:16px}
-.row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start} video{width:300px;max-width:100%;border-radius:12px;background:#000}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;flex:1;min-width:240px}
-.kpi div{border:1px solid var(--line);border-radius:12px;padding:12px} .kpi b{display:block;font-size:1.8rem;color:var(--acc)} .kpi span{color:var(--sub);font-size:.9rem}
-.tw{overflow-x:auto} table{border-collapse:collapse;font-size:.88rem;min-width:640px} th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right;white-space:nowrap}
-th{color:var(--sub);font-weight:600} tr.hl td{background:var(--hl)} td.s{text-align:left;white-space:normal;font-size:.8rem;color:var(--sub)}
-.note,.def li{color:var(--sub);font-size:.9rem} footer{margin:32px 0;color:var(--sub);font-size:.85rem}
-</style></head><body><main>
-<h1>跌三成是不是底？事件研究樣片（台積電／加權指數）</h1>
-<p class="note">E145-dd 樣片預覽（2026-12-20）。格式參考 Muse 分解的 NVDA 跌三成影片：口號量化→事件定義→一年內最低 vs 滿一年→任意日對照組→誠實邊界→承受度問題。數字全部由 research/video/drawdown_study/calc.py 計算，頁面與影片都直接讀它的輸出。</p>
-<h3>口徑</h3><pre class="note" style="white-space:pre-wrap">前高   ＝ 過去 252 個交易日（含當天）最高收盤（一年高點）。
-  觸發   ＝ 收盤第一次 ≤ 前高 ×(1−X)；當天收盤價＝「觸發價」。一輪只算一次：觸發後要收盤再創一年新高才開下一輪。
-           （不用「歷史最高」：加權指數 1990 年高點到 2020 年才站回，會把 30 年算成同一輪；歷史最高版另列敏感度）
-  觀察窗 ＝ 觸發日之後 W 個交易日（主版 252 ≈ 一年；敏感度 126）。
-           (a) 窗內最低收盤 ÷ 觸發價 − 1；(b) 第 W 個交易日收盤 ÷ 觸發價 − 1。窗沒走滿的事件列出但不計入統計。
-  對照組 ＝ 同一段歷史每一個交易日都當起點（任意日），算同樣的 (a)(b)。
-  重疊   ＝ 依時間序貪婪挑互不重疊的觀察窗，報段數（事件不是彼此獨立的樣本）。
-  台積電 ＝ 還原權值收盤：FinMind 原始收盤 × 除權息因子（參考價 ÷ 前收盤，事件日以前連乘），基準＝最新價；
-           序列從 1997-06-12 起（1995～1997 除權參考價查不到一手來源）；1998～2002 配股率取 TSMC 20-F。
-  加權指數＝ 價格指數（不含股息），原始收盤即可。</pre>
-
-<section id="2330">
-<h2>台積電｜主版門檻 30%、看 252 交易日</h2>
-<div class="row"><video controls preload="metadata" src="tsmc.mp4"></video>
-<div class="kpi">
-<div><b>2/7</b><span>觸發後一年內又再跌 30% 以上（29%）</span></div>
-<div><b>17%</b><span>任意日對照組（7,107 個起點）</span></div>
-<div><b>4/7</b><span>滿一年高於觸發價；中位 +3.4%（任意日 +21.9%）</span></div>
-<div><b>7</b><span>互不重疊段數（7 輪中）</span></div>
-</div></div>
-<p class="note">資料 1997-06-12～2026-12-18，7,359 個交易日。來源：主：FinMind TaiwanStockPrice 原始收盤＋TaiwanStockDividendResult 參考價還原；第二：Yahoo Finance 2330.TW adjclose</p>
-<h3>全部事件（不挑例子；黃底＝又再跌 30% 以上）</h3>
-<div class="tw"><table><tr><th>觸發日</th><th>前高日</th><th>觸發時跌幅</th><th>觸發價</th><th>一年內最低日</th><th>一年內最低</th><th>滿一年</th><th>第二來源核對（Yahoo；相對價＝最低÷觸發、滿年÷觸發，兩邊各自算）</th></tr>
-<tr class=''><td>1997-10-27</td><td>1997-08-25</td><td>-31.8%</td><td>10.89</td><td>1998-09-03</td><td>-28.1%</td><td>-16.2%</td><td class='s'>無第二來源</td></tr><tr class='hl'><td>2000-09-19</td><td>2000-02-11</td><td>-34.0%</td><td>24.23</td><td>2000-12-27</td><td>-33.6%</td><td>-33.1%</td><td class='s'>同日原始價差 觸發 +4.33%；相對價差 最低 +0.00%；相對價差 滿年 +2.78% ✗（跨除權日，Yahoo 配股近似）</td></tr><tr class='hl'><td>2002-07-19</td><td>2002-03-11</td><td>-30.6%</td><td>20.30</td><td>2002-10-08</td><td>-42.1%</td><td>+3.4%</td><td class='s'>同日原始價差 觸發 +4.33%；相對價差 最低 +0.00%；相對價差 滿年 -7.41% ✗（跨除權日，Yahoo 配股近似）</td></tr><tr class=''><td>2004-06-18</td><td>2003-09-17</td><td>-30.2%</td><td>17.90</td><td>2004-07-26</td><td>-4.4%</td><td>+45.0%</td><td class='s'>同日原始價差 觸發 -3.40%；相對價差 最低 +0.00%；相對價差 滿年 +0.00%</td></tr><tr class=''><td>2008-01-22</td><td>2007-07-13</td><td>-32.0%</td><td>26.43</td><td>2008-11-20</td><td>-20.3%</td><td>-7.1%</td><td class='s'>同日原始價差 觸發 -0.00%；相對價差 最低 +0.00%；相對價差 滿年 +0.00%</td></tr><tr class=''><td>2022-07-01</td><td>2022-01-17</td><td>-32.9%</td><td>419.65</td><td>2022-10-25</td><td>-17.7%</td><td>+33.2%</td><td class='s'>同日原始價差 觸發 +0.00%；相對價差 最低 +0.00%；相對價差 滿年 +0.00%</td></tr><tr class=''><td>2025-04-09</td><td>2025-01-22</td><td>-30.5%</td><td>766.56</td><td>2025-04-22</td><td>+4.0%</td><td>+165.1%</td><td class='s'>同日原始價差 觸發 +0.00%；相對價差 最低 +0.00%；相對價差 滿年 +0.00%</td></tr></table></div>
-<h3>敏感度（門檻 × 觀察窗；最後一列＝前高改用歷史最高）</h3>
-<div class="tw"><table><tr><th>門檻</th><th>窗(日)</th><th>前高</th><th>事件</th><th>走滿</th><th>互不重疊</th><th>再跌同幅</th><th>任意日</th><th>滿窗中位</th><th>任意日中位</th></tr>
-<tr><td>20%</td><td>126</td><td>近一年高點</td><td>14</td><td>13</td><td>13</td><td>4/13（31%）</td><td>20%</td><td>+26.2%</td><td>+10.0%</td></tr><tr><td>20%</td><td>252</td><td>近一年高點</td><td>14</td><td>13</td><td>12</td><td>5/13（38%）</td><td>30%</td><td>+32.9%</td><td>+21.9%</td></tr><tr><td>30%</td><td>126</td><td>近一年高點</td><td>7</td><td>7</td><td>7</td><td>2/7（29%）</td><td>9%</td><td>+16.8%</td><td>+10.0%</td></tr><tr><td>30%</td><td>252</td><td>近一年高點</td><td>7</td><td>7</td><td>7</td><td>2/7（29%）</td><td>17%</td><td>+3.4%</td><td>+21.9%</td></tr><tr><td>40%</td><td>126</td><td>近一年高點</td><td>5</td><td>5</td><td>5</td><td>0/5（0%）</td><td>4%</td><td>+25.4%</td><td>+10.0%</td></tr><tr><td>40%</td><td>252</td><td>近一年高點</td><td>5</td><td>5</td><td>5</td><td>0/5（0%）</td><td>8%</td><td>+29.1%</td><td>+21.9%</td></tr><tr><td>30%</td><td>252</td><td>ath（前高＝歷史最高）</td><td>5</td><td>5</td><td>5</td><td>1/5（20%）</td><td>17%</td><td>-7.1%</td><td>+21.9%</td></tr></table></div>
-</section>
-
-<section id="taiex">
-<h2>加權指數｜主版門檻 20%、看 252 交易日</h2>
-<div class="row"><video controls preload="metadata" src="taiex.mp4"></video>
-<div class="kpi">
-<div><b>10/19</b><span>觸發後一年內又再跌 20% 以上（53%）</span></div>
-<div><b>33%</b><span>任意日對照組（10,087 個起點）</span></div>
-<div><b>10/19</b><span>滿一年高於觸發價；中位 +2.3%（任意日 +9.6%）</span></div>
-<div><b>16</b><span>互不重疊段數（19 輪中）</span></div>
-</div></div>
-<p class="note">資料 1987-01-07～2026-12-11，10,339 個交易日。來源：主：repo data/TWSE/TWSE_daily_001.csv（精誠匯出證交所加權指數 #001）；第二：Yahoo Finance ^TWII</p>
-<h3>全部事件（不挑例子；黃底＝又再跌 20% 以上）</h3>
-<div class="tw"><table><tr><th>觸發日</th><th>前高日</th><th>觸發時跌幅</th><th>觸發價</th><th>一年內最低日</th><th>一年內最低</th><th>滿一年</th><th>第二來源核對（Yahoo；相對價＝最低÷觸發、滿年÷觸發，兩邊各自算）</th></tr>
-<tr class='hl'><td>1987-10-14</td><td>1987-10-01</td><td>-22.7%</td><td>3,614.57</td><td>1987-12-28</td><td>-36.4%</td><td>+110.0%</td><td class='s'>無第二來源</td></tr><tr class='hl'><td>1988-10-11</td><td>1988-09-24</td><td>-21.5%</td><td>6,899.91</td><td>1989-01-05</td><td>-29.4%</td><td>+45.1%</td><td class='s'>無第二來源</td></tr><tr class='hl'><td>1989-07-11</td><td>1989-06-19</td><td>-21.5%</td><td>7,930.46</td><td>1990-05-25</td><td>-22.5%</td><td>-13.5%</td><td class='s'>無第二來源</td></tr><tr class='hl'><td>1989-12-06</td><td>1989-09-25</td><td>-23.1%</td><td>8,283.56</td><td>1990-10-01</td><td>-69.1%</td><td>-59.9%</td><td class='s'>無第二來源</td></tr><tr class='hl'><td>1990-04-07</td><td>1990-02-10</td><td>-21.3%</td><td>9,828.22</td><td>1990-10-01</td><td>-74.0%</td><td>-48.8%</td><td class='s'>無第二來源</td></tr><tr class=''><td>1991-07-22</td><td>1991-05-09</td><td>-22.4%</td><td>4,895.84</td><td>1991-10-22</td><td>-16.5%</td><td>-7.5%</td><td class='s'>無第二來源</td></tr><tr class=''><td>1993-06-30</td><td>1993-04-07</td><td>-20.3%</td><td>3,995.51</td><td>1993-09-16</td><td>-5.8%</td><td>+50.6%</td><td class='s'>無第二來源</td></tr><tr class='hl'><td>1995-04-26</td><td>1994-10-03</td><td>-20.2%</td><td>5,735.23</td><td>1995-08-14</td><td>-21.5%</td><td>-17.8%</td><td class='s'>無第二來源</td></tr><tr class='hl'><td>1997-10-16</td><td>1997-08-26</td><td>-20.9%</td><td>7,997.81</td><td>1998-09-03</td><td>-21.8%</td><td>-12.5%</td><td class='s'>同日原始價差 觸發 +0.00%；相對價差 最低 -0.00%；相對價差 滿年 -0.00%</td></tr><tr class=''><td>1999-08-06</td><td>1999-06-22</td><td>-20.7%</td><td>6,823.52</td><td>1999-08-09</td><td>+3.0%</td><td>+22.7%</td><td class='s'>同日原始價差 觸發 +0.00%；相對價差 最低 -0.00%；相對價差 滿年 +0.00%</td></tr><tr class='hl'><td>2000-06-29</td><td>2000-02-17</td><td>-20.4%</td><td>8,120.89</td><td>2000-12-27</td><td>-43.2%</td><td>-37.6%</td><td class='s'>同日原始價差 觸發 +0.00%；相對價差 最低 -0.00%；相對價差 滿年 -0.00%</td></tr><tr class='hl'><td>2002-06-26</td><td>2002-04-22</td><td>-20.7%</td><td>5,123.04</td><td>2002-10-11</td><td>-24.9%</td><td>-2.1%</td><td class='s'>同日原始價差 觸發 +0.00%；相對價差 最低 +0.00%；相對價差 滿年 -0.00%</td></tr><tr class=''><td>2004-05-17</td><td>2004-03-04</td><td>-22.1%</td><td>5,482.96</td><td>2004-08-04</td><td>-3.0%</td><td>+7.8%</td><td class='s'>同日原始價差 觸發 +0.00%；相對價差 最低 +0.00%；相對價差 滿年 +0.00%</td></tr><tr class='hl'><td>2007-12-17</td><td>2007-10-29</td><td>-20.2%</td><td>7,830.85</td><td>2008-11-20</td><td>-47.8%</td><td>-42.1%</td><td class='s'>同日原始價差 觸發 +0.00%；相對價差 最低 -0.00%；相對價差 滿年 -0.00%</td></tr><tr class=''><td>2011-08-22</td><td>2011-01-28</td><td>-20.0%</td><td>7,312.59</td><td>2011-12-19</td><td>-9.3%</td><td>+2.3%</td><td class='s'>同日原始價差 觸發 -0.00%；相對價差 最低 +0.00%；相對價差 滿年 +0.00%</td></tr><tr class=''><td>2015-08-21</td><td>2015-04-27</td><td>-21.9%</td><td>7,786.92</td><td>2015-08-24</td><td>-4.8%</td><td>+16.5%</td><td class='s'>同日原始價差 觸發 -0.00%；相對價差 最低 -0.00%；相對價差 滿年 -0.00%</td></tr><tr class=''><td>2020-03-16</td><td>2020-01-14</td><td>-20.2%</td><td>9,717.77</td><td>2020-03-19</td><td>-10.7%</td><td>+67.8%</td><td class='s'>同日原始價差 觸發 -0.00%；相對價差 最低 +0.00%；相對價差 滿年 +0.00%</td></tr><tr class=''><td>2022-07-01</td><td>2022-01-04</td><td>-22.6%</td><td>14,343.08</td><td>2022-10-25</td><td>-11.7%</td><td>+20.8%</td><td class='s'>同日原始價差 觸發 +0.00%；相對價差 最低 +0.00%；相對價差 滿年 -0.00%</td></tr><tr class=''><td>2025-04-07</td><td>2024-07-11</td><td>-21.1%</td><td>19,232.35</td><td>2025-04-09</td><td>-9.6%</td><td>+92.2%</td><td class='s'>同日原始價差 觸發 -0.00%；相對價差 最低 +0.00%；相對價差 滿年 +0.00%</td></tr><tr class=''><td>2026-11-06</td><td>2026-10-06</td><td>-20.3%</td><td>39,701.64</td><td>未滿一年</td><td>—</td><td>—</td><td class='s'>同日原始價差 觸發 +0.00%</td></tr></table></div>
-<h3>敏感度（門檻 × 觀察窗；最後一列＝前高改用歷史最高）</h3>
-<div class="tw"><table><tr><th>門檻</th><th>窗(日)</th><th>前高</th><th>事件</th><th>走滿</th><th>互不重疊</th><th>再跌同幅</th><th>任意日</th><th>滿窗中位</th><th>任意日中位</th></tr>
-<tr><td>20%</td><td>126</td><td>近一年高點</td><td>20</td><td>19</td><td>18</td><td>6/19（32%）</td><td>22%</td><td>+6.3%</td><td>+4.8%</td></tr><tr><td>20%</td><td>252</td><td>近一年高點</td><td>20</td><td>19</td><td>16</td><td>10/19（53%）</td><td>33%</td><td>+2.3%</td><td>+9.6%</td></tr><tr><td>30%</td><td>126</td><td>近一年高點</td><td>10</td><td>10</td><td>10</td><td>3/10（30%）</td><td>7%</td><td>+1.8%</td><td>+4.8%</td></tr><tr><td>30%</td><td>252</td><td>近一年高點</td><td>10</td><td>10</td><td>10</td><td>3/10（30%）</td><td>16%</td><td>+18.2%</td><td>+9.6%</td></tr><tr><td>40%</td><td>126</td><td>近一年高點</td><td>7</td><td>7</td><td>7</td><td>1/7（14%）</td><td>4%</td><td>+18.6%</td><td>+4.8%</td></tr><tr><td>40%</td><td>252</td><td>近一年高點</td><td>7</td><td>7</td><td>7</td><td>2/7（29%）</td><td>8%</td><td>+56.8%</td><td>+9.6%</td></tr><tr><td>20%</td><td>252</td><td>ath（前高＝歷史最高）</td><td>8</td><td>7</td><td>5</td><td>5/7（71%）</td><td>33%</td><td>+20.8%</td><td>+9.6%</td></tr></table></div>
-</section>
-<h3>核對說明</h3>
-<ul class="def">
-<li>加權指數：主來源＝本站快取證交所加權指數（1987 起）；第二來源 Yahoo ^TWII 只有 1997-07 起，1997 年後每個事件的三個價格同日差 0.000%；1987～1995 的 8 輪沒有第二來源。</li>
-<li>台積電：主來源＝FinMind 原始收盤＋證交所除權息參考價（2003 起）＋TSMC 20-F 配股率（1998～2002）。證交所、觀測站、台積電 IR 從雲端都被擋，1995～1997 除權參考價查不到一手來源，所以序列從 1997-06-12 起。</li>
-<li>Yahoo 2330.TW 的 close 已做分割（配股）調整，乘回分割比例後與原始收盤比對：2008 年後完全一致；2000～2005 各除權區段有固定比例偏移（+4.33%、−3.39%），同區段內的相對價（最低÷觸發、滿年÷觸發）差 0.000%，偏移來自 Yahoo 用近似比例處理配股（例：2003-07-07 Yahoo 還原價漏調 8% 配股，2002-07 那輪滿一年 Yahoo 算 −4.9%、依證交所參考價為 +3.4%）。以證交所參考價為準。</li>
-<li>Yahoo 有假日補值日（價格不變）且缺 2000 年週六交易日，所以交易日曆用主來源。</li>
-</ul>
-<footer>資料整理，非投資建議。量化統計結果，不提供買賣建議或目標價。｜沒出息還想發大財</footer>
-</main></body></html>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
+<script>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "4kunaOxAtC5fo9ha", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

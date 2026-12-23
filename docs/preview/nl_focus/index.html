@@ -1,48 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>預覽：信息流排序「焦點｜最新」</title>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
 <style>
-body{font:15px/1.6 system-ui,"Noto Sans TC",sans-serif;background:#F4F1EA;color:#2A2620;margin:0;padding:16px;max-width:980px}
-h1{font-size:20px;margin:0 0 6px}.note{background:#fff;border:1px solid #E2DCCD;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px}
-.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.lab{font-weight:700;color:#6B6452}
-.seg{display:inline-flex;border:1px solid #B9AE93;border-radius:999px;overflow:hidden}
-.seg button{border:0;background:#fff;padding:5px 16px;font:inherit;font-weight:700;color:#6B6452;cursor:pointer}
-.seg button+button{border-left:1px solid #B9AE93}.seg button.on{background:#2A2620;color:#fff}
-.sm{font-size:13px;color:#6B6452}
-.it{background:#fff;border:1px solid #E2DCCD;border-radius:8px;padding:8px 12px;margin:6px 0}
-.it b{font-weight:700}.meta{font-size:12.5px;color:#7B735F}.big{border-left:4px solid #C8361E}.tag{display:inline-block;font-size:12px;background:#C8361E;color:#fff;border-radius:4px;padding:0 6px;margin-right:6px}
-.also{font-size:12.5px;color:#7B735F}
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
 </style></head><body>
-<h1>預覽：信息流排序改成切換鈕「焦點｜最新」（【舊】總指揮 11-01 18:55 第 4 項）</h1>
-<div class="note">要看的重點：① 原本兩顆按鈕「市場會追的程度」「最新」→ 一組切換鈕「焦點｜最新」；② 右邊一句話講清楚焦點怎麼算；
-③ 下面的清單是<strong>正式網站同一份資料</strong>（docs/data/news_live.json）前 30 則，兩種排法都能切。版面確定後才改 template（nlSortBar），排序邏輯不變。</div>
-<div class="bar"><span class="lab">排序</span><span class="seg"><button data-k="rank" class="on">焦點</button><button data-k="new">最新</button></span>
-<span class="sm" id="ex"></span></div>
-<div id="list"><div class="sm">載入中…</div></div>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
-const EX = {rank: "焦點＝同一事件合成一則，依「幾家權威媒體同報＋是否屬本週主軸（AI 燒錢、信評、融資…）＋牽涉權值股＋價格反應」加總排序，重磅置頂。",
-            new: "最新＝照發布時間新到舊（重磅、重點仍置頂）。"};
-let K = "rank", D = null;
-const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-function draw() {
-  document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.k === K));
-  document.getElementById("ex").textContent = EX[K];
-  const L = document.getElementById("list"); L.innerHTML = "";
-  if (!D) { L.innerHTML = '<div class="sm">載不到資料</div>'; return; }
-  let A;
-  if (K === "rank") {
-    const G = {};
-    D.forEach(x => { if (x.rg) (G[x.rg] = G[x.rg] || []).push(x); });
-    A = Object.keys(G).map(Number).sort((a, b) => a - b).map(g => { const m = G[g]; const r = m.find(x => x.rr) || m[0]; return Object.assign({}, r, {also: m.filter(x => x !== r)}); });
-  } else A = D.slice().sort((a, b) => String(b.pub).localeCompare(String(a.pub)));
-  A.slice(0, 30).forEach(x => {
-    const d = document.createElement("div"); d.className = "it" + (x.big ? " big" : "");
-    const srcs = [...new Set((x.also || []).map(y => y.src))].filter(s => s !== x.src);
-    d.innerHTML = (x.big ? '<span class="tag">重磅</span>' : "") + `<b>${esc(x.t)}</b><div class="meta">${esc(x.src)}｜${esc(String(x.pub).slice(5, 16).replace("T", " "))}｜${esc(x.l2 || "")}` +
-      (K === "rank" && x.rk != null ? `｜焦點 ${x.rk} 分${x.rkw ? "（" + esc(x.rkw) + "）" : ""}` : "") + `</div>` +
-      (srcs.length ? `<div class="also">另見：${esc(srcs.join("、"))}</div>` : "");
-    L.appendChild(d);
-  });
-}
-document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { K = b.dataset.k; draw(); });
-fetch("../../data/news_live.json?" + Date.now()).then(r => r.json()).then(J => { D = J.items || []; draw(); }).catch(() => draw());
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "XZsjgWEPMmr8sRu1", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
 </script></body></html>

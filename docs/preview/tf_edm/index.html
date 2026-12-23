@@ -1,23 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>轉折流向 EDM 預覽（12-10）</title><style>
-body{margin:0;background:#EDE7DA;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1B2A4A}
-.w{max-width:1120px;margin:0 auto;padding:16px}
-.n{font-size:15px;line-height:1.7;background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:12px 16px;margin-bottom:14px}
-.n ul{margin:4px 0 0;padding-left:20px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr));gap:14px}
-.i{background:#fff;border:1px solid #DDD4BF;border-radius:10px;padding:10px;min-width:0}
-.i h2{font-size:17px;margin:2px 4px 8px}.i h2 a{font-size:13px;margin-left:8px;color:#8A6A2B}
-.i img{width:100%;height:auto;display:block;border-radius:8px}
-.c{font-size:13px;color:#6B6452;margin:6px 4px 0;overflow-wrap:anywhere}.c b.ok{color:#1E7B4F}
-</style></head><body><div class="w"><h1 style="font-size:22px">轉折流向 EDM 預覽（12-10，E109-4）</h1>
-<div class="n"><b>要看的重點</b><ul>
-<li>一眼看族群動能轉向是不是「全面」：標題寫今天是否全面翻上／翻下，或最近一次是哪天；圖上標出全面轉折日。</li>
-<li>口徑＝網站「市場 › 轉折流向」同一份 trail_flow.json（族群 3 日平均動能、翻轉占比過全期第 95 百分位＝全面轉折）。</li>
-<li>這次一起修了網站：11-30 全面翻上（74%）、12-04 全面翻下（67%）以前被「同方向 5 日內只標第一天」吃掉；改成中間夾反方向轉折就重新起算。</li>
-<li>數字用另一份收盤檔（stock_bars 原始收盤＋官方還原事件）獨立重算近 12 天，族群動能、占比、轉折日都要對上，沒過這張不出。</li>
-<li>兩張示範：12-04（今天就是全面轉折日）與 12-09（今天不是，顯示最近一次）。</li>
-<li>核准後放「量化 EDM › 市場」族群循環圖後面，每天出。</li></ul></div>
-<div class="g">
-<div class="i"><h2>12-09（今天不是轉折日）<a href="tf_turn.png" download>下載 PNG</a></h2><a href="tf_turn.png"><img src="tf_turn.png" alt="轉折流向 12-09" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　stock_bars 還原收盤×當下分類獨立重算近 12 天 27 個族群 3 日平均動能（最大差 0.005）、正動能／翻上／翻下占比、全面轉折日 4 個</div></div>
-<div class="i"><h2>12-04（今天全面翻下）<a href="tf_turn_1204.png" download>下載 PNG</a></h2><a href="tf_turn_1204.png"><img src="tf_turn_1204.png" alt="轉折流向 12-04" loading="lazy"></a><div class="c"><b class="ok">核對通過</b>　同上（資料截到 12-04 重跑同一段程式 build(asof)）</div></div>
-</div></div></body></html>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
+<style>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
+<script>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "Vzd5DJZCeVGnZG1b", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

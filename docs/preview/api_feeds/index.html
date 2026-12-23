@@ -1,60 +1,51 @@
-<!doctype html>
-<html lang="zh-Hant" data-theme="dark">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>官方 API 接上線（預覽）</title>
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
 <style>
-[data-theme="dark"]{--bg:#000;--surface:#111;--raise:#1E1E1E;--chip:#2B2B2B;--ink-1:#F5F5F5;--ink-2:#A3A3A3;--ink-3:#666;--line:#2A2A2A}
-[data-theme="light"]{--bg:#F4F6F4;--surface:#FFF;--raise:#EDF0EE;--chip:#E4E9E6;--ink-1:#0F161D;--ink-2:#44515E;--ink-3:#68757F;--line:#DDE3E0}
-:root{--up:#E5484D;--down:#12A366;--acc:#D9A441;--sans:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink-1);font-family:var(--sans);font-size:14px;line-height:1.5}
-.wrap{max-width:1280px;margin:0 auto;padding:16px}
-h1{font-size:20px;margin:4px 0 8px}
-.lead{color:var(--ink-2);margin:0 0 12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
-.card h2{font-size:16px;margin:0 0 4px}
-.card .sub,.af-sub{color:var(--ink-2);font-size:13px;margin:0 0 8px}
-.af-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.af-tbl table{border-collapse:collapse;width:100%;font-size:13px}
-.af-tbl th,.af-tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;white-space:nowrap}
-.af-tbl th{color:var(--ink-2);font-weight:600;background:var(--raise)}
-.af-wrap{white-space:normal!important;min-width:160px}
-.num{font-variant-numeric:tabular-nums}
-td.num,th.num{text-align:right}
-.af-dim{color:var(--ink-3)}
-.af-chip{background:var(--chip);border-radius:6px;padding:0 6px;font-size:12px}
-.af-hot{background:var(--acc);color:#000;border-radius:6px;padding:0 5px;font-size:11px;font-weight:700}
-.af-up{color:var(--up)} .af-dn{color:var(--down)}
-.af-empty{color:var(--ink-2);padding:10px 0}
-.af-note{color:var(--ink-3);font-size:12px;margin-top:8px}
-.af-h4{font-size:14px;margin:10px 0 6px}
-a{color:inherit;text-decoration:underline;text-decoration-color:var(--ink-3)}
-.tg{float:right;background:var(--raise);color:var(--ink-1);border:1px solid var(--line);border-radius:8px;padding:2px 10px;cursor:pointer}
-</style>
-</head>
-<body>
-<div class="wrap">
-<button class="tg" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">明／暗</button>
-<h1>官方 API 接上線（預覽）</h1>
-<p class="lead">雲端新51（12-11）：已申請好的 EIA、congress.gov、YouTube Data API 金鑰接上。資料＝正式 docs/data/api_feeds/（api_feeds.yml 每小時）；畫面＝日後併進 template 的同一段程式（api_feeds.js）。</p>
-<div class="card"><h2>總經行事曆（新增的列）</h2><div class="sub">EIA 原油庫存週報公布日、國會重點聽證（2 級以上）。正式版會跟現有 FOMC／各國央行／FRED 日程排在同一張表。</div><div id="cal">載入中…</div></div>
-<div class="card"><h2>EIA 每週原油庫存</h2><div id="eia">載入中…</div></div>
-<div class="card"><h2>美國國會聽證行程</h2><div class="sub">聯準會主席、財長、金融監理首長、科技公司執行長出席，半導體／出口管制／關稅／AI／中國台灣相關。</div><div id="hear">載入中…</div></div>
-<div class="card"><h2>意見領袖／法說頻道 新片與直播</h2><div id="yt">載入中…</div></div>
-</div>
-<script src="api_feeds.js"></script>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
-const B = "../../data/api_feeds/";
-Promise.all(["cal.json", "eia_wpsr.json", "hearings.json", "yt_new.json"].map(f => afLoad(B + f))).then(([C, E, H, Y]) => {
-  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
-  document.getElementById("cal").innerHTML = C ? afCalTable(afCalEvents(C), today) + `<div class="af-note">資料日 ${afEsc(C.asof || "—")}</div>` : '<div class="af-empty">載不到 data/api_feeds/cal.json（api_feeds.yml 還沒跑）</div>';
-  document.getElementById("eia").innerHTML = afEiaCard(E);
-  document.getElementById("hear").innerHTML = afHearCard(H);
-  document.getElementById("yt").innerHTML = afYtCard(Y);
-});
-</script>
-</body>
-</html>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "SvM7MBUB9tQty/0O", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

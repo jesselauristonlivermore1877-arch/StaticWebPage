@@ -1,103 +1,51 @@
-<!doctype html>
-<html lang="zh-Hant" data-theme="dark"><head><meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>比特幣首頁小卡</title>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
 <style>
-/* 站上色票（template.html 同一組），預覽頁自帶 */
-:root{--up:#E5484D;--down:#12A366;--acc:#D9A441;--sans:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-[data-theme="dark"]{--bg:#000;--surface:#111;--raise:#1E1E1E;--chip:#2B2B2B;--ink-1:#F5F5F5;--ink-2:#A3A3A3;--ink-3:#666;--line:#2A2A2A}
-[data-theme="light"]{--bg:#F4F6F4;--surface:#FFF;--raise:#EDF0EE;--chip:#E4E9E6;--ink-1:#0F161D;--ink-2:#44515E;--ink-3:#68757F;--line:#DDE3E0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink-1);font:14px/1.6 var(--sans)}
-main{max-width:1280px;margin:0 auto;padding:14px 16px 60px}
-h1{font-size:19px;margin:4px 0 2px} h2{font-size:15.5px;margin:22px 0 6px}
-.pv-m{color:var(--ink-2);font-size:12.5px;margin:0 0 6px} .pv-m b{color:var(--ink-1)}
-.pv-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.pv-top button{border:1px solid var(--line);background:var(--surface);color:var(--ink-1);border-radius:6px;padding:2px 10px;font:inherit;font-size:12.5px;cursor:pointer}
-.pv-box{border:1px dashed var(--line);border-radius:10px;padding:8px;margin:6px 0}
-.pv-ul{margin:4px 0 0;padding-left:20px;color:var(--ink-2);font-size:13px} .pv-ul li{margin:2px 0}
-/* 示意：既有首頁指數列（只畫外框，不放數字） */
-.pv-wi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.pv-wi>div{border:1px solid var(--line);border-radius:10px;background:var(--surface);height:96px;padding:5px 9px;color:var(--ink-3);font-size:11.5px}
-@media (max-width:900px){.pv-wi{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:520px){.pv-wi{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* ══ 比特幣小卡（bc- 前綴；套版時整段搬進 template.html，不碰既有 wi- 樣式） ══ */
-.bc-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 0;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:13px;white-space:normal;min-width:0}
-.bc-nm{color:var(--ink-3);font-size:12px;flex:none}
-.bc-v{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;flex:none}
-.bc-pc{font-size:12.5px;font-variant-numeric:tabular-nums;flex:none}
-.bc-up{color:var(--up)} .bc-dn{color:var(--down)}
-.bc-ch{position:relative;flex:1 1 220px;min-width:160px;height:34px;cursor:crosshair;touch-action:pan-y}
-.bc-ch svg{width:100%;height:100%;display:block}
-.bc-tp{display:none;position:absolute;top:-30px;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:2px 7px;font-size:11.5px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.15);pointer-events:none}
-.bc-vx{display:none;position:absolute;top:0;bottom:0;border-left:1px dashed var(--ink-3);pointer-events:none}
-.bc-lb{font-size:10.5px;color:var(--ink-3);flex:none}
-.bc-src{color:var(--ink-3);font-size:11px;flex:1 1 100%;line-height:1.4}
-.bc-stale{opacity:.6}
-@media (min-width:901px){.bc-src{flex:0 1 auto;margin-left:auto;text-align:right}}
-@media (max-width:520px){.bc-row{gap:6px 8px} .bc-ch{flex-basis:100%;order:5} .bc-src{order:6}}
-</style></head>
-<body><main>
-<div class="pv-top"><h1>比特幣首頁小卡（預覽）</h1><button type="button" id="pv-th">切換深淺色</button></div>
-<p class="pv-m">雲端舊50・E104（Evans 12-06：「我們好像沒有接比特幣報價把它接上去首頁可以放」）。資料＝<b>Coinbase Exchange 公開行情</b>（BTC-USD），每一份都用 <b>Kraken 公開行情</b>核對：現價差 ≤ 0.5%、24 小時漲跌差 ≤ 0.6 個百分點、近 30 日每日收盤逐日差 ≤ 1%，沒過就不更新（程式 tools/btc_quote.py）。正式版跟根因事件鏈同一支排程每小時更新。</p>
-
-<h2>建議擺法：首頁指數列下面一條細列</h2>
-<p class="pv-m">指數列是 6 格（桌機 6 欄、平板 3 欄、手機 2 欄），直接塞第 7 格會多出一排只剩 1 格；所以另開一條細列，三種寬度都整齊。只寫價格，不寫解讀。</p>
-<div class="pv-box">
-  <div class="pv-wi"><div>加權（既有）</div><div>費半（既有）</div><div>NQ（既有）</div><div>YM（既有）</div><div>KOSPI／夜間焦點（既有）</div><div>日經／夜間焦點（既有）</div></div>
-  <div id="bc-home"></div>
-</div>
-<p class="pv-m">上面讀正式資料 <b>data/btc.json</b>（每小時更新；排程上線前這格是空的＝「讀不到就整列不出現」的樣子）。下面讀本頁存的 <span id="pv-asof">—</span> 快照，超過 3 小時就是「資料較舊」變淡的樣子：</p>
-<div class="pv-box"><div id="bc-snap"></div></div>
-
-<h2>規格</h2>
-<ul class="pv-ul">
-<li>第一排：名稱｜現價（美元）｜24 小時漲跌（點數＋百分比，現價對 24 小時前；紅漲綠跌同全站）。</li>
-<li>走勢：近 30 個每日收盤（UTC 日界，最後一點是現價）；滑鼠移過去或手指點一下顯示當天收盤與當日漲跌。</li>
-<li>出處列：來源、核對結果、資料時間（台北）。資料超過 3 小時沒更新 → 整列變淡、標「資料較舊」。</li>
-<li>資料檔 docs/data/btc.json；讀不到就整列不出現，不影響指數列。</li>
-<li>每日收盤用 Coinbase 1 小時K 算：12-06 實測 Coinbase 日K 11-13 那根收盤 64,113.26＝當日最低價，跟它自己的 1 小時K（68,236.54）與 Kraken（68,235.9）都對不上，所以日K 只對照不採用。</li>
-<li>不用 Binance：對美國 IP 回 HTTP 451（GitHub Actions 機房在美國，12-06 探針實測）。</li>
-</ul>
-<p class="pv-m">只陳述價格，非投資建議。</p>
-</main>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
-/* ══ 比特幣小卡：套版時 btcMount 整段搬進 template.html（網址改 data/btc.json），預覽與正式同一段 ══ */
-function btcMount(box, url) {
-  if (!box) return;
-  const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-  const F = (v, d) => v == null ? "—" : Number(v).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
-  fetch(url, {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null).then(J => {
-    if (!J || !J.last || !(J.d30 || []).length) { box.innerHTML = ""; return; }
-    const up = J.pct24 >= 0, cls = up ? "bc-up" : "bc-dn", ar = up ? "▲" : "▼";
-    const age = (Date.now() - new Date(String(J.asof).replace(" ", "T") + ":00+08:00").getTime()) / 3600e3;
-    const P = J.d30, v = P.map(p => p[1]), a = Math.min(...v), b = Math.max(...v), W = 300, H = 34;
-    const X = i => (i / (v.length - 1)) * W, Y = c => 2 + (H - 4) * (1 - (c - a) / ((b - a) || 1));
-    const up30 = v[v.length - 1] >= v[0];
-    box.innerHTML = `<div class="bc-row${age > 3 ? " bc-stale" : ""}" title="BTC-USD｜${E(J.src)}｜${E(J.src_check)}核對">` +
-      `<span class="bc-nm">比特幣 BTC</span><span class="bc-v">$${F(J.last, 0)}</span>` +
-      `<span class="bc-pc ${cls}">${ar}${F(Math.abs(J.chg24), 0)} ${ar}${F(Math.abs(J.pct24), 2)}%<small style="color:var(--ink-3)">（24 小時）</small></span>` +
-      `<span class="bc-lb">30 日</span><div class="bc-ch"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="比特幣近 30 日每日收盤走勢">` +
-      `<polyline fill="none" stroke="${up30 ? "var(--up)" : "var(--down)"}" stroke-width="1.6" vector-effect="non-scaling-stroke" points="${v.map((c, i) => X(i).toFixed(1) + "," + Y(c).toFixed(1)).join(" ")}"/></svg>` +
-      `<i class="bc-vx"></i><div class="bc-tp"></div></div>` +
-      `<span class="bc-src">${E(J.src.replace(/（.*?）/, ""))}・Kraken 核對${J.check && J.check.ok ? "通過" : "未過"}・${E(String(J.asof).slice(5).replace("-", "/"))}（台北）${age > 3 ? "・資料較舊" : ""}</span></div>`;
-    const ch = box.querySelector(".bc-ch"), vx = ch.querySelector(".bc-vx"), tp = ch.querySelector(".bc-tp");
-    const show = ev => { const r = ch.getBoundingClientRect(), f = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)), i = Math.round(f * (v.length - 1)), fx = i / (v.length - 1);
-      const d = i ? (v[i] / v[i - 1] - 1) * 100 : null, last = i === v.length - 1;
-      vx.style.left = tp.style.left = (fx * 100) + "%"; vx.style.display = tp.style.display = "block";
-      tp.style.transform = fx > .5 ? "translateX(calc(-100% - 6px))" : "translateX(6px)";
-      tp.innerHTML = `${E(P[i][0].slice(5).replace("-", "/"))}${last ? " 現價" : " 收盤"} <b>$${F(v[i], 0)}</b>${d == null ? "" : ` <span class="${d >= 0 ? "bc-up" : "bc-dn"}">${d >= 0 ? "+" : ""}${F(d, 2)}%</span>`}`; };
-    const hide = () => { vx.style.display = tp.style.display = "none"; };
-    ch.addEventListener("pointermove", ev => { if (ev.pointerType === "mouse") show(ev); });
-    ch.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") hide(); });
-    ch.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse") { show(ev); clearTimeout(ch._t); ch._t = setTimeout(hide, 4000); } });
-  });
-}
-/* 預覽頁：上＝正式資料、下＝本資料夾的快照 */
-btcMount(document.getElementById("bc-home"), "../../data/btc.json");
-btcMount(document.getElementById("bc-snap"), "btc.json");
-fetch("btc.json").then(r => r.json()).then(J => { document.getElementById("pv-asof").textContent = J.asof + "（台北）"; }).catch(() => {});
-document.getElementById("pv-th").onclick = () => { const h = document.documentElement; h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark"; };
-</script>
-</body></html>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "DYqO1VpuMxfLR3EG", "ct": "WDS/SqS0DFrHUNaeDsb260/lKQPCDVFKrlAxwaE3enbcZCZqmASXfPjFqv+GBY1bGs+p8inlzSBomOwOPsA++lRQOIn7X0YBnhmzsZqHiTdVplfIMStd7XoAn36Lbc248bQgJ76ryd4I7jpWbFEkCRdIsK0sdmm4h64/mo2YBVsNWDxb9SJCkI09cwIWc+9W+3/r2KoginSe2Pxug0fq/qPlm5IVGi9kn4SR5qiXO4h8w8XfeEtBd60d05wfH5RcRMv6gtGXoeov+O1WQCysL3DxXbw05Ctc4wdQwMajZzgnmZndDFaLO7sgWwZ1dfYnxr3OGpRgg2OJfqizcrXts+lEFYcb66xL1wvfhMgdcctqO5fZ+5uxFA3HV2fKsUxyfwK+4MMNV1BJfxgmH1TUvYl+QsznHQJ8GM+GIqLNjJSn1VxfipRrRrE7e6N/aoYnlJvcBwtK+1gzjAjAY0y6xzHcNlxqpfw2Ki1yCed7UJeCCAtcV28AmTC1wotTcjjrk+44B8IOy2gc6LHAyYSQYnKLypp8JDkzXdXhHVkWIby5ZWusZeoqhe/97XIUq6Ax4CQ1YyH5AGtOxs7DmIkL7oyjfUJ4o2P8t19MWWEyAooPoDZHdCdygrqTKh8sXlBxZXTlV7NtXmuV2lyE3rKVlnqUaScWpHRacU222Ut4+YFhzK1AsAbLlYumpeibIgyD8AChFhJmseK1na6pUilhgEPEvCcrofBR37qeaE3H9+5NfqK4ab/ny+uQGHI8b8NTDxNTicOQ2YYySjy7YZgGoo07r7iyFiaUF/q5VqTN9rOcFXiJh7zVSSF9R2p3zEv/WzJOpOhA4uKIFxynoPVEEQn7FFitCaY1/0aCevR0wDeSKx+v163UHwYti1kRCUuxvbGdShyyFphmJ+pI+Bi51MHTEB3rXeSAHZyug9JSvVT4bSRcWkwWThMdpqqwZEtCrgjXQFKIDF0YtRkunwqAPB46KDzIK1nNt18ChvVVNiqWiCbZT6phtjFIVc27xes0YUM/bGNol6FnbEjSU33kyrC63U0huy4BPuiM4oWCWfrlbOaoqeqA7WuyWPByzW4PbdL17j34e1KQ+vXIEeFJp6b/7Kz8qRTeSo0iFdi6HecZswJ3fDNQ6mvvVf9SAjKG0v3+qnhgvkWAdEn0mVLqpLsJi3yEW3IP4l/BxRE9qfpmzOGgEVXkJL7hqq8ZLBL52nM8jPxK6JotIdkb51E74yCe41OL1Ivjp8mQ3KUGij6PxqynNS8Co1RYLqGa8hiofqQDJ+vaZeUHlWUMPBM/cCNcTtz4zpuoz0pyDv/A+i1n1ZzvbOPgDnI1uQ0GImOU4z2qcq/QdeuJ7gSw3fOrWAJkS8Zd3WdWtldFRKHiBnZS0R+L1W7pZ2YL+POWoXZUFUlpa+CN7zdv+7rD8QYxXReCkmlwADKWF5FazAVSF+GnsZaW5hFWhbUrpW1tpBhVrNcyZ5iYmIoGSkRaMPszFrfDklNI8o/WwFSZCQCcTlEb7vLzMrOtZmfenCn3Vlf2Ovu6/ytuMwmnXISoVfpTgRK+FzoWwK3lx3Z+Ut+6bzp4VhgMMqns5RO/GtFQ5hHiKSh5/KRcuhcB//0XKtmCmRTBDS9lHPHQRO+ahze/qFKhGquZ4weUASU32DoqB3OjluelN+6ZlACk0B7QTqLiiLUpdyaT2JrCw1puJ0wXDpJC3UiO3Omw+oV0JKy9+iSSkr3A4CYpbOSD9/TTqPs+9jmtsbpiQiONc9vgTw0S3lv2jxv3nm6WmULTHH3+OB+nDcvRUWXsl6dubo3Vo9960DV9BRZJ3sQ+NYvGfXjRFlEOW1gS5azu8kySjXoojqkxBnjxqrL77b8zpLv6e4VXoXghpCePzsXn2avKgQA3wvUa9CDhir6hiSF3WmdFxQeLCp6VqomdYOg1I0Gkob7rUcF1UH7N0FAzvTkJQ3v/8y3efkKtDvvEmarxVjrO/DJG9Z34CL8cloPGY+AcGZUf+vkkLQZkqM5XnMgzEd/c06ga6+OWMhZJhEcT49RdmevM6CFyz6o8XZDVpMb2pDeaqP0v1r0LHZ7EstEZJwAHf8pSM5TPq4pzIjYJLtQXsS1HRbbd/PrKJMPSALeFglGei8Yrv9+fcrFTm9viQmuQrvGytQsO63QpisuJiRysAJ1tHRp+Fx1yeZxXgwBeLc+Ix1CVzLSQvqFgZxSL5RjZWjI+aXOZt+NBxSj7oJ8XaxX6wvMqzeMiLvRHfynWvcxeW8/p5SBDLkZBQ4dKqraF5i9qWhhyfyFhMsTdaNWeLzosCyu1KbsTN71yONAqITMNCr6FF/83J1fz4OrxEuKXWiJhxRr4QkOy9CGqNEY+rbXthujFixidG8u17YLLu6Fj6TrKWRbeH3dselAr+wNrCwKtddRztRApH/1iElMJUeQS2ncsnTkAhm0h3IoGP5HjXJN/boxJa2Rw3cs4EptuRyAU7yHgusqUCdbtkqDUWjSN0RDhltJRRffFqI8F92aMLAX541wdWFnYosjCPSBuY+csgaVF7Vb66m2RIAnxxltV/u82QHQg3UC83VVvcGY/ZW4lHBKE++2xNh+VLEKdYgUnDm2kPUKJdXP+QQYcRRL5bdYhFtEzoRrB0CVlkqu+aI5PXfS7+xup1fjGjX31v75+TLBwQQV/CWdAdbtmkTPHEqQzNBuDpryagw5kcM1YaxYD9+/voKJnG4ysLJtkPHPKImedjEUTcbOg/lBwBYd1vOgzPjWj1Yu0ZIKgU+j6VUmATfPGzpjqFqtZLoMrDUH9cu86A7aTrw5BpzOMWMoZr989NMm6XfvYIyTT2SME2SflIbIj3LdwYdG6iaIiVxEuHqPz2GHjbftvBq2aVmPuKvPYY6MgR/PdA9jgJnN/7OdpK441hW29J5vYnBJWkscKONckKTsqN8TgQY0nQmxrrutBY/XhhXBXHie/MpxyjMH0+WqRF5Zy6Xx6o4XkL/URGuLLWrfkHKNaLNkGFp1OILTCpP/Xrcl2p6X7EIUpVBAPdR0+G6oZ/7gRFs2XBhJp+XIRe6XtKKXnPVwkjEuWuqhHDF0ENvpW6rwIahbYMBzHdzoQGkYiO38mhN0v24K07DmhC0SzvtdtHhxefq9H5Nf0gF5+jjfFhf9G/zTy8mw45HXSuE3yAv5z3hpsPrRPV4iYK3opw6vcpZTALqHkAEtIlLDpzn6QU9f1MhNUsSTXzMEZpa9D28EOICUsdSE9fy2W3QOX4TbP3dCgMEmO/JVy3+iF/5SXiwn0QhwrgzV/3doh/N+Bl2YdtkkmP+VHneUCxwCgOYwq7zHMxF1pXlGT3rfVEds7GUHEru2olvyROZnESOmnaQNM4tEKN7XE8/kdcDCWzTbRbpcwYd3a5RvKCB5CAv3HeRMd4fui57K0vsEtl/YLjandkRaiwKW+s564TEcjYHKupG/UCxTzam6evkU3mBi1Xjcu0sTa/h29MGHXTaEfdgIvxLzaP0X45hEPRHvL7Mlk0Wzd3iIAnhfapaR9qQ5XekZYzBcqKAfpaJcsOkJQK5ROE79oEU31THJ6kfcSlFXOdyP+XB3nNEUW/fCNVrlMlD40l5b/fgtQ8vOK9qK5/caEUkjUe9gRywoYoqVKI+X0rZBE1h/zdbXbBwNYo7MLwLG8as1QM/6t7gyQ57tQaqGK+ehxeTGQya6sS8Ue4Dd1kH3xmAc33LPNf2laXE+rAGuAVQTgsK8hmCnmQc+NRUyEFpChmN9fzKYVSdd82RcEfgcOUFquWu7oqGTtd42D5y/VYd6j+23i8mcMpDmclZvvmQnPZPNlU180MKT+3pEAu0+G1P8yqBJ0Vg6aWDFdZK9hKefANEllDooALqpPx+mtXMV53k1Ega9g0GfjRtD4D1JCJbv3rEtjrZ+2uABvoojr5cuYZ80OQDilQBcFf/nPdqr7xF69Aaz6r1lMe/pqY1NxnWKGv0nSa65+ZFiB8lGOxajO1NCd4S7BT5flnD/c9L4M2HxTWl0Rr8UEouEqqKqFAgrioClHvAEw+9AYV4MOAuu1/8b1pH74TpXkkfRHBglrzLvLjqWqmOGV4lV1h8Gd9qQhNyZN34gZYx/fNjmKiSUrghOuOb4cHFhBNdTMfl+W58maj/jpiV5k0u0pH8WP9n3q9KOPM2EZBYuvPMYcy2OyQyBpphrZsE4K0eyfouUa4MtllDWOj9lPAm2kut3Khwhe1jlV0sDt8XGQGwXqcXs+qvjF1X46ifoqU1cbcYjXkYCm0c3nuTcxsj1+INA/Gf3s/m4stFP83MZYKYCnfmpBO3AG+llgCCMr9H8LlCr3Sd14vmBKmBpcQ5IHfkee9P36e2tgEE2hkqVo4Qxiy1bGSPIiDPSRJc3iQofYEL+kD/CbFUC12NUQBPcdePj/T3Vxz4JSJs1CGFaX0eRA+37AC6oXl5I2m7CBtzNYEQxHO1PwzOHkVGGPJDBkl1lN7m0gpWRBGnd3Yn7fcmp7WJRRA51fB0NDzD8dwgo9xaRl+uCdgEmIxD5LK106nmaVbwkBSPSC5gCVWb+6GL8v691psOuFt9o1VJVIwBALoQCjugnQDnqtCfvmAbvekCM5sXotK8rDsMbV5vxdKpfL4/bEdXu9eb5AIBqt1p8zAPx3B3w8tG3BczVbALJOdqS1YqOGACD5oU5kAQBHJZ2kHbagXQJTfkIu0K4vEtP3celiZVyWxrSzjqqSV8GpzPidae1x9Pcwjon7pNccHIVWdiyRiJUa/eVF20ZqIHIbLFQDetuDCEppsaRKTvAiRWohBAe4vFqG7RwOhiEr8wOAjQQJRhIlma5qx+pZ3mL5McTHIq3T9ui7xNYbTd+VX/oYWP5brEA8tUZb32pucPsrN1CmZg/CqrccXSguHjcWzIAy2DYdNteox+/divb6XCQxdd1OhGmo52IjfjpXGBqTiIn9RNNXLV2kH5zaoCLKdiQ7aYc6YJ4GWUApdwqhg1vW6IaSobeYw6zXELbEVUZ44IgSEOSODPbu/CONUVI3f11KQ7wpATdapxhqB2ryZ4N4xJCC1VnHnHSyOJFmhPgXoF2vuvh1cQ2WmrRgus1YhMDtI8FZA5Npmof9U9d/nMXlr/+y/cdtPFy2imWHtJgP+EDw4mYJX60xaqTPD453wuB1WWBQYEv6R5KjrDx7azT5GGN7iQmV3Z9XxAqjpuQLr7r/kMEpSYMcnFnCCGarMdYB+hv6JIEXU9byp3BaZUo/6sbPc27IFtjTSkOz+h7+C7ms/lJGl/hgeLlyaCld3uRK97JPhWuIRV/+O1nFreWZTSV8OIyDDNwra7iBSymw5/yrgg/gX91FV/b+PgC5y1hTiBOfjxIG7AzR5AuGZUcXbiQ4CZE6IThi65ZzzNTv6+vs8RbeF6IkQmcIDoaRGBwYm+nbVLHh4qaocDwgyXSaPxyXsBKS4KINcjEkTzd73dZWzhw7CvJBDMI29O5TbxrTEbihlo8MnBnFWXki9QHazYEMCJ57eIANwxCUv2HbVNvAa59miEn3aLNgtwvbZqpxhe+qLlcxZHFly6d3/ys9QgmRmXztf9TmK72H6ZbPcd8gYtI8Q2+9xB5KhZDqowqWR2+F+kG6dItKunUcV1QyQgoGvSRf7ntiPrp1zxieiyeaK1TzwyYI3QpqeyMGPVOdOle6ibIegvVsyR/87BmTQNHCTUVMQ0oGA9nQGKGHZHVUU7YHmlgN2gqt5MiZAxhhOsvf+Az2jwgSIX6sKaS2aRVq9adIs0djrbuzll7DxP3CqJEQQwNZduwgYst1xr3NkO0hqwHSBBvrvYFHk4QmgwOmIwDSZcT5Kjv74ND+KpDpCxa/Qp9v9sdUSmgLMFIx1/+nizwNVC9jumgRhSUDYwekXWO8VJ5a4BFFnlS78Tcwilw09n069WPjbbjv2YBt7EDwVeFCn0UVCwKUnTRyCmjbpXHcK0IUoPiVduJx+RYKmmOXAPOHKahfdF3vWuGwhNUFxUSNKfCQ83i04dONX5UNhVn4T/paloM7bqL+mxNia/3lU9rJrIiY2U295Yq4mvLBr6qHXpkEu75EcuHc5IVUafQDDnsk7Jj2d0iVfLAWGaGRpeu2KDRL01lq8vARbtdpQSsQGRsbw0ttdqLZVJG/JedB7Moo69v89NNjZDzVnkGwKbz4J0aHF9Fiv16CGWyda4h1hfzxnJfZ", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

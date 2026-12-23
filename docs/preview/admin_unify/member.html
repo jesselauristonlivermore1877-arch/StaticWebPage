@@ -1,164 +1,51 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>GEA 會員區（預覽）</title>
-<!-- 11-05 重出：下面第一段 <style> 是正式頁原樣（一字未改）；第二段只有這次新功能那一小塊（pv- 前綴）。資料全部是示意。 -->
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
 <style>
-:root{--bg:#0b0f14;--panel:#121821;--panel2:#18202b;--line:#26303d;--tx:#d5dde7;--mut:#8593a3;--acc:#f0b429;--up:#e5484d;--dn:#2fb36b;--blue:#4c8dff;--cyan:#22c3d6}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
-a{color:var(--blue)}
-button,select,input{font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
-button{cursor:pointer}button:hover{border-color:var(--acc)}
-button.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
-.num{font-variant-numeric:tabular-nums;text-align:right}
-.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
-header{display:flex;align-items:center;gap:14px;padding:8px 16px;background:#0e141c;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;flex-wrap:wrap}
-header .logo{font-weight:800;letter-spacing:1px;color:var(--acc)}
-header nav{display:flex;gap:6px;flex-wrap:wrap}
-header nav button{border:none;background:none;padding:6px 12px;border-radius:6px;color:var(--mut)}
-header nav button.on{background:var(--panel2);color:var(--tx);box-shadow:inset 0 -2px 0 var(--acc)}
-header .me{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:13px}
-.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:var(--panel2);border:1px solid var(--line)}
-.pv{background:#3a2a05;color:#ffd77a;border-color:#6b4d0a}
-main{padding:12px 16px}
-.page{display:none}.page.on{display:block}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
-.card h3{margin:0 0 8px;font-size:15px}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;min-width:0}
-.grid2>*{min-width:0}
-@media (max-width:1100px){.grid2{grid-template-columns:1fr}}
-table{border-collapse:collapse;width:100%}
-th,td{padding:4px 8px;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}
-th{color:var(--mut);font-weight:500;text-align:left;position:sticky;top:0;background:var(--panel)}
-.scroll{overflow:auto}
-.note{font-size:12px;color:var(--mut)}
-/* 看盤區 */
-.wtop{padding:6px 10px;gap:6px 8px;font-size:13px}.wtop select,.wtop input{padding:2px 6px;font-size:12px}.wtop button{padding:2px 8px;font-size:12px}
-.wgrid{display:grid;gap:6px;height:calc(100vh - 190px);min-height:560px;margin-bottom:10px}
-.wgrid.a4{grid-template-rows:repeat(2,minmax(0,1fr))}.wgrid.v{height:auto}.wgrid.v .wbx{height:82vh}
-.wbx{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--panel);min-width:0;min-height:0}
-.wbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:4px 6px;font-size:12px;border-bottom:1px solid var(--line)}
-.wbar select{padding:1px 4px;font-size:12px}.wbar .zb{padding:0 7px;font-size:13px;line-height:20px;min-width:24px}
-.wbx .wch{flex:1;min-height:0;position:relative;overflow:hidden}
-.wthumb{position:absolute;right:66px;top:22px;z-index:6;pointer-events:none;color:#0b0f14;background:#f0b429;font-size:11px;font-weight:600;padding:0 5px;border-radius:4px}.wthumb:empty{display:none}
-.wsb{height:12px;margin:2px 6px 5px;position:relative;background:#141b24;border-radius:6px;cursor:pointer;touch-action:none}.wsb .wsbt{position:absolute;top:2px;bottom:2px;min-width:10px;background:#3b4a5c;border-radius:4px;cursor:grab}.wsb .wsbt:hover,.wsb .wsbt.drag{background:#5b7088}
-.wleg{position:absolute;left:0;top:0;right:60px;bottom:0;z-index:5;pointer-events:none;font-size:11px;line-height:15px}
-.wleg .wl0,.wleg .wlp{position:absolute;left:6px;right:0;background:#0b0f14b0;padding:0 4px;border-radius:4px;width:max-content;max-width:100%;white-space:normal}
-.wleg .wl0{top:3px}.wleg i{font-style:normal;margin-right:2px}
-.wside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media (max-width:1100px){.wside{grid-template-columns:1fr}}
-@media (max-width:760px){.wgrid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;height:auto}.wgrid .wbx{height:80vh}}
-/* 盤勢儀表側欄（10-28 上正式站；dh- 前綴） */
-.dh-wrap{display:flex;gap:8px;align-items:stretch}.dh-wrap>.wgrid{flex:1;min-width:0}
-.dh{width:330px;flex:none;height:calc(100vh - 190px);min-height:560px;overflow-y:auto;margin:0 0 10px;padding:8px 10px;font-size:12px;white-space:normal}
-.dh.off{width:34px;padding:8px 4px;overflow:hidden}.dh.off .dh-body{display:none}.dh-hd{display:flex;align-items:center;gap:6px}.dh-hd b{color:#f0b429;font-size:13px}
-.dh h4{margin:10px 0 5px;font-size:12px;color:#f0b429}.dh .dh-tag{font-size:10px;border:1px solid #3b4a5c;border-radius:3px;padding:0 4px;margin-left:4px;color:#9fb0c2;font-weight:normal}
-.dh-g{display:grid;grid-template-columns:1fr 1fr;gap:5px}.dh-c{background:#0b0f14;border:1px solid var(--line);border-radius:6px;padding:5px 7px}.dh-c b{display:block;font-size:16px;margin-top:1px}.dh-c span{color:#8a93a3;font-size:11px}.dh-w{grid-column:1/3}
-.dh .u{color:#e5484d}.dh .d{color:#2fb36b}.dh table{width:100%;border-collapse:collapse}.dh td,.dh th{padding:2px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-.dh td:first-child,.dh th:first-child{text-align:left;white-space:normal}.dh th{color:#8a93a3;font-weight:normal}.dh tr.ck{cursor:pointer}.dh tr.ck:hover td{background:#1e2533}
-.dh-tabs{display:flex;flex-wrap:wrap;gap:3px;margin:3px 0}.dh-tabs button{padding:1px 7px;font-size:12px}
-.dh-pop{position:fixed;right:350px;bottom:12px;width:540px;max-width:calc(100vw - 370px);background:var(--panel);border:1px solid #f0b429;border-radius:8px;padding:8px 10px;z-index:50;display:none;box-shadow:0 6px 24px #000a}
-.dh-pop .x{float:right;cursor:pointer;color:#8a93a3}.dh-pc{height:240px;margin-top:6px}.dh-spark{height:46px;margin-top:3px}
-/* 盤中化（10-29 晚【新】總指揮零）：資金流向、權證內外盤；dhf- 前綴 */
-.dhf-sec{display:grid;grid-template-columns:minmax(0,96px) 1fr 58px 44px;gap:4px;align-items:center;padding:2px 2px;cursor:pointer;border-radius:4px}
-.dhf-sec:hover,.dhf-sec.on{background:#1e2533}.dhf-sec .n{text-align:right;white-space:nowrap}.dhf-sec .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dhf-bar{position:relative;height:12px}.dhf-bar:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--line)}.dhf-bar i{position:absolute;top:2px;height:8px;border-radius:2px}
-.dhf-sub{margin:2px 0 6px 6px;padding-left:6px;border-left:2px solid #f0b429}
-.dhf-st{font-size:10px;border-radius:3px;padding:0 4px;margin-left:4px;font-weight:normal}.dhf-st.ok{background:#1d3a2a;color:#2fb36b}.dhf-st.late{background:#5a1d22;color:#ffb3b8}.dhf-st.post{background:#2a3242;color:#c6d1de}
-.dhf-old{opacity:.55}
-.pf-wrap{padding:10px 12px;font-size:13px;white-space:normal}.pf-wrap .dh-hd b{font-size:15px}.pf-wrap h4{margin:10px 0 4px}
-.pf-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}.pf-c .dh-g{grid-template-columns:repeat(4,minmax(0,1fr))}.pf-c .dh-w{grid-column:span 2}
-.pf-top{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pf-top table{width:100%}
-.dh.mini:not(.off){width:220px}.dhm-row{display:flex;justify-content:space-between;gap:6px;padding:1px 0}.dhm-go{width:100%;margin:6px 0 2px}
-@media (max-width:900px){.pf-g,.pf-top{grid-template-columns:minmax(0,1fr)}.pf-c .dh-g{grid-template-columns:1fr 1fr}.pf-c .dh-w{grid-column:1/3}}.dhf-tg{font-size:10px;border-radius:3px;padding:0 3px;margin-left:3px;background:#3a2f12;color:#f0b429;white-space:nowrap;cursor:help}
-@media (max-width:900px){.dh-wrap{flex-direction:column}.dh,.dh.off{width:auto;height:auto;min-height:0;max-height:none}.dh.off .dh-body{display:block}.dh-pop{right:8px;left:8px;width:auto;max-width:none}}
-.wbx.rt details.dd[open] .chips{left:auto;right:0}
-.wsub{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px;margin:3px 0}
-.wsub select,.wbar select{padding:2px 6px;font-size:12px}.wsub button{padding:1px 8px;font-size:12px}
-/* 10-31 手機 390：＋其他策略… 下拉不超出策略卡；權證表外層可橫向捲、縮字級欄距、購｜售可換行（整頁不橫捲） */
-#labExt,#sigAdd,#hFam{max-width:100%;min-width:0;box-sizing:border-box;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
-.dhf-tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-@media (max-width:600px){#labExt,#sigAdd{width:100%}#hFam{max-width:100%}#dhfWBox td,#dhfWBox th{padding:2px 2px;font-size:11px}#dhfWBox td .note{white-space:normal!important;font-size:10px}}
-.chip .x{margin-left:4px;color:var(--mut);cursor:pointer}.chip .x:hover{color:var(--up)}
-details.dd{position:relative}details.dd summary{cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:13px;background:var(--panel2)}
-details.dd[open] .chips{position:absolute;z-index:30;top:30px;left:0;width:520px;max-width:80vw;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 8px 24px #000a}
-.gloss h4{margin:12px 0 6px;font-size:14px;color:var(--acc)}.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 16px}
-.gnote{background:var(--panel2);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.7}
-.hud td{font-family:Consolas,monospace;font-size:13px;padding:3px 8px;border-bottom:1px solid #0b0f14}
-.chips{display:flex;flex-wrap:wrap;gap:4px}
-.chip{font-size:12px;padding:2px 8px;border-radius:12px;border:1px solid var(--line);cursor:pointer;user-select:none}
-.chip.on{border-color:var(--acc);color:var(--acc)}
-.slider{display:grid;grid-template-columns:110px 1fr 54px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
-.ftab td:first-child{color:var(--mut)}
-.pat{font-size:16px;font-weight:700}
-.hl td{background:#2b2410}
-/* 訊號區 */
-.heat{display:grid;grid-template-columns:28px repeat(18,minmax(0,1fr));gap:2px;font-size:10px;width:100%;max-width:100%;min-width:0}
-.heat.wide{overflow-x:auto;grid-template-columns:28px repeat(20,minmax(16px,1fr))}
-.heat div{min-width:0;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:3px;cursor:pointer;color:#0008;position:relative}
-.heat .ax{background:none;color:var(--mut);cursor:default;aspect-ratio:auto}
-.heat .ax,.heat .axb{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:9px}
-.heat .sel{outline:2px solid #fff;z-index:2}
-.heat .axb{background:none;color:var(--mut);cursor:default;aspect-ratio:auto;align-items:flex-start}
-.tip{border-bottom:1px dotted var(--mut);cursor:help}
-.heat .pick::after{content:attr(data-p);position:absolute;inset:auto auto -1px -1px;font-size:9px;color:#fff;background:#000a;padding:0 2px;border-radius:2px}
-#sChart{height:520px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-#sEq{height:220px}
-.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:6px}.pager button[disabled]{opacity:.4;cursor:default}
-th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--acc)}
-.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
-.kpi div{background:var(--panel2);border-radius:8px;padding:8px 10px}
-.kpi b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
-.kpi span{font-size:12px;color:var(--mut)}
-.mtx td{text-align:right;font-size:12px;padding:3px 6px}
-.pos{font-size:22px;font-weight:800}
-.tick{transition:background .4s}.flash{background:#3a2a05}
-/* 客戶選單區 */
-.menu td,.menu th{font-size:13px}
-.menu tr.off td{opacity:.45}
-.adm input[type=checkbox],.menu input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
-.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
-.pk .card{cursor:pointer;margin:0}.pk .card.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
-.big{font-size:22px;font-weight:800}
-.modal{position:fixed;inset:0;background:#000c;display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:30px 10px}
-.modal.on{display:flex}.modal .box{background:var(--panel);border-radius:10px;padding:14px;max-width:1150px;width:100%}
-.modal img{width:100%;border-radius:6px;margin-top:8px;background:#fff}
-/* 登入 */
-#login{position:fixed;inset:0;background:radial-gradient(circle at 30% 20%,#1d2633,#07090c);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
-#login .box{width:420px;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
-#login h1{margin:0 0 4px;font-size:22px;color:var(--acc)}
-.btnline{width:100%;padding:12px;border:none;border-radius:8px;background:#06c755;color:#fff;font-weight:700;font-size:15px;margin-top:14px}
-.btnmail{width:100%;padding:10px;margin-top:8px}
-@media print{header,#login,.noprint{display:none!important}body{background:#fff;color:#000}.card{border-color:#ccc;background:#fff}th{background:#fff}}
-#p-signal:not(.lab) #sGrid{grid-template-columns:1fr}#p-signal:not(.lab) #sRight{display:none}
-</style>
-<style>
-
-</style>
-</head>
-<body>
-<header>
-  <span class="logo">GEA</span>
-  <nav id="nav"><button data-p="watch">看盤區</button><button data-p="signal" class="on">訊號區</button><button data-p="flow">盤中資金</button></nav>
-  <span class="badge pv"><span>預覽・</span>示意資料（11-05 重出）</span>
-  <span class="me"><span>王示意・LINE 登入</span><span class="badge">到期 2027-12-31</span><button>登出</button></span>
-</header>
-<main>
-<section class="page on" id="p-signal">
-  <div class="card"><h3>客戶網址只剩三個頁籤（會員站正式樣式；回 <a href="./">/admin 那一頁</a>）</h3>
-    <div class="note">頁首只剩「看盤區、訊號區、盤中資金」；原型研究、客戶選單區、管理三個頁籤客戶看不到、網址打進去也 403。Evans 自己的帳號在右上多一顆「管理」，直接跳到中繼 /admin。</div></div>
-  <div class="card"><h3>訊號區：只顯示這位客戶訂閱的策略</h3>
-    <div class="row" style="gap:6px"><button class="on">GEA5</button><button>GEA6</button></div>
-    <div class="note" style="margin-top:6px">拿掉策略選單與「＋其他策略」；沒訂閱的策略連名稱都不出現。下面的K線、權益曲線、月損益、交易明細都照現行訊號區，不動。</div></div>
-</section>
-</main>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
-
-</script>
-</body>
-</html>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "G7ntEVOtm8RUj4oB", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

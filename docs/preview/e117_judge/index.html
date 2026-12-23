@@ -1,81 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E117 即時快訊判讀（預覽・影子跑）</title><style>
-:root{--bg:#f6f5f1;--ink:#1d1d1b;--ink2:#5c5b57;--line:#dcd9d0;--acc:#b0842f;--card:#fff;--up:#E5484D;--down:#12A366;--mix:#8e4ec6;--neu:#8b8a85}
-@media (prefers-color-scheme:dark){:root{--bg:#16171a;--ink:#ecebe7;--ink2:#a4a29c;--line:#34363b;--acc:#d6a54a;--card:#1f2125;--neu:#8f8e89}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Noto Sans TC",sans-serif}
-main{max-width:1240px;margin:0 auto;padding:20px 14px 60px;overflow-wrap:anywhere}
-h1{font-size:21px;margin:0 0 2px}.m{color:var(--ink2);font-size:13px;margin:0 0 12px}
-.sum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.chip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;background:var(--card)}
-.flt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.flt button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
-.flt button.on{border-color:var(--acc);color:var(--acc);font-weight:700}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}}
-.col h2{font-size:16px;margin:0 0 8px}.feed{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;max-height:1400px;overflow:auto}
-.fi{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.fi:last-child{border:0}.fi .t{color:var(--ink2);font-size:12px;margin-right:6px}
-.fi.j{font-weight:600}.fi.j::before{content:"●";color:var(--acc);margin-right:4px;font-size:11px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px}
-.hd{display:flex;gap:8px;align-items:flex-start}.ttl{flex:1;font-weight:700;font-size:15px}.ttl a{color:inherit;text-decoration:none}.ttl a:hover{text-decoration:underline}
-.bd{flex:none;border-radius:6px;padding:1px 9px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
-.bd.pos{background:var(--up)}.bd.neg{background:var(--down)}.bd.neutral{background:var(--neu)}.bd.mixed{background:var(--mix)}.bd.unknown{background:transparent;color:var(--ink2);border:1.5px dashed var(--ink2)}
-.why{margin:5px 0 4px;font-size:14px}.cf{font-weight:700;margin-right:4px}
-.tg{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.tt{font-size:12.5px;border-radius:5px;padding:0 7px;border:1px solid var(--line)}
-.tt.pos{color:var(--up);border-color:var(--up)}.tt.neg{color:var(--down);border-color:var(--down)}.tt.mixed{color:var(--mix);border-color:var(--mix)}.tt.neutral,.tt.unknown{color:var(--ink2)}
-.tt .r{opacity:.75;margin-right:3px}.th{background:var(--acc);color:#fff;border-radius:4px;padding:0 4px;margin-left:3px;font-size:11px}
-.meta{color:var(--ink2);font-size:12.5px}.meta b{color:var(--ink)}.hist{color:var(--ink2);font-size:12.5px;margin-top:4px;border-top:1px dashed var(--line);padding-top:4px}
-.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--ink2);margin-top:14px}
-.empty{color:var(--ink2);padding:20px;text-align:center}
-</style></head><body><main>
-<h1>E117 即時快訊判讀（預覽・影子跑）</h1>
-<p class="m" id="asof">讀取中…</p>
-<div class="sum" id="sum"></div>
-<div class="flt" id="flt"></div>
-<div class="grid"><div class="col"><h2>快訊流（正式快訊最新 50 則；● 有判讀卡）</h2><div class="feed" id="feed"></div></div>
-<div class="col"><h2>判讀卡</h2><div id="cards"></div></div></div>
-<div class="note">
-<b>這是什麼</b>：快訊事件卡（影子排序 v2）依規則表 R01～R14 自動判讀「偏多／偏空／中性／多空交雜／待確認」、影響標的與信心，不用大模型、不寫買賣字眼；判不出就標待確認，不硬套。
-顏色照台股慣例：偏多紅、偏空綠、中性灰、多空交雜紫、待確認虛線框。<br>
-<b>信心</b>＝規則基礎分＋官方來源 15＋來源 ≥5 家 10＋標題有數字 10（上限 95；待確認最多 30），高 ≥70、中 40～69、低 &lt;40。這是規則分數，不是機率。<br>
-<b>影子跑</b>：目前只記錄、<b>不發 TG</b>（「TG 候選」只是標記符合規格條件：分數 ≥56、信心 ≥70、方向不是中性或待確認）。同一事件第一次出現就定版，之後有新資訊改判才出新版、舊版保留。
-事後打分（+15／+60 分、收盤，個股扣大盤）要等累積行情後另外跑，命中率出來前不調權重、不上 TG。<br>
-規格：CustomerServiceANDSales research/muse/E117_spec.md；程式：research/flash/judge.py（每次快訊輪詢寫影子 v2 時一起跑）；資料：docs/data/flash/e117_judge.json。
-</div>
-</main><script>
-"use strict";
-const $ = s => document.querySelector(s), esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const TPE = s => { if (!s) return ""; const d = new Date(s); return isNaN(d) ? s : new Date(d.getTime() + 8 * 3600e3).toISOString().slice(5, 16).replace("T", " "); };
-const DZ = { pos: "偏多", neg: "偏空", neutral: "中性", mixed: "多空交雜", unknown: "待確認" }, ROLE = { direct: "個股", sector: "族群", index: "大盤" };
-const HZ = { intraday: "盤中反應", "1d": "隔日", event: "下一個交易時段" };
-let J = null, F = "dir";
-const FL = [["dir", "有方向（偏多／偏空／交雜）"], ["all", "全部判讀"], ["tg", "TG 候選（不送）"], ["neu", "中性"], ["unk", "待確認"]];
-function pick(e) { const j = e.j; if (!j) return false; return F === "all" || (F === "dir" && /pos|neg|mixed/.test(j.judge_dir)) || (F === "tg" && j.tg_candidate) || (F === "neu" && j.judge_dir === "neutral") || (F === "unk" && j.judge_dir === "unknown"); }
-function card(e) {
-  const j = e.j, T = (j.judge_targets || []).map(t => `<span class="tt ${esc(t.dir)}"><span class="r">${ROLE[t.role] || ""}</span>${esc(t.name || t.code)}${t.code && t.name && t.role === "direct" ? " " + esc(t.code) : ""} ${DZ[t.dir] || ""}${t.theme ? '<span class="th">題材</span>' : ""}</span>`).join("");
-  const H = (e.hist || []).map(h => `v${h.ver}：${DZ[h.judge_dir] || ""} ${h.judge_conf}（${esc(h.judge_rule)}，${TPE(h.judge_ts)}）`).join("；");
-  return `<div class="card"><div class="hd"><span class="bd ${esc(j.judge_dir)}">${DZ[j.judge_dir]}</span><div class="ttl">${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</div></div>
-  <div class="why"><span class="cf">信心 ${j.judge_conf_lv} ${j.judge_conf}</span>${esc(j.judge_why)}${(j.judge_plus || []).length ? `<span class="meta">（${esc(j.judge_plus.join("、"))}）</span>` : ""}</div>
-  ${T ? `<div class="tg">${T}</div>` : ""}
-  <div class="meta">首見 <b>${TPE(e.first_seen)}</b>${e.boot ? "（影子開跑時已在，不計分）" : ""}・判讀 ${TPE(j.judge_ts)}・${HZ[j.judge_horizon] || ""}・熱度 ${e.score}（${e.official ? "官方、" : ""}${e.n_src} 家）・${esc(e.src || "")}${j.tg_candidate ? "・<b>TG 候選（影子不送）</b>" : ""}・事後打分：${j.score_after ? esc(JSON.stringify(j.score_after)) : "還沒跑"}</div>
-  ${H ? `<div class="hist">改判紀錄（v${e.ver} 是目前版）：${H}</div>` : ""}</div>`;
-}
-function draw() {
-  $("#flt").innerHTML = FL.map(([k, n]) => `<button data-k="${k}" class="${k === F ? "on" : ""}">${n}（${J.events.filter(e => { const f0 = F; F = k; const r = pick(e); F = f0; return r; }).length}）</button>`).join("");
-  $("#flt").querySelectorAll("button").forEach(b => b.onclick = () => { F = b.dataset.k; draw(); });
-  const L = J.events.filter(pick);
-  $("#cards").innerHTML = L.length ? L.map(card).join("") : '<div class="empty">這個篩選目前沒有卡</div>';
-}
-(async () => {
-  try {
-    J = await fetch("../../data/flash/e117_judge.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
-  } catch (e) { $("#asof").textContent = "判讀資料讀不到（" + e.message + "）"; return; }
-  const c = J.count || {}, R = Object.entries(J.by_rule || {}).sort((a, b) => b[1].n - a[1].n);
-  $("#asof").textContent = `判讀總帳更新 ${TPE(J.asof)}（台北）｜近 14 天事件 ${c.events}、判讀 ${c.judged}、TG 候選 ${c.tg_candidate}（影子不送）`;
-  $("#sum").innerHTML = R.map(([k, v]) => `<span class="chip">${esc(k)}：${v.n}（${Object.entries(v.dir).map(([d, n]) => (DZ[d] || d) + n).join("、")}）</span>`).join("");
-  draw();
-  try {
-    const L = await fetch("../../data/flash/latest.json", { cache: "no-store" }).then(r => r.json()), keys = new Set();
-    J.events.forEach(e => e.j && (e.keys || []).forEach(k => keys.add(k)));
-    $("#feed").innerHTML = (L.items || []).slice(0, 50).map(x => { const t = x.title || x.t || "", k = t.replace(/\s+/g, "").slice(0, 40);
-      return `<div class="fi${keys.has(k) ? " j" : ""}"><span class="t">${TPE(x.ts_pub || x.pub || x.ts)}</span>${x.url || x.u ? `<a href="${esc(x.url || x.u)}" target="_blank" rel="noopener" style="color:inherit">${esc(t)}</a>` : esc(t)}</div>`; }).join("") || '<div class="empty">快訊讀不到</div>';
-  } catch (e) { $("#feed").innerHTML = '<div class="empty">快訊讀不到</div>'; }
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
+<style>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
+<script>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "PNq364X6BgwETWVp", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
 })();
 </script></body></html>

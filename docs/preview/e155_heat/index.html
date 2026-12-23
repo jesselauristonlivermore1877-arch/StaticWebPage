@@ -1,80 +1,51 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>熱力圖市值版（預覽 E155）</title><style>body{font-family:system-ui,'Noto Sans TC',sans-serif;margin:16px;background:#111;color:#eee}h1{font-size:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.card{background:#1c1c22;border:1px solid #333;border-radius:12px;padding:12px;cursor:pointer}.card h3{margin:0 0 8px;font-size:15px}.sub{color:#aaa;font-size:12px}.up{color:#e5484d}.down{color:#30a46c}.flat{color:#aaa}.num{font-variant-numeric:tabular-nums}button{background:#26262e;color:#eee;border:1px solid #444;border-radius:999px;padding:5px 12px;cursor:pointer}button.on{background:#e0a93f;color:#111;font-weight:700}table{border-collapse:collapse;width:100%}td,th{padding:4px 6px;text-align:left}td.r,th.r{text-align:right}.note{color:#aaa;font-size:12px;line-height:1.6}details{margin:6px 0}summary{cursor:pointer}</style></head>
-<body><h1>熱力圖市值版（預覽）</h1><div id="root">載入中…</div>
-<p class="note">預覽頁（noindex）：資料讀網站既有 docs/data/*.json；排行只依數據排序，不代表推薦，也不構成投資建議。</p>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
+<style>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
-const SVGNS="http://www.w3.org/2000/svg";
-const nf = (n, d = 0) => (n === null || n === undefined || Number.isNaN(n)) ? "—"
-  : Number(n).toLocaleString("zh-TW", {minimumFractionDigits: d, maximumFractionDigits: d});
-const sgn = (n, d = 0) => (n === null || n === undefined) ? "—" : (n > 0 ? "+" : "") + nf(n, d);
-const pc = (x, d = 2) => (x === null || x === undefined) ? "—" : (x > 0 ? "+" : "") + (x * 100).toFixed(d) + "%";
-const cls = n => n > 0 ? "up" : (n < 0 ? "down" : "flat");
-const yi = v => (v === null || v === undefined) ? "—" : nf(v / 1e8, 0) + " 億";
-/* 🔴 台股代號：4~6 位數字可帶一個結尾英文字。外國：NVDA／"LITE US"／"6981 JP"。
-   `etfFlowByStock` 是頂層函式，吃不到 ETF 頁籤裡那支同名的 helper，所以放這裡。 */
-const etfTW = h => (h && typeof h === "object" && h.tw !== undefined)
-  ? !!h.tw : /^\d{4,6}[A-Z]?$/.test(String((h && h.code) || h || "").trim());
-const esc = s => String(s ?? "").replace(/[&<>"]/g, m => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[m]));
-const el = (t, c, h, s) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; if (s) e.style.cssText = s; return e; };
-const sv = (t, a) => { const e = document.createElementNS(SVGNS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
-const HM_BINS = [1, 2, 3, 4, 5, 6];
-const HM_UP = ["#f7cfcf", "#f2a3a3", "#e97575", "#dc4c4c", "#c53030", "#9e2121", "#761414"];
-const HM_DN = ["#cfeedd", "#9bdcb9", "#62c692", "#31ad70", "#1f8e57", "#156f43", "#0d5030"];
-function hmColor(p) {
-  if (p == null || !isFinite(p)) return "#8a9097";
-  const a = Math.abs(p * 100), k = HM_BINS.findIndex(b => a < b);
-  const i = k < 0 ? 6 : k;
-  return (p >= 0 ? HM_UP : HM_DN)[i];
-}
-const hmInk = p => (p == null || Math.abs(p * 100) < 2) ? "#111" : "#fff";
-/* squarified treemap（Bruls 等 2000）：items=[{v,…}] 依 v 由大到小，排進 (x,y,w,h) */
-function hmSquarify(items, x, y, w, h) {
-  const out = [], tot = items.reduce((s, it) => s + it.v, 0);
-  if (!tot || w <= 0 || h <= 0) return out;
-  const sc = w * h / tot;
-  let rest = items.map(it => Object.assign({}, it, {a: it.v * sc}));
-  const worst = (row, len) => { const s = row.reduce((t, r) => t + r.a, 0), mx = Math.max(...row.map(r => r.a)), mn = Math.min(...row.map(r => r.a));
-    return Math.max(len * len * mx / (s * s), s * s / (len * len * mn)); };
-  while (rest.length) {
-    const len = Math.min(w, h);
-    let row = [rest[0]], i = 1;
-    while (i < rest.length && worst(row.concat(rest[i]), len) <= worst(row, len)) { row.push(rest[i]); i++; }
-    const s = row.reduce((t, r) => t + r.a, 0);
-    if (w >= h) { const cw = s / h; let cy = y; row.forEach(r => { const rh = r.a / cw; out.push(Object.assign(r, {x, y: cy, w: cw, h: rh})); cy += rh; }); x += cw; w -= cw; }
-    else { const ch = s / w; let cx = x; row.forEach(r => { const rw = r.a / ch; out.push(Object.assign(r, {x: cx, y, w: rw, h: ch})); cx += rw; }); y += ch; h -= ch; }
-    rest = rest.slice(i);
-  }
-  return out;
-}
-const DATA="../../data/";
-const jf=async p=>{const r=await fetch(DATA+p,{cache:"no-cache"});if(!r.ok)throw new Error(p+" HTTP "+r.status);return r.json();};
-const root=document.getElementById("root");
-
-(async()=>{try{
- const [SB,CO,NM]=await Promise.all([jf("stock_bars.json"),jf("company.json"),jf("names.json")]);
- root.innerHTML=""; let mkt="市",per=1;
- const bar=el("div"); root.appendChild(bar); const box=el("div"); root.appendChild(box);
- const draw=()=>{bar.innerHTML="";
-  [["市","上市"],["櫃","上櫃"]].forEach(([k,t])=>{const b=el("button",mkt===k?"on":"",t);b.onclick=()=>{mkt=k;draw();};bar.appendChild(b);});
-  bar.appendChild(el("span","","　"));
-  [[1,"1日"],[5,"1週"],[20,"1月"]].forEach(([n,t])=>{const b=el("button",per===n?"on":"",t);b.onclick=()=>{per=n;draw();};bar.appendChild(b);});
-  const L=SB.dates.length-1;
-  const items=Object.entries(CO.co).filter(([c,v])=>v.mkt===mkt&&SB.bars[c]).map(([c,v])=>{
-    const C=SB.bars[c].ca||SB.bars[c].c; if(C[L]==null||!C[L-per])return null;
-    return {c,name:v.name||NM.names[c]||c,v:(v.shares||0)*C[L],r:C[L]/C[L-per]-1,px:C[L]};}).filter(x=>x&&x.v>0)
-    .sort((a,b)=>b.v-a.v).slice(0,20);
-  box.innerHTML=""; const W=1200,H=620;
-  const svg=sv("svg",{viewBox:`0 0 ${W} ${H}`,style:"width:100%;height:auto"});
-  hmSquarify(items,0,0,W,H).forEach(t=>{const g=sv("g");
-    g.appendChild(sv("rect",{x:t.x+1,y:t.y+1,width:Math.max(0,t.w-2),height:Math.max(0,t.h-2),rx:3,fill:hmColor(t.r)}));
-    const tt=sv("title");tt.textContent=`${t.name} ${t.c}\n市值 ${yi(t.v)}\n漲跌 ${pc(t.r)}`;g.appendChild(tt);
-    if(t.w>50&&t.h>34){const fs=Math.max(11,Math.min(22,Math.sqrt(t.w*t.h)/7));
-      const a=sv("text",{x:t.x+t.w/2,y:t.y+t.h/2-4,"text-anchor":"middle","font-size":fs,"font-weight":800,fill:hmInk(t.r)});a.textContent=t.name;g.appendChild(a);
-      const b=sv("text",{x:t.x+t.w/2,y:t.y+t.h/2+fs,"text-anchor":"middle","font-size":fs*.72,fill:hmInk(t.r)});b.textContent=pc(t.r);g.appendChild(b);}
-    svg.appendChild(g);});
-  box.appendChild(svg);
-  box.appendChild(el("p","note",`${mkt==="市"?"上市":"上櫃"}市值前 20（股數×還原收盤，company.json 股數；範圍＝stock_bars 追蹤池內有股數者，非全市場），${SB.dates[L-per]}→${SB.dates[L]}。面積＝市值、顏色＝漲跌，紅漲綠跌，色階同 tabHeat（≥6% 最深，含漲跌停附近）。`));
- };
- draw();
-}catch(e){root.textContent="載入失敗："+e.message;console.error(e);}})();
-
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "/kq3/uE4AOWw3rGs", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
 </script></body></html>

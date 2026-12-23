@@ -1,414 +1,51 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>預覽：集保大戶市場篩選（E154）</title>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
 <style>
-:root{--bg:#f6f5f1;--ink-1:#1d1d1b;--ink-3:#5c5b57;--line:#dcd9d0;--acc:#b0842f;--surface:#fff;--up:#c0392b;--down:#1d9e75}
-@media (prefers-color-scheme:dark){:root{--bg:#16171a;--ink-1:#ecebe7;--ink-3:#a4a29c;--line:#34363b;--acc:#d6a54a;--surface:#1f2125}}
-body{margin:0;background:var(--bg);color:var(--ink-1);font:15px/1.6 system-ui,-apple-system,"Noto Sans TC",sans-serif}
-main{max-width:1100px;margin:0 auto;padding:20px 14px 60px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
-.sub{color:var(--ink-3);font-size:13px} .num{text-align:right;font-variant-numeric:tabular-nums}
-.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--ink-3)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:18px;align-items:start}
-.fwbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:6px 0}
-.fwlab{font-size:12.5px;color:var(--ink-3);font-weight:600}
-.pill{padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-1);cursor:pointer}
-.pill.on{background:var(--acc);border-color:var(--acc);color:#12161a;font-weight:700}
-table{border-collapse:collapse;width:100%} th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
-th.r,td.r{text-align:right} .td-bars{display:grid;gap:3px} .td-row{display:grid;grid-template-columns:1fr 2fr auto;gap:8px}
-.td-axis{position:relative} .td-axis i{position:absolute;top:30%;height:40%} .td-axis i.up{background:var(--up)} .td-axis i.down{background:var(--down)}
-.rv-note{color:var(--ink-3);font-size:13px;margin:6px 0} .td-c{color:var(--ink-3);font-size:12px}
-</style></head><body><main>
-<h1>預覽：集保大戶持股加市場篩選</h1>
-<p class="sub">E154／M40：預設上市＋上櫃左右兩欄各 Top 20，可切含興櫃；公發不列。資料＝正式 data/tdcc.json、names.json、company.json；程式＝template.html tabTdcc() 同一段（族群 26 大類需 screen 資料，預覽未載，正式版不動）。</p>
-<div id="app"></div></main>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
-const CHEV="";
-const nf = (n, d = 0) => (n === null || n === undefined || Number.isNaN(n)) ? "—"
-  : Number(n).toLocaleString("zh-TW", {minimumFractionDigits: d, maximumFractionDigits: d});
-const sgn = (n, d = 0) => (n === null || n === undefined) ? "—" : (n > 0 ? "+" : "") + nf(n, d);
-const pc = (x, d = 2) => (x === null || x === undefined) ? "—" : (x > 0 ? "+" : "") + (x * 100).toFixed(d) + "%";
-const cls = n => n > 0 ? "up" : (n < 0 ? "down" : "flat");
-const yi = v => (v === null || v === undefined) ? "—" : nf(v / 1e8, 0) + " 億";
-/* 🔴 台股代號：4~6 位數字可帶一個結尾英文字。外國：NVDA／"LITE US"／"6981 JP"。
-   `etfFlowByStock` 是頂層函式，吃不到 ETF 頁籤裡那支同名的 helper，所以放這裡。 */
-const etfTW = h => (h && typeof h === "object" && h.tw !== undefined)
-  ? !!h.tw : /^\d{4,6}[A-Z]?$/.test(String((h && h.code) || h || "").trim());
-const esc = s => String(s ?? "").replace(/[&<>"]/g, m => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[m]));
-const el = (t, c, h, s) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; if (s) e.style.cssText = s; return e; };
-const chip = (name, code, mkt) =>
-  `<span class="name">${esc(name)}</span><span class="code">${esc(code)}</span>` + (mkt === "櫃" ? '<span class="code">櫃</span>' : mkt === "興櫃" || mkt === "公發" ? `<span class="code">${mkt}</span>` : "");   // 11-08：集保大戶的興櫃、公發
-function card(title, sub, node, help) {
-  const c = el("div", "card");
-  if (title) c.appendChild(el("h3", "", esc(title)));
-  if (sub) c.appendChild(el("div", "sub", esc(sub)));
-  if (node) c.appendChild(node);
-  if (help) {
-    const d = el("details");
-    d.appendChild(el("summary", "", CHEV + "<span>怎麼看這張表</span>"));
-    d.appendChild(el("div", "body", help));
-    c.appendChild(d);
-  }
-  return c;
-}
-
-function table(cols, rows, aligns, scroll, widths) {
-  const box = el("div", scroll ? "tbl scroll" : "tbl");
-  const t = el("table");
-  if (widths) {
-    const cg = el("colgroup");
-    widths.forEach(w => cg.appendChild(el("col", "", "", w ? `width:${w}` : "")));
-    t.appendChild(cg);
-  }
-  const thead = el("thead"), tr = el("tr");
-  cols.forEach((c, i) => tr.appendChild(el("th", aligns && aligns[i] === "r" ? "r" : (aligns && aligns[i] === "c" ? "c" : ""), esc(c))));
-  thead.appendChild(tr); t.appendChild(thead);
-  const tb = el("tbody");
-  rows.forEach(r => {
-    const x = el("tr");
-    if (r._grp) { x.className = "grp"; const td = el("td"); td.colSpan = cols.length; td.innerHTML = r._grp; x.appendChild(td); }
-    // 🟢 GEA 2026-08-28（B）：明細列。node 是 DOM 節點不是字串，所以走 appendChild。
-    else if (r._det) { x.className = "detrow"; const td = el("td"); td.colSpan = cols.length; td.appendChild(r._det); x.appendChild(td); }
-    else r.forEach((cell, i) => { const td = el("td", aligns && aligns[i] === "r" ? "r" : (aligns && aligns[i] === "c" ? "c" : "")); td.innerHTML = cell;
-      td.setAttribute("data-h", cols[i] || ""); x.appendChild(td); });
-    tb.appendChild(x);
-  });
-  t.appendChild(tb); box.appendChild(t);
-  tblFit(box);
-  return box;
-}
-
-/* 🟢 2026-09-25（手機／平板）：表格比容器寬就自動改成卡片（每列一張卡、每格「欄名：值」），
-   不出現橫向捲軸。依實際寬度判斷、不寫死斷點 —— 375／768／1024 都適用；視窗或容器變寬時自動切回表格。 */
-const _tblRO = typeof ResizeObserver === "function" ? new ResizeObserver(es => es.forEach(e => tblFitNow(e.target))) : null;
-/* 🔴 10-11 15:10（Evans P0-3）：全站禁用「一列一張直式卡片、欄名：值往下疊」—— 筆電中間欄一窄，大類明細就整片變成卡片。
-   改成：表格放不下 → 橫向捲動、第一欄（名稱）固定；只有手機（視窗 < 560px）才轉卡片。 */
-/* ↓ 自 template.html 原樣抽出 */
-function tblFit(box) {
-  if (box._fit) return;
-  box._fit = 1;
-  if (_tblRO) _tblRO.observe(box);
-  requestAnimationFrame(() => tblFitNow(box));
-}
-function tblFitNow(box) {
-  const t = box.querySelector(":scope > table");
-  if (!t || !box.clientWidth) return;
-  box.classList.remove("tcards", "tscroll");
-  if (t.scrollWidth > box.clientWidth + 2) box.classList.add(window.innerWidth < 560 ? "tcards" : "tscroll");
-}
-/* 表頭點擊排序（自寫的小表用；table() 產的表有自己的 sortable）：數字欄依數值、其餘依文字；再點一次反向 */
-function thSort(t, skip) {
-  const hr = t.tHead && t.tHead.rows[0];
-  if (!hr) return t;
-  const num = c => { const v = parseFloat(String(c.textContent).replace(/[,+%倍億張]/g, "")); return isNaN(v) ? null : v; };
-  [...hr.cells].forEach((th, i) => {
-    if ((skip || []).includes(i)) return;
-    th.classList.add("s"); th.title = "點一下排序";
-    th.onclick = () => {
-      const dir = th.dataset.dir === "-1" ? 1 : -1;
-      [...hr.cells].forEach(x => { delete x.dataset.dir; const a = x.querySelector(".ar"); if (a) a.remove(); });
-      th.dataset.dir = dir; th.insertAdjacentHTML("beforeend", `<span class="ar">${dir < 0 ? "▼" : "▲"}</span>`);
-      const tb = t.tBodies[0], R = [...tb.rows];
-      R.sort((a, b) => { const x = num(a.cells[i]), y = num(b.cells[i]);
-        if (x == null && y == null) return dir * a.cells[i].textContent.localeCompare(b.cells[i].textContent, "zh-Hant");
-        if (x == null) return 1; if (y == null) return -1; return dir * (x - y); });
-      R.forEach(r => tb.appendChild(r));
-    };
-  });
-  return t;
-}
-function sortTable(cols, rows, opt = {}) {
-  const box = el("div");
-  const st = {key: opt.sortKey ?? null, dir: opt.dir || -1, page: 0,
-              size: opt.size || 30, grouped: !!opt.group, open: new Set()};
-  // 🟢 GEA 2026-08-28（B）：opt.expand(row) 回一個 DOM 節點就會變成可展開的表。
-  // 沒傳 expand 的呼叫端完全不受影響 —— 下面每一處都用 opt.expand 守住。
-  const cellsOf = r => { if (!opt.expand) return r.c; const a = r.c.slice(); a._r = r; return a; };
-  if (opt.expand) PANEL_RESETS.push(() => {
-    if (st.open.size) { st.open.clear(); render(); }
-  });
-  const pager = el("div", "pager"), body = el("div");
-  box.appendChild(pager); box.appendChild(body);
-
-  function view() {
-    if (st.grouped || st.key === null) {
-      const g = {};
-      rows.forEach(r => (g[r.g || "—"] = g[r.g || "—"] || []).push(r));
-      const order = opt.groupOrder ? opt.groupOrder(g) : Object.keys(g);
-      const out = [];
-      // 🟢 GEA 2026-08-27C（⑥）：排序時保留分組，在「群內」排序。
-      // 舊行為是點欄位標題就把 st.grouped 關掉，分組標題整個消失 ——
-      // 轉強雷達那四個區塊一排序就看不見了。
-      const inSort = (st.key === null) ? opt.inGroupSort : (a, b) => {
-        const x = a.v[st.key], y = b.v[st.key];
-        if (x === y) return 0;
-        if (x === null || x === undefined) return 1;
-        if (y === null || y === undefined) return -1;
-        return (x > y ? 1 : -1) * st.dir;
-      };
-      // 每頁筆數在分群模式下原本是死的（選了完全沒反應，因為只有 flat 會 slice）。
-      // 改成「每一群各取前 N 筆」—— 轉強雷達第一群 107 檔不再把後面三群擠到看不見。
-      const cap = st.size || 0;
-      order.forEach(k => {
-        const all = inSort ? [...g[k]].sort(inSort) : g[k];
-        const cut = cap ? all.slice(0, cap) : all;
-        out.push({_grp: (opt.groupLabel ? opt.groupLabel(k, g[k]) : esc(k)) +
-          (cut.length < all.length
-            ? `<span class="num" style="font-weight:500;opacity:.62">顯示前 ${cut.length} / ${all.length}</span>`
-            : "")});
-        cut.forEach(r => out.push(cellsOf(r)));
-      });
-      return out;
-    }
-    const sorted = [...rows].sort((a, b) => {
-      const x = a.v[st.key], y = b.v[st.key];
-      if (x === y) return 0;
-      if (x === null || x === undefined) return 1;
-      if (y === null || y === undefined) return -1;
-      return (x > y ? 1 : -1) * st.dir;
-    });
-    return sorted.map(r => {
-      const a = opt.group
-        ? [`<span class="gcode" title="${esc(r.g)}">${esc(r.g)}</span>`, ...r.c] : r.c.slice();
-      if (opt.expand) a._r = r;
-      return a;
-    });
-  }
-
-  function render() {
-    const all = view();
-    const flat = !st.grouped && st.key !== null;
-    const useCols = (flat && opt.group) ? ["族群", ...cols] : cols;
-    const useAl = (flat && opt.group) ? ["", ...(opt.aligns || [])] : (opt.aligns || []);
-    // 分群模式每群會截斷，總筆數一律以 rows 為準，不能數畫出來的列。
-    const total = rows.length;
-    const size = st.size;
-    let shown = all;
-    if (size && flat) shown = all.slice(st.page * size, st.page * size + size);
-    // （明細列在下面插入，見 opt.expand）
-    // 🟢 GEA 2026-08-28（B）：明細列在「切完頁之後」才插進去，
-    // 這樣每頁筆數還是指資料列的數量，不會因為展開一列就少顯示一筆。
-    if (opt.expand) {
-      const out = [];
-      shown.forEach(r => {
-        out.push(r);
-        const k = r._r ? (r._r.k ?? r._r.g) : null;
-        if (k !== null && st.open.has(k)) {
-          const node = opt.expand(r._r);
-          if (node) out.push({_det: node});
-        }
-      });
-      shown = out;
-    }
-    body.innerHTML = "";
-
-    const t = table(useCols, shown, useAl, !flat, opt.widths);
-    if (opt.expand) {
-      // 🟢 GEA 2026-08-30（W-1）：只取 tbody 的**直接子列**。
-      // querySelectorAll("tbody tr") 會一路抓進明細列裡那張籌碼表的 <tr>，
-      // trs 因此比 shown 長，索引整個錯開 —— 症狀就是「點第二列展開第九列」。
-      const tb0 = t.querySelector("tbody");
-      const trs = tb0 ? [...tb0.children] : [];
-      trs.forEach((tr, i) => {
-        const r = shown[i];
-        if (!r || !r._r) return;
-        const k = r._r.k ?? r._r.g;
-        tr.className = (tr.className + " exp" + (st.open.has(k) ? " on" : "")).trim();
-        tr.onclick = () => {
-          if (st.open.has(k)) st.open.delete(k); else st.open.add(k);
-          render();
-        };
-      });
-    }
-    
-    [...t.querySelectorAll("th")].forEach((th, i) => {
-      const key = (flat && opt.group) ? i - 1 : i;
-      if (key < 0 || !(opt.sortable || []).includes(key)) return;
-      th.className = (th.className + " s").trim();
-      if (st.key === key) th.insertAdjacentHTML("beforeend", `<span class="ar">${st.dir < 0 ? "▼" : "▲"}</span>`);
-      th.onclick = () => {
-        if (st.key === key) st.dir = -st.dir; else { st.key = key; st.dir = -1; }
-        st.page = 0; render();
-      };
-    });
-    body.appendChild(t);
-    pager.innerHTML = "";
-    if (opt.group) {
-      // 原本按下去就 disabled，看起來像「開關不見了」。改成雙向切換。
-      const b = el("button", st.grouped ? "on" : "", st.grouped ? "✓ 依族群分群" : "依族群分群");
-      b.onclick = () => {
-        // 分群 → 全體：沿用目前選的欄位，不要跳回預設欄位。
-        if (st.grouped) { st.grouped = false; if (st.key === null) st.key = opt.sortKey ?? 0; }
-        else { st.grouped = true; }
-        st.page = 0; render();
-      };
-      pager.appendChild(b);
-    }
-    if (!flat) {
-      // 分群模式也給每頁筆數選單，不然要先點欄位才看得到，很難找
-      const sel0 = el("select");
-      [[30, "每頁 30"], [60, "每頁 60"], [120, "每頁 120"], [0, "全部"]].forEach(([v, l]) => {
-        const o = new Option(l, v); if (v === size) o.selected = true; sel0.appendChild(o);
-      });
-      sel0.onchange = () => { st.size = Number(sel0.value); st.page = 0; render(); };
-      pager.appendChild(sel0);
-    }
-    if (flat) {
-      const prev = el("button", "", "上一頁"), next = el("button", "", "下一頁");
-      const pages = size ? Math.ceil(total / size) : 1;
-      prev.disabled = st.page === 0; next.disabled = !size || st.page >= pages - 1;
-      prev.onclick = () => { st.page--; render(); };
-      next.onclick = () => { st.page++; render(); };
-      pager.appendChild(prev); pager.appendChild(next);
-      const from = size ? st.page * size + 1 : 1, to = size ? Math.min(total, (st.page + 1) * size) : total;
-      pager.appendChild(el("span", "", `第 ${from}–${to} 筆，共 ${total} 筆`));
-      const sel = el("select");
-      [[30, "每頁 30"], [60, "每頁 60"], [120, "每頁 120"], [0, "全部"]].forEach(([v, l]) => {
-        const o = new Option(l, v); if (v === size) o.selected = true; sel.appendChild(o);
-      });
-      sel.onchange = () => { st.size = Number(sel.value); st.page = 0; render(); };
-      pager.appendChild(sel);
-    } else {
-      pager.appendChild(el("span", "", `共 ${total} 筆 · 點欄位標題在各區塊內排序`));
-    }
-  }
-  render();
-  return box;
-}
-const D={screen:{big_map:{}}};
-function rsBigOf(c){return "";}
-function jfLoad(p){return fetch("../../"+p).then(r=>r.ok?r.json():null).catch(()=>null);}
-function jfMsg(p){return "載不到 "+p;}
-function coLoad(){return jfLoad("data/company.json");}
-function twNamesLoad(){return fetch("../../data/names.json").then(r=>r.ok?r.json():null).then(j=>{window.__TWN=(j&&j.names)||{};window.__TWNM=(j&&j.mkt)||{};return window.__TWN;}).catch(()=>null);}
-function n32Names(){return {};}
-function twName(c){return (window.__TWN||{})[c]||"";}
-
-/* ↓ 自 template.html（muse/m40）原樣抽出：tdLoad／tabTdcc／tdSpark 同一段程式 */
-var _tdW = null;
-function tdLoad() { if (!_tdW) _tdW = jfLoad("data/tdcc.json").then(v => { if (!v) _tdW = null; return v; }); return _tdW; }
-/* 第八批 14（Evans 09-28）：門檻可自訂（對齊集保分級邊界）；週期按鈕一律可按（資料不足就用最早一週，並講明） */
-let TD_TH = 400, TD_W = 1, TD_BIG = null, TD_VIEW = "chart", TD_MKT = "tw";   // M40：市場 上市＋上櫃（預設）／含興櫃     // 🟢 10-11（Evans 10-05 P1-8）：圖／列表切換，預設圖
-/* 變化的橫條圖（正右負左、依變化排序）：變化大的一眼看到 */
-function tdBars(items, unit, onPick) {
-  const w = el("div", "td-bars"), mx = Math.max(...items.map(x => Math.abs(x.d)), 1e-9);
-  items.forEach(x => {
-    const r = el("div", "td-row" + (onPick ? " pick" : ""), `<span class="td-n">${x.lab}</span>` +
-      `<span class="td-axis"><i class="${x.d >= 0 ? "up" : "down"}" style="${x.d >= 0 ? "left:50%" : "right:50%"};width:${(Math.abs(x.d) / mx * 50).toFixed(1)}%"></i></span>` +
-      `<span class="td-v num ${cls(x.d)}">${sgn(x.d, 2)}${unit}</span>`);
-    if (onPick) r.onclick = () => onPick(x);
-    w.appendChild(r);
-  });
-  return w;
-}
-const TD_EDGES = [1, 5, 10, 15, 20, 30, 40, 50, 100, 200, 400, 600, 800, 1000];
-/* 🟢 11-14（雲端Z，Evans 整合規劃 10）：個股長條圖只有名稱 → 名稱後面補代號（列表模式本來就有，chip 同款） */
-const tdLab = r => `${esc(r.v[0])} <span class="td-c">${esc(r.code)}</span>`;
-function tabTdcc() {
-  const root = el("div");
-  root.appendChild(el("div", "sub", "集保分散表載入中…"));
-  Promise.all([tdLoad(), coLoad(), twNamesLoad()]).then(([T, CO]) => {   // 11-08：等全市場名稱表（集保大戶缺名字）
-    if (!T || !(T.dates || []).length) { root.innerHTML = ""; root.appendChild(card("集保大戶持股", null, el("div", "empty jf-fail", jfMsg("data/tdcc.json")))); return; }
-    const co = (CO || {}).co || {}, ds = T.dates, L = ds.length - 1, NM = n32Names();
-    const val = (c, i) => {
-      if (TD_TH === 400 || TD_TH === 1000) { const r = (T.rows[c] || [])[i]; return r ? r[TD_TH === 400 ? 0 : 1] : null; }
-      const L15 = ((T.lv || {})[c] || [])[i]; if (!L15) return null;          // 自訂門檻只有追蹤名單（26 大類）有 15 個分級
-      const k = TD_EDGES.indexOf(TD_TH) + 1;                                   // 「N 張以上」＝分級 k+1～15（0 起算＝k～14）
-      return Math.round(L15.slice(k).reduce((t, v) => t + (v || 0), 0) * 100) / 100; };
-    const draw = () => {
-      root.innerHTML = "";
-      const b0 = Math.max(0, L - TD_W);
-      const bar = el("div", "fwbar");
-      bar.appendChild(el("span", "fwlab", "門檻"));
-      [400, 1000].forEach(k => { const b = el("button", "pill" + (TD_TH === k ? " on" : ""), `${nf(k)} 張以上`); b.onclick = () => { TD_TH = k; draw(); }; bar.appendChild(b); });
-      const sel = el("select", "td-sel"); TD_EDGES.forEach(k => { const o = el("option", "", `${nf(k)} 張以上`); o.value = k; if (k === TD_TH) o.selected = true; sel.appendChild(o); });
-      sel.onchange = () => { TD_TH = +sel.value; draw(); }; bar.appendChild(el("span", "fwlab", "　自訂")); bar.appendChild(sel);
-      bar.appendChild(el("span", "fwlab", "　比較"));
-      [[1, "上週"], [4, "4 週前"], [12, "12 週前"], [26, "26 週前"]].forEach(([k, t]) => { const b = el("button", "pill" + (TD_W === k ? " on" : ""), t); b.onclick = () => { TD_W = k; draw(); }; bar.appendChild(b); });
-      if (TD_BIG) { const b = el("button", "pill on", `族群：${esc(TD_BIG)} ✕`); b.onclick = () => { TD_BIG = null; draw(); }; bar.appendChild(b); }
-      bar.appendChild(el("span", "fwlab", "　顯示"));
-      [["chart", "圖"], ["list", "列表"]].forEach(([k, t]) => { const b = el("button", "pill" + (TD_VIEW === k ? " on" : ""), t); b.onclick = () => { TD_VIEW = k; draw(); }; bar.appendChild(b); });
-      bar.appendChild(el("span", "fwlab", "　市場"));
-      [["tw", "上市＋上櫃"], ["all", "含興櫃"]].forEach(([k, t]) => { const b = el("button", "pill" + (TD_MKT === k ? " on" : ""), t); b.onclick = () => { TD_MKT = k; draw(); }; bar.appendChild(b); });
-      root.appendChild(bar);
-      const lab = `${nf(TD_TH)} 張以上`, per = `${ds[b0]} → ${ds[L]}`;
-      const notes = [];
-      if (L - TD_W < 0) notes.push(`目前只有 ${ds.length} 週資料，「${TD_W === 1 ? "上週" : TD_W + " 週前"}」先用最早一週（${ds[0]}）比較`);
-      if (TD_TH !== 400 && TD_TH !== 1000) notes.push("自訂門檻只有追蹤名單（26 大類）的個股有分級資料；集保分級是固定級距，門檻只能選分級的邊界");
-      // 🔴 11-08（雲端G2，集保大戶缺名字）：名字一律 twName（全市場名稱表：上市、上櫃、興櫃、公發）；
-      //    集保分散表也收已下市／撤銷公開發行但集保仍有帳的代號（約 500 檔，現行名冊都查不到、沒有交易）→ 個股排行不列，上面註明檔數（11-08（五）：原本 push 在註明畫完之後、從沒顯示，搬到這裡）
-      const tdNm = c => twName(c) || (co[c] || {}).name || "";
-      // M40：市場別——names.json mkt 只有興櫃／公發有標，沒標＝上市或上櫃；上市／上櫃用 company.json 的 mkt（市／櫃）。
-      // 四碼 00 開頭 ETF（0050～0061）不在 company.json，皆為證交所上市，歸上市；其餘查不到歸「上市／上櫃未分」，不丟掉。公發一律不列。
-      const tdMkt = c => { const m = (window.__TWNM || {})[c]; if (m === "興櫃" || m === "公發") return m;
-        const cm = (co[c] || {}).mkt; if (cm === "市") return "上市"; if (cm === "櫃") return "上櫃";
-        if (/^00\d{2}$/.test(c)) return "上市"; return "上市／上櫃未分"; };
-      const tdMktOk = c => { const m = tdMkt(c); if (m === "公發") return false; return TD_MKT === "all" || m !== "興櫃"; };
-      const codes0 = Object.keys(T.rows).filter(c => (TD_BIG ? rsBigOf(c) === TD_BIG : /^\d{4}$/.test(c) && val(c, L) != null && val(c, b0) != null) && tdMktOk(c));
-      const codes = codes0.filter(c => tdNm(c)), nGone = codes0.length - codes.length;
-      if (nGone && !TD_BIG) notes.push(`個股排行不列 ${nGone} 檔已下市或撤銷公開發行（集保仍有帳，上市、上櫃、興櫃、公發名冊都查不到）`);
-      if (notes.length) root.appendChild(el("div", "rv-note", notes.map(esc).join("；")));
-      // 🟢 10-25 14:40（Evans 雲端 2）：圖模式改左右並排（照「自營選股」的 grid2），不再上下疊、柱狀圖不拉長；列表模式照舊上下
-      const G2 = TD_VIEW === "chart" ? el("div", "grid2") : root;
-      if (G2 !== root) root.appendChild(G2);
-      if (!TD_BIG) {
-        const agg = {};
-        Object.keys(T.rows).forEach(c => { const g = rsBigOf(c), sh = (co[c] || {}).shares; if (!g || !sh) return;
-          const a = val(c, L), b = val(c, b0); if (a == null || b == null) return;
-          const x = agg[g] = agg[g] || {g, n: 0, sh: 0, now: 0, was: 0}; x.n++; x.sh += sh; x.now += a * sh; x.was += b * sh; });
-        const rows = Object.values(agg).map(x => ({g: "", v: [x.g, x.n, x.now / x.sh, x.was / x.sh, (x.now - x.was) / x.sh],
-          c: [`<a href="javascript:void 0" class="td-g">${esc(x.g)}</a>`, `<span class="num">${x.n}</span>`, `<span class="num">${(x.now / x.sh).toFixed(2)}%</span>`,
-              `<span class="num flat">${(x.was / x.sh).toFixed(2)}%</span>`, `<span class="num ${cls(Math.round((x.now - x.was) / x.sh * 100))}">${sgn(Math.round((x.now - x.was) / x.sh * 100) / 100, 2)} 百分點</span>`]}));
-        const t = sortTable(["族群（26 大類）", "檔數", `${lab}持股比例`, `比較週`, "變化"], rows, {sortable: [1, 2, 3, 4], sortKey: 4, dir: -1, size: 30, aligns: ["", "r", "r", "r", "r"]});
-        t.addEventListener("click", e => { const a = e.target.closest(".td-g"); if (a) { TD_BIG = a.textContent; draw(); } });
-        const gb = Object.values(agg).map(x => ({lab: esc(x.g), g: x.g, d: Math.round((x.now - x.was) / x.sh * 100) / 100})).sort((a, b) => b.d - a.d);
-        G2.appendChild(card(`族群大戶持股（${lab}）`, `${per} · 成分股以股數加權 · 點族群看個股`, TD_VIEW === "chart" ? tdBars(gb, " 百分點", x => { TD_BIG = x.g; draw(); }) : t,
-          `集保結算所股權分散表：每週最後一個營業日，依持股張數分級的人數與持股比例。400 張以上＝分級 12～15、1,000 張以上＝分級 15；` +
-          `自訂門檻＝把「那個邊界以上」的分級加總（集保的分級是固定級距：1、5、10、15、20、30、40、50、100、200、400、600、800、1,000 張，門檻只能選這些邊界）。` +
-          `⚠ 集保的分級是依「證券存摺帳戶歸戶」，<b>外資、投信、法人帳戶也在裡面，分不出內資</b>；大戶比例上升代表籌碼往大帳戶集中，不一定是內資。` +
-          `族群值＝成分股的大戶持股股數合計 ÷ 普通股股數合計（股數取自公開資訊觀測站）。歷史週次由集保「股權分散表查詢」回補（只補追蹤名單）。這是籌碼統計，不是個股買賣建議。`));
-      }
-      const rows = codes.map(c => { const a = val(c, L), b = val(c, b0), nm = tdNm(c), n = (T.n_last || {})[c];
-        const sp = ds.map((_, i) => val(c, i)).slice(-Math.max(TD_W + 1, 8));
-        return {g: "", code: c, v: [nm, a, b, a != null && b != null ? a - b : null, n && (TD_TH === 400 || TD_TH === 1000) ? n[TD_TH === 400 ? 0 : 1] : null],
-          c: [chip(nm, c, (co[c] || {}).mkt || (window.__TWNM || {})[c] || ""), `<span class="num">${a == null ? "—" : a.toFixed(2) + "%"}</span>`, `<span class="num flat">${b == null ? "—" : b.toFixed(2) + "%"}</span>`,
-              a != null && b != null ? `<span class="num ${cls(a - b)}">${sgn(a - b, 2)}</span>` : "—", `<span class="num flat">${n && (TD_TH === 400 || TD_TH === 1000) ? nf(n[TD_TH === 400 ? 0 : 1]) : "—"}</span>`, tdSpark(sp)]}; });
-      const sb = rows.filter(r => r.v[3] != null).sort((a, b) => b.v[3] - a.v[3]);
-      const pickN = sb.length > 30 ? sb.slice(0, 15).concat(sb.slice(-15)) : sb;
-      if (TD_BIG && TD_VIEW === "chart") {         // 點進族群：增加／減少左右並排
-        const up = sb.filter(r => r.v[3] > 0).slice(0, 15), dn = sb.filter(r => r.v[3] < 0).slice(-15).reverse();
-        const tb = a => a.length ? tdBars(a.map(r => ({lab: tdLab(r), d: Math.round(r.v[3] * 100) / 100})), " 百分點") : el("div", "empty", "沒有");
-        G2.appendChild(card(`${TD_BIG}・大戶持股增加（${lab}）`, `${per} · 前 ${up.length} 檔`, tb(up)));
-        G2.appendChild(card(`${TD_BIG}・大戶持股減少（${lab}）`, `${per} · 前 ${dn.length} 檔`, tb(dn)));
-        return;
-      }
-      if (!TD_BIG && TD_VIEW === "chart" && TD_MKT === "tw") {
-        // M40：預設上市、上櫃左右兩欄各 Top 20（增加最多），欄位照外部強勢榜
-        const tdTop = g => sb.filter(r => tdMkt(r.code) === g).slice(0, 20);
-        const tdCol = (g, a) => card(`${g}・大戶持股增加 Top ${a.length}（${lab}）`, `${per} · 增加最多`,
-          a.length ? table(["排名", "代號", "名稱", `本週 ${lab}%`, "變化（百分點）"],
-            a.map((r, i) => [`<span class="num">${i + 1}</span>`, esc(r.code), esc(r.v[0]),
-              `<span class="num">${r.v[1].toFixed(2)}%</span>`, `<span class="num ${cls(r.v[3])}">${sgn(r.v[3], 2)}</span>`]),
-            ["r", "", "", "r", "r"]) : el("div", "empty", "沒有"));
-        const G3 = el("div", "grid2"); root.appendChild(G3);       // 上市、上櫃自成一排左右並排（不跟族群卡擠同一個 grid）
-        G3.appendChild(tdCol("上市", tdTop("上市")));
-        G3.appendChild(tdCol("上櫃", tdTop("上櫃")));
-        const un = tdTop("上市／上櫃未分");
-        if (un.length) root.appendChild(tdCol("上市／上櫃未分", un));
-        return;
-      }
-      G2.appendChild(card(TD_BIG ? `${TD_BIG}・個股大戶持股（${lab}）` : `個股大戶持股變化（${lab}）`, `${per} · ${rows.length} 檔 · ` + (TD_VIEW === "chart" ? `圖：增加最多與減少最多各 ${Math.min(15, Math.ceil(pickN.length / 2))} 檔` : "預設依變化排序"),
-        TD_VIEW === "chart" ? tdBars(pickN.map(r => ({lab: tdLab(r), d: Math.round(r.v[3] * 100) / 100})), " 百分點") : sortTable(["個股", "持股比例", "比較週", "變化（百分點）", "大戶人數（最新週）", "走勢"], rows, {sortable: [1, 2, 3, 4], sortKey: 3, dir: -1, size: 30, aligns: ["", "r", "r", "r", "r", ""]})));
-    };
-    draw();
-  });
-  return root;
-}
-function tdSpark(a) {
-  const v = a.filter(x => x != null); if (v.length < 2) return "";
-  const lo = Math.min(...v), hi = Math.max(...v), W = 90, H = 22, X = i => i / (a.length - 1) * W, Y = x => H - 2 - (x - lo) / ((hi - lo) || 1) * (H - 4);
-  let d = "", pen = false; a.forEach((x, i) => { if (x == null) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y(x).toFixed(1); pen = true; });
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="${v.at(-1) >= v[0] ? "var(--up)" : "var(--down)"}" stroke-width="1.6"/></svg>`;
-}
-document.getElementById("app").appendChild(tabTdcc());
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "0LxPhdXjiBrR/iV/", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
 </script></body></html>

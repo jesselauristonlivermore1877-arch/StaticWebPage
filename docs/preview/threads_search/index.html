@@ -1,110 +1,51 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex">
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Threads keyword search</title>
-<meta name="description" content="GEA 財經資訊站：Threads 公開貼文關鍵字搜尋（預覽／Meta App Review 示範頁）">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
 <style>
-:root{--bg:#fbfaf6;--fg:#1f1d1a;--mut:#6b665c;--line:#e3dfd3;--acc:#8a5a00;--card:#fff;--chip:#f3efe3}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16150f;--fg:#ece8dc;--mut:#a39d8e;--line:#34312a;--acc:#e0b25a;--card:#1f1d17;--chip:#2a281f}}
-:root[data-theme="dark"]{--bg:#16150f;--fg:#ece8dc;--mut:#a39d8e;--line:#34312a;--acc:#e0b25a;--card:#1f1d17;--chip:#2a281f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6}
-main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
-h1{font-size:1.4rem;margin:0}.zh{color:var(--mut);font-size:.9em}
-.m{color:var(--mut);font-size:.88rem}
-form{display:flex;gap:8px;margin:16px 0 8px;flex-wrap:wrap}
-input{flex:1 1 220px;min-width:0;padding:10px 12px;font-size:1rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
-button{padding:10px 18px;font-size:1rem;border:0;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
-.chips button{background:var(--chip);color:var(--fg);padding:4px 10px;font-size:.88rem;border:1px solid var(--line)}
-.sum{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 14px}
-.sum div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
-.sum b{font-size:1.3rem;display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
-.card .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem;color:var(--mut)}
-.card .h b{color:var(--fg)}
-.card p{margin:6px 0 8px;white-space:pre-wrap;word-break:break-word}
-.card a{color:var(--acc);font-size:.9rem}
-.empty{color:var(--mut);padding:18px;text-align:center;border:1px dashed var(--line);border-radius:10px}
-footer{margin-top:28px;font-size:.85rem;color:var(--mut)}footer a{color:var(--acc)}
-mark{background:#f6d98a;color:#1f1d1a;padding:0 2px;border-radius:2px}
-</style>
-</head>
-<body>
-<main>
-<h1>Threads keyword search <span class="zh">Threads 關鍵字搜尋</span></h1>
-<p class="m">GEA Financial Info Site — public Threads posts about Taiwan stocks, industries and macro events. Read-only: this app never posts, replies or messages.<br>
-<span class="zh">GEA 財經資訊站「意見領袖／財經話題趨勢」：搜尋公開貼文、統計討論熱度，連回原貼文。只讀，不發文、不回覆、不私訊。</span></p>
-
-<form id="f">
-  <input id="q" placeholder="Keyword, e.g. 台積電 / 降息 / AI伺服器" autocomplete="off" aria-label="keyword">
-  <button type="submit">Search 搜尋</button>
-</form>
-<div class="chips" id="chips"></div>
-<div id="out"><div class="empty">Loading… 讀取中</div></div>
-
-<footer>Data: Threads API <code>keyword_search</code> (permission <code>threads_keyword_search</code>), refreshed daily by GitHub Actions; fields stored: id, username, text, timestamp, permalink.<br>
-<a href="../../privacy.html">Privacy Policy 隱私權政策</a> · <a href="../../terms.html">Terms 服務條款</a> · <a href="../../data-deletion.html">Data Deletion 資料刪除</a><br>
-量化篩選結果，非投資建議。</footer>
-</main>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
-// 雲端新57（12-12）：Threads 關鍵字搜尋預覽。資料＝threads.yml（tools/threads_search.py）產出的 docs/data/threads/*.json，正式版同一份檔。
-const BASE = "../../data/threads/";
-const $ = id => document.getElementById(id);
-let IDX = {keywords: {}};
-const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const hl = (s, k) => k ? esc(s).split(esc(k)).join("<mark>" + esc(k) + "</mark>") : esc(s);
-const fmt = t => { const d = new Date(t); return isNaN(d) ? (t || "") : d.toLocaleString("zh-TW", {timeZone: "Asia/Taipei", hour12: false}); };
-const safeUrl = u => /^https:\/\/(www\.)?threads\.(net|com)\//.test(u || "") ? u : "";
-
-async function load() {
-  try {
-    const r = await fetch(BASE + "index.json", {cache: "no-store"});
-    if (!r.ok) throw new Error(r.status);
-    IDX = await r.json();
-  } catch (e) {
-    $("out").innerHTML = '<div class="empty">No data yet — run the “Threads 關鍵字搜尋” workflow first.<br>尚無資料：請先手動觸發 workflow。</div>';
-    return;
-  }
-  const ks = Object.keys(IDX.keywords || {});
-  $("chips").innerHTML = ks.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)} (${IDX.keywords[k].count})</button>`).join("");
-  $("chips").onclick = e => { const k = e.target.dataset && e.target.dataset.k; if (k) { $("q").value = k; show(k); } };
-  const h = decodeURIComponent(location.hash.slice(1));
-  const first = h || ks[0];
-  if (first) { $("q").value = first; show(first); } else $("out").innerHTML = '<div class="empty">No keywords yet. 尚無關鍵字。</div>';
-}
-
-async function show(k) {
-  k = k.trim(); if (!k) return;
-  history.replaceState(null, "", "#" + encodeURIComponent(k));
-  const meta = (IDX.keywords || {})[k];
-  if (!meta) {
-    $("out").innerHTML = `<div class="empty">“${esc(k)}” has not been searched yet. Add it to the workflow input and run again.<br>此關鍵字尚未搜尋：在 workflow 輸入此關鍵字後再跑一次。</div>`;
-    return;
-  }
-  $("out").innerHTML = '<div class="empty">Loading… 讀取中</div>';
-  let d;
-  try { d = await (await fetch(BASE + encodeURIComponent(meta.file), {cache: "no-store"})).json(); }
-  catch (e) { $("out").innerHTML = '<div class="empty">Failed to load. 讀取失敗。</div>'; return; }
-  const posts = (d.posts || []).slice().sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)));
-  const authors = new Set(posts.map(p => p.username)).size;
-  const day = Date.now() - 864e5;
-  const recent = posts.filter(p => Date.parse(p.timestamp) >= day).length;
-  let html = `<div class="sum"><div><b>${posts.length}</b>posts 則貼文</div><div><b>${authors}</b>authors 作者</div><div><b>${recent}</b>last 24h 近 24 小時</div><div><b style="font-size:1rem">${esc(fmt(d.asof))}</b>updated 更新</div></div>`;
-  if (!posts.length) html += '<div class="empty">No public posts found for this keyword. 沒有找到公開貼文。</div>';
-  for (const p of posts) {
-    const u = safeUrl(p.permalink);
-    html += `<div class="card"><div class="h"><b>@${esc(p.username)}</b><span>${esc(fmt(p.timestamp))}</span></div>
-<p>${hl(p.text, k)}</p>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">View on Threads 看原貼文 ↗</a>` : ""}</div>`;
-  }
-  $("out").innerHTML = html;
-}
-
-$("f").onsubmit = e => { e.preventDefault(); show($("q").value); };
-load();
-</script>
-</body>
-</html>
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "NYvCw0qrKiOaWRib", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
+</script></body></html>

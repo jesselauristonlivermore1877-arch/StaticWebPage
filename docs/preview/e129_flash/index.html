@@ -1,25 +1,51 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>快訊（預覽 E129）</title><style>body{font-family:system-ui,'Noto Sans TC',sans-serif;margin:16px;background:#111;color:#eee}h1{font-size:20px}.sub{color:#aaa;font-size:12px}button{background:#26262e;color:#eee;border:1px solid #444;border-radius:999px;padding:5px 12px;cursor:pointer;margin:2px}button.on{background:#e0a93f;color:#111;font-weight:700}table{border-collapse:collapse;width:100%}td,th{padding:6px;text-align:left;border-bottom:1px solid #333;vertical-align:top}a{color:#8ab4f8}.num{font-variant-numeric:tabular-nums}.imp{font-weight:700}.note{color:#aaa;font-size:12px;line-height:1.6}</style></head>
-<body><h1>快訊（預覽）</h1><div id="meta" class="sub">載入中…</div><div id="filters"></div><div id="root">載入中…</div>
-<p class="note">預覽頁（noindex）：資料讀 docs/data/flash/latest.json，依重要度（衰減後）排序；只整理公開資訊，不構成投資建議。</p>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="gea-gate" content="v1">
+<title>GEA 戰情</title>
+<style>
+html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
+label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
+button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
+</style></head><body>
+<div class="g"><form class="c" id="f" autocomplete="on">
+<h1>GEA 戰情</h1><p>請輸入密碼。</p>
+<input type="text" name="username" value="gea" autocomplete="username" hidden>
+<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
+<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
+<button id="b" type="submit">進入</button><div class="e" id="e"></div>
+</form></div>
 <script>
-const nf=(n,d=0)=>(n===null||n===undefined||Number.isNaN(n))?"—":Number(n).toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d});
-const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-const el=(t,c,h,s)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;if(s)e.style.cssText=s;return e;};
-const fmtTs=s=>{if(!s)return"—";const d=new Date(s);return isNaN(d)?esc(s):d.toLocaleString("zh-TW",{timeZone:"Asia/Taipei",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});};
-let ITEMS=[],CAT="全部";
-function render(){
- const rows=ITEMS.filter(x=>CAT==="全部"||x.cat===CAT);
- const root=document.getElementById("root");
- root.innerHTML=rows.length?`<table><tr><th>時間（台北）</th><th>來源</th><th>分類</th><th>重要度</th><th>標題</th></tr>${rows.map(x=>`<tr><td class="num">${fmtTs(x.ts_pub)}</td><td>${esc(x.src)}</td><td>${esc(x.cat||"未分類")}</td><td class="num imp">${nf(x.imp_decayed??x.imp,1)}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>${(x.tickers&&x.tickers.length)?` <span class="sub">${esc(x.tickers.join(" "))}</span>`:""}</td></tr>`).join("")}</table>`:"此分類目前無快訊";
- document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("on",b.dataset.cat===CAT));
-}
-(async()=>{try{
- const r=await fetch("../../data/flash/latest.json",{cache:"no-cache"});if(!r.ok)throw new Error("latest.json HTTP "+r.status);
- const D=await r.json();ITEMS=(D.items||[]).slice().sort((a,b)=>(b.imp_decayed??b.imp??0)-(a.imp_decayed??a.imp??0));
- document.getElementById("meta").textContent=`資料時間 ${fmtTs(D.asof)}（台北）・共 ${nf(D.count??ITEMS.length)} 則`;
- const cats=["全部",...new Set(ITEMS.map(x=>x.cat||"未分類"))];
- const f=document.getElementById("filters");
- cats.forEach(c=>{const b=el("button","",esc(c));b.dataset.cat=c;b.onclick=()=>{CAT=c;render();};f.appendChild(b);});
- render();
-}catch(e){document.getElementById("root").textContent="載入失敗："+e.message;console.error(e);}})();
+(function(){
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "W5mZ1K8FLqqAh+2d", "ct": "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", "days": 30}, KEY="gea_gate_v1";
+var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
+var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
+var $=function(i){return document.getElementById(i);};
+function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
+// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
+function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
+  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  if(ok)ok();document.open();document.write(html);document.close();});}
+function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
+function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
+  else if(s)forget();}catch(e){forget();}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
+  var keep=$("r").checked;
+  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
+  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
+})();
 </script></body></html>
