@@ -2,11 +2,12 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="gea-gate" content="v1">
+<meta name="gea-gate" content="v2">
 <title>GEA 戰情</title>
 <style>
 html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
 .g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+html.inf,html.inf body{height:auto}html.inf .g{min-height:0;padding:32px 16px}
 .c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
 h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
 input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
@@ -23,7 +24,8 @@ button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-heigh
 </form></div>
 <script>
 (function(){
-var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "8YRa4Cpsss76f1Kj", "ct": "7fYNtRcZOnnnLf2C4yAYK4Ld+7mbnI9yzkauEvDpuMEFRVP6mtTI7syd71k7cqGNMF8ZOXB4GJPHQUG4yEukX2ARJInXVrEOP4J1yqV9ZiALQCyjr5nr58Py6mM60J1NdzHY4mky2yZrV9/JaiOpDeOEZHrvGyFKp3nyXctJvEWgJL+RjnQ9pgZRV5pB4q0IwPQdhw0g5OgzO3qrR6R5JU4a5038eTXqMHu7uLf+aMcDPwWjGsQW0vEdqWhkH+5f7BW16ngUIBDJkK/3sCXaVzJsnr2HvHk3EWi2qxTqZpjuXIvRJ7HvLL2cydBWjKgwDxtj5HUaNw/WZ4G6DRskTVUVeRNp/wRwDoL3RewsU9PFdE71uaz1/uJQRWKU5xnxdiQJPwmW+Sg1Hn8Ior7dhGsge2m9RVSOhzgoQi5G+jVAN+a+4POs4/tc58eq+E1Qsmi97MSHBHt4EnAJHjGO5GBaqKCpwLAsa+juD9UVpGG2Plu9DQkg+VutQK0OEeXoMFnsOF7MHv1bq4PvYWvtC9mGwzXRP6qOa2z1pnnHpA6ifEo1BYmYx/+A68GrBukkqVIy+A4dkPSadqmr6ML/DdgmUI5+RClpUc2KYLrG7PTBXdnR0tpuIXDyMQn/SBbUgSxgYZwLRr3ZFpTTAKTTSB9PrlE6H40cdv2T1vLC+L5tWWzn66zzijJVluUZF7iy75AgKVxGdDj9JToBhFoNoVR9vNCAXMmPNR9oVYy0lmogjlw6/Vfz6wIcgLBnWX99cBqCqpT0I935RaWlJpXZdINDLpCPEG8t2e56auX/kccOR5BKw/BPkevDQEt+zL/r5LOOFgIT/nCnSIT8fHfjbFjuwOWJehlkK2tA1PPF3TDM1IeGm5pVdowl9ALbulOpB3L+9gDGkT1mZsyzuf0XIPsj1nm+eAQDqjb2I1zVX8VB+fa2xrEObUKxcwHVAEZFlMNVM5JdE7SEUyLMlFNS", "days": 30}, KEY="gea_gate_v1";
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "Hz3GndWGKX6nLF5B", "ct": "itPMetRF+z6hsq+CHF8ccJXcoEpZLh0O7nrD0BBQDvs+7rHPbKeAJpA6fcUPeU+gGup119VKUESK8233c8J90G97ptb4kljBYk1FJfVrdtfREZTG3kDCod5SuQeT8JqppKNHHuzmHTIvGOKo2e8FBYdTjYsxy0RQYH6PR0O4AaOGf708PihUfGG7+BPfOXcEsswbNwOO+inKg81ewRP/z8GRhTfC5bCxDET7AqVkrx5rvDmmBRHeIke8DmzorW58bQ9U+cz9Zs5N5Y89Fu6ZHTMwzLtsX9Ef4/eGYrdzs+rj3LGGHr2Y+uRF5+C0fvr3/Lp6K57X5epFKkLJK7agtkVLW4zxk4ixkyz9QypYZ/gaIvkbjBZ3/9pg+8vgQ46tQcW6ofdOFgIFTvgvHrgIbuc6LO/UEabLDTjLrNAAjqxGc1yv5QuNKly/aahYk/ADcnBqW5A65fSgiN/+M+23fJ5FSrQxQvyvKR2ynTHRmklAtebNmQRS9mjyfxi5UpAYYY6hX+7Pwxezy1oYm9uPso8QVyv+hPv5cpfcoaAK3sW042e811eJA4cFRutoiFskH2VeIaPqkjayiwDOKZWTmyIpNkDaTLGo9nq+BAAXQbQPZHxwaKQuKt+AbEwu2XChJ77w9FWBhtlGo2jpcrvcZenKmKUrpJ+EQwL4Pi1OfkvT3iVYMaD+nKX4g4mtCrTrmPIrLX3lCiNIi3U2Uo1urdal4ovsUOWb6pl/cT0MtYRs+ylXRuk/ZTGPZqBrHbCKItAPjdEjbTP61tAywkRihWfnbWmQ9rsUjn9Eo7YLkasU3kwTjo8PrluocHwtj0ct0IZx2GkjCgnoNaAXUUTZdi44svauJ6ZhRTgnEiRvTLtQ+akTrQwvARja6iKUYVS9XD4lt4UqigGkykGrw5GeVu3RA+Y4tXAixm5xYBXTE/0OHPOFnolnUdvN1sd8VjzagQ6KbhpxffETDwEHuJbz", "days": 30}, KEY="gea_gate_v1", SK="gea_gate_s1";
+try{if(window.self!==window.top)document.documentElement.className+=" inf";}catch(e){document.documentElement.className+=" inf";}
 var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
 var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
 var $=function(i){return document.getElementById(i);};
@@ -33,12 +35,16 @@ function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encod
 function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
   return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
   return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
+  try{sessionStorage.setItem(SK,JSON.stringify({k:u64(new Uint8Array(raw)),n:G.n}));}catch(e){}
   if(ok)ok();document.open();document.write(html);document.close();});}
 function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
 function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
 if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
 // 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
 if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+// 同一分頁已解鎖過（sessionStorage，iframe 與子頁共用）：直接解；解不開就清掉往下走
+try{var ss=JSON.parse(sessionStorage.getItem(SK)||"null");
+  if(ss&&ss.n===G.n){$("b").disabled=true;open(b64(ss.k)).catch(function(){try{sessionStorage.removeItem(SK);}catch(e){}$("b").disabled=false;});return;}}catch(e){}
 // 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
 try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
   if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
