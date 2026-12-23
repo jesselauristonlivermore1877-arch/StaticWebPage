@@ -587,6 +587,21 @@ jobs:
           TG=""; [ "$(TZ=Asia/Taipei date +%H)" -ge 8 ] && TG=--tg
           python tools/stale_audit.py ../site --write $TG
 
+      # 🔒 12-23 晚（Evans 經總指揮：戰情站上登入閘，一組共用密碼、記住 30 天；評估 CustomerServiceANDSales research/login_gate/EVAL.md）：
+      #    提交前把 docs/ 底下的 .html 就地加密（docs/preview/ 不碰：正式建置不准動預覽，預覽由各自 workflow＋login_gate.yml 加密）；
+      #    privacy／terms／data-deletion／threads-callback 不鎖。開關＝repo 變數 GATE_ON=1；密碼＝secret GATE_PW（只有 Evans 設）。
+      #    排在 check_web、停更總表之後（它們讀明文）。失敗不吞：加密沒成功就整班不提交，免得明文上線。
+      - name: 登入閘加密
+        if: vars.GATE_ON == '1'
+        working-directory: code
+        env:
+          GEA_GATE_PW: ${{ secrets.GATE_PW }}
+        run: |
+          [ -f tools/login_gate.py ] || { echo "::error::程式 repo 沒有 tools/login_gate.py"; exit 1; }
+          [ -n "$GEA_GATE_PW" ] || { echo "::error::GATE_ON=1 但 secret GATE_PW 沒設 → 不提交（免得明文上線）"; exit 1; }
+          python -c 'import cryptography' 2>/dev/null || pip install -q cryptography
+          python tools/login_gate.py --tree ../site/docs --exclude preview/ --exclude data/   # data/ 底下的 html 是頁籤片段（fetch 進 index），不能加密
+
       - name: 提交
         working-directory: site
         run: |

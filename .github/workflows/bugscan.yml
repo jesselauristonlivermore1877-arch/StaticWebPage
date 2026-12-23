@@ -80,6 +80,8 @@ jobs:
         if: ${{ github.event_name == 'workflow_run' }}
         run: sleep 180
       - name: 掃描（${{ matrix.kind }} ${{ matrix.w }}）
+        env:
+          GATE_PW: ${{ secrets.GATE_PW }}   # 12-23 晚 登入閘：戰情站加密後用它解鎖（沒設＝沒閘門，照舊）
         run: |
           mkdir -p out && cd code
           t0=$(date +%s)

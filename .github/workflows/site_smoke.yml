@@ -67,6 +67,8 @@ jobs:
         run: sleep 180
       - name: 巡檢
         id: run
+        env:
+          GATE_PW: ${{ secrets.GATE_PW }}   # 12-23 晚 登入閘：戰情站加密後用它解鎖（沒設＝沒閘門，照舊）
         run: |
           cd code
           W="${{ github.event.inputs.widths }}"; [ -z "$W" ] && W="1366,390,768"

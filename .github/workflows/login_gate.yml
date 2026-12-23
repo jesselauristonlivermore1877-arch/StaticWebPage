@@ -1,0 +1,57 @@
+# 🔒 登入閘掃描（12-23 晚 W；Evans 經總指揮：戰情站一組共用密碼、記住 30 天，122 個預覽一起鎖，維運頁一起鎖）
+#   docs/ 底下還沒加密的 .html 就地加密後提交（docs/data/ 底下是頁籤片段、不碰；privacy／terms／data-deletion／threads-callback 不鎖）。
+#   補 daily 以外的寫頁來源：預覽各 workflow（用 GITHUB_TOKEN 推，不會觸發 push 事件 → 用 workflow_run 接）、W／S 本機與 AI 視窗推的預覽（push 事件）、
+#   W 本機熱度頁（排程）。daily 自己在提交前加密，不靠這支。
+#   開關＝repo 變數 GATE_ON=1；密碼＝secret GATE_PW（只有 Evans 設）。評估與回滾：CustomerServiceANDSales research/login_gate/EVAL.md。
+name: 登入閘掃描
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**.html"]
+  workflow_run:
+    workflows: ["預覽 v2 資料（手動）", "GEA 進度表（正式，唯一網址）", "Muse 版進度表（預覽）", "根因深層解讀（預覽）", "TODO 總表同步", "美股財報一條龍"]
+    types: [completed]
+  schedule:
+    - cron: "17 * * * *"    # 每小時一次兜底
+  workflow_dispatch:
+concurrency:
+  group: login-gate
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  gate:
+    if: vars.GATE_ON == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 取網站 repo
+        uses: actions/checkout@v4
+        with:
+          path: site
+      - name: 取程式 repo（只要 tools/login_gate.py）
+        uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: code
+          sparse-checkout: tools/login_gate.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 加密
+        env:
+          GEA_GATE_PW: ${{ secrets.GATE_PW }}
+        run: |
+          pip install -q cryptography
+          [ -n "$GEA_GATE_PW" ] || { echo "::error::GATE_ON=1 但 secret GATE_PW 沒設"; exit 1; }
+          python code/tools/login_gate.py --tree site/docs --exclude data/
+      - name: 提交
+        working-directory: site
+        run: |
+          [ -n "$(git status --porcelain -- docs)" ] || { echo "沒有新加密的頁"; exit 0; }
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs && git commit -q -m "data: 登入閘加密（$(git status --porcelain -- docs | wc -l) 個頁）"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((2**i)); done
