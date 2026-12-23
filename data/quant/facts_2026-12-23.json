@@ -1,9 +1,9 @@
 {
  "date": "2026-12-23",
  "data_date": "2026-12-23",
- "made": "2026-12-23T15:05+08:00",
- "built_at": "2026-12-23T14:49:51+08:00",
- "run": "51268209576",
+ "made": "2026-12-23T16:03+08:00",
+ "built_at": "2026-12-23T15:41:47+08:00",
+ "run": "51278074652",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
   "web_data.market.taiex": "2026-12-23",
@@ -11,7 +11,7 @@
   "web_data.market.tsmc": "2026-12-23",
   "web_data.breadth": "2026-12-23",
   "web_data.orders": "2026-12-23",
-  "web_data.inst.summary": "2026-12-22",
+  "web_data.inst.summary": "2026-12-23",
   "web_data.market.margin_balance": "2026-12-22",
   "web_data.elecfin": "2026-12-23",
   "web_data.screen.sector_score": "2026-12-23",
@@ -21,7 +21,6 @@
   "docs/data/etf_flow.json": "2026-12-21"
  },
  "skipped": {
-  "web_data.inst.summary": "來源資料日 2026-12-22 ≠ 資料日 2026-12-23",
   "web_data.market.margin_balance": "來源資料日 2026-12-22 ≠ 資料日 2026-12-23",
   "docs/data/chips.json": "來源資料日 2026-12-22 ≠ 資料日 2026-12-23"
  },
@@ -144,6 +143,33 @@
    "src": "web_data.orders"
   },
   {
+   "id": "inst_外資",
+   "sec": "法人籌碼",
+   "label": "外資買賣超",
+   "value": 103.9,
+   "unit": " 億元",
+   "text": "+103.9 億元",
+   "src": "web_data.inst.summary"
+  },
+  {
+   "id": "inst_投信",
+   "sec": "法人籌碼",
+   "label": "投信買賣超",
+   "value": -77.2,
+   "unit": " 億元",
+   "text": "-77.2 億元",
+   "src": "web_data.inst.summary"
+  },
+  {
+   "id": "inst_自營",
+   "sec": "法人籌碼",
+   "label": "自營買賣超",
+   "value": -58.7,
+   "unit": " 億元",
+   "text": "-58.7 億元",
+   "src": "web_data.inst.summary"
+  },
+  {
    "id": "elecfin",
    "sec": "族群",
    "label": "電金比（電子÷金融）",
@@ -155,19 +181,19 @@
   {
    "id": "sec_top1",
    "sec": "族群",
-   "label": "族群評分第 1 名：網通與衛星",
-   "value": 86.9,
+   "label": "族群評分第 1 名：生技醫療",
+   "value": 74.4,
    "unit": " 分",
-   "text": "86.9 分",
+   "text": "74.4 分",
    "src": "web_data.screen.sector_score"
   },
   {
    "id": "sec_top2",
    "sec": "族群",
-   "label": "族群評分第 2 名：生技醫療",
-   "value": 74.4,
+   "label": "族群評分第 2 名：網通與衛星",
+   "value": 64.4,
    "unit": " 分",
-   "text": "74.4 分",
+   "text": "64.4 分",
    "src": "web_data.screen.sector_score"
   },
   {
@@ -183,9 +209,9 @@
    "id": "sec_bot1",
    "sec": "族群",
    "label": "族群評分倒數第 1 名：測試設備與介面",
-   "value": 1.5,
+   "value": 0.5,
    "unit": " 分",
-   "text": "1.5 分",
+   "text": "0.5 分",
    "src": "web_data.screen.sector_score"
   },
   {
@@ -201,9 +227,9 @@
    "id": "sec_bot3",
    "sec": "族群",
    "label": "族群評分倒數第 3 名：CCL與電子材料",
-   "value": 7.1,
+   "value": 4.8,
    "unit": " 分",
-   "text": "7.1 分",
+   "text": "4.8 分",
    "src": "web_data.screen.sector_score"
   },
   {
@@ -246,18 +272,18 @@
    "id": "etf_net",
    "sec": "主動式 ETF",
    "label": "主動式 ETF 合計淨買賣（含申購贖回）（最近一個有資料的交易日）",
-   "value": -16.3,
+   "value": -15.0,
    "unit": " 億元",
-   "text": "-16.3 億元",
+   "text": "-15.0 億元",
    "src": "docs/data/etf_flow.json"
   },
   {
    "id": "etf_xnet",
    "sec": "主動式 ETF",
    "label": "主動式 ETF 經理人自己調整持股的淨額（扣申購贖回）（最近一個有資料的交易日）",
-   "value": -16.7,
+   "value": -15.5,
    "unit": " 億元",
-   "text": "-16.7 億元",
+   "text": "-15.5 億元",
    "src": "docs/data/etf_flow.json"
   },
   {
