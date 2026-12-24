@@ -39,7 +39,7 @@ jobs:
           WARN=""; if grep -q "狀態待核" /tmp/log.txt; then N=$(grep -c "⚠ 狀態待核" /tmp/log.txt || true); WARN="<br><b style=\"color:#b00020\">⚠ 有 $N 列狀態待核（總指揮處理中）</b>"; fi
           {
             echo '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GEA 進度表</title></head><body>'
-            echo "<div style=\"background:#e8f4ff;color:#0b2a4a !important;border:2px solid #2f7ed8;padding:10px 14px;margin:8px;border-radius:8px;font:15px sans-serif\">📋 <b style=\"color:#0b2a4a\">GEA 進度表（正式・唯一網址）</b>｜總表最後更新 $WHEN（$SHA）｜$STAT$WARN<br>新總指揮、舊總指揮、Muse 共用這一張；Muse 的修改經總指揮抽驗合併後才會出現在這裡。</div>"
+            echo "<div style=\"background:#e8f4ff;color:#0b2a4a !important;border:2px solid #2f7ed8;padding:10px 14px;margin:8px;border-radius:8px;font:15px sans-serif\">📋 <b style=\"color:#0b2a4a\">GEA 進度表（正式・唯一網址）</b>｜總表最後更新 $WHEN（$SHA）｜$STAT$WARN<br>總指揮、Muse 共用這一張；Muse 的修改經總指揮抽驗合併後才會出現在這裡。</div>"
             cat /tmp/p.html
             echo '</body></html>'
           } > /tmp/full.html
