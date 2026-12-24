@@ -394,7 +394,7 @@ async function serveFile(req, env, s, name) {
   if (name === "index.html") {
     const pr = {}; for (const x of (await env.DB.prepare("SELECT k, v FROM prefs WHERE member_id = ?").bind(s.id).all()).results) { try { pr[x.k] = JSON.parse(x.v); } catch (e) {} }
     const me = JSON.stringify({id: s.id, name: s.name, exp: s.exp, admin: s.admin === 1, role: ROLE(s.admin), subs: subsOf(s), line: !!s.line_sub, lineOn: !!(env.LINE_CHANNEL_ID && env.LINE_CHANNEL_SECRET), prefs: pr}).replace(/</g, "\\u003c");
-    return new Response(r.body.replace("<!--GEA_ME-->", `<script>window.GEA_ME=${me};</script>`), {headers: {"content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...SEC}});
+    return new Response(r.body.replace("<!--GEA_ME-->", () => `<script>window.GEA_ME=${me};</script>`), {headers: {"content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...SEC}});
   }
   const etag = m.sha ? `"${m.sha}"` : null;
   if (etag && req.headers.get("if-none-match") === etag) return new Response(null, {status: 304, headers: {etag, "cache-control": "private, no-cache", ...SEC}});
