@@ -1,15 +1,21 @@
 {
-"asof": "2026-12-24T02:17+00:00",
+"asof": "2026-12-24T02:33+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。同一事件第一次出現就定版，之後改判 ver+1、舊版留 hist；boot＝影子開跑當下已在的卡（first_seen 不是真的首見，事後打分不算）。",
 "count": {
-"events": 226,
-"judged": 74,
+"events": 227,
+"judged": 75,
 "tg_candidate": 2,
 "new": 1,
-"rejudged": 1
+"rejudged": 3
 },
 "by_rule": {
+"R00": {
+"n": 37,
+"dir": {
+"unknown": 37
+}
+},
 "R02": {
 "n": 11,
 "dir": {
@@ -17,15 +23,9 @@
 }
 },
 "R09": {
-"n": 4,
+"n": 5,
 "dir": {
-"neutral": 4
-}
-},
-"R00": {
-"n": 37,
-"dir": {
-"unknown": 37
+"neutral": 5
 }
 },
 "R07": {
@@ -67,6 +67,53 @@
 },
 "events": [
 {
+"id": "J12241033-000",
+"first_seen": "2026-12-24T02:33+00:00",
+"boot": null,
+"keys": [
+"台中半導體投資熱度不減台積電、美光擴廠背後的川普變數",
+"台積電市占近百成？川普再談德州投資",
+"台積電赴美國德州投資中國國台辦崩潰扯：祖國是台胞台企強大依靠",
+"台股連續重挫後反彈！開盤漲189點台積電漲45元站回2110元|股匯投資|財經"
+],
+"ver": 1,
+"hist": [],
+"title": "台積電赴美國德州投資　中國國台辦崩潰扯：祖國是台胞台企強大依靠",
+"title_en": null,
+"src": "Yahoo 股市",
+"u": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B5%B4%E7%BE%8E%E5%9C%8B%E5%BE%B7%E5%B7%9E%E6%8A%95%E8%B3%87-%E4%B8%AD%E5%9C%8B%E5%9C%8B%E5%8F%B0%E8%BE%A6%E5%B4%A9%E6%BD%B0%E6%89%AF-%E7%A5%96%E5%9C%8B%E6%98%AF%E5%8F%B0%E8%83%9E%E5%8F%B0%E4%BC%81%E5%BC%B7%E5%A4%A7%E4%BE%9D%E9%9D%A0-035200505.html",
+"score": 32,
+"official": false,
+"n_src": 4,
+"codes": [
+"2330"
+],
+"latest": "2026-12-24T02:24+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T02:33+00:00",
+"judge_horizon": "intraday",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
 "id": "J12241017-000",
 "first_seen": "2026-12-24T02:17+00:00",
 "boot": null,
@@ -86,7 +133,7 @@
 "3563"
 ],
 "latest": "2026-12-24T02:09+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -195,7 +242,7 @@
 "9933"
 ],
 "latest": "2026-12-24T01:41+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -238,7 +285,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-24T08:24+08:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12240907-002",
@@ -281,7 +328,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T00:03+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12240632-000",
@@ -301,7 +348,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T21:30+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12240602-000",
@@ -324,7 +371,7 @@
 "2367"
 ],
 "latest": "2026-12-23T20:10+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -366,7 +413,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T19:14+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12240332-000",
@@ -406,7 +453,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T19:00+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12240317-001",
@@ -426,7 +473,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T03:00+08:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12240037-000",
@@ -446,7 +493,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T00:15+08:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -480,7 +527,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T16:03+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12240037-002",
@@ -500,7 +547,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T15:39+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12240002-000",
@@ -613,7 +660,7 @@
 "6645"
 ],
 "latest": "2026-12-23T15:28+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -665,7 +712,7 @@
 "2412"
 ],
 "latest": "2026-12-24T01:48+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -707,7 +754,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T21:45+08:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -741,7 +788,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T21:45+08:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -808,7 +855,7 @@
 "5289"
 ],
 "latest": "2026-12-23T11:54+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -934,7 +981,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T08:42+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12231932-001",
@@ -954,7 +1001,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T12:00+08:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12231932-002",
@@ -974,7 +1021,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T03:50+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12231932-003",
@@ -994,7 +1041,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T02:34+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12231932-004",
@@ -1014,7 +1061,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T02:06+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12231932-005",
@@ -1034,7 +1081,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T01:44+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12231932-006",
@@ -1126,7 +1173,7 @@
 "2618"
 ],
 "latest": "2026-12-24T00:49+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1174,7 +1221,7 @@
 "1314"
 ],
 "latest": "2026-12-24T09:19+08:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1285,7 +1332,7 @@
 "8443"
 ],
 "latest": "2026-12-23T10:37+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1331,7 +1378,7 @@
 "9957"
 ],
 "latest": "2026-12-23T10:29+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -1363,29 +1410,15 @@
 "boot": null,
 "keys": [
 "AI供應鏈變天？美銀砍台光電、景碩、南電目標價但仍喊買揭2027年ABF、CCL",
+"台燿、景碩、南電目標價下修",
 "景碩(3189)、南電(8046)股價為什麼跌停？ABF載板概念股敲響3警鐘，外",
 "景碩、南電股價為什麼跌停？ABF載板概念股敲響3警鐘，外資大砍目標價仍喊買，原因",
 "美銀下修台燿、景碩、南電目標價仍喊買進",
 "美銀調降目標價南電、景碩同摔跌停！欣興跌破庫藏股均價"
 ],
-"ver": 1,
-"hist": [],
-"title": "AI供應鏈變天？美銀砍台光電、景碩、南電目標價但仍喊買 揭2027年ABF、CCL三大警訊",
-"title_en": null,
-"src": "工商時報",
-"u": "https://www.ctee.com.tw/news/20261223700761-430201",
-"score": 32,
-"official": false,
-"n_src": 4,
-"codes": [
-"2383",
-"3037",
-"3189",
-"8046"
-],
-"latest": "2026-12-23T16:03+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
-"j": {
+"ver": 2,
+"hist": [
+{
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
 "judge_targets": [
@@ -1425,6 +1458,58 @@
 "judge_plus": [],
 "judge_ts": "2026-12-23T10:32+00:00",
 "judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"ver": 1
+}
+],
+"title": "美銀調降目標價 南電、景碩同摔跌停！欣興跌破庫藏股均價",
+"title_en": null,
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261223701125-430201",
+"score": 32,
+"official": false,
+"n_src": 4,
+"codes": [
+"3037",
+"3189",
+"8046"
+],
+"latest": "2026-12-23T16:03+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "3037",
+"name": "欣興",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "3189",
+"name": "景碩",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "8046",
+"name": "南電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 70,
+"judge_conf_lv": "高",
+"judge_why": "R09：盤勢報導（已反應），不追判方向",
+"judge_rule": "R09",
+"judge_plus": [],
+"judge_ts": "2026-12-24T02:33+00:00",
+"judge_horizon": "intraday",
 "tg_candidate": false,
 "score_after": null
 }
@@ -1539,7 +1624,7 @@
 "2023"
 ],
 "latest": "2026-12-23T10:28+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -1710,7 +1795,7 @@
 "2756"
 ],
 "latest": "2026-12-23T20:24+08:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1848,7 +1933,7 @@
 "6279"
 ],
 "latest": "2026-12-23T08:53+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1903,7 +1988,7 @@
 "2449"
 ],
 "latest": "2026-12-23T13:08+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -1951,7 +2036,7 @@
 "7883"
 ],
 "latest": "2026-12-23T08:14+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2219,7 +2304,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T06:23+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12231447-001",
@@ -2286,7 +2371,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-23T06:51+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12231358-000",
@@ -2348,7 +2433,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T04:29+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12231342-002",
@@ -2368,7 +2453,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T12:20+08:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12231342-003",
@@ -2402,14 +2487,14 @@
 "hist": [],
 "title": "國安基金將揮別四大基金 銀行融資額度2千億增至1兆元",
 "title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/7307/9957092",
-"score": 36,
+"src": "聯合新聞網",
+"u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE4xdHFxMFBzQWxwcEpabGpSenZaNlh4bk1SOXllNVdHWm9ENXVsOGt1OG5sT1NlZkJON1ZGWmlBcGZPaWo4a3F1VGdZbUZSRXZx0gFWQVVfeXFMTlg1SmJPVDUzcnotNC10aEh6RzM1aHdZRi1vRlNXVy1NNzFxQ19FWWdJT1lEZktSaW5abFhPbmVrblZGLTNCelViWFpmTks0bTVOVjg2b1E?oc=5",
+"score": 28,
 "official": false,
-"n_src": 2,
+"n_src": 1,
 "codes": [],
-"latest": "2026-12-23T10:23+08:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"latest": "2026-12-23T02:23+00:00",
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12231317-000",
@@ -2524,7 +2609,7 @@
 "2540"
 ],
 "latest": "2026-12-23T08:29+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2664,7 +2749,7 @@
 "2883"
 ],
 "latest": "2026-12-23T21:30+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2802,7 +2887,7 @@
 "4540"
 ],
 "latest": "2026-12-23T04:04+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2847,7 +2932,7 @@
 "6753"
 ],
 "latest": "2026-12-23T03:44+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3120,7 +3205,7 @@
 "9802"
 ],
 "latest": "2026-12-23T03:34+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3250,7 +3335,7 @@
 "2428"
 ],
 "latest": "2026-12-23T02:54+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5167,7 +5252,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-22T19:00+00:00",
-"last_seen": "2026-12-24T02:17+00:00"
+"last_seen": "2026-12-24T02:33+00:00"
 },
 {
 "id": "J12222237-001",
@@ -5626,7 +5711,7 @@
 "n_src": 12,
 "codes": [],
 "latest": "2026-12-23T08:18+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -6084,7 +6169,7 @@
 "7898"
 ],
 "latest": "2026-12-23T08:14+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -6686,78 +6771,8 @@
 "川普再度點名台積電！揚言「拜關稅所賜」美國很快就能生產全球50%晶片",
 "川普又拿台積電誇關稅政績！喊美國很快就能生產全球50%晶片|國際要聞|全球"
 ],
-"ver": 16,
+"ver": 18,
 "hist": [
-{
-"judge_dir": "unknown",
-"judge_dir_zh": "待確認",
-"judge_targets": [
-{
-"code": "2330",
-"name": "台積電",
-"market": "",
-"role": "direct",
-"dir": "unknown"
-}
-],
-"judge_conf": 20,
-"judge_conf_lv": "低",
-"judge_why": "R00：規則都沒命中，待確認",
-"judge_rule": "R00",
-"judge_plus": [],
-"judge_ts": "2026-12-24T00:02+00:00",
-"judge_horizon": "event",
-"tg_candidate": false,
-"score_after": null,
-"ver": 11
-},
-{
-"judge_dir": "neutral",
-"judge_dir_zh": "中性",
-"judge_targets": [
-{
-"code": "2303",
-"name": "聯電",
-"market": "",
-"role": "direct",
-"dir": "neutral"
-},
-{
-"code": "2308",
-"name": "台達電",
-"market": "",
-"role": "direct",
-"dir": "neutral"
-},
-{
-"code": "2330",
-"name": "台積電",
-"market": "",
-"role": "direct",
-"dir": "neutral"
-},
-{
-"code": "2454",
-"name": "聯發科",
-"market": "",
-"role": "direct",
-"dir": "neutral"
-}
-],
-"judge_conf": 90,
-"judge_conf_lv": "高",
-"judge_why": "R09：盤勢報導（已反應），不追判方向",
-"judge_rule": "R09",
-"judge_plus": [
-"11家+10",
-"有數字+10"
-],
-"judge_ts": "2026-12-24T00:32+00:00",
-"judge_horizon": "event",
-"tg_candidate": false,
-"score_after": null,
-"ver": 12
-},
 {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6850,26 +6865,8 @@
 "tg_candidate": false,
 "score_after": null,
 "ver": 15
-}
-],
-"title": "台股38K沒了！信驊、創意等跌停　台積電下挫65元",
-"title_en": null,
-"src": "Yahoo 股市",
-"u": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A138k%E6%B2%92%E4%BA%86-%E4%BF%A1%E9%A9%8A-%E5%89%B5%E6%84%8F%E7%AD%89%E8%B7%8C%E5%81%9C-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%B8%8B%E6%8C%AB65%E5%85%83-025700943.html",
-"score": 40,
-"official": false,
-"n_src": 12,
-"codes": [
-"1536",
-"2303",
-"2308",
-"2330",
-"2454",
-"5274"
-],
-"latest": "2026-12-24T01:45+00:00",
-"last_seen": "2026-12-24T02:17+00:00",
-"j": {
+},
+{
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
 "judge_targets": [
@@ -6925,6 +6922,108 @@
 "有數字+10"
 ],
 "judge_ts": "2026-12-24T02:17+00:00",
+"judge_horizon": "intraday",
+"tg_candidate": false,
+"score_after": null,
+"ver": 16
+},
+{
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T02:33+00:00",
+"judge_horizon": "intraday",
+"tg_candidate": false,
+"score_after": null,
+"ver": 17
+}
+],
+"title": "台股38K沒了！信驊、創意等跌停　台積電下挫65元",
+"title_en": null,
+"src": "Yahoo 股市",
+"u": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A138k%E6%B2%92%E4%BA%86-%E4%BF%A1%E9%A9%8A-%E5%89%B5%E6%84%8F%E7%AD%89%E8%B7%8C%E5%81%9C-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%B8%8B%E6%8C%AB65%E5%85%83-025700943.html",
+"score": 40,
+"official": false,
+"n_src": 12,
+"codes": [
+"1536",
+"2303",
+"2308",
+"2330",
+"2454",
+"5274"
+],
+"latest": "2026-12-24T01:45+00:00",
+"last_seen": "2026-12-24T02:33+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "1536",
+"name": "和大",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "2303",
+"name": "聯電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "2308",
+"name": "台達電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "2454",
+"name": "聯發科",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "5274",
+"name": "信驊",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R09：盤勢報導（已反應），不追判方向",
+"judge_rule": "R09",
+"judge_plus": [
+"12家+10",
+"有數字+10"
+],
+"judge_ts": "2026-12-24T02:33+00:00",
 "judge_horizon": "intraday",
 "tg_candidate": false,
 "score_after": null
