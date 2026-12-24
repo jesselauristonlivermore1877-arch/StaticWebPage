@@ -622,7 +622,17 @@ jobs:
             # 10-25：同一段時間別的排程（即時信息流、國際指數）也改了 docs/index.html、world_idx.json → rebase 衝突整班沒推上（run 372）。
             #        衝突時以這一班剛產出的為準（rebase 的 -X theirs＝正在重放的本班 commit）；其他檔照常合併。
             # 11-12（雲端P）：別的排程同一刻推 → 「cannot lock ref」整班沒推上（run 43196363217）→ 最多 4 次，每次先重新 rebase
+            # 🔴 12-24 W（12-23 22:41 信紘科 tw_co/6667.json 改正後被本班 21:51 開跑的舊產出用 -X theirs 蓋回）：
+            #    本班開跑後 main 上的 tw_co（docs/data/tw_co、data/tw_co）被別人更新過 → 這兩個資料夾整份保留 main 版（index.json 跟各家一致），
+            #    本班的 tw_co 改動不推（main 的 index 指紋沒變，下一班 --changed 會補）；其他檔照舊 -X theirs。
+            BASE=$(git rev-parse HEAD~1); TWCO="docs/data/tw_co data/tw_co"
             for i in 1 2 3 4; do
+              git fetch -q origin main
+              if ! git diff --quiet "$BASE" origin/main -- $TWCO; then
+                echo "::notice::tw_co 在本班開跑後被別人更新 → 保留 main 版（本班 tw_co 改動不推）"
+                git restore --source=origin/main --staged --worktree -- $TWCO
+                git diff --cached --quiet || git commit -q --amend --no-edit --allow-empty
+              fi
               git pull --rebase -X theirs origin main && git push origin HEAD:main && break
               [ "$i" = 4 ] && exit 1
               echo "推送第 $i 次沒成功，$((i * 10)) 秒後重試"; sleep $((i * 10))
