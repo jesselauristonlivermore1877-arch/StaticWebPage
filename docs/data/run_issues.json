@@ -1,8 +1,25 @@
 {
- "asof": "2026-12-24 14:30",
- "run_url": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51521327434",
- "n": 0,
- "items": [],
+ "asof": "2026-12-24 15:29",
+ "run_url": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51523038874",
+ "n": 2,
+ "items": [
+  {
+   "item": "權證基本資料失敗",
+   "why": "⑧ 權證籌碼沿用上一份基本資料",
+   "src": "soft_fail",
+   "streak": 1,
+   "since": "2026-12-24 15:29",
+   "log": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51523038874"
+  },
+  {
+   "item": "步驟 world 失敗",
+   "why": "官方職位表・全球資料 整步失敗（continue-on-error，網站沿用上一份）",
+   "src": "step",
+   "streak": 1,
+   "since": "2026-12-24 15:29",
+   "log": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51523038874"
+  }
+ ],
  "runs": [
   {
    "at": "2026-12-22 05:49",
@@ -118,9 +135,12 @@
    "keys": []
   },
   {
-   "at": "2026-12-24 14:30",
-   "url": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51521327434",
-   "keys": []
+   "at": "2026-12-24 15:29",
+   "url": "https://github.com/jesselauristonlivermore1877-arch/StaticWebPage/actions/runs/51523038874",
+   "keys": [
+    "權證基本資料失敗",
+    "步驟 world 失敗"
+   ]
   }
  ],
  "rule": "每日戰情更新這一班「失敗不擋、沿用上一份」的項目（soft_fail.txt＋只印 ::warning:: 的 run_warn.txt＋continue-on-error 步驟失敗）；streak＝連續幾班同一項（≥2 監控牆亮紅）。程式 CustomerServiceANDSales tools/run_issues.py"

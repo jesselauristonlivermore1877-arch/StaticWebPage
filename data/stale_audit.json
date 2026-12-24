@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-24 14:30",
+ "asof": "2026-12-24 15:29",
  "first_stale": {
   "code:research/combo_scan/weekly/scan_*.json|組合自動掃描（E176，會員站原型研究全格點 → 單支前 20、組合前 5、E103 同格式報告）": "2026-12-24"
  },
@@ -535,11 +535,11 @@
   {
    "name": "風險警示",
    "path": "docs/data/risk_alert.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml risk_alert.py",
    "who": "雲端",
@@ -6136,11 +6136,11 @@
   {
    "name": "實盤五環節每日對帳（E189 ④：實盤訊號 vs 回測近 3 交易日、換月日前後 MC 歷史檢查）",
    "path": "code:data/live_log/chain.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 排程 live_log.bat 14:05 第二段（python tools/e189_chain.py --daily --publish）→ bugscan.yml 合併（bugscan_merge --chain）",
    "who": "W",
@@ -6187,11 +6187,11 @@
   {
    "name": "快訊漏抓率每日檢查（E190 ④：鉅亨、經濟日報、中央社、新頭殼、工商首頁前 30 則 vs 快訊來源）",
    "path": "code:data/flash_miss.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 排程 live_log.bat 14:05 第三段（python tools/flash_miss.py --publish）→ bugscan.yml 合併（bugscan_merge --flashmiss）",
    "who": "W",
@@ -6199,15 +6199,7 @@
    "why": [],
    "cid": "flash_miss",
    "allow_until": null,
-   "paused": false,
-   "up_info": [
-    {
-     "up": "flash_latest",
-     "first_newer": "2026-12-24",
-     "up_last": "2026-12-24",
-     "lag_td": 0
-    }
-   ]
+   "paused": false
   },
   {
    "name": "全站掃描（E183：戰情站＋會員站每日掃 bug＋資料新鮮度）",
@@ -6305,7 +6297,7 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2026-12-24 13:01：正常 資料到 13:02",
+   "note": "最後檢查 2026-12-24 14:02：正常 資料到 13:45",
    "why": [],
    "cid": "live_watch"
   },
