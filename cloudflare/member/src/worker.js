@@ -500,7 +500,7 @@ export default {
       }
       if (!s) return path === "/" ? loginPage(env) : new Response(null, {status: 302, headers: {location: "/", "cache-control": "no-store"}});
       if (!valid(s)) return expiredPage(s);
-      const name = path === "/" ? "index.html" : decodeURIComponent(path.slice(1));
+      let name = "index.html"; if (path !== "/") try { name = decodeURIComponent(path.slice(1)); } catch (e) { return new Response("找不到", {status: 404, headers: SEC}); }   // E206：亂碼網址（例 /%E0%A4%A）回 404，不是 500
       if (!NAME_RE.test(name) || name.includes("..")) return new Response("找不到", {status: 404, headers: SEC});
       const sm = name.match(/^data_sub_([a-z0-9]+)\.json$/);
       if (sm) return SUB_FILES[sm[1]] ? subFile(req, env, s, sm[1]) : new Response("找不到", {status: 404, headers: SEC});
