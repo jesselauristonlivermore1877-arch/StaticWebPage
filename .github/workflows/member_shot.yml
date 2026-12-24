@@ -92,24 +92,6 @@ jobs:
           const ok = (await ctx.cookies()).some(c => c.name === "gea_s" && c.value);
           console.log(ok ? "✓ 已登入（取得 session）" : "✗ 沒拿到 session");
           if (!ok) { await pg.screenshot({ path: "shots/login_fail.png" }); await b.close(); process.exit(1); }
-          // 12-24 總指揮：flow=cscheck → 組合掃描頁上線驗收。淺色系統下看底色、列數、手機截斷；只印顏色與數量，不印策略名、不截圖（公開 repo）
-          if ((process.env.FLOW || "").includes("cscheck")) {
-            let bad = 0;
-            for (const [w, h] of [[1366, 900], [390, 844]]) {
-              const p2 = await ctx.newPage(); let je = 0; p2.on("pageerror", () => je++);
-              await p2.setViewportSize({ width: w, height: h }); await p2.emulateMedia({ colorScheme: "light" });
-              for (const f of ["data_adm_combo_scan.html", "data_adm_livelog.html"]) {
-                const r = await p2.goto(BASE + "/" + f, { waitUntil: "networkidle" }).catch(() => null); await p2.waitForTimeout(1500);
-                const o = await p2.evaluate(() => { const q = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent);
-                  return { bg: getComputedStyle(document.body).backgroundColor, root: getComputedStyle(document.documentElement).backgroundColor, fg: getComputedStyle(document.body).color,
-                    rows: q(".gcl tbody tr").length, no: q(".gcl td.nm").filter(e => /不含/.test(e.textContent)).length, warn: q(".gcl td.nm").filter(e => /跟單關閉中/.test(e.textContent)).length,
-                    cut: q(".gcl td:not(.nm)").filter(e => e.scrollWidth > e.clientWidth).length, sw: document.documentElement.scrollWidth - innerWidth, end: (document.body.innerText.match(/全期 ～(20[0-9-]{8})/) || [])[1] || "" }; });
-                console.log(`${w}px ${f} HTTP ${r ? r.status() : "失敗"} JS 錯誤 ${je} ${JSON.stringify(o)}`); if (!r || r.status() !== 200) bad++;
-              }
-              await p2.close();
-            }
-            await b.close(); process.exit(bad ? 1 : 0);
-          }
           const tabs = [["watch", "看盤區"], ["signal", "訊號區"], ["flow", "盤中資金"]];
           let bad = 0;
           for (const w of (process.env.FLOW || "").includes("bugdiag") ? [] : [390, 768, 1366]) {
