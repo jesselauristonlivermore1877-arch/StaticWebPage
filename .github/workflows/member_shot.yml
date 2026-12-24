@@ -715,6 +715,30 @@ jobs:
             X.tasks = await pg.evaluate(async () => { const j = await fetch("data_adm_tasks.json", { cache: "no-store" }).then(r => r.json()); const L = Object.values(j).find(Array.isArray) || []; return L.filter(x => x.bad || x.err || x.ok === false || x.ok === 0).map(x => JSON.stringify(x).slice(0, 200)).slice(0, 8); }).catch(e => String(e).slice(0, 200));
             X.errs = E; fs.writeFileSync("shots/bugdiag.json", JSON.stringify(X, null, 1)); console.log("bugdiag 完成，JS 錯誤", E.length);
           }
+          // 12-24 W E183（Evans 同意上正式）：flow=roll → 換倉口徑標示＋數字，1366／375 各一次（只讀，寫入請求一律攔；只寫 log＋roll.json，不截整頁）：
+          //   客戶選單區、原型研究（最上方＋324 格熱力圖上方）看標示在不在、有沒有顯示；客戶選單 GEA5／GEA6／SWING_L1／研究主力組的淨利；訊號區標示不該出現在最上方
+          if ((process.env.FLOW || "").includes("roll")) {
+            const R = { when: new Date().toISOString(), items: [] };
+            await ctx.route("**/*", r => { const q = r.request(); return q.method() === "GET" || q.method() === "HEAD" ? r.continue() : r.fulfill({ status: 200, contentType: "application/json", body: "{}" }); });
+            const LB = () => pg.evaluate(() => [...document.querySelectorAll(".rollLbl")].map(e => { const p = e.closest("section.page"), r = e.getBoundingClientRect();
+              return (p ? p.id : "?") + (e.classList.contains("labOnly") ? "(頂)" : e.closest("#heat") || e.nextElementSibling && e.nextElementSibling.id === "heat" ? "(熱力圖)" : "") + ":" + (r.width > 0 && r.height > 0 ? "看得到" : "隱藏") + (r.width > 0 ? "寬" + Math.round(r.width) : ""); })).catch(e => [String(e).slice(0, 120)]);
+            for (const w of [1366, 375]) {
+              await pg.setViewportSize({ width: w, height: w < 500 ? 844 : 900 }); const e0 = errs.length;
+              await pg.goto(BASE + "/", { waitUntil: "networkidle" }).catch(() => {}); await pg.waitForTimeout(3000);
+              await pg.locator("nav button[data-p='signal']").first().click().catch(() => {}); await pg.waitForTimeout(5000); const sig = await LB();
+              await pg.locator("nav button[data-p='lab']").first().click().catch(() => {}); await pg.waitForTimeout(8000); const lab = await LB();
+              await pg.locator("nav button[data-p='menu']").first().click().catch(() => {}); await pg.waitForTimeout(5000); const menu = await LB();
+              const num = await pg.evaluate(() => { const t = (document.getElementById("p-menu") || {}).innerText || "", o = {};
+                const M = window.MENU || {}, f = n => "$" + Number(n).toLocaleString("en-US");   // 頁面載入的 data_menu.js（客戶選單畫面就是用它算），再看畫面文字裡有沒有那個金額
+                for (const k of ["GEA5", "GEA6", "GEA_SWING_L1"]) { const x = (M.strats || []).find(m => m.code === k); o[k] = x ? `淨利 ${x.net / 200} 點（${f(x.net)}）、${x.trades} 筆` : "找不到"; }
+                const pk = (M.packs || []).find(m => m.name === "研究主力組"); o["研究主力組"] = pk ? `淨利 ${pk.net / 200} 點（${f(pk.net)}）、畫面${t.includes(f(pk.net)) ? "有" : "沒有"}這個金額` : "找不到";
+                o.date = M.date; return o; }).catch(e => ({ err: String(e).slice(0, 120) }));
+              R.items.push({ w, sig, lab, menu, num, js: errs.length - e0 });
+              console.log(`換倉標示 ${w}px｜訊號區 ${sig.join("、")}｜原型研究 ${lab.join("、")}｜客戶選單 ${menu.join("、")}｜JS ${errs.length - e0}`);
+              for (const k in num) console.log(`  客戶選單 ${w}px ${k}：${num[k]}`);
+            }
+            fs.writeFileSync("shots/roll.json", JSON.stringify(R, null, 1));
+          }
           await b.close();
           process.exit(bad ? 1 : 0);
           JS
