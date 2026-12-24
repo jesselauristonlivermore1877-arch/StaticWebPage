@@ -44,9 +44,22 @@ jobs:
 
       - name: 產生總表頁
         working-directory: code
+        env:
+          GEA_GATE_PW: ${{ secrets.GATE_PW }}
+          GEA_OWNER_PW: ${{ secrets.OWNER_PW }}   # Evans 自設；沒設先用共用密碼
         run: |
           echo "程式：CustomerServiceANDSales @ $(git rev-parse --short HEAD)；TODO.md 最後 commit：$(git log -1 --format='%h %ci' -- TODO.md)"
           python tools/todo_slim.py board-html ../site
+          # 12-24：先加密再提交。原本明文先進公開 repo、約 1 分鐘後才由 login_gate 加密，明文留在歷史裡。
+          # 加密每次結果都不同 → 用明文雜湊判斷有沒有變，沒變就還原、不提交
+          F=../site/${OUT_DIR}index.html; T=$([ -n "$GEA_OWNER_PW" ] && echo o || echo g)
+          H=$(sha256sum "$F" | cut -c1-16)-$T
+          if [ "$(cat ../site/${OUT_DIR}sha.txt 2>/dev/null)" = "$H" ]; then git -C ../site checkout -q -- "$OUT_DIR"; echo "總表沒變"; exit 0; fi
+          pip install -q cryptography
+          cp "$F" /tmp/full.html
+          python tools/login_gate.py /tmp/full.html "$F" --owner --days 90 --self-test
+          grep -q 'name="gea-gate"' "$F" || { echo "::error::沒有加密，不提交"; exit 1; }
+          echo "$H" > ../site/${OUT_DIR}sha.txt
 
       - name: 斷言只動到 docs/preview/todo_board/
         working-directory: site

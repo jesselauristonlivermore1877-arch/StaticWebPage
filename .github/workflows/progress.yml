@@ -24,10 +24,13 @@ jobs:
           path: code
           token: ${{ secrets.CODE_REPO_TOKEN }}
       - name: 產生正式進度表
+        env:
+          GEA_GATE_PW: ${{ secrets.GATE_PW }}
+          GEA_OWNER_PW: ${{ secrets.OWNER_PW }}   # Evans 自設；沒設先用共用密碼
         run: |
           set -e
           D=docs/progress; mkdir -p $D
-          SHA=$(git -C code log -1 --format=%h -- TODO.md research/progress tools/progress_page.py)-v1
+          SHA=$(git -C code log -1 --format=%h -- TODO.md research/progress tools/progress_page.py)-v2$([ -n "$GEA_OWNER_PW" ] && echo o || echo g)
           WHEN=$(TZ=Asia/Taipei git -C code log -1 --date=format-local:'%m-%d %H:%M' --format=%cd -- TODO.md)
           if [ -f $D/sha.txt ] && [ "$(cat $D/sha.txt)" = "$SHA" ]; then echo "總表沒變（$SHA）"; exit 0; fi
           python3 code/tools/progress_page.py /tmp/p.html --strict | tee /tmp/log.txt || true
@@ -39,7 +42,11 @@ jobs:
             echo "<div style=\"background:#e8f4ff;color:#0b2a4a !important;border:2px solid #2f7ed8;padding:10px 14px;margin:8px;border-radius:8px;font:15px sans-serif\">📋 <b style=\"color:#0b2a4a\">GEA 進度表（正式・唯一網址）</b>｜總表最後更新 $WHEN（$SHA）｜$STAT$WARN<br>新總指揮、舊總指揮、Muse 共用這一張；Muse 的修改經總指揮抽驗合併後才會出現在這裡。</div>"
             cat /tmp/p.html
             echo '</body></html>'
-          } > $D/index.html
+          } > /tmp/full.html
+          # 12-24：先加密再提交。原本明文先進公開 repo、約 1 分鐘後才由 login_gate 加密，明文留在歷史裡。
+          pip install -q cryptography
+          python3 code/tools/login_gate.py /tmp/full.html $D/index.html --owner --days 90 --self-test
+          grep -q 'name="gea-gate"' $D/index.html || { echo "::error::沒有加密，不提交"; exit 1; }
           echo "$SHA" > $D/sha.txt
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add $D
