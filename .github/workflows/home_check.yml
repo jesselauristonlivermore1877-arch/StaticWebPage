@@ -1,6 +1,6 @@
 # home_check.yml ─ 正式站首頁報價列逐檔核對（12-24 W，總指揮急件「首頁指數漲跌錯」第 5 項）
 #   只讀：打開正式站首頁（登入閘用 secret GATE_PW 解，同 site_smoke），讀 #bc-home 報價列每一檔的價格、漲跌、漲跌幅、提示（含昨收日期），
-#   跟同一時間 Pages 上的 docs/data/quote_list.json、world_idx.json 比對；截圖存 artifact。不寫 repo、不發 TG。
+#   跟同一時間 Pages 上的 docs/data/quote_list.json、world_idx.json 比對；不傳截圖（公開 repo 的 artifact 誰都能下載，閘後內容不外露）、不寫 repo、不發 TG。
 name: 首頁報價核對
 
 on:
@@ -68,7 +68,6 @@ jobs:
                   console.log(`${ok ? "✓" : "✗"} ${r.k} ${r.nm}：畫面 ${r.v} ${r.pc}｜檔案 昨收 ${r.pd} ${r.prev} → ${r.last}（${r.pct == null ? "—" : r.pct.toFixed(2) + "%"}）${r.fill ? "｜補 " + r.fill : ""}｜提示「${(r.title || "").slice(0, 110)}」`);
               }
               if (w !== 1366) console.log(`   ${w}px：${R.rows.filter(r => r.pc).length} 檔有漲跌`);
-              await pg.locator("#bc-home").screenshot({ path: `shots/home_ql_${w}.png` }).catch(() => {});
               if (errs.length) bad++;
               await ctx.close();
             }
@@ -76,8 +75,3 @@ jobs:
           })();
           EOF
           node c.js
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: home_check
-          path: w/shots
