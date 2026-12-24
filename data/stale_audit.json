@@ -1,7 +1,9 @@
 {
- "asof": "2026-12-24 15:29",
+ "asof": "2026-12-24 16:06",
  "first_stale": {
-  "code:research/combo_scan/weekly/scan_*.json|組合自動掃描（E176，會員站原型研究全格點 → 單支前 20、組合前 5、E103 同格式報告）": "2026-12-24"
+  "code:research/combo_scan/weekly/scan_*.json|組合自動掃描（E176，會員站原型研究全格點 → 單支前 20、組合前 5、E103 同格式報告）": "2026-12-24",
+  "docs/data/pick_edm.json#dealer_hedge|EDM 自營商・避險・自營避險〔dealer_hedge〕": "2026-12-24",
+  "docs/data/pick_edm.json#dealer_self|EDM 自營商・自行買賣・自行買賣〔dealer_self〕": "2026-12-24"
  },
  "rows": [
   {
@@ -329,11 +331,11 @@
   {
    "name": "意見領袖",
    "path": "docs/data/kol.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 kol.yml",
    "who": "雲端",
@@ -342,7 +344,7 @@
    "cid": "kol",
    "allow_until": null,
    "paused": false,
-   "at": "2026-12-23"
+   "at": "2026-12-24"
   },
   {
    "name": "即時信息流",
@@ -790,11 +792,11 @@
   {
    "name": "可轉債事件",
    "path": "docs/data/capital.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml capital.py",
    "who": "雲端",
@@ -1117,11 +1119,11 @@
   {
    "name": "主動 ETF 持股 00402A",
    "path": "docs/data/pcf/00402A",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
    "who": "雲端",
@@ -1245,11 +1247,11 @@
   {
    "name": "主動 ETF 持股 00412A",
    "path": "docs/data/pcf/00412A",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
    "who": "雲端",
@@ -2304,11 +2306,11 @@
   {
    "name": "EDM 主動式 ETF・00402A・安聯美國科技〔aetf_f_00402A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00402A",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -2456,11 +2458,11 @@
   {
    "name": "EDM 主動式 ETF・00412A・安聯亞半導體〔aetf_f_00412A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00412A",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -2893,11 +2895,11 @@
   {
    "name": "EDM 主動式 ETF 依基金・00402A・安聯美國科技〔aetf_h_00402A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00402A",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -3045,11 +3047,11 @@
   {
    "name": "EDM 主動式 ETF 依基金・00412A・安聯亞半導體〔aetf_h_00412A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00412A",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -3596,40 +3598,44 @@
   {
    "name": "EDM 自營商・避險・自營避險〔dealer_hedge〕",
    "path": "docs/data/pick_edm.json#dealer_hedge",
-   "date": "2026-12-23",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
+   "lag_td": 4,
+   "days": 7,
+   "stale": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
    "note": "",
-   "why": [],
+   "why": [
+    "核對沒過連續 4 份 EDM（上次通過 12-17）：BFI82U 資料日 12-24 ≠ dealer.npz 2026-12-23"
+   ],
    "blocked": false,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 4
   },
   {
    "name": "EDM 自營商・自行買賣・自行買賣〔dealer_self〕",
    "path": "docs/data/pick_edm.json#dealer_self",
-   "date": "2026-12-23",
+   "date": "2026-12-17",
    "freq": "td",
    "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
+   "lag_td": 4,
+   "days": 7,
+   "stale": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
    "note": "",
-   "why": [],
+   "why": [
+    "核對沒過連續 4 份 EDM（上次通過 12-17）：BFI82U 資料日 12-24 ≠ dealer.npz 2026-12-23"
+   ],
    "blocked": false,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 4
   },
   {
    "name": "EDM 處置股・處置股〔disp〕",
@@ -3957,11 +3963,11 @@
   {
    "name": "EDM 意見領袖・股癌〔kol_gooaye〕",
    "path": "docs/data/pick_edm.json#kol_gooaye",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -3976,11 +3982,11 @@
   {
    "name": "EDM 意見領袖・哈利說〔kol_harry〕",
    "path": "docs/data/pick_edm.json#kol_harry",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -3995,11 +4001,11 @@
   {
    "name": "EDM 意見領袖・游庭皓的財經皓角〔kol_yutinghao〕",
    "path": "docs/data/pick_edm.json#kol_yutinghao",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -4468,23 +4474,23 @@
    "block_streak": null
   },
   {
-   "name": "EDM 根因追蹤〔rc_root〕",
+   "name": "EDM 根因追蹤・12/24 台股大漲〔rc_root〕",
    "path": "docs/data/pick_edm.json#rc_root",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 root_cause.yml＋雲端 daily.yml（每日戰情更新） tools/pick_edm.py（root_cause_edm）",
    "who": "雲端",
-   "note": "今天核對沒過、沒出卡（上次通過 12-23）：2026-12-24 加權漲跌：日K庫與 root_cause 都沒有，標題方向無法判斷",
+   "note": "",
    "why": [],
-   "blocked": true,
+   "blocked": false,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": 1
+   "block_streak": null
   },
   {
    "name": "EDM 產業動向・AI 研究報告・產業研究〔res〕",
@@ -4983,21 +4989,21 @@
   {
    "name": "EDM 本週市場主軸・AI 燒錢，〔theme_week〕",
    "path": "docs/data/pick_edm.json#theme_week",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（theme_edm）",
    "who": "雲端",
-   "note": "今天核對沒過、沒出卡（上次通過 12-23）：加權指數 2026-12-17 38267.23 → 2026-12-24 38040.02：market_series ✗ 不一致",
+   "note": "",
    "why": [],
-   "blocked": true,
+   "blocked": false,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": 1
+   "block_streak": null
   },
   {
    "name": "EDM 落點分析・落點分析〔tp〕",
@@ -5409,13 +5415,13 @@
    "stale": false,
    "owner": "W 本機「GEA 權證盤後」warrant_flow.py → 雲端 daily.yml（每日戰情更新） tools/pick_edm.py（warrant_chip）",
    "who": "W",
-   "note": "",
+   "note": "今天核對沒過、沒出卡（上次通過 12-23）：已發布 warrant_flow.json 不是同一天（2026-12-24 ≠ 2026-12-23）或沒有認購／認售欄位，無法核對",
    "why": [],
-   "blocked": false,
+   "blocked": true,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 1
   },
   {
    "name": "EDM 權證籌碼・認購・認購權證〔wcall_eq〕",
@@ -5485,13 +5491,13 @@
    "stale": false,
    "owner": "W 本機「GEA 權證盤後」warrant_flow.py → 雲端 daily.yml（每日戰情更新） tools/pick_edm.py（warrant_chip）",
    "who": "W",
-   "note": "",
+   "note": "今天核對沒過、沒出卡（上次通過 12-23）：認售標示：已發布 warrant_flow.json 不是同一天（2026-12-24 ≠ 2026-12-23）或沒有認購／認售欄位，無法核對",
    "why": [],
-   "blocked": false,
+   "blocked": true,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 1
   },
   {
    "name": "EDM 權證籌碼・認售・認售權證〔wput〕",
@@ -5504,13 +5510,13 @@
    "stale": false,
    "owner": "W 本機「GEA 權證盤後」warrant_flow.py → 雲端 daily.yml（每日戰情更新） tools/pick_edm.py（warrant_chip）",
    "who": "W",
-   "note": "",
+   "note": "今天核對沒過、沒出卡（上次通過 12-23）：已發布 warrant_flow.json 不是同一天（2026-12-24 ≠ 2026-12-23）或沒有認購／認售欄位，無法核對",
    "why": [],
-   "blocked": false,
+   "blocked": true,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 1
   },
   {
    "name": "EDM 權證籌碼・認售・認售權證〔wput_eq〕",
@@ -6033,11 +6039,11 @@
   {
    "name": "權證資金流",
    "path": "docs/data/warrant_flow.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 GEA 權證盤後（tools/warrant_flow.py）",
    "who": "W",
@@ -6046,7 +6052,7 @@
    "cid": "warrant_flow",
    "allow_until": null,
    "paused": false,
-   "at": "2026-12-23"
+   "at": "2026-12-24"
   },
   {
    "name": "國安基金／限空令歷史",
@@ -6297,7 +6303,7 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2026-12-24 14:02：正常 資料到 13:45",
+   "note": "最後檢查 2026-12-24 14:47：正常 資料到 13:45",
    "why": [],
    "cid": "live_watch"
   },
@@ -6848,11 +6854,11 @@
   {
    "name": "期權籌碼（web_data.options）",
    "path": "data/web_data.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data） 期交所",
    "who": "雲端",
@@ -7093,7 +7099,7 @@
    "lag_td": 6,
    "days": 9,
    "stale": true,
-   "owner": "雲端 combo_scan.yml（週六 10:13；research/combo_scan/run.py 全格掃描）",
+   "owner": "雲端 combo_scan.yml（週六 10:13；research/combo_scan/run.py 全格掃描；12-24 起產出推私有 repo research/combo_scan/weekly/）",
    "who": "雲端",
    "note": "E176 12-18；讀程式 repo data/txf（不碰永豐）全格引擎重跑；12-19 新總指揮裁示：每日監控改 W 本機（combo_scan_daily），雲端只留週六掃描；12-21 E176e：週報加 singles_by_fam（各族單支前 10＋現用對照，scan.py），組合掃描頁「五之二、單支掃描」族別下拉、可排序、↗ 開原型研究；member_shot flow=single 驗；12-21 E176f：週報加 candidates（候選組合 3 組＋PK01 對照，scan.py 4c），頁面「候選組合（12-21）」、member_shot flow=cand 驗",
    "why": [
@@ -7129,7 +7135,7 @@
    "lag_td": 6,
    "days": 9,
    "stale": false,
-   "owner": "雲端 combo_scan.yml 週六 10:13（run.py 全格重跑 → e103_mode.py → e186_panel.py --out → data/combo_scan/data_adm_pv_combo_panel.bin）；W 每天 06:55 tools/combo_scan_daily.py 上傳會員站",
+   "owner": "雲端 combo_scan.yml 週六 10:13（run.py 全格重跑 → e103_mode.py → e186_panel.py --out → 私有 repo research/combo_scan/weekly/data_adm_pv_combo_panel.bin）；W 每天 06:55 tools/combo_scan_daily.py 上傳會員站",
    "who": "雲端",
    "note": "上游「組合自動掃描（E176，會員站原型研究全格點 → 單支前 20、組合前 5、E103 同格式報告）」停，這項連帶不會更新；排程剛接上，第一次自動班 12-26；之前不判停（灰）；12-22 W：條件照 research/combo_scan/COMBO_RULES.md＋config.json e103；門檻在瀏覽器端套、組合只重新篩不重新配；自訂條件存 /api/prefs?k=combo_panel；member_shot flow=panel 驗（Evans 標準＝700 格，同 E103 模式）。預覽階段不判停，Evans 點頭套正式時改 freq 並接每日／週六排程；12-23 Evans 點頭「可以」→ 接週六排程＋W 每日上傳，freq static→wk（bin 是 gzip、跟同一班 scan_*.json 一起產，新鮮度看 scan_*.json 檔名日期）；暫不開給客戶（I3 等 12-24 新總指揮討論）",
    "why": [],
@@ -7240,7 +7246,7 @@
    "paused": false
   }
  ],
- "n_stale": 1,
+ "n_stale": 3,
  "tg_day": "2026-12-24",
  "fp": {
   "insider_mp": {
