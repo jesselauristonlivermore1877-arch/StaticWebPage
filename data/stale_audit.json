@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-24 05:48",
+ "asof": "2026-12-24 08:41",
  "first_stale": {
   "data/combo_scan/scan_*.json|組合自動掃描（E176，會員站原型研究全格點 → 單支前 20、組合前 5、E103 同格式報告）": "2026-12-24"
  },
@@ -278,11 +278,11 @@
   {
    "name": "新聞分類",
    "path": "data/macro_tags.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 macro_tags_daily",
    "who": "W",
@@ -381,11 +381,11 @@
   {
    "name": "總經",
    "path": "docs/data/macro.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml／macro.yml",
    "who": "雲端",
@@ -398,11 +398,11 @@
   {
    "name": "夜盤三大法人（期權籌碼 › 三大法人期貨未平倉，日盤表下面；E112）",
    "path": "docs/data/night_inst.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 macro.yml tools/night_inst.py（台北 07:15；期交所約 06:00 公布）",
    "who": "雲端",
@@ -432,11 +432,11 @@
   {
    "name": "總經 M36（事件／指標）",
    "path": "docs/data/m36_macro.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 macro.yml",
    "who": "雲端",
@@ -466,11 +466,11 @@
   {
    "name": "全球利率匯率",
    "path": "docs/data/world.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml world_data.py",
    "who": "雲端",
@@ -484,11 +484,11 @@
   {
    "name": "國際指數",
    "path": "docs/data/world_idx.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 macro.yml＋daily.yml world_idx.py",
    "who": "雲端",
@@ -501,11 +501,11 @@
   {
    "name": "今天最重要的事（今天頁）",
    "path": "docs/data/today_top.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml tools/today_top.py（D16，12-21）",
    "who": "雲端",
@@ -569,11 +569,11 @@
   {
    "name": "根因追蹤",
    "path": "docs/data/root_cause/20*.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 root_cause.yml＋W 07:25 盤前班",
    "who": "雲端",
@@ -586,11 +586,11 @@
   {
    "name": "根因追蹤（主線）",
    "path": "docs/data/root_cause/threads.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 rc_live.yml rc_thread.py",
    "who": "雲端",
@@ -924,7 +924,7 @@
    "cid": "fcf_ai",
    "allow_until": null,
    "paused": false,
-   "at": "2026-12-23"
+   "at": "2026-12-24"
   },
   {
    "name": "美國普查局經濟指標：零售銷售、中國／台灣貿易、製造業新訂單 M3（預覽 preview/census；Evans 點頭才接正式頁）",
@@ -3824,11 +3824,11 @@
   {
    "name": "EDM 市場主軸・市場主軸〔fcf〕",
    "path": "docs/data/pick_edm.json#fcf",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -3919,11 +3919,11 @@
   {
    "name": "EDM 大眾討論熱度・本週大家在討論什麼〔heat〕",
    "path": "docs/data/pick_edm.json#heat",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "evx",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -4478,7 +4478,7 @@
    "stale": false,
    "owner": "雲端 root_cause.yml＋雲端 daily.yml（每日戰情更新） tools/pick_edm.py（root_cause_edm）",
    "who": "雲端",
-   "note": "今天核對沒過、沒出卡（上次通過 12-23）：費城半導體 2026-12-22 漲跌：卡上 -4.57／重算 None",
+   "note": "今天核對沒過、沒出卡（上次通過 12-23）：2026-12-24 加權漲跌：日K庫與 root_cause 都沒有，標題方向無法判斷；那斯達克 100 期貨 2026-12-23 漲跌：卡上 1.21／重算 1.2861996440705292",
    "why": [],
    "blocked": true,
    "edm": true,
@@ -4981,7 +4981,7 @@
    "block_streak": null
   },
   {
-   "name": "EDM 本週市場主軸・AI 燒錢，〔theme_week〕",
+   "name": "EDM 本週市場主軸・本週主軸〔theme_week〕",
    "path": "docs/data/pick_edm.json#theme_week",
    "date": "2026-12-23",
    "freq": "wk",
@@ -6199,7 +6199,15 @@
    "why": [],
    "cid": "flash_miss",
    "allow_until": null,
-   "paused": false
+   "paused": false,
+   "up_info": [
+    {
+     "up": "flash_latest",
+     "first_newer": "2026-12-24",
+     "up_last": "2026-12-24",
+     "lag_td": 0
+    }
+   ]
   },
   {
    "name": "全站掃描（E183：戰情站＋會員站每日掃 bug＋資料新鮮度）",
@@ -6355,11 +6363,11 @@
   {
    "name": "E163-web 大眾討論熱度榜網頁",
    "path": "docs/heat/asof.json",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "W 排程「GEA 影片熱度榜」video_heat.bat 第四步：tools/heat_page.py --src data/video_radar --out ..\\StaticWebPage\\docs\\heat\\index.html（旁寫 asof.json＝最新完整快照日）→ git_guard 推 StaticWebPage",
    "who": "W",
@@ -6593,11 +6601,11 @@
   {
    "name": "E117 即時快訊最新 50 則（輪詢分類後輸出）",
    "path": "docs/data/flash/latest.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 flash_poll.yml research/flash/poll_once.py（每 5 分鐘）",
    "who": "雲端",
@@ -6746,11 +6754,11 @@
   {
    "name": "根因追蹤・跨日事件鏈",
    "path": "docs/data/root_cause/chains.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "ev",
    "allow": 5,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 rc_chain.yml tools/rc_chain.py",
    "who": "雲端",
@@ -6967,11 +6975,11 @@
   {
    "name": "GEA策略組合（策略 › GEA策略組合，跟程式績效同一層）",
    "path": "docs/data/gea_combos.json",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
-   "allow": 1,
-   "lag_td": 1,
-   "days": 2,
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "W 本機排程 GEA 策略組合（tools/gea_combos_daily.py → research/gea_combo/build.py，K 棒讀永豐鏡像 TXF_SJ，截止日＝前一交易日；核對沒過不覆蓋＋TG）",
    "who": "W",
@@ -6984,11 +6992,11 @@
   {
    "name": "GEA策略組合 › 尾部相依（每組成分兩兩配對＋整組，組合精神頁同一個 tcBlock）",
    "path": "docs/data/gea_combo_tail.json",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
-   "allow": 1,
-   "lag_td": 1,
-   "days": 2,
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "W 本機排程 GEA 策略組合（tools/gea_combos_daily.py 跑完 build.py 接著跑 research/gea_combo/tail.py；tail 核對沒過只是這份不覆蓋＋TG）",
    "who": "W",
@@ -7001,11 +7009,11 @@
   {
    "name": "GEA策略組合 › 組合實際口數（E103-L：每小時淨口數階梯、累積損益、分桶、賺／賠時段平均口數；戰情站與會員站同一份）",
    "path": "docs/data/combo_lots.json",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
-   "allow": 1,
-   "lag_td": 1,
-   "days": 2,
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "W 本機排程 GEA 策略組合（tools/gea_combos_daily.py 跑完 build.py 接著跑 research/gea_combo/lots_preview.py --site；每日損益逐日對 build.py、核對沒過只是這份不覆蓋＋TG）",
    "who": "W",
@@ -7052,11 +7060,11 @@
   {
    "name": "台股公司整合資料＋報告（E171，財報法說 › 台股公司總覽）：一家一份月營收、法說指引新舊對帳、逐字稿原話、意見領袖、重訊",
    "path": "docs/data/tw_co/index.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml「台股公司整合資料（E171）」＋tw_co.yml（tools/tw_co.py --changed）",
    "who": "雲端",
@@ -7065,15 +7073,7 @@
    "cid": "tw_co",
    "allow_until": null,
    "paused": false,
-   "at": "2026-12-23",
-   "up_info": [
-    {
-     "up": "revenue_tab",
-     "first_newer": "2026-12-24",
-     "up_last": "2026-12-24",
-     "lag_td": 0
-    }
-   ]
+   "at": "2026-12-24"
   },
   {
    "name": "台股法說逐字稿 Gemini 結構化摘要（E171，給 tw_co 用）",
@@ -7249,7 +7249,7 @@
   }
  ],
  "n_stale": 1,
- "tg_day": "2026-12-23",
+ "tg_day": "2026-12-24",
  "fp": {
   "insider_mp": {
    "h": "980ee04612dc179a",
