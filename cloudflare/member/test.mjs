@@ -133,10 +133,20 @@ t("第 4 台登入踢掉第 1 台（最多 3 台）", r.status === 401 && r4.sta
 r = await go("/api/admin/members", {method: "PATCH", headers: {...A, "content-type": "application/json"}, body: JSON.stringify({id: mem.id, exp: day(-1)})});
 r = await go("/zz_test/hello.txt", {headers: {cookie: s4.cookie}});
 t("到期日改成昨天 → 被擋", r.status === 403, "HTTP " + r.status);
+// E206（12-24）：重發連結前先產生一條沒用掉的一次性連結 → 重發後那條也要失效；不存在的到期日不收；亂碼網址回 404
+await go("/api/admin/members", {method: "PATCH", headers: {...A, "content-type": "application/json"}, body: JSON.stringify({id: mem.id, exp: day(30)})});   // 到期會員拿不到一次性連結，先續約
+r = await go("/api/admin/otl", {method: "POST", headers: {...A, "content-type": "application/json"}, body: JSON.stringify({id: mem.id})});
+const otOld = new URL((await r.json()).link).searchParams.get("t");
+for (const d of ["2026-99-99", "2026-02-30"]) { r = await go("/api/admin/members", {method: "PATCH", headers: {...A, "content-type": "application/json"}, body: JSON.stringify({id: mem.id, exp: d})});
+  t("到期日不收不存在的日期 " + d, r.status === 400, "HTTP " + r.status); }
 r = await go("/api/admin/members", {method: "PATCH", headers: {...A, "content-type": "application/json"}, body: JSON.stringify({id: mem.id, exp: day(30), rotate: true})});
 const rot = await r.json();
+r = await go("/o", {method: "POST", headers: {"content-type": "application/x-www-form-urlencoded"}, body: "t=" + otOld});
+t("重發連結後，先前沒用掉的一次性連結也失效", r.status !== 302 && !r.headers.get("set-cookie"), "HTTP " + r.status);
 const old = await login(mem.link), neu = await login(rot.link);
 t("重發連結：舊連結失效、新連結可用", old.st === 403 && neu.st === 302, `舊 ${old.st}、新 ${neu.st}`);
+r = await go("/%E0%A4%A", {headers: {cookie: neu.cookie}});
+t("亂碼網址回 404（不是 500）", r.status === 404, "HTTP " + r.status);
 r = await go("/api/me", {headers: {cookie: s2.cookie}});
 t("重發連結同時登出所有舊裝置", r.status === 401, "HTTP " + r.status);
 
