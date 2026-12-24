@@ -148,6 +148,11 @@ jobs:
             echo "庫藏股沒有變化，不提交。"
           else
             git commit -m "data: 回補庫藏股 $(TZ=Asia/Taipei date '+%F %H:%M')"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            # 12-24 總指揮：只推一次撞到別班就整班失敗 → 最多重試 4 次（同 backfill_insider；只改推送這段）
+            for i in 1 2 3 4; do
+              git pull --rebase origin main && git push origin HEAD:main && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 10))
+            done
+            exit 1
           fi
