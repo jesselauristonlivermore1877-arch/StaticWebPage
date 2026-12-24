@@ -88,15 +88,15 @@ jobs:
           if [ "${{ matrix.kind }}" = pub ]; then
             node research/bugscan/scan_public.js --width ${{ matrix.w }} --out ../out/pub_${{ matrix.w }}.json --workers 4 | tail -n 60 || echo "::warning::scan_public 結束碼非 0"
           else
-            node research/bugscan/scan_shell.js --width ${{ matrix.w }} --out ../out/shell_${{ matrix.w }}.json --shots ../out/shell_shots | tail -n 80 || echo "::warning::scan_shell 結束碼非 0"
+            node research/bugscan/scan_shell.js --width ${{ matrix.w }} --out ../out/shell_${{ matrix.w }}.json --shots ../shell_shots | tail -n 80 || echo "::warning::scan_shell 結束碼非 0"
           fi
           echo "耗時 $(( $(date +%s) - t0 )) 秒"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: bugscan_${{ matrix.kind }}_${{ matrix.w }}
-          path: out/
-          retention-days: 7
+          path: out/*.json           # 12-24 止血（總指揮）：截圖不上傳（登入閘後的戰情站畫面，公開 repo 的 artifact 誰都能下載）；merge 只讀 JSON
+          retention-days: 1
           if-no-files-found: ignore
 
   member:
@@ -106,6 +106,7 @@ jobs:
     with:
       who: admin
       flow: fresh,labpos,bugscan
+      tabshot: "0"
     secrets: inherit
 
   merge:

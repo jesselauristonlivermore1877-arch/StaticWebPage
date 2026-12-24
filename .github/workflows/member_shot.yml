@@ -23,6 +23,10 @@ on:
         type: string
         required: false
         default: ""
+      tabshot:
+        type: string
+        required: false
+        default: "0"
   workflow_dispatch:
     inputs:
       who:
@@ -37,6 +41,10 @@ on:
         description: "panel＝組合掃描器條件面板預覽（E186）；labpos＝原型研究現用 26 支部位 vs 即時層（E184）；fresh＝資料新鮮度（口數卡區間、訊號區最後一根、資料截至；E183）；bugscan＝逐頁掃 bug、bugdiag＝查 bugscan 抓到的部位／訊號紀錄（都只讀；寫入請求一律攔下）；clab＝原型研究組合清單面板（E176h 測試頁）點列換組、clabprod＝同一流程跑正式頁；cand＝組合掃描候選組合 ↗；kpi＝訊號區績效卡 PK01；single＝組合掃描單支掃描 SW1；lots＝實登走一次：訊號區選組合→原型研究→回訊號區看口數卡，組合掃描點第一個 ↗（只限 admin）"
         required: false
         default: ""
+      tabshot:
+        description: "1＝看盤區／訊號區／盤中資金整頁圖與全站掃描整頁圖也上傳（12-24 止血：預設不傳，公開 repo 的 artifact 誰都能下載）"
+        required: false
+        default: "0"
 
 permissions:
   contents: read
@@ -64,6 +72,7 @@ jobs:
           WHO: ${{ inputs.who }}
           EXTRA: ${{ inputs.extra }}
           FLOW: ${{ inputs.flow }}
+          TABSHOT: ${{ inputs.tabshot }}
         run: |
           cat > shot.mjs <<'JS'
           import { chromium } from "playwright";
@@ -94,8 +103,8 @@ jobs:
               const vis = await btn.isVisible().catch(() => false);
               if (!vis) { console.log(`✗ ${w}px ${name}：頁籤看不到`); bad++; continue; }
               await btn.click(); await pg.waitForTimeout(3000);
-              const f = `shots/${who}_${p}_${w}.png`;
-              await pg.screenshot({ path: f, fullPage: true });
+              const f = process.env.TABSHOT === "1" ? `shots/${who}_${p}_${w}.png` : "（整頁圖預設不存，tabshot=1 才存）";
+              if (process.env.TABSHOT === "1") await pg.screenshot({ path: f, fullPage: true });   // 12-24 止血（總指揮）：公開 repo artifact 會外露會員內容
               const sw = await pg.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
               console.log(`✓ ${w}px ${name} → ${f}${sw ? "（⚠ 有橫向捲動）" : ""}`);
             }
@@ -652,7 +661,7 @@ jobs:
                 const frs = pg.frames().slice(1); rec.frames = [];
                 if (["replay", "livelog", "combo"].includes(p)) for (const f of frs) { const v = await f.frameElement().then(e => e.isVisible()).catch(() => false); if (!v) continue; const x = await f.evaluate(INS).catch(e => ({ err: String(e).slice(0, 80) })); x.dates = await f.evaluate(() => [...new Set(document.body.innerText.match(/20\d\d-\d\d-\d\d( \d\d:\d\d)?/g) || [])].sort().slice(-3)).catch(() => []); rec.frames.push(x); }
                 if (p === "signal" || p === "lab") rec.sig = await pg.evaluate(() => ["sPos", "sOpen", "sLast", "sYtd", "sPosNote", "sLiveTag"].map(i => i + "=" + ((document.getElementById(i) || {}).textContent || "").slice(0, 80)));
-                if (!noshot) await pg.screenshot({ path: `shots/bug_${p}${sub || ""}_${w}${q ? "_as" : ""}.png`, fullPage: true }).catch(() => {});
+                if (!noshot && process.env.TABSHOT === "1") await pg.screenshot({ path: `shots/bug_${p}${sub || ""}_${w}${q ? "_as" : ""}.png`, fullPage: true }).catch(() => {});
                 if (!priv) {
                   const targets = ["replay", "livelog", "combo"].includes(p) ? await Promise.all(frs.map(async f => (await f.frameElement().then(e => e.isVisible()).catch(() => false)) ? f : null)).then(a => a.filter(Boolean)) : [pg.mainFrame()];
                   for (const f of targets) {
@@ -715,5 +724,5 @@ jobs:
         with:
           name: member_shot_${{ inputs.who }}_${{ github.run_id }}
           path: shots/
-          retention-days: 7
+          retention-days: 1          # 12-24 止血（總指揮，Evans 同意刪掉既有 92 份）：公開 repo 的 artifact 誰都能下載 → 只留 1 天
           if-no-files-found: ignore
