@@ -1,0 +1,205 @@
+{
+ "date": "2026-12-24",
+ "data_date": "2026-12-24",
+ "made": "2026-12-24T14:10+08:00",
+ "built_at": "2026-12-24T13:53:53+08:00",
+ "run": "51521327434",
+ "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
+ "src_dates": {
+  "web_data.market.taiex": "2026-12-23",
+  "web_data.market.otc": "2026-12-24",
+  "web_data.market.tsmc": "2026-12-24",
+  "web_data.breadth": "2026-12-24",
+  "web_data.orders": "2026-12-24",
+  "web_data.inst.summary": "2026-12-23",
+  "web_data.market.margin_balance": "2026-12-23",
+  "web_data.elecfin": "2026-12-24",
+  "web_data.screen.sector_score": "2026-12-24",
+  "docs/data/rrg.json": "2026-12-23",
+  "docs/data/chips.json": "2026-12-23",
+  "docs/data/disposal.json": "2026-12-23",
+  "docs/data/etf_flow.json": "2026-12-22"
+ },
+ "skipped": {
+  "web_data.market.taiex": "來源資料日 2026-12-23 ≠ 資料日 2026-12-24",
+  "web_data.inst.summary": "來源資料日 2026-12-23 ≠ 資料日 2026-12-24",
+  "web_data.market.margin_balance": "來源資料日 2026-12-23 ≠ 資料日 2026-12-24",
+  "docs/data/rrg.json": "來源資料日 2026-12-23 ≠ 資料日 2026-12-24",
+  "docs/data/chips.json": "來源資料日 2026-12-23 ≠ 資料日 2026-12-24",
+  "docs/data/disposal.json": "來源資料日 2026-12-23 ≠ 資料日 2026-12-24"
+ },
+ "facts": [
+  {
+   "id": "otc_close",
+   "sec": "大盤",
+   "label": "櫃買指數收盤",
+   "value": 290.22,
+   "unit": " 點",
+   "text": "290.22 點",
+   "src": "web_data.market.otc"
+  },
+  {
+   "id": "otc_r1",
+   "sec": "大盤",
+   "label": "櫃買指數漲跌幅",
+   "value": 0.1,
+   "unit": "%",
+   "text": "+0.10%",
+   "src": "web_data.market.otc"
+  },
+  {
+   "id": "tsmc_close",
+   "sec": "大盤",
+   "label": "台積電收盤",
+   "value": 2120.0,
+   "unit": " 元",
+   "text": "2120.00 元",
+   "src": "web_data.market.tsmc"
+  },
+  {
+   "id": "tsmc_r1",
+   "sec": "大盤",
+   "label": "台積電漲跌幅",
+   "value": 2.66,
+   "unit": "%",
+   "text": "+2.66%",
+   "src": "web_data.market.tsmc"
+  },
+  {
+   "id": "br_tw_0",
+   "sec": "市場廣度",
+   "label": "上市上漲家數",
+   "value": 651,
+   "unit": " 家",
+   "text": "651 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tw_1",
+   "sec": "市場廣度",
+   "label": "上市下跌家數",
+   "value": 321,
+   "unit": " 家",
+   "text": "321 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tw_3",
+   "sec": "市場廣度",
+   "label": "上市漲停家數",
+   "value": 18,
+   "unit": " 家",
+   "text": "18 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "br_tw_4",
+   "sec": "市場廣度",
+   "label": "上市跌停家數",
+   "value": 1,
+   "unit": " 家",
+   "text": "1 家",
+   "src": "web_data.breadth"
+  },
+  {
+   "id": "ord_ratio_n",
+   "sec": "市場廣度",
+   "label": "委賣筆÷委買筆",
+   "value": 1.18,
+   "unit": "",
+   "text": "1.18",
+   "src": "web_data.orders"
+  },
+  {
+   "id": "ord_ratio_v",
+   "sec": "市場廣度",
+   "label": "委賣張÷委買張",
+   "value": 0.5,
+   "unit": "",
+   "text": "0.50",
+   "src": "web_data.orders"
+  },
+  {
+   "id": "elecfin",
+   "sec": "族群",
+   "label": "電金比（電子÷金融）",
+   "value": 0.8038,
+   "unit": "",
+   "text": "0.8038",
+   "src": "web_data.elecfin"
+  },
+  {
+   "id": "sec_top1",
+   "sec": "族群",
+   "label": "族群評分第 1 名：生技醫療",
+   "value": 74.4,
+   "unit": " 分",
+   "text": "74.4 分",
+   "src": "web_data.screen.sector_score"
+  },
+  {
+   "id": "sec_top2",
+   "sec": "族群",
+   "label": "族群評分第 2 名：網通與衛星",
+   "value": 42.9,
+   "unit": " 分",
+   "text": "42.9 分",
+   "src": "web_data.screen.sector_score"
+  },
+  {
+   "id": "sec_top3",
+   "sec": "族群",
+   "label": "族群評分第 3 名：航運",
+   "value": 42.5,
+   "unit": " 分",
+   "text": "42.5 分",
+   "src": "web_data.screen.sector_score"
+  },
+  {
+   "id": "sec_bot1",
+   "sec": "族群",
+   "label": "族群評分倒數第 1 名：載板與PCB",
+   "value": 0.0,
+   "unit": " 分",
+   "text": "0.0 分",
+   "src": "web_data.screen.sector_score"
+  },
+  {
+   "id": "sec_bot2",
+   "sec": "族群",
+   "label": "族群評分倒數第 2 名：測試設備與介面",
+   "value": 0.0,
+   "unit": " 分",
+   "text": "0.0 分",
+   "src": "web_data.screen.sector_score"
+  },
+  {
+   "id": "sec_bot3",
+   "sec": "族群",
+   "label": "族群評分倒數第 3 名：CCL與電子材料",
+   "value": 0.3,
+   "unit": " 分",
+   "text": "0.3 分",
+   "src": "web_data.screen.sector_score"
+  },
+  {
+   "id": "etf_net",
+   "sec": "主動式 ETF",
+   "label": "主動式 ETF 合計淨買賣（含申購贖回）（最近一個有資料的交易日）",
+   "value": -15.1,
+   "unit": " 億元",
+   "text": "-15.1 億元",
+   "src": "docs/data/etf_flow.json"
+  },
+  {
+   "id": "etf_xnet",
+   "sec": "主動式 ETF",
+   "label": "主動式 ETF 經理人自己調整持股的淨額（扣申購贖回）（最近一個有資料的交易日）",
+   "value": -23.7,
+   "unit": " 億元",
+   "text": "-23.7 億元",
+   "src": "docs/data/etf_flow.json"
+  }
+ ],
+ "ids_unique": true
+}
