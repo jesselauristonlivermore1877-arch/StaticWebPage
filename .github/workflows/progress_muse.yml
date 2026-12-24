@@ -22,10 +22,13 @@ jobs:
           path: code
           token: ${{ secrets.CODE_REPO_TOKEN }}
       - name: 產生 Muse 版進度表
+        env:
+          GEA_GATE_PW: ${{ secrets.GATE_PW }}
+          GEA_OWNER_PW: ${{ secrets.OWNER_PW }}   # Evans 自設；沒設先用共用密碼
         run: |
           set -e
           D=docs/preview/progress_muse; mkdir -p $D
-          SHA=$(git -C code rev-parse --short HEAD)-b2;   # -b2＝12-18 橫幅改深色字（黑底主題看不到），改版號會強制重產
+          SHA=$(git -C code rev-parse --short HEAD)-b3$([ -n "$GEA_OWNER_PW" ] && echo o || echo g);   # -b2＝12-18 橫幅改深色字（黑底主題看不到），改版號會強制重產
            WHEN=$(TZ=Asia/Taipei git -C code log -1 --date=format-local:'%m-%d %H:%M' --format=%cd)
           if [ -f $D/sha.txt ] && [ "$(cat $D/sha.txt)" = "$SHA" ]; then echo "muse/progress 沒變（$SHA）"; exit 0; fi
           python3 code/tools/progress_page.py /tmp/p.html | tee /tmp/log.txt || true
@@ -36,7 +39,13 @@ jobs:
             echo "<div style=\"background:#fff4d6;color:#3a2a00 !important;border:2px solid #e0a800;padding:10px 14px;margin:8px;border-radius:8px;font:15px sans-serif\">📝 <b style=\"color:#3a2a00\">Muse 版進度表（預覽，總指揮尚未抽驗）</b>｜來源 muse/progress $SHA（$WHEN）｜$STAT<br>正式版仍以總指揮更新的進度表為準。</div>"
             cat /tmp/p.html
             echo '</body></html>'
-          } > $D/index.html
+          } > /tmp/full.html
+          # 12-24：先加密再提交。原本明文先進公開 repo、約 1 分鐘後才由 login_gate 加密，明文留在歷史裡。
+          pip install -q cryptography
+          # code/ 是 muse/progress 分支，加密程式一律取 main 的
+          git -C code fetch -q --depth 1 origin main && git -C code show FETCH_HEAD:tools/login_gate.py > /tmp/login_gate.py
+          python3 /tmp/login_gate.py /tmp/full.html $D/index.html --owner --days 90 --self-test
+          grep -q 'name="gea-gate"' $D/index.html || { echo "::error::沒有加密，不提交"; exit 1; }
           echo "$SHA" > $D/sha.txt
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add $D
