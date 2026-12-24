@@ -103,9 +103,38 @@ const adminVal = v => Number(v) === 2 ? 2 : v ? 1 : 0;
 function canFile(s, name) {                                                       // 依訂閱擋檔：策略資料看訂閱、原型研究完整版只給管理者
   if (s.admin === 1) return true;
   if (name.startsWith("data_adm_")) return false;
+  if (name.startsWith("img/")) return false;                                      // E206-05：客戶選單的策略績效圖（舊報價單），只有管理者的頁面用得到
   const m = name.match(/^data_s_([A-Za-z0-9_]+)\.js$/);
-  if (m) { const a = subsOf(s); return a.includes("*") || a.includes(m[1]); }
+  if (m) return canCode(s, m[1]);
   return true;
+}
+function canCode(s, code) { const a = subsOf(s); return a.includes("*") || a.includes(code); }
+/* E206-05（總指揮 12-24 裁示：改成後端依訂閱發，前端藏起來不算）：同一個網址，管理者拿原檔，其他人拿依訂閱過濾過的內容。
+   data_signal.js＝只留 K 棒（span、k60、k5）＋這位會員看得到的策略代碼；324 格績效、逐月損益不送。用「只挑要的欄位」，以後產檔多了新欄位也不會漏出去。
+   data_menu.js＝只留訂閱的策略（拿掉研究格點 id）與成分全部訂閱的組合；沒訂閱＝空清單。 */
+const VIEW_FILES = {
+  "data_signal.js": async (env, s, body) => {
+    const pick = (k, end) => { const i = body.indexOf('"' + k + '":'), j = i < 0 ? -1 : body.indexOf(end, i); return j < 0 ? null : body.slice(i, j + 1); };   // span 是陣列、k60／k5 是一層物件（裡面沒有大括號）→ 到第一個結尾符號為止；不整包解析，2 MB 解析會吃太多 CPU
+    const parts = [pick("span", "]"), pick("k60", "}"), pick("k5", "}")];
+    if (parts.some(x => !x)) throw new Error("data_signal.js 欄位格式變了，會員版產不出來");
+    return "window.SIG={" + parts.join(",") + ',"ids":' + JSON.stringify(await myCodes(env, s)) + "};\n";
+  },
+  "data_menu.js": async (env, s, body) => {
+    const d = JSON.parse(body.slice(body.indexOf("=") + 1).trim().replace(/;$/, ""));
+    const strats = (d.strats || []).filter(x => canCode(s, x.code)).map(({id, ...x}) => x);
+    return "window.MENU=" + JSON.stringify({strats, infra: [], slots: [], packs: (d.packs || []).filter(p => p.codes.every(c => canCode(s, c))), date: d.date, src: d.src}) + ";\n";
+  },
+};
+async function myCodes(env, s) {                                                  // 這位會員看得到、而且有資料檔的策略代碼（"_" 的下一個字元是 "`" → 用範圍查，不掃整張表）
+  const r = await env.DB.prepare("SELECT name FROM files WHERE name >= 'data_s_' AND name < 'data_s`' ORDER BY name").all();
+  return r.results.map(x => (x.name.match(/^data_s_([A-Za-z0-9_]+)\.js$/) || [])[1]).filter(c => c && canCode(s, c));
+}
+async function serveView(req, env, s, name) {
+  const m = await fileGet(env, name, true); if (!m) return new Response("找不到", {status: 404, headers: SEC});
+  const etag = `"${m.meta.sha}.${(await sha(subsOf(s).join(",") + "|" + (await myCodes(env, s)).join(","))).slice(0, 16)}"`;   // 訂閱或策略清單一變，快取就失效
+  const h = {etag, "cache-control": "private, no-cache", ...SEC};
+  if (req.headers.get("if-none-match") === etag) return new Response(null, {status: 304, headers: h});
+  return new Response(await VIEW_FILES[name](env, s, (await fileGet(env, name)).body), {headers: {"content-type": m.meta.ct, ...h}});
 }
 
 // ───────── 頁面（登入、到期、錯誤）─────────
@@ -388,6 +417,7 @@ async function adminApi(req, env, url, path, s) {
 // ───────── 發檔（只給有效會員）─────────
 async function serveFile(req, env, s, name) {
   if (!canFile(s, name)) return new Response("沒有訂閱這個策略", {status: 403, headers: {"cache-control": "no-store", ...SEC}});
+  if (s.admin !== 1 && Object.hasOwn(VIEW_FILES, name)) return serveView(req, env, s, name);
   const etag0 = req.headers.get("if-none-match");
   const r = await fileGet(env, name, !!etag0 && name !== "index.html");            // 帶 ETag 來的先只查 meta，沒變就 304、不讀內容
   if (r && etag0 && !r.body) { if (etag0 === `"${r.meta.sha}"`) return new Response(null, {status: 304, headers: {etag: etag0, "cache-control": "private, no-cache", ...SEC}}); return serveFile(new Request(req.url, {headers: {cookie: req.headers.get("cookie") || ""}}), env, s, name); }
@@ -473,7 +503,9 @@ export default {
           if (req.method === "DELETE") { await env.DB.prepare("DELETE FROM prefs WHERE member_id = ? AND k = ?").bind(s.id, k).run(); return json({k, deleted: true}); }
           return json({error: "方法不支援"}, 405);
         }
-        if (path === "/api/strategies") { const r = await env.DB.prepare("SELECT value FROM conf WHERE name = 'strategies'").first(); return json(r ? JSON.parse(r.value) : null); }
+        if (path === "/api/strategies") { const r = await env.DB.prepare("SELECT value FROM conf WHERE name = 'strategies'").first(); if (!r) return json(null);
+          const a = JSON.parse(r.value); if (s.admin === 1) return json(a);          // E206-05：沒訂的只留代號、名稱、多空、上下架（績效摘要在 note／stats）；研究策略代號本身就是格點座標（LAB_家族_列_欄），沒訂的整列不送
+          return json(a.filter(x => canCode(s, x.id) || !String(x.id).startsWith("LAB_")).map(x => canCode(s, x.id) ? x : {id: x.id, name: x.name, side: x.side, on: x.on})); }
         if (path === "/api/live" && url.searchParams.has("k")) {                       // 策略即時：s_<代碼> 照訂閱、adm 只給管理者
           const k = url.searchParams.get("k"), v = url.searchParams.get("v") || "", sm = k.match(/^s_([A-Za-z0-9_]{1,40})$/);
           if (!LIVE_K.test(k)) return json({error: "沒有這個即時資料"}, 404);
@@ -496,7 +528,8 @@ export default {
           const r = await env.DB.prepare("SELECT value, updated FROM conf WHERE name = 'packages'").first();
           if (!r) return json(null);
           const all = JSON.parse(r.value);
-          return json({packages: s.admin === 1 ? all : all.filter(p => p.on !== false), updated: r.updated});
+          if (s.admin === 1) return json({packages: all, updated: r.updated});
+          return json({packages: all.filter(p => p.on !== false).map(p => p.codes.every(c => canCode(s, c)) ? p : {id: p.id, name: p.name, on: true, codes: [], desc: "", locked: true}), updated: r.updated});   // E206-05：成分沒有全訂的組合，只給名稱，不給成分與說明（說明裡有績效）
         }
         return json({error: "沒有這個功能"}, 404);
       }

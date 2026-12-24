@@ -183,6 +183,17 @@ await go("/api/admin/file?name=data_adm_zzsig.json", {method: "PUT", headers: {.
 const sk = async (c, q = "") => { const x = await go("/data_sub_zzsig.json" + q, {headers: {cookie: c}}); return x.status === 200 ? Object.keys((await x.json()).sig).sort().join(",") : "HTTP " + x.status; };
 const st = async n => (await go("/" + n, {headers: {cookie: neu.cookie}})).status;
 t("沒訂閱：策略資料 403", (await st("data_s_ZZA.js")) === 403);
+// E206-05（12-24）：同一個網址依訂閱給不同內容——沒訂閱的拿不到績效、格點、代碼對照。只讀不寫，正式站也能跑；資料檔還沒上傳（空的本機庫）就略過
+const vw = async (n, h = {}) => { const x = await go("/" + n, {headers: {cookie: neu.cookie, ...h}}), b = await x.text(); return {st: x.status, etag: x.headers.get("etag"), b, d: x.status === 200 ? JSON.parse(b.slice(b.indexOf("=") + 1).trim().replace(/;$/, "")) : null}; };
+const hasView = (await vw("data_signal.js")).st === 200 && (await vw("data_menu.js")).st === 200;
+if (hasView) {
+  const v1 = await vw("data_signal.js"), v2 = await vw("data_menu.js");
+  t("沒訂閱：data_signal.js 只有 K 棒，沒有格點績效與策略代碼", Object.keys(v1.d).sort().join() === "ids,k5,k60,span" && v1.d.ids.length === 0 && v1.d.k60.t.length > 0, Object.keys(v1.d).join());
+  t("沒訂閱：data_menu.js 是空清單", v2.d.strats.length === 0 && v2.d.packs.length === 0, v2.d.strats.length + " 支、" + v2.d.packs.length + " 組");
+  t("過濾後的檔照樣可以 304", (await go("/data_menu.js", {headers: {cookie: neu.cookie, "if-none-match": v2.etag}})).status === 304);
+} else console.log("（資料檔還沒上傳，略過 data_signal.js／data_menu.js 過濾測試）");
+t("首頁沒有寫死的格點座標", !/["'](c|f:[A-Z0-9]+):\d+_\d+["']/.test(await (await go("/", {headers: {cookie: neu.cookie}})).text()));
+t("一般會員拿不到選單績效圖 img/", (await st("img/ZZ_0.webp")) === 403);
 r = await go("/api/admin/members", {method: "PATCH", headers: {...A, "content-type": "application/json"}, body: JSON.stringify({id: mem.id, subs: "ZZA"})});
 t("訂 ZZA：拿得到 ZZA、拿不到 ZZB", (await st("data_s_ZZA.js")) === 200 && (await st("data_s_ZZB.js")) === 403);
 t("訂 ZZA：訊號價只下發 ZZA（伺服器端過濾）", (await sk(neu.cookie)) === "ZZA", await sk(neu.cookie));
@@ -192,6 +203,9 @@ r = await go("/api/me", {headers: {cookie: neu.cookie}});
 t("/api/me 帶訂閱", JSON.stringify((await r.json()).subs) === '["ZZA"]');
 r = await go("/api/admin/members", {method: "PATCH", headers: {...A, "content-type": "application/json"}, body: JSON.stringify({id: mem.id, subs: "*"})});
 t("訂 *：兩個都拿得到", (await st("data_s_ZZA.js")) === 200 && (await st("data_s_ZZB.js")) === 200);
+if (hasView) { const v1 = await vw("data_signal.js"), v2 = await vw("data_menu.js");
+  t("訂 *：代碼清單含 ZZA、ZZB，仍沒有格點績效", v1.d.ids.includes("ZZA") && v1.d.ids.includes("ZZB") && !v1.d.cells, v1.d.ids.length + " 支");
+  t("訂 *：選單策略沒有格點 id（代碼對照只給管理者）", v2.d.strats.length > 0 && v2.d.strats.every(s => !("id" in s))); }
 t("一般會員拿不到原型研究完整版", (await st("data_adm_zz.js")) === 403);
 r = await go("/api/admin/members", {method: "PATCH", headers: {...A, "content-type": "application/json"}, body: JSON.stringify({id: mem.id, subs: "ZZA;drop"})});
 t("訂閱格式錯被擋", r.status === 400, "HTTP " + r.status);
