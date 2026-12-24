@@ -1,23 +1,39 @@
 {
  "date": "2026-12-24",
- "asof": "2026-12-24T11:24+00:00",
+ "asof": "2026-12-24T16:04+00:00",
  "rule": "PTT Stock 當天 ≥50 推（爆＝100）逐篇對 市場快訊／產業訊息（當天 00:00～隔天 12:00 台北每一版）／熱度榜前 10；三處都沒有＝red（只算 [新聞][情報][公告][轉錄][爆料]，心得、閒聊、標的、請益照列不標紅）。對到＝去分類標頭後二元字相似 ≥ 0.30，或同代號／公司名且相似 ≥ 0.15；產業訊息 rg ≤ 30 算前段",
  "sources": {
-  "ptt": "PTT Stock 翻 4 頁抓 38 篇；complete=True",
-  "flash_versions": 72,
+  "ptt": "PTT Stock 翻 5 頁抓 50 篇；complete=True",
+  "flash_versions": 84,
   "flash_history": true,
-  "news_versions": 35,
+  "news_versions": 46,
   "news_history": true,
   "heat": null,
   "heat_complete": null
  },
- "count": 12,
- "red": 2,
+ "count": 15,
+ "red": 3,
  "items": [
+  {
+   "title": "[新聞] 星鏈限速惹禍！美民主黨提案凍資金",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798112789.A.8AD.html",
+   "push": 82,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": true
+  },
   {
    "title": "Re: [新聞] 傷敵一千、自損八百？美國《MATCH法案》",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798086185.A.C3C.html",
-   "push": 51,
+   "push": 52,
    "flash": {
     "hit": false
    },
@@ -61,6 +77,31 @@
     "hit": true,
     "title": "帆宣 澄清115年12月24日經濟日報C1版報導內容",
     "sim": 0.409,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 女股神伍德加碼台積電 單日砸3億買進約",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798107832.A.08C.html",
+   "push": 100,
+   "flash": {
+    "hit": true,
+    "title": "川普猶豫晶片管制？「女股神」伍德逆勢加碼台積電　單日豪砸近3億元",
+    "sim": 0.5,
+    "imp": 54.0,
+    "src": "yahoo_tw_stock"
+   },
+   "news": {
+    "hit": true,
+    "title": "女股神伍德加碼台積電 單日砸3億買進約2.6萬股",
+    "sim": 0.895,
     "rg": null,
     "rk": null,
     "front": false
@@ -116,7 +157,7 @@
   {
    "title": "[情報] 1224 上市外資買賣超排行",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798099763.A.348.html",
-   "push": 87,
+   "push": 93,
    "flash": {
     "hit": false
    },
@@ -124,6 +165,27 @@
     "hit": true,
     "title": "12/24上市外資及陸資買超排行前20名",
     "sim": 0.667,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 央行鬆綁房市也沒用？台經院劉佩真：2027",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798095301.A.FCA.html",
+   "push": 75,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "央行鬆綁限貸令能救市？台經院估2027「量溫價整」：區域分化將加劇！",
+    "sim": 0.348,
     "rg": null,
     "rk": null,
     "front": false
@@ -160,30 +222,9 @@
    "red": false
   },
   {
-   "title": "[新聞] 央行鬆綁房市也沒用？台經院劉佩真：2027",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798095301.A.FCA.html",
-   "push": 66,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": true,
-    "title": "央行鬆綁限貸令能救市？台經院估2027「量溫價整」：區域分化將加劇！",
-    "sim": 0.348,
-    "rg": null,
-    "rk": null,
-    "front": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": false
-  },
-  {
    "title": "[新聞] 砸2.3億買0050慘賠千萬！郭哲榮不怕了",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798099518.A.1E2.html",
-   "push": 64,
+   "push": 68,
    "flash": {
     "hit": false
    },
@@ -202,20 +243,41 @@
    "red": false
   },
   {
-   "title": "[新聞] 女股神伍德加碼台積電 單日砸3億買進約",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798107832.A.08C.html",
-   "push": 51,
+   "title": "[情報] 115年12月24日信用交易統計",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798118956.A.40B.html",
+   "push": 52,
    "flash": {
     "hit": true,
-    "title": "川普猶豫晶片管制？「女股神」伍德逆勢加碼台積電　單日豪砸近3億元",
-    "sim": 0.5,
-    "imp": 54.0,
-    "src": "yahoo_tw_stock"
+    "title": "帆宣（6196）澄清115年12月24日經濟日報C1版報導內容",
+    "sim": 0.419,
+    "imp": 45.0,
+    "src": "mops_material"
    },
    "news": {
     "hit": true,
-    "title": "女股神伍德加碼台積電 單日砸3億買進約2.6萬股",
-    "sim": 0.895,
+    "title": "帆宣 澄清115年12月24日經濟日報C1版報導內容",
+    "sim": 0.462,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 記憶體搶到2033年！三星、SK海力士長約延",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798091463.A.5CA.html",
+   "push": 50,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "記憶體搶到2033年！三星、SK海力士長約延至7年",
+    "sim": 0.927,
     "rg": null,
     "rk": null,
     "front": false

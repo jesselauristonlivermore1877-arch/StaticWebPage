@@ -1,19 +1,19 @@
 {
-"asof": "2026-12-24T13:32+00:00",
+"asof": "2026-12-24T20:07+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。同一事件第一次出現就定版，之後改判 ver+1、舊版留 hist；boot＝影子開跑當下已在的卡（first_seen 不是真的首見，事後打分不算）。",
 "count": {
-"events": 249,
-"judged": 89,
+"events": 274,
+"judged": 94,
 "tg_candidate": 3,
 "new": 1,
-"rejudged": 2
+"rejudged": 0
 },
 "by_rule": {
 "R00": {
-"n": 45,
+"n": 50,
 "dir": {
-"unknown": 45
+"unknown": 50
 }
 },
 "R07": {
@@ -67,16 +67,728 @@
 },
 "events": [
 {
+"id": "J12250407-000",
+"first_seen": "2026-12-24T20:07+00:00",
+"boot": null,
+"keys": [
+"TrumpSaysHe’llSignAIChipExportControlBil",
+"TrumpSaysWillNotVetoUSChipExportControlB",
+"TrumptosignbillrestrictingAIchipexportst",
+"VideoTrumpsignsfarmbillandcommentsonchip",
+"VideoTrumpsignsmassivefarmbill;criticize"
+],
+"ver": 0,
+"hist": [],
+"title": "Video Trump signs massive farm bill; criticizes bipartisan bill to control AI chip exports - ABC News",
+"title_en": null,
+"src": "ABC News",
+"u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9LaFRTdDJjbmhqVW0yVlFIbkdLVHZzUmJXNFFBUmk2OFdHSGhBYXBhd3NNLTJaQUpzZlJHc3llbHVuejNhcERSQ3YtRFQ?oc=5",
+"score": 20,
+"official": false,
+"n_src": 4,
+"codes": [],
+"latest": "2026-12-24T19:54+00:00",
+"last_seen": "2026-12-24T20:07+00:00"
+},
+{
+"id": "J12250332-000",
+"first_seen": "2026-12-24T19:32+00:00",
+"boot": null,
+"keys": [
+"Putin’sWarinUkraineShowsNoSignofEndingDe",
+"RussiaandUkrainelargelyobserveholidaycea",
+"UkraineandRussiaaccuseeachotherofbreachi",
+"WatchUkraineCeasefireOffersNoSignofLasti"
+],
+"ver": 0,
+"hist": [],
+"title": "Putin’s War in Ukraine Shows No Sign of Ending Despite Holiday Ceasefires",
+"title_en": null,
+"src": "彭博",
+"u": "https://www.bloomberg.com/news/newsletters/2026-12-23/putin-s-war-in-ukraine-shows-no-sign-of-ending-despite-holiday-ceasefires",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-24T18:55+00:00",
+"last_seen": "2026-12-24T20:07+00:00"
+},
+{
+"id": "J12250307-000",
+"first_seen": "2026-12-24T19:07+00:00",
+"boot": null,
+"keys": [
+"《其他電》宜特擁三大動能2027營收拚雙位數成長"
+],
+"ver": 1,
+"hist": [],
+"title": "《其他電》宜特擁三大動能 2027營收拚雙位數成長",
+"title_en": null,
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261224700885-430201",
+"score": 26,
+"official": false,
+"n_src": 2,
+"codes": [
+"2027"
+],
+"latest": "2026-12-24T01:59+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2027",
+"name": "大成鋼",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T19:07+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12250232-000",
+"first_seen": "2026-12-24T18:32+00:00",
+"boot": null,
+"keys": [
+"中信金代中國信託商業銀行日本子行TheTokyoStarBank,Limited",
+"中信金（2891）代中國信託商業銀行日本子行TheTokyoStarBank,L",
+"中信金（2891）代子公司中國信託商業銀行日本子行TheTokyoStarBan",
+"中信金（2891）公告增派子公司台灣人壽保險股份有限公司董事",
+"第一金公告本公司擬申請發行無擔保普通公司債-頭條新聞-新聞",
+"第一金將發債200億元",
+"第一金（2892）公告本公司受邀參加高盛證券2027年亞洲金融企業日",
+"第一金（2892）公告本公司擬申請發行無擔保普通公司債"
+],
+"ver": 1,
+"hist": [],
+"title": "第一金將發債200億元",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5613/9961254",
+"score": 32,
+"official": false,
+"n_src": 4,
+"codes": [
+"2891",
+"2892"
+],
+"latest": "2026-12-25T02:25+08:00",
+"last_seen": "2026-12-24T20:07+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2891",
+"name": "中信金",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+},
+{
+"code": "2892",
+"name": "第一金",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T18:32+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12250232-001",
+"first_seen": "2026-12-24T18:32+00:00",
+"boot": null,
+"keys": [
+"SpaceX傳明年砸2,500億美元買輝達晶片，享價格及供貨優惠",
+"SpaceX傳明年計劃採購約2,500億美元輝達晶片-國際",
+"SpaceX明年估買2500億美元輝達晶片紐時揭馬斯克挺黃仁勳背後盤算",
+"傳SpaceX向輝達下巨單將採購2500億美元晶片",
+"傳SpaceX向輝達下巨單將採購2500億美元晶片-新聞",
+"紐時：SpaceX明年預計採購2500億美元輝達晶片",
+"馬斯克AI布局再擴張！傳SpaceX將砸2500億美元掃貨輝達晶片|國際要聞|全",
+"馬斯克力挺黃仁勳！SpaceX傳砸2500億美元買輝達晶片專家讚：老馬識途"
+],
+"ver": 0,
+"hist": [],
+"title": "SpaceX傳明年計劃採購約2,500億美元輝達晶片- 國際",
+"title_en": null,
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261223702128-430704",
+"score": 20,
+"official": false,
+"n_src": 7,
+"codes": [],
+"latest": "2026-12-24T18:05+00:00",
+"last_seen": "2026-12-24T20:07+00:00"
+},
+{
+"id": "J12250232-002",
+"first_seen": "2026-12-24T18:32+00:00",
+"boot": null,
+"keys": [
+"AUS-brokeredChristmastrucebeginsbetweenR",
+"ChristmasTruceinUkraineMostlyHolds,SoFar",
+"UkraineandRussiatradeblameoverviolations",
+"WhataChristmastrucecouldbringRussiaandUk"
+],
+"ver": 0,
+"hist": [],
+"title": "What a Christmas truce could bring Russia and Ukraine in 2027",
+"title_en": null,
+"src": "路透",
+"u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE45UldfaWJFZ1RKc2hHYmptZEhjeUlQUXpqWk9FNWpOcmNtV3JwQ0Y3NFlIdy1lN3NnWDJrMUR2aTZqcDZ0T2NnemxlYjhka29oQlZCZXBJY2JUY3ZSVU95SjAtQmViMTg?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-24T18:00+00:00",
+"last_seen": "2026-12-24T20:07+00:00"
+},
+{
+"id": "J12250232-003",
+"first_seen": "2026-12-24T18:32+00:00",
+"boot": null,
+"keys": [
+"Meta智慧眼鏡易用於偷拍荷蘭法院禁售",
+"荷蘭法院禁止Meta在當地銷售智慧眼鏡"
+],
+"ver": 0,
+"hist": [],
+"title": "荷蘭法院禁止Meta在當地銷售智慧眼鏡",
+"title_en": null,
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261224702254-430704",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-25T01:54+08:00",
+"last_seen": "2026-12-24T20:07+00:00"
+},
+{
+"id": "J12250142-000",
+"first_seen": "2026-12-24T17:42+00:00",
+"boot": null,
+"keys": [
+"CloudfirmMegaspeedaccusedofsmugglingNvid",
+"FormerNvidiaPartnerMegaspeedFacesCrimina",
+"SingaporeToReportedlyChargeNvidiaCustome",
+"SingaporesaysMegaspeedtobechargedafterNv",
+"SingaporetochargeMegaspeed,cloudfirmatce",
+"SingaporetochargeMegaspeed,companylinked"
+],
+"ver": 0,
+"hist": [],
+"title": "Singapore says Megaspeed to be charged after Nvidia chips diversion allegations",
+"title_en": null,
+"src": "法新社",
+"u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNd2g1SWc2N0FNSlRJZEdnNnpjSk5CNUo4NWFudWwwclZFTFlla2xvcGFUeDI5RmN1Ry11bXVQSlFPS040Rjh6ajhGYWw0cW9mZXNZdHVjOE1lOUdKajV1T2pLNDZESlBaRUY1UEJ3TlFUampON0FwQWY1cENTMHdRSWh4MlVmd29EZy1uaXdsck52azFLcVJSSXZEWVI3ZUFBai1pajdwai14VGxuWXgtTnl6WkRGN3hJMXlDeUxpY3ZXejhR?oc=5",
+"score": 20,
+"official": false,
+"n_src": 5,
+"codes": [],
+"latest": "2026-12-24T16:57+00:00",
+"last_seen": "2026-12-24T20:07+00:00"
+},
+{
+"id": "J12250142-001",
+"first_seen": "2026-12-24T17:42+00:00",
+"boot": null,
+"keys": [
+"RussiaandUkrainebeginholidayceasefire",
+"Ukraine:Isthereanychanceofanextensiontot",
+"ZelenskythanksEuropeanleadersforsupporta",
+"ZelenskyyproposesextensionofRussia-Ukrai"
+],
+"ver": 0,
+"hist": [],
+"title": "Zelenskyy proposes extension of Russia-Ukraine ceasefire beyond Jan. 8: Report",
+"title_en": null,
+"src": "安納托利亞通訊社",
+"u": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPNXlSdHZiSGlvUU9GSkh4Y29GVDZ0TkRuVG9DVlJueW5VQU9KbjlpUGxXRktIdzF3Vkh3SmY1N1NUOTFEaTBzbEJfSlA0RmpVcTdsUFg3TFdZeWZ1bVZSaW1HWE4yUVVqV0dkd1VXYV93c1l6bDlPdXd0WUxZZ2U2RUZyQzFOaUpyNlpYRU04UmpFWWJqaWhkdjRhempmVmlLZ1RTa0xDTUd0NDB4eU5fU3U2d0pZNWIyb00wZG96MFVHZw?oc=5",
+"score": 20,
+"official": false,
+"n_src": 4,
+"codes": [],
+"latest": "2026-12-24T16:54+00:00",
+"last_seen": "2026-12-24T19:52+00:00"
+},
+{
+"id": "J12250042-000",
+"first_seen": "2026-12-24T16:42+00:00",
+"boot": null,
+"keys": [
+"Megaspeed將於新加坡遭起訴！涉輝達晶片非法轉運中國",
+"把輝達晶片走私到中國！傳新加坡檢方28日起訴Megaspeed",
+"新加坡28日起訴Megaspeed輝達晶片走私風波擴大",
+"輝達晶片走私案新進展！新加坡28日將起訴黃樂前東家Megaspeed",
+"輝達晶片走私醜聞擴大！新加坡政府28日將起訴Megaspeed",
+"輝達晶片走私風波延燒新加坡擬28日起訴Megaspeed"
+],
+"ver": 0,
+"hist": [],
+"title": "輝達晶片走私醜聞擴大！新加坡政府28日將起訴 Megaspeed",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5599/9960061",
+"score": 20,
+"official": false,
+"n_src": 7,
+"codes": [],
+"latest": "2026-12-24T16:34+00:00",
+"last_seen": "2026-12-24T18:22+00:00"
+},
+{
+"id": "J12250042-001",
+"first_seen": "2026-12-24T16:42+00:00",
+"boot": null,
+"keys": [
+"TesladeliversfirstCybercabbefore2027,put",
+"TesladeliversfirstCybercabtoprivatecusto",
+"TesladeliversfirstCybercabtoprivateindiv",
+"TesladeliversitsfirstCybercabtoaprivatec",
+"Tesla’sfirstCybercabprivateownertakesa‘t"
+],
+"ver": 0,
+"hist": [],
+"title": "Tesla delivers first Cybercab to private individual",
+"title_en": null,
+"src": "Yahoo Finance",
+"u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORTVCdkhRUzg4cDhxZlpvX0VrMHR3M2JaNDBFRjBYZC1oQlhhRDZUYlFadkhLbnd2djRLVHlQLVpQSFVlYUxVaXQxc1RfTGppRVhfS3FYaWhseExTQTVmSTJNclE2Z2gydnJzajhHNGRNSlpSYklUSGJseVJ0TXJvRGNERk1OS09oaF9zYzlyVVVvODlqaklkd3VSOTEtcUFSYzh2dDV2NmlmQm94?oc=5",
+"score": 20,
+"official": false,
+"n_src": 4,
+"codes": [],
+"latest": "2026-12-24T16:07+00:00",
+"last_seen": "2026-12-24T18:22+00:00"
+},
+{
+"id": "J12250042-002",
+"first_seen": "2026-12-24T16:42+00:00",
+"boot": null,
+"keys": [
+"BOJchiefhighlightsAIaskeyfactoraffecting",
+"BOJ’sUedaSeesAIasKeyFactorforTiming,Pace",
+"BankofJapanhighlightsAIaskeyfactoraffect",
+"BankofJapan’sUedaseesAIaskeyfactorforhik",
+"Japan'scentralbankchiefflagsAIaskeyfacto",
+"UedaSeesAIasKeyFactorforTiming,PaceofRat"
+],
+"ver": 0,
+"hist": [],
+"title": "Ueda Sees AI as Key Factor for Timing, Pace of Rate Hikes",
+"title_en": null,
+"src": "彭博",
+"u": "https://www.bloomberg.com/news/articles/2026-12-24/boj-s-ueda-sees-ai-as-key-factor-for-timing-pace-of-rate-hikes",
+"score": 20,
+"official": false,
+"n_src": 4,
+"codes": [],
+"latest": "2026-12-24T16:00+00:00",
+"last_seen": "2026-12-24T18:22+00:00"
+},
+{
+"id": "J12250042-003",
+"first_seen": "2026-12-24T16:42+00:00",
+"boot": null,
+"keys": [
+"BesiegedUkraineCityEntersChristmasTruceW",
+"UkrainereportslullinstrikesonfirstdayofC",
+"VideoChristmasceasefireineffectafterbrut"
+],
+"ver": 0,
+"hist": [],
+"title": "Ukraine reports lull in strikes on first day of Christmas truce",
+"title_en": null,
+"src": "法新社",
+"u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOdC1Fb2JJdjl6cE5NTlNvOXhnQVRBaHdkNl9lSmcwRGtvVWwwZFpGTTRvMFV5OVRaMEdVcnB4cXhNdWNaY3FhNXhaRUFDVUZSMHVUQ2t6eG5jdVVPdVpQU3dBSVE1M0c2WmRRc0wzMlFFWm92emV5ejdYVlppRzdXZzFNZw?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-24T15:59+00:00",
+"last_seen": "2026-12-24T18:22+00:00"
+},
+{
+"id": "J12250042-004",
+"first_seen": "2026-12-24T16:42+00:00",
+"boot": null,
+"keys": [
+"ChristmasEveTravelChallenges,2026Holiday",
+"Christmastrucetakesholdinwar-wearyUkrain",
+"Ukraine:TheChristmastrucetakeseffectafte",
+"ZelenskythanksTrumpforChristmasceasefire",
+"Zelenskyycallsfortwo-weekChristmasceasef",
+"Zelenskyycallsfortwo-weekChristmasceasfi"
+],
+"ver": 0,
+"hist": [],
+"title": "Zelensky thanks Trump for Christmas ceasefire, says Ukraine would prefer not to return to war",
+"title_en": null,
+"src": "烏克蘭國家通訊社",
+"u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNa2lEMTV2ck1pNjU5RjB6MGFkZ1pGZURjRUZJX1M1LWd6TVlWbXUzbWgwVUNjcEhWdHEtUnpNc0MwTjdxMVNfdUNVbEZXMGFIdGpmVmkyWWZ3LUxTcFpQU2dVTktTTTRORnpFVnVkUDlzOWpqZG14LUNFQ0FoVmJZOWI0bVpUdnFXaUkzdE1CT0xhcnJVWV82a1VwakZBcUxYMTFfVGtmOXlVVUNXTUF0SGNrWEJxajhmNDhtbHd0MDJyVWpEcU9HMmxvRzNqcXZHQ3dmZXhadGgzZmF3Z3NXV9IB5gFBVV95cUxQMXJkVmVFTGc4a0RPOFNzQUVYSmV1NEM4TElHTVhSZ0E2d3ZHSnp3ellWYnRuYVlJQWRQSm1yYWF2czZhLUVvaEJuY1F0b0t6Tml4SEpDMFlIMnlkMVNOT3pTVzIxMTVyWS13S1AyaHFxalJpU2VTOVdGYXRjWjE1MzZ6c0V4LUctbUprMU1UUzRTTVcxTUZZUXJTZmdVeUJocDJwWDhXamlQcFpCTFFuUlY3WVQybmpYS1VNTjZFQW0wM2dEZkppb19VUkIxenIxSmN4R00zM1RqX2pYYVBrVnpPbkFwQQ?oc=5",
+"score": 20,
+"official": false,
+"n_src": 5,
+"codes": [],
+"latest": "2026-12-24T15:27+00:00",
+"last_seen": "2026-12-24T17:07+00:00"
+},
+{
+"id": "J12250012-000",
+"first_seen": "2026-12-24T16:12+00:00",
+"boot": null,
+"keys": [
+"三大法人口袋名單曝光！連13天狂買這「電子廠」台積電單日買超近4千張僅排第十"
+],
+"ver": 1,
+"hist": [],
+"title": "三大法人口袋名單曝光！連13天狂買這「電子廠」　台積電單日買超近4千張僅排第十",
+"title_en": null,
+"src": "Yahoo 股市",
+"u": "https://tw.stock.yahoo.com/news/%E4%B8%89%E5%A4%A7%E6%B3%95%E4%BA%BA%E5%8F%A3%E8%A2%8B%E5%90%8D%E5%96%AE%E6%9B%9D%E5%85%89-%E9%80%A313%E5%A4%A9%E7%8B%82%E8%B2%B7%E9%80%99-%E9%9B%BB%E5%AD%90%E5%BB%A0-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%96%AE%E6%97%A5%E8%B2%B7%E8%B6%85%E8%BF%914%E5%8D%83%E5%BC%B5%E5%83%85%E6%8E%92%E7%AC%AC%E5%8D%81-133000002.html",
+"score": 28,
+"official": false,
+"n_src": 1,
+"codes": [
+"2330"
+],
+"latest": "2026-12-24T13:30+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T16:12+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12250012-001",
+"first_seen": "2026-12-24T16:12+00:00",
+"boot": null,
+"keys": [
+"美中貿易休戰再延半年2027年首季台股迎「AI網通＋伺服器」雙引擎"
+],
+"ver": 0,
+"hist": [],
+"title": "美中貿易休戰再延半年 2027年首季台股迎「AI 網通＋伺服器」雙引擎",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5607/9960015",
+"score": 26,
+"official": false,
+"n_src": 2,
+"codes": [],
+"latest": "2026-12-24T12:45+08:00",
+"last_seen": "2026-12-24T20:07+00:00"
+},
+{
+"id": "J12250012-002",
+"first_seen": "2026-12-24T16:12+00:00",
+"boot": null,
+"keys": [
+"買營建股變「開代操帳戶」？皇翔賣聯發科、國巨認賠3.08億吃掉前三季淨利近3成！",
+"這檔營建股成大咖韭菜！認賠賣國巨、聯發科慘遭吃掉3成淨利"
+],
+"ver": 1,
+"hist": [],
+"title": "買營建股變「開代操帳戶」？皇翔賣聯發科、國巨認賠3.08億　吃掉前三季淨利近3成！達人揭選股1關鍵指標：賺再多也不碰",
+"title_en": null,
+"src": "Yahoo 股市",
+"u": "https://tw.stock.yahoo.com/news/%E8%B2%B7%E7%87%9F%E5%BB%BA%E8%82%A1%E8%AE%8A-%E9%96%8B%E4%BB%A3%E6%93%8D%E5%B8%B3%E6%88%B6-%E7%9A%87%E7%BF%94%E8%B3%A3%E8%81%AF%E7%99%BC%E7%A7%91-%E5%9C%8B%E5%B7%A8%E8%AA%8D%E8%B3%A03-08%E5%84%84-210830497.html",
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"2454"
+],
+"latest": "2026-12-24T11:20+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2454",
+"name": "聯發科",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T16:12+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12250012-003",
+"first_seen": "2026-12-24T16:12+00:00",
+"boot": null,
+"keys": [
+"李洋親頒金控最狂！華南金連15年奪運動推手獎深耕棒球20年躍升「銀質」",
+"深耕基層棒球與體育發展！華南金控連續15年榮獲運動推手獎肯定",
+"華南金控連15年獲運動推手獎！推展類首升銀質獎深耕基層棒球20年|唐可欣|品味生"
+],
+"ver": 1,
+"hist": [],
+"title": "深耕基層棒球與體育發展！華南金控連續15年榮獲運動推手獎肯定",
+"title_en": null,
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261224701932-430301",
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"2880"
+],
+"latest": "2026-12-24T18:08+08:00",
+"last_seen": "2026-12-24T20:07+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2880",
+"name": "華南金",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T16:12+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12250012-004",
+"first_seen": "2026-12-24T16:12+00:00",
+"boot": null,
+"keys": [
+"PaloAltoNetworksStockFacesNewRisksAfterC",
+"PaloAltoNetworkstoacquireTerraSecurityto",
+"PaloAltomakesanotheracquisitiontobolster"
+],
+"ver": 0,
+"hist": [],
+"title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+"title_en": null,
+"src": "TechCrunch",
+"u": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-24T15:24+00:00",
+"last_seen": "2026-12-24T17:07+00:00"
+},
+{
+"id": "J12250012-005",
+"first_seen": "2026-12-24T16:12+00:00",
+"boot": null,
+"keys": [
+"致伸攜手鴻準台灣服務型機器人2027量產",
+"致伸攜手鴻準推動台灣服務型機器人量產目標2027進軍日本餐飲市場",
+"致伸攜手鴻準策略合作推動台灣服務型機器人進軍日本市場",
+"致伸攜鴻準攻服務型機器人進軍日本餐旅市場"
+],
+"ver": 0,
+"hist": [],
+"title": "致伸攜手鴻準推動台灣服務型機器人量產 目標2027進軍日本餐飲市場",
+"title_en": null,
+"src": "鉅亨",
+"u": "https://news.cnyes.com/news/id/6703849",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-24T23:18+08:00",
+"last_seen": "2026-12-24T16:27+00:00"
+},
+{
+"id": "J12250012-006",
+"first_seen": "2026-12-24T16:12+00:00",
+"boot": null,
+"keys": [
+"彩晶公告斥資14.54億元設立新加坡全資子公司",
+"彩晶斥14.54億元設立新加坡子公司"
+],
+"ver": 0,
+"hist": [],
+"title": "彩晶公告斥資14.54億元 設立新加坡全資子公司",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5612/9961064",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-24T15:10+00:00",
+"last_seen": "2026-12-24T16:27+00:00"
+},
+{
+"id": "J12250012-007",
+"first_seen": "2026-12-24T16:12+00:00",
+"boot": null,
+"keys": [
+"DutchCourtBansSalesOfMetaSmartGlasses",
+"DutchcourtbanssalesofMetaglassesintheNet",
+"DutchcourtordersMetatohaltsalesofsmartgl",
+"Metaorderedtohaltsalesofsmartglassesinth",
+"MetatoAppealDutchBanonSmartglassesSale",
+"SaleofMetasmartglassesbannedinNetherland"
+],
+"ver": 0,
+"hist": [],
+"title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands.",
+"title_en": null,
+"src": "路透",
+"u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONW16SWxmQ1JLRTJDUE9uOXZnc2xUODVJd0hWS2hUSFBEVXZxYVY2cnE2LVFTRFBPQ0FSSkZPWFFIRk5faFpjdGFzaE9jSEN5dE40Z2FPSW43STQzZk9rY2s0eGtvUm1oYjZ4dXRrVXVDbzVtWi0xUVRsT0lmNlFwM1ZHYnp2WFlLYmZpTmN2VmFrNzFISHE4YUdDcDhwUFdlRUlubw?oc=5",
+"score": 20,
+"official": false,
+"n_src": 5,
+"codes": [],
+"latest": "2026-12-24T16:37+00:00",
+"last_seen": "2026-12-24T19:17+00:00"
+},
+{
+"id": "J12250012-008",
+"first_seen": "2026-12-24T16:12+00:00",
+"boot": null,
+"keys": [
+"DowJonesToday:ChinaTradeTruceLiftsTech,b",
+"StocksgetChristmasliftfromUS-Chinatradet",
+"US,ChinatradetrucelendsChristmaslifttost",
+"US-ChinaTradeTruce,TechRallyLiftSentimen",
+"US-ChinatradetrucegivesstocksChristmasli",
+"USstockfuturesriseasUS-Chinatradetruceli"
+],
+"ver": 0,
+"hist": [],
+"title": "US, China trade truce lends Christmas lift to stocks",
+"title_en": null,
+"src": "路透",
+"u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSTV0bERUNHV5QVIxUUswY01oa2dLVGxHSlVUUHR5VXgzRGZLRTJhbERqM0tCSVJrWjVTY2ZnWXRJZW10UUlyVW1DY1M3M0ZwcmpfNWFZUGlvNU0yMVpTeDV1YmVtQWFCODYyd3pEN2dTdHFVVE13UzZHZi10QTlTaU9rYw?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-24T14:25+00:00",
+"last_seen": "2026-12-24T16:27+00:00"
+},
+{
+"id": "J12250012-009",
+"first_seen": "2026-12-24T16:12+00:00",
+"boot": null,
+"keys": [
+"BessentandGreerannouncesix-monthextensio",
+"U.S.,ChinaExtendTradeTrucefor6Months.Wha",
+"U.S.,ChinaextendtradetrucebysixmonthsasT",
+"US,Chinaagreetoextendtradetruceforanothe",
+"US,ChinatoExtendTradeTruceBySixMonths,Be",
+"USandChinaAgreetoExtendTradeTrucebyAnoth",
+"USandChinaagree6-monthextensiontotradetr",
+"WhytheUS-ChinaTradeTruceWasExtendedbySix"
+],
+"ver": 0,
+"hist": [],
+"title": "US, China to Extend Trade Truce By Six Months, Bessent Says",
+"title_en": null,
+"src": "彭博",
+"u": "https://www.bloomberg.com/news/videos/2026-12-24/the-china-show-12-24-2026-video",
+"score": 20,
+"official": false,
+"n_src": 17,
+"codes": [],
+"latest": "2026-12-24T16:50+00:00",
+"last_seen": "2026-12-24T19:17+00:00"
+},
+{
+"id": "J12250012-010",
+"first_seen": "2026-12-24T16:12+00:00",
+"boot": null,
+"keys": [
+"Holidaytravelfacesmajorchaos.And,tempora",
+"Russiadeclares3ceasefireswithUkrainecove",
+"TrumphopestemporaryUkraine-Russiaceasefi"
+],
+"ver": 0,
+"hist": [],
+"title": "Trump hopes temporary Ukraine-Russia ceasefire will pave way for lasting peace",
+"title_en": null,
+"src": "烏克蘭國家通訊社",
+"u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOdmZwQUlvM0kzMm5qdVVma0VjUm1EXzdxRl9pMXNFdVhVaUdQcTNKNi1aZDBUd1lrOGN5ajViUGRfWTJIZXpXSEFLWHVqYkJ3eXJDc2Z4RFBoeDBhQVd5WFlfRWxPM3JGbmd6QmVKU1dIWnR1WFFlOG5ZOUFxeWZBWUpOeHZpaXJTT2tpOE9XYUdkeG1KSV94UHVfNl93ZW90X0t1OXFZN1Q3TlI4bENpOVk2LXRNckZGR1FrT08xSXFQMzNhZXcwUDJfcG3SAdIBQVVfeXFMTzZ3b2RDMHNhRWliNjE4T3MxNWZ2R0QzZGEwMDgxQVNtay1MNDN4TEtoMFZjU25YVndHZnAyN3RRWnBfM1MtQlpXQWdOemRYeXRIZzB3d0t5SVVERmUxUDhLOV8wd29SdHM3ckdCLW5saEV5Q0hnSENTZ2dBNFVoZlR1TnI2WFMxNGEySGI0UExwWDVZSmRIcnRkRjdOdi1PVDNoUnJwZHRqZzZEREtLVU1id2hYQjlsbWdJVnBRYnVBeG16R0pZM01zZzN4cjQzWU13?oc=5",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-24T14:14+00:00",
+"last_seen": "2026-12-24T16:27+00:00"
+},
+{
 "id": "J12242132-000",
 "first_seen": "2026-12-24T13:32+00:00",
 "boot": null,
 "keys": [
 "運動推手獎長榮航空、華航獲金質獎及長期贊助獎",
 "重量級應援團潘政琮、王冠閎共同見證長榮航蟬聯運動推手獎",
+"長榮航勇奪運動推手雙獎",
 "長榮航空再度蟬聯「運動推手獎」《金質獎》和《長期贊助獎》潘政琮、鄭怡靜、王冠閎、",
 "長榮航空再度蟬聯「運動推手獎」《金質獎》和《長期贊助獎》潘政琮、鄭怡靜等六位體壇",
 "長榮航空連4年獲運動推手金質獎潘政琮、鄭怡靜等選手齊聚見證",
-"長榮航連四年奪運動推手金質獎潘政琮、鄭怡靜等六好手齊聚"
+"長榮航連四年奪運動推手金質獎潘政琮、鄭怡靜等六好手齊聚",
+"長榮航長期贊助台灣體育發展蟬聯「運動推手獎」二大獎項"
 ],
 "ver": 1,
 "hist": [],
@@ -86,12 +798,12 @@
 "u": "https://www.ctee.com.tw/news/20261224701967-430503",
 "score": 40,
 "official": false,
-"n_src": 5,
+"n_src": 6,
 "codes": [
 "2618"
 ],
-"latest": "2026-12-24T12:23+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"latest": "2026-12-25T01:25+08:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -135,7 +847,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-24T04:19+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -169,7 +881,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T10:29+00:00",
-"last_seen": "2026-12-24T13:32+00:00"
+"last_seen": "2026-12-24T20:07+00:00"
 },
 {
 "id": "J12241932-002",
@@ -189,7 +901,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T02:31+00:00",
-"last_seen": "2026-12-24T13:32+00:00"
+"last_seen": "2026-12-24T20:07+00:00"
 },
 {
 "id": "J12241932-003",
@@ -209,7 +921,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T02:17+00:00",
-"last_seen": "2026-12-24T13:32+00:00"
+"last_seen": "2026-12-24T20:07+00:00"
 },
 {
 "id": "J12241917-000",
@@ -218,8 +930,10 @@
 "keys": [
 "聯發科執行長蔡力行入選《經濟學人》全球頂尖CEO",
 "聯發科執行長蔡力行獲《經濟學人》肯定！列全球頂尖CEO第4名",
+"聯發科蔡力行入選最佳CEO帶領公司由手機晶片跨足AI創造亮眼股東報酬",
 "聯發科蔡力行獲《經濟學人》肯定全球最佳CEO評選名列第4",
 "聯發科蔡力行獲《經濟學人》肯定名列全球最佳CEO第4名",
+"聯發科蔡力行獲《經濟學人》肯定，市值突破2,000億美元！轉型績效顯現，2027",
 "蔡力行帶領聯發科布局AI獲經濟學人頂尖CEO肯定",
 "蔡力行躋身全球最佳CEO第四強《經濟學人》肯定聯發科AI轉型有成",
 "蔡力行躋身全球最佳CEO第四強《經濟學人》肯定聯發科AI轉型有成|科技產業|產經"
@@ -232,12 +946,12 @@
 "u": "https://tw.news.yahoo.com/%E8%81%AF%E7%99%BC%E7%A7%91%E5%9F%B7%E8%A1%8C%E9%95%B7%E8%94%A1%E5%8A%9B%E8%A1%8C%E7%8D%B2-%E7%B6%93%E6%BF%9F%E5%AD%B8%E4%BA%BA-%E8%82%AF%E5%AE%9A-%E5%88%97%E5%85%A8%E7%90%83%E9%A0%82%E5%B0%96-ceo%E7%AC%AC4%E5%90%8D-104805325.html",
 "score": 40,
 "official": false,
-"n_src": 5,
+"n_src": 6,
 "codes": [
 "2454"
 ],
-"latest": "2026-12-24T12:00+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"latest": "2026-12-25T01:32+08:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -341,7 +1055,7 @@
 "6035"
 ],
 "latest": "2026-12-24T10:22+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -396,7 +1110,7 @@
 "2881"
 ],
 "latest": "2026-12-24T18:32+08:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -442,7 +1156,7 @@
 "2515"
 ],
 "latest": "2026-12-24T08:58+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -486,7 +1200,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T00:00+08:00",
-"last_seen": "2026-12-24T12:47+00:00"
+"last_seen": "2026-12-24T20:07+00:00"
 },
 {
 "id": "J12241617-000",
@@ -508,7 +1222,7 @@
 "6428"
 ],
 "latest": "2026-12-24T07:54+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -554,7 +1268,7 @@
 "7427"
 ],
 "latest": "2026-12-24T07:43+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -598,7 +1312,7 @@
 "4564"
 ],
 "latest": "2026-12-24T07:11+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -644,7 +1358,7 @@
 "5356"
 ],
 "latest": "2026-12-24T07:00+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -688,14 +1402,14 @@
 "title_en": null,
 "src": "新頭殼",
 "u": "https://newtalk.tw/news/view/2026-12-23/1078374",
-"score": 50,
+"score": 60,
 "official": false,
 "n_src": 6,
 "codes": [
 "2330"
 ],
 "latest": "2026-12-24T11:29+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T19:52+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -739,7 +1453,7 @@
 "910861"
 ],
 "latest": "2026-12-24T06:04+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -783,7 +1497,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T06:08+00:00",
-"last_seen": "2026-12-24T13:32+00:00"
+"last_seen": "2026-12-24T15:57+00:00"
 },
 {
 "id": "J12241313-000",
@@ -822,14 +1536,14 @@
 "title_en": null,
 "src": "公開資訊觀測站",
 "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
-"score": 56,
+"score": 66,
 "official": true,
 "n_src": 2,
 "codes": [
 "6196"
 ],
 "latest": "2026-12-24T04:29+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -873,7 +1587,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-24T03:00+08:00",
-"last_seen": "2026-12-24T13:32+00:00"
+"last_seen": "2026-12-24T14:57+00:00"
 },
 {
 "id": "J12241137-000",
@@ -894,7 +1608,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-24T01:38+00:00",
-"last_seen": "2026-12-24T04:57+00:00"
+"last_seen": "2026-12-24T20:07+00:00"
 },
 {
 "id": "J12241033-000",
@@ -964,7 +1678,7 @@
 "3563"
 ],
 "latest": "2026-12-24T02:24+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -998,6 +1712,7 @@
 "台積電ADR收盤漲0.8%台指期上漲798點",
 "台股今天拚反彈？台指期夜盤強彈近800點台積電期貨收漲2.65%",
 "台股反彈！開盤漲189點台積電漲45元",
+"台股收漲768點站回38000點大關台積電漲55元",
 "快訊／市場期待耶誕老人行情！費半、台積電ADR走低台指期漲397點",
 "美中貿易休戰延長6個月！美股道瓊漲0.65%重返5萬點台積電ADR漲近1%",
 "美中貿易休戰延長美股四大指數全面收紅.台積電ADR收漲0.8%",
@@ -1007,10 +1722,10 @@
 ],
 "ver": 1,
 "hist": [],
-"title": "快訊／市場期待耶誕老人行情！費半、台積電ADR走低　台指期漲397點",
+"title": "台積電ADR23日上漲2.76美元漲幅0.80%折台股2315.73元",
 "title_en": null,
 "src": "Yahoo 股市",
-"u": "https://tw.news.yahoo.com/%E5%BF%AB%E8%A8%8A-%E5%B8%82%E5%A0%B4%E6%9C%9F%E5%BE%85%E8%80%B6%E8%AA%95%E8%80%81%E4%BA%BA%E8%A1%8C%E6%83%85-%E8%B2%BB%E5%8D%8A-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E8%B5%B0%E4%BD%8E-%E5%8F%B0%E6%8C%87%E6%9C%9F%E6%BC%B2397%E9%BB%9E-165100874.html",
+"u": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BBadr23%E6%97%A5%E4%B8%8A%E6%BC%B22-76%E7%BE%8E%E5%85%83%E6%BC%B2%E5%B9%850-80-%E6%8A%98%E5%8F%B0%E8%82%A12315-73%E5%85%83-215131306.html",
 "score": 40,
 "official": false,
 "n_src": 9,
@@ -1019,10 +1734,10 @@
 "2308",
 "2317",
 "2330",
-"3038"
+"3711"
 ],
-"latest": "2026-12-24T10:35+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"latest": "2026-12-24T14:41+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -1080,7 +1795,7 @@
 "9933"
 ],
 "latest": "2026-12-24T01:49+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1168,7 +1883,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T00:03+00:00",
-"last_seen": "2026-12-24T13:32+00:00"
+"last_seen": "2026-12-24T15:57+00:00"
 },
 {
 "id": "J12240632-000",
@@ -1188,7 +1903,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T21:30+00:00",
-"last_seen": "2026-12-24T13:32+00:00"
+"last_seen": "2026-12-24T15:57+00:00"
 },
 {
 "id": "J12240602-000",
@@ -1293,7 +2008,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T19:00+00:00",
-"last_seen": "2026-12-24T13:32+00:00"
+"last_seen": "2026-12-24T15:57+00:00"
 },
 {
 "id": "J12240317-001",
@@ -1313,7 +2028,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T03:00+08:00",
-"last_seen": "2026-12-24T13:32+00:00"
+"last_seen": "2026-12-24T15:57+00:00"
 },
 {
 "id": "J12240037-000",
@@ -1333,7 +2048,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T00:15+08:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1367,7 +2082,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T16:03+00:00",
-"last_seen": "2026-12-24T13:32+00:00"
+"last_seen": "2026-12-24T15:57+00:00"
 },
 {
 "id": "J12240037-002",
@@ -1387,7 +2102,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T15:39+00:00",
-"last_seen": "2026-12-24T11:17+00:00"
+"last_seen": "2026-12-24T15:57+00:00"
 },
 {
 "id": "J12240002-000",
@@ -1502,7 +2217,7 @@
 "6935"
 ],
 "latest": "2026-12-24T08:56+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1544,18 +2259,18 @@
 ],
 "ver": 1,
 "hist": [],
-"title": "中華電每名員工將發3萬元激勵金 歷年新高",
+"title": "歷年最高！中華電董事會拍板 發放一次性激勵金3萬",
 "title_en": null,
-"src": "中央社",
-"u": "https://www.cna.com.tw/news/afe/202612230363.aspx",
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261223702189-430503",
 "score": 40,
 "official": false,
-"n_src": 7,
+"n_src": 5,
 "codes": [
 "2412"
 ],
-"latest": "2026-12-24T01:48+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"latest": "2026-12-24T01:24+08:00",
+"last_seen": "2026-12-24T14:57+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1597,7 +2312,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T21:45+08:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1631,7 +2346,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T21:45+08:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -1698,7 +2413,7 @@
 "5289"
 ],
 "latest": "2026-12-23T11:54+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1824,7 +2539,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T08:42+00:00",
-"last_seen": "2026-12-24T11:17+00:00"
+"last_seen": "2026-12-24T15:57+00:00"
 },
 {
 "id": "J12231932-001",
@@ -1845,7 +2560,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T11:24+08:00",
-"last_seen": "2026-12-24T13:32+00:00"
+"last_seen": "2026-12-24T20:07+00:00"
 },
 {
 "id": "J12231932-002",
@@ -1946,7 +2661,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-24T20:39+08:00",
-"last_seen": "2026-12-24T13:32+00:00"
+"last_seen": "2026-12-24T15:57+00:00"
 },
 {
 "id": "J12231932-007",
@@ -2006,18 +2721,18 @@
 ],
 "ver": 1,
 "hist": [],
-"title": "長榮航擬斥資67億美元 增購16架波音787-9客機",
+"title": "長榮航大手筆擴機隊 增購16架波音787-9 持續汰舊換新、擴大航網",
 "title_en": null,
-"src": "中央社",
-"u": "https://www.cna.com.tw/news/afe/202612230361.aspx",
-"score": 40,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/10871/9958926",
+"score": 32,
 "official": false,
-"n_src": 7,
+"n_src": 4,
 "codes": [
 "2618"
 ],
 "latest": "2026-12-24T00:49+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T18:07+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2139,8 +2854,14 @@
 "first_seen": "2026-12-23T11:17+00:00",
 "boot": null,
 "keys": [
+"KremlinvowsimmediateresponsetoChristmasc",
+"RussiaAttacksUkraineAheadofChristmasTruc",
 "RussialaunchesheavymissileattackonUkrain",
+"Russiandrones,missileshitUkraineinhoursb",
+"RussianmissileattacksonUkrainekillatleas",
+"RussianmissilebarrageskillciviliansinUkr",
 "Russianstrikeskillatleast10inUkraineonev",
+"Russianstrikeskillatleast19inUkraine,hou",
 "RussiastrikeUkraine:Atleast10pipodiefore",
 "Ukraine:WavesofRussianmissileslaunchesho"
 ],
@@ -2152,10 +2873,10 @@
 "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPelVOcUJIZU1CdndDc0kweGRNUkxSUWdFUjZrUWUzUFpYekhMSEdxa3Mta0NLLTdvQmpGdWUwNks5d3p4MHZJME1KZHl1Z1dadzJ4Y1VmVW5JLXo0V0h5STJ1Mk5LbVVYTGJWNjhQbElRSjF6QW1FS2RTQW5sdHl6LXlweVdCa1lPSW5NREI3Nmd4NHRUZFllT3VMeXdMYXFmZE1udXpCMmlNdDBkY1AwSVBoQ201N2lDaWZZeUZ3N09VSjB6?oc=5",
 "score": 20,
 "official": false,
-"n_src": 3,
+"n_src": 13,
 "codes": [],
-"latest": "2026-12-23T10:54+00:00",
-"last_seen": "2026-12-23T11:17+00:00"
+"latest": "2026-12-24T17:13+00:00",
+"last_seen": "2026-12-24T20:07+00:00"
 },
 {
 "id": "J12231901-000",
@@ -2177,7 +2898,7 @@
 "8443"
 ],
 "latest": "2026-12-23T10:37+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2223,7 +2944,7 @@
 "9957"
 ],
 "latest": "2026-12-23T10:29+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2364,6 +3085,7 @@
 "first_seen": "2026-12-23T10:17+00:00",
 "boot": null,
 "keys": [
+"1/14登場！台積電法說3焦點受矚",
 "台積電公告本公司115年第四季法人說明會將於116年1月14日召開-台股-新聞",
 "台積電發行116年度第1期無擔保普通公司債，合計69億元",
 "台積電發行116年度第1期無擔保普通公司債，合計69億元-頭條新聞-新聞",
@@ -2378,14 +3100,14 @@
 "title_en": null,
 "src": "經濟日報",
 "u": "https://money.udn.com/money/story/5612/9960613",
-"score": 32,
+"score": 40,
 "official": false,
-"n_src": 4,
+"n_src": 5,
 "codes": [
 "2330"
 ],
-"latest": "2026-12-24T08:26+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"latest": "2026-12-25T03:00+08:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2473,7 +3195,7 @@
 "2023"
 ],
 "latest": "2026-12-23T10:28+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2579,23 +3301,14 @@
 "京元電子董事會通過公司及子公司116年資本支出，計392.03億元-頭條新聞-新",
 "京元電子（2449）公告本公司董事會通過本公司及子公司民國116年資本支出",
 "京元電子（2449）更正本公司115年第二季及115年第三季合併財務報告及iXB",
+"京元電明年資本支出392億元、年減21％2028年前先進測試擴產不停歇",
+"京元電明年資本支出392億元續擴HPC測試產能",
+"京元電明年資本支出縮水21.6％法人為何從中看出營運大利多？",
 "盟立公告本公司董事會通過民國116年資本支出-頭條新聞-新聞"
 ],
-"ver": 1,
-"hist": [],
-"title": "京元電子明年資本支出392億元 看好未來三年投資規模較過往顯著提升",
-"title_en": null,
-"src": "鉅亨",
-"u": "https://news.cnyes.com/news/id/6702767",
-"score": 24,
-"official": false,
-"n_src": 3,
-"codes": [
-"2449"
-],
-"latest": "2026-12-23T09:02+00:00",
-"last_seen": "2026-12-23T09:17+00:00",
-"j": {
+"ver": 2,
+"hist": [
+{
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
 "judge_targets": [
@@ -2615,6 +3328,45 @@
 "有數字+10"
 ],
 "judge_ts": "2026-12-23T09:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"ver": 1
+}
+],
+"title": "京元電明年資本支出392億元 續擴HPC測試產能",
+"title_en": null,
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261223701528-430501",
+"score": 40,
+"official": false,
+"n_src": 8,
+"codes": [
+"2449"
+],
+"latest": "2026-12-24T03:00+08:00",
+"last_seen": "2026-12-24T16:12+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "2449",
+"name": "京元電子",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 75,
+"judge_conf_lv": "高",
+"judge_why": "R10：資本支出／租賃／併購金額公告，無獲利對照→中性",
+"judge_rule": "R10",
+"judge_plus": [
+"8家+10",
+"有數字+10"
+],
+"judge_ts": "2026-12-24T16:12+00:00",
 "judge_horizon": "event",
 "tg_candidate": false,
 "score_after": null
@@ -2782,7 +3534,7 @@
 "6279"
 ],
 "latest": "2026-12-23T08:53+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2816,28 +3568,30 @@
 "《半導體》京元電子2027年資本支出392億元持續擴充HPC測試產能",
 "京元電子公告本公司董事會通過本公司及子公司民國116年資本支出-頭條新聞-新聞",
 "京元電子明年資本支出392億元看好未來三年投資規模較過往顯著提升",
+"京元電子董事會通過公司及子公司116年資本支出，計392.03億元-頭條新聞-新",
 "京元電子（2449）公告本公司董事會通過本公司及子公司民國116年資本支出",
 "京元電子（2449）更正本公司115年第二季及115年第三季合併財務報告及iXB",
 "京元電明年資本支出392億元、年減21％2028年前先進測試擴產不停歇",
 "京元電明年資本支出392億元續擴HPC測試產能",
 "京元電明年資本支出維持高檔達392億元AI測試設備投資力道不減",
+"京元電明年資本支出縮水21.6％法人為何從中看出營運大利多？",
 "京元電董事會拍板2027年資本支出392億元持續擴充高效能運算測試產能",
 "京元電：明年資本支出392億擴高效能晶片測試產能"
 ],
 "ver": 1,
 "hist": [],
-"title": "京元電子明年資本支出392億元 看好未來三年投資規模較過往顯著提升",
+"title": "京元電明年資本支出392億元 續擴HPC測試產能",
 "title_en": null,
-"src": "鉅亨",
-"u": "https://news.cnyes.com/news/id/6702767",
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261223701528-430501",
 "score": 40,
 "official": false,
-"n_src": 10,
+"n_src": 8,
 "codes": [
 "2449"
 ],
-"latest": "2026-12-23T13:08+00:00",
-"last_seen": "2026-12-24T07:47+00:00",
+"latest": "2026-12-24T03:00+08:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2885,7 +3639,7 @@
 "7883"
 ],
 "latest": "2026-12-23T08:14+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3153,7 +3907,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T06:23+00:00",
-"last_seen": "2026-12-24T11:17+00:00"
+"last_seen": "2026-12-24T15:57+00:00"
 },
 {
 "id": "J12231447-001",
@@ -3220,7 +3974,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-23T05:41+00:00",
-"last_seen": "2026-12-24T13:32+00:00"
+"last_seen": "2026-12-24T15:57+00:00"
 },
 {
 "id": "J12231358-000",
@@ -3282,7 +4036,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T04:29+00:00",
-"last_seen": "2026-12-24T11:17+00:00"
+"last_seen": "2026-12-24T15:57+00:00"
 },
 {
 "id": "J12231342-002",
@@ -3741,7 +4495,7 @@
 "4540"
 ],
 "latest": "2026-12-23T04:04+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T15:57+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3786,7 +4540,7 @@
 "6753"
 ],
 "latest": "2026-12-23T03:44+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T15:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4059,7 +4813,7 @@
 "9802"
 ],
 "latest": "2026-12-23T03:34+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T15:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4189,7 +4943,7 @@
 "2428"
 ],
 "latest": "2026-12-23T02:54+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T14:22+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6400,6 +7154,8 @@
 "【新新聞】美國下重手開黑名單台灣AI灰色轉運鏈竟與遭通緝的銀樓洗錢犯有關|林上祚",
 "【重磅快評】出口管制法案來勢洶洶美中誰是紙老虎？",
 "不受「出口管制黑名單」影響台股站上「39K」新台幣開升走升",
+"不怕晶片法案！女股神伍德單日砸3億加碼台積電狂掃2.6萬股",
+"不是中國製造!川普改口澄清晶片都來自台灣：魏哲家掌握全球近100%市場",
 "中國擬收緊稀土出口管制美國稀土礦股應聲飆漲",
 "優必達遭納入美國實體管制清單恐掀寒蟬效應|產業熱點|產業",
 "出口管制現代化法案中不排除稀土禁運",
@@ -6413,15 +7169,13 @@
 "台灣淪輝達晶片走私轉運核心？台企「長頴」列美黑名單AIT半年前早示警：金額逾2億",
 "周末精選／普發萬元最快1月底前入帳美國安黑名單驚見十台廠、記憶體三陰影籠罩|政經",
 "外媒：傳中國考慮全面禁止稀土出口反制美國晶片法案",
+"女股神伍德加碼台積電單日砸3億買進約2.6萬股",
 "川普憂晶片出口管制法案傷害產業是否簽署「再看看」",
 "川普改口澄清：魏哲家掌握全球近100%市場晶片都來自台灣",
 "川普改口：晶片都來自台灣魏哲家掌握全球近100％市場",
-"川普說「再看看」！不動用否決權就能封殺美晶片出口管制法案？",
-"川普質疑晶片出口管制法案！警告晶片股恐大跌未承諾簽署",
-"從輝達B300到物流報關！他拆解美國黑名單驚見台灣AI灰色轉運鏈",
-"德晉科技遭列管制清單和海投資火速辭董事及法人代表"
+"川普暗示傾向否決晶片管制法案！輝達、台積電供應鏈再掀變數"
 ],
-"ver": 301,
+"ver": 313,
 "hist": [
 {
 "judge_dir": "mixed",
@@ -6443,11 +7197,11 @@
 "官方+15",
 "13家+10"
 ],
-"judge_ts": "2026-12-24T12:17+00:00",
+"judge_ts": "2026-12-24T15:32+00:00",
 "judge_horizon": "event",
 "tg_candidate": true,
 "score_after": null,
-"ver": 296
+"ver": 308
 },
 {
 "judge_dir": "unknown",
@@ -6466,11 +7220,11 @@
 "judge_why": "R00：規則都沒命中，待確認",
 "judge_rule": "R00",
 "judge_plus": [],
-"judge_ts": "2026-12-24T12:17+00:00",
+"judge_ts": "2026-12-24T15:32+00:00",
 "judge_horizon": "event",
 "tg_candidate": false,
 "score_after": null,
-"ver": 297
+"ver": 309
 },
 {
 "judge_dir": "mixed",
@@ -6492,11 +7246,11 @@
 "官方+15",
 "13家+10"
 ],
-"judge_ts": "2026-12-24T12:47+00:00",
+"judge_ts": "2026-12-24T15:47+00:00",
 "judge_horizon": "event",
 "tg_candidate": true,
 "score_after": null,
-"ver": 298
+"ver": 310
 },
 {
 "judge_dir": "unknown",
@@ -6515,11 +7269,11 @@
 "judge_why": "R00：規則都沒命中，待確認",
 "judge_rule": "R00",
 "judge_plus": [],
-"judge_ts": "2026-12-24T12:47+00:00",
+"judge_ts": "2026-12-24T15:47+00:00",
 "judge_horizon": "event",
 "tg_candidate": false,
 "score_after": null,
-"ver": 299
+"ver": 311
 },
 {
 "judge_dir": "mixed",
@@ -6541,11 +7295,11 @@
 "官方+15",
 "13家+10"
 ],
-"judge_ts": "2026-12-24T13:32+00:00",
+"judge_ts": "2026-12-24T15:57+00:00",
 "judge_horizon": "event",
 "tg_candidate": true,
 "score_after": null,
-"ver": 300
+"ver": 312
 }
 ],
 "title": "受黃仁勳婚外情醜聞、晶片走私案拖累! 標準普爾將輝達信用評級下調至AA-",
@@ -6554,12 +7308,12 @@
 "u": "https://newtalk.tw/news/view/2026-12-23/1078389",
 "score": 40,
 "official": false,
-"n_src": 21,
+"n_src": 20,
 "codes": [
 "2330"
 ],
-"latest": "2026-12-24T19:30+08:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"latest": "2026-12-24T20:00+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6577,7 +7331,7 @@
 "judge_why": "R00：規則都沒命中，待確認",
 "judge_rule": "R00",
 "judge_plus": [],
-"judge_ts": "2026-12-24T13:32+00:00",
+"judge_ts": "2026-12-24T15:57+00:00",
 "judge_horizon": "event",
 "tg_candidate": false,
 "score_after": null
@@ -7003,6 +7757,7 @@
 "keys": [
 "乾瞻（7898）公告本公司董事長辭任",
 "健椿公告本公司獨立董事辭任-頭條新聞-新聞",
+"健椿公告本公司獨立董事辭任功能性委員會職務-頭條新聞-新聞",
 "健椿（4561）公告本公司獨立董事辭任",
 "健椿（4561）公告本公司獨立董事辭任功能性委員會職務",
 "全家公告本公司獨立董事辭任-頭條新聞-新聞",
@@ -7012,7 +7767,7 @@
 ],
 "ver": 1,
 "hist": [],
-"title": "宇辰系統（7813）公告本公司董事辭任",
+"title": "全家（5903）公告本公司獨立董事辭任",
 "title_en": null,
 "src": "公開資訊觀測站",
 "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
@@ -7021,12 +7776,10 @@
 "n_src": 2,
 "codes": [
 "4561",
-"5903",
-"7813",
-"7898"
+"5903"
 ],
 "latest": "2026-12-24T05:02+00:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -7857,14 +8610,14 @@
 "title_en": null,
 "src": "Yahoo 股市",
 "u": "https://tw.stock.yahoo.com/news/%E6%8A%84%E5%BA%95%E8%A8%8A%E8%99%9F%E4%BE%86%E4%BA%86-%E5%A4%96%E5%AA%92%E6%9B%9D%E5%8F%B0%E7%A9%8D%E9%9B%BB2%E8%91%A3%E4%BA%8B%E8%B2%B7%E9%80%B2adr-%E6%8A%95%E8%B3%87%E9%87%91%E9%A1%8D%E9%80%BE2600%E8%90%AC-235030738.html",
-"score": 34,
+"score": 24,
 "official": false,
 "n_src": 3,
 "codes": [
 "2330"
 ],
 "latest": "2026-12-24T11:25+08:00",
-"last_seen": "2026-12-24T13:32+00:00",
+"last_seen": "2026-12-24T20:07+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
