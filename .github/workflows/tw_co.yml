@@ -1,5 +1,6 @@
 # tw_co.yml ─ 台股公司整合資料：逐字稿／帳本一推上就重產該公司報告＋Gemini 逐字稿結構化摘要（E171，12-15）
-#   觸發：① W 推新逐字稿 docs/data/ir/tr/**（法說結束）② 每天台北 11:20（guidance.yml 10:00 之後；補 Gemini 摘要，免費額度、每班最多 6 份）
+#   觸發：① W 推新逐字稿 docs/data/ir/tr/**（法說結束）、人工改 docs/data/ir/<代號>.json（錄音重點／指引更正）
+#         （guidance.yml 用內建權杖推的 ir 檔不會觸發 push 事件 → 由 ② 11:20 那班 --changed 接手；同時間多次推送由 concurrency 收成 1 班執行＋1 班排隊）② 每天台北 11:20（guidance.yml 10:00 之後；補 Gemini 摘要，免費額度、每班最多 6 份）
 #         ③ 手動。月營收、季報由每日戰情更新 daily.yml「台股公司整合資料」那一步觸發（--changed 指紋比對）。
 #   Gemini 只走 GEMINI_API_KEY 免費額度（guidance.py 同一套 gemini_quota：撞 429 當天不再打）；摘要原話、數字逐字核對才存。
 #   不打其他網路；只寫 data/tw_co/trsum、docs/data/tw_co。
@@ -7,7 +8,7 @@ name: 台股公司整合資料
 on:
   push:
     branches: [main]
-    paths: ["docs/data/ir/tr/**", "docs/data/ir/targets.json"]
+    paths: ["docs/data/ir/tr/**", "docs/data/ir/*.json"]   # 12-24 W：加 ir/<代號>.json（含 targets.json）；tw_co.py 指紋多「法說內容」，--changed 只重產改到的那家
   schedule:
     - cron: "20 3 * * *"
   workflow_dispatch:
