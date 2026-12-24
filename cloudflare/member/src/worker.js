@@ -124,7 +124,8 @@ ${line ? `<a class="btn line" href="/auth/line">用 LINE 登入</a><div class="n
        : `<p>請用 GEA 給你的<b>專屬登入連結</b>進入。</p>`}
 <div class="note" style="margin-top:16px;border-top:1px solid var(--line);padding-top:10px">連結遺失、換手機或會員到期，請聯絡 GEA。</div>`, st);
 }
-const expiredPage = m => page("GEA 會員已到期", `<p class="err"><b>${m.on_ && !m.deleted ? "會員已到期" : "會員已停用"}</b>${m.on_ && !m.deleted ? `（到期日 ${esc(m.exp)}）` : ""}。</p><p class="note">續約後由 GEA 延長到期日，重新整理就能進入。</p><a class="btn go" href="/logout">回登入畫面</a>`, 403);
+const expiredPage = m => { const off = !m.on_ || !!m.deleted;                       // E206：停用的標題與說明跟「到期」分開寫
+  return page(off ? "GEA 會員已停用" : "GEA 會員已到期", `<p class="err"><b>${off ? "會員已停用" : "會員已到期"}</b>${off ? "" : `（到期日 ${esc(m.exp)}）`}。</p><p class="note">${off ? "請聯絡 GEA。" : "續約後由 GEA 延長到期日，重新整理就能進入。"}</p><a class="btn go" href="/logout">回登入畫面</a>`, 403); };
 
 // ───────── 身分 ─────────
 const valid = m => m && m.on_ === 1 && !m.deleted && m.exp >= today();
