@@ -1,15 +1,27 @@
 {
-"asof": "2026-12-24T06:47+00:00",
+"asof": "2026-12-24T07:02+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。同一事件第一次出現就定版，之後改判 ver+1、舊版留 hist；boot＝影子開跑當下已在的卡（first_seen 不是真的首見，事後打分不算）。",
 "count": {
-"events": 233,
-"judged": 77,
+"events": 235,
+"judged": 79,
 "tg_candidate": 2,
-"new": 0,
+"new": 2,
 "rejudged": 2
 },
 "by_rule": {
+"R10": {
+"n": 7,
+"dir": {
+"neutral": 7
+}
+},
+"R00": {
+"n": 39,
+"dir": {
+"unknown": 39
+}
+},
 "R07": {
 "n": 10,
 "dir": {
@@ -20,12 +32,6 @@
 "n": 12,
 "dir": {
 "unknown": 12
-}
-},
-"R00": {
-"n": 38,
-"dir": {
-"unknown": 38
 }
 },
 "R09": {
@@ -44,12 +50,6 @@
 "n": 3,
 "dir": {
 "neg": 3
-}
-},
-"R10": {
-"n": 6,
-"dir": {
-"neutral": 6
 }
 },
 "R08": {
@@ -73,6 +73,98 @@
 },
 "events": [
 {
+"id": "J12241502-000",
+"first_seen": "2026-12-24T07:02+00:00",
+"boot": null,
+"keys": [
+"協益（5356）代子公司SIRFA(BVI)CO.,LTD.公告處分協益電子(蘇"
+],
+"ver": 1,
+"hist": [],
+"title": "協益（5356）代子公司SIRFA(BVI)CO.,LTD.公告處分協益電子(蘇州)有限公司全部股權完成交割",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"5356"
+],
+"latest": "2026-12-24T07:00+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "5356",
+"name": "協益",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 70,
+"judge_conf_lv": "高",
+"judge_why": "R10：資本支出／租賃／併購金額公告，無獲利對照→中性",
+"judge_rule": "R10",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-24T07:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12241502-001",
+"first_seen": "2026-12-24T07:02+00:00",
+"boot": null,
+"keys": [
+"川普暗示傾向否決晶片管制法案！輝達、台積電供應鏈再掀變數",
+"美晶片管制案恐縮水楊永明：陸稀土反制比台積電晶片更厲害",
+"美晶片管制法案懶人包》台積電產能、設備維修都要管！還有哪些限制？6大重點一覽"
+],
+"ver": 1,
+"hist": [],
+"title": "美晶片管制案恐縮水 楊永明：陸稀土反制比台積電晶片更厲害",
+"title_en": null,
+"src": "Yahoo 股市",
+"u": "https://tw.news.yahoo.com/%E7%BE%8E%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%A1%88%E6%81%90%E7%B8%AE%E6%B0%B4-%E6%A5%8A%E6%B0%B8%E6%98%8E-%E9%99%B8%E7%A8%80%E5%9C%9F%E5%8F%8D%E5%88%B6%E6%AF%94%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%99%B6%E7%89%87%E6%9B%B4%E5%8E%B2%E5%AE%B3-092204925.html",
+"score": 32,
+"official": false,
+"n_src": 4,
+"codes": [
+"2330"
+],
+"latest": "2026-12-24T08:59+08:00",
+"last_seen": "2026-12-24T07:02+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T07:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
 "id": "J12241432-000",
 "first_seen": "2026-12-24T06:32+00:00",
 "boot": null,
@@ -92,7 +184,7 @@
 "910861"
 ],
 "latest": "2026-12-24T06:04+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -136,7 +228,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T06:08+00:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12241313-000",
@@ -159,7 +251,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-24T01:55+08:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12241237-000",
@@ -182,7 +274,7 @@
 "6196"
 ],
 "latest": "2026-12-24T04:29+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -226,7 +318,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-24T03:00+08:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12241137-000",
@@ -317,7 +409,7 @@
 "3563"
 ],
 "latest": "2026-12-24T02:24+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -373,7 +465,7 @@
 "2330"
 ],
 "latest": "2026-12-24T06:12+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -431,7 +523,7 @@
 "9933"
 ],
 "latest": "2026-12-24T01:49+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -519,7 +611,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T00:03+00:00",
-"last_seen": "2026-12-24T06:32+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12240632-000",
@@ -539,7 +631,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T21:30+00:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12240602-000",
@@ -624,7 +716,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-24T02:41+08:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12240317-000",
@@ -644,7 +736,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T19:00+00:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12240317-001",
@@ -664,7 +756,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T03:00+08:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12240037-000",
@@ -684,7 +776,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T00:15+08:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -718,7 +810,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T16:03+00:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12240037-002",
@@ -738,7 +830,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T15:39+00:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12240002-000",
@@ -851,7 +943,7 @@
 "6645"
 ],
 "latest": "2026-12-23T15:28+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -903,7 +995,7 @@
 "2412"
 ],
 "latest": "2026-12-24T01:48+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -945,7 +1037,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T21:45+08:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -979,7 +1071,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T21:45+08:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -1024,7 +1116,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-23T22:01+08:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12232002-000",
@@ -1046,7 +1138,7 @@
 "5289"
 ],
 "latest": "2026-12-23T11:54+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1172,7 +1264,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T08:42+00:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12231932-001",
@@ -1213,7 +1305,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T03:50+00:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12231932-003",
@@ -1233,7 +1325,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T02:34+00:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12231932-004",
@@ -1253,7 +1345,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T02:06+00:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12231932-005",
@@ -1273,7 +1365,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T01:44+00:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12231932-006",
@@ -1365,7 +1457,7 @@
 "2618"
 ],
 "latest": "2026-12-24T00:49+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1414,7 +1506,7 @@
 "1314"
 ],
 "latest": "2026-12-24T02:48+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1525,7 +1617,7 @@
 "8443"
 ],
 "latest": "2026-12-23T10:37+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1571,7 +1663,7 @@
 "9957"
 ],
 "latest": "2026-12-23T10:29+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -1817,7 +1909,7 @@
 "2023"
 ],
 "latest": "2026-12-23T10:28+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2126,7 +2218,7 @@
 "6279"
 ],
 "latest": "2026-12-23T08:53+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2181,7 +2273,7 @@
 "2449"
 ],
 "latest": "2026-12-23T13:08+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2229,7 +2321,7 @@
 "7883"
 ],
 "latest": "2026-12-23T08:14+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2497,7 +2589,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T06:23+00:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12231447-001",
@@ -2555,16 +2647,16 @@
 ],
 "ver": 0,
 "hist": [],
-"title": "台股走勢「神似2008年金融海嘯」 專家憂真正危機：似乎不遠了",
+"title": "台股走勢「神似2008年金融海嘯」？專家憂真正危機：似乎不遠了",
 "title_en": null,
 "src": "Yahoo 股市",
-"u": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E8%B5%B0%E5%8B%A2-%E7%A5%9E%E4%BC%BC2008%E5%B9%B4%E9%87%91%E8%9E%8D%E6%B5%B7%E5%98%AF-%E5%B0%88%E5%AE%B6%E6%86%82%E7%9C%9F%E6%AD%A3%E5%8D%B1%E6%A9%9F-%E4%BC%BC%E4%B9%8E%E4%B8%8D%E9%81%A0%E4%BA%86-065120064.html",
+"u": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E8%B5%B0%E5%8B%A2-%E7%A5%9E%E4%BC%BC2008%E5%B9%B4%E9%87%91%E8%9E%8D%E6%B5%B7%E5%98%AF-%E5%B0%88%E5%AE%B6%E6%86%82%E7%9C%9F%E6%AD%A3%E5%8D%B1%E6%A9%9F-%E4%BC%BC%E4%B9%8E%E4%B8%8D%E9%81%A0%E4%BA%86-074129400.html",
 "score": 30,
 "official": false,
 "n_src": 3,
 "codes": [],
-"latest": "2026-12-23T06:51+00:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"latest": "2026-12-23T07:41+00:00",
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12231358-000",
@@ -2626,7 +2718,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T04:29+00:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12231342-002",
@@ -2646,7 +2738,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T12:20+08:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12231342-003",
@@ -2687,7 +2779,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T02:23+00:00",
-"last_seen": "2026-12-24T06:47+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12231317-000",
@@ -3085,7 +3177,7 @@
 "4540"
 ],
 "latest": "2026-12-23T04:04+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3130,7 +3222,7 @@
 "6753"
 ],
 "latest": "2026-12-23T03:44+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3403,7 +3495,7 @@
 "9802"
 ],
 "latest": "2026-12-23T03:34+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3533,7 +3625,7 @@
 "2428"
 ],
 "latest": "2026-12-23T02:54+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5765,66 +5857,8 @@
 "晶片出口管制升級台股挫！郭明錤：美國還有升級空間、1月股市風險增",
 "晶片出口管制法案衝擊AI類股美股開低"
 ],
-"ver": 259,
+"ver": 261,
 "hist": [
-{
-"judge_dir": "mixed",
-"judge_dir_zh": "多空交雜",
-"judge_targets": [
-{
-"code": "TAIEX",
-"name": "加權指數",
-"market": "",
-"role": "index",
-"dir": "mixed"
-}
-],
-"judge_conf": 95,
-"judge_conf_lv": "高",
-"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
-"judge_rule": "R01",
-"judge_plus": [
-"官方+15",
-"11家+10"
-],
-"judge_ts": "2026-12-24T05:47+00:00",
-"judge_horizon": "event",
-"tg_candidate": true,
-"score_after": null,
-"ver": 254
-},
-{
-"judge_dir": "neg",
-"judge_dir_zh": "偏空",
-"judge_targets": [
-{
-"code": "2330",
-"name": "台積電",
-"market": "",
-"role": "direct",
-"dir": "neg"
-},
-{
-"code": "",
-"name": "晶圓代工族群",
-"market": "",
-"role": "sector",
-"dir": "neg"
-}
-],
-"judge_conf": 55,
-"judge_conf_lv": "中",
-"judge_why": "R11：法案通過一院、尚未生效→族群偏空、信心打折",
-"judge_rule": "R11",
-"judge_plus": [
-"21家+10"
-],
-"judge_ts": "2026-12-24T05:47+00:00",
-"judge_horizon": "event",
-"tg_candidate": false,
-"score_after": null,
-"ver": 255
-},
 {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -5908,21 +5942,8 @@
 "tg_candidate": true,
 "score_after": null,
 "ver": 258
-}
-],
-"title": "美國會通過「史上最嚴」晶片出口管制法案  經濟部回應了",
-"title_en": null,
-"src": "新頭殼",
-"u": "https://newtalk.tw/news/view/2026-12-22/1078266",
-"score": 40,
-"official": false,
-"n_src": 21,
-"codes": [
-"2330"
-],
-"latest": "2026-12-24T13:00+08:00",
-"last_seen": "2026-12-24T06:47+00:00",
-"j": {
+},
+{
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
 "judge_targets": [
@@ -5949,6 +5970,77 @@
 "21家+10"
 ],
 "judge_ts": "2026-12-24T06:47+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"ver": 259
+},
+{
+"judge_dir": "mixed",
+"judge_dir_zh": "多空交雜",
+"judge_targets": [
+{
+"code": "TAIEX",
+"name": "加權指數",
+"market": "",
+"role": "index",
+"dir": "mixed"
+}
+],
+"judge_conf": 95,
+"judge_conf_lv": "高",
+"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
+"judge_rule": "R01",
+"judge_plus": [
+"官方+15",
+"11家+10"
+],
+"judge_ts": "2026-12-24T07:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": true,
+"score_after": null,
+"ver": 260
+}
+],
+"title": "美國會通過「史上最嚴」晶片出口管制法案  經濟部回應了",
+"title_en": null,
+"src": "新頭殼",
+"u": "https://newtalk.tw/news/view/2026-12-22/1078266",
+"score": 40,
+"official": false,
+"n_src": 21,
+"codes": [
+"2330"
+],
+"latest": "2026-12-24T13:00+08:00",
+"last_seen": "2026-12-24T07:02+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "neg"
+},
+{
+"code": "",
+"name": "晶圓代工族群",
+"market": "",
+"role": "sector",
+"dir": "neg"
+}
+],
+"judge_conf": 55,
+"judge_conf_lv": "中",
+"judge_why": "R11：法案通過一院、尚未生效→族群偏空、信心打折",
+"judge_rule": "R11",
+"judge_plus": [
+"21家+10"
+],
+"judge_ts": "2026-12-24T07:02+00:00",
 "judge_horizon": "event",
 "tg_candidate": false,
 "score_after": null
@@ -6397,7 +6489,7 @@
 "7898"
 ],
 "latest": "2026-12-24T05:02+00:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -7224,18 +7316,18 @@
 "ver": 22
 }
 ],
-"title": "晶片管制殺聲隆隆！ 外媒曝「台積電高層看多」已悄悄掃貨",
+"title": "股民還在逃？台積電高層已砸2520萬買自家股票　外媒曝美股反轉警訊",
 "title_en": null,
 "src": "Yahoo 股市",
-"u": "https://tw.stock.yahoo.com/news/%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%AE%BA%E8%81%B2%E9%9A%86%E9%9A%86-%E5%A4%96%E5%AA%92%E6%9B%9D-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%AB%98%E5%B1%A4%E7%9C%8B%E5%A4%9A-%E5%B7%B2%E6%82%84%E6%82%84%E6%8E%83%E8%B2%A8-064900873.html",
-"score": 40,
+"u": "https://tw.news.yahoo.com/%E8%82%A1%E6%B0%91%E9%82%84%E5%9C%A8%E9%80%83-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%AB%98%E5%B1%A4%E5%B7%B2%E7%A0%B82520%E8%90%AC%E8%B2%B7%E8%87%AA%E5%AE%B6%E8%82%A1%E7%A5%A8-%E5%A4%96%E5%AA%92%E6%9B%9D%E7%BE%8E%E8%82%A1%E5%8F%8D%E8%BD%89%E8%AD%A6%E8%A8%8A-072200924.html",
+"score": 42,
 "official": false,
-"n_src": 6,
+"n_src": 4,
 "codes": [
 "2330"
 ],
 "latest": "2026-12-24T11:25+08:00",
-"last_seen": "2026-12-24T06:47+00:00",
+"last_seen": "2026-12-24T07:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
