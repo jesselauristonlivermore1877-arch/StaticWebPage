@@ -1,22 +1,22 @@
 {
  "version": 1,
  "date": "2026-12-24",
- "built_at": "2026-12-24T20:50:30+08:00",
+ "built_at": "2026-12-24T21:58:33+08:00",
  "builder": "CustomerServiceANDSales/tools/factor_snapshot.py",
- "run": "51584256669",
+ "run": "51593494068",
  "rule": "只存當天看得到的值；回測一律用 tools/factor_pit.py load(date, factors) 讀，不讀現在的 docs/data。",
  "files": {
   "stocks.json.gz": {
-   "bytes": 122916,
-   "raw": 1090096,
-   "sha256": "11422bd2c12b7bbe87a4f57387515653f026df004a483bd11c7635e017e55c02",
+   "bytes": 124987,
+   "raw": 1090182,
+   "sha256": "83d8360b59028d331d70d9a4b329fcbef93d04014b4bc43fb63d94c608a91dc9",
    "n_rows": 3379,
    "n_cols": 59
   },
   "sectors.json.gz": {
-   "bytes": 1854,
-   "raw": 3649,
-   "sha256": "3e13ae082893fa2977e6b67c4363674438da726a41111fb4662b319a42e4383a",
+   "bytes": 1850,
+   "raw": 3646,
+   "sha256": "ce83bd3f96f94672a7043be1dcef334806e48168db1c46e9a838e31aa0fca9ce",
    "n_rows": 27,
    "n_cols": 20
   }
@@ -111,8 +111,8 @@
    "name": "量化評分",
    "file": "data/web_data.json",
    "ok": true,
-   "bytes": 1542718,
-   "sha256": "b6d7cbd8daab3ff9c615984f0d319b9bcbf3eb64065495f5ff56bfbfec2b1387",
+   "bytes": 1543509,
+   "sha256": "5e73dd678b7aa5a023422bf22d3ad51cc53dd0a505d09aff4b121c485a937961",
    "asof": "2026-12-24",
    "cols": null,
    "n": 253,
@@ -155,8 +155,8 @@
    "name": "內部人",
    "file": "docs/data/insider.json",
    "ok": true,
-   "bytes": 1837343,
-   "sha256": "5fa3864914441c09a5081da5bbe00664c3bd116a69b1a60ab5f6a9e2a06feb76",
+   "bytes": 1735107,
+   "sha256": "dfa4abd5195e9d9d92bd54f45f2751c4e9c79c5a39b8de951e611add121d72cb",
    "asof": "2026-12-24",
    "cols": null,
    "n": 253,
@@ -188,11 +188,11 @@
    "name": "外資持股融資",
    "file": "data/stock_extra.json",
    "ok": true,
-   "bytes": 2226864,
-   "sha256": "b71e84883d1e5c5f73029d6dde108744292a60c53829caebe3a8981bf3b04ead",
-   "asof": "2026-12-23",
+   "bytes": 2276394,
+   "sha256": "e228e3c860a05010ca35cbf296aefee012ada4f5836c6d7a765da383df3dc4b4",
+   "asof": "2026-12-24",
    "cols": null,
-   "n": 1999,
+   "n": 1997,
    "n_sec": 0
   },
   {
