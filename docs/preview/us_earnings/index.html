@@ -1,57 +1,516 @@
-<!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="gea-gate" content="v2">
-<title>GEA 戰情</title>
-<style>
-html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
-.g{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
-html.inf,html.inf body{height:auto}html.inf .g{min-height:0;padding:32px 16px}
-.c{width:100%;max-width:360px;background:#171d24;border:1px solid #2a323c;border-radius:12px;padding:28px 24px}
-h1{font-size:20px;margin:0 0 6px}p{margin:0 0 18px;color:#9aa4ae;font-size:14px;line-height:1.6}
-input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border-radius:8px;border:1px solid #39434e;background:#0f1419;color:#e6e6e6}
-label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
-button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
-</style></head><body>
-<div class="g"><form class="c" id="f" autocomplete="on">
-<h1>GEA 戰情</h1><p>請輸入密碼。</p>
-<input type="text" name="username" value="gea" autocomplete="username" hidden>
-<input type="password" id="p" autocomplete="current-password" placeholder="密碼" required autofocus>
-<label><input type="checkbox" id="r" checked>記住這台裝置 30 天</label>
-<button id="b" type="submit">進入</button><div class="e" id="e"></div>
-</form></div>
-<script>
-(function(){
-var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "5rulK0vRa/ySHL8W", "ct": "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", "days": 30}, KEY="gea_gate_v1", SK="gea_gate_s1";
-try{if(window.self!==window.top)document.documentElement.className+=" inf";}catch(e){document.documentElement.className+=" inf";}
-var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
-var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
-var $=function(i){return document.getElementById(i);};
-function derive(pw){return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
-  return crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(G.salt),iterations:G.n,hash:"SHA-256"},k,256);}).then(function(b){return new Uint8Array(b);});}
-// ok：解密成功、換頁「之前」呼叫（document.open 之後本頁的元素就不在了，記住與否要先決定）
-function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(k){
-  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(G.iv)},k,b64(G.ct));}).then(function(pt){
-  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();}).then(function(html){
-  try{sessionStorage.setItem(SK,JSON.stringify({k:u64(new Uint8Array(raw)),n:G.n}));}catch(e){}
-  if(ok)ok();document.open();document.write(html);document.close();});}
-function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
-function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
-if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
-// 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
-if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
-// 同一分頁已解鎖過（sessionStorage，iframe 與子頁共用）：直接解；解不開就清掉往下走
-try{var ss=JSON.parse(sessionStorage.getItem(SK)||"null");
-  if(ss&&ss.n===G.n){$("b").disabled=true;open(b64(ss.k)).catch(function(){try{sessionStorage.removeItem(SK);}catch(e){}$("b").disabled=false;});return;}}catch(e){}
-// 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
-try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
-  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
-  else if(s)forget();}catch(e){forget();}
-$("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
-  var keep=$("r").checked;
-  derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
-  .catch(function(){$("b").disabled=false;$("e").textContent="密碼不對。";$("p").select();});});
-})();
-</script></body></html>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>美股巨頭財報（預覽）</title><style>:root{--fg:#1B2A4A;--sub:#6B7280;--line:#E5E7EB;--panel:#F6F7F9}body{margin:0;padding:16px;background:#fff}
+@media (prefers-color-scheme:dark){:root{--fg:#E5E7EB;--sub:#9CA3AF;--line:#374151;--panel:#1F2937}body{background:#111827}}
+.ue-rep{max-width:860px;margin:0 auto 48px;font:16px/1.7 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--fg)}
+.ue-rep p,.ue-rep li,.ue-rep blockquote{overflow-wrap:anywhere}.ue-tw{overflow-x:auto}
+.ue-rep h2{font-size:24px;margin:8px 0}.ue-rep h3{font-size:18px;margin:22px 0 6px;border-left:4px solid #C0392B;padding-left:8px}
+.ue-meta{color:var(--sub);font-size:13px}.ue-foot{color:var(--sub);font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+.ue-tb{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}.ue-tb th,.ue-tb td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right}
+.ue-tb th:first-child,.ue-tb td:first-child{text-align:left}.ue-rep figure{margin:10px 0}.ue-rep img{max-width:100%;height:auto;border:1px solid var(--line)}
+.ue-rep blockquote{margin:6px 0;padding:6px 12px;background:var(--panel);font-size:14px;color:var(--sub)}.ok{color:#1a7f37}.ng{color:#C0392B}
+.ue-list{max-width:860px;margin:0 auto 20px}.ue-list a{margin-right:12px}</style></head><body><div class="ue-list"><h1 style="font-size:22px">美股巨頭財報（預覽）</h1><p style="color:var(--sub);font-size:13px">預覽（noindex）：Evans 點頭後才接正式頁籤。每份報告數字全由程式從 SEC 8-K 原文摘取並過數字閘門；資料整理，非投資建議。</p><a href="#MU_FY27Q1">美光 FY27Q1</a> <a href="#ORCL_FY27Q2">甲骨文 FY27Q2</a> <a href="#AVGO_FY26Q4">博通 FY26Q4</a> <a href="#NVDA_FY27Q3">輝達 FY27Q3</a> <a href="#AAPL_FY26Q4">蘋果 FY26Q4</a> <a href="#AMZN_FY26Q3">亞馬遜 FY26Q3</a> <a href="#MSFT_FY27Q1">微軟 FY27Q1</a> <a href="#GOOGL_FY26Q3">Alphabet FY26Q3</a> <a href="#MU_FY26Q4">美光 FY26Q4</a></div>
+<article class="ue-rep" id="MU_FY27Q1">
+<h2>美光（MU）FY27Q1 財報</h2>
+<p class="ue-meta">SEC 受理：台灣時間 2026-12-18 05:02｜數字閘門 <b class="ok">✓</b>｜XBRL 對帳 ✓ 一致｜產生方式：範本</p>
+<section><h3>TL;DR</h3>
+<ul><li>美光 FY27Q1 營收 636.1 億美元，年增 +366.3%、季增 +17.3%。</li><li>總營收 636.1 億美元（公司上季給的財測 600 億美元～630 億美元，高於財測上緣）。</li><li>調整後 EPS 39.93 美元（公司上季給的財測 37.15 美元～39.15 美元，高於財測上緣）。</li><li>單季自由現金流 350.4 億美元（營業現金流 482.5 億美元 − 資本支出 132.1 億美元）。</li></ul>
+</section>
+<section><h3>背景</h3>
+<p>美光（MU）於台灣時間 2026-12-18 05:02 向美國證管會（SEC）申報 8-K 表 Item 2.02（財務結果），附件 EX-99.1 為財報新聞稿。</p>
+<p>本季為 FY27Q1，季末日 2026-12-03；金額原文單位為百萬美元，本報告換算為億美元。</p>
+<p>季增比的是上一季 8-K 新聞稿（0000723125-26-000018），年增比的是本季新聞稿裡的去年同期欄。</p>
+</section>
+<section><h3>一、營收獲利對預估</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>項目</th><th>本季</th><th>年增</th><th>季增</th></tr><tr><td>總營收</td><td>636.1 億美元</td><td>+366.3%</td><td>+17.3%</td></tr><tr><td>毛利</td><td>551.6 億美元</td><td>+621.5%</td><td>+17.3%</td></tr><tr><td>營業利益</td><td>527.6 億美元</td><td>+759.9%</td><td>+20.6%</td></tr><tr><td>淨利</td><td>472.1 億美元</td><td>+801%</td><td>+25.2%</td></tr><tr><td>稀釋 EPS（GAAP）</td><td>41.19 美元</td><td>+795.4%</td><td>+25.3%</td></tr><tr><td>調整後 EPS（Non-GAAP）</td><td>39.93 美元</td><td>—</td><td>—</td></tr></table></div>
+<p>營業利益率 82.9%、毛利率 86.7%。</p>
+<p>對公司上季自己給的財測：總營收 實際 636.1 億美元，財測 600 億美元～630 億美元（財測表 GAAP (1) Outlook），高於財測上緣。</p>
+<p>對公司上季自己給的財測：調整後 EPS 實際 39.93 美元，財測 37.15 美元～39.15 美元（財測表 Non-GAAP (2) Outlook），高於財測上緣。</p>
+<p>市場預估（分析師共識）沒有一手來源，本報告不引用；公司高層法說會發言未取得逐字稿，也不轉述。</p>
+<figure><img src="../../data/us_earnings/img/MU_FY27Q1_rev.png" alt="季營收結構" loading="lazy"><figcaption>季營收結構</figcaption></figure>
+</section>
+<section><h3>二、各業務線</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>業務線</th><th>本季</th><th>年增</th><th>季增</th><th>占比</th></tr><tr><td>Cloud Memory Business Unit</td><td>209.1 億美元</td><td>+295.7%</td><td>+28.4%</td><td>32.9%</td></tr><tr><td>Core Data Center Business Unit</td><td>208.9 億美元</td><td>+778.2%</td><td>+16.1%</td><td>32.8%</td></tr><tr><td>Mobile and Client Business Unit</td><td>134.8 億美元</td><td>+216.9%</td><td>+2.8%</td><td>21.2%</td></tr><tr><td>Automotive and Embedded Business Unit</td><td>83.2 億美元</td><td>+383.9%</td><td>+22%</td><td>13.1%</td></tr></table></div>
+<p>業務線取自新聞稿損益表營收區塊，各線加總等於總營收（程式核對誤差 ≤ 0.3%）。</p>
+<p>最大一塊是 Cloud Memory Business Unit，占總營收 32.9%，年增 +295.7%。</p>
+</section>
+<section><h3>三、訂單（RPO）變化</h3>
+<p>新聞稿沒有揭露 RPO 或積壓訂單，這段不寫（10-Q 出來後可能有）。</p>
+<figure><img src="../../data/us_earnings/img/MU_FY27Q1_om.png" alt="營業利益率" loading="lazy"><figcaption>營業利益率</figcaption></figure>
+</section>
+<section><h3>四、現金流與預付</h3>
+<p>單季營業現金流 482.5 億美元（新聞稿表格（單季））、資本支出 132.1 億美元、自由現金流 350.4 億美元。</p>
+<p>跟去年同季比：營業現金流 +473.6%、資本支出 +145.1%。</p>
+<figure><img src="../../data/us_earnings/img/MU_FY27Q1_cf.png" alt="季度現金流" loading="lazy"><figcaption>季度現金流</figcaption></figure>
+</section>
+<section><h3>五、資金來源</h3>
+<p>新聞稿沒有揭露資本支出的資金來源拆分，這段不寫。</p>
+</section>
+<section><h3>財測原文（公司新聞稿，英文照錄）</h3>
+<blockquote><p>Outlook table [GAAP (1) Outlook]: FQ2-27: GAAP (1) Outlook</p><p>Outlook table [Non-GAAP (2) Outlook]: FQ2-27: Non-GAAP (2) Outlook</p><p>Outlook table [GAAP (1) Outlook]: Revenue: $68.0 billion ± $1.5 billion</p><p>Outlook table [Non-GAAP (2) Outlook]: Revenue: $68.0 billion ± $1.5 billion</p><p>Outlook table [GAAP (1) Outlook]: Gross margin: Approximately 87%</p><p>Outlook table [Non-GAAP (2) Outlook]: Gross margin: Approximately 87%</p><p>Outlook table [GAAP (1) Outlook]: Operating expenses: Approximately $2.64 billion</p><p>Outlook table [Non-GAAP (2) Outlook]: Operating expenses: Approximately $2.39 billion</p><p>Outlook table [GAAP (1) Outlook]: Diluted earnings per share: $43.15 ± $1.00</p><p>Outlook table [Non-GAAP (2) Outlook]: Diluted earnings per share: $43.50 ± $1.00</p><p>Outlook table [GAAP Outlook]: Revenue: $68.0 billion ± $1.5 billion</p><p>Outlook table [Non-GAAP Outlook]: Revenue: —</p><p>Outlook table: Revenue: $68.0 billion ± $1.5 billion</p><p>Outlook table [GAAP Outlook]: Gross margin: Approximately 87%</p><p>Outlook table [Non-GAAP Outlook]: Gross margin: —</p><p>Outlook table: Gross margin: A</p></blockquote>
+</section>
+<section><h3>資料來源</h3>
+<p>SEC 8-K EX-99.1（本季新聞稿）：https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm</p>
+<p>SEC 申報索引：https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/0000723125-26-000042-index.htm</p>
+<p>上一季 8-K EX-99.1（季增與上季財測）：https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm</p>
+<p>XBRL 對帳（10-Q／10-K 出來後）：待 10-Q／10-K</p>
+</section>
+<section><h3>免責</h3>
+<p>資料整理，非投資建議。本報告為公開申報資料的整理與程式計算，不構成任何投資建議。</p>
+</section>
+<section><h3>AI 輔助標示</h3>
+<p>AI 輔助標示：本報告數字全部由程式從 SEC 原文摘取、計算並逐一核對；敘述以程式範本產生，TL;DR 一段可能由 Gemini 改寫（已過數字檢查，用了哪一版見「產生方式」）。</p>
+</section>
+<section><h3>揭露</h3>
+<p>揭露：本站與文中公司無業務往來；不提供個股買賣建議、目標價或任何導流。作者持股揭露待頻道主確認後補上。</p>
+</section>
+<p class="ue-foot">資料整理，非投資建議</p></article>
+<article class="ue-rep" id="ORCL_FY27Q2">
+<h2>甲骨文（ORCL）FY27Q2 財報</h2>
+<p class="ue-meta">SEC 受理：台灣時間 2026-12-15 05:15｜數字閘門 <b class="ok">✓</b>｜XBRL 對帳 ✓ 一致｜產生方式：範本</p>
+<section><h3>TL;DR</h3>
+<ul><li>甲骨文 FY27Q2 營收 220.9 億美元，年增 +37.6%、季增 +14.2%。</li><li>總營收年增率 37.6%（公司上季給的財測 30%～34%，高於財測上緣）。</li><li>調整後 EPS 2.04 美元（公司上季給的財測 1.85 美元～1.93 美元，高於財測上緣）。</li><li>剩餘履約義務（RPO）6,380 億美元，比一年前多 1,150 億美元。</li><li>單季自由現金流 -244.2 億美元（營業現金流 64.1 億美元 − 資本支出 308.2 億美元）。</li></ul>
+</section>
+<section><h3>背景</h3>
+<p>甲骨文（ORCL）於台灣時間 2026-12-15 05:15 向美國證管會（SEC）申報 8-K 表 Item 2.02（財務結果），附件 EX-99.1 為財報新聞稿。</p>
+<p>本季為 FY27Q2，季末日 2026-11-30；金額原文單位為百萬美元，本報告換算為億美元。</p>
+<p>季增比的是上一季 8-K 新聞稿（0001193125-26-387905），年增比的是本季新聞稿裡的去年同期欄。</p>
+</section>
+<section><h3>一、營收獲利對預估</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>項目</th><th>本季</th><th>年增</th><th>季增</th></tr><tr><td>總營收</td><td>220.9 億美元</td><td>+37.6%</td><td>+14.2%</td></tr><tr><td>營業利益</td><td>74.3 億美元</td><td>+57%</td><td>+10.4%</td></tr><tr><td>淨利</td><td>49.6 億美元</td><td>-19.2%</td><td>+4.2%</td></tr><tr><td>稀釋 EPS（GAAP）</td><td>1.58 美元</td><td>-24.8%</td><td>+1.3%</td></tr><tr><td>調整後 EPS（Non-GAAP）</td><td>2.04 美元</td><td>—</td><td>—</td></tr></table></div>
+<p>營業利益率 33.6%。</p>
+<p>對公司上季自己給的財測：總營收年增率 實際 37.6%，財測 30%～34%（美元計），高於財測上緣。</p>
+<p>對公司上季自己給的財測：調整後 EPS 實際 2.04 美元，財測 1.85 美元～1.93 美元（美元計），高於財測上緣。</p>
+<p>市場預估（分析師共識）沒有一手來源，本報告不引用；公司高層法說會發言未取得逐字稿，也不轉述。</p>
+<p>新聞稿損益表沒有單列毛利，毛利不寫。</p>
+<figure><img src="../../data/us_earnings/img/ORCL_FY27Q2_rev.png" alt="季營收結構" loading="lazy"><figcaption>季營收結構</figcaption></figure>
+</section>
+<section><h3>二、各業務線</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>業務線</th><th>本季</th><th>年增</th><th>季增</th><th>占比</th></tr><tr><td>Cloud</td><td>143.3 億美元</td><td>+79.6%</td><td>+23.4%</td><td>64.9%</td></tr><tr><td>Software</td><td>56.4 億美元</td><td>-4.1%</td><td>+1.6%</td><td>25.5%</td></tr><tr><td>Hardware</td><td>7.2 億美元</td><td>-6.8%</td><td>-6.6%</td><td>3.3%</td></tr><tr><td>Services</td><td>14 億美元</td><td>-1.9%</td><td>-0.9%</td><td>6.3%</td></tr></table></div>
+<p>業務線取自新聞稿損益表營收區塊，各線加總等於總營收（程式核對誤差 ≤ 0.3%）。</p>
+<p>最大一塊是 Cloud，占總營收 64.9%，年增 +79.6%。</p>
+</section>
+<section><h3>三、訂單（RPO）變化</h3>
+<p>剩餘履約義務（RPO，已簽約、尚未認列的營收）6,380 億美元。原文：「Remaining Performance Obligations or RPO up $115 billion year-over-year to $638 billion」</p>
+<p>一年前約 5,230 億美元（推算：本季 − 年增額，非公司直接揭露）。</p>
+<p>上一季 RPO 6,640 億美元（上一季 8-K 原文：「Remaining Performance Obligations or RPO up $209 billion year-over-year to $664 billion」），本季季減 260 億美元。</p>
+<p>本季新簽合約 420 億美元，對象：Google, Meta and other customers。原文：「New Cloud Infrastructure contracts totaling $42 billion signed with Google, Meta and other customers during the quarter」</p>
+<figure><img src="../../data/us_earnings/img/ORCL_FY27Q2_rpo.png" alt="RPO 變化" loading="lazy"><figcaption>RPO 變化</figcaption></figure>
+</section>
+<section><h3>四、現金流與預付</h3>
+<p>單季營業現金流 64.1 億美元（年初累計 6 個月 − 上一份 3 個月（程式相減））、資本支出 308.2 億美元、自由現金流 -244.2 億美元。</p>
+<p>跟去年同季比：營業現金流 +210.1%、資本支出 +156.2%。</p>
+<p>自由現金流為負代表本季資本支出大於營業現金流，不等於虧損（本季淨利 49.6 億美元）。</p>
+<p>全年資本支出財測：900 億美元～950 億美元。原文：「Oracle does not expect this shift in capital expenditures timing to impact overall spending for the full year and reaffirms its full-year fiscal 2027 capital expenditures guidance of $90 to $95 billion and net cash outlay for capital expenditures of approximately $70 billion 2」</p>
+<p>自由現金流財測：-50 億美元。原文：「Based on the timing of capital expenditures, customer prepayments and vendor financing, the company expects free cash flow in the second half of fiscal 2027 (2H FY27) to be approximately negative $5 billion.」</p>
+<p>客戶預付：已簽約的客戶預付款 400 億美元（原文見下一段）。</p>
+<p>核對：營業現金流 程式算 64.1 億美元，新聞稿季度表 64.1 億美元，一致 ✓。</p>
+<p>核對：資本支出 程式算 308.2 億美元，新聞稿季度表 308.2 億美元，一致 ✓。</p>
+<p>核對：自由現金流 程式算 -244.2 億美元，新聞稿季度表 -244.2 億美元，一致 ✓。</p>
+<p>核對：總營收 程式算 220.9 億美元，新聞稿季度表 220.9 億美元，一致 ✓。</p>
+<figure><img src="../../data/us_earnings/img/ORCL_FY27Q2_cf.png" alt="季度現金流" loading="lazy"><figcaption>季度現金流</figcaption></figure>
+</section>
+<section><h3>五、資金來源</h3>
+<p>客戶預付 400 億美元；客戶自備硬體 450 億美元；供應商融資 250 億美元；本季對外籌資（股＋債） 200 億美元。</p>
+<p>公司說合計可遞延約 1,100 億美元 的前期現金支出。原文：「While it transitions back to positive free cash flow from Q2 FY 2027 through second half of FY 2028, Oracle expects to defer approximately $110 billion in upfront cash outlays through $40 billion in contracted customer prepayments, $45 billion in contracted customer provided hardware, and $25 billion in contracted vendor financing.」</p>
+<p>原文：「During Q2 FY 2027, Oracle completed concurrent underwritten public offerings of common stock and senior notes, raising $20 billion in combined gross proceeds.」</p>
+<figure><img src="../../data/us_earnings/img/ORCL_FY27Q2_fund.png" alt="資金來源" loading="lazy"><figcaption>資金來源</figcaption></figure>
+</section>
+<section><h3>財測原文（公司新聞稿，英文照錄）</h3>
+<blockquote><p>Total revenues are expected to grow between 38% and 42% in constant currency and between 36% and 40% in USD.</p><p>Total Cloud revenue is expected to grow between 77% and 83% in constant currency and between 75% and 81% in USD.</p><p>Non-GAAP earnings per share 3 is expected to be between $2.07 and $2.15 in constant currency and between $2.03 and $2.11 in USD.</p><p>For fiscal year 2027, Oracle continues to expect total revenue above $90 billion and non-GAAP earnings per share 4 above $8.10.</p><p>Oracle announces Strong Q2 Results, beating revenue guidance by nearly $1 billion</p><p>Oracle does not expect this shift in capital expenditures timing to impact overall spending for the full year and reaffirms its full-year fiscal 2027 capital expenditures guidance of $90 to $95 billion and net cash outlay for capital expenditures of approximately $70 billion 2</p><p>Based on the timing of capital expenditures, customer prepayments and vendor financing, the company expects free cash flow in the second half of fiscal 2027 (2H FY27) to be approximately negative $5 billion.</p><p>While it transitions back to positive free cash flow from Q2 FY 2027 through second half of FY 2028, Oracle expects to defer approximately $110 billion in upfront cash outlays through $40 billion in contracted customer prepayments, $45 billion in contracted customer provided hardware, and $25 billion in contracted vendor financing.</p><p>The company expects to reach free cash flow positive during the second half of its fiscal year 2028 and is targeting more than $30 billion in free cash flow in fiscal year 2029.</p><p>Oracle continues to expect total revenue of $225 billion or more in fiscal year 2030, representing a compound annual growth rate of more than 35% from fiscal 2026 through fiscal 2030.</p></blockquote>
+</section>
+<section><h3>資料來源</h3>
+<p>SEC 8-K EX-99.1（本季新聞稿）：https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm</p>
+<p>SEC 申報索引：https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/0001193125-26-495937-index.htm</p>
+<p>上一季 8-K EX-99.1（季增與上季財測）：https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm</p>
+<p>XBRL 對帳（10-Q／10-K 出來後）：待 10-Q／10-K</p>
+</section>
+<section><h3>免責</h3>
+<p>資料整理，非投資建議。本報告為公開申報資料的整理與程式計算，不構成任何投資建議。</p>
+</section>
+<section><h3>AI 輔助標示</h3>
+<p>AI 輔助標示：本報告數字全部由程式從 SEC 原文摘取、計算並逐一核對；敘述以程式範本產生，TL;DR 一段可能由 Gemini 改寫（已過數字檢查，用了哪一版見「產生方式」）。</p>
+</section>
+<section><h3>揭露</h3>
+<p>揭露：本站與文中公司無業務往來；不提供個股買賣建議、目標價或任何導流。作者持股揭露待頻道主確認後補上。</p>
+</section>
+<p class="ue-foot">資料整理，非投資建議</p></article>
+<article class="ue-rep" id="AVGO_FY26Q4">
+<h2>博通（AVGO）FY26Q4 財報</h2>
+<p class="ue-meta">SEC 受理：台灣時間 2026-12-10 05:17｜數字閘門 <b class="ok">✓</b>｜XBRL 對帳 ✓ 一致｜產生方式：範本</p>
+<section><h3>TL;DR</h3>
+<ul><li>博通 FY26Q4 營收 354.4 億美元，年增 +96.7%、季增 +19.8%。</li><li>單季自由現金流 133.4 億美元（營業現金流 142.9 億美元 − 資本支出 9.4 億美元）。</li></ul>
+</section>
+<section><h3>背景</h3>
+<p>博通（AVGO）於台灣時間 2026-12-10 05:17 向美國證管會（SEC）申報 8-K 表 Item 2.02（財務結果），附件 EX-99.1 為財報新聞稿。</p>
+<p>本季為 FY26Q4，季末日 2026-11-01；金額原文單位為百萬美元，本報告換算為億美元。</p>
+<p>季增比的是上一季 8-K 新聞稿（0001730168-26-000076），年增比的是本季新聞稿裡的去年同期欄。</p>
+</section>
+<section><h3>一、營收獲利對預估</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>項目</th><th>本季</th><th>年增</th><th>季增</th></tr><tr><td>總營收</td><td>354.4 億美元</td><td>+96.7%</td><td>+19.8%</td></tr><tr><td>毛利</td><td>239.8 億美元</td><td>+95.8%</td><td>+17.3%</td></tr><tr><td>營業利益</td><td>194.4 億美元</td><td>+158.9%</td><td>+21.8%</td></tr><tr><td>淨利</td><td>157.2 億美元</td><td>+84.5%</td><td>+20.1%</td></tr><tr><td>稀釋 EPS（GAAP）</td><td>3.22 美元</td><td>+85.1%</td><td>+20.1%</td></tr><tr><td>調整後 EPS（Non-GAAP）</td><td>3.91 美元</td><td>—</td><td>—</td></tr></table></div>
+<p>營業利益率 54.8%、毛利率 67.7%。</p>
+<p>上一季新聞稿沒有可程式比對的本季營收／EPS 財測區間，這段不比。</p>
+<p>市場預估（分析師共識）沒有一手來源，本報告不引用；公司高層法說會發言未取得逐字稿，也不轉述。</p>
+<figure><img src="../../data/us_earnings/img/AVGO_FY26Q4_rev.png" alt="季營收結構" loading="lazy"><figcaption>季營收結構</figcaption></figure>
+</section>
+<section><h3>二、各業務線</h3>
+<p>新聞稿表格找不到加總等於總營收的業務線拆分（程式未比對成功），這段待人工補或待 10-Q 分部資訊。</p>
+</section>
+<section><h3>三、訂單（RPO）變化</h3>
+<p>新聞稿沒有揭露 RPO 或積壓訂單，這段不寫（10-Q 出來後可能有）。</p>
+<figure><img src="../../data/us_earnings/img/AVGO_FY26Q4_om.png" alt="營業利益率" loading="lazy"><figcaption>營業利益率</figcaption></figure>
+</section>
+<section><h3>四、現金流與預付</h3>
+<p>單季營業現金流 142.9 億美元（新聞稿表格（單季））、資本支出 9.4 億美元、自由現金流 133.4 億美元。</p>
+<p>跟去年同季比：營業現金流 +85.5%、資本支出 +298.7%。</p>
+<figure><img src="../../data/us_earnings/img/AVGO_FY26Q4_cf.png" alt="季度現金流" loading="lazy"><figcaption>季度現金流</figcaption></figure>
+</section>
+<section><h3>五、資金來源</h3>
+<p>新聞稿沒有揭露資本支出的資金來源拆分，這段不寫。</p>
+</section>
+<section><h3>財測原文（公司新聞稿，英文照錄）</h3>
+<blockquote><p>First quarter fiscal year 2027 revenue guidance of approximately $38.7 billion, an increase of 100 percent from the prior year period</p><p>First quarter fiscal year 2027 Non-GAAP operating income guidance of approximately 66 percent of projected revenue  (1)</p><p>In Q4, AI semiconductor revenue of $22.3 billion increased 245% year-over-year,” said Hock Tan, President and CEO of Broadcom Inc. “The robust growth continues in Q1 2027, and we expect AI semiconductor revenue of $26.0 billion.”</p><p>Consolidated revenue grew 97% year-over-year to $35.4 billion, and non-GAAP EPS grew 100% year-over-year to $3.91,” said Amie Thuener, CFO of Broadcom Inc. “We expect Q1 2027 consolidated revenue of $38.7 billion, an increase of 100% year-over-year, and we expect to maintain our non-GAAP operating margin at 66%.”</p><p>First quarter revenue guidance of approximately $38.7 billion;</p><p>First quarter non-GAAP operating income guidance of approximately 66 percent of projected revenue.</p></blockquote>
+</section>
+<section><h3>資料來源</h3>
+<p>SEC 8-K EX-99.1（本季新聞稿）：https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm</p>
+<p>SEC 申報索引：https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/0001730168-26-000089-index.htm</p>
+<p>上一季 8-K EX-99.1（季增與上季財測）：https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm</p>
+<p>XBRL 對帳（10-Q／10-K 出來後）：✓ 一致，總營收 ✓、營業現金流 ✓、資本支出 ✓</p>
+</section>
+<section><h3>免責</h3>
+<p>資料整理，非投資建議。本報告為公開申報資料的整理與程式計算，不構成任何投資建議。</p>
+</section>
+<section><h3>AI 輔助標示</h3>
+<p>AI 輔助標示：本報告數字全部由程式從 SEC 原文摘取、計算並逐一核對；敘述以程式範本產生，TL;DR 一段可能由 Gemini 改寫（已過數字檢查，用了哪一版見「產生方式」）。</p>
+</section>
+<section><h3>揭露</h3>
+<p>揭露：本站與文中公司無業務往來；不提供個股買賣建議、目標價或任何導流。作者持股揭露待頻道主確認後補上。</p>
+</section>
+<p class="ue-foot">資料整理，非投資建議</p></article>
+<article class="ue-rep" id="NVDA_FY27Q3">
+<h2>輝達（NVDA）FY27Q3 財報</h2>
+<p class="ue-meta">SEC 受理：台灣時間 2026-11-18 05:20｜數字閘門 <b class="ok">✓</b>｜XBRL 對帳 ✓ 一致｜產生方式：範本</p>
+<section><h3>TL;DR</h3>
+<ul><li>輝達 FY27Q3 營收 1,158 億美元，年增 +103.2%、季增 +20.4%。</li><li>總營收 1,158 億美元（公司上季給的財測 1,058 億美元～1,102 億美元，高於財測上緣）。</li><li>單季自由現金流 438.3 億美元（營業現金流 482.5 億美元 − 資本支出 44.2 億美元）。</li></ul>
+</section>
+<section><h3>背景</h3>
+<p>輝達（NVDA）於台灣時間 2026-11-18 05:20 向美國證管會（SEC）申報 8-K 表 Item 2.02（財務結果），附件 EX-99.1 為財報新聞稿。</p>
+<p>本季為 FY27Q3，季末日 2026-10-25；金額原文單位為百萬美元，本報告換算為億美元。</p>
+<p>季增比的是上一季 8-K 新聞稿（0001045810-26-000073），年增比的是本季新聞稿裡的去年同期欄。</p>
+</section>
+<section><h3>一、營收獲利對預估</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>項目</th><th>本季</th><th>年增</th><th>季增</th></tr><tr><td>總營收</td><td>1,158 億美元</td><td>+103.2%</td><td>+20.4%</td></tr><tr><td>毛利</td><td>866.8 億美元</td><td>+107.1%</td><td>+20.1%</td></tr><tr><td>營業利益</td><td>775.2 億美元</td><td>+115.3%</td><td>+21.6%</td></tr><tr><td>淨利</td><td>652.9 億美元</td><td>+104.6%</td><td>+9.4%</td></tr><tr><td>稀釋 EPS（GAAP）</td><td>2.70 美元</td><td>+107.7%</td><td>+9.8%</td></tr><tr><td>調整後 EPS（Non-GAAP）</td><td>2.68 美元</td><td>—</td><td>—</td></tr></table></div>
+<p>營業利益率 66.9%、毛利率 74.8%。</p>
+<p>對公司上季自己給的財測：總營收 實際 1,158 億美元，財測 1,058 億美元～1,102 億美元（原文中值 1,080 億美元、上下 2%），高於財測上緣。</p>
+<p>市場預估（分析師共識）沒有一手來源，本報告不引用；公司高層法說會發言未取得逐字稿，也不轉述。</p>
+<figure><img src="../../data/us_earnings/img/NVDA_FY27Q3_rev.png" alt="季營收結構" loading="lazy"><figcaption>季營收結構</figcaption></figure>
+</section>
+<section><h3>二、各業務線</h3>
+<p>新聞稿表格找不到加總等於總營收的業務線拆分（程式未比對成功），這段待人工補或待 10-Q 分部資訊。</p>
+</section>
+<section><h3>三、訂單（RPO）變化</h3>
+<p>新聞稿沒有揭露 RPO 或積壓訂單，這段不寫（10-Q 出來後可能有）。</p>
+<figure><img src="../../data/us_earnings/img/NVDA_FY27Q3_om.png" alt="營業利益率" loading="lazy"><figcaption>營業利益率</figcaption></figure>
+</section>
+<section><h3>四、現金流與預付</h3>
+<p>單季營業現金流 482.5 億美元（新聞稿表格（單季））、資本支出 44.2 億美元、自由現金流 438.3 億美元。</p>
+<p>跟去年同季比：營業現金流 +103.2%、資本支出 +170.1%。</p>
+<figure><img src="../../data/us_earnings/img/NVDA_FY27Q3_cf.png" alt="季度現金流" loading="lazy"><figcaption>季度現金流</figcaption></figure>
+</section>
+<section><h3>五、資金來源</h3>
+<p>新聞稿沒有揭露資本支出的資金來源拆分，這段不寫。</p>
+</section>
+<section><h3>財測原文（公司新聞稿，英文照錄）</h3>
+<blockquote><p>Outlook table [RECONCILIATION OF GAAP TO NON-GAAP OUTLOOK]: GAAP gross margin: 71.0% - 72.0%</p><p>Outlook table [RECONCILIATION OF GAAP TO NON-GAAP OUTLOOK]: Non-GAAP gross margin: 71.0% - 72.0%</p><p>Outlook table [RECONCILIATION OF GAAP TO NON-GAAP OUTLOOK]: GAAP operating expenses: 11.0</p><p>Outlook table [RECONCILIATION OF GAAP TO NON-GAAP OUTLOOK]: Acquisition-related costs and other costs: (0.3)</p><p>Outlook table [RECONCILIATION OF GAAP TO NON-GAAP OUTLOOK]: Non-GAAP operating expenses: 10.7</p><p>Revenue is expected to be $130.0 billion, plus or minus 3%.</p><p>GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%.</p><p>GAAP and non-GAAP operating expenses are expected to be approximately $11.0 billion and $10.7 billion, respectively.</p><p>For the full year fiscal 2027, NVIDIA expects GAAP and non-GAAP tax rates to be between 16.0% and 18.0%, excluding any discrete items and material changes to NVIDIA’s tax environment.</p></blockquote>
+</section>
+<section><h3>資料來源</h3>
+<p>SEC 8-K EX-99.1（本季新聞稿）：https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm</p>
+<p>SEC 申報索引：https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm</p>
+<p>上一季 8-K EX-99.1（季增與上季財測）：https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm</p>
+<p>XBRL 對帳（10-Q／10-K 出來後）：✓ 一致，總營收 ✓、營業現金流 ✓、資本支出 ✓、稀釋 EPS（GAAP） ✓</p>
+</section>
+<section><h3>免責</h3>
+<p>資料整理，非投資建議。本報告為公開申報資料的整理與程式計算，不構成任何投資建議。</p>
+</section>
+<section><h3>AI 輔助標示</h3>
+<p>AI 輔助標示：本報告數字全部由程式從 SEC 原文摘取、計算並逐一核對；敘述以程式範本產生，TL;DR 一段可能由 Gemini 改寫（已過數字檢查，用了哪一版見「產生方式」）。</p>
+</section>
+<section><h3>揭露</h3>
+<p>揭露：本站與文中公司無業務往來；不提供個股買賣建議、目標價或任何導流。作者持股揭露待頻道主確認後補上。</p>
+</section>
+<p class="ue-foot">資料整理，非投資建議</p></article>
+<article class="ue-rep" id="AAPL_FY26Q4">
+<h2>蘋果（AAPL）FY26Q4 財報</h2>
+<p class="ue-meta">SEC 受理：台灣時間 2026-11-03 05:30｜數字閘門 <b class="ok">✓</b>｜XBRL 對帳 ✓ 一致｜產生方式：範本</p>
+<section><h3>TL;DR</h3>
+<ul><li>蘋果 FY26Q4 營收 1,145 億美元，年增 +11.7%、季增 +4.6%。</li><li>單季自由現金流 258.6 億美元（營業現金流 281 億美元 − 資本支出 22.4 億美元）。</li></ul>
+</section>
+<section><h3>背景</h3>
+<p>蘋果（AAPL）於台灣時間 2026-11-03 05:30 向美國證管會（SEC）申報 8-K 表 Item 2.02（財務結果），附件 EX-99.1 為財報新聞稿。</p>
+<p>本季為 FY26Q4，季末日 2026-09-26；金額原文單位為百萬美元，本報告換算為億美元。</p>
+<p>季增比的是上一季 8-K 新聞稿（0000320193-26-000018），年增比的是本季新聞稿裡的去年同期欄。</p>
+</section>
+<section><h3>一、營收獲利對預估</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>項目</th><th>本季</th><th>年增</th><th>季增</th></tr><tr><td>總營收</td><td>1,145 億美元</td><td>+11.7%</td><td>+4.6%</td></tr><tr><td>毛利</td><td>548.2 億美元</td><td>+13.4%</td><td>+0.1%</td></tr><tr><td>營業利益</td><td>356.3 億美元</td><td>+9.9%</td><td>-0.2%</td></tr><tr><td>淨利</td><td>307.1 億美元</td><td>+11.8%</td><td>+3.1%</td></tr><tr><td>稀釋 EPS（GAAP）</td><td>2.10 美元</td><td>+13.5%</td><td>+4%</td></tr></table></div>
+<p>營業利益率 31.1%、毛利率 47.9%。</p>
+<p>上一季新聞稿沒有可程式比對的本季營收／EPS 財測區間，這段不比。</p>
+<p>市場預估（分析師共識）沒有一手來源，本報告不引用；公司高層法說會發言未取得逐字稿，也不轉述。</p>
+<figure><img src="../../data/us_earnings/img/AAPL_FY26Q4_rev.png" alt="季營收結構" loading="lazy"><figcaption>季營收結構</figcaption></figure>
+</section>
+<section><h3>二、各業務線</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>業務線</th><th>本季</th><th>年增</th><th>季增</th><th>占比</th></tr><tr><td>Products</td><td>829 億美元</td><td>+12.5%</td><td>+5.4%</td><td>72.4%</td></tr><tr><td>Services</td><td>315.7 億美元</td><td>+9.8%</td><td>+2.7%</td><td>27.6%</td></tr></table></div>
+<p>業務線取自新聞稿損益表營收區塊，各線加總等於總營收（程式核對誤差 ≤ 0.3%）。</p>
+<p>最大一塊是 Products，占總營收 72.4%，年增 +12.5%。</p>
+</section>
+<section><h3>三、訂單（RPO）變化</h3>
+<p>新聞稿沒有揭露 RPO 或積壓訂單，這段不寫（10-Q 出來後可能有）。</p>
+<figure><img src="../../data/us_earnings/img/AAPL_FY26Q4_om.png" alt="營業利益率" loading="lazy"><figcaption>營業利益率</figcaption></figure>
+</section>
+<section><h3>四、現金流與預付</h3>
+<p>單季營業現金流 281 億美元（年初累計 12 個月 − 上一份 9 個月（程式相減））、資本支出 22.4 億美元、自由現金流 258.6 億美元。</p>
+<p>跟去年同季比：營業現金流 -5.5%、資本支出 -30.8%。</p>
+<figure><img src="../../data/us_earnings/img/AAPL_FY26Q4_cf.png" alt="季度現金流" loading="lazy"><figcaption>季度現金流</figcaption></figure>
+</section>
+<section><h3>五、資金來源</h3>
+<p>新聞稿沒有揭露資本支出的資金來源拆分，這段不寫。</p>
+</section>
+<section><h3>財測原文（公司新聞稿，英文照錄）</h3>
+<blockquote><p>新聞稿沒有找到財測句。</p></blockquote>
+</section>
+<section><h3>資料來源</h3>
+<p>SEC 8-K EX-99.1（本季新聞稿）：https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm</p>
+<p>SEC 申報索引：https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/0000320193-26-000024-index.htm</p>
+<p>上一季 8-K EX-99.1（季增與上季財測）：https://www.sec.gov/Archives/edgar/data/320193/000032019326000018/a8-kex991q3202606272026.htm</p>
+<p>XBRL 對帳（10-Q／10-K 出來後）：✓ 一致，總營收 ✓、營業現金流 ✓、資本支出 ✓</p>
+</section>
+<section><h3>免責</h3>
+<p>資料整理，非投資建議。本報告為公開申報資料的整理與程式計算，不構成任何投資建議。</p>
+</section>
+<section><h3>AI 輔助標示</h3>
+<p>AI 輔助標示：本報告數字全部由程式從 SEC 原文摘取、計算並逐一核對；敘述以程式範本產生，TL;DR 一段可能由 Gemini 改寫（已過數字檢查，用了哪一版見「產生方式」）。</p>
+</section>
+<section><h3>揭露</h3>
+<p>揭露：本站與文中公司無業務往來；不提供個股買賣建議、目標價或任何導流。作者持股揭露待頻道主確認後補上。</p>
+</section>
+<p class="ue-foot">資料整理，非投資建議</p></article>
+<article class="ue-rep" id="AMZN_FY26Q3">
+<h2>亞馬遜（AMZN）FY26Q3 財報</h2>
+<p class="ue-meta">SEC 受理：台灣時間 2026-10-30 04:05｜數字閘門 <b class="ok">✓</b>｜XBRL 對帳 ✓ 一致｜產生方式：範本</p>
+<section><h3>TL;DR</h3>
+<ul><li>亞馬遜 FY26Q3 營收 2,019 億美元，年增 +12.1%、季增 +0.7%。</li><li>單季自由現金流 -348.4 億美元（營業現金流 424.2 億美元 − 資本支出 772.6 億美元）。</li></ul>
+</section>
+<section><h3>背景</h3>
+<p>亞馬遜（AMZN）於台灣時間 2026-10-30 04:05 向美國證管會（SEC）申報 8-K 表 Item 2.02（財務結果），附件 EX-99.1 為財報新聞稿。</p>
+<p>本季為 FY26Q3，季末日 2026-09-30；金額原文單位為百萬美元，本報告換算為億美元。</p>
+<p>季增比的是上一季 8-K 新聞稿（0001018724-26-000024），年增比的是本季新聞稿裡的去年同期欄。</p>
+</section>
+<section><h3>一、營收獲利對預估</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>項目</th><th>本季</th><th>年增</th><th>季增</th></tr><tr><td>總營收</td><td>2,019 億美元</td><td>+12.1%</td><td>+0.7%</td></tr><tr><td>營業利益</td><td>280.8 億美元</td><td>+61.2%</td><td>+2.2%</td></tr><tr><td>淨利</td><td>206.8 億美元</td><td>-2.4%</td><td>-67%</td></tr><tr><td>稀釋 EPS（GAAP）</td><td>1.89 美元</td><td>-3.1%</td><td>-67.1%</td></tr></table></div>
+<p>營業利益率 13.9%。</p>
+<p>上一季新聞稿沒有可程式比對的本季營收／EPS 財測區間，這段不比。</p>
+<p>市場預估（分析師共識）沒有一手來源，本報告不引用；公司高層法說會發言未取得逐字稿，也不轉述。</p>
+<p>新聞稿損益表沒有單列毛利，毛利不寫。</p>
+<figure><img src="../../data/us_earnings/img/AMZN_FY26Q3_rev.png" alt="季營收結構" loading="lazy"><figcaption>季營收結構</figcaption></figure>
+</section>
+<section><h3>二、各業務線</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>業務線</th><th>本季</th><th>年增</th><th>季增</th><th>占比</th></tr><tr><td>Net product sales</td><td>753 億美元</td><td>+1.7%</td><td>-3%</td><td>37.3%</td></tr><tr><td>Net service sales</td><td>1,266 億美元</td><td>+19.4%</td><td>+3%</td><td>62.7%</td></tr></table></div>
+<p>業務線取自新聞稿損益表營收區塊，各線加總等於總營收（程式核對誤差 ≤ 0.3%）。</p>
+<p>最大一塊是 Net service sales，占總營收 62.7%，年增 +19.4%。</p>
+</section>
+<section><h3>三、訂單（RPO）變化</h3>
+<p>新聞稿沒有揭露 RPO 或積壓訂單，這段不寫（10-Q 出來後可能有）。</p>
+<figure><img src="../../data/us_earnings/img/AMZN_FY26Q3_om.png" alt="營業利益率" loading="lazy"><figcaption>營業利益率</figcaption></figure>
+</section>
+<section><h3>四、現金流與預付</h3>
+<p>單季營業現金流 424.2 億美元（新聞稿表格（單季））、資本支出 772.6 億美元、自由現金流 -348.4 億美元。</p>
+<p>跟去年同季比：營業現金流 +19.4%、資本支出 +120.1%。</p>
+<p>自由現金流為負代表本季資本支出大於營業現金流，不等於虧損（本季淨利 206.8 億美元）。</p>
+<figure><img src="../../data/us_earnings/img/AMZN_FY26Q3_cf.png" alt="季度現金流" loading="lazy"><figcaption>季度現金流</figcaption></figure>
+</section>
+<section><h3>五、資金來源</h3>
+<p>新聞稿沒有揭露資本支出的資金來源拆分，這段不寫。</p>
+</section>
+<section><h3>財測原文（公司新聞稿，英文照錄）</h3>
+<blockquote><p>Net sales are expected to be between $240.0 billion and $247.0 billion, or to grow between 12% and 16% compared with fourth quarter 2025.</p><p>Operating income is expected to be between $28.5 billion and $33.5 billion, compared with $25.0 billion in fourth quarter 2025.</p><p>We continue to expect 2026 cash capital expenditures to be approximately $220 billion.</p></blockquote>
+</section>
+<section><h3>資料來源</h3>
+<p>SEC 8-K EX-99.1（本季新聞稿）：https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm</p>
+<p>SEC 申報索引：https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/0001018724-26-000038-index.htm</p>
+<p>上一季 8-K EX-99.1（季增與上季財測）：https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260630xex991.htm</p>
+<p>XBRL 對帳（10-Q／10-K 出來後）：✓ 一致，總營收 ✓、營業現金流 ✓、資本支出 ✓、稀釋 EPS（GAAP） ✓</p>
+</section>
+<section><h3>免責</h3>
+<p>資料整理，非投資建議。本報告為公開申報資料的整理與程式計算，不構成任何投資建議。</p>
+</section>
+<section><h3>AI 輔助標示</h3>
+<p>AI 輔助標示：本報告數字全部由程式從 SEC 原文摘取、計算並逐一核對；敘述以程式範本產生，TL;DR 一段可能由 Gemini 改寫（已過數字檢查，用了哪一版見「產生方式」）。</p>
+</section>
+<section><h3>揭露</h3>
+<p>揭露：本站與文中公司無業務往來；不提供個股買賣建議、目標價或任何導流。作者持股揭露待頻道主確認後補上。</p>
+</section>
+<p class="ue-foot">資料整理，非投資建議</p></article>
+<article class="ue-rep" id="MSFT_FY27Q1">
+<h2>微軟（MSFT）FY27Q1 財報</h2>
+<p class="ue-meta">SEC 受理：台灣時間 2026-10-29 04:04｜數字閘門 <b class="ok">✓</b>｜XBRL 對帳 ✓ 一致｜產生方式：範本</p>
+<section><h3>TL;DR</h3>
+<ul><li>微軟 FY27Q1 營收 922.8 億美元，年增 +18.8%、季增 +2.5%。</li><li>剩餘履約義務（RPO）6,770 億美元。</li><li>單季自由現金流 186.3 億美元（營業現金流 580 億美元 − 資本支出 393.7 億美元）。</li></ul>
+</section>
+<section><h3>背景</h3>
+<p>微軟（MSFT）於台灣時間 2026-10-29 04:04 向美國證管會（SEC）申報 8-K 表 Item 2.02（財務結果），附件 EX-99.1 為財報新聞稿。</p>
+<p>本季為 FY27Q1，季末日 2026-09-30；金額原文單位為百萬美元，本報告換算為億美元。</p>
+<p>季增比的是上一季 8-K 新聞稿（0001193125-26-323632），年增比的是本季新聞稿裡的去年同期欄。</p>
+</section>
+<section><h3>一、營收獲利對預估</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>項目</th><th>本季</th><th>年增</th><th>季增</th></tr><tr><td>總營收</td><td>922.8 億美元</td><td>+18.8%</td><td>+2.5%</td></tr><tr><td>毛利</td><td>625.6 億美元</td><td>+16.6%</td><td>+3.4%</td></tr><tr><td>營業利益</td><td>459.1 億美元</td><td>+21%</td><td>+13.1%</td></tr><tr><td>淨利</td><td>366.3 億美元</td><td>+32%</td><td>+2.4%</td></tr><tr><td>稀釋 EPS（GAAP）</td><td>4.92 美元</td><td>+32.3%</td><td>+2.3%</td></tr></table></div>
+<p>營業利益率 49.8%、毛利率 67.8%。</p>
+<p>上一季新聞稿沒有可程式比對的本季營收／EPS 財測區間，這段不比。</p>
+<p>市場預估（分析師共識）沒有一手來源，本報告不引用；公司高層法說會發言未取得逐字稿，也不轉述。</p>
+<figure><img src="../../data/us_earnings/img/MSFT_FY27Q1_rev.png" alt="季營收結構" loading="lazy"><figcaption>季營收結構</figcaption></figure>
+</section>
+<section><h3>二、各業務線</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>業務線</th><th>本季</th><th>年增</th><th>季增</th><th>占比</th></tr><tr><td>Product</td><td>146.3 億美元</td><td>-8.1%</td><td>-15.1%</td><td>15.9%</td></tr><tr><td>Service and other</td><td>776.5 億美元</td><td>+25.7%</td><td>+6.7%</td><td>84.1%</td></tr></table></div>
+<p>業務線取自新聞稿損益表營收區塊，各線加總等於總營收（程式核對誤差 ≤ 0.3%）。</p>
+<p>最大一塊是 Service and other，占總營收 84.1%，年增 +25.7%。</p>
+</section>
+<section><h3>三、訂單（RPO）變化</h3>
+<p>剩餘履約義務（RPO，已簽約、尚未認列的營收）6,770 億美元。原文：「Commercial remaining performance obligation increased 73% to $677 billion」</p>
+<p>上一季 RPO 593 億美元（上一季 8-K 原文：「Microsoft Cloud revenue was $59.3 billion and increased 27%, and commercial remaining performance obligation increased 84% to $678 billion.」），本季季增 6,177 億美元。</p>
+<figure><img src="../../data/us_earnings/img/MSFT_FY27Q1_rpo.png" alt="RPO 變化" loading="lazy"><figcaption>RPO 變化</figcaption></figure>
+</section>
+<section><h3>四、現金流與預付</h3>
+<p>單季營業現金流 580 億美元（新聞稿表格（單季））、資本支出 393.7 億美元、自由現金流 186.3 億美元。</p>
+<p>跟去年同季比：營業現金流 +28.7%、資本支出 +103%。</p>
+<figure><img src="../../data/us_earnings/img/MSFT_FY27Q1_cf.png" alt="季度現金流" loading="lazy"><figcaption>季度現金流</figcaption></figure>
+</section>
+<section><h3>五、資金來源</h3>
+<p>新聞稿沒有揭露資本支出的資金來源拆分，這段不寫。</p>
+</section>
+<section><h3>財測原文（公司新聞稿，英文照錄）</h3>
+<blockquote><p>“We delivered a strong start to the fiscal year with Microsoft Cloud revenue of $63.9 billion, with growth accelerating to 30% (up 31% in constant currency) year-over-year,” said Amy Hood, executive vice president and chief financial officer of Microsoft. “Results exceeded expectations across revenue, operating income, and earnings per share.”</p></blockquote>
+</section>
+<section><h3>資料來源</h3>
+<p>SEC 8-K EX-99.1（本季新聞稿）：https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm</p>
+<p>SEC 申報索引：https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/0001193125-26-436122-index.htm</p>
+<p>上一季 8-K EX-99.1（季增與上季財測）：https://www.sec.gov/Archives/edgar/data/789019/000119312526323632/msft-ex99_1.htm</p>
+<p>XBRL 對帳（10-Q／10-K 出來後）：✓ 一致，總營收 ✓、營業現金流 ✓、資本支出 ✓、稀釋 EPS（GAAP） ✓</p>
+</section>
+<section><h3>免責</h3>
+<p>資料整理，非投資建議。本報告為公開申報資料的整理與程式計算，不構成任何投資建議。</p>
+</section>
+<section><h3>AI 輔助標示</h3>
+<p>AI 輔助標示：本報告數字全部由程式從 SEC 原文摘取、計算並逐一核對；敘述以程式範本產生，TL;DR 一段可能由 Gemini 改寫（已過數字檢查，用了哪一版見「產生方式」）。</p>
+</section>
+<section><h3>揭露</h3>
+<p>揭露：本站與文中公司無業務往來；不提供個股買賣建議、目標價或任何導流。作者持股揭露待頻道主確認後補上。</p>
+</section>
+<p class="ue-foot">資料整理，非投資建議</p></article>
+<article class="ue-rep" id="GOOGL_FY26Q3">
+<h2>Alphabet（GOOGL）FY26Q3 財報</h2>
+<p class="ue-meta">SEC 受理：台灣時間 2026-10-29 04:01｜數字閘門 <b class="ok">✓</b>｜XBRL 對帳 ✓ 一致（稀釋 EPS（GAAP） 新聞稿沒抓到，用 10-Q／10-K）｜產生方式：範本</p>
+<section><h3>TL;DR</h3>
+<ul><li>Alphabet FY26Q3 營收 1,276 億美元，年增 +24.7%、季增 +6.5%。</li><li>單季自由現金流 -90.7 億美元（營業現金流 422.9 億美元 − 資本支出 513.5 億美元）。</li></ul>
+</section>
+<section><h3>背景</h3>
+<p>Alphabet（GOOGL）於台灣時間 2026-10-29 04:01 向美國證管會（SEC）申報 8-K 表 Item 2.02（財務結果），附件 EX-99.1 為財報新聞稿。</p>
+<p>本季為 FY26Q3，季末日 2026-09-30；金額原文單位為百萬美元，本報告換算為億美元。</p>
+<p>季增比的是上一季 8-K 新聞稿（0001652044-26-000066），年增比的是本季新聞稿裡的去年同期欄。</p>
+</section>
+<section><h3>一、營收獲利對預估</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>項目</th><th>本季</th><th>年增</th><th>季增</th></tr><tr><td>總營收</td><td>1,276 億美元</td><td>+24.7%</td><td>+6.5%</td></tr><tr><td>營業利益</td><td>405.8 億美元</td><td>+29.9%</td><td>-0.5%</td></tr><tr><td>淨利</td><td>264.7 億美元</td><td>-24.3%</td><td>-76.4%</td></tr><tr><td>稀釋 EPS（GAAP）</td><td>2.12 美元</td><td>—</td><td>—</td></tr></table></div>
+<p>營業利益率 31.8%。</p>
+<p>上一季新聞稿沒有可程式比對的本季營收／EPS 財測區間，這段不比。</p>
+<p>市場預估（分析師共識）沒有一手來源，本報告不引用；公司高層法說會發言未取得逐字稿，也不轉述。</p>
+<p>新聞稿損益表沒有單列毛利，毛利不寫。</p>
+<figure><img src="../../data/us_earnings/img/GOOGL_FY26Q3_rev.png" alt="季營收結構" loading="lazy"><figcaption>季營收結構</figcaption></figure>
+</section>
+<section><h3>二、各業務線</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>業務線</th><th>本季</th><th>年增</th><th>季增</th><th>占比</th></tr><tr><td>Google Services total</td><td>963 億美元</td><td>+10.6%</td><td>+1.9%</td><td>75.5%</td></tr><tr><td>Google Cloud</td><td>307.1 億美元</td><td>+102.6%</td><td>+24%</td><td>24.1%</td></tr><tr><td>Other Bets</td><td>3.7 億美元</td><td>+8.1%</td><td>-2.6%</td><td>0.3%</td></tr><tr><td>Hedging gains (losses)</td><td>1.9 億美元</td><td>—</td><td>+83%</td><td>0.2%</td></tr></table></div>
+<p>業務線取自新聞稿損益表營收區塊，各線加總等於總營收（程式核對誤差 ≤ 0.3%）。</p>
+<p>最大一塊是 Google Services total，占總營收 75.5%，年增 +10.6%。</p>
+</section>
+<section><h3>三、訂單（RPO）變化</h3>
+<p>新聞稿沒有揭露 RPO 或積壓訂單，這段不寫（10-Q 出來後可能有）。</p>
+<figure><img src="../../data/us_earnings/img/GOOGL_FY26Q3_om.png" alt="營業利益率" loading="lazy"><figcaption>營業利益率</figcaption></figure>
+</section>
+<section><h3>四、現金流與預付</h3>
+<p>單季營業現金流 422.9 億美元（新聞稿表格（單季））、資本支出 513.5 億美元、自由現金流 -90.7 億美元。</p>
+<p>跟去年同季比：營業現金流 -12.6%、資本支出 +114.4%。</p>
+<p>自由現金流為負代表本季資本支出大於營業現金流，不等於虧損（本季淨利 264.7 億美元）。</p>
+<figure><img src="../../data/us_earnings/img/GOOGL_FY26Q3_cf.png" alt="季度現金流" loading="lazy"><figcaption>季度現金流</figcaption></figure>
+</section>
+<section><h3>五、資金來源</h3>
+<p>新聞稿沒有揭露資本支出的資金來源拆分，這段不寫。</p>
+</section>
+<section><h3>財測原文（公司新聞稿，英文照錄）</h3>
+<blockquote><p>新聞稿沒有找到財測句。</p></blockquote>
+</section>
+<section><h3>資料來源</h3>
+<p>SEC 8-K EX-99.1（本季新聞稿）：https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm</p>
+<p>SEC 申報索引：https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/0001652044-26-000080-index.htm</p>
+<p>上一季 8-K EX-99.1（季增與上季財測）：https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm</p>
+<p>XBRL 對帳（10-Q／10-K 出來後）：✓ 一致（稀釋 EPS（GAAP） 新聞稿沒抓到，用 10-Q／10-K），總營收 ✓、營業現金流 ✓、資本支出 ✓、稀釋 EPS（GAAP） ✗</p>
+</section>
+<section><h3>免責</h3>
+<p>資料整理，非投資建議。本報告為公開申報資料的整理與程式計算，不構成任何投資建議。</p>
+</section>
+<section><h3>AI 輔助標示</h3>
+<p>AI 輔助標示：本報告數字全部由程式從 SEC 原文摘取、計算並逐一核對；敘述以程式範本產生，TL;DR 一段可能由 Gemini 改寫（已過數字檢查，用了哪一版見「產生方式」）。</p>
+</section>
+<section><h3>揭露</h3>
+<p>揭露：本站與文中公司無業務往來；不提供個股買賣建議、目標價或任何導流。作者持股揭露待頻道主確認後補上。</p>
+</section>
+<p class="ue-foot">資料整理，非投資建議</p></article>
+<article class="ue-rep" id="MU_FY26Q4">
+<h2>美光（MU）FY26Q4 財報</h2>
+<p class="ue-meta">SEC 受理：台灣時間 2026-10-01 04:02｜數字閘門 <b class="ok">✓</b>｜XBRL 對帳 ✓ 一致｜產生方式：範本</p>
+<section><h3>TL;DR</h3>
+<ul><li>美光 FY26Q4 營收 542.3 億美元，年增 +379.3%、季增 +30.8%。</li><li>總營收 542.3 億美元（公司上季給的財測 490 億美元～510 億美元，高於財測上緣）。</li><li>調整後 EPS 33.42 美元（公司上季給的財測 30.00 美元～32.00 美元，高於財測上緣）。</li><li>單季自由現金流 328.6 億美元（營業現金流 439.7 億美元 − 資本支出 111.1 億美元）。</li></ul>
+</section>
+<section><h3>背景</h3>
+<p>美光（MU）於台灣時間 2026-10-01 04:02 向美國證管會（SEC）申報 8-K 表 Item 2.02（財務結果），附件 EX-99.1 為財報新聞稿。</p>
+<p>本季為 FY26Q4，季末日 2026-09-03；金額原文單位為百萬美元，本報告換算為億美元。</p>
+<p>季增比的是上一季 8-K 新聞稿（0000723125-26-000013），年增比的是本季新聞稿裡的去年同期欄。</p>
+</section>
+<section><h3>一、營收獲利對預估</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>項目</th><th>本季</th><th>年增</th><th>季增</th></tr><tr><td>總營收</td><td>542.3 億美元</td><td>+379.3%</td><td>+30.8%</td></tr><tr><td>毛利</td><td>470.5 億美元</td><td>+830.9%</td><td>+34.2%</td></tr><tr><td>營業利益</td><td>437.5 億美元</td><td>+1097.3%</td><td>+31.3%</td></tr><tr><td>淨利</td><td>377 億美元</td><td>+1077.8%</td><td>+33.5%</td></tr><tr><td>稀釋 EPS（GAAP）</td><td>32.87 美元</td><td>+1061.5%</td><td>+33.2%</td></tr><tr><td>調整後 EPS（Non-GAAP）</td><td>33.42 美元</td><td>—</td><td>—</td></tr></table></div>
+<p>營業利益率 80.7%、毛利率 86.8%。</p>
+<p>對公司上季自己給的財測：總營收 實際 542.3 億美元，財測 490 億美元～510 億美元（財測表 GAAP (1) Outlook），高於財測上緣。</p>
+<p>對公司上季自己給的財測：調整後 EPS 實際 33.42 美元，財測 30.00 美元～32.00 美元（財測表 Non-GAAP (2) Outlook），高於財測上緣。</p>
+<p>市場預估（分析師共識）沒有一手來源，本報告不引用；公司高層法說會發言未取得逐字稿，也不轉述。</p>
+<figure><img src="../../data/us_earnings/img/MU_FY26Q4_rev.png" alt="季營收結構" loading="lazy"><figcaption>季營收結構</figcaption></figure>
+</section>
+<section><h3>二、各業務線</h3>
+<div class="ue-tw"><table class="ue-tb"><tr><th>業務線</th><th>本季</th><th>年增</th><th>季增</th><th>占比</th></tr><tr><td>Cloud Memory Business Unit</td><td>162.8 億美元</td><td>+258.4%</td><td>+18.3%</td><td>30%</td></tr><tr><td>Core Data Center Business Unit</td><td>180 億美元</td><td>+1041.5%</td><td>+56.2%</td><td>33.2%</td></tr><tr><td>Mobile and Client Business Unit</td><td>131.1 億美元</td><td>+248.8%</td><td>+13.8%</td><td>24.2%</td></tr><tr><td>Automotive and Embedded Business Unit</td><td>68.2 億美元</td><td>+375.9%</td><td>+47.3%</td><td>12.6%</td></tr></table></div>
+<p>業務線取自新聞稿損益表營收區塊，各線加總等於總營收（程式核對誤差 ≤ 0.3%）。</p>
+<p>最大一塊是 Core Data Center Business Unit，占總營收 33.2%，年增 +1041.5%。</p>
+</section>
+<section><h3>三、訂單（RPO）變化</h3>
+<p>新聞稿沒有揭露 RPO 或積壓訂單，這段不寫（10-Q 出來後可能有）。</p>
+<figure><img src="../../data/us_earnings/img/MU_FY26Q4_om.png" alt="營業利益率" loading="lazy"><figcaption>營業利益率</figcaption></figure>
+</section>
+<section><h3>四、現金流與預付</h3>
+<p>單季營業現金流 439.7 億美元（新聞稿表格（單季））、資本支出 111.1 億美元、自由現金流 328.6 億美元。</p>
+<p>跟去年同季比：營業現金流 +667.4%、資本支出 +96.4%。</p>
+<figure><img src="../../data/us_earnings/img/MU_FY26Q4_cf.png" alt="季度現金流" loading="lazy"><figcaption>季度現金流</figcaption></figure>
+</section>
+<section><h3>五、資金來源</h3>
+<p>新聞稿沒有揭露資本支出的資金來源拆分，這段不寫。</p>
+</section>
+<section><h3>財測原文（公司新聞稿，英文照錄）</h3>
+<blockquote><p>Outlook table [GAAP (1) Outlook]: FQ1-27: GAAP (1) Outlook</p><p>Outlook table [Non-GAAP (2) Outlook]: FQ1-27: Non-GAAP (2) Outlook</p><p>Outlook table [GAAP (1) Outlook]: Revenue: $61.5 billion ± $1.5 billion</p><p>Outlook table [Non-GAAP (2) Outlook]: Revenue: $61.5 billion ± $1.5 billion</p><p>Outlook table [GAAP (1) Outlook]: Gross margin: Approximately 85.95%</p><p>Outlook table [Non-GAAP (2) Outlook]: Gross margin: Approximately 86.25%</p><p>Outlook table [GAAP (1) Outlook]: Operating expenses: Approximately $2.31 billion</p><p>Outlook table [Non-GAAP (2) Outlook]: Operating expenses: Approximately $2.06 billion</p><p>Outlook table [GAAP (1) Outlook]: Diluted earnings per share: $37.84 ± $1.00</p><p>Outlook table [Non-GAAP (2) Outlook]: Diluted earnings per share: $38.15 ± $1.00</p><p>Outlook table [GAAP Outlook]: Revenue: $61.5 billion ± $1.5 billion</p><p>Outlook table [Non-GAAP Outlook]: Revenue: —</p><p>Outlook table: Revenue: $61.5 billion ± $1.5 billion</p><p>Outlook table [GAAP Outlook]: Gross margin: Approximately 85.95%</p><p>Outlook table [Non-GAAP Outlook]: Gross margin: 0.30</p><p>Outlook table: Gross margin: A</p></blockquote>
+</section>
+<section><h3>資料來源</h3>
+<p>SEC 8-K EX-99.1（本季新聞稿）：https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm</p>
+<p>SEC 申報索引：https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/0000723125-26-000018-index.htm</p>
+<p>上一季 8-K EX-99.1（季增與上季財測）：https://www.sec.gov/Archives/edgar/data/723125/000072312526000013/a2026q3ex991-pressrelease.htm</p>
+<p>XBRL 對帳（10-Q／10-K 出來後）：✓ 一致，總營收 ✓、營業現金流 ✓、資本支出 ✓</p>
+</section>
+<section><h3>免責</h3>
+<p>資料整理，非投資建議。本報告為公開申報資料的整理與程式計算，不構成任何投資建議。</p>
+</section>
+<section><h3>AI 輔助標示</h3>
+<p>AI 輔助標示：本報告數字全部由程式從 SEC 原文摘取、計算並逐一核對；敘述以程式範本產生，TL;DR 一段可能由 Gemini 改寫（已過數字檢查，用了哪一版見「產生方式」）。</p>
+</section>
+<section><h3>揭露</h3>
+<p>揭露：本站與文中公司無業務往來；不提供個股買賣建議、目標價或任何導流。作者持股揭露待頻道主確認後補上。</p>
+</section>
+<p class="ue-foot">資料整理，非投資建議</p></article></body></html>
