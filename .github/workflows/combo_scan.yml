@@ -42,6 +42,9 @@ jobs:
             research/combo_scan
             research/fundraise
             research/proto_combo
+            research/gea_combo
+            advisor_pack
+            data/TWSE
             data/txf
             data/perf_legs
             requirements-lock.txt
@@ -75,7 +78,10 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           LOG="$RUNNER_TEMP/last_run.txt"
-          python research/combo_scan/e103_mode.py research/combo_scan/cache/scan.pkl >> "$LOG" 2>&1 || echo "::warning::E103 模式組合沒跑完（面板沿用上週，看私有 last_run.txt）"
+          NEW=$(find research/combo_scan/out -name 'scan_*.json' -newer "$RUNNER_TEMP/start" | sort | tail -n 1)
+          [ -n "$NEW" ] || { echo "::warning::這班沒有新的週報，跳過條件面板"; exit 0; }
+          # --merge：把 E103 模式併進這班的週報（會員站組合掃描頁「E103 條件／現行條件」切換要用）
+          python research/combo_scan/e103_mode.py research/combo_scan/cache/scan.pkl --merge "$NEW" >> "$LOG" 2>&1 || echo "::warning::E103 模式組合沒跑完（面板沿用上週，看私有 last_run.txt）"
           python research/combo_scan/e186_panel.py research/combo_scan/cache/scan.pkl --out research/combo_scan/out/data_adm_pv_combo_panel.bin >> "$LOG" 2>&1 || echo "::warning::條件面板資料沒產（面板沿用上週，看私有 last_run.txt）"
       - name: 取私有程式 repo（可寫；放在最後才取，前面跑程式時機器上沒有這把金鑰）
         if: always()
