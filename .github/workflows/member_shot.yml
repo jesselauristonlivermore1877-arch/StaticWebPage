@@ -300,7 +300,7 @@ jobs:
                          rng: (t.match(/回測 [^）]*?～[^（]*(（盤中即時至 [^）]*）)?/) || [""])[0], card: !!t, combo: (document.getElementById("spCb") || {}).value || "",
                          liveTag: ((document.getElementById("sLiveTag") || {}).textContent || "").trim().slice(0, 80) }; }).catch(e => ({ err: String(e).slice(0, 200) }));
               F.items.push({ w, ...r, js: errs.length - e0 });
-              console.log(`資料新鮮度 ${w}px：頁首「資料截至 ${r.dataEnd}」｜口數卡（${r.combo}）${r.rng || "沒有卡"}｜訊號區 ${r.liveTag || "（沒有即時標籤）"}｜JS ${errs.length - e0}`);
+              console.log(`資料新鮮度 ${w}px：頁首「資料截至 ${r.dataEnd}」｜口數卡 ${r.rng || "沒有卡"}｜訊號區 ${r.liveTag || "（沒有即時標籤）"}｜JS ${errs.length - e0}`);
             }
             fs.writeFileSync("shots/fresh.json", JSON.stringify(F));
           }
@@ -498,7 +498,7 @@ jobs:
             fs.writeFileSync("shots/labpos.json", JSON.stringify(L));
             const bad = (L.rows || []).filter(r => r.err || r.live_pos == null ? !!r.err : r.lab_pos !== r.live_pos);
             console.log(`原型研究部位核對：${(L.rows || []).length} 支，即時層至 ${L.live_end}，烘焙 B0 ${L.b0}，頁面對照表 ${L.page_map ? "有" : "沒有（用 workflow 內建）"}，對不上 ${bad.length} 支 ${JSON.stringify(L.ok || L.err)}`);
-            for (const r of L.rows || []) console.log(`   ${r.lab_pos === r.live_pos || r.live_pos == null ? "✓" : "✗"} ${r.code} ${r.id}（liveCode=${r.lc}）原型研究 ${r.lab_pos}｜最後 ${JSON.stringify(r.lab_last)}｜今天 ${r.lab_today} 筆 ‖ 即時層 ${r.live_pos}｜最後 ${JSON.stringify(r.live_last)}｜今天 ${r.live_today} 筆 ${r.err}`);
+            // 12-24 Evans：公開 repo 的執行紀錄誰都看得到 → 不逐支印策略名稱、部位、最後一筆；明細在 shots/labpos.json
             await pg.screenshot({ path: "shots/labpos.png" }).catch(() => {});
           }
           // 12-21 W E176e：組合掃描頁「單支掃描（各族前 10）」：SW1 分頁有前 10＋現用列、↗ 可開原型研究（有口數卡）、JS 0
@@ -688,7 +688,7 @@ jobs:
                   }
                 }
                 R.pages.push(rec); fs.writeFileSync("shots/bugscan.json", JSON.stringify(R));
-                console.log(`掃 ${w}px${q} ${rec.pg}：橫向 ${rec.main.pageOver}、壞字 ${rec.main.bad.length}、JS ${rec.cons.length}、HTTP ${rec.http.length}、控制項 ${rec.nctrl || 0}（異常 ${rec.clicks.length}）`);
+                console.log(`掃 ${w}px${q ? "（客戶視角）" : ""} ${rec.pg}：橫向 ${rec.main.pageOver}、壞字 ${rec.main.bad.length}、JS ${rec.cons.length}、HTTP ${rec.http.length}、控制項 ${rec.nctrl || 0}（異常 ${rec.clicks.length}）`);
               }
             };
             await run(1366, "", PAGES); await run(375, "", PAGES); await run(375, "?as=GEA5,GEA6", [["watch"], ["flow"], ["replay", "live"], ["signal"]]);

@@ -139,7 +139,7 @@ jobs:
         run: |
           ls -R art | head -n 40
           M="art/member_shot_admin_${{ github.run_id }}"
-          python3 code/tools/el_set_scan.py --json elset.json | tail -n 3 || true
+          python3 code/tools/el_set_scan.py --json elset.json > /dev/null || true   # 12-24：會印策略檔路徑，公開紀錄不印；筆數由下一步印
           python3 code/tools/bugscan_merge.py --site site \
             --pub art/bugscan_pub_1366/pub_1366.json --pub art/bugscan_pub_375/pub_375.json \
             --shell art/bugscan_shell_1366/shell_1366.json --shell art/bugscan_shell_375/shell_375.json \

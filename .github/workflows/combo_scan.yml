@@ -1,7 +1,8 @@
 # combo_scan.yml ─ E176 組合自動掃描（【新】總指揮 12-18 派工；規格＝CustomerServiceANDSales research/combo_scan/SPEC.md）
 #   每週六 10:13 台北：程式 repo 的 data/txf（repo 內 1 分 K）→ research/e103/scan.py 全格引擎重跑（8,496 格）
 #   → research/combo_scan/scan.py 挑單支前 20、組合前 5（樣本內挑、樣本外驗）→ scan_<資料尾>.json＋data_adm_combo_scan.html。
-#   產出存本 repo data/combo_scan/（不對外；docs/ 不放）。會員站 data_adm_combo_scan.html 不在這裡上傳（總指揮驗收後另行處理）。
+#   12-24 起（Evans 同意）產出存私有程式 repo research/combo_scan/weekly/，本 repo（公開）不再放；推檔用 KOL_DEPLOY_KEY（Evans 12-24 同意共用）。
+#   🔴 執行紀錄是公開的：程式輸出一律寫進 weekly/last_run.txt（私有），這裡只印有沒有成功與核對筆數。會員站 data_adm_combo_scan.html 不在這裡上傳（總指揮驗收後另行處理）。
 #   🔴 永豐：完全不碰（不登入、不用任何永豐金鑰）；Gemini 0 次。不看 github.event_name，可放 sched_relay 白名單。
 name: 組合自動掃描
 
@@ -16,7 +17,7 @@ on:
         default: ""
 
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: combo-scan
   cancel-in-progress: false
@@ -26,9 +27,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75   # 12-23 W：加 E186 面板（e103_mode＋e186_panel）
     steps:
-      - uses: actions/checkout@v4
-        with:
-          path: site
       - name: checkout 程式 repo
         uses: actions/checkout@v4
         with:
@@ -44,6 +42,9 @@ jobs:
             research/combo_scan
             research/fundraise
             research/proto_combo
+            research/gea_combo
+            advisor_pack
+            data/TWSE
             data/txf
             data/perf_legs
             requirements-lock.txt
@@ -56,35 +57,59 @@ jobs:
       - name: 帶入上一份掃描（給「新進榜／掉出榜」比對）
         run: |
           mkdir -p code/research/combo_scan/out
-          cp site/data/combo_scan/scan_*.json code/research/combo_scan/out/ 2>/dev/null || echo "第一份，沒有上一份"
+          cp code/research/combo_scan/weekly/scan_*.json code/research/combo_scan/out/ 2>/dev/null || echo "第一份，沒有上一份"
+          rm -f code/research/combo_scan/out/data_adm_pv_combo_panel.bin
+          touch "$RUNNER_TEMP/start"; sleep 2
       - name: 全格引擎重跑＋掃描
         working-directory: code
         env:
           E103_WORKERS: "4"
           PYTHONUNBUFFERED: "1"
+          END: ${{ github.event.inputs.end }}
         run: |
-          args=()
-          [ -n "${{ github.event.inputs.end }}" ] && args+=(--end "${{ github.event.inputs.end }}")
-          python research/combo_scan/run.py "${args[@]}" || echo "::warning::組合掃描有核對沒過（照產、見 json 的 fail 與報告最上方）"
-          ls -la research/combo_scan/out/
+          args=(); [ -n "$END" ] && args+=(--end "$END")
+          LOG="$RUNNER_TEMP/last_run.txt"; rc=0
+          python research/combo_scan/run.py "${args[@]}" > "$LOG" 2>&1 || rc=$?
+          echo "核對通過 $(grep -c '^ *✓' "$LOG" || true) 項、沒過 $(grep -c '^ *✗' "$LOG" || true) 項（明細在私有 repo weekly/last_run.txt）"
+          [ "$rc" = 0 ] || echo "::warning::組合掃描有核對沒過或沒跑完（rc=$rc，看私有 last_run.txt）"
       - name: 條件面板資料（E186，12-23 Evans 點頭；W 每天 06:55 combo_scan_daily 上傳會員站管理者頁）
         working-directory: code
         env:
           PYTHONUNBUFFERED: "1"
         run: |
-          python research/combo_scan/e103_mode.py research/combo_scan/cache/scan.pkl || echo "::warning::E103 模式組合沒跑完（面板沿用上週）"
-          python research/combo_scan/e186_panel.py research/combo_scan/cache/scan.pkl --out research/combo_scan/out/data_adm_pv_combo_panel.bin || echo "::warning::條件面板資料沒產（面板沿用上週）"
-          ls -la research/combo_scan/out/ | tail -n 5
-      - name: 推上（本 repo data/combo_scan/）
-        working-directory: site
+          LOG="$RUNNER_TEMP/last_run.txt"
+          NEW=$(find research/combo_scan/out -name 'scan_*.json' -newer "$RUNNER_TEMP/start" | sort | tail -n 1)
+          [ -n "$NEW" ] || { echo "::warning::這班沒有新的週報，跳過條件面板"; exit 0; }
+          # --merge：把 E103 模式併進這班的週報（會員站組合掃描頁「E103 條件／現行條件」切換要用）
+          python research/combo_scan/e103_mode.py research/combo_scan/cache/scan.pkl --merge "$NEW" >> "$LOG" 2>&1 || echo "::warning::E103 模式組合沒跑完（面板沿用上週，看私有 last_run.txt）"
+          python research/combo_scan/e186_panel.py research/combo_scan/cache/scan.pkl --out research/combo_scan/out/data_adm_pv_combo_panel.bin >> "$LOG" 2>&1 || echo "::warning::條件面板資料沒產（面板沿用上週，看私有 last_run.txt）"
+      - name: 取私有程式 repo（可寫；放在最後才取，前面跑程式時機器上沒有這把金鑰）
+        if: always()
+        uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          ssh-key: ${{ secrets.KOL_DEPLOY_KEY }}
+          path: priv
+          fetch-depth: 1
+          sparse-checkout: research/combo_scan/weekly
+      - name: 推上私有 repo（research/combo_scan/weekly/）
+        if: always()
+        working-directory: priv
         run: |
-          mkdir -p data/combo_scan
-          cp ../code/research/combo_scan/out/scan_*.json ../code/research/combo_scan/out/data_adm_combo_scan.html data/combo_scan/
-          cp ../code/research/combo_scan/out/data_adm_pv_combo_panel.bin data/combo_scan/ 2>/dev/null || echo "條件面板資料這週沒產"
+          W=research/combo_scan/weekly; O=../code/research/combo_scan/out; mkdir -p "$W"
+          n=0; ok=0
+          for f in "$O"/scan_*.json "$O/data_adm_combo_scan.html" "$O/data_adm_pv_combo_panel.bin"; do
+            if [ -f "$f" ] && [ "$f" -nt "$RUNNER_TEMP/start" ]; then cp "$f" "$W/"; n=$((n+1)); case "$f" in *scan_*.json) ok=1;; esac; fi
+          done
+          cp "$RUNNER_TEMP/last_run.txt" "$W/last_run.txt" 2>/dev/null || true
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/combo_scan
-          if git diff --staged --quiet; then echo "沒有變化"; exit 0; fi
-          git commit -q -m "data: 組合自動掃描（E176 combo_scan）"
-          for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i*10)); done
-          exit 1
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$W"
+          if git diff --staged --quiet; then echo "沒有變化"; else
+            git commit -q -m "data: 組合自動掃描（E176 combo_scan，每週）"
+            p=0
+            for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && { p=1; break; }; sleep $((i*10)); done
+            [ "$p" = 1 ] || { echo "::error::推不上私有 repo"; exit 1; }
+          fi
+          echo "這班新產 $n 檔"
+          [ "$ok" = 1 ] || { echo "::error::這班沒有產出新的掃描檔（看私有 last_run.txt）"; exit 1; }

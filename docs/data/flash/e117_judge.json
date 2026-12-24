@@ -1,37 +1,43 @@
 {
-"asof": "2026-12-24T01:52+00:00",
+"asof": "2026-12-24T07:47+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。同一事件第一次出現就定版，之後改判 ver+1、舊版留 hist；boot＝影子開跑當下已在的卡（first_seen 不是真的首見，事後打分不算）。",
 "count": {
-"events": 225,
-"judged": 73,
+"events": 237,
+"judged": 81,
 "tg_candidate": 2,
-"new": 0,
-"rejudged": 0
+"new": 1,
+"rejudged": 2
 },
 "by_rule": {
-"R09": {
-"n": 4,
-"dir": {
-"neutral": 4
-}
-},
-"R02": {
-"n": 10,
-"dir": {
-"unknown": 10
-}
-},
 "R00": {
-"n": 37,
+"n": 41,
 "dir": {
-"unknown": 37
+"unknown": 41
 }
 },
 "R07": {
-"n": 9,
+"n": 11,
 "dir": {
-"neg": 9
+"neg": 11
+}
+},
+"R10": {
+"n": 7,
+"dir": {
+"neutral": 7
+}
+},
+"R02": {
+"n": 12,
+"dir": {
+"unknown": 12
+}
+},
+"R09": {
+"n": 3,
+"dir": {
+"neutral": 3
 }
 },
 "R01": {
@@ -44,12 +50,6 @@
 "n": 3,
 "dir": {
 "neg": 3
-}
-},
-"R10": {
-"n": 6,
-"dir": {
-"neutral": 6
 }
 },
 "R08": {
@@ -67,12 +67,465 @@
 },
 "events": [
 {
+"id": "J12241547-000",
+"first_seen": "2026-12-24T07:47+00:00",
+"boot": null,
+"keys": [
+"華上生醫（7427）公告本公司初次上櫃前現金增資委託代收及存儲價款機構"
+],
+"ver": 1,
+"hist": [],
+"title": "華上生醫（7427）公告本公司初次上櫃前現金增資委託代收及存儲價款機構",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"7427"
+],
+"latest": "2026-12-24T07:43+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "7427",
+"name": "華上生醫",
+"market": "興櫃",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T07:47+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12241517-000",
+"first_seen": "2026-12-24T07:17+00:00",
+"boot": null,
+"keys": [
+"元翎（4564）公告本公司董事辭任"
+],
+"ver": 1,
+"hist": [],
+"title": "元翎（4564）公告本公司董事辭任",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"4564"
+],
+"latest": "2026-12-24T07:11+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "4564",
+"name": "元翎",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R07：停牌／違約／董監經理人異動／財報延後→個股偏空",
+"judge_rule": "R07",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-24T07:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12241502-000",
+"first_seen": "2026-12-24T07:02+00:00",
+"boot": null,
+"keys": [
+"協益（5356）代子公司SIRFA(BVI)CO.,LTD.公告處分協益電子(蘇"
+],
+"ver": 1,
+"hist": [],
+"title": "協益（5356）代子公司SIRFA(BVI)CO.,LTD.公告處分協益電子(蘇州)有限公司全部股權完成交割",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"5356"
+],
+"latest": "2026-12-24T07:00+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "5356",
+"name": "協益",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 70,
+"judge_conf_lv": "高",
+"judge_why": "R10：資本支出／租賃／併購金額公告，無獲利對照→中性",
+"judge_rule": "R10",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-24T07:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12241502-001",
+"first_seen": "2026-12-24T07:02+00:00",
+"boot": null,
+"keys": [
+"川普暗示傾向否決晶片管制法案！輝達、台積電供應鏈再掀變數",
+"美晶片管制案恐縮水楊永明：陸稀土反制比台積電晶片更厲害",
+"美晶片管制法案懶人包》台積電產能、設備維修都要管！還有哪些限制？6大重點一覽"
+],
+"ver": 1,
+"hist": [],
+"title": "美晶片管制案恐縮水 楊永明：陸稀土反制比台積電晶片更厲害",
+"title_en": null,
+"src": "Yahoo 股市",
+"u": "https://tw.news.yahoo.com/%E7%BE%8E%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%A1%88%E6%81%90%E7%B8%AE%E6%B0%B4-%E6%A5%8A%E6%B0%B8%E6%98%8E-%E9%99%B8%E7%A8%80%E5%9C%9F%E5%8F%8D%E5%88%B6%E6%AF%94%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%99%B6%E7%89%87%E6%9B%B4%E5%8E%B2%E5%AE%B3-092204925.html",
+"score": 32,
+"official": false,
+"n_src": 4,
+"codes": [
+"2330"
+],
+"latest": "2026-12-24T08:59+08:00",
+"last_seen": "2026-12-24T07:47+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T07:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12241432-000",
+"first_seen": "2026-12-24T06:32+00:00",
+"boot": null,
+"keys": [
+"神州-DR（910861）(1)董事及首席執行官辭任；(2)董事委任及董事會委員"
+],
+"ver": 1,
+"hist": [],
+"title": "神州-DR（910861）(1)董事及首席執行官辭任；(2)董事委任及董事會委員會組成變更；及(3)授權代表變更",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"910861"
+],
+"latest": "2026-12-24T06:04+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "910861",
+"name": "神州-DR",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R07：停牌／違約／董監經理人異動／財報延後→個股偏空",
+"judge_rule": "R07",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-24T06:32+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12241432-001",
+"first_seen": "2026-12-24T06:32+00:00",
+"boot": null,
+"keys": [
+"輝達晶片現身伊朗無人機美國情報示警一般網站就能買到？"
+],
+"ver": 0,
+"hist": [],
+"title": "輝達晶片現身伊朗無人機 美國情報示警 一般網站就能買到？",
+"title_en": null,
+"src": "風傳媒",
+"u": "/11194139?utm_source=rss",
+"score": 28,
+"official": false,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-24T06:08+00:00",
+"last_seen": "2026-12-24T07:47+00:00"
+},
+{
+"id": "J12241313-000",
+"first_seen": "2026-12-24T05:13+00:00",
+"boot": null,
+"keys": [
+"SpaceX成輝達最大客戶",
+"SpaceX成輝達最大客戶|全球財經|全球",
+"紐時：SpaceX成輝達最大客戶包辦明年1/3營收",
+"馬斯克力挺黃仁勳…SpaceX成輝達最大客戶包辦明年3分之1營收|全球財經|全球"
+],
+"ver": 0,
+"hist": [],
+"title": "紐時：SpaceX 成輝達最大客戶 包辦明年1/3營收",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/123398/9958555",
+"score": 26,
+"official": false,
+"n_src": 2,
+"codes": [],
+"latest": "2026-12-24T01:55+08:00",
+"last_seen": "2026-12-24T07:32+00:00"
+},
+{
+"id": "J12241237-000",
+"first_seen": "2026-12-24T04:37+00:00",
+"boot": null,
+"keys": [
+"帆宣澄清115年12月24日經濟日報C1版報導內容-頭條新聞-新聞",
+"帆宣（6196）澄清115年12月24日經濟日報C1版報導內容"
+],
+"ver": 1,
+"hist": [],
+"title": "帆宣（6196）澄清115年12月24日經濟日報C1版報導內容",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 56,
+"official": true,
+"n_src": 2,
+"codes": [
+"6196"
+],
+"latest": "2026-12-24T04:29+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "6196",
+"name": "帆宣",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 25,
+"judge_conf_lv": "低",
+"judge_why": "R02：澄清媒體報導，內文方向未知、不判",
+"judge_rule": "R02",
+"judge_plus": [],
+"judge_ts": "2026-12-24T04:37+00:00",
+"judge_horizon": "intraday",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12241237-001",
+"first_seen": "2026-12-24T04:37+00:00",
+"boot": null,
+"keys": [
+"國安基金前九次護盤處分持股獲利繳庫數達664.03億元",
+"國安基金護盤9次繳庫數達664.03億",
+"國安基金護盤9次繳庫逾664億"
+],
+"ver": 0,
+"hist": [],
+"title": "國安基金護盤9次  繳庫數達664.03億",
+"title_en": null,
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261223702071-430104",
+"score": 30,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-24T03:00+08:00",
+"last_seen": "2026-12-24T07:47+00:00"
+},
+{
+"id": "J12241137-000",
+"first_seen": "2026-12-24T03:37+00:00",
+"boot": null,
+"keys": [
+"美中貿易戰再休兵6個月！貝森特宣布延長休戰至明年7月－中央社",
+"美中貿易戰暫歇！貝森特宣布：休戰再延長6個月"
+],
+"ver": 0,
+"hist": [],
+"title": "美中貿易戰暫歇！貝森特宣布：休戰再延長6個月",
+"title_en": null,
+"src": "東森財經新聞",
+"u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE14Vm9vWHYxYV9tNHhaMGJBWTZQUFR4VV9fN0JfeFhmcm9rX1pkVERaWnE1a3RiYVhZLXF0anBFT3JvNEl1TmtZUm81a0tjNXA0RTlZ?oc=5",
+"score": 26,
+"official": false,
+"n_src": 2,
+"codes": [],
+"latest": "2026-12-24T01:38+00:00",
+"last_seen": "2026-12-24T04:57+00:00"
+},
+{
+"id": "J12241033-000",
+"first_seen": "2026-12-24T02:33+00:00",
+"boot": null,
+"keys": [
+"台中半導體投資熱度不減台積電、美光擴廠背後的川普變數",
+"台積電市占近百成？川普再談德州投資",
+"台積電赴美國德州投資中國國台辦崩潰扯：祖國是台胞台企強大依靠",
+"台股連續重挫後反彈！開盤漲189點台積電漲45元站回2110元|股匯投資|財經"
+],
+"ver": 1,
+"hist": [],
+"title": "台積電赴美國德州投資　中國國台辦崩潰扯：祖國是台胞台企強大依靠",
+"title_en": null,
+"src": "Yahoo 股市",
+"u": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B5%B4%E7%BE%8E%E5%9C%8B%E5%BE%B7%E5%B7%9E%E6%8A%95%E8%B3%87-%E4%B8%AD%E5%9C%8B%E5%9C%8B%E5%8F%B0%E8%BE%A6%E5%B4%A9%E6%BD%B0%E6%89%AF-%E7%A5%96%E5%9C%8B%E6%98%AF%E5%8F%B0%E8%83%9E%E5%8F%B0%E4%BC%81%E5%BC%B7%E5%A4%A7%E4%BE%9D%E9%9D%A0-035200505.html",
+"score": 32,
+"official": false,
+"n_src": 4,
+"codes": [
+"2330"
+],
+"latest": "2026-12-24T02:27+00:00",
+"last_seen": "2026-12-24T03:37+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T02:33+00:00",
+"judge_horizon": "intraday",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12241017-000",
+"first_seen": "2026-12-24T02:17+00:00",
+"boot": null,
+"keys": [
+"牧德澄清新聞媒體報導-頭條新聞-新聞",
+"牧德（3563）澄清新聞媒體報導"
+],
+"ver": 1,
+"hist": [],
+"title": "牧德（3563）澄清新聞媒體報導",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"score": 56,
+"official": true,
+"n_src": 2,
+"codes": [
+"3563"
+],
+"latest": "2026-12-24T02:24+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "3563",
+"name": "牧德",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 25,
+"judge_conf_lv": "低",
+"judge_why": "R02：澄清媒體報導，內文方向未知、不判",
+"judge_rule": "R02",
+"judge_plus": [],
+"judge_ts": "2026-12-24T02:17+00:00",
+"judge_horizon": "intraday",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
 "id": "J12240922-000",
 "first_seen": "2026-12-24T01:22+00:00",
 "boot": null,
 "keys": [
+"不畏台股暴跌1396點外資逆勢買超103億元!台積電跌破2100元、32千金退守",
 "台積電ADR23日上漲2.76美元漲幅0.80%折台股2315.73元",
 "台積電ADR收盤漲0.8%台指期上漲798點",
+"台股今天拚反彈？台指期夜盤強彈近800點台積電期貨收漲2.65%",
 "快訊／市場期待耶誕老人行情！費半、台積電ADR走低台指期漲397點",
 "美中貿易休戰延長6個月！美股道瓊漲0.65%重返5萬點台積電ADR漲近1%",
 "美中貿易休戰延長美股四大指數全面收紅.台積電ADR收漲0.8%",
@@ -82,19 +535,21 @@
 ],
 "ver": 1,
 "hist": [],
-"title": "快訊／市場期待耶誕老人行情！費半、台積電ADR走低　台指期漲397點",
+"title": "不畏台股暴跌1396點　外資逆勢買超103億元! 　台積電跌破2100元、32千金退守",
 "title_en": null,
 "src": "Yahoo 股市",
-"u": "https://tw.news.yahoo.com/%E5%BF%AB%E8%A8%8A-%E5%B8%82%E5%A0%B4%E6%9C%9F%E5%BE%85%E8%80%B6%E8%AA%95%E8%80%81%E4%BA%BA%E8%A1%8C%E6%83%85-%E8%B2%BB%E5%8D%8A-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E8%B5%B0%E4%BD%8E-%E5%8F%B0%E6%8C%87%E6%9C%9F%E6%BC%B2397%E9%BB%9E-165100874.html",
+"u": "https://tw.news.yahoo.com/%E4%B8%8D%E7%95%8F%E5%8F%B0%E8%82%A1%E6%9A%B4%E8%B7%8C1396%E9%BB%9E-%E5%A4%96%E8%B3%87%E9%80%86%E5%8B%A2%E8%B2%B7%E8%B6%85103%E5%84%84%E5%85%83-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B7%8C%E7%A0%B42100%E5%85%83-32%E5%8D%83%E9%87%91%E9%80%80%E5%AE%88-074750817.html",
 "score": 40,
 "official": false,
-"n_src": 5,
+"n_src": 9,
 "codes": [
 "2303",
+"2308",
+"2317",
 "2330"
 ],
-"latest": "2026-12-23T23:49+00:00",
-"last_seen": "2026-12-24T01:22+00:00",
+"latest": "2026-12-24T06:45+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -135,6 +590,7 @@
 "keys": [
 "中鼎澄清媒體有關本公司之報導-頭條新聞-新聞",
 "中鼎（9933）澄清媒體有關本公司之報導",
+"崑鼎澄清媒體有關本公司之報導-頭條新聞-新聞",
 "崑鼎（6803）澄清媒體有關本公司之報導"
 ],
 "ver": 1,
@@ -150,8 +606,8 @@
 "6803",
 "9933"
 ],
-"latest": "2026-12-24T01:41+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"latest": "2026-12-24T01:49+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -180,7 +636,9 @@
 "first_seen": "2026-12-24T01:07+00:00",
 "boot": null,
 "keys": [
+"川普：美中貿易休戰延至明年7月10號",
 "美中同意貿易休戰延長至明年7月10日!美財長：避免對經濟造成不必要干擾",
+"美中貿易休戰至明年7月10日真降溫？下一波風暴前哨？",
 "美財長：美中同意貿易休戰延長至明年7月10日"
 ],
 "ver": 0,
@@ -191,10 +649,10 @@
 "u": "https://money.udn.com/money/story/5599/9959249",
 "score": 30,
 "official": false,
-"n_src": 3,
+"n_src": 5,
 "codes": [],
-"latest": "2026-12-24T08:24+08:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"latest": "2026-12-24T03:52+00:00",
+"last_seen": "2026-12-24T04:57+00:00"
 },
 {
 "id": "J12240907-002",
@@ -217,7 +675,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-23T23:01+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T02:02+00:00"
 },
 {
 "id": "J12240842-000",
@@ -237,7 +695,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T00:03+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12240632-000",
@@ -257,7 +715,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T21:30+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12240602-000",
@@ -280,7 +738,7 @@
 "2367"
 ],
 "latest": "2026-12-23T20:10+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T03:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -322,7 +780,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T19:14+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T05:47+00:00"
 },
 {
 "id": "J12240332-000",
@@ -342,7 +800,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-24T02:41+08:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12240317-000",
@@ -362,7 +820,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T19:00+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12240317-001",
@@ -382,7 +840,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T03:00+08:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12240037-000",
@@ -402,7 +860,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T00:15+08:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -436,7 +894,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T16:03+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12240037-002",
@@ -456,7 +914,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T15:39+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12240002-000",
@@ -569,7 +1027,7 @@
 "6645"
 ],
 "latest": "2026-12-23T15:28+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -616,12 +1074,12 @@
 "u": "https://money.udn.com/money/story/5612/9958766",
 "score": 40,
 "official": false,
-"n_src": 6,
+"n_src": 7,
 "codes": [
 "2412"
 ],
-"latest": "2026-12-23T17:24+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"latest": "2026-12-24T01:48+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -663,7 +1121,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T21:45+08:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -697,7 +1155,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T21:45+08:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -742,7 +1200,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-23T22:01+08:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:02+00:00"
 },
 {
 "id": "J12232002-000",
@@ -764,7 +1222,7 @@
 "5289"
 ],
 "latest": "2026-12-23T11:54+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -890,14 +1348,15 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T08:42+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12231932-001",
 "first_seen": "2026-12-23T11:32+00:00",
 "boot": null,
 "keys": [
-"12／23盤中熱門焦點股"
+"12／23盤中熱門焦點股",
+"12／24盤中熱門焦點股"
 ],
 "ver": 0,
 "hist": [],
@@ -909,8 +1368,8 @@
 "official": false,
 "n_src": 1,
 "codes": [],
-"latest": "2026-12-23T12:00+08:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"latest": "2026-12-24T11:24+08:00",
+"last_seen": "2026-12-24T03:37+00:00"
 },
 {
 "id": "J12231932-002",
@@ -930,7 +1389,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T03:50+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12231932-003",
@@ -950,7 +1409,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T02:34+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12231932-004",
@@ -970,7 +1429,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T02:06+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12231932-005",
@@ -990,7 +1449,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T01:44+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12231932-006",
@@ -1011,7 +1470,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-23T10:01+00:00",
-"last_seen": "2026-12-24T00:52+00:00"
+"last_seen": "2026-12-24T06:47+00:00"
 },
 {
 "id": "J12231932-007",
@@ -1032,7 +1491,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-23T07:43+00:00",
-"last_seen": "2026-12-24T00:52+00:00"
+"last_seen": "2026-12-24T06:47+00:00"
 },
 {
 "id": "J12231932-008",
@@ -1060,6 +1519,7 @@
 "first_seen": "2026-12-23T11:17+00:00",
 "boot": null,
 "keys": [
+"《航運股》長榮航空砸2.31億增購16架長程客機及4具備用發動機",
 "長榮航大手筆擴機隊增購16架波音787-9持續汰舊換新、擴大航網",
 "長榮航大手筆擴機隊！增購16架波音787-9續汰舊換新、擴大航網",
 "長榮航擬斥資67億美元增購16架波音787-9客機",
@@ -1076,12 +1536,12 @@
 "u": "https://money.udn.com/money/story/5612/9958403",
 "score": 40,
 "official": false,
-"n_src": 5,
+"n_src": 6,
 "codes": [
 "2618"
 ],
-"latest": "2026-12-24T02:15+08:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"latest": "2026-12-24T00:49+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1114,7 +1574,8 @@
 "《塑膠股》中石化轉型認列41.95億元資產減產兩廠CPL產線停產-上市櫃",
 "中石化因應關廠認列資產減損約42億元",
 "中石化配合轉型策略及營運調整依國際會計準則認列資產減損41.95億元",
-"提列資產減損添亂富采、中石化穩住陣腳力抗空頭"
+"提列資產減損添亂富采、中石化穩住陣腳力抗空頭",
+"提列資產減損添亂富采、中石化穩住陣腳力抗空頭-上市櫃"
 ],
 "ver": 1,
 "hist": [],
@@ -1128,8 +1589,8 @@
 "codes": [
 "1314"
 ],
-"latest": "2026-12-24T09:19+08:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"latest": "2026-12-24T02:48+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1240,7 +1701,7 @@
 "8443"
 ],
 "latest": "2026-12-23T10:37+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1286,7 +1747,7 @@
 "9957"
 ],
 "latest": "2026-12-23T10:29+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -1318,29 +1779,15 @@
 "boot": null,
 "keys": [
 "AI供應鏈變天？美銀砍台光電、景碩、南電目標價但仍喊買揭2027年ABF、CCL",
+"台燿、景碩、南電目標價下修",
 "景碩(3189)、南電(8046)股價為什麼跌停？ABF載板概念股敲響3警鐘，外",
 "景碩、南電股價為什麼跌停？ABF載板概念股敲響3警鐘，外資大砍目標價仍喊買，原因",
 "美銀下修台燿、景碩、南電目標價仍喊買進",
 "美銀調降目標價南電、景碩同摔跌停！欣興跌破庫藏股均價"
 ],
-"ver": 1,
-"hist": [],
-"title": "AI供應鏈變天？美銀砍台光電、景碩、南電目標價但仍喊買 揭2027年ABF、CCL三大警訊",
-"title_en": null,
-"src": "工商時報",
-"u": "https://www.ctee.com.tw/news/20261223700761-430201",
-"score": 32,
-"official": false,
-"n_src": 4,
-"codes": [
-"2383",
-"3037",
-"3189",
-"8046"
-],
-"latest": "2026-12-23T16:03+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
-"j": {
+"ver": 2,
+"hist": [
+{
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
 "judge_targets": [
@@ -1380,6 +1827,58 @@
 "judge_plus": [],
 "judge_ts": "2026-12-23T10:32+00:00",
 "judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"ver": 1
+}
+],
+"title": "美銀調降目標價 南電、景碩同摔跌停！欣興跌破庫藏股均價",
+"title_en": null,
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261223701125-430201",
+"score": 32,
+"official": false,
+"n_src": 4,
+"codes": [
+"3037",
+"3189",
+"8046"
+],
+"latest": "2026-12-23T16:03+00:00",
+"last_seen": "2026-12-24T05:13+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "3037",
+"name": "欣興",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "3189",
+"name": "景碩",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "8046",
+"name": "南電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 70,
+"judge_conf_lv": "高",
+"judge_why": "R09：盤勢報導（已反應），不追判方向",
+"judge_rule": "R09",
+"judge_plus": [],
+"judge_ts": "2026-12-24T02:33+00:00",
+"judge_horizon": "intraday",
 "tg_candidate": false,
 "score_after": null
 }
@@ -1494,7 +1993,7 @@
 "2023"
 ],
 "latest": "2026-12-23T10:28+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -1665,7 +2164,7 @@
 "2756"
 ],
 "latest": "2026-12-23T20:24+08:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T05:47+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1803,7 +2302,7 @@
 "6279"
 ],
 "latest": "2026-12-23T08:53+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1858,7 +2357,7 @@
 "2449"
 ],
 "latest": "2026-12-23T13:08+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -1906,7 +2405,7 @@
 "7883"
 ],
 "latest": "2026-12-23T08:14+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1941,18 +2440,18 @@
 ],
 "ver": 1,
 "hist": [],
-"title": "中華電深耕兒童內容與有聲平台 年度閱聽近150萬小時",
+"title": "中華電深耕兒童內容與有聲平台　年度閱聽近150萬小時",
 "title_en": null,
-"src": "中央社",
-"u": "https://www.cna.com.tw/news/afe/202612230065.aspx",
-"score": 24,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5612/9957261",
+"score": 32,
 "official": false,
-"n_src": 3,
+"n_src": 4,
 "codes": [
 "2412"
 ],
 "latest": "2026-12-23T07:11+00:00",
-"last_seen": "2026-12-23T11:17+00:00",
+"last_seen": "2026-12-24T03:12+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2174,7 +2673,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T06:23+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12231447-001",
@@ -2232,16 +2731,16 @@
 ],
 "ver": 0,
 "hist": [],
-"title": "台股慘遭血洗！走勢「神似2008年金融海嘯」超毛　專家示警1大隱憂：想都不敢想",
+"title": "金融海嘯恐再現？台股走勢「神似2008年」 專家曝真正危機：想都不敢想",
 "title_en": null,
-"src": "Yahoo 股市",
-"u": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%85%98%E9%81%AD%E8%A1%80%E6%B4%97-%E8%B5%B0%E5%8B%A2-%E7%A5%9E%E4%BC%BC2008%E5%B9%B4%E9%87%91%E8%9E%8D%E6%B5%B7%E5%98%AF-%E8%B6%85%E6%AF%9B-%E5%B0%88%E5%AE%B6%E7%A4%BA%E8%AD%A61%E5%A4%A7%E9%9A%B1%E6%86%82-050138554.html",
+"src": "三立新聞",
+"u": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE03SmdvY1plS1lDUHJ3MXFDRkVsRkdWSzNfaWQtdHNRTGhmSElmNmFqNmZlT2FFbVBSdFIycVZNdTViV3lRQzQ3Q9IBTEFVX3lxTFAxcU56eThQSHJ1Vy1IWnMxc1YybDhMZC02YlhXaVdZSUpPc01KdzZWWDV0aXQ1Wmc0cUE3aUlXeWZySk5QOE1RN2pHQ0U?oc=5",
 "score": 30,
 "official": false,
 "n_src": 3,
 "codes": [],
-"latest": "2026-12-23T06:51+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"latest": "2026-12-23T05:41+00:00",
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12231358-000",
@@ -2303,7 +2802,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T04:29+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12231342-002",
@@ -2323,7 +2822,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-23T12:20+08:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12231342-003",
@@ -2357,14 +2856,14 @@
 "hist": [],
 "title": "國安基金將揮別四大基金 銀行融資額度2千億增至1兆元",
 "title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/7307/9957092",
-"score": 36,
+"src": "聯合新聞網",
+"u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE4xdHFxMFBzQWxwcEpabGpSenZaNlh4bk1SOXllNVdHWm9ENXVsOGt1OG5sT1NlZkJON1ZGWmlBcGZPaWo4a3F1VGdZbUZSRXZx0gFWQVVfeXFMTlg1SmJPVDUzcnotNC10aEh6RzM1aHdZRi1vRlNXVy1NNzFxQ19FWWdJT1lEZktSaW5abFhPbmVrblZGLTNCelViWFpmTks0bTVOVjg2b1E?oc=5",
+"score": 28,
 "official": false,
-"n_src": 2,
+"n_src": 1,
 "codes": [],
-"latest": "2026-12-23T10:23+08:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"latest": "2026-12-23T02:23+00:00",
+"last_seen": "2026-12-24T07:47+00:00"
 },
 {
 "id": "J12231317-000",
@@ -2464,22 +2963,25 @@
 "愛山林、東森、宏匯聯手組東林匯奪基隆ㄧ德新村公辦都更案",
 "愛山林強強聯手砸78億打造基隆一德新村都更案祝文宇喊明年房市起飛",
 "愛山林董事長祝文宇看明年房市起飛喊股票換房地產",
-"愛山林董座祝文宇：買房「睡覺也在賺錢」明年4月起早鳥優惠喊卡"
+"愛山林董事長祝文宇：2027年房市「正式起飛！」雙北市、新竹成交量最有戲",
+"愛山林董事長祝文宇：2027年房市「正式起飛！」雙北市、新竹成交量最有戲-上市櫃",
+"愛山林董座祝文宇：買房「睡覺也在賺錢」明年4月起早鳥優惠喊卡",
+"股市大跌、房市解禁了愛山林祝文宇：2027年房市要起飛了"
 ],
 "ver": 1,
 "hist": [],
-"title": "〈房產〉愛山林聯手東森國際、宏匯成進軍基隆都更案「環宇城上城」今簽約",
+"title": "台股震盪、房市解禁！愛山林董座祝文宇：股票換房產好時機",
 "title_en": null,
-"src": "鉅亨",
-"u": "https://news.cnyes.com/news/id/6702486",
-"score": 40,
+"src": "Yahoo 股市",
+"u": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA-%E6%88%BF%E5%B8%82%E8%A7%A3%E7%A6%81-%E6%84%9B%E5%B1%B1%E6%9E%97%E8%91%A3%E5%BA%A7%E7%A5%9D%E6%96%87%E5%AE%87-%E8%82%A1%E7%A5%A8%E6%8F%9B%E6%88%BF%E7%94%A2%E5%A5%BD%E6%99%82%E6%A9%9F-082300341.html",
+"score": 32,
 "official": false,
-"n_src": 6,
+"n_src": 4,
 "codes": [
 "2540"
 ],
 "latest": "2026-12-23T08:29+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T05:47+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2573,10 +3075,12 @@
 "first_seen": "2026-12-23T04:16+00:00",
 "boot": null,
 "keys": [
+"凱基金控攜手幣安、BNBChain建構數位資產生態",
 "凱基金控攜手幣安、BNBChain建構數位資產生態圈",
 "凱基金攜幣安/BNBChain拓展區塊鏈金融版圖-頭條新聞-新聞",
 "凱基金攜幣安BNB攻代幣化",
 "凱基金攜手幣安、BNBChain建構數位資產生態圈",
+"凱基金與幣安、BNB簽署MOU攻代幣化",
 "幣安、凱基金控與BNBChain簽合作備忘錄探索代幣化、數位資產解決方案",
 "幣安、凱基金控與BNBChain簽署MOU共探代幣化與數位資產解決方案",
 "打通傳統與區塊鏈金融凱基金控與幣安、BNBChain建構數位資產生態圈",
@@ -2608,18 +3112,18 @@
 "ver": 1
 }
 ],
-"title": "凱基金控攜手幣安、BNB Chain 建構數位資產生態圈",
+"title": "凱基金控攜手幣安、BNB Chain建構數位資產生態圈",
 "title_en": null,
-"src": "鉅亨",
-"u": "https://news.cnyes.com/news/id/6702499",
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261223701303-430303",
 "score": 40,
 "official": false,
-"n_src": 7,
+"n_src": 5,
 "codes": [
 "2883"
 ],
 "latest": "2026-12-23T21:30+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T05:47+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2757,7 +3261,7 @@
 "4540"
 ],
 "latest": "2026-12-23T04:04+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2802,7 +3306,7 @@
 "6753"
 ],
 "latest": "2026-12-23T03:44+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3075,7 +3579,7 @@
 "9802"
 ],
 "latest": "2026-12-23T03:34+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3205,7 +3709,7 @@
 "2428"
 ],
 "latest": "2026-12-23T02:54+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5122,7 +5626,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-22T19:00+00:00",
-"last_seen": "2026-12-24T01:52+00:00"
+"last_seen": "2026-12-24T06:47+00:00"
 },
 {
 "id": "J12222237-001",
@@ -5411,16 +5915,23 @@
 "USentitylistadds3JapaneseAIfirms,includi",
 "《台股瞭望台》美眾院過晶片法案對中管制再升級等5則",
 "《美股》出口管制重創AI股、費半稀土股逆勢飆",
+"《通網股》智邦捲美國實體清單風波！外資看衝擊可控、明年成長不熄火",
 "《通網股》智邦英文名列美出口管制股價再摜跌停",
+"【新新聞】美國下重手開黑名單台灣AI灰色轉運鏈竟與遭通緝的銀樓洗錢犯有關|林上祚",
 "【重磅快評】出口管制法案來勢洶洶美中誰是紙老虎？",
 "不受「出口管制黑名單」影響台股站上「39K」新台幣開升走升",
+"中國擬收緊稀土出口管制美國稀土礦股應聲飆漲",
 "優必達遭納入美國實體管制清單恐掀寒蟬效應|產業熱點|產業",
+"出口管制現代化法案川普坦言立法疑慮",
+"反制美國晶片法案路透：大陸考慮擴大稀土出口管制",
+"受黃仁勳婚外情醜聞、晶片走私案拖累!標準普爾將輝達信用評級下調至AA-",
 "台企「長頴」列美黑名單AIT半年前早示警：涉2億美元輝達晶片走私-國際",
 "台灣10企業、2人遭列美國黑名單！胡采蘋點名「這公司」曾獲輝達投資：太像Mega",
 "台灣12廠商、個人遭美列實體清單影響有多大？專家：可以收一收了",
 "台灣1公司遭列美國黑名單！涉「系統性、產業級規模」晶片走私，已有9人被起訴",
 "台灣淪輝達晶片走私轉運核心？台企「長頴」列美黑名單AIT半年前早示警：金額逾2億",
 "周末精選／普發萬元最快1月底前入帳美國安黑名單驚見十台廠、記憶體三陰影籠罩|政經",
+"外媒：傳中國考慮全面禁止稀土出口反制美國晶片法案",
 "川普憂晶片出口管制法案傷害產業是否簽署「再看看」",
 "川普說「再看看」！不動用否決權就能封殺美晶片出口管制法案？",
 "川普質疑晶片出口管制法案！警告晶片股恐大跌未承諾簽署",
@@ -5428,66 +5939,35 @@
 "德晉科技遭列管制清單和海投資火速辭董事及法人代表",
 "德晉：本次遭美方列入實體清單，實屬受前員工個人不良行徑牽連之無端波及-新聞",
 "捲入美出口管制名單風波智邦澄清「未遭列管」、全面停用華運物流",
-"晶片出口管制升級台股挫！郭明錤：美國還有升級空間、1月股市風險增",
-"晶片出口管制法案衝擊AI類股美股開低",
-"晶片出口管制添變數！美股收跌台積電ADR摔逾3%",
-"智邦衰捲美國出口管制風暴！股價慘摜跌停、載板與CCL倒一片",
-"曾獲輝達投資，優必達台日公司雙雙入列！美商務部黑名單增47個實體，台灣就占12筆",
-"焦點股》智邦：美黑名單烏龍？急殺後拉回平盤",
-"禁止採購輝達晶片商務部新增47家實體美貿易黑名單10台廠+2人上榜",
-"簽不簽再看看？川普對晶片出口管制法案有疑慮受訪親曝原因"
+"晶片出口管制升級台股挫！郭明錤：美國還有升級空間、1月股市風險增"
 ],
-"ver": 241,
+"ver": 267,
 "hist": [
 {
-"judge_dir": "neg",
-"judge_dir_zh": "偏空",
+"judge_dir": "mixed",
+"judge_dir_zh": "多空交雜",
 "judge_targets": [
 {
-"code": "2330",
-"name": "台積電",
+"code": "TAIEX",
+"name": "加權指數",
 "market": "",
-"role": "direct",
-"dir": "neg"
-},
-{
-"code": "",
-"name": "晶圓代工族群",
-"market": "",
-"role": "sector",
-"dir": "neg"
+"role": "index",
+"dir": "mixed"
 }
 ],
-"judge_conf": 55,
-"judge_conf_lv": "中",
-"judge_why": "R11：法案通過一院、尚未生效→族群偏空、信心打折",
-"judge_rule": "R11",
-"judge_plus": [
-"19家+10"
-],
-"judge_ts": "2026-12-24T00:42+00:00",
-"judge_horizon": "event",
-"tg_candidate": false,
-"score_after": null,
-"ver": 236
-},
-{
-"judge_dir": "neutral",
-"judge_dir_zh": "中性",
-"judge_targets": [],
 "judge_conf": 95,
 "judge_conf_lv": "高",
-"judge_why": "R09：盤勢報導（已反應），不追判方向",
-"judge_rule": "R09",
+"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
+"judge_rule": "R01",
 "judge_plus": [
 "官方+15",
-"14家+10"
+"11家+10"
 ],
-"judge_ts": "2026-12-24T00:52+00:00",
+"judge_ts": "2026-12-24T07:17+00:00",
 "judge_horizon": "event",
-"tg_candidate": false,
+"tg_candidate": true,
 "score_after": null,
-"ver": 237
+"ver": 262
 },
 {
 "judge_dir": "neg",
@@ -5513,89 +5993,121 @@
 "judge_why": "R11：法案通過一院、尚未生效→族群偏空、信心打折",
 "judge_rule": "R11",
 "judge_plus": [
-"19家+10"
+"21家+10"
 ],
-"judge_ts": "2026-12-24T00:52+00:00",
+"judge_ts": "2026-12-24T07:17+00:00",
 "judge_horizon": "event",
 "tg_candidate": false,
 "score_after": null,
-"ver": 238
+"ver": 263
 },
 {
-"judge_dir": "neutral",
-"judge_dir_zh": "中性",
-"judge_targets": [],
+"judge_dir": "mixed",
+"judge_dir_zh": "多空交雜",
+"judge_targets": [
+{
+"code": "TAIEX",
+"name": "加權指數",
+"market": "",
+"role": "index",
+"dir": "mixed"
+}
+],
 "judge_conf": 95,
 "judge_conf_lv": "高",
-"judge_why": "R09：盤勢報導（已反應），不追判方向",
-"judge_rule": "R09",
+"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
+"judge_rule": "R01",
 "judge_plus": [
 "官方+15",
-"14家+10"
+"11家+10"
 ],
-"judge_ts": "2026-12-24T01:07+00:00",
-"judge_horizon": "intraday",
-"tg_candidate": false,
+"judge_ts": "2026-12-24T07:32+00:00",
+"judge_horizon": "event",
+"tg_candidate": true,
 "score_after": null,
-"ver": 239
+"ver": 264
 },
 {
-"judge_dir": "neg",
-"judge_dir_zh": "偏空",
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
 "judge_targets": [
 {
 "code": "2330",
 "name": "台積電",
 "market": "",
 "role": "direct",
-"dir": "neg"
-},
-{
-"code": "",
-"name": "晶圓代工族群",
-"market": "",
-"role": "sector",
-"dir": "neg"
+"dir": "unknown"
 }
 ],
-"judge_conf": 55,
-"judge_conf_lv": "中",
-"judge_why": "R11：法案通過一院、尚未生效→族群偏空、信心打折",
-"judge_rule": "R11",
-"judge_plus": [
-"19家+10"
-],
-"judge_ts": "2026-12-24T01:07+00:00",
-"judge_horizon": "intraday",
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T07:32+00:00",
+"judge_horizon": "event",
 "tg_candidate": false,
 "score_after": null,
-"ver": 240
+"ver": 265
+},
+{
+"judge_dir": "mixed",
+"judge_dir_zh": "多空交雜",
+"judge_targets": [
+{
+"code": "TAIEX",
+"name": "加權指數",
+"market": "",
+"role": "index",
+"dir": "mixed"
 }
 ],
-"title": "《通網股》智邦英文名列美出口管制 股價再摜跌停",
-"title_en": "Additions and Revisions to the Entity List",
-"src": "Federal Register",
-"u": "https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list",
-"score": 80,
-"official": true,
-"n_src": 13,
-"codes": [],
-"latest": "2026-12-23T08:18+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"judge_conf": 95,
+"judge_conf_lv": "高",
+"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
+"judge_rule": "R01",
+"judge_plus": [
+"官方+15",
+"11家+10"
+],
+"judge_ts": "2026-12-24T07:47+00:00",
+"judge_horizon": "event",
+"tg_candidate": true,
+"score_after": null,
+"ver": 266
+}
+],
+"title": "美AI晶片出口管制升級、資金只會往有效率的地方…資安、網通及機器人",
+"title_en": null,
+"src": "鉅亨",
+"u": "https://news.cnyes.com/news/id/6702797",
+"score": 40,
+"official": false,
+"n_src": 21,
+"codes": [
+"2330"
+],
+"latest": "2026-12-24T13:00+08:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
-"judge_dir": "neutral",
-"judge_dir_zh": "中性",
-"judge_targets": [],
-"judge_conf": 95,
-"judge_conf_lv": "高",
-"judge_why": "R09：盤勢報導（已反應），不追判方向",
-"judge_rule": "R09",
-"judge_plus": [
-"官方+15",
-"13家+10"
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
 ],
-"judge_ts": "2026-12-24T01:22+00:00",
-"judge_horizon": "intraday",
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T07:47+00:00",
+"judge_horizon": "event",
 "tg_candidate": false,
 "score_after": null
 }
@@ -6019,6 +6531,9 @@
 "boot": true,
 "keys": [
 "乾瞻（7898）公告本公司董事長辭任",
+"健椿公告本公司獨立董事辭任-頭條新聞-新聞",
+"健椿（4561）公告本公司獨立董事辭任",
+"健椿（4561）公告本公司獨立董事辭任功能性委員會職務",
 "全家公告本公司獨立董事辭任-頭條新聞-新聞",
 "全家（5903）公告本公司審計委員會、薪資報酬委員會委員辭任",
 "全家（5903）公告本公司獨立董事辭任",
@@ -6034,12 +6549,13 @@
 "official": true,
 "n_src": 2,
 "codes": [
+"4561",
 "5903",
 "7813",
 "7898"
 ],
-"latest": "2026-12-23T08:14+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"latest": "2026-12-24T05:02+00:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -6613,13 +7129,17 @@
 "2天崩跌逾2千點！台股跳水元凶抓到了「信驊、世芯、奇鋐慘跌停」法人驚揭台積電鐵板",
 "38K恐不保！台指期夜盤急殺逾800點台積電ADR盤前跌5％",
 "38K恐失守！台指期夜盤急殺台積電ADR、輝達盤前跌逾5％",
+"AI疑慮被誇大了？台積電2董事砸近2640萬元加碼自家股票美財經作家揭美股3大看",
 "【盤前焦點】台積電ADR挫3%台股關注AI權值股",
+"不畏台股暴跌1396點外資逆勢買超103億元!台積電跌破2100元、32千金退守",
 "台積電ADR22日下跌10.95美元跌幅3.06%折台股2299.12元",
 "台積電ADR挫3%台指期夜盤跌334點台股關注AI權值股",
 "台積電ADR挫跌3%台指期夜盤下跌334點",
+"台積電抄底訊號來了？高層砸逾2,600萬元買進自家ADR外媒曝出手價位",
 "台積電跌30元台股早盤挫逾400點力守38200點",
 "台積電跌80元台股重挫1396點終場失守38000點",
 "台積電跌破五日線！美晶片管制＋OpenAI大砍硬體支出衝擊分析師：2000元有撐",
+"台積電高層抄底！2董事及營運長逆勢砸2640萬買股外媒：AI疑慮恐被放大",
 "台股38K沒了！信驊、創意等跌停台積電下挫65元",
 "台股下挫853點！台積電跌50元網通「4檔」逆勢收漲停",
 "台股收盤／台積電重挫80元！台股狂殺1396點資安、網通這14檔硬扛",
@@ -6635,15 +7155,72 @@
 "台股跌1396.36點",
 "台股跌853點收38667點台積電跌50元",
 "台股重挫1396點失守38K！台達電退出千金俱樂部台積電大跌80元、聯發科、日月",
-"台股重挫853點失守3萬9、月線台積電跌50元電子權值股賣壓湧現",
-"台股重挫逾1300點台積電重摔75元2大原因重創AI族群",
-"台股開盤／台積電跌20元！台股跌近400點AI股熄火「4族群」逆勢突圍",
-"川普豪言美國將產全球50％晶片！再提台積電、卻憂「這類股」挫咧等",
-"川普點名台積電！預言美國將包辦全球50%晶片生產"
+"台股重挫853點失守3萬9、月線台積電跌50元電子權值股賣壓湧現"
 ],
-"ver": 14,
+"ver": 23,
 "hist": [
 {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "1536",
+"name": "和大",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "2303",
+"name": "聯電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "2308",
+"name": "台達電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "2454",
+"name": "聯發科",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "5274",
+"name": "信驊",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R09：盤勢報導（已反應），不追判方向",
+"judge_rule": "R09",
+"judge_plus": [
+"12家+10",
+"有數字+10"
+],
+"judge_ts": "2026-12-24T02:33+00:00",
+"judge_horizon": "intraday",
+"tg_candidate": false,
+"score_after": null,
+"ver": 18
+},
+{
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
 "judge_targets": [
@@ -6660,16 +7237,107 @@
 "judge_why": "R00：規則都沒命中，待確認",
 "judge_rule": "R00",
 "judge_plus": [],
-"judge_ts": "2026-12-23T23:47+00:00",
-"judge_horizon": "event",
+"judge_ts": "2026-12-24T02:47+00:00",
+"judge_horizon": "intraday",
 "tg_candidate": false,
 "score_after": null,
-"ver": 9
+"ver": 19
 },
 {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
 "judge_targets": [
+{
+"code": "1536",
+"name": "和大",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "2303",
+"name": "聯電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "2308",
+"name": "台達電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "2454",
+"name": "聯發科",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
+{
+"code": "5274",
+"name": "信驊",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R09：盤勢報導（已反應），不追判方向",
+"judge_rule": "R09",
+"judge_plus": [
+"12家+10",
+"有數字+10"
+],
+"judge_ts": "2026-12-24T02:47+00:00",
+"judge_horizon": "intraday",
+"tg_candidate": false,
+"score_after": null,
+"ver": 20
+},
+{
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T03:02+00:00",
+"judge_horizon": "intraday",
+"tg_candidate": false,
+"score_after": null,
+"ver": 21
+},
+{
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "1536",
+"name": "和大",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+},
 {
 "code": "2303",
 "name": "聯電",
@@ -6707,165 +7375,64 @@
 "11家+10",
 "有數字+10"
 ],
-"judge_ts": "2026-12-24T00:02+00:00",
-"judge_horizon": "event",
+"judge_ts": "2026-12-24T04:37+00:00",
+"judge_horizon": "intraday",
 "tg_candidate": false,
 "score_after": null,
-"ver": 10
-},
-{
-"judge_dir": "unknown",
-"judge_dir_zh": "待確認",
-"judge_targets": [
-{
-"code": "2330",
-"name": "台積電",
-"market": "",
-"role": "direct",
-"dir": "unknown"
+"ver": 22
 }
 ],
-"judge_conf": 20,
-"judge_conf_lv": "低",
-"judge_why": "R00：規則都沒命中，待確認",
-"judge_rule": "R00",
-"judge_plus": [],
-"judge_ts": "2026-12-24T00:02+00:00",
-"judge_horizon": "event",
-"tg_candidate": false,
-"score_after": null,
-"ver": 11
-},
-{
-"judge_dir": "neutral",
-"judge_dir_zh": "中性",
-"judge_targets": [
-{
-"code": "2303",
-"name": "聯電",
-"market": "",
-"role": "direct",
-"dir": "neutral"
-},
-{
-"code": "2308",
-"name": "台達電",
-"market": "",
-"role": "direct",
-"dir": "neutral"
-},
-{
-"code": "2330",
-"name": "台積電",
-"market": "",
-"role": "direct",
-"dir": "neutral"
-},
-{
-"code": "2454",
-"name": "聯發科",
-"market": "",
-"role": "direct",
-"dir": "neutral"
-}
-],
-"judge_conf": 90,
-"judge_conf_lv": "高",
-"judge_why": "R09：盤勢報導（已反應），不追判方向",
-"judge_rule": "R09",
-"judge_plus": [
-"11家+10",
-"有數字+10"
-],
-"judge_ts": "2026-12-24T00:32+00:00",
-"judge_horizon": "event",
-"tg_candidate": false,
-"score_after": null,
-"ver": 12
-},
-{
-"judge_dir": "unknown",
-"judge_dir_zh": "待確認",
-"judge_targets": [
-{
-"code": "2330",
-"name": "台積電",
-"market": "",
-"role": "direct",
-"dir": "unknown"
-}
-],
-"judge_conf": 20,
-"judge_conf_lv": "低",
-"judge_why": "R00：規則都沒命中，待確認",
-"judge_rule": "R00",
-"judge_plus": [],
-"judge_ts": "2026-12-24T00:32+00:00",
-"judge_horizon": "event",
-"tg_candidate": false,
-"score_after": null,
-"ver": 13
-}
-],
-"title": "台股38K沒了！信驊、創意等跌停　台積電下挫65元",
+"title": "台積電高層抄底！2董事及營運長逆勢砸2640萬買股　外媒：AI疑慮恐被放大",
 "title_en": null,
 "src": "Yahoo 股市",
-"u": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A138k%E6%B2%92%E4%BA%86-%E4%BF%A1%E9%A9%8A-%E5%89%B5%E6%84%8F%E7%AD%89%E8%B7%8C%E5%81%9C-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%B8%8B%E6%8C%AB65%E5%85%83-025700943.html",
-"score": 40,
+"u": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%AB%98%E5%B1%A4%E6%8A%84%E5%BA%95-2%E8%91%A3%E4%BA%8B%E5%8F%8A%E7%87%9F%E9%81%8B%E9%95%B7%E9%80%86%E5%8B%A2%E7%A0%B82640%E8%90%AC%E8%B2%B7%E8%82%A1-%E5%A4%96%E5%AA%92-ai%E7%96%91%E6%85%AE%E6%81%90%E8%A2%AB%E6%94%BE%E5%A4%A7-083105918.html",
+"score": 34,
 "official": false,
-"n_src": 12,
+"n_src": 3,
 "codes": [
-"1536",
-"2303",
-"2308",
-"2330",
-"2454",
-"5274"
+"2330"
 ],
-"latest": "2026-12-24T01:37+00:00",
-"last_seen": "2026-12-24T01:52+00:00",
+"latest": "2026-12-24T11:25+08:00",
+"last_seen": "2026-12-24T07:47+00:00",
 "j": {
-"judge_dir": "neutral",
-"judge_dir_zh": "中性",
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
 "judge_targets": [
 {
 "code": "2303",
 "name": "聯電",
 "market": "",
 "role": "direct",
-"dir": "neutral"
+"dir": "unknown"
 },
 {
 "code": "2308",
 "name": "台達電",
 "market": "",
 "role": "direct",
-"dir": "neutral"
+"dir": "unknown"
+},
+{
+"code": "2317",
+"name": "鴻海",
+"market": "",
+"role": "direct",
+"dir": "unknown"
 },
 {
 "code": "2330",
 "name": "台積電",
 "market": "",
 "role": "direct",
-"dir": "neutral"
-},
-{
-"code": "2454",
-"name": "聯發科",
-"market": "",
-"role": "direct",
-"dir": "neutral"
+"dir": "unknown"
 }
 ],
-"judge_conf": 90,
-"judge_conf_lv": "高",
-"judge_why": "R09：盤勢報導（已反應），不追判方向",
-"judge_rule": "R09",
-"judge_plus": [
-"11家+10",
-"有數字+10"
-],
-"judge_ts": "2026-12-24T00:42+00:00",
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-24T06:32+00:00",
 "judge_horizon": "event",
 "tg_candidate": false,
 "score_after": null

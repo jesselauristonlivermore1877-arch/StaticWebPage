@@ -1,18 +1,18 @@
 {
  "date": "2026-12-23",
- "asof": "2026-12-23T20:58+00:00",
+ "asof": "2026-12-24T04:24+00:00",
  "rule": "PTT Stock 當天 ≥50 推（爆＝100）逐篇對 市場快訊／產業訊息（當天 00:00～隔天 12:00 台北每一版）／熱度榜前 10；三處都沒有＝red（只算 [新聞][情報][公告][轉錄][爆料]，心得、閒聊、標的、請益照列不標紅）。對到＝去分類標頭後二元字相似 ≥ 0.30，或同代號／公司名且相似 ≥ 0.15；產業訊息 rg ≤ 30 算前段",
  "sources": {
-  "ptt": "PTT Stock 翻 6 頁抓 92 篇；complete=True",
-  "flash_versions": 114,
+  "ptt": "PTT Stock 翻 7 頁抓 92 篇；complete=True",
+  "flash_versions": 139,
   "flash_history": true,
-  "news_versions": 52,
+  "news_versions": 64,
   "news_history": true,
-  "heat": null,
-  "heat_complete": null
+  "heat": "heat_2026-12-23.json",
+  "heat_complete": true
  },
- "count": 24,
- "red": 4,
+ "count": 27,
+ "red": 3,
  "items": [
   {
    "title": "[新聞] 雞排珍奶祭品文之外！　哲哲捐救護車助桃",
@@ -47,25 +47,9 @@
    "red": true
   },
   {
-   "title": "[新聞] 「全台股ETF」明年要來了！ 確定不配息",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1797995959.A.97B.html",
-   "push": 97,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": true
-  },
-  {
    "title": "[新聞] 陳嘉偉喊「敢拉起來大逆不道」！今放空台",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798038444.A.346.html",
-   "push": 53,
+   "push": 75,
    "flash": {
     "hit": false
    },
@@ -98,7 +82,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 7,
+    "topic": "川普"
    },
    "newsy": true,
    "red": false
@@ -165,7 +151,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 6,
+    "topic": "黃仁勳"
    },
    "newsy": true,
    "red": false
@@ -173,7 +161,7 @@
   {
    "title": "[新聞] 謝金河：台股命運與輝達同步 最壞的已經",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798007473.A.B61.html",
-   "push": 98,
+   "push": 99,
    "flash": {
     "hit": false
    },
@@ -181,6 +169,29 @@
     "hit": true,
     "title": "謝金河：台股命運與輝達同步 最壞的已經過去了？",
     "sim": 0.914,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": true,
+    "rank": 1,
+    "topic": "輝達"
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 「全台股ETF」明年要來了！ 確定不配息",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1797995959.A.97B.html",
+   "push": 97,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "全台股ETF明年登場！不配息成亮點、台積電仍占逾4成 網反問：幹嘛不買0050？",
+    "sim": 0.367,
     "rg": null,
     "rk": null,
     "front": false
@@ -215,7 +226,7 @@
   {
    "title": "[新聞] 黃仁勳發年終員工信 輝達 2027 要從地球",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798011813.A.40D.html",
-   "push": 93,
+   "push": 94,
    "flash": {
     "hit": true,
     "title": "得力看好2027市況改善",
@@ -232,7 +243,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 6,
+    "topic": "黃仁勳"
    },
    "newsy": true,
    "red": false
@@ -253,7 +266,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 9,
+    "topic": "營收"
    },
    "newsy": true,
    "red": false
@@ -267,8 +282,8 @@
    },
    "news": {
     "hit": true,
-    "title": "12/22上市外資買超排行前20名",
-    "sim": 0.615,
+    "title": "12/23上市外資賣超排行前20名",
+    "sim": 0.741,
     "rg": null,
     "rk": null,
     "front": false
@@ -282,7 +297,7 @@
   {
    "title": "[新聞] 川普質疑晶片出口管制法案！警告晶片股",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797986427.A.FD8.html",
-   "push": 67,
+   "push": 68,
    "flash": {
     "hit": true,
     "title": "川普質疑晶片出口管制法案！警告晶片股恐大跌 未承諾簽署",
@@ -295,11 +310,13 @@
     "title": "川普質疑晶片出口管制法案！警告晶片股恐大跌 未承諾簽署",
     "sim": 0.789,
     "rg": 1,
-    "rk": 16,
+    "rk": 17,
     "front": true
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 7,
+    "topic": "川普"
    },
    "newsy": true,
    "red": false
@@ -332,7 +349,7 @@
   {
    "title": "[新聞] AI疑慮被誇大了？台積電2董事砸近2640萬",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798008593.A.1B6.html",
-   "push": 61,
+   "push": 62,
    "flash": {
     "hit": false
    },
@@ -340,27 +357,6 @@
     "hit": true,
     "title": "AI疑慮被誇大了？台積電2董事砸近2640萬元加碼自家股票 美財經作家揭美股3大看漲訊號",
     "sim": 0.656,
-    "rg": null,
-    "rk": null,
-    "front": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": false
-  },
-  {
-   "title": "[新聞] 金融海嘯恐再現？台股走勢「神似2008年」",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798014227.A.1FE.html",
-   "push": 54,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": true,
-    "title": "金融海嘯恐再現？台股走勢「神似2008年」 專家曝真正危機：想都不敢想",
-    "sim": 0.739,
     "rg": null,
     "rk": null,
     "front": false
@@ -393,6 +389,52 @@
    "red": false
   },
   {
+   "title": "[新聞] 紐時：SpaceX 成輝達最大客戶 包辦明年1/",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798035592.A.833.html",
+   "push": 53,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "紐時：SpaceX成輝達最大客戶 包辦明年1/3營收",
+    "sim": 0.927,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": true,
+    "rank": 10,
+    "topic": "spacex"
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 金融海嘯恐再現？台股走勢「神似2008年」",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798014227.A.1FE.html",
+   "push": 53,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "金融海嘯恐再現？台股走勢「神似2008年」 專家曝真正危機：想都不敢想",
+    "sim": 0.739,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": true,
+    "rank": 3,
+    "topic": "台股"
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
    "title": "[新聞] 輝達收購Hugging Face案　華倫籲嚴審",
    "url": "https://www.ptt.cc/bbs/Stock/M.1797956219.A.53D.html",
    "push": 53,
@@ -406,6 +448,52 @@
     "rg": 24,
     "rk": 6,
     "front": true
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 國安基金闢謠：9次護盤均獲利 合計繳庫66",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798035096.A.59F.html",
+   "push": 52,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "國安基金闢謠：9次護盤均獲利 合計繳庫664億",
+    "sim": 0.947,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[情報] 115年12月23日信用交易統計",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798033113.A.BB1.html",
+   "push": 51,
+   "flash": {
+    "hit": true,
+    "title": "高力（8996）澄清115年12月21日經濟日報B01版報導",
+    "sim": 0.333,
+    "imp": 45.0,
+    "src": "mops_material"
+   },
+   "news": {
+    "hit": true,
+    "title": "12/23上市櫃大盤信用交易明細",
+    "sim": 0.345,
+    "rg": null,
+    "rk": null,
+    "front": false
    },
    "heat": {
     "hit": false
@@ -466,7 +554,7 @@
   {
    "title": "Re: [請益] 美國這次禁半導體生產設備",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798014492.A.4F1.html",
-   "push": 77,
+   "push": 78,
    "flash": {
     "hit": false
    },
@@ -479,7 +567,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 2,
+    "topic": "半導體"
    },
    "newsy": false,
    "red": false
@@ -500,7 +590,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 2,
+    "topic": "半導體"
    },
    "newsy": false,
    "red": false
