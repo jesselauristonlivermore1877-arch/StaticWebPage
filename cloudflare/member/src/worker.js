@@ -95,6 +95,7 @@ async function init(env) {
 }
 const PREF_K = /^[a-z0-9_]{1,30}$/;
 const LIVE_K = /^(adm|tick|dash|dbars|rp|s_[A-Za-z0-9_]{1,40})$/;   // tick＝形成中那根（逐筆跳，10-19；所有會員）；dash＝看盤區盤勢儀表側欄、dbars＝側欄個股當日 1 分線（10-28；所有會員）；rp＝盤中即時復盤（12-04 E83；所有會員）
+const okDay = d => { const t = /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? Date.parse(d + "T00:00:00Z") : NaN; return !isNaN(t) && new Date(t).toISOString().slice(0, 10) === d; };   // E206：到期日要是真的日期（2026-99-99、2026-02-30 不收）
 const SUB_RE = /^(\*|[A-Za-z0-9_]{1,40}(,[A-Za-z0-9_]{1,40}){0,49})?$/;
 const subsOf = s => s.admin === 1 ? ["*"] : String(s.subs || "").split(",").filter(Boolean);
 const ROLE = a => a === 1 ? "admin" : a === 2 ? "advisor" : "member";            // 12-10 E116：顧問＝admin 2（isAdmin／canFile 只認 1 → 沒有管理權、拿不到 data_adm_*）
@@ -271,7 +272,7 @@ async function adminApi(req, env, url, path, s) {
     }
     const b = await req.json().catch(() => ({}));
     if (req.method === "POST") {
-      if (!b.name || !/^\d{4}-\d{2}-\d{2}$/.test(b.exp || "")) return json({error: "姓名、到期日（YYYY-MM-DD）必填"}, 400);
+      if (!b.name || !okDay(b.exp)) return json({error: "姓名、到期日（YYYY-MM-DD）必填"}, 400);
       if (b.subs != null && !SUB_RE.test(String(b.subs))) return json({error: "訂閱格式：策略代碼用逗號分隔，或 *＝全部"}, 400);
       const id = rand(6), key = rand(24);
       await db.prepare("INSERT INTO members(id, name, contact, exp, on_, admin, key_hash, created, subs) VALUES(?,?,?,?,1,?,?,?,?)").bind(id, String(b.name).slice(0, 60), String(b.contact || "").slice(0, 120), b.exp, adminVal(b.admin), await sha(key), now(), String(b.subs || (adminVal(b.admin) === 2 ? "*" : ""))).run();   // 顧問沒填訂閱＝*（26 支全看）
@@ -290,7 +291,7 @@ async function adminApi(req, env, url, path, s) {
       if (ch.off || ch.unadmin) { const why = await guard(db, me, m, ch); if (why) return json({error: why, blocked: true}, 403); }
       if (b.name != null) st.push(db.prepare("UPDATE members SET name = ? WHERE id = ?").bind(String(b.name).slice(0, 60), m.id));
       if (b.contact != null) st.push(db.prepare("UPDATE members SET contact = ? WHERE id = ?").bind(String(b.contact).slice(0, 120), m.id));
-      if (b.exp != null) { if (!/^\d{4}-\d{2}-\d{2}$/.test(b.exp)) return json({error: "到期日格式 YYYY-MM-DD"}, 400); st.push(db.prepare("UPDATE members SET exp = ? WHERE id = ?").bind(b.exp, m.id)); }
+      if (b.exp != null) { if (!okDay(b.exp)) return json({error: "到期日要是真的日期，格式 YYYY-MM-DD"}, 400); st.push(db.prepare("UPDATE members SET exp = ? WHERE id = ?").bind(b.exp, m.id)); }
       if (b.on != null) st.push(db.prepare("UPDATE members SET on_ = ? WHERE id = ?").bind(b.on ? 1 : 0, m.id));
       if (b.admin != null) st.push(db.prepare("UPDATE members SET admin = ? WHERE id = ?").bind(adminVal(b.admin), m.id));
       if (b.subs != null) { if (!SUB_RE.test(String(b.subs))) return json({error: "訂閱格式：策略代碼用逗號分隔，或 *＝全部"}, 400); st.push(db.prepare("UPDATE members SET subs = ? WHERE id = ?").bind(String(b.subs), m.id)); }
