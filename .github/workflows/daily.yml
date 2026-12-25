@@ -542,6 +542,20 @@ jobs:
         run: |
           python tools/factor_snapshot.py ../site || { echo "::warning::因子快照失敗或部分來源沒抽到（看這一步的 log）"; echo "因子快照失敗或部分來源沒抽到（回測樣本這天缺欄）" >> "$RUNNER_TEMP/soft_fail.txt"; }
 
+      # 🟢 12-26（E236，Evans「可以每天存」）：選股條件庫只留短期的 14 種資料，每個交易日存一份 → data/e216_hist/（不對外頁面）。
+      #    只讀上面各步寫好的檔、不上網。每班都呼叫，程式自己判斷：台北 21:00～隔天 09:00 才存、休市日不存、存過不重寫
+      #    （不綁 22:05：那班是備援，21:20 成功就整班跳過；來源晚到的由同一晚後面的班補）。
+      #    容量防呆：一天 > 500 KB 或累計 > 200 MB 停止新增＋::warning::，不刪舊檔。失敗記 soft_fail、不擋上線。
+      - name: 選股條件庫每日存檔（E236）
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          if [ ! -f tools/e216_hist.py ]; then echo "程式 repo 還沒有 tools/e216_hist.py，跳過"; exit 0; fi
+          python tools/e216_hist.py ../site | tee "$RUNNER_TEMP/e216_hist.log"
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" != 0 ] || grep -q '^::warning::' "$RUNNER_TEMP/e216_hist.log"; then echo "選股條件庫每日存檔失敗或被容量上限擋下（看這一步的 log）" >> "$RUNNER_TEMP/soft_fail.txt"; fi
+
       # 「今天」頁第二版的小檔（約 4KB）：時間表、族群強弱、處置、主動式 ETF 同方向、高級風險公告 → docs/data/today_v2.json
       #    放在所有資料步驟之後；只讀已產出的檔，另外只查一次證交所休市日曆；失敗不擋，頁面會寫「這一份沒載到」
       - name: 今天頁資料（today_v2）
