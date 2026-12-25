@@ -133,7 +133,7 @@ async function serveView(req, env, s, name) {
   const m = await fileGet(env, name, true); if (!m) return new Response("找不到", {status: 404, headers: SEC});
   const etag = `"${m.meta.sha}.${(await sha(subsOf(s).join(",") + "|" + (await myCodes(env, s)).join(","))).slice(0, 16)}"`;   // 訂閱或策略清單一變，快取就失效
   const h = {etag, "cache-control": "private, no-cache", ...SEC};
-  if (req.headers.get("if-none-match") === etag) return new Response(null, {status: 304, headers: h});
+  if (inm(req) === etag) return new Response(null, {status: 304, headers: h});
   return new Response(await VIEW_FILES[name](env, s, (await fileGet(env, name)).body), {headers: {"content-type": m.meta.ct, ...h}});
 }
 
@@ -418,7 +418,7 @@ async function adminApi(req, env, url, path, s) {
 async function serveFile(req, env, s, name) {
   if (!canFile(s, name)) return new Response("沒有訂閱這個策略", {status: 403, headers: {"cache-control": "no-store", ...SEC}});
   if (s.admin !== 1 && Object.hasOwn(VIEW_FILES, name)) return serveView(req, env, s, name);
-  const etag0 = req.headers.get("if-none-match");
+  const etag0 = inm(req);
   const r = await fileGet(env, name, !!etag0 && name !== "index.html");            // 帶 ETag 來的先只查 meta，沒變就 304、不讀內容
   if (r && etag0 && !r.body) { if (etag0 === `"${r.meta.sha}"`) return new Response(null, {status: 304, headers: {etag: etag0, "cache-control": "private, no-cache", ...SEC}}); return serveFile(new Request(req.url, {headers: {cookie: req.headers.get("cookie") || ""}}), env, s, name); }
   if (!r) return name === "index.html" ? page("GEA 會員區", "<p>網站資料準備中，請稍後再來。</p>", 503) : new Response("找不到", {status: 404, headers: SEC});
@@ -429,9 +429,12 @@ async function serveFile(req, env, s, name) {
     return new Response(r.body.replace("<!--GEA_ME-->", () => `<script>window.GEA_ME=${me};</script>`), {headers: {"content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...SEC}});
   }
   const etag = m.sha ? `"${m.sha}"` : null;
-  if (etag && req.headers.get("if-none-match") === etag) return new Response(null, {status: 304, headers: {etag, "cache-control": "private, no-cache", ...SEC}});
+  if (etag && inm(req) === etag) return new Response(null, {status: 304, headers: {etag, "cache-control": "private, no-cache", ...SEC}});
   return new Response(r.body, {headers: {"content-type": m.ct || "application/octet-stream", "cache-control": "private, no-cache", ...(etag ? {etag} : {}), ...SEC}});
 }
+
+// 12-26：Cloudflare 壓縮傳送時會把 "…" 改成 W/"…"，比對前先去掉，不然每次整份重抓
+function inm(req) { const v = req.headers.get("if-none-match"); return v ? v.replace(/^W\//, "") : v; }
 
 // E218：W 每 5 分鐘看一次會員站還活著嗎。只回版本與時間，不讀會員表、不看 cookie、不記用量；資料庫沒回應 → 503（內容一樣）。
 async function health(req, env) {
