@@ -1,39 +1,23 @@
 {
  "date": "2026-12-24",
- "asof": "2026-12-24T20:56+00:00",
+ "asof": "2026-12-25T04:23+00:00",
  "rule": "PTT Stock 當天 ≥50 推（爆＝100）逐篇對 市場快訊／產業訊息（當天 00:00～隔天 12:00 台北每一版）／熱度榜前 10；三處都沒有＝red（只算 [新聞][情報][公告][轉錄][爆料]，心得、閒聊、標的、請益照列不標紅）。對到＝去分類標頭後二元字相似 ≥ 0.30，或同代號／公司名且相似 ≥ 0.15；產業訊息 rg ≤ 30 算前段",
  "sources": {
-  "ptt": "PTT Stock 翻 5 頁抓 50 篇；complete=True",
-  "flash_versions": 102,
+  "ptt": "PTT Stock 翻 6 頁抓 50 篇；complete=True",
+  "flash_versions": 128,
   "flash_history": true,
-  "news_versions": 52,
+  "news_versions": 65,
   "news_history": true,
-  "heat": null,
-  "heat_complete": null
+  "heat": "heat_2026-12-24.json",
+  "heat_complete": true
  },
- "count": 14,
+ "count": 15,
  "red": 3,
  "items": [
   {
    "title": "[新聞] 星鏈限速惹禍！美民主黨提案凍資金",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798112789.A.8AD.html",
-   "push": 90,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": true
-  },
-  {
-   "title": "Re: [情報] 市場高估通膨風險 1/13前低點都是買點",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798084979.A.56F.html",
-   "push": 52,
+   "push": 97,
    "flash": {
     "hit": false
    },
@@ -49,7 +33,23 @@
   {
    "title": "Re: [新聞] 傷敵一千、自損八百？美國《MATCH法案》",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798086185.A.C3C.html",
-   "push": 52,
+   "push": 54,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": true
+  },
+  {
+   "title": "Re: [情報] 市場高估通膨風險 1/13前低點都是買點",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798084979.A.56F.html",
+   "push": 51,
    "flash": {
     "hit": false
    },
@@ -107,7 +107,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 3,
+    "topic": "台積電"
    },
    "newsy": true,
    "red": false
@@ -149,7 +151,9 @@
     "front": true
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 4,
+    "topic": "川普／魏哲家"
    },
    "newsy": true,
    "red": false
@@ -178,7 +182,7 @@
   {
    "title": "[新聞] 央行鬆綁房市也沒用？台經院劉佩真：2027",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798095301.A.FCA.html",
-   "push": 77,
+   "push": 79,
    "flash": {
     "hit": false
    },
@@ -191,7 +195,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 8,
+    "topic": "房市"
    },
    "newsy": true,
    "red": false
@@ -224,7 +230,7 @@
   {
    "title": "[新聞] 砸2.3億買0050慘賠千萬！郭哲榮不怕了",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798099518.A.1E2.html",
-   "push": 68,
+   "push": 67,
    "flash": {
     "hit": false
    },
@@ -237,7 +243,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 1,
+    "topic": "元大台灣50"
    },
    "newsy": true,
    "red": false
@@ -263,6 +271,24 @@
    },
    "heat": {
     "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 黃仁勳台上拚酒！PwC美國執行長被爆「喝",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798125903.A.9B0.html",
+   "push": 52,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": false
+   },
+   "heat": {
+    "hit": true,
+    "rank": 2,
+    "topic": "輝達"
    },
    "newsy": true,
    "red": false
