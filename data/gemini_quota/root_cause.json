@@ -1,5 +1,20 @@
 {
- "dead": {},
+ "dead": {
+  "2026-12-24": {
+   "gemini-3.6-flash": {
+    "at": "12-24 23:29",
+    "why": "quotaId=GenerateRequestsPerDayPerProjectPerModel-FreeTier { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and bill"
+   },
+   "gemini-3.5-flash": {
+    "at": "12-24 23:29",
+    "why": "quotaId=GenerateRequestsPerDayPerProjectPerModel-FreeTier { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and bill"
+   },
+   "gemini-flash-latest": {
+    "at": "12-24 23:29",
+    "why": "quotaId=GenerateRequestsPerDayPerProjectPerModel-FreeTier { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and bill"
+   }
+  }
+ },
  "count": {
   "2026-12-14": {
    "gemini-3.5-flash-lite": {
@@ -142,17 +157,40 @@
     "req": 0,
     "tok": 0,
     "e429_web": 1
+   },
+   "gemini-3.6-flash": {
+    "req": 1,
+    "tok": 0,
+    "e429": 1
+   },
+   "gemini-3.5-flash": {
+    "req": 1,
+    "tok": 0,
+    "e429": 1
+   },
+   "gemini-flash-latest": {
+    "req": 1,
+    "tok": 0,
+    "e429": 1
+   },
+   "gemini-3-flash-preview": {
+    "req": 2,
+    "tok": 72245
+   },
+   "gemini-3.5-flash-lite": {
+    "req": 4,
+    "tok": 13810
    }
   }
  },
  "tpm": [
   [
-   1798098869.3749182,
-   37078
+   1798155282.223895,
+   2066
   ],
   [
-   1798098910.9751263,
-   36122
+   1798155312.1097405,
+   2969
   ]
  ],
  "search_dead": {

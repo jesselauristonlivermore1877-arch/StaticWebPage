@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-25 04:46",
+ "asof": "2026-12-25 06:00",
  "first_stale": {
   "docs/data/pcf/00406A|主動 ETF 持股 00406A": "2026-12-25",
   "docs/data/pcf/00407A|主動 ETF 持股 00407A": "2026-12-25",
@@ -882,7 +882,7 @@
    "cid": "insider_rank",
    "allow_until": null,
    "paused": false,
-   "fp_since": "2026-12-22"
+   "fp_since": "2026-12-25"
   },
   {
    "name": "季報損益",
@@ -4746,11 +4746,11 @@
   {
    "name": "EDM 集保大戶・集保大戶〔t1000〕",
    "path": "docs/data/pick_edm.json#t1000",
-   "date": "2026-12-18",
+   "date": "2026-12-24",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 4,
-   "days": 7,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_ext；集保週資料）",
    "who": "雲端",
@@ -4765,11 +4765,11 @@
   {
    "name": "EDM 集保大戶・集保大戶〔t1000o〕",
    "path": "docs/data/pick_edm.json#t1000o",
-   "date": "2026-12-18",
+   "date": "2026-12-24",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 4,
-   "days": 7,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_ext；集保週資料）",
    "who": "雲端",
@@ -4784,11 +4784,11 @@
   {
    "name": "EDM 集保大戶・集保大戶〔t400〕",
    "path": "docs/data/pick_edm.json#t400",
-   "date": "2026-12-18",
+   "date": "2026-12-24",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 4,
-   "days": 7,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_ext；集保週資料）",
    "who": "雲端",
@@ -4803,11 +4803,11 @@
   {
    "name": "EDM 集保大戶・集保大戶〔t400o〕",
    "path": "docs/data/pick_edm.json#t400o",
-   "date": "2026-12-18",
+   "date": "2026-12-24",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 4,
-   "days": 7,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_ext；集保週資料）",
    "who": "雲端",
@@ -5981,11 +5981,11 @@
   {
    "name": "集保股權分散",
    "path": "docs/data/tdcc.json",
-   "date": "2026-12-18",
+   "date": "2026-12-24",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 4,
-   "days": 7,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml tdcc.py",
    "who": "雲端",
@@ -6135,11 +6135,11 @@
   {
    "name": "尾部相依現行組合（程式績效）",
    "path": "docs/data/tail_combo.json",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 每週 tools/tail_combo.py（perf_legs）→ 雲端 build_web 複製",
    "who": "W",
@@ -6169,11 +6169,11 @@
   {
    "name": "正式站巡檢",
    "path": "docs/data/site_smoke.json",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 site_smoke.yml",
    "who": "雲端",
@@ -6254,11 +6254,11 @@
   {
    "name": "全站掃描（E183：戰情站＋會員站每日掃 bug＋資料新鮮度）",
    "path": "docs/data/bugscan.json",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 bugscan.yml（research/bugscan/scan_public.js 1366／375＋scan_shell.js＋member_shot.yml who=admin flow=fresh,bugscan → tools/bugscan_merge.py）",
    "who": "雲端",
@@ -7068,11 +7068,11 @@
   {
    "name": "程式策略圖文（web_data.strategy）",
    "path": "data/web_data.json",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 GEA 週度K棒（weekly_bake 預烘 apply）→ 雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "W",
@@ -7304,8 +7304,8 @@
    "since": "2026-12-24"
   },
   "insider_rank": {
-   "h": "cb0f1eae54fff8e8",
-   "since": "2026-12-22"
+   "h": "16184b8e74b7ceed",
+   "since": "2026-12-25"
   }
  },
  "unmanaged": []
