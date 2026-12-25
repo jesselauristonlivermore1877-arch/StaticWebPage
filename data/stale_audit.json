@@ -1,10 +1,6 @@
 {
- "asof": "2026-12-25 17:13",
- "first_stale": {
-  "docs/data/pcf/00987A|主動 ETF 持股 00987A": "2026-12-25",
-  "docs/data/pick_edm.json#aetf_f_00987A|EDM 主動式 ETF・00987A・台新優勢成長〔aetf_f_00987A〕": "2026-12-25",
-  "docs/data/pick_edm.json#aetf_h_00987A|EDM 主動式 ETF 依基金・00987A・台新優勢成長〔aetf_h_00987A〕": "2026-12-25"
- },
+ "asof": "2026-12-25 19:02",
+ "first_stale": {},
  "rows": [
   {
    "name": "新聞重要度評分（M18＋M22，週報必收 Top 10 依據）",
@@ -1391,12 +1387,12 @@
   {
    "name": "主動 ETF 持股 00987A",
    "path": "docs/data/pcf/00987A",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
    "who": "雲端",
    "note": "",
@@ -2613,12 +2609,12 @@
   {
    "name": "EDM 主動式 ETF・00987A・台新優勢成長〔aetf_f_00987A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00987A",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
    "note": "",
@@ -3221,12 +3217,12 @@
   {
    "name": "EDM 主動式 ETF 依基金・00987A・台新優勢成長〔aetf_h_00987A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00987A",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
    "note": "",
@@ -6697,11 +6693,11 @@
   {
    "name": "EIA 每週原油庫存（官方 API；預覽 docs/preview/api_feeds/）",
    "path": "docs/data/api_feeds/eia_wpsr.json",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 api_feeds.yml tools/api_feeds.py eia（每小時 :41；公布後 3 小時內每班、平常 20 小時一次）",
    "who": "雲端",
@@ -7359,7 +7355,7 @@
    "paused": false
   }
  ],
- "n_stale": 3,
+ "n_stale": 0,
  "tg_day": "2026-12-25",
  "fp": {
   "insider_mp": {
