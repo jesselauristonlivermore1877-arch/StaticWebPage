@@ -3,6 +3,8 @@
 #   程式：CustomerServiceANDSales tools/ops_wall.py（只用標準庫）。讀 docs/data/freshness.json（每日戰情更新寫）、contracts.json 的 expects（交辦驗收）、
 #         GitHub Actions 每支 workflow 最近一班、每日戰情更新最近一班 log（soft_fail／check_web 警告）、docs/data/ops/local_W|S.json（本機心跳）、Worker /health。
 #   產出：docs/data/ops_wall.json（監控牆）、ops_wall_dot.json（頁首小鈕燈色）。網站 #ops／頁首「維運」小鈕讀。
+#   E218：同一班順便看 W 心跳（tools/mutual_watch.py --side cloud）：交易日 07～23 點停 2 小時 → TG，恢復一則；狀態存 data/mutual_watch_cloud.json。
+#         放在這一班是為了互相看：W 每 5 分鐘看維運牆的時間，這班停了 W 會報；W 停了這班會報。
 #   觸發：每小時＋每日戰情更新跑完（成功或失敗都跑）＋手動。
 name: 維運監控牆
 
@@ -37,6 +39,7 @@ jobs:
           path: CustomerServiceANDSales
           sparse-checkout: |
             tools/ops_wall.py
+            tools/mutual_watch.py
             tools/tg_digest.py
             tools/tg_ledger.py
             tools/stale_audit.py
@@ -49,16 +52,31 @@ jobs:
             template.html
           sparse-checkout-cone-mode: false
       - name: 產生監控牆
+        id: wall
         working-directory: CustomerServiceANDSales
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 tools/ops_wall.py ../StaticWebPage --write
+      - name: 看 W 心跳（E218）
+        id: wbeat
+        if: ${{ !cancelled() }}
+        continue-on-error: true      # 先讓狀態推上去，最後一步再亮紅
+        working-directory: CustomerServiceANDSales
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          GEA_TG_LEDGER_DIR: /tmp/tg_ledger
+        run: python3 tools/mutual_watch.py --side cloud --site ../StaticWebPage --send
       - name: 推上
+        if: ${{ !cancelled() }}
+        env:
+          WALL: ${{ steps.wall.outcome }}
         working-directory: StaticWebPage
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/ops_wall.json docs/data/ops_wall_dot.json
+          if [ "$WALL" = success ]; then git add docs/data/ops_wall.json docs/data/ops_wall_dot.json; else git checkout -q -- docs/data; fi
+          if [ -f data/mutual_watch_cloud.json ]; then git add data/mutual_watch_cloud.json; fi
           if git diff --staged --quiet; then echo "沒有變動"; exit 0; fi
           git commit -qm "data: 維運監控牆 $(TZ=Asia/Taipei date '+%F %H:%M')"
           for i in 1 2 3 4; do
@@ -66,4 +84,21 @@ jobs:
             git rebase --abort 2>/dev/null || true
             sleep $((2 ** i))
           done
+          exit 1
+      - name: TG 總帳入庫（E180-2）
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls /tmp/tg_ledger/*.jsonl >/dev/null 2>&1 || { echo "這班沒有送 TG"; exit 0; }
+          wf=$(basename "${GITHUB_WORKFLOW_REF%%@*}" .yml)
+          for f in /tmp/tg_ledger/*.jsonl; do
+            b=$(basename "$f" .jsonl); n="${b:0:10}_gha-${wf}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${GITHUB_JOB}__${b:11}.jsonl"
+            gh api -X PUT "repos/${GITHUB_REPOSITORY}/contents/data/tg_ledger/$n" -f message="data: TG 警示總帳 $n" -f content="$(base64 -w0 "$f")" >/dev/null \
+              && echo "→ data/tg_ledger/$n" || echo "::warning::TG 總帳沒寫進去（$n，不影響這班）"
+          done
+      - name: 看 W 心跳沒做完 → 這班亮紅
+        if: ${{ !cancelled() && steps.wbeat.outcome == 'failure' }}
+        run: |
+          echo "::error::看 W 心跳沒做完或 TG 沒送成（看「看 W 心跳」那一步）"
           exit 1

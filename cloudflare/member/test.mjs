@@ -17,6 +17,14 @@ async function login(link) {
 
 let r = await go("/");
 t("未登入首頁＝登入頁", r.status === 200 && (await r.text()).includes("會員登入"), "HTTP " + r.status);
+// E218：/health 只回版本與時間
+r = await go("/health"); let hb = await r.json().catch(() => ({}));
+t("/health 只回版本與時間", r.status === 200 && Object.keys(hb).sort().join() === "now,ver" && !!hb.ver && Math.abs(Date.parse(hb.now) - Date.now()) < 120e3, "HTTP " + r.status + " " + JSON.stringify(hb));
+t("/health 不發 cookie、不快取", !r.headers.get("set-cookie") && r.headers.get("cache-control") === "no-store");
+r = await go("/health", {headers: A}); hb = await r.json().catch(() => ({}));
+t("/health 帶管理 token 也不多回", Object.keys(hb).sort().join() === "now,ver");
+r = await go("/health", {method: "POST", body: "x"});
+t("/health 不收 POST", r.status === 405, "HTTP " + r.status);
 r = await go("/zz_test/hello.txt");
 t("未登入拿資料被導回首頁", r.status === 302, "HTTP " + r.status);
 r = await go("/api/admin/files", {headers: {authorization: "Bearer x" + TOKEN.slice(1)}});

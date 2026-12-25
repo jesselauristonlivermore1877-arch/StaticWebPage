@@ -433,10 +433,19 @@ async function serveFile(req, env, s, name) {
   return new Response(r.body, {headers: {"content-type": m.ct || "application/octet-stream", "cache-control": "private, no-cache", ...(etag ? {etag} : {}), ...SEC}});
 }
 
+// E218：W 每 5 分鐘看一次會員站還活著嗎。只回版本與時間，不讀會員表、不看 cookie、不記用量；資料庫沒回應 → 503（內容一樣）。
+async function health(req, env) {
+  if (req.method !== "GET" && req.method !== "HEAD") return json({error: "method not allowed"}, 405);
+  let st = 200;
+  try { await env.DB.prepare("SELECT 1").first(); } catch (e) { st = 503; }
+  return json({ver: String(env.CF_VERSION_METADATA?.id || "dev").slice(0, 8), now: new Date().toISOString()}, st);
+}
+
 export default {
   async fetch(req, env, ctx) {
-    await init(env);
     const url = new URL(req.url), path = url.pathname;
+    if (path === "/health") return health(req, env);
+    await init(env);
     countUse(env, ctx, path);
     try {
       if (path === "/login") {
