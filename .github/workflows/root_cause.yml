@@ -122,15 +122,27 @@ jobs:
       - name: 判斷非交易日（週末、休市日 → 非交易日官方政策班）
         if: inputs.resanitize == ''
         working-directory: CustomerServiceANDSales
+        env:
+          CASES_IN: ${{ inputs.cases }}
         run: |
           ev="${{ github.event_name }}"; sch="${{ github.event.schedule }}"
           td=$(python -c "import sys,datetime as d;sys.path.insert(0,'tools');import rc_offday as O;print(1 if O.is_trading('../StaticWebPage',d.datetime.now(d.timezone(d.timedelta(hours=8))).date()) else 0)")
           echo "台北 $(TZ=Asia/Taipei date '+%F %a %H:%M')：$( [ "$td" = 1 ] && echo 交易日 || echo 非交易日 )　觸發 $ev ${sch}"
+          # E231：上面「檢查輸入」只會往前找平日，這裡用休市日曆核對（沒指定案例、不是盤前班才做）：
+          #   台股日：休市日的下一個交易日 14:00 前叫班（例 12-28 開盤大跌）會算成 12-25 → 改成真正的前一個交易日；今天休市則保留今天，由下面判斷不跑
+          #   美股日：台股日之前最近的美股交易日（12-28 → 12-24，不是耶誕節 12-25；11-27 → 11-25，不是感恩節 11-26）
+          if [ -z "$CASES_IN" ] && [ -z "${US_ONLY:-}" ]; then
+            CASES=$(python -c "import sys,datetime as d;sys.path.insert(0,'tools');import tw_day as T,us_day as U;x=d.date.fromisoformat(sys.argv[1][:10]);x=x if sys.argv[1][:10]==sys.argv[2] or T.is_trading(x) else T.prev_trading(x);print('%s:%s'%(x,U.prev_trading(x)))" "$CASES" "$(TZ=Asia/Taipei date +%F)")
+            echo "CASES=$CASES" >> "$GITHUB_ENV"; echo "台股日、美股日核對後：$CASES"
+          fi
           off=0
           [ "$ev" = "workflow_dispatch" ] && [ "${{ inputs.offday }}" = "1" ] && off=1
           [ "$ev" = "schedule" ] && [ "$sch" = "10 2,8,14 * * 6,0" ] && off=1
           [ "$ev" = "schedule" ] && { [ "$sch" = "10 2,14 * * 1-5" ] || [ "$sch" = "10 8 * * 1-5" ]; } && [ "$td" = 0 ] && off=1
           if [ "$off" = 1 ] && [ "$td" = 1 ]; then echo "今天是交易日 → 非交易日官方政策班不跑"; echo "RC_SKIP=1" >> "$GITHUB_ENV"
+          # E231（12-25 休市）：沒指定案例、台股日算成今天、今天又休市（07:30 盤前班、W 07:25、W 15:45）→ 不跑，跟週末一樣；
+          #   以前會寫出 <休市日>.json 的盤前卡。官方政策由休市日三班收；昨晚美股由下個交易日的盤前班一起看。
+          elif [ "$td" = 0 ] && [ "$off" = 0 ] && [ -z "$CASES_IN" ] && [ "${CASES%%:*}" = "$(TZ=Asia/Taipei date +%F)" ]; then echo "休市日 → 盤前班／收盤班不跑"; echo "RC_SKIP=1" >> "$GITHUB_ENV"
           elif [ "$off" = 1 ]; then echo "→ 非交易日官方政策班"; echo "OFFDAY=1" >> "$GITHUB_ENV"
           elif [ "$sch" = "10 2,14 * * 1-5" ]; then echo "交易日 → 10:10／22:10 這班只給休市日用，結束"; echo "RC_SKIP=1" >> "$GITHUB_ENV"; fi
       - name: 非交易日官方政策班
