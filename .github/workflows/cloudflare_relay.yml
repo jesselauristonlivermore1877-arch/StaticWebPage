@@ -211,6 +211,10 @@ jobs:
           have = {x["code"]: x for x in before["strategies"]}
           miss = [c for c in NEW if c not in have]
           if miss: raise SystemExit("✗ 中繼還沒登記（S 還沒送過）：%s → 不動任何設定" % miss)
+          # 12-25：新 5 支上架後，這支重跑會把它們下架、也會把訂閱改回 26 支 → 先擋下，不動任何設定
+          FAM5 = {"GEA_SQZ_L2", "GEA_HYB_S5", "GEA_BODY_S1", "GEA_FLASH5_L2", "GEA_NUKEX_L2"}
+          up5 = sorted(c for c in FAM5 if have.get(c, {}).get("listed"))
+          if up5: raise SystemExit("✗ 新策略已上架：%s → subs26 只認 26 支，不能再跑，不動任何設定" % "、".join(up5))
           for c in NEW:
               if not have[c]["listed"]:
                   r = call("/admin/strategy?ch=gea&code=" + c, {"listed": True}); print("✓ 上架", c, "→", r["strategy"]["listed"])
