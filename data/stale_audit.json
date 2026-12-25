@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-25 19:02",
+ "asof": "2026-12-25 21:48",
  "first_stale": {},
  "rows": [
   {
@@ -90,11 +90,11 @@
   {
    "name": "AI 研究報告（公司產業報告）",
    "path": "data/company_report/*.md",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "ev",
    "allow": 5,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "W 本機排程 GEA 法說報告（ir_report_watch）→ 雲端 company_reports.yml 上架",
    "who": "W",
@@ -102,15 +102,7 @@
    "why": [],
    "cid": "company_report",
    "allow_until": null,
-   "paused": false,
-   "up_info": [
-    {
-     "up": "ir_tr",
-     "first_newer": "2026-12-24",
-     "up_last": "2026-12-24",
-     "lag_td": 1
-    }
-   ]
+   "paused": false
   },
   {
    "name": "產業動向",
@@ -149,11 +141,11 @@
   {
    "name": "AI 研究報告（網站檔）",
    "path": "docs/data/company_reports.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "ev",
    "allow": 5,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 company_reports.yml",
    "who": "雲端",
@@ -4490,11 +4482,11 @@
   {
    "name": "EDM 產業動向・AI 研究報告・產業研究〔res〕",
    "path": "docs/data/pick_edm.json#res",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -6676,11 +6668,11 @@
   {
    "name": "PTT Stock ≥50 推每日對照（快訊／產業訊息／熱度榜都沒有的列紅，D10）",
    "path": "data/ptt_check/20*.json",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 ptt_check.yml tools/ptt_check.py（每天台北 23:50；PTT 只有 Actions 連得到）",
    "who": "雲端",
@@ -7367,22 +7359,5 @@
    "since": "2026-12-25"
   }
  },
- "unmanaged": [
-  {
-   "kind": "檔案",
-   "item": "docs/data/mf_hist/*",
-   "n": 64,
-   "ex": [
-    "docs/data/mf_hist/43.json",
-    "docs/data/mf_hist/12.json",
-    "docs/data/mf_hist/21.json"
-   ]
-  },
-  {
-   "kind": "網頁讀取路徑",
-   "item": "docs/data/mf_hist/",
-   "n": 1,
-   "ex": []
-  }
- ]
+ "unmanaged": []
 }
