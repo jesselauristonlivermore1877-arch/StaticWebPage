@@ -95,6 +95,7 @@ async function init(env) {
 }
 const PREF_K = /^[a-z0-9_]{1,30}$/;
 const LIVE_K = /^(adm|tick|dash|dbars|rp|s_[A-Za-z0-9_]{1,40})$/;   // tick＝形成中那根（逐筆跳，10-19；所有會員）；dash＝看盤區盤勢儀表側欄、dbars＝側欄個股當日 1 分線（10-28；所有會員）；rp＝盤中即時復盤（12-04 E83；所有會員）
+const okDay = d => { const t = /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? Date.parse(d + "T00:00:00Z") : NaN; return !isNaN(t) && new Date(t).toISOString().slice(0, 10) === d; };   // E206：到期日要是真的日期（2026-99-99、2026-02-30 不收）
 const SUB_RE = /^(\*|[A-Za-z0-9_]{1,40}(,[A-Za-z0-9_]{1,40}){0,49})?$/;
 const subsOf = s => s.admin === 1 ? ["*"] : String(s.subs || "").split(",").filter(Boolean);
 const ROLE = a => a === 1 ? "admin" : a === 2 ? "advisor" : "member";            // 12-10 E116：顧問＝admin 2（isAdmin／canFile 只認 1 → 沒有管理權、拿不到 data_adm_*）
@@ -102,9 +103,38 @@ const adminVal = v => Number(v) === 2 ? 2 : v ? 1 : 0;
 function canFile(s, name) {                                                       // 依訂閱擋檔：策略資料看訂閱、原型研究完整版只給管理者
   if (s.admin === 1) return true;
   if (name.startsWith("data_adm_")) return false;
+  if (name.startsWith("img/")) return false;                                      // E206-05：客戶選單的策略績效圖（舊報價單），只有管理者的頁面用得到
   const m = name.match(/^data_s_([A-Za-z0-9_]+)\.js$/);
-  if (m) { const a = subsOf(s); return a.includes("*") || a.includes(m[1]); }
+  if (m) return canCode(s, m[1]);
   return true;
+}
+function canCode(s, code) { const a = subsOf(s); return a.includes("*") || a.includes(code); }
+/* E206-05（總指揮 12-24 裁示：改成後端依訂閱發，前端藏起來不算）：同一個網址，管理者拿原檔，其他人拿依訂閱過濾過的內容。
+   data_signal.js＝只留 K 棒（span、k60、k5）＋這位會員看得到的策略代碼；324 格績效、逐月損益不送。用「只挑要的欄位」，以後產檔多了新欄位也不會漏出去。
+   data_menu.js＝只留訂閱的策略（拿掉研究格點 id）與成分全部訂閱的組合；沒訂閱＝空清單。 */
+const VIEW_FILES = {
+  "data_signal.js": async (env, s, body) => {
+    const pick = (k, end) => { const i = body.indexOf('"' + k + '":'), j = i < 0 ? -1 : body.indexOf(end, i); return j < 0 ? null : body.slice(i, j + 1); };   // span 是陣列、k60／k5 是一層物件（裡面沒有大括號）→ 到第一個結尾符號為止；不整包解析，2 MB 解析會吃太多 CPU
+    const parts = [pick("span", "]"), pick("k60", "}"), pick("k5", "}")];
+    if (parts.some(x => !x)) throw new Error("data_signal.js 欄位格式變了，會員版產不出來");
+    return "window.SIG={" + parts.join(",") + ',"ids":' + JSON.stringify(await myCodes(env, s)) + "};\n";
+  },
+  "data_menu.js": async (env, s, body) => {
+    const d = JSON.parse(body.slice(body.indexOf("=") + 1).trim().replace(/;$/, ""));
+    const strats = (d.strats || []).filter(x => canCode(s, x.code)).map(({id, ...x}) => x);
+    return "window.MENU=" + JSON.stringify({strats, infra: [], slots: [], packs: (d.packs || []).filter(p => p.codes.every(c => canCode(s, c))), date: d.date, src: d.src}) + ";\n";
+  },
+};
+async function myCodes(env, s) {                                                  // 這位會員看得到、而且有資料檔的策略代碼（"_" 的下一個字元是 "`" → 用範圍查，不掃整張表）
+  const r = await env.DB.prepare("SELECT name FROM files WHERE name >= 'data_s_' AND name < 'data_s`' ORDER BY name").all();
+  return r.results.map(x => (x.name.match(/^data_s_([A-Za-z0-9_]+)\.js$/) || [])[1]).filter(c => c && canCode(s, c));
+}
+async function serveView(req, env, s, name) {
+  const m = await fileGet(env, name, true); if (!m) return new Response("找不到", {status: 404, headers: SEC});
+  const etag = `"${m.meta.sha}.${(await sha(subsOf(s).join(",") + "|" + (await myCodes(env, s)).join(","))).slice(0, 16)}"`;   // 訂閱或策略清單一變，快取就失效
+  const h = {etag, "cache-control": "private, no-cache", ...SEC};
+  if (req.headers.get("if-none-match") === etag) return new Response(null, {status: 304, headers: h});
+  return new Response(await VIEW_FILES[name](env, s, (await fileGet(env, name)).body), {headers: {"content-type": m.meta.ct, ...h}});
 }
 
 // ───────── 頁面（登入、到期、錯誤）─────────
@@ -123,7 +153,8 @@ ${line ? `<a class="btn line" href="/auth/line">用 LINE 登入</a><div class="n
        : `<p>請用 GEA 給你的<b>專屬登入連結</b>進入。</p>`}
 <div class="note" style="margin-top:16px;border-top:1px solid var(--line);padding-top:10px">連結遺失、換手機或會員到期，請聯絡 GEA。</div>`, st);
 }
-const expiredPage = m => page("GEA 會員已到期", `<p class="err"><b>${m.on_ && !m.deleted ? "會員已到期" : "會員已停用"}</b>${m.on_ && !m.deleted ? `（到期日 ${esc(m.exp)}）` : ""}。</p><p class="note">續約後由 GEA 延長到期日，重新整理就能進入。</p><a class="btn go" href="/logout">回登入畫面</a>`, 403);
+const expiredPage = m => { const off = !m.on_ || !!m.deleted;                       // E206：停用的標題與說明跟「到期」分開寫
+  return page(off ? "GEA 會員已停用" : "GEA 會員已到期", `<p class="err"><b>${off ? "會員已停用" : "會員已到期"}</b>${off ? "" : `（到期日 ${esc(m.exp)}）`}。</p><p class="note">${off ? "請聯絡 GEA。" : "續約後由 GEA 延長到期日，重新整理就能進入。"}</p><a class="btn go" href="/logout">回登入畫面</a>`, 403); };
 
 // ───────── 身分 ─────────
 const valid = m => m && m.on_ === 1 && !m.deleted && m.exp >= today();
@@ -271,7 +302,7 @@ async function adminApi(req, env, url, path, s) {
     }
     const b = await req.json().catch(() => ({}));
     if (req.method === "POST") {
-      if (!b.name || !/^\d{4}-\d{2}-\d{2}$/.test(b.exp || "")) return json({error: "姓名、到期日（YYYY-MM-DD）必填"}, 400);
+      if (!b.name || !okDay(b.exp)) return json({error: "姓名、到期日（YYYY-MM-DD）必填"}, 400);
       if (b.subs != null && !SUB_RE.test(String(b.subs))) return json({error: "訂閱格式：策略代碼用逗號分隔，或 *＝全部"}, 400);
       const id = rand(6), key = rand(24);
       await db.prepare("INSERT INTO members(id, name, contact, exp, on_, admin, key_hash, created, subs) VALUES(?,?,?,?,1,?,?,?,?)").bind(id, String(b.name).slice(0, 60), String(b.contact || "").slice(0, 120), b.exp, adminVal(b.admin), await sha(key), now(), String(b.subs || (adminVal(b.admin) === 2 ? "*" : ""))).run();   // 顧問沒填訂閱＝*（26 支全看）
@@ -290,13 +321,13 @@ async function adminApi(req, env, url, path, s) {
       if (ch.off || ch.unadmin) { const why = await guard(db, me, m, ch); if (why) return json({error: why, blocked: true}, 403); }
       if (b.name != null) st.push(db.prepare("UPDATE members SET name = ? WHERE id = ?").bind(String(b.name).slice(0, 60), m.id));
       if (b.contact != null) st.push(db.prepare("UPDATE members SET contact = ? WHERE id = ?").bind(String(b.contact).slice(0, 120), m.id));
-      if (b.exp != null) { if (!/^\d{4}-\d{2}-\d{2}$/.test(b.exp)) return json({error: "到期日格式 YYYY-MM-DD"}, 400); st.push(db.prepare("UPDATE members SET exp = ? WHERE id = ?").bind(b.exp, m.id)); }
+      if (b.exp != null) { if (!okDay(b.exp)) return json({error: "到期日要是真的日期，格式 YYYY-MM-DD"}, 400); st.push(db.prepare("UPDATE members SET exp = ? WHERE id = ?").bind(b.exp, m.id)); }
       if (b.on != null) st.push(db.prepare("UPDATE members SET on_ = ? WHERE id = ?").bind(b.on ? 1 : 0, m.id));
       if (b.admin != null) st.push(db.prepare("UPDATE members SET admin = ? WHERE id = ?").bind(adminVal(b.admin), m.id));
       if (b.subs != null) { if (!SUB_RE.test(String(b.subs))) return json({error: "訂閱格式：策略代碼用逗號分隔，或 *＝全部"}, 400); st.push(db.prepare("UPDATE members SET subs = ? WHERE id = ?").bind(String(b.subs), m.id)); }
       if (b.unbindLine) st.push(db.prepare("UPDATE members SET line_sub = NULL WHERE id = ?").bind(m.id));
       if (b.rotate) { const key = rand(24); st.push(db.prepare("UPDATE members SET key_hash = ? WHERE id = ?").bind(await sha(key), m.id)); out.link = url.origin + "/login?k=" + key; }
-      if (b.kick || b.rotate) st.push(db.prepare("DELETE FROM sessions WHERE member_id = ?").bind(m.id));
+      if (b.kick || b.rotate) st.push(db.prepare("DELETE FROM sessions WHERE member_id = ?").bind(m.id), db.prepare("DELETE FROM otl WHERE member_id = ?").bind(m.id));   // E206：還沒用掉的一次性連結一起作廢
       if (st.length) await db.batch(st);
       return json(out);
     }
@@ -386,6 +417,7 @@ async function adminApi(req, env, url, path, s) {
 // ───────── 發檔（只給有效會員）─────────
 async function serveFile(req, env, s, name) {
   if (!canFile(s, name)) return new Response("沒有訂閱這個策略", {status: 403, headers: {"cache-control": "no-store", ...SEC}});
+  if (s.admin !== 1 && Object.hasOwn(VIEW_FILES, name)) return serveView(req, env, s, name);
   const etag0 = req.headers.get("if-none-match");
   const r = await fileGet(env, name, !!etag0 && name !== "index.html");            // 帶 ETag 來的先只查 meta，沒變就 304、不讀內容
   if (r && etag0 && !r.body) { if (etag0 === `"${r.meta.sha}"`) return new Response(null, {status: 304, headers: {etag: etag0, "cache-control": "private, no-cache", ...SEC}}); return serveFile(new Request(req.url, {headers: {cookie: req.headers.get("cookie") || ""}}), env, s, name); }
@@ -394,7 +426,7 @@ async function serveFile(req, env, s, name) {
   if (name === "index.html") {
     const pr = {}; for (const x of (await env.DB.prepare("SELECT k, v FROM prefs WHERE member_id = ?").bind(s.id).all()).results) { try { pr[x.k] = JSON.parse(x.v); } catch (e) {} }
     const me = JSON.stringify({id: s.id, name: s.name, exp: s.exp, admin: s.admin === 1, role: ROLE(s.admin), subs: subsOf(s), line: !!s.line_sub, lineOn: !!(env.LINE_CHANNEL_ID && env.LINE_CHANNEL_SECRET), prefs: pr}).replace(/</g, "\\u003c");
-    return new Response(r.body.replace("<!--GEA_ME-->", `<script>window.GEA_ME=${me};</script>`), {headers: {"content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...SEC}});
+    return new Response(r.body.replace("<!--GEA_ME-->", () => `<script>window.GEA_ME=${me};</script>`), {headers: {"content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...SEC}});
   }
   const etag = m.sha ? `"${m.sha}"` : null;
   if (etag && req.headers.get("if-none-match") === etag) return new Response(null, {status: 304, headers: {etag, "cache-control": "private, no-cache", ...SEC}});
@@ -471,7 +503,9 @@ export default {
           if (req.method === "DELETE") { await env.DB.prepare("DELETE FROM prefs WHERE member_id = ? AND k = ?").bind(s.id, k).run(); return json({k, deleted: true}); }
           return json({error: "方法不支援"}, 405);
         }
-        if (path === "/api/strategies") { const r = await env.DB.prepare("SELECT value FROM conf WHERE name = 'strategies'").first(); return json(r ? JSON.parse(r.value) : null); }
+        if (path === "/api/strategies") { const r = await env.DB.prepare("SELECT value FROM conf WHERE name = 'strategies'").first(); if (!r) return json(null);
+          const a = JSON.parse(r.value); if (s.admin === 1) return json(a);          // E206-05：沒訂的只留代號、名稱、多空、上下架（績效摘要在 note／stats）；研究策略代號本身就是格點座標（LAB_家族_列_欄），沒訂的整列不送
+          return json(a.filter(x => canCode(s, x.id) || !String(x.id).startsWith("LAB_")).map(x => canCode(s, x.id) ? x : {id: x.id, name: x.name, side: x.side, on: x.on})); }
         if (path === "/api/live" && url.searchParams.has("k")) {                       // 策略即時：s_<代碼> 照訂閱、adm 只給管理者
           const k = url.searchParams.get("k"), v = url.searchParams.get("v") || "", sm = k.match(/^s_([A-Za-z0-9_]{1,40})$/);
           if (!LIVE_K.test(k)) return json({error: "沒有這個即時資料"}, 404);
@@ -494,13 +528,14 @@ export default {
           const r = await env.DB.prepare("SELECT value, updated FROM conf WHERE name = 'packages'").first();
           if (!r) return json(null);
           const all = JSON.parse(r.value);
-          return json({packages: s.admin === 1 ? all : all.filter(p => p.on !== false), updated: r.updated});
+          if (s.admin === 1) return json({packages: all, updated: r.updated});
+          return json({packages: all.filter(p => p.on !== false).map(p => p.codes.every(c => canCode(s, c)) ? p : {id: p.id, name: p.name, on: true, codes: [], desc: "", locked: true}), updated: r.updated});   // E206-05：成分沒有全訂的組合，只給名稱，不給成分與說明（說明裡有績效）
         }
         return json({error: "沒有這個功能"}, 404);
       }
       if (!s) return path === "/" ? loginPage(env) : new Response(null, {status: 302, headers: {location: "/", "cache-control": "no-store"}});
       if (!valid(s)) return expiredPage(s);
-      const name = path === "/" ? "index.html" : decodeURIComponent(path.slice(1));
+      let name = "index.html"; if (path !== "/") try { name = decodeURIComponent(path.slice(1)); } catch (e) { return new Response("找不到", {status: 404, headers: SEC}); }   // E206：亂碼網址（例 /%E0%A4%A）回 404，不是 500
       if (!NAME_RE.test(name) || name.includes("..")) return new Response("找不到", {status: 404, headers: SEC});
       const sm = name.match(/^data_sub_([a-z0-9]+)\.json$/);
       if (sm) return SUB_FILES[sm[1]] ? subFile(req, env, s, sm[1]) : new Response("找不到", {status: 404, headers: SEC});
