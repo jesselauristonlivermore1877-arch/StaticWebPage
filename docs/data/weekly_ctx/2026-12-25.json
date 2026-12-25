@@ -1,0 +1,1170 @@
+{
+ "built": "2026-12-26 00:53",
+ "kind": "weekly_ctx",
+ "week": {
+  "mon": "2026-12-21",
+  "fri": "2026-12-25",
+  "prev_fri": "2026-12-18",
+  "cut_tw": "2026-12-26",
+  "label": "12/21～12/25"
+ },
+ "headline": "本週 12/21～12/25 三條主線：① 美國 11 月 PCE 物價年增 +3.8%、月增 +0.1%；核心 PCE 年增 +3.4%、月增 +0.2%（官方證實）；② 國安基金／金管會：國家金融安定基金澄清早期執行任務並無虧損（官方證實）；③ 美國商務部啟動電池進口 232 條款國家安全調查（官方證實）。",
+ "headline2": "週漲跌：費城半導體 -4.43%、比特幣 +8.07%（上週五收盤 → 本週五收盤）。",
+ "kpi": [
+  {
+   "key": "TWII",
+   "name": "加權指數",
+   "from": "2026-12-18",
+   "to": "2026-12-24",
+   "v0": 38437.38,
+   "v": 38040.02,
+   "pct": -1.03,
+   "unit": "",
+   "src": "Yahoo Finance ^TWII 日線（world_idx）",
+   "ref_src": "證交所大盤收盤（market_series）",
+   "note": ""
+  },
+  {
+   "key": "2330",
+   "name": "台積電",
+   "from": "2026-12-18",
+   "to": "2026-12-24",
+   "v0": 2125.0,
+   "v": 2120.0,
+   "pct": -0.24,
+   "unit": "",
+   "src": "本站個股K棒（stock_bars）",
+   "ref_src": "證交所日K庫（daily.npz）",
+   "note": ""
+  },
+  {
+   "key": "SOX",
+   "name": "費城半導體",
+   "from": "2026-12-18",
+   "to": "2026-12-24",
+   "v0": 10194.41,
+   "v": 9743.25,
+   "pct": -4.43,
+   "unit": "",
+   "src": "Yahoo Finance ^SOX 日線（world_idx）",
+   "ref_src": "根因追蹤每日檔的費半收盤",
+   "note": ""
+  },
+  {
+   "key": "NQ",
+   "name": "那斯達克 100 期貨",
+   "from": "2026-12-18",
+   "to": "2026-12-24",
+   "v0": 27371.0,
+   "v": 28272.0,
+   "pct": 3.29,
+   "unit": "",
+   "src": "Yahoo Finance NQ=F 日線（world_idx）",
+   "ref_src": "根因追蹤每日檔的 NQ 收盤／事件鏈 1 分K 美股正規時段最後價（另一次抓取）",
+   "note": ""
+  },
+  {
+   "key": "BTC",
+   "name": "比特幣",
+   "from": "2026-12-18",
+   "to": "2026-12-25",
+   "v0": 45703.0,
+   "v": 49392.0,
+   "pct": 8.07,
+   "unit": "美元",
+   "src": "Yahoo Finance BTC-USD 日線（UTC 日收盤）",
+   "ref_src": "Coinbase 交易所日K",
+   "note": "",
+   "low_note": "",
+   "low_since": "2026-12-24"
+  }
+ ],
+ "lines": [
+  {
+   "id": "mr_pce_2026-11",
+   "kind": "重大數據",
+   "name": "美國 11 月 PCE 物價年增 +3.8%、月增 +0.1%；核心 PCE 年增 +3.4%、月增 +0.2%",
+   "title": "美國 11 月 個人所得與支出（PCE 物價）",
+   "short": "美國 11 月 個人所得與支出（PCE 物價）",
+   "grade": "官方證實",
+   "status": "官方公布",
+   "official": true,
+   "n_nodes": 1,
+   "days": [
+    "2026-12-23"
+   ],
+   "nodes": [
+    {
+     "t": "2026-12-23 21:30",
+     "grade": "官方證實",
+     "label": "美國 11 月 個人所得與支出（PCE 物價）：美國 11 月 PCE 物價年增 +3.8%、月增 +0.1%；核心 PCE 年增 +3.4%、月增 +0.2%。",
+     "kind": "官方數據",
+     "src": "BEA Personal Income and Outlays",
+     "u": "https://www.bea.gov/data/income-saving/personal-income",
+     "more": 0,
+     "cap": "官方公布時間；本站 12/23 22:12 從 BEA 官方 API（NIPA 表 2.8.4、2.6） 擷取"
+    }
+   ],
+   "kpi": [
+    {
+     "k": "PCE 物價年增",
+     "s": "+3.8",
+     "u": "%",
+     "note": "前值 +3.9%",
+     "c": ""
+    },
+    {
+     "k": "PCE 物價月增",
+     "s": "+0.1",
+     "u": "%",
+     "note": "前值 +0.3%",
+     "c": ""
+    },
+    {
+     "k": "核心 PCE 年增",
+     "s": "+3.4",
+     "u": "%",
+     "note": "前值 +3.3%",
+     "c": ""
+    },
+    {
+     "k": "核心 PCE 月增",
+     "s": "+0.2",
+     "u": "%",
+     "note": "前值 +0.3%",
+     "c": ""
+    }
+   ],
+   "price": [
+    {
+     "day": "2026-12-23",
+     "text": "公布當天美股收盤：NQ 12/23 +1.18%、費半 12/23 +1.75%（同一天還有其他事件，不單獨歸因）"
+    }
+   ],
+   "text": [
+    "美國 11 月 PCE 物價年增 +3.8%、月增 +0.1%；核心 PCE 年增 +3.4%、月增 +0.2%。",
+    "個人所得月增 +0.3%、個人消費支出月增 +0.4%；儲蓄率 4.2%（前值 4.3%）。"
+   ],
+   "report_go": "report/pce/2026-11",
+   "when": "美東 12/23 08:30（台北 12/23 21:30）",
+   "official_note": "官方數據（BEA 官方 API（NIPA 表 2.8.4、2.6），5 項數字與官方 API 逐項核對）",
+   "src_note": "重大數據自產報告（E93，BEA 官方 API（NIPA 表 2.8.4、2.6））",
+   "imp": {
+    "cat": "美國PCE",
+    "W": 0.5,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 50.0,
+    "z": 0.59,
+    "mult": 1.0,
+    "total": 50.0,
+    "stars": "★★",
+    "z_note": "NQ 12/23 日漲跌 +1.18%（world_idx 日線與 1 分K 核對過）÷ 近 18 日日漲跌標準差"
+   },
+   "rank": 1
+  },
+  {
+   "id": "policy_20261206",
+   "kind": "跨日事件鏈",
+   "name": "國安基金／金管會：國家金融安定基金澄清早期執行任務並無虧損",
+   "short": "國安基金／金管會 事件鏈",
+   "subject": [
+    "國安基金",
+    "金管會",
+    "UDN"
+   ],
+   "grade": "官方證實",
+   "status": "官方確認",
+   "official": true,
+   "n_nodes": 4,
+   "days": [
+    "2026-12-23",
+    "2026-12-24"
+   ],
+   "start": {
+    "t": "2026-12-06",
+    "label": "加碼護盤銀彈！立院財委會明審查 國安基金規模最高擴大至2兆",
+    "grade": "權威媒體",
+    "src": "自由財經",
+    "u": "https://ec.ltn.com.tw/article/breakingnews/5664693"
+   },
+   "nodes": [
+    {
+     "t": "2026-12-23",
+     "grade": "官方證實",
+     "label": "國家金融安定基金澄清早期執行任務並無虧損",
+     "kind": "表態",
+     "src": "財政部",
+     "u": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=bc4ececf69cb4bb39121a43d32cc828c",
+     "more": 0
+    }
+   ],
+   "n_jumps": 1,
+   "daily": {
+    "sym": "NVDA",
+    "rows": []
+   },
+   "stat": {
+    "官方證實": 1,
+    "權威媒體": 7
+   },
+   "official_note": "官方證實（1 個官方節點）",
+   "src_note": "跨日事件鏈（tools/rc_chain.py；節點已由程式打開出處核對）",
+   "rc_days": [],
+   "imp": {
+    "cat": "政策會議（無決議）",
+    "W": 0.3,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 30.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 30.0,
+    "stars": "★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   },
+   "rank": 2
+  },
+  {
+   "id": "rc_2026-12-21_5461",
+   "kind": "根因追蹤",
+   "name": "美國商務部啟動電池進口 232 條款國家安全調查",
+   "grade": "官方證實",
+   "status": "確認",
+   "official": true,
+   "n_nodes": 2,
+   "days": [
+    "2026-12-21",
+    "2026-12-25"
+   ],
+   "nodes": [
+    {
+     "t": "2026-12-19",
+     "grade": "官方證實",
+     "label": "美國商務部工業與安全局擬定關鍵礦物國防優先分配指令保障供應鏈安全",
+     "orig": "【刊登前公開】Defense Priorities and Allocations System Directive Allocation Order and Additional Requirements for Recoverable Critical Minerals and Materials; Correct",
+     "kind": "根因",
+     "src": "Federal Register 刊登前公開（商務部工業安全局（BIS，出口管制））",
+     "u": "https://www.federalregister.gov/public-inspection/2026-26073/defense-priorities-and-allocations-system-directive-allocation-order-and-additional-requirements-for",
+     "more": 0,
+     "pub": "2026-12-19"
+    },
+    {
+     "t": "2026-12-24",
+     "grade": "官方證實",
+     "label": "美國商務部啟動電池進口 232 條款國家安全調查",
+     "orig": "【刊登前公開】Request for Comments: Section 232 National Security Investigation of Imports of Batteries and their Derivatives, Extension of Comment Period（預定 2026-12-2",
+     "kind": "根因",
+     "src": "Federal Register 刊登前公開（商務部工業安全局（BIS，出口管制））",
+     "u": "https://www.federalregister.gov/public-inspection/2026-26454/request-for-comments-section-232-national-security-investigation-of-imports-of-batteries-and-their",
+     "more": 0,
+     "pub": "2026-12-24"
+    },
+    {
+     "t": "2026-12-21",
+     "grade": "名單外媒體",
+     "label": "U.S. Department Of Commerce Launches National Security Investigation Into Battery Imports; Comments Due January 6, 2027",
+     "kind": "出處",
+     "src": "Legal 500",
+     "u": "https://www.legal500.com/intelligence/united-states/international-law/us-department-of-commerce-launches-national-security-investigation-into-battery-imports-comments-due-january-6-2027",
+     "more": 0
+    },
+    {
+     "t": "2026-12-22",
+     "grade": "名單外媒體",
+     "label": "Commerce Department Requests Comments On Section 232 Investigation Of Batteries And Derivatives",
+     "kind": "出處",
+     "src": "Legal 500",
+     "u": "https://www.legal500.com/intelligence/united-states/international-law/commerce-department-requests-comments-on-section-232-investigation-of-batteries-and-derivatives",
+     "more": 0
+    },
+    {
+     "t": "2026-12-22",
+     "grade": "名單外媒體",
+     "label": "Commerce Initiates Section 232 Investigation Into Batteries And Derivatives",
+     "kind": "出處",
+     "src": "Legal 500",
+     "u": "https://www.legal500.com/intelligence/united-states/international-law/commerce-initiates-section-232-investigation-into-batteries-and-derivatives",
+     "more": 0
+    },
+    {
+     "t": "2026-12-22",
+     "grade": "名單外媒體",
+     "label": "美國電池調查恐祭25%關稅 儲能系統進口成本面臨暴增",
+     "kind": "出處",
+     "src": "商傳媒 - SUN MEDIA",
+     "u": "https://sunmedia.tw/news/Industry-information/1797892638-%E7%BE%8E%E5%9C%8B%E9%9B%BB%E6%B1%A0%E8%AA%BF%E6%9F%A5%E6%81%90%E7%A5%AD25%25%E9%97%9C%E7%A8%85%E3%80%80%E5%84%B2%E8%83%BD%E7%B3%BB%E7%B5%B1%E9%80%B2%E5%8F%A3%E6%88%90%E6%9C%AC%E9%9D%A2%E8%87%A8%E6%9A%B4%E5%A2%9E",
+     "more": 0
+    },
+    {
+     "t": "2026-12-23",
+     "grade": "名單外媒體",
+     "label": "Intertek CEA expects 25% tariff or a minimum import price on U.S. battery imports",
+     "kind": "出處",
+     "src": "pv magazine USA",
+     "u": "https://pv-magazine-usa.com/2026/12/23/intertek-cea-sees-64-chance-of-us-section-232-curbs-on-battery-imports/",
+     "more": 0
+    }
+   ],
+   "n_src": 7,
+   "price": [
+    {
+     "day": "2026-12-21",
+     "text": "加權 12/21 +2.82%、費半 12/18 +0.14%、NQ 12/18 -0.06%"
+    }
+   ],
+   "short": "美國商務部啟動電池進口 232 條款國家安全調查",
+   "industry": "儲能、電動車",
+   "tw_sectors": [
+    "伺服器電源與儲能"
+   ],
+   "official_note": "官方證實（Federal Register 刊登前公開（商務部工業安全局（BIS，出口管制）））",
+   "src_note": "根因追蹤 12/21、12/25（出處由程式打開核對）",
+   "imp": {
+    "cat": "政策會議（無決議）",
+    "W": 0.3,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 30.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 30.0,
+    "stars": "★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   },
+   "rank": 3
+  },
+  {
+   "id": "rc_2026-12-24_5762",
+   "kind": "根因追蹤",
+   "name": "Anthropic 發布新一代 AI 模型 Opus 5.6 與 Sonnet 5.6 且市值重返 2 兆美元",
+   "grade": "權威媒體",
+   "status": "確認",
+   "official": false,
+   "n_nodes": 1,
+   "days": [
+    "2026-12-24"
+   ],
+   "nodes": [
+    {
+     "t": "2026-12-24",
+     "grade": "權威媒體",
+     "label": "Anthropic 發布新一代 AI 模型 Opus 5.6 與 Sonnet 5.6 且市值重返 2 兆美元",
+     "orig": "Claude遭抵制 Anthropic照推新模型Opus 5.6、Sonnet 5.6",
+     "kind": "根因",
+     "src": "DIGITIMES",
+     "u": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000779032_FID1ZDER2S6IAY3JWQ0IX",
+     "more": 0,
+     "pub": "2026-12-22"
+    },
+    {
+     "t": "2026-12-22",
+     "grade": "名單外媒體",
+     "label": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+     "kind": "出處",
+     "src": "Anthropic",
+     "u": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "more": 0
+    },
+    {
+     "t": "2026-12-22",
+     "grade": "名單外媒體",
+     "label": "Claude雙新模型「Opus 5.6、Sonnet 5.6」上線！3D建模、寫程式都能做",
+     "kind": "出處",
+     "src": "TVBS新聞",
+     "u": "https://news.tvbs.com.tw/tech/4068830",
+     "more": 0
+    },
+    {
+     "t": "2026-12-23",
+     "grade": "權威媒體",
+     "label": "Anthropic大漲11%重返2兆美元市值！Claude新模型加量不加價 傑富瑞列2027年首選",
+     "kind": "出處",
+     "src": "鉅亨網",
+     "u": "https://news.cnyes.com/news/id/6703387",
+     "more": 0
+    }
+   ],
+   "n_src": 4,
+   "price": [
+    {
+     "day": "2026-12-24",
+     "text": "加權 12/24 +2.06%、費半 12/23 +1.75%、NQ 12/23 +1.18%"
+    }
+   ],
+   "short": "Anthropic 發布新一代 AI 模型 Op",
+   "industry": "AI 伺服器與半導體",
+   "tw_sectors": [
+    "散熱與液冷",
+    "伺服器電源與儲能",
+    "IC設計",
+    "光學鏡頭與元件"
+   ],
+   "official_note": "官方未證實（最高：權威媒體）",
+   "src_note": "根因追蹤 12/24（出處由程式打開核對）",
+   "imp": {
+    "cat": "政策會議（無決議）",
+    "W": 0.3,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 30.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 30.0,
+    "stars": "★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   },
+   "rank": 4
+  },
+  {
+   "id": "rc_2026-12-24_8435",
+   "kind": "根因追蹤",
+   "name": "機構法人年底作帳行情與耶誕假期前夕買盤回補",
+   "grade": "權威媒體",
+   "status": "確認",
+   "official": false,
+   "n_nodes": 1,
+   "days": [
+    "2026-12-24"
+   ],
+   "nodes": [
+    {
+     "t": "2026-12-24",
+     "grade": "權威媒體",
+     "label": "機構法人年底作帳行情與耶誕假期前夕買盤回補",
+     "orig": "What do \"Santa Claus\" rallies signal for U.S. stocks in the year ahead?",
+     "kind": "表面",
+     "src": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/santa-claus-rallies-signal-u-131426469.html",
+     "more": 0,
+     "pub": "2026-12-22"
+    },
+    {
+     "t": "2026-12-21",
+     "grade": "權威媒體",
+     "label": "Wall Street’s Santa Claus Rally Faces Inflation Test, Bitcoin Trails Stocks, ANT Shares Join Nasdaq-100 – 3 Charts To Watch This Week",
+     "kind": "出處",
+     "src": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/wall-street-santa-claus-rally-120107822.html",
+     "more": 0
+    },
+    {
+     "t": "2026-12-22",
+     "grade": "名單外媒體",
+     "label": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally",
+     "kind": "出處",
+     "src": "Chase Bank",
+     "u": "https://www.chase.com/personal/investments/learning-and-insights/article/santa-claus-rally-december-is-usually-strong-month-for-stock-market",
+     "more": 0
+    },
+    {
+     "t": "2026-12-24",
+     "grade": "名單外媒體",
+     "label": "US stocks rise, stoking 'Santa Claus rally' hopes despite high inflation",
+     "kind": "出處",
+     "src": "Gulf News",
+     "u": "https://gulfnews.com/business/markets/us-stocks-rise-stoking-santa-claus-rally-hopes-despite-high-inflation-1.500793333",
+     "more": 0
+    }
+   ],
+   "n_src": 4,
+   "price": [
+    {
+     "day": "2026-12-24",
+     "text": "加權 12/24 +2.06%、費半 12/23 +1.75%、NQ 12/23 +1.18%"
+    }
+   ],
+   "short": "機構法人年底作帳行情與耶誕假期前夕買盤回補",
+   "industry": "金融與全市場",
+   "tw_sectors": [
+    "全市場",
+    "金融"
+   ],
+   "official_note": "官方未證實（最高：權威媒體）",
+   "src_note": "根因追蹤 12/24（出處由程式打開核對）",
+   "imp": {
+    "cat": "政策會議（無決議）",
+    "W": 0.3,
+    "S": 1.0,
+    "cap_bn": null,
+    "pre": 30.0,
+    "z": null,
+    "mult": 1.0,
+    "total": 30.0,
+    "stars": "★",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   },
+   "rank": 5
+  }
+ ],
+ "next": [
+  {
+   "d": "2026-12-28",
+   "when": "12/28",
+   "what": "台股法說會 1 家",
+   "src": "公開資訊觀測站法說會",
+   "u": "",
+   "kind": "台股",
+   "wk": "下週",
+   "tier": 2,
+   "imp": {
+    "cat": "法說會",
+    "W": 0.4,
+    "S": 0.056,
+    "cap_bn": 3.1,
+    "pre": 2.2,
+    "z": null,
+    "mult": 1.0,
+    "total": 2.2,
+    "stars": "",
+    "z_note": "沒有核對過的價格反應 → 乘數用下限 1"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "src": "BEA Personal Income and Outlays",
+   "u": "https://www.bea.gov/data/income-saving/personal-income",
+   "t": "美國 11 月 個人所得與支出（PCE 物價）：美國 11 月 PCE 物價年增 +3.8%、月增 +0.1%；核心 PCE 年增 +3.4%、月增 +0.2%。",
+   "grade": "官方證實",
+   "when": "2026-12-23 21:30"
+  },
+  {
+   "src": "自由財經",
+   "u": "https://ec.ltn.com.tw/article/breakingnews/5664693",
+   "t": "加碼護盤銀彈！立院財委會明審查 國安基金規模最高擴大至2兆",
+   "grade": "權威媒體",
+   "when": "2026-12-06"
+  },
+  {
+   "src": "財政部",
+   "u": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=bc4ececf69cb4bb39121a43d32cc828c",
+   "t": "國家金融安定基金澄清早期執行任務並無虧損",
+   "grade": "官方證實",
+   "when": "2026-12-23"
+  },
+  {
+   "src": "Federal Register 刊登前公開（商務部工業安全局（BIS，出口管制））",
+   "u": "https://www.federalregister.gov/public-inspection/2026-26073/defense-priorities-and-allocations-system-directive-allocation-order-and-additional-requirements-for",
+   "t": "美國商務部工業與安全局擬定關鍵礦物國防優先分配指令保障供應鏈安全",
+   "grade": "官方證實",
+   "when": "2026-12-19"
+  },
+  {
+   "src": "Federal Register 刊登前公開（商務部工業安全局（BIS，出口管制））",
+   "u": "https://www.federalregister.gov/public-inspection/2026-26454/request-for-comments-section-232-national-security-investigation-of-imports-of-batteries-and-their",
+   "t": "美國商務部啟動電池進口 232 條款國家安全調查",
+   "grade": "官方證實",
+   "when": "2026-12-24"
+  },
+  {
+   "src": "Legal 500",
+   "u": "https://www.legal500.com/intelligence/united-states/international-law/us-department-of-commerce-launches-national-security-investigation-into-battery-imports-comments-due-january-6-2027",
+   "t": "U.S. Department Of Commerce Launches National Security Investigation Into Battery Imports; Comments Due January 6, 2027",
+   "grade": "名單外媒體",
+   "when": "2026-12-21"
+  },
+  {
+   "src": "Legal 500",
+   "u": "https://www.legal500.com/intelligence/united-states/international-law/commerce-department-requests-comments-on-section-232-investigation-of-batteries-and-derivatives",
+   "t": "Commerce Department Requests Comments On Section 232 Investigation Of Batteries And Derivatives",
+   "grade": "名單外媒體",
+   "when": "2026-12-22"
+  },
+  {
+   "src": "Legal 500",
+   "u": "https://www.legal500.com/intelligence/united-states/international-law/commerce-initiates-section-232-investigation-into-batteries-and-derivatives",
+   "t": "Commerce Initiates Section 232 Investigation Into Batteries And Derivatives",
+   "grade": "名單外媒體",
+   "when": "2026-12-22"
+  },
+  {
+   "src": "商傳媒 - SUN MEDIA",
+   "u": "https://sunmedia.tw/news/Industry-information/1797892638-%E7%BE%8E%E5%9C%8B%E9%9B%BB%E6%B1%A0%E8%AA%BF%E6%9F%A5%E6%81%90%E7%A5%AD25%25%E9%97%9C%E7%A8%85%E3%80%80%E5%84%B2%E8%83%BD%E7%B3%BB%E7%B5%B1%E9%80%B2%E5%8F%A3%E6%88%90%E6%9C%AC%E9%9D%A2%E8%87%A8%E6%9A%B4%E5%A2%9E",
+   "t": "美國電池調查恐祭25%關稅 儲能系統進口成本面臨暴增",
+   "grade": "名單外媒體",
+   "when": "2026-12-22"
+  },
+  {
+   "src": "pv magazine USA",
+   "u": "https://pv-magazine-usa.com/2026/12/23/intertek-cea-sees-64-chance-of-us-section-232-curbs-on-battery-imports/",
+   "t": "Intertek CEA expects 25% tariff or a minimum import price on U.S. battery imports",
+   "grade": "名單外媒體",
+   "when": "2026-12-23"
+  },
+  {
+   "src": "DIGITIMES",
+   "u": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000779032_FID1ZDER2S6IAY3JWQ0IX",
+   "t": "Anthropic 發布新一代 AI 模型 Opus 5.6 與 Sonnet 5.6 且市值重返 2 兆美元",
+   "grade": "權威媒體",
+   "when": "2026-12-24"
+  },
+  {
+   "src": "Anthropic",
+   "u": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "t": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+   "grade": "名單外媒體",
+   "when": "2026-12-22"
+  },
+  {
+   "src": "TVBS新聞",
+   "u": "https://news.tvbs.com.tw/tech/4068830",
+   "t": "Claude雙新模型「Opus 5.6、Sonnet 5.6」上線！3D建模、寫程式都能做",
+   "grade": "名單外媒體",
+   "when": "2026-12-22"
+  },
+  {
+   "src": "鉅亨網",
+   "u": "https://news.cnyes.com/news/id/6703387",
+   "t": "Anthropic大漲11%重返2兆美元市值！Claude新模型加量不加價 傑富瑞列2027年首選",
+   "grade": "權威媒體",
+   "when": "2026-12-23"
+  },
+  {
+   "src": "Yahoo Finance",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/santa-claus-rallies-signal-u-131426469.html",
+   "t": "機構法人年底作帳行情與耶誕假期前夕買盤回補",
+   "grade": "權威媒體",
+   "when": "2026-12-24"
+  },
+  {
+   "src": "Yahoo Finance",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/wall-street-santa-claus-rally-120107822.html",
+   "t": "Wall Street’s Santa Claus Rally Faces Inflation Test, Bitcoin Trails Stocks, ANT Shares Join Nasdaq-100 – 3 Charts To Wa",
+   "grade": "權威媒體",
+   "when": "2026-12-21"
+  },
+  {
+   "src": "Chase Bank",
+   "u": "https://www.chase.com/personal/investments/learning-and-insights/article/santa-claus-rally-december-is-usually-strong-month-for-stock-market",
+   "t": "December is usually a strong month for stocks. This year, it may hinge on a Santa Claus rally",
+   "grade": "名單外媒體",
+   "when": "2026-12-22"
+  },
+  {
+   "src": "Gulf News",
+   "u": "https://gulfnews.com/business/markets/us-stocks-rise-stoking-santa-claus-rally-hopes-despite-high-inflation-1.500793333",
+   "t": "US stocks rise, stoking 'Santa Claus rally' hopes despite high inflation",
+   "grade": "名單外媒體",
+   "when": "2026-12-24"
+  }
+ ],
+ "merges": [
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261216_川普",
+   "by": [
+    "川普",
+    "晶片"
+   ],
+   "day": "2026-12-21",
+   "title": "川普對中晶片政策與貿易立場言論"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261216_川普",
+   "by": [
+    "晶片"
+   ],
+   "day": "2026-12-22",
+   "title": "美國國會通過晶片出口管制法案"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261207_輝達",
+   "by": [
+    "輝達",
+    "Nvidia"
+   ],
+   "day": "2026-12-23",
+   "title": "標普下調輝達（Nvidia）信用評等至 AA-"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261216_川普",
+   "by": [
+    "川普",
+    "晶片"
+   ],
+   "day": "2026-12-23",
+   "title": "川普對晶片出口管制法案態度保留"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261216_川普",
+   "by": [
+    "晶片"
+   ],
+   "day": "2026-12-23",
+   "title": "美國國會通過晶片出口管制法案 (MATCH Act)"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261216_川普",
+   "by": [
+    "川普",
+    "晶片"
+   ],
+   "day": "2026-12-24",
+   "title": "美國與中國同意將貿易休戰延長6個月且川普暗示否決晶片管制法案"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261207_輝達",
+   "by": [
+    "輝達"
+   ],
+   "day": "2026-12-25",
+   "title": "SpaceX 傳將採購 2500 億美元輝達晶片建構 AI 基礎設施"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261216_川普",
+   "by": [
+    "川普"
+   ],
+   "day": "2026-12-25",
+   "title": "川普簽署行政命令限制美國企業白領工作外包"
+  },
+  {
+   "kind": "併入事件鏈",
+   "to": "t20261216_川普",
+   "by": [
+    "晶片"
+   ],
+   "day": "2026-12-25",
+   "title": "費城半導體指數受晶片出口管制法案疑慮逆勢下跌"
+  },
+  {
+   "kind": "合併（官方機構）",
+   "to": "BIS",
+   "by": [
+    "美國商務部"
+   ],
+   "day": "2026-12-21,2026-12-25",
+   "title": "美國商務部工業與安全局擬定關鍵礦物國防優先分配指令保障供應鏈安全｜美國商務部啟動電池進口 232 條款國家安全調查"
+  },
+  {
+   "kind": "未併（舊版關鍵字會併）",
+   "to": "",
+   "by": [
+    "新模型"
+   ],
+   "day": "2026-12-21,2026-12-24",
+   "title": "Google發表高性價比AI模型Gemini Helium帶動軟硬體生態系發展｜Anthropic 發布新一代 AI 模型 Opus 5.6 與 Sonnet 5.6 且市值重返 2 兆美元"
+  }
+ ],
+ "verify": {
+  "n": 40,
+  "ok": 36,
+  "fail": [
+   {
+    "k": "NVDA 2026-12-24 日漲跌（事件鏈）",
+    "v": -0.01,
+    "ref": null,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": false
+   },
+   {
+    "k": "TSM 2026-12-24 日漲跌（事件鏈）",
+    "v": -0.99,
+    "ref": null,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": false
+   },
+   {
+    "k": "費半 2026-12-24 日漲跌（根因 2026-12-25）",
+    "v": -0.9,
+    "ref": null,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": false
+   },
+   {
+    "k": "NQ 2026-12-24 日漲跌（根因 2026-12-25）",
+    "v": 0.46,
+    "ref": null,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": false
+   }
+  ],
+  "forbid": [],
+  "checks": [
+   {
+    "k": "加權指數 2026-12-18 收盤",
+    "v": 38437.38,
+    "ref": 38437.38,
+    "src": "Yahoo Finance ^TWII 日線（world_idx）",
+    "ref_src": "證交所大盤收盤（market_series）",
+    "tol": "±0.05%",
+    "ok": true
+   },
+   {
+    "k": "加權指數 2026-12-24 收盤",
+    "v": 38040.02,
+    "ref": 38040.02,
+    "src": "Yahoo Finance ^TWII 日線（world_idx）",
+    "ref_src": "證交所大盤收盤（market_series）",
+    "tol": "±0.05%",
+    "ok": true
+   },
+   {
+    "k": "台積電 2026-12-18 收盤",
+    "v": 2125.0,
+    "ref": 2125.0,
+    "src": "本站個股K棒（stock_bars）",
+    "ref_src": "證交所日K庫（daily.npz）",
+    "tol": "±0.05%",
+    "ok": true
+   },
+   {
+    "k": "台積電 2026-12-24 收盤",
+    "v": 2120.0,
+    "ref": 2120.0,
+    "src": "本站個股K棒（stock_bars）",
+    "ref_src": "證交所日K庫（daily.npz）",
+    "tol": "±0.05%",
+    "ok": true
+   },
+   {
+    "k": "費城半導體 2026-12-18 收盤",
+    "v": 10194.41,
+    "ref": 10194.4102,
+    "src": "Yahoo Finance ^SOX 日線（world_idx）",
+    "ref_src": "根因追蹤每日檔的費半收盤",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "費城半導體 2026-12-24 收盤",
+    "v": 9743.25,
+    "ref": 9743.2529,
+    "src": "Yahoo Finance ^SOX 日線（world_idx）",
+    "ref_src": "根因追蹤每日檔的費半收盤",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "那斯達克 100 期貨 2026-12-18 收盤",
+    "v": 27370.68,
+    "ref": 27370.6797,
+    "src": "Yahoo Finance NQ=F 日線（world_idx）",
+    "ref_src": "根因追蹤每日檔的 NQ 收盤／事件鏈 1 分K 美股正規時段最後價（另一次抓取）",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "那斯達克 100 期貨 2026-12-24 收盤",
+    "v": 28272.5,
+    "ref": 28272.5,
+    "src": "Yahoo Finance NQ=F 日線（world_idx）",
+    "ref_src": "根因追蹤每日檔的 NQ 收盤／事件鏈 1 分K 美股正規時段最後價（另一次抓取）",
+    "tol": "±0.3%",
+    "ok": true
+   },
+   {
+    "k": "比特幣 2026-12-18 收盤",
+    "v": 45702.828125,
+    "ref": 45696.65,
+    "src": "Yahoo Finance BTC-USD 日線（UTC 日收盤）",
+    "ref_src": "Coinbase 交易所日K",
+    "tol": "±0.5%",
+    "ok": true
+   },
+   {
+    "k": "比特幣 2026-12-25 收盤",
+    "v": 49392.37890625,
+    "ref": 49442.01,
+    "src": "Yahoo Finance BTC-USD 日線（UTC 日收盤）",
+    "ref_src": "Coinbase 交易所日K",
+    "tol": "±0.5%",
+    "ok": true
+   },
+   {
+    "k": "NVDA 2026-12-21 日漲跌（事件鏈）",
+    "v": 0.17,
+    "ref": 0.16,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   },
+   {
+    "k": "NVDA 2026-12-22 日漲跌（事件鏈）",
+    "v": -4.64,
+    "ref": -4.6,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   },
+   {
+    "k": "NVDA 2026-12-23 日漲跌（事件鏈）",
+    "v": 4.31,
+    "ref": 4.36,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   },
+   {
+    "k": "NVDA 2026-12-24 日漲跌（事件鏈）",
+    "v": -0.01,
+    "ref": null,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": false
+   },
+   {
+    "k": "TSM 2026-12-21 日漲跌（事件鏈）",
+    "v": 0.95,
+    "ref": 0.84,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   },
+   {
+    "k": "TSM 2026-12-22 日漲跌（事件鏈）",
+    "v": -3.08,
+    "ref": -3.06,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   },
+   {
+    "k": "TSM 2026-12-23 日漲跌（事件鏈）",
+    "v": 0.76,
+    "ref": 0.8,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   },
+   {
+    "k": "TSM 2026-12-24 日漲跌（事件鏈）",
+    "v": -0.99,
+    "ref": null,
+    "src": "事件鏈 us_daily（1 分K 正規時段最後價）",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3 個百分點",
+    "ok": false
+   },
+   {
+    "k": "加權 2026-12-21 日漲跌（根因 2026-12-21）",
+    "v": 2.82,
+    "ref": 2.82,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-18 日漲跌（根因 2026-12-21）",
+    "v": 0.14,
+    "ref": 0.14,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-18 日漲跌（根因 2026-12-21）",
+    "v": -0.06,
+    "ref": -0.06,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-21 日漲跌（根因 2026-12-21）",
+    "v": 2.82,
+    "ref": 2.82,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-18 日漲跌（根因 2026-12-21）",
+    "v": 0.14,
+    "ref": 0.14,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-18 日漲跌（根因 2026-12-21）",
+    "v": -0.06,
+    "ref": -0.06,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-21 日漲跌（根因 2026-12-21）",
+    "v": 2.82,
+    "ref": 2.82,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-18 日漲跌（根因 2026-12-21）",
+    "v": 0.14,
+    "ref": 0.14,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-18 日漲跌（根因 2026-12-21）",
+    "v": -0.06,
+    "ref": -0.06,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-24 日漲跌（根因 2026-12-25）",
+    "v": -0.9,
+    "ref": null,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": false
+   },
+   {
+    "k": "NQ 2026-12-24 日漲跌（根因 2026-12-25）",
+    "v": 0.46,
+    "ref": null,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": false
+   },
+   {
+    "k": "加權 2026-12-24 日漲跌（根因 2026-12-24）",
+    "v": 2.06,
+    "ref": 2.06,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-23 日漲跌（根因 2026-12-24）",
+    "v": 1.75,
+    "ref": 1.75,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-23 日漲跌（根因 2026-12-24）",
+    "v": 1.18,
+    "ref": 1.18,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-22 日漲跌（根因 2026-12-22）",
+    "v": -2.16,
+    "ref": -2.16,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-21 日漲跌（根因 2026-12-22）",
+    "v": -0.67,
+    "ref": -0.67,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-21 日漲跌（根因 2026-12-22）",
+    "v": 2.95,
+    "ref": 2.95,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "加權 2026-12-24 日漲跌（根因 2026-12-24）",
+    "v": 2.06,
+    "ref": 2.06,
+    "src": "根因追蹤 moves",
+    "ref_src": "證交所收盤（market_series）",
+    "tol": "±0.05",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-23 日漲跌（根因 2026-12-24）",
+    "v": 1.75,
+    "ref": 1.75,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-23 日漲跌（根因 2026-12-24）",
+    "v": 1.18,
+    "ref": 1.18,
+    "src": "根因追蹤 moves",
+    "ref_src": "world_idx 日線重算",
+    "tol": "±0.3",
+    "ok": true
+   },
+   {
+    "k": "NQ 2026-12-23 日漲跌（數據公布日）",
+    "v": 1.18,
+    "ref": 1.15,
+    "src": "world_idx 日線",
+    "ref_src": "事件鏈 1 分K 正規時段最後價",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   },
+   {
+    "k": "費半 2026-12-23 日漲跌（數據公布日）",
+    "v": 1.75,
+    "ref": 1.72,
+    "src": "world_idx 日線",
+    "ref_src": "事件鏈 1 分K 正規時段最後價",
+    "tol": "±0.3 個百分點",
+    "ok": true
+   }
+  ]
+ },
+ "rules": [
+  "主線＝跨日事件鏈（rc_chain）＋根因追蹤本週「確認」的根因（關鍵字跨天併）＋重大數據自產報告＋聯準會利率決議（官網聲明）＋美股權值股財報（Nasdaq 財報行事曆、SEC 8-K Item 2.02 核對）；排序：綜合重要度（事前分＝100×類別權重×範圍（總經＝1；公司＝√(市值÷1兆美元)，上限 1）；綜合＝事前分×clip(反應z÷2, 1, 2)；★★★≥80、★★ 40～79、★ 10～39）→ 最高等級 → 節點數 → 跨幾天；前 3 條組本週一句話。非農／PPI／PCE＝0.9×m36 公布後 30 分鐘台指期振幅中位數÷CPI 的（美國非農 0.75、美國PPI 0.53、美國PCE 0.50）。",
+  "分級：官方證實＞權威媒體＞權威媒體轉述（標題有傳、據報導、恐、reportedly 等轉述語氣）＞名單外媒體＞傳聞；跟根因事件鏈同一套。",
+  "每個節點都附出處與時間；出處都由程式實際打開核對過（根因追蹤、事件鏈的核對紀錄）。",
+  "價格＝上週五收盤 → 本週五收盤；每個數字用另一份原始資料重算核對，沒過的不顯示。價格與事件只陳述時間先後，不代表因果。",
+  "正文全部由程式從資料檔組出，不送 Gemini；標題是出處原標題。"
+ ],
+ "foot": "整理公開資訊，非投資建議"
+}
