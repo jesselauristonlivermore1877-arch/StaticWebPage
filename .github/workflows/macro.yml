@@ -69,13 +69,23 @@ jobs:
           if [ "${{ inputs.retag }}" = "1" ]; then MODE=retag; fi
           if [ "${{ inputs.fred_only }}" = "1" ]; then MODE=fred; fi
           if [ "${{ inputs.fred_only }}" = "auto" ] || { [ "$EV" = "schedule" ] && [ "$SCH" != "15 23 * * *" ]; }; then
-            # 晚上那兩個排程：今天（台北）是公布日才抓
+            # 晚上那兩個排程：公布後 24 小時內、而且公布之後還沒抓過 → 抓（E205-13）
+            #   以前只看「今天（台北）是不是公布日」：12-23 PCE 那班被佇列擠掉，補跑到隔天 03:14 才啟動，日期已經變了就跳過，
+            #   報告是新的、總經頁還是舊的，要等到早上那班。公布時間＝美東 08:30（夏令、冬令自動換）。
             MODE=$(python3 - <<'PY'
-          import json, datetime as dt
-          t = (dt.datetime.utcnow() + dt.timedelta(hours=8)).date().isoformat()
-          R = (json.load(open("data/macro_flow.json", encoding="utf-8")).get("releases") or {})
-          hit = [k for k, v in R.items() if t in ((v or {}).get("next"), (v or {}).get("last"))]
-          print("  公布日檢查 %s：%s" % (t, "、".join(hit) or "不是公布日"), file=__import__("sys").stderr)
+          import json, sys, datetime as dt
+          from zoneinfo import ZoneInfo
+          M = json.load(open("data/macro_flow.json", encoding="utf-8")); U = dt.timezone.utc
+          now = dt.datetime.now(U)
+          ats = [r["at"] for r in M.get("runs") or [] if r.get("fred")]          # 真的抓到 FRED 的班
+          last = max((dt.datetime.fromisoformat(a.replace("Z", "+00:00")) for a in ats), default=dt.datetime(2000, 1, 1, tzinfo=U))
+          hit = []
+          for k, v in (M.get("releases") or {}).items():
+              for d in {(v or {}).get("next"), (v or {}).get("last")} - {None}:
+                  t = dt.datetime.fromisoformat(d + "T08:30").replace(tzinfo=ZoneInfo("America/New_York")).astimezone(U)
+                  if last < t <= now < t + dt.timedelta(hours=24):
+                      hit.append(k)
+          print("  公布日檢查（現在 %s UTC、上次抓到 %s UTC）：%s" % (now.strftime("%m-%d %H:%M"), last.strftime("%m-%d %H:%M"), "、".join(hit) or "沒有要補抓的"), file=sys.stderr)
           print("fred" if hit else "skip")
           PY
           )
@@ -162,6 +172,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/gemini_quota data/macro_flow.json docs/data/macro.json docs/data/releases.json data/weekly data/central_banks.json data/news_pool.json data/people_roles.json data/macro_v2_state.json data/registry/geo_ai.json
           git add docs/data/world_idx.json data/credit_hist.json 2>/dev/null || true
+          git add docs/data/mf_hist 2>/dev/null || true   # E205-35：人物逐則發言小檔（從 macro.json 拆出來，點開個人頁才載）
           git add docs/data/m36_macro.json 2>/dev/null || true
           git add docs/data/night_inst.json 2>/dev/null || true
           git add data/news_score 2>/dev/null || true   # M22 週六評分輸出
@@ -179,7 +190,7 @@ jobs:
               [ -z "$U" ] && return 1
               for f in $U; do
                 case "$f" in
-                  docs/data/world_idx.json|data/credit_hist.json|docs/data/night_inst.json) echo "$f 衝突 → 用本班剛產出的"; git checkout --theirs -- "$f" ;;
+                  docs/data/world_idx.json|data/credit_hist.json|docs/data/night_inst.json|docs/data/mf_hist/*.json) echo "$f 衝突 → 用本班剛產出的"; git checkout --theirs -- "$f" ;;
                   data/registry/geo_ai.json) echo "$f 衝突 → 用遠端版本"; git checkout --ours -- "$f" ;;
                   *) echo "名單外的檔衝突：$f → 放棄這次、重來"; return 1 ;;
                 esac

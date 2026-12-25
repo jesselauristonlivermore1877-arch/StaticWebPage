@@ -11,9 +11,7 @@ name: CFTC 持倉報告（每週）
 
 on:
   schedule:
-    - cron: "7 1 * * 6"
-    - cron: "7 1 * * 1"
-    - cron: "7 1 * * 2"
+    - cron: "7 1 * * *"      # E205-32（12-25）：改每天查一次。假日週會提前或延後（12-21 的報告 12-24 前已公布，原本只排週一、二、六 → 週六才接到）；內容沒變不提交
   workflow_dispatch:
 
 permissions:

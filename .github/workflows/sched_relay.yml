@@ -54,11 +54,13 @@ jobs:
                 "census", "threads", "backfill_insider", "backfill_extra", "todo_board",
                 "ir_watch", "live_watch", "guidance", "cot", "cb_daily", "wf_watch", "macro_report",
                 "progress_muse", "progress", "combo_scan", "settle_arb", "kol_watch", "weekly_ctx", "us_earnings", "ptt_check",
-                "us_capex", "site_smoke"]   # 12-23 W（Muse 上午巡查）：us_capex 06:41 原生 schedule 晚 3～5 小時（12-23 10:53 才跑）、site_smoke 08:00 晚 4～6 小時，巡查時看成漏班；接力準時補跑。site_smoke 的 TG 全量日報仍只在原生 schedule 班發（EV==schedule），接力班只發新壞的   # 12-21 Muse：ptt_check 新上架、原生 schedule 晚 7 小時才觸發，接力補跑；日期依台北時間判斷、不看 event_name   # 12-21 Muse：weekly_ctx 週六班被取消沒人補、us_earnings 漏 3 班，兩支都不看 event_name 分支（us_earnings 的 --recheck 只在 :47 schedule 班跑，補跑班跳過 recheck、偵測照跑）   # 12-18【新】：原生排程從沒跑過，Muse 回報
+                "us_capex", "site_smoke", "relay_canary"]   # 12-23 W（Muse 上午巡查）：us_capex 06:41 原生 schedule 晚 3～5 小時（12-23 10:53 才跑）、site_smoke 08:00 晚 4～6 小時，巡查時看成漏班；接力準時補跑。site_smoke 的 TG 全量日報仍只在原生 schedule 班發（EV==schedule），接力班只發新壞的   # 12-21 Muse：ptt_check 新上架、原生 schedule 晚 7 小時才觸發，接力補跑；日期依台北時間判斷、不看 event_name   # 12-21 Muse：weekly_ctx 週六班被取消沒人補、us_earnings 漏 3 班，兩支都不看 event_name 分支（us_earnings 的 --recheck 只在 :47 schedule 班跑，補跑班跳過 recheck、偵測照跑）   # 12-18【新】：原生排程從沒跑過，Muse 回報
           GRACE = dt.timedelta(minutes=8)
           # 12-20 W（總指揮定奪）：本接力每 10 分鐘醒一次。每 15 分鐘一班的 workflow 若也寬限 8 分鐘，:15／:45 那兩班在 :20／:50 醒來時
           #   才過 5 分鐘（還在寬限內），:30／:00 醒來時「最近應跑」已換成下一班 → 永遠補不到，固定變 30 分鐘一班。寬限 4 分鐘 → 每小時 4 班、最長間隔 20 分鐘。
-          GRACE_W = {"market_alert": dt.timedelta(minutes=4)}
+          GRACE_W = {"market_alert": dt.timedelta(minutes=4),
+                     # E205-14／18：公布當下、財報時段要快，寬限 1 分鐘（多跑一班無害：沒公布、沒新財報十幾秒就結束）
+                     "macro_report": dt.timedelta(minutes=1), "us_earnings": dt.timedelta(minutes=1)}
           repo = os.environ["GITHUB_REPOSITORY"]; dry = os.environ.get("DRY") == "1"
           now = dt.datetime.now(dt.timezone.utc)
           def gh(*a):
@@ -71,9 +73,11 @@ jobs:
               crons = re.findall(r'^\s*-\s*cron:\s*"([^"]+)"', open(f, encoding="utf-8").read(), re.M)
               if not crons:
                   print(f"⚠ {w}：沒有 cron，略過"); continue
-              due = max(croniter(c, now).get_prev(dt.datetime) for c in crons)
-              if now - due < GRACE_W.get(w, GRACE):
-                  print(f"・{w}：應跑 {due:%m-%d %H:%M}Z，還在寬限內"); continue
+              # E205-14／18（12-25）：找「已經過了寬限」的最近一個應跑時間。原本是先找最近一個、還在寬限內就整支略過，
+              #   班次比寬限密的（us_earnings 每 10 分鐘、macro_report :33 :38 :45 :55）每次醒來都遇到「剛到點」→ 前面漏的永遠不補：
+              #   12-23 PCE 21:30 公布，21:40、21:50、22:00 三次都略過，22:10 才補；us_earnings 財報時段因此變成一小時一班。
+              cut = now - GRACE_W.get(w, GRACE)
+              due = max(croniter(c, cut + dt.timedelta(seconds=1)).get_prev(dt.datetime) for c in crons)
               r = gh("api", f"repos/{repo}/actions/workflows/{w}.yml/runs?per_page=5")
               if r.returncode != 0:
                   print(f"⚠ {w}：查不到執行紀錄（{r.stderr.strip()[:80]}），略過"); continue

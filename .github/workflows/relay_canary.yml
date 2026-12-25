@@ -9,8 +9,10 @@ name: 中繼監控接收端比對
 
 on:
   schedule:
-    - cron: "30 0 * * *"     # 台北 08:30
-    - cron: "50 6 * * *"     # 台北 14:50
+    # E205-46：GitHub 原生排程每天晚 6～8 小時（08:30 那班 14 點才跑）→ 交給 sched_relay 接力。
+    #   接力要過寬限 8 分鐘、每 10 分鐘醒一次，所以各提早 10 分鐘，實際約 08:28～08:38、14:48～14:58 跑。
+    - cron: "20 0 * * *"     # 台北 08:20（實跑約 08:30）
+    - cron: "40 6 * * *"     # 台北 14:40（實跑約 14:50）
   workflow_dispatch:
     inputs:
       canary_id:
@@ -41,6 +43,7 @@ jobs:
       CANARY_ID: ${{ inputs.canary_id || 'w_office' }}
       MIN_VER: ${{ inputs.min_ver || '20261106a' }}   # d10：第一版送身分證雜湊；更舊的中繼會 403
       EVENT: ${{ github.event_name }}
+      ACTOR: ${{ github.actor }}      # 接力補跑＝github-actions[bot]；人手動按＝人的帳號
       DB: gea-relay-keys
     steps:
       - uses: actions/checkout@v4
@@ -94,7 +97,8 @@ jobs:
               txt = "⚠ 中繼監控接收端 %s 提醒：\n- %s" % (cid, "\n- ".join(warn))
               print(txt)
               tw = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
-              if os.environ.get("EVENT") == "schedule" and tw.hour >= 12:
+              auto = os.environ.get("EVENT") == "schedule" or os.environ.get("ACTOR") == "github-actions[bot]"   # 接力班也算自動班
+              if auto and tw.hour >= 12:
                   print("版號落後只在每天 08:30 那班提醒一次 → 這班（台北 %02d:%02d）不發 TG" % (tw.hour, tw.minute)); raise SystemExit(0)
               if tok and chat:
                   urllib.request.urlopen("https://api.telegram.org/bot%s/sendMessage" % tok, urllib.parse.urlencode({"chat_id": chat, "text": txt}).encode(), timeout=15).read()

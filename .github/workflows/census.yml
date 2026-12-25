@@ -46,12 +46,12 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
-        run: python code/tools/census_econ.py site || echo "::warning::有段落核對沒過（沿用上一份），看上面 ✗ 那幾行"
+        run: python code/tools/census_econ.py site || { echo "::warning::有段落核對沒過（沿用上一份），看上面 ✗ 那幾行"; echo "普查局經濟指標有段落核對沒過" >> "$RUNNER_TEMP/soft_fail.txt"; }
       - name: AI 供應鏈細項（HS＋ATP）
         env:
           PYTHONUNBUFFERED: "1"
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
-        run: python code/tools/census_ai.py site || echo "::warning::AI 供應鏈細項有段落核對沒過（沿用上一份），看上面 ✗ 那幾行"
+        run: python code/tools/census_ai.py site || { echo "::warning::AI 供應鏈細項有段落核對沒過（沿用上一份），看上面 ✗ 那幾行"; echo "AI 供應鏈細項有段落核對沒過" >> "$RUNNER_TEMP/soft_fail.txt"; }
       - name: commit
         working-directory: site
         run: |
@@ -65,3 +65,9 @@ jobs:
             for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((2 ** i)); done
             exit 1
           fi
+      # E205-17（12-25）：以前核對沒過整班還是綠的，沒人知道資料沒採用 → 有通過的照樣提交，最後把這一班標成失敗
+      - name: 失敗通報
+        if: always()
+        run: |
+          if [ -s "$RUNNER_TEMP/soft_fail.txt" ]; then echo "::error::這幾項沒更新（網站沿用上一份）："; cat "$RUNNER_TEMP/soft_fail.txt"; exit 1; fi
+          echo "✓ 全部通過"

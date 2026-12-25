@@ -12,6 +12,7 @@ on:
   repository_dispatch:
     types: [macro_release]
   schedule:
+    - cron: "18 12,13 * * 1-5"              # E205-14：公布前先起來等，到美東 08:30 才開始抓（--wait；今天沒有公布就馬上結束）
     - cron: "33,38,45,55 12,13 * * 1-5"     # 公布後幾分鐘（12 點＝夏令、13 點＝冬令；閘門自己判斷美東 08:30 以後）
     - cron: "25 14,15,17,21 * * 1-5"        # 補核 FRED、補漏
   workflow_dispatch:
@@ -31,7 +32,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55   # E205-14：最多多等 25 分鐘
     env:
       BLS_KEY: ${{ secrets.BLS_KEY }}
       BEA_KEY: ${{ secrets.BEA_KEY }}
@@ -55,7 +56,9 @@ jobs:
           src="Worker 派工／手動"
           # 12-05（Evans 已存 BEA_KEY）：金鑰只印末 4 碼與長度，不印完整值
           for v in BLS_KEY BEA_KEY; do x="${!v}"; if [ -n "$x" ]; then echo "$v 末 4 碼 ${x: -4}、長度 ${#x}"; else echo "$v 沒設"; fi; done
-          if [ -z "$k" ]; then k=$(python3 tools/macro_report.py --site ../StaticWebPage --gate); src="閘門（排程備援）"; fi
+          if [ -z "$k" ]; then k=$(python3 tools/macro_report.py --site ../StaticWebPage --gate --wait); src="閘門（排程備援）"; fi
+          # E205-14：這班是公布前就起來等的 → 剛公布官方可能慢幾分鐘，快報要重試（下面 MR_WAITED）
+          case "$k" in wait*) k=$(echo "${k#wait}" | sed 's/^ *//'); echo "MR_WAITED=1" >> "$GITHUB_ENV"; src="公布前先等";; esac
           echo "台北 $(TZ=Asia/Taipei date '+%F %H:%M')　美東 $(TZ=America/New_York date '+%F %H:%M')　來源：$src　要做：[${k}]"
           echo "MR_KINDS=$k" >> "$GITHUB_ENV"
           cat > /tmp/push.sh <<'SH'
@@ -80,7 +83,7 @@ jobs:
           for k in $MR_KINDS; do
             for i in 1 2 3 4 5; do                       # 官方或第二來源還沒到（結束碼 3）→ 每分鐘再試，最多 5 次
               rc=0; python3 tools/macro_report.py --site ../StaticWebPage --kind "$k" --stage flash || rc=$?
-              if [ $rc -ne 3 ] || [ "${{ github.event_name }}" = "schedule" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -z "${{ inputs.kind }}" ]; }; then break; fi  # 12-16 Muse／總指揮：接力 dispatch（workflow_dispatch 且 kind 空＝閘門班）同 schedule 不重試；Worker repository_dispatch 與手動指定 kind 照舊重試
+              if [ $rc -ne 3 ] || { [ "${MR_WAITED:-0}" != 1 ] && [ "${{ github.event_name }}" = "schedule" ]; } || { [ "${MR_WAITED:-0}" != 1 ] && [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -z "${{ inputs.kind }}" ]; }; then break; fi  # 12-16 Muse／總指揮：接力 dispatch（workflow_dispatch 且 kind 空＝閘門班）同 schedule 不重試；Worker repository_dispatch 與手動指定 kind 照舊重試
               sleep 60
             done
             if [ $rc -eq 1 ]; then fail=1; fi

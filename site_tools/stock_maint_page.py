@@ -8,7 +8,7 @@ MKT_NAME = {'twse': '上市', 'otc': '上櫃'}
 
 
 def f(v, n=1):
-    return '—' if v is None else f'{v:,.{n}f}'
+    return '—' if v is None or v != v else f'{v:,.{n}f}'   # 12-24（E205）：NaN（還沒上市、沒有成交的日子）也顯示「—」，不印小寫 nan
 
 
 def md(s):
@@ -142,7 +142,7 @@ def help_html(d):
             tr = ''.join(f'<tr><td>{md(s["date"])}</td><td>{f(s["prev"], 0)}</td><td>{f(s["bal"], 0)}</td>'
                          f'<td>{f(s["buy"], 0) if s["buy"] is not None else "—"}</td><td>{f(s["buy_approx"], 0)}</td>'
                          f'<td>{f(s["avgp"], 2)}</td><td>{f(s["close"], 2)}</td><td>{f(s["V"], 2)}</td><td>{f(s["amt"], 2)}</td>'
-                         f'<td>{f(s["maint"], 1)}%</td><td>{"重起" if s["restart"] else ""}</td></tr>' for s in t['steps'])
+                         f'<td>{f(s["maint"], 1) + "%" if s["maint"] is not None and s["maint"] == s["maint"] else "—"}</td><td>{"重起" if s["restart"] else ""}</td></tr>' for s in t['steps'])
             traces += (f'<details><summary>{nm} {html.escape(t["code"])} {html.escape(t["name"])}</summary><div class="tw"><table><thead><tr>'
                        '<th>日期</th><th>昨日餘額</th><th>今日餘額</th><th>真的買進</th><th>近似買進</th><th>均價</th><th>收盤</th>'
                        '<th>累推（百萬，法規成數）</th><th>推估金額（百萬）</th><th>推估維持率</th><th></th></tr></thead>'
