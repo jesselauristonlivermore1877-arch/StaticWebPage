@@ -1,11 +1,8 @@
 {
- "asof": "2026-12-25 16:15",
+ "asof": "2026-12-25 16:46",
  "first_stale": {
-  "docs/data/pcf/00407A|主動 ETF 持股 00407A": "2026-12-25",
   "docs/data/pcf/00987A|主動 ETF 持股 00987A": "2026-12-25",
-  "docs/data/pick_edm.json#aetf_f_00407A|EDM 主動式 ETF・00407A・凱基台灣〔aetf_f_00407A〕": "2026-12-25",
   "docs/data/pick_edm.json#aetf_f_00987A|EDM 主動式 ETF・00987A・台新優勢成長〔aetf_f_00987A〕": "2026-12-25",
-  "docs/data/pick_edm.json#aetf_h_00407A|EDM 主動式 ETF 依基金・00407A・凱基台灣〔aetf_h_00407A〕": "2026-12-25",
   "docs/data/pick_edm.json#aetf_h_00987A|EDM 主動式 ETF 依基金・00987A・台新優勢成長〔aetf_h_00987A〕": "2026-12-25"
  },
  "rows": [
@@ -954,11 +951,11 @@
   {
    "name": "CFTC 持倉報告（Commitments of Traders）每週落地（預覽 preview/cot；Evans 點頭才接正式頁）",
    "path": "docs/data/cot.json",
-   "date": "2026-12-16",
+   "date": "2026-12-21",
    "freq": "ev",
    "allow": 10,
-   "lag_td": 6,
-   "days": 9,
+   "lag_td": 3,
+   "days": 4,
    "stale": false,
    "owner": "雲端 cot.yml（台北週六／週一／週二 09:07）tools/cot_weekly.py",
    "who": "雲端",
@@ -967,7 +964,7 @@
    "cid": "cot",
    "allow_until": null,
    "paused": false,
-   "at": "2026-12-19"
+   "at": "2026-12-25"
   },
   {
    "name": "台灣企業負自由現金流（產業研究 › 現金流監測、EDM 台企負現金流）",
@@ -1186,12 +1183,12 @@
   {
    "name": "主動 ETF 持股 00407A",
    "path": "docs/data/pcf/00407A",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
    "who": "雲端",
    "note": "",
@@ -1554,11 +1551,11 @@
   {
    "name": "主動 ETF 持股 00997A",
    "path": "docs/data/pcf/00997A",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 2,
-   "lag_td": 2,
-   "days": 3,
+   "lag_td": 1,
+   "days": 2,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
    "who": "雲端",
@@ -2388,12 +2385,12 @@
   {
    "name": "EDM 主動式 ETF・00407A・凱基台灣〔aetf_f_00407A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00407A",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
    "note": "",
@@ -2806,11 +2803,11 @@
   {
    "name": "EDM 主動式 ETF・00997A・群益美國增長〔aetf_f_00997A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00997A",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 2,
-   "lag_td": 2,
-   "days": 3,
+   "lag_td": 1,
+   "days": 2,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -2977,12 +2974,12 @@
   {
    "name": "EDM 主動式 ETF 依基金・00407A・凱基台灣〔aetf_h_00407A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00407A",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
    "note": "",
@@ -3395,11 +3392,11 @@
   {
    "name": "EDM 主動式 ETF 依基金・00997A・群益美國增長〔aetf_h_00997A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00997A",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 2,
-   "lag_td": 2,
-   "days": 3,
+   "lag_td": 1,
+   "days": 2,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -3556,6 +3553,25 @@
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
    "note": "",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "paused": false,
+   "cid": "pick_edm",
+   "block_streak": null
+  },
+  {
+   "name": "EDM CFTC 持倉・CFTC 持倉〔cot_spec〕",
+   "path": "docs/data/pick_edm.json#cot_spec",
+   "date": "2026-12-21",
+   "freq": "ev",
+   "allow": 0,
+   "lag_td": 3,
+   "days": 4,
+   "stale": false,
+   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
+   "note": "12-12 雲端新56：每週一次（事件型登記：只在報告更新當天／隔天出，平日不出）CFTC 持倉投機部位一覽（tools/cot_weekly.edm_items；cot.json 報告更新當天／隔天才出，核對沒過不出）",
    "why": [],
    "blocked": false,
    "edm": true,
@@ -4422,14 +4438,14 @@
    "name": "EDM 本益比位階・整體本益比〔pe_hist〕",
    "path": "docs/data/pick_edm.json#pe_hist",
    "date": "2026-12-24",
-   "freq": "evx",
+   "freq": "td",
    "allow": 0,
    "lag_td": 0,
    "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
-   "note": "12-24 Evans「圖卡上正式」（第一班 daily.yml 正式出卡後改 td，同 tw_guide 慣例）：本益比歷史位階（tools/pe_edm.py；整體中位數與 27 族群位階從 val.npz 重算核對，沒過不出）；tools/pick_edm.py 接 more[]，前端「歷史排行」類第一張；上游 docs/data/sector_pe.json；",
+   "note": "",
    "why": [],
    "blocked": false,
    "edm": true,
@@ -5257,11 +5273,11 @@
   {
    "name": "EDM 台股法說・法說指引對帳〔tw_guide〕",
    "path": "docs/data/pick_edm.json#tw_guide",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "freq": "evx",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -7324,7 +7340,7 @@
    "paused": false
   }
  ],
- "n_stale": 6,
+ "n_stale": 3,
  "tg_day": "2026-12-25",
  "fp": {
   "insider_mp": {
@@ -7336,5 +7352,22 @@
    "since": "2026-12-25"
   }
  },
- "unmanaged": []
+ "unmanaged": [
+  {
+   "kind": "檔案",
+   "item": "docs/data/mf_hist/*",
+   "n": 64,
+   "ex": [
+    "docs/data/mf_hist/43.json",
+    "docs/data/mf_hist/12.json",
+    "docs/data/mf_hist/21.json"
+   ]
+  },
+  {
+   "kind": "網頁讀取路徑",
+   "item": "docs/data/mf_hist/",
+   "n": 1,
+   "ex": []
+  }
+ ]
 }
