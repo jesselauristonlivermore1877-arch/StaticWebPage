@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-26 07:14",
+ "asof": "2026-12-26 07:30",
  "first_stale": {},
  "rows": [
   {
@@ -7095,7 +7095,7 @@
    "path": "docs/data/gea_combos.json",
    "date": "2026-12-25",
    "freq": "td",
-   "allow": 1,
+   "allow": 0,
    "lag_td": 0,
    "days": 1,
    "stale": false,
@@ -7112,7 +7112,7 @@
    "path": "docs/data/gea_combo_tail.json",
    "date": "2026-12-25",
    "freq": "td",
-   "allow": 1,
+   "allow": 0,
    "lag_td": 0,
    "days": 1,
    "stale": false,
@@ -7129,7 +7129,7 @@
    "path": "docs/data/combo_lots.json",
    "date": "2026-12-25",
    "freq": "td",
-   "allow": 1,
+   "allow": 0,
    "lag_td": 0,
    "days": 1,
    "stale": false,
@@ -7285,6 +7285,25 @@
    "cid": "ssf_day",
    "allow_until": null,
    "paused": false
+  },
+  {
+   "name": "選股條件庫每日存檔（E236：維持率、注意股、河流圖、新聞、快訊判讀、論壇、期權、子產業流向、股數、分類、海外、營收與財報公布日）",
+   "path": "data/e216_hist/index.json",
+   "date": null,
+   "freq": "td",
+   "allow": 1,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "雲端 daily.yml tools/e216_hist.py（台北 21:00～隔天 09:00 的班）",
+   "who": "雲端",
+   "note": "排程剛接上，第一次自動班 12-31；之前不判停（灰）；oldest_daily＝每個交易日都該有的 8 種裡最舊的最後一天，任何一種斷掉就會紅；論壇、股數、分類是有才存，不判停；一天 > 500 KB 或累計 > 200 MB 停止新增；個股期在 ssf_day",
+   "why": [
+    "讀不到內容日期（data/e216_hist/index.json key:oldest_daily）"
+   ],
+   "cid": "e216_hist",
+   "allow_until": null,
+   "paused": true
   },
   {
    "name": "台指結算套利研究存檔（E177，到期日證交所 5 秒指數＋期交所逐筆到期契約 12:55~13:31＋最後結算價表）",
