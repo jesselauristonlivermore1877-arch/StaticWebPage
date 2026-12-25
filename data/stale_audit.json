@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-25 16:46",
+ "asof": "2026-12-25 17:13",
  "first_stale": {
   "docs/data/pcf/00987A|主動 ETF 持股 00987A": "2026-12-25",
   "docs/data/pick_edm.json#aetf_f_00987A|EDM 主動式 ETF・00987A・台新優勢成長〔aetf_f_00987A〕": "2026-12-25",
@@ -315,11 +315,11 @@
   {
    "name": "意見領袖",
    "path": "docs/data/kol.json",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 kol.yml",
    "who": "雲端",
@@ -5271,6 +5271,25 @@
    "block_streak": null
   },
   {
+   "name": "EDM 台股公司・群聯（8299）〔tw_co_8299〕",
+   "path": "docs/data/pick_edm.json#tw_co_8299",
+   "date": "2026-12-25",
+   "freq": "evx",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
+   "note": "12-17 總指揮：台股單一公司卡（tools/tw_co_edm.py；市值前 50、因法說／季報／帳本重產 1 天內才出）；12-17 Evans「EDM上正式版」已接 pick_edm（前端「台股公司」類）；",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "paused": false,
+   "cid": "pick_edm",
+   "block_streak": null
+  },
+  {
    "name": "EDM 台股法說・法說指引對帳〔tw_guide〕",
    "path": "docs/data/pick_edm.json#tw_guide",
    "date": "2026-12-25",
@@ -6897,7 +6916,7 @@
    "paused": false
   },
   {
-   "name": "會員站客戶選單觀察區的新組合（data_adm_watch.js；只給管理者）",
+   "name": "會員站新 5 支與新組合 A、B（data_menu.js 選單、data_s_<代碼>.js 訊號檔）",
    "path": "",
    "date": null,
    "freq": "local",
@@ -6905,9 +6924,9 @@
    "lag_td": null,
    "days": null,
    "stale": false,
-   "owner": "W 本機排程 GEA 會員區更新（member_push.py --build → preview_b.py dump_menu；名單在 tools/pack26.py WATCH_NEW）",
+   "owner": "W 本機排程 GEA 會員區更新（member_push.py --build → preview_b.py dump_menu；名單在 tools/pack26.py WATCH_NEW、watch_pack/watch5.json，即時訊號開關 watch_pack/listed.json）",
    "who": "W",
-   "note": "本機／外部產出（research/preview_b/data_adm_watch.js（一起上傳會員站）；每天早上重烘時一次），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；12-25 WATCH_1225.md；成員凍結到 2027-03-31",
+   "note": "本機／外部產出（research/preview_b/data_menu.js、data_s_GEA_SQZ_L2.js 等 5 個（一起上傳會員站）；每天早上重烘時一次），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；12-25 WATCH_1225.md、E219（Evans 開放給會員）；成員凍結到 2027-03-31；2026-12-28 才開始實際運行，之前是回測；中繼上架前會員沒有即時訊號",
    "why": [],
    "cid": "member_watch",
    "allow_until": null,
@@ -7172,11 +7191,11 @@
   {
    "name": "台股法說逐字稿 Gemini 結構化摘要（E171，給 tw_co 用）",
    "path": "data/tw_co/trsum/*.json",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "evx",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 tw_co.yml（tools/tw_co_trsum.py，GEMINI_API_KEY 免費額度，每班最多 6 份）",
    "who": "雲端",
