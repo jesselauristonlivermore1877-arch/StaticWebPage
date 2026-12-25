@@ -52,14 +52,14 @@ function spark(a, marks) {
   return h + '<polyline fill="none" stroke="' + (last >= 0 ? "#e5484d" : "#2fb36b") + '" stroke-width="1.3" vector-effect="non-scaling-stroke" points="' + p + '"/></svg>';
 }
 function item(x, sec) {
-  var ch = (x.chain || []).filter(function (c) { return !sec || c[0] === sec; }).map(function (c) { return '<span class="nf-ch ' + (c[1] === "偏多" ? "b" : "s") + '" title="對照表規則 ' + esc(c[2]) + '">' + esc(c[0]) + " " + c[1] + (c[3] === "落後" ? "・落後資料" : "") + "</span>"; }).join("");
+  var ch = (x.chain || []).filter(function (c) { return !sec || c[0] === sec; }).map(function (c) { return '<span class="nf-ch ' + (c[1] === "偏多" ? "b" : "s") + '" title="對照表規則 ' + esc(c[2]) + '">' + esc(c[0]) + " " + c[1] + (c[3] === "落後" ? "・落後資料" : "") + (c[4] === "五年資料" ? "" : "・推論") + "</span>"; }).join("");
   return '<div class="nf-it"><span class="nf-t">' + esc(x.hm) + '</span><a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a><span class="nf-src">' + esc(x.s) + "</span>" + (ch ? "<div>" + ch + "</div>" : "") + "</div>";
 }
 window.nfMount = function (root, F, NV) {
   addCss(); NV = NV || {items: [], lamps: {}}; var open = window.__nfOpen || null, K = 12;   /* 會員站每分鐘重畫、root 會換 → 展開的族群記在全域 */
   if (!F || F.err || !F.sectors) { root.innerHTML = '<div class="nf-wrap"><div class="nf-note">還沒有資金流向資料。</div></div>'; return; }
   var secs = F.sectors.slice().sort(function (p, q) { return q.net - p.net; });
-  var h = '<div class="nf-wrap"><h4>盤中資金＋產業快訊（依族群）</h4><div class="nf-note">曲線＝當天 09:00 起每分鐘累計主動淨買（外盤−內盤成交金額，億元）；直線＝該族群產業消息的發布時間（<b class="nf-u">紅＝對照表判偏多</b>、<b class="nf-d">綠＝偏空</b>、黃＝方向不明；盤前、盤後的消息不畫線、列在清單）。燈號＝今天對到產業鏈對照表的「領先」消息偏多／偏空則數（財報創高等落後資料不計），只是標記、不下結論。點族群看消息。</div>';
+  var h = '<div class="nf-wrap"><h4>盤中資金＋產業快訊（依族群）</h4><div class="nf-note">曲線＝當天 09:00 起每分鐘累計主動淨買（外盤−內盤成交金額，億元）；直線＝該族群產業消息的發布時間（<b class="nf-u">紅＝對照表判偏多</b>、<b class="nf-d">綠＝偏空</b>、黃＝方向不明；盤前、盤後的消息不畫線、列在清單）。燈號＝今天對到產業鏈對照表的「領先」消息偏多／偏空則數（財報創高等落後資料不計），只是標記、不下結論。標「推論」＝照產業常理推的，沒有五年漲跌資料支持。點族群看消息。</div>';
   secs.forEach(function (g) {
     var L = lampOf((NV.lamps || {})[g.sector]), ns = newsOf(NV, g.sector);
     var marks = ns.map(function (x) { return [hmIdx(x.hm), dirOf(x, g.sector), x.hm + " " + x.t]; }).filter(function (m) { return m[0] != null; });
