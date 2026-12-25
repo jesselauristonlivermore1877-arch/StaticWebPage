@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-26 04:10",
+ "asof": "2026-12-26 05:56",
  "first_stale": {
   "docs/data/buyback.json|庫藏股（日K／事件研究）": "2026-12-26",
   "docs/data/aetf_daily.json|主動 ETF 每日": "2026-12-26",
@@ -167,7 +167,8 @@
   "code:data/flash_miss.json|快訊漏抓率每日檢查（E190 ④：鉅亨、經濟日報、中央社、新頭殼、工商首頁前 30 則 vs 快訊來源）": "2026-12-26",
   "data/intraday/*|盤中資金流落地（data/intraday）": "2026-12-26",
   "docs/data/rel_strength.json|相對強弱（E178：β 調整超額＋z 分數；市場 組第一層頁籤「相對強弱」＋族群動態頁頂精簡卡；12-21 D9 前是族群動態子頁；D9 追加 族群｜個股｜個股期，個股期＝熱門個股期標的現貨 fut／otc.fut＋hist/fut、hist/ofut）": "2026-12-26",
-  "docs/data/rel_strength.json|相對強弱・上櫃（E178-OTC：上櫃類股＋個股，大盤＝櫃買指數；子頁「上市｜上櫃」切換、精簡卡與 EDM 併排標市場別）": "2026-12-26"
+  "docs/data/rel_strength.json|相對強弱・上櫃（E178-OTC：上櫃類股＋個股，大盤＝櫃買指數；子頁「上市｜上櫃」切換、精簡卡與 EDM 併排標市場別）": "2026-12-26",
+  "docs/data/pick_edm.json#rc_root|EDM 根因追蹤・12/24 台股大漲〔rc_root〕": "2026-12-26"
  },
  "rows": [
   {
@@ -1014,7 +1015,7 @@
    "cid": "insider_rank",
    "allow_until": null,
    "paused": false,
-   "fp_since": "2026-12-25"
+   "fp_since": "2026-12-26"
   },
   {
    "name": "季報損益",
@@ -4645,23 +4646,23 @@
    "block_streak": null
   },
   {
-   "name": "EDM 根因追蹤〔rc_root〕",
+   "name": "EDM 根因追蹤・12/24 台股大漲〔rc_root〕",
    "path": "docs/data/pick_edm.json#rc_root",
    "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
    "lag_td": 1,
    "days": 2,
-   "stale": false,
+   "stale": true,
    "owner": "雲端 root_cause.yml＋雲端 daily.yml（每日戰情更新） tools/pick_edm.py（root_cause_edm）",
    "who": "雲端",
-   "note": "今天核對沒過、沒出卡（上次通過 12-24）：2026-12-25 加權漲跌：日K庫與 root_cause 都沒有，標題方向無法判斷",
+   "note": "",
    "why": [],
-   "blocked": true,
+   "blocked": false,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": 1
+   "block_streak": null
   },
   {
    "name": "EDM 產業動向・AI 研究報告・產業研究〔res〕",
@@ -6497,11 +6498,11 @@
   {
    "name": "全站掃描（E183：戰情站＋會員站每日掃 bug＋資料新鮮度）",
    "path": "docs/data/bugscan.json",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 bugscan.yml（research/bugscan/scan_public.js 1366／375＋scan_shell.js＋member_shot.yml who=admin flow=fresh,bugscan → tools/bugscan_merge.py）",
    "who": "雲端",
@@ -6576,6 +6577,23 @@
    "note": "每小時＋每日戰情更新後產；docs/data/ops/local_W|S.json＝W／S 本機心跳（W／S 推）",
    "why": [],
    "cid": "ops_wall",
+   "allow_until": null,
+   "paused": false
+  },
+  {
+   "name": "兩邊互看（W 看中繼、會員站、維運牆；雲端看 W 心跳）",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "W tools/mutual_watch.py --side w（排程「GEA 互看每分鐘」）；雲端 ops_wall.yml 的「看 W 心跳」那一步",
+   "who": "W",
+   "note": "本機／外部產出（C:\\GEA_feed\\mutual_watch.state.json（雲端那邊：StaticWebPage data/mutual_watch_cloud.json）；每分鐘；會員站與維運牆每 5 分鐘），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；E218：門檻出處 research/org/OPS_v1.md 第三節 1、2、3、10。12-25 程式寫好，排程還沒裝、雲端還沒接，等 Evans 同意",
+   "why": [],
+   "cid": "mutual_watch",
    "allow_until": null,
    "paused": false
   },
@@ -7490,6 +7508,23 @@
    "paused": false
   },
   {
+   "name": "個股期逐日存檔（E230，近 20 日均量用；期交所主站擋雲端時的退路）",
+   "path": "data/ssf_day/*",
+   "date": "2026-12-24",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 1,
+   "days": 2,
+   "stale": false,
+   "owner": "雲端 daily.yml tools/sector_sub.py、pick_edm.py（tools/ssf_store.py 存）；W 排程「GEA 期交所代抓」補得更完整",
+   "who": "雲端",
+   "note": "data/taifex_local/optchips.json 是 W 代抓的期權籌碼原料，W 沒開機就用 OpenAPI，不判停",
+   "why": [],
+   "cid": "ssf_day",
+   "allow_until": null,
+   "paused": false
+  },
+  {
    "name": "台指結算套利研究存檔（E177，到期日證交所 5 秒指數＋期交所逐筆到期契約 12:55~13:31＋最後結算價表）",
    "path": "data/settle_arb/ticks/opt_*.csv",
    "date": "2026-12-23",
@@ -7596,7 +7631,7 @@
    "paused": false
   }
  ],
- "n_stale": 167,
+ "n_stale": 168,
  "tg_day": "2026-12-25",
  "fp": {
   "insider_mp": {
@@ -7604,8 +7639,8 @@
    "since": "2026-12-24"
   },
   "insider_rank": {
-   "h": "16184b8e74b7ceed",
-   "since": "2026-12-25"
+   "h": "cb0f1eae54fff8e8",
+   "since": "2026-12-26"
   }
  },
  "unmanaged": []
