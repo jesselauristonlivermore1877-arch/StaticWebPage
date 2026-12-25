@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  actions: read      # E205-16：查每日戰情更新跑完沒
 
 concurrency:
   group: backfill-insider
@@ -70,10 +71,10 @@ jobs:
     needs: crawl
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    concurrency:
-      group: daily-build
-      cancel-in-progress: false
+    timeout-minutes: 180      # 大多在等每日戰情更新；併檔本身約 2 分鐘
+    # E205-16（12-25）：不排 daily-build。GitHub 一個佇列只留 1 個等待中，這步排進去就把等待中的每日戰情更新擠掉
+    #   （12-18～12-25 每日更新被取消 24 次：內部人 12 次、個股補充資料 9 次）。
+    #   改由 site_tools/merge_after_daily.sh 先等每日更新跑完再併檔；同一支 workflow 本來就一次只跑一班，不用另設佇列。
     steps:
       # 要拿最新的 main（抓片期間每日班可能已經提交過 insider.json）
       - uses: actions/checkout@v4
@@ -94,23 +95,11 @@ jobs:
           path: dl
           pattern: insider-*
           merge-multiple: true
-      - name: 併進 insider.json 並發布
-        working-directory: code
-        run: python insider.py ../data --merge ../dl
-      - name: commit
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/insider.json data/insider_people.json docs/data/insider.json docs/data/insider_rank.json docs/data/insider_mp.json docs/data/insider_new.json docs/data/insider
-          if git diff --staged --quiet; then
-            echo "內部人沒有變化，不提交。"
-          else
-            git commit -m "data: 回補內部人（全市場） $(TZ=Asia/Taipei date '+%F %H:%M')"
-            # 12-24 總指揮：只推一次撞到別班就整班失敗（13:39 run 51518297540 rejected fetch first）→ 跟其他 workflow 一樣最多重試 4 次
-            for i in 1 2 3 4; do
-              git pull --rebase origin main && git push origin HEAD:main && exit 0
-              git rebase --abort 2>/dev/null || true
-              sleep $((i * 10))
-            done
-            exit 1
-          fi
+      - name: 等每日戰情更新跑完，併進 insider.json 並發布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          bash site_tools/merge_after_daily.sh "data: 回補內部人（全市場）"
+          "cd code && python insider.py ../data --merge ../dl"
+          data/insider.json data/insider_people.json docs/data/insider.json docs/data/insider_rank.json
+          docs/data/insider_mp.json docs/data/insider_new.json docs/data/insider

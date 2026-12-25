@@ -91,24 +91,11 @@ jobs:
     needs: [crawl, analyst]
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 80
-    # E205-16（12-25）：原本這個 job 跟 daily 共用 daily-build 佇列。GitHub 一個佇列只留 1 個等待中，它排進去就把等待中的 daily 擠掉，
-    #   排程接力再補 daily、又把它擠掉（12-22～12-24：daily 被取消 15 次，7 次是它；它自己也被取消 15 次）。
-    #   改成自己一個佇列，先等正在跑的 daily 結束再拿最新 main 併檔，兩邊不會互相覆蓋 stock_extra.json。
-    concurrency:
-      group: backfill-extra-merge
-      cancel-in-progress: false
+    timeout-minutes: 180      # 大多在等每日戰情更新；併檔本身約 2 分鐘
+    # E205-16（12-25）：不排 daily-build。GitHub 一個佇列只留 1 個等待中，這步排進去就把等待中的每日戰情更新擠掉
+    #   （12-18～12-25 每日更新被取消 24 次：內部人 12 次、個股補充資料 9 次）。
+    #   改由 site_tools/merge_after_daily.sh 先等每日更新跑完再併檔；同一支 workflow 本來就一次只跑一班，不用另設佇列。
     steps:
-      - name: 等每日戰情更新跑完
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for i in $(seq 1 110); do
-            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/runs?status=in_progress&per_page=5" --jq '.total_count' 2>/dev/null || echo "?")
-            [ "$n" = "0" ] && { echo "✓ 沒有正在跑的 daily"; exit 0; }
-            echo "daily 進行中 $n 班，30 秒後再看（$i）"; sleep 30
-          done
-          echo "::warning::等了 55 分鐘 daily 還在跑，照樣併檔"
       # 要拿最新的 main（抓的期間每日班可能已經提交過 stock_extra.json）
       - uses: actions/checkout@v4
         with:
@@ -127,32 +114,10 @@ jobs:
         with:
           path: dl
           merge-multiple: true
-      - name: 併進 stock_extra.json
-        working-directory: code
-        run: python stock_extra.py ../data --merge ../dl
-      - name: 併進 analyst.json
-        working-directory: code
-        run: python broker.py ../data --rotate-merge ../dl
-      - name: commit
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/stock_extra.json data/analyst_rot.json docs/data/analyst.json
-          if git diff --staged --quiet; then
-            echo "沒有變化，不提交。"
-          else
-            git commit -m "data: 回補個股補充資料（全市場） $(TZ=Asia/Taipei date '+%F %H:%M')"
-            # 12-24 總指揮：只推一次撞到別班就整班失敗 → 最多重試 4 次（同 backfill_insider；只改推送這段）
-            for i in 1 2 3 4; do
-              git pull --rebase origin main && git push origin HEAD:main && exit 0
-              # E205-16：撞到別班剛改同一個檔 → 換成最新 main 重新併一次再推
-              git rebase --abort 2>/dev/null || true
-              git fetch -q origin main && git reset -q --hard origin/main
-              (cd code && python stock_extra.py ../data --merge ../dl && python broker.py ../data --rotate-merge ../dl) || exit 1
-              git add data/stock_extra.json data/analyst_rot.json docs/data/analyst.json
-              git diff --staged --quiet && { echo "main 上已經有了，不提交"; exit 0; }
-              git commit -qm "data: 回補個股補充資料（全市場） $(TZ=Asia/Taipei date '+%F %H:%M')"
-              sleep $((i * 10))
-            done
-            exit 1
-          fi
+      - name: 等每日戰情更新跑完，併進 stock_extra.json、analyst.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          bash site_tools/merge_after_daily.sh "data: 回補個股補充資料（全市場）"
+          "cd code && python stock_extra.py ../data --merge ../dl && python broker.py ../data --rotate-merge ../dl"
+          data/stock_extra.json data/analyst_rot.json docs/data/analyst.json
