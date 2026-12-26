@@ -1,0 +1,2209 @@
+{
+ "code": "3090",
+ "name": "日電貿",
+ "date": "2026-12-24",
+ "industry": "被動元件",
+ "made": "本機 company_report（2026-12-26T22:30）",
+ "deck": {
+  "url": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+  "date": "2026-11-10"
+ },
+ "kind": "pick",
+ "transcript": {
+  "date": "2026-11-10",
+  "path": "site:docs/data/ir/tr/3090_2026-11-10.json",
+  "kind": "audio",
+  "speakers": [
+   "王采苓",
+   "蘇士昌"
+  ],
+  "quotes": [
+   {
+    "cat": "本季實績",
+    "text": "2026年第三季的營收是58.6億元，相較於第二季51.5億元是增加了13%，與去年同期也是增加了44%。",
+    "anchor": "03:50",
+    "who": "王采苓",
+    "title": "王采苓",
+    "seg": 3
+   },
+   {
+    "cat": "毛利率",
+    "text": "毛利率的部分，2026年第三季毛利率21%，第二季18%，也是相較於第二季是增加的。",
+    "anchor": "03:50",
+    "who": "王采苓",
+    "title": "王采苓",
+    "seg": 3
+   },
+   {
+    "cat": "營益率與費用",
+    "text": "營業利益率也從第二季的11%提高到第三季的14%。",
+    "anchor": "03:50",
+    "who": "王采苓",
+    "title": "王采苓",
+    "seg": 3
+   },
+   {
+    "cat": "本季實績",
+    "text": "2026年前三季的營收是155億元，相較於去年同期的119億元是增加了30%。",
+    "anchor": "05:18",
+    "who": "王采苓",
+    "title": "王采苓",
+    "seg": 4
+   },
+   {
+    "cat": "本季實績",
+    "text": "營業利益的部分，2026年前三季是20.3億，相較於去年同期的11.7億是增加了73%。",
+    "anchor": "05:18",
+    "who": "王采苓",
+    "title": "王采苓",
+    "seg": 4
+   },
+   {
+    "cat": "本季實績",
+    "text": "本期淨利的部分，2026年前三季21.2億，相較於去年同期的9億是增加了136%。",
+    "anchor": "05:18",
+    "who": "王采苓",
+    "title": "王采苓",
+    "seg": 4
+   },
+   {
+    "cat": "展望",
+    "text": "因為在第二季的時候，客戶有擔心第三季跟第四季會有一個缺貨的狀況，所以在第二季有提前備貨。",
+    "anchor": "11:18",
+    "who": "蘇士昌",
+    "title": "蘇士昌",
+    "seg": 6
+   },
+   {
+    "cat": "展望",
+    "text": "營運摘要的部分，財務績效跟股東回報來看的話，其實我們就是公司連續20年以上維持這個獲利，而且今年前三季的營運績效已經突破歷史新高。",
+    "anchor": "13:18",
+    "who": "蘇士昌",
+    "title": "蘇士昌",
+    "seg": 7
+   }
+  ],
+  "table": [
+   {
+    "cat": "毛利率",
+    "figs": [
+     "21%",
+     "18%"
+    ],
+    "q": 1,
+    "anchor": "03:50",
+    "who": "王采苓"
+   },
+   {
+    "cat": "營益率與費用",
+    "figs": [
+     "11%",
+     "14%"
+    ],
+    "q": 2,
+    "anchor": "03:50",
+    "who": "王采苓"
+   }
+  ],
+  "verify": {
+   "quotes_in": 8,
+   "quotes_ok": 8,
+   "rows_in": 2,
+   "rows_ok": 2,
+   "bad": []
+  },
+  "forward": {
+   "rows": [
+    [
+     "本年前 3 季 EPS（實際）",
+     7.4,
+     "river.json 本年累計（MOPS 綜合損益表彙總）"
+    ],
+    [
+     "最新一季 EPS（115Q3，實際）",
+     2.49,
+     "is_hist.json 累計 7.4 − 4.91（MOPS 綜合損益表彙總）"
+    ],
+    [
+     "第四季 EPS（推算）",
+     2.49,
+     "公司沒給第四季營收數字 → 假設與本季持平（機械式，不是預測）"
+    ],
+    [
+     "2026 全年 EPS（推算）",
+     9.89,
+     "前三季實際 ＋ 第四季推算"
+    ],
+    [
+     "2025 全年 EPS（實際）",
+     5.48,
+     "is_hist.json 114Q4 累計（MOPS 綜合損益表彙總）"
+    ],
+    [
+     "收盤價",
+     118.0,
+     "daily.npz 2026-12-24 收盤"
+    ],
+    [
+     "前瞻本益比",
+     11.9,
+     "收盤價 ÷ 全年 EPS（推算）"
+    ]
+   ],
+   "eps": 9.89,
+   "pe": 11.9,
+   "how": "持平假設",
+   "note": "數字全部由程式算；法人報告整理的全年 EPS 參考值 10.77（river.json，非本站估計）"
+  },
+  "hl": {
+   "table": {},
+   "forward": {
+    "3": [
+     "up",
+     "前瞻全年 EPS 比 2025 年 5.48 元 年增 +80.5%（門檻 ±20%）"
+    ]
+   }
+  },
+  "hl_note": "標色門檻（程式判定）：下一季營收指引季增 ≥ 10%；毛利率指引比上一季或上年同期 ≥ +2 個百分點；資本支出年增 ≥ 20%；前瞻全年 EPS 年增 ≥ 20%。紅＝明顯往上、綠＝同幅度往下（台股慣例），只標幅度，不代表高估或低估。"
+ },
+ "facts": [
+  {
+   "id": "close",
+   "sec": "關鍵數據",
+   "label": "收盤價",
+   "value": 118.0,
+   "unit": " 元",
+   "text": "118.00 元",
+   "src": "site:docs/data/stock_bars.json#3090",
+   "period": "2026-12-24"
+  },
+  {
+   "id": "mcap",
+   "sec": "關鍵數據",
+   "label": "市值",
+   "value": 339.329237,
+   "unit": " 億元",
+   "text": "339.3 億元",
+   "src": "site:docs/data/company.json#3090",
+   "period": "2026-12-24"
+  },
+  {
+   "id": "amt20",
+   "sec": "關鍵數據",
+   "label": "近 20 日日均成交金額",
+   "value": 2.773792,
+   "unit": " 億元",
+   "text": "2.77 億元",
+   "src": "site:docs/data/stock_bars.json#3090",
+   "period": "2026-12-24"
+  },
+  {
+   "id": "rel_3m",
+   "sec": "關鍵數據",
+   "label": "近 3 個月 相對加權指數",
+   "value": -7.694295,
+   "unit": " 個百分點",
+   "text": "-7.7 個百分點",
+   "src": "site:data/market_series.json",
+   "period": "2026-09-24～2026-12-24"
+  },
+  {
+   "id": "ret_1m",
+   "sec": "報酬",
+   "label": "近 1 個月 漲跌幅",
+   "value": 8.256881,
+   "unit": "%",
+   "text": "+8.3%",
+   "src": "site:docs/data/stock_bars.json#3090",
+   "period": "2026-11-26～2026-12-24"
+  },
+  {
+   "id": "rel_1m",
+   "sec": "報酬",
+   "label": "近 1 個月 相對加權指數",
+   "value": 11.096571,
+   "unit": " 個百分點",
+   "text": "+11.1 個百分點",
+   "src": "site:data/market_series.json",
+   "period": "2026-11-26～2026-12-24"
+  },
+  {
+   "id": "ret_3m",
+   "sec": "報酬",
+   "label": "近 3 個月 漲跌幅",
+   "value": -28.484848,
+   "unit": "%",
+   "text": "-28.5%",
+   "src": "site:docs/data/stock_bars.json#3090",
+   "period": "2026-09-24～2026-12-24"
+  },
+  {
+   "id": "rev_m",
+   "sec": "營收",
+   "label": "2026-11 月營收",
+   "value": 25.22172,
+   "unit": " 億元",
+   "text": "25.22 億元",
+   "src": "site:data/fund.json#3090",
+   "period": "2026-11"
+  },
+  {
+   "id": "rev_cum_yoy",
+   "sec": "營收",
+   "label": "2026 年 1～11 月累計營收年增",
+   "value": 37.710111,
+   "unit": "%",
+   "text": "+37.7%",
+   "src": "site:data/fund.json#3090",
+   "period": "2026-11"
+  },
+  {
+   "id": "rev_cum",
+   "sec": "營收",
+   "label": "2026 年 1～11 月累計營收",
+   "value": 200.45826,
+   "unit": " 億元",
+   "text": "200.5 億元",
+   "src": "site:data/fund.json#3090",
+   "period": "2026-11"
+  },
+  {
+   "id": "eps_q",
+   "sec": "獲利",
+   "label": "2026 年前 3 季累計 EPS",
+   "value": 7.4,
+   "unit": " 元",
+   "text": "7.40 元",
+   "src": "site:data/fund.json#3090",
+   "period": "2026Q3"
+  },
+  {
+   "id": "pe_ttm",
+   "sec": "估值",
+   "label": "本益比（近四季 EPS，河流圖基本盤 TTM）",
+   "value": 13.785047,
+   "unit": " 倍",
+   "text": "13.79 倍",
+   "src": "site:docs/data/river.json#3090",
+   "period": "2026-12-24"
+  },
+  {
+   "id": "q2024s4_rev",
+   "sec": "季度",
+   "label": "2024Q4 營收",
+   "value": 31.53667,
+   "unit": " 億元",
+   "text": "31.54 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2024Q4"
+  },
+  {
+   "id": "q2024s4_gp",
+   "sec": "季度",
+   "label": "2024Q4 營業毛利",
+   "value": 4.25103,
+   "unit": " 億元",
+   "text": "4.25 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2024Q4"
+  },
+  {
+   "id": "q2024s4_op",
+   "sec": "季度",
+   "label": "2024Q4 營業利益",
+   "value": 2.11991,
+   "unit": " 億元",
+   "text": "2.12 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2024Q4"
+  },
+  {
+   "id": "q2024s4_ni",
+   "sec": "季度",
+   "label": "2024Q4 歸屬母公司淨利",
+   "value": 2.06661,
+   "unit": " 億元",
+   "text": "2.07 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2024Q4"
+  },
+  {
+   "id": "q2024s4_eps",
+   "sec": "季度",
+   "label": "2024Q4 EPS",
+   "value": 0.98,
+   "unit": " 元",
+   "text": "0.98 元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2024Q4"
+  },
+  {
+   "id": "q2024s4_gm",
+   "sec": "季度",
+   "label": "2024Q4 毛利率",
+   "value": 13.479641,
+   "unit": "%",
+   "text": "13.5%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2024Q4"
+  },
+  {
+   "id": "q2024s4_opm",
+   "sec": "季度",
+   "label": "2024Q4 營益率",
+   "value": 6.722048,
+   "unit": "%",
+   "text": "6.7%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2024Q4"
+  },
+  {
+   "id": "q2024s4_npm",
+   "sec": "季度",
+   "label": "2024Q4 淨利率",
+   "value": 6.553038,
+   "unit": "%",
+   "text": "6.6%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2024Q4"
+  },
+  {
+   "id": "q2024s4_qoq",
+   "sec": "季度",
+   "label": "2024Q4 營收季增",
+   "value": -4.262179,
+   "unit": "%",
+   "text": "-4.3%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2024Q4"
+  },
+  {
+   "id": "q2025s1_rev",
+   "sec": "季度",
+   "label": "2025Q1 營收",
+   "value": 37.95673,
+   "unit": " 億元",
+   "text": "37.96 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q1"
+  },
+  {
+   "id": "q2025s1_gp",
+   "sec": "季度",
+   "label": "2025Q1 營業毛利",
+   "value": 6.66079,
+   "unit": " 億元",
+   "text": "6.66 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q1"
+  },
+  {
+   "id": "q2025s1_op",
+   "sec": "季度",
+   "label": "2025Q1 營業利益",
+   "value": 4.30314,
+   "unit": " 億元",
+   "text": "4.30 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q1"
+  },
+  {
+   "id": "q2025s1_ni",
+   "sec": "季度",
+   "label": "2025Q1 歸屬母公司淨利",
+   "value": 3.50388,
+   "unit": " 億元",
+   "text": "3.50 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q1"
+  },
+  {
+   "id": "q2025s1_eps",
+   "sec": "季度",
+   "label": "2025Q1 EPS",
+   "value": 1.67,
+   "unit": " 元",
+   "text": "1.67 元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q1"
+  },
+  {
+   "id": "q2025s1_gm",
+   "sec": "季度",
+   "label": "2025Q1 毛利率",
+   "value": 17.548377,
+   "unit": "%",
+   "text": "17.5%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q1"
+  },
+  {
+   "id": "q2025s1_opm",
+   "sec": "季度",
+   "label": "2025Q1 營益率",
+   "value": 11.336962,
+   "unit": "%",
+   "text": "11.3%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q1"
+  },
+  {
+   "id": "q2025s1_npm",
+   "sec": "季度",
+   "label": "2025Q1 淨利率",
+   "value": 9.231248,
+   "unit": "%",
+   "text": "9.2%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q1"
+  },
+  {
+   "id": "q2025s1_qoq",
+   "sec": "季度",
+   "label": "2025Q1 營收季增",
+   "value": 20.357444,
+   "unit": "%",
+   "text": "+20.4%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q1"
+  },
+  {
+   "id": "q2025s2_rev",
+   "sec": "季度",
+   "label": "2025Q2 營收",
+   "value": 40.66287,
+   "unit": " 億元",
+   "text": "40.66 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q2"
+  },
+  {
+   "id": "q2025s2_gp",
+   "sec": "季度",
+   "label": "2025Q2 營業毛利",
+   "value": 5.88862,
+   "unit": " 億元",
+   "text": "5.89 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q2"
+  },
+  {
+   "id": "q2025s2_op",
+   "sec": "季度",
+   "label": "2025Q2 營業利益",
+   "value": 3.66724,
+   "unit": " 億元",
+   "text": "3.67 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q2"
+  },
+  {
+   "id": "q2025s2_ni",
+   "sec": "季度",
+   "label": "2025Q2 歸屬母公司淨利",
+   "value": 1.1858,
+   "unit": " 億元",
+   "text": "1.19 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q2"
+  },
+  {
+   "id": "q2025s2_eps",
+   "sec": "季度",
+   "label": "2025Q2 EPS",
+   "value": 0.56,
+   "unit": " 元",
+   "text": "0.56 元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q2"
+  },
+  {
+   "id": "q2025s2_gm",
+   "sec": "季度",
+   "label": "2025Q2 毛利率",
+   "value": 14.481565,
+   "unit": "%",
+   "text": "14.5%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q2"
+  },
+  {
+   "id": "q2025s2_opm",
+   "sec": "季度",
+   "label": "2025Q2 營益率",
+   "value": 9.018645,
+   "unit": "%",
+   "text": "9.0%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q2"
+  },
+  {
+   "id": "q2025s2_npm",
+   "sec": "季度",
+   "label": "2025Q2 淨利率",
+   "value": 2.916174,
+   "unit": "%",
+   "text": "2.9%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q2"
+  },
+  {
+   "id": "q2025s2_qoq",
+   "sec": "季度",
+   "label": "2025Q2 營收季增",
+   "value": 7.129539,
+   "unit": "%",
+   "text": "+7.1%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q2"
+  },
+  {
+   "id": "q2025s3_rev",
+   "sec": "季度",
+   "label": "2025Q3 營收",
+   "value": 40.50479,
+   "unit": " 億元",
+   "text": "40.50 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q3"
+  },
+  {
+   "id": "q2025s3_gp",
+   "sec": "季度",
+   "label": "2025Q3 營業毛利",
+   "value": 6.46703,
+   "unit": " 億元",
+   "text": "6.47 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q3"
+  },
+  {
+   "id": "q2025s3_op",
+   "sec": "季度",
+   "label": "2025Q3 營業利益",
+   "value": 3.78488,
+   "unit": " 億元",
+   "text": "3.78 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q3"
+  },
+  {
+   "id": "q2025s3_ni",
+   "sec": "季度",
+   "label": "2025Q3 歸屬母公司淨利",
+   "value": 4.17089,
+   "unit": " 億元",
+   "text": "4.17 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q3"
+  },
+  {
+   "id": "q2025s3_eps",
+   "sec": "季度",
+   "label": "2025Q3 EPS",
+   "value": 1.98,
+   "unit": " 元",
+   "text": "1.98 元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q3"
+  },
+  {
+   "id": "q2025s3_gm",
+   "sec": "季度",
+   "label": "2025Q3 毛利率",
+   "value": 15.966087,
+   "unit": "%",
+   "text": "16.0%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q3"
+  },
+  {
+   "id": "q2025s3_opm",
+   "sec": "季度",
+   "label": "2025Q3 營益率",
+   "value": 9.344278,
+   "unit": "%",
+   "text": "9.3%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q3"
+  },
+  {
+   "id": "q2025s3_npm",
+   "sec": "季度",
+   "label": "2025Q3 淨利率",
+   "value": 10.297276,
+   "unit": "%",
+   "text": "10.3%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q3"
+  },
+  {
+   "id": "q2025s3_yoy",
+   "sec": "季度",
+   "label": "2025Q3 營收年增",
+   "value": 22.962898,
+   "unit": "%",
+   "text": "+23.0%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q3"
+  },
+  {
+   "id": "q2025s3_qoq",
+   "sec": "季度",
+   "label": "2025Q3 營收季增",
+   "value": -0.388758,
+   "unit": "%",
+   "text": "-0.4%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q3"
+  },
+  {
+   "id": "q2025s4_rev",
+   "sec": "季度",
+   "label": "2025Q4 營收",
+   "value": 38.15406,
+   "unit": " 億元",
+   "text": "38.15 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q4"
+  },
+  {
+   "id": "q2025s4_gp",
+   "sec": "季度",
+   "label": "2025Q4 營業毛利",
+   "value": 6.83921,
+   "unit": " 億元",
+   "text": "6.84 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q4"
+  },
+  {
+   "id": "q2025s4_op",
+   "sec": "季度",
+   "label": "2025Q4 營業利益",
+   "value": 4.12013,
+   "unit": " 億元",
+   "text": "4.12 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q4"
+  },
+  {
+   "id": "q2025s4_ni",
+   "sec": "季度",
+   "label": "2025Q4 歸屬母公司淨利",
+   "value": 3.66613,
+   "unit": " 億元",
+   "text": "3.67 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q4"
+  },
+  {
+   "id": "q2025s4_eps",
+   "sec": "季度",
+   "label": "2025Q4 EPS",
+   "value": 1.27,
+   "unit": " 元",
+   "text": "1.27 元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q4"
+  },
+  {
+   "id": "q2025s4_gm",
+   "sec": "季度",
+   "label": "2025Q4 毛利率",
+   "value": 17.925248,
+   "unit": "%",
+   "text": "17.9%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q4"
+  },
+  {
+   "id": "q2025s4_opm",
+   "sec": "季度",
+   "label": "2025Q4 營益率",
+   "value": 10.798667,
+   "unit": "%",
+   "text": "10.8%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q4"
+  },
+  {
+   "id": "q2025s4_npm",
+   "sec": "季度",
+   "label": "2025Q4 淨利率",
+   "value": 9.608755,
+   "unit": "%",
+   "text": "9.6%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q4"
+  },
+  {
+   "id": "q2025s4_yoy",
+   "sec": "季度",
+   "label": "2025Q4 營收年增",
+   "value": 20.98316,
+   "unit": "%",
+   "text": "+21.0%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q4"
+  },
+  {
+   "id": "q2025s4_qoq",
+   "sec": "季度",
+   "label": "2025Q4 營收季增",
+   "value": -5.803585,
+   "unit": "%",
+   "text": "-5.8%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025Q4"
+  },
+  {
+   "id": "q2026s1_rev",
+   "sec": "季度",
+   "label": "2026Q1 營收",
+   "value": 44.92391,
+   "unit": " 億元",
+   "text": "44.92 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q1"
+  },
+  {
+   "id": "q2026s1_gp",
+   "sec": "季度",
+   "label": "2026Q1 營業毛利",
+   "value": 8.91608,
+   "unit": " 億元",
+   "text": "8.92 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q1"
+  },
+  {
+   "id": "q2026s1_op",
+   "sec": "季度",
+   "label": "2026Q1 營業利益",
+   "value": 5.98168,
+   "unit": " 億元",
+   "text": "5.98 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q1"
+  },
+  {
+   "id": "q2026s1_ni",
+   "sec": "季度",
+   "label": "2026Q1 歸屬母公司淨利",
+   "value": 4.79574,
+   "unit": " 億元",
+   "text": "4.80 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q1"
+  },
+  {
+   "id": "q2026s1_eps",
+   "sec": "季度",
+   "label": "2026Q1 EPS",
+   "value": 1.7,
+   "unit": " 元",
+   "text": "1.70 元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q1"
+  },
+  {
+   "id": "q2026s1_gm",
+   "sec": "季度",
+   "label": "2026Q1 毛利率",
+   "value": 19.84707,
+   "unit": "%",
+   "text": "19.8%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q1"
+  },
+  {
+   "id": "q2026s1_opm",
+   "sec": "季度",
+   "label": "2026Q1 營益率",
+   "value": 13.315137,
+   "unit": "%",
+   "text": "13.3%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q1"
+  },
+  {
+   "id": "q2026s1_npm",
+   "sec": "季度",
+   "label": "2026Q1 淨利率",
+   "value": 10.675251,
+   "unit": "%",
+   "text": "10.7%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q1"
+  },
+  {
+   "id": "q2026s1_yoy",
+   "sec": "季度",
+   "label": "2026Q1 營收年增",
+   "value": 18.355585,
+   "unit": "%",
+   "text": "+18.4%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q1"
+  },
+  {
+   "id": "q2026s1_qoq",
+   "sec": "季度",
+   "label": "2026Q1 營收季增",
+   "value": 17.743459,
+   "unit": "%",
+   "text": "+17.7%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q1"
+  },
+  {
+   "id": "q2026s2_rev",
+   "sec": "季度",
+   "label": "2026Q2 營收",
+   "value": 51.53773,
+   "unit": " 億元",
+   "text": "51.54 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q2"
+  },
+  {
+   "id": "q2026s2_gp",
+   "sec": "季度",
+   "label": "2026Q2 營業毛利",
+   "value": 9.32357,
+   "unit": " 億元",
+   "text": "9.32 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q2"
+  },
+  {
+   "id": "q2026s2_op",
+   "sec": "季度",
+   "label": "2026Q2 營業利益",
+   "value": 5.70572,
+   "unit": " 億元",
+   "text": "5.71 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q2"
+  },
+  {
+   "id": "q2026s2_ni",
+   "sec": "季度",
+   "label": "2026Q2 歸屬母公司淨利",
+   "value": 9.08586,
+   "unit": " 億元",
+   "text": "9.09 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q2"
+  },
+  {
+   "id": "q2026s2_eps",
+   "sec": "季度",
+   "label": "2026Q2 EPS",
+   "value": 3.21,
+   "unit": " 元",
+   "text": "3.21 元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q2"
+  },
+  {
+   "id": "q2026s2_gm",
+   "sec": "季度",
+   "label": "2026Q2 毛利率",
+   "value": 18.090766,
+   "unit": "%",
+   "text": "18.1%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q2"
+  },
+  {
+   "id": "q2026s2_opm",
+   "sec": "季度",
+   "label": "2026Q2 營益率",
+   "value": 11.070957,
+   "unit": "%",
+   "text": "11.1%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q2"
+  },
+  {
+   "id": "q2026s2_npm",
+   "sec": "季度",
+   "label": "2026Q2 淨利率",
+   "value": 17.629531,
+   "unit": "%",
+   "text": "17.6%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q2"
+  },
+  {
+   "id": "q2026s2_yoy",
+   "sec": "季度",
+   "label": "2026Q2 營收年增",
+   "value": 26.743956,
+   "unit": "%",
+   "text": "+26.7%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q2"
+  },
+  {
+   "id": "q2026s2_qoq",
+   "sec": "季度",
+   "label": "2026Q2 營收季增",
+   "value": 14.722272,
+   "unit": "%",
+   "text": "+14.7%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q2"
+  },
+  {
+   "id": "q2026s3_rev",
+   "sec": "季度",
+   "label": "2026Q3 營收",
+   "value": 58.60792,
+   "unit": " 億元",
+   "text": "58.61 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q3"
+  },
+  {
+   "id": "q2026s3_gp",
+   "sec": "季度",
+   "label": "2026Q3 營業毛利",
+   "value": 12.37674,
+   "unit": " 億元",
+   "text": "12.38 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q3"
+  },
+  {
+   "id": "q2026s3_op",
+   "sec": "季度",
+   "label": "2026Q3 營業利益",
+   "value": 8.68378,
+   "unit": " 億元",
+   "text": "8.68 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q3"
+  },
+  {
+   "id": "q2026s3_ni",
+   "sec": "季度",
+   "label": "2026Q3 歸屬母公司淨利",
+   "value": 7.06631,
+   "unit": " 億元",
+   "text": "7.07 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q3"
+  },
+  {
+   "id": "q2026s3_eps",
+   "sec": "季度",
+   "label": "2026Q3 EPS",
+   "value": 2.49,
+   "unit": " 元",
+   "text": "2.49 元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q3"
+  },
+  {
+   "id": "q2026s3_gm",
+   "sec": "季度",
+   "label": "2026Q3 毛利率",
+   "value": 21.117863,
+   "unit": "%",
+   "text": "21.1%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q3"
+  },
+  {
+   "id": "q2026s3_opm",
+   "sec": "季度",
+   "label": "2026Q3 營益率",
+   "value": 14.816735,
+   "unit": "%",
+   "text": "14.8%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q3"
+  },
+  {
+   "id": "q2026s3_npm",
+   "sec": "季度",
+   "label": "2026Q3 淨利率",
+   "value": 12.05692,
+   "unit": "%",
+   "text": "12.1%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q3"
+  },
+  {
+   "id": "q2026s3_yoy",
+   "sec": "季度",
+   "label": "2026Q3 營收年增",
+   "value": 44.6938,
+   "unit": "%",
+   "text": "+44.7%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q3"
+  },
+  {
+   "id": "q2026s3_qoq",
+   "sec": "季度",
+   "label": "2026Q3 營收季增",
+   "value": 13.718474,
+   "unit": "%",
+   "text": "+13.7%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026Q3"
+  },
+  {
+   "id": "y2021_rev",
+   "sec": "年度",
+   "label": "2021 年營收",
+   "value": 109.13154,
+   "unit": " 億元",
+   "text": "109.1 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2021"
+  },
+  {
+   "id": "y2021_eps",
+   "sec": "年度",
+   "label": "2021 年 EPS",
+   "value": 4.59,
+   "unit": " 元",
+   "text": "4.59 元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2021"
+  },
+  {
+   "id": "y2021_ni",
+   "sec": "年度",
+   "label": "2021 年歸屬母公司淨利",
+   "value": 8.19419,
+   "unit": " 億元",
+   "text": "8.2 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2021"
+  },
+  {
+   "id": "y2022_rev",
+   "sec": "年度",
+   "label": "2022 年營收",
+   "value": 104.40729,
+   "unit": " 億元",
+   "text": "104.4 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2022"
+  },
+  {
+   "id": "y2022_eps",
+   "sec": "年度",
+   "label": "2022 年 EPS",
+   "value": 8.02,
+   "unit": " 元",
+   "text": "8.02 元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2022"
+  },
+  {
+   "id": "y2022_ni",
+   "sec": "年度",
+   "label": "2022 年歸屬母公司淨利",
+   "value": 14.88045,
+   "unit": " 億元",
+   "text": "14.9 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2022"
+  },
+  {
+   "id": "y2022_epsg",
+   "sec": "年度",
+   "label": "2022 年 EPS 年增",
+   "value": 74.727669,
+   "unit": "%",
+   "text": "+74.7%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2022"
+  },
+  {
+   "id": "y2023_rev",
+   "sec": "年度",
+   "label": "2023 年營收",
+   "value": 106.55709,
+   "unit": " 億元",
+   "text": "106.6 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2023"
+  },
+  {
+   "id": "y2023_eps",
+   "sec": "年度",
+   "label": "2023 年 EPS",
+   "value": 3.39,
+   "unit": " 元",
+   "text": "3.39 元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2023"
+  },
+  {
+   "id": "y2023_ni",
+   "sec": "年度",
+   "label": "2023 年歸屬母公司淨利",
+   "value": 7.06306,
+   "unit": " 億元",
+   "text": "7.1 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2023"
+  },
+  {
+   "id": "y2023_epsg",
+   "sec": "年度",
+   "label": "2023 年 EPS 年增",
+   "value": -57.730673,
+   "unit": "%",
+   "text": "-57.7%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2023"
+  },
+  {
+   "id": "y2024_rev",
+   "sec": "年度",
+   "label": "2024 年營收",
+   "value": 121.41096,
+   "unit": " 億元",
+   "text": "121.4 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2024"
+  },
+  {
+   "id": "y2024_eps",
+   "sec": "年度",
+   "label": "2024 年 EPS",
+   "value": 4.52,
+   "unit": " 元",
+   "text": "4.52 元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2024"
+  },
+  {
+   "id": "y2024_ni",
+   "sec": "年度",
+   "label": "2024 年歸屬母公司淨利",
+   "value": 9.46798,
+   "unit": " 億元",
+   "text": "9.5 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2024"
+  },
+  {
+   "id": "y2024_epsg",
+   "sec": "年度",
+   "label": "2024 年 EPS 年增",
+   "value": 33.333333,
+   "unit": "%",
+   "text": "+33.3%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2024"
+  },
+  {
+   "id": "y2025_rev",
+   "sec": "年度",
+   "label": "2025 年營收",
+   "value": 157.27845,
+   "unit": " 億元",
+   "text": "157.3 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025"
+  },
+  {
+   "id": "y2025_eps",
+   "sec": "年度",
+   "label": "2025 年 EPS",
+   "value": 5.48,
+   "unit": " 元",
+   "text": "5.48 元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025"
+  },
+  {
+   "id": "y2025_ni",
+   "sec": "年度",
+   "label": "2025 年歸屬母公司淨利",
+   "value": 12.5267,
+   "unit": " 億元",
+   "text": "12.5 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025"
+  },
+  {
+   "id": "y2025_epsg",
+   "sec": "年度",
+   "label": "2025 年 EPS 年增",
+   "value": 21.238938,
+   "unit": "%",
+   "text": "+21.2%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2025"
+  },
+  {
+   "id": "cy_rev",
+   "sec": "年度",
+   "label": "2026 前 3 季累計營收",
+   "value": 155.06956,
+   "unit": " 億元",
+   "text": "155.1 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026 前 3 季"
+  },
+  {
+   "id": "cy_ni",
+   "sec": "年度",
+   "label": "2026 前 3 季累計歸屬母公司淨利",
+   "value": 20.94791,
+   "unit": " 億元",
+   "text": "20.9 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026 前 3 季"
+  },
+  {
+   "id": "cy_epsg",
+   "sec": "年度",
+   "label": "2026 前 3 季累計 EPS 年增",
+   "value": 75.771971,
+   "unit": "%",
+   "text": "+75.8%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb04",
+   "period": "2026 前 3 季"
+  },
+  {
+   "id": "equity",
+   "sec": "估值",
+   "label": "2026Q3 母公司業主權益",
+   "value": 186.55668,
+   "unit": " 億元",
+   "text": "186.6 億元",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb05",
+   "period": "2026Q3"
+  },
+  {
+   "id": "pbr",
+   "sec": "估值",
+   "label": "股價淨值比",
+   "value": 1.818907,
+   "unit": " 倍",
+   "text": "1.82 倍",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb05",
+   "period": "2026-12-24"
+  },
+  {
+   "id": "roe_ttm",
+   "sec": "估值",
+   "label": "ROE（近四季淨利 ÷ 期末母公司權益）",
+   "value": 13.193867,
+   "unit": "%",
+   "text": "13.2%",
+   "src": "https://mopsov.twse.com.tw/mops/web/t163sb05",
+   "period": "近四季"
+  },
+  {
+   "id": "prod_1",
+   "sec": "產品線",
+   "label": "資訊運算 營收占比（2025年第三季）",
+   "value": 27.0,
+   "unit": "%",
+   "text": "27%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2025年第三季"
+  },
+  {
+   "id": "prod_2",
+   "sec": "產品線",
+   "label": "電源 營收占比（2025年第三季）",
+   "value": 14.0,
+   "unit": "%",
+   "text": "14%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2025年第三季"
+  },
+  {
+   "id": "prod_3",
+   "sec": "產品線",
+   "label": "代工 營收占比（2025年第三季）",
+   "value": 12.0,
+   "unit": "%",
+   "text": "12%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2025年第三季"
+  },
+  {
+   "id": "prod_4",
+   "sec": "產品線",
+   "label": "通訊 營收占比（2025年第三季）",
+   "value": 23.0,
+   "unit": "%",
+   "text": "23%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2025年第三季"
+  },
+  {
+   "id": "prod_5",
+   "sec": "產品線",
+   "label": "消費性市場 營收占比（2025年第三季）",
+   "value": 3.0,
+   "unit": "%",
+   "text": "3%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2025年第三季"
+  },
+  {
+   "id": "prod_6",
+   "sec": "產品線",
+   "label": "背光 營收占比（2025年第三季）",
+   "value": 0.53,
+   "unit": "%",
+   "text": "0.5%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2025年第三季"
+  },
+  {
+   "id": "prod_7",
+   "sec": "產品線",
+   "label": "其他 營收占比（2025年第三季）",
+   "value": 20.0,
+   "unit": "%",
+   "text": "20%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2025年第三季"
+  },
+  {
+   "id": "prod_8",
+   "sec": "產品線",
+   "label": "資訊運算 營收占比（2026年第二季）",
+   "value": 31.0,
+   "unit": "%",
+   "text": "31%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第二季"
+  },
+  {
+   "id": "prod_9",
+   "sec": "產品線",
+   "label": "電源 營收占比（2026年第二季）",
+   "value": 16.0,
+   "unit": "%",
+   "text": "16%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第二季"
+  },
+  {
+   "id": "prod_10",
+   "sec": "產品線",
+   "label": "代工 營收占比（2026年第二季）",
+   "value": 13.0,
+   "unit": "%",
+   "text": "13%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第二季"
+  },
+  {
+   "id": "prod_11",
+   "sec": "產品線",
+   "label": "通訊 營收占比（2026年第二季）",
+   "value": 21.0,
+   "unit": "%",
+   "text": "21%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第二季"
+  },
+  {
+   "id": "prod_12",
+   "sec": "產品線",
+   "label": "消費性市場 營收占比（2026年第二季）",
+   "value": 2.0,
+   "unit": "%",
+   "text": "2%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第二季"
+  },
+  {
+   "id": "prod_13",
+   "sec": "產品線",
+   "label": "背光 營收占比（2026年第二季）",
+   "value": 0.81,
+   "unit": "%",
+   "text": "0.8%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第二季"
+  },
+  {
+   "id": "prod_14",
+   "sec": "產品線",
+   "label": "其他 營收占比（2026年第二季）",
+   "value": 16.0,
+   "unit": "%",
+   "text": "16%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第二季"
+  },
+  {
+   "id": "prod_15",
+   "sec": "產品線",
+   "label": "資訊運算 營收占比（2026年第三季）",
+   "value": 29.0,
+   "unit": "%",
+   "text": "29%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第三季"
+  },
+  {
+   "id": "prod_16",
+   "sec": "產品線",
+   "label": "電源 營收占比（2026年第三季）",
+   "value": 19.0,
+   "unit": "%",
+   "text": "19%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第三季"
+  },
+  {
+   "id": "prod_17",
+   "sec": "產品線",
+   "label": "代工 營收占比（2026年第三季）",
+   "value": 13.0,
+   "unit": "%",
+   "text": "13%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第三季"
+  },
+  {
+   "id": "prod_18",
+   "sec": "產品線",
+   "label": "通訊 營收占比（2026年第三季）",
+   "value": 19.0,
+   "unit": "%",
+   "text": "19%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第三季"
+  },
+  {
+   "id": "prod_19",
+   "sec": "產品線",
+   "label": "消費性市場 營收占比（2026年第三季）",
+   "value": 3.0,
+   "unit": "%",
+   "text": "3%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第三季"
+  },
+  {
+   "id": "prod_21",
+   "sec": "產品線",
+   "label": "其他 營收占比（2026年第三季）",
+   "value": 16.0,
+   "unit": "%",
+   "text": "16%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第三季"
+  },
+  {
+   "id": "prod_22",
+   "sec": "產品線",
+   "label": "陶瓷電容(MLCC) 營收占比（2025年第三季）",
+   "value": 43.0,
+   "unit": "%",
+   "text": "43%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2025年第三季"
+  },
+  {
+   "id": "prod_23",
+   "sec": "產品線",
+   "label": "固態電容(SCP) 營收占比（2025年第三季）",
+   "value": 30.0,
+   "unit": "%",
+   "text": "30%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2025年第三季"
+  },
+  {
+   "id": "prod_24",
+   "sec": "產品線",
+   "label": "電解電容(ECP) 營收占比（2025年第三季）",
+   "value": 9.0,
+   "unit": "%",
+   "text": "9%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2025年第三季"
+  },
+  {
+   "id": "prod_25",
+   "sec": "產品線",
+   "label": "半導體 營收占比（2025年第三季）",
+   "value": 8.0,
+   "unit": "%",
+   "text": "8%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2025年第三季"
+  },
+  {
+   "id": "prod_26",
+   "sec": "產品線",
+   "label": "發光二極體 營收占比（2025年第三季）",
+   "value": 2.0,
+   "unit": "%",
+   "text": "2%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2025年第三季"
+  },
+  {
+   "id": "prod_27",
+   "sec": "產品線",
+   "label": "其他 營收占比（2025年第三季）",
+   "value": 8.0,
+   "unit": "%",
+   "text": "8%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2025年第三季"
+  },
+  {
+   "id": "prod_28",
+   "sec": "產品線",
+   "label": "陶瓷電容(MLCC) 營收占比（2026年第二季）",
+   "value": 46.0,
+   "unit": "%",
+   "text": "46%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第二季"
+  },
+  {
+   "id": "prod_29",
+   "sec": "產品線",
+   "label": "固態電容(SCP) 營收占比（2026年第二季）",
+   "value": 31.0,
+   "unit": "%",
+   "text": "31%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第二季"
+  },
+  {
+   "id": "prod_30",
+   "sec": "產品線",
+   "label": "電解電容(ECP) 營收占比（2026年第二季）",
+   "value": 9.0,
+   "unit": "%",
+   "text": "9%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第二季"
+  },
+  {
+   "id": "prod_31",
+   "sec": "產品線",
+   "label": "半導體 營收占比（2026年第二季）",
+   "value": 6.0,
+   "unit": "%",
+   "text": "6%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第二季"
+  },
+  {
+   "id": "prod_32",
+   "sec": "產品線",
+   "label": "發光二極體 營收占比（2026年第二季）",
+   "value": 2.0,
+   "unit": "%",
+   "text": "2%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第二季"
+  },
+  {
+   "id": "prod_33",
+   "sec": "產品線",
+   "label": "其他 營收占比（2026年第二季）",
+   "value": 6.0,
+   "unit": "%",
+   "text": "6%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第二季"
+  },
+  {
+   "id": "prod_34",
+   "sec": "產品線",
+   "label": "陶瓷電容(MLCC) 營收占比（2026年第三季）",
+   "value": 52.0,
+   "unit": "%",
+   "text": "52%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第三季"
+  },
+  {
+   "id": "prod_35",
+   "sec": "產品線",
+   "label": "固態電容(SCP) 營收占比（2026年第三季）",
+   "value": 26.0,
+   "unit": "%",
+   "text": "26%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第三季"
+  },
+  {
+   "id": "prod_36",
+   "sec": "產品線",
+   "label": "電解電容(ECP) 營收占比（2026年第三季）",
+   "value": 9.0,
+   "unit": "%",
+   "text": "9%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第三季"
+  },
+  {
+   "id": "prod_37",
+   "sec": "產品線",
+   "label": "半導體 營收占比（2026年第三季）",
+   "value": 5.0,
+   "unit": "%",
+   "text": "5%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第三季"
+  },
+  {
+   "id": "prod_38",
+   "sec": "產品線",
+   "label": "發光二極體 營收占比（2026年第三季）",
+   "value": 2.0,
+   "unit": "%",
+   "text": "2%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第三季"
+  },
+  {
+   "id": "prod_39",
+   "sec": "產品線",
+   "label": "其他 營收占比（2026年第三季）",
+   "value": 6.0,
+   "unit": "%",
+   "text": "6%",
+   "src": "https://mopsov.twse.com.tw/nas/STR/309020261110M001.pdf",
+   "period": "2026年第三季"
+  }
+ ],
+ "tables": {
+  "quarters": {
+   "title": "季度表（單季；公開資訊觀測站綜合損益表，累計相減）",
+   "cols": [
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+   ],
+   "rows": [
+    {
+     "label": "營收（億元）",
+     "cells": [
+      "q2024s4_rev",
+      "q2025s1_rev",
+      "q2025s2_rev",
+      "q2025s3_rev",
+      "q2025s4_rev",
+      "q2026s1_rev",
+      "q2026s2_rev",
+      "q2026s3_rev"
+     ]
+    },
+    {
+     "label": "營業毛利（億元）",
+     "cells": [
+      "q2024s4_gp",
+      "q2025s1_gp",
+      "q2025s2_gp",
+      "q2025s3_gp",
+      "q2025s4_gp",
+      "q2026s1_gp",
+      "q2026s2_gp",
+      "q2026s3_gp"
+     ]
+    },
+    {
+     "label": "營業利益（億元）",
+     "cells": [
+      "q2024s4_op",
+      "q2025s1_op",
+      "q2025s2_op",
+      "q2025s3_op",
+      "q2025s4_op",
+      "q2026s1_op",
+      "q2026s2_op",
+      "q2026s3_op"
+     ]
+    },
+    {
+     "label": "歸屬母公司淨利（億元）",
+     "cells": [
+      "q2024s4_ni",
+      "q2025s1_ni",
+      "q2025s2_ni",
+      "q2025s3_ni",
+      "q2025s4_ni",
+      "q2026s1_ni",
+      "q2026s2_ni",
+      "q2026s3_ni"
+     ]
+    },
+    {
+     "label": "EPS（元）",
+     "cells": [
+      "q2024s4_eps",
+      "q2025s1_eps",
+      "q2025s2_eps",
+      "q2025s3_eps",
+      "q2025s4_eps",
+      "q2026s1_eps",
+      "q2026s2_eps",
+      "q2026s3_eps"
+     ]
+    },
+    {
+     "label": "毛利率",
+     "cells": [
+      "q2024s4_gm",
+      "q2025s1_gm",
+      "q2025s2_gm",
+      "q2025s3_gm",
+      "q2025s4_gm",
+      "q2026s1_gm",
+      "q2026s2_gm",
+      "q2026s3_gm"
+     ]
+    },
+    {
+     "label": "營益率",
+     "cells": [
+      "q2024s4_opm",
+      "q2025s1_opm",
+      "q2025s2_opm",
+      "q2025s3_opm",
+      "q2025s4_opm",
+      "q2026s1_opm",
+      "q2026s2_opm",
+      "q2026s3_opm"
+     ]
+    },
+    {
+     "label": "淨利率",
+     "cells": [
+      "q2024s4_npm",
+      "q2025s1_npm",
+      "q2025s2_npm",
+      "q2025s3_npm",
+      "q2025s4_npm",
+      "q2026s1_npm",
+      "q2026s2_npm",
+      "q2026s3_npm"
+     ]
+    },
+    {
+     "label": "營收年增",
+     "cells": [
+      null,
+      null,
+      null,
+      "q2025s3_yoy",
+      "q2025s4_yoy",
+      "q2026s1_yoy",
+      "q2026s2_yoy",
+      "q2026s3_yoy"
+     ]
+    },
+    {
+     "label": "營收季增",
+     "cells": [
+      "q2024s4_qoq",
+      "q2025s1_qoq",
+      "q2025s2_qoq",
+      "q2025s3_qoq",
+      "q2025s4_qoq",
+      "q2026s1_qoq",
+      "q2026s2_qoq",
+      "q2026s3_qoq"
+     ]
+    }
+   ]
+  },
+  "fin": {
+   "title": "摘要財務表",
+   "cols": [
+    "2023",
+    "2024",
+    "2025",
+    "2026 前 3 季"
+   ],
+   "rows": [
+    {
+     "label": "營收（億元）",
+     "cells": [
+      "y2023_rev",
+      "y2024_rev",
+      "y2025_rev",
+      "cy_rev"
+     ]
+    },
+    {
+     "label": "歸屬母公司淨利（億元）",
+     "cells": [
+      "y2023_ni",
+      "y2024_ni",
+      "y2025_ni",
+      "cy_ni"
+     ]
+    },
+    {
+     "label": "EPS（元）",
+     "cells": [
+      "y2023_eps",
+      "y2024_eps",
+      "y2025_eps",
+      "eps_q"
+     ]
+    },
+    {
+     "label": "EPS 年增",
+     "cells": [
+      "y2023_epsg",
+      "y2024_epsg",
+      "y2025_epsg",
+      "cy_epsg"
+     ]
+    }
+   ]
+  },
+  "valuation": {
+   "title": "估值與報酬（不含目標價；位階看河流圖）",
+   "cols": [
+    "數值"
+   ],
+   "rows": [
+    {
+     "label": "本益比（TTM）",
+     "cells": [
+      "pe_ttm"
+     ]
+    },
+    {
+     "label": "股價淨值比",
+     "cells": [
+      "pbr"
+     ]
+    },
+    {
+     "label": "ROE（近四季）",
+     "cells": [
+      "roe_ttm"
+     ]
+    },
+    {
+     "label": "殖利率",
+     "cells": [
+      null
+     ]
+    }
+   ]
+  },
+  "returns": {
+   "title": "報酬（絕對／相對加權指數）",
+   "cols": [
+    "1 個月",
+    "3 個月",
+    "12 個月"
+   ],
+   "rows": [
+    {
+     "label": "漲跌幅",
+     "cells": [
+      "ret_1m",
+      "ret_3m",
+      null
+     ]
+    },
+    {
+     "label": "相對加權指數（百分點）",
+     "cells": [
+      "rel_1m",
+      "rel_3m",
+      null
+     ]
+    }
+   ]
+  },
+  "products": {
+   "title": "產品線營收占比（法說簡報）",
+   "cols": [
+    "占比"
+   ],
+   "rows": [
+    {
+     "label": "資訊運算（2025年第三季）",
+     "cells": [
+      "prod_1"
+     ]
+    },
+    {
+     "label": "電源（2025年第三季）",
+     "cells": [
+      "prod_2"
+     ]
+    },
+    {
+     "label": "代工（2025年第三季）",
+     "cells": [
+      "prod_3"
+     ]
+    },
+    {
+     "label": "通訊（2025年第三季）",
+     "cells": [
+      "prod_4"
+     ]
+    },
+    {
+     "label": "消費性市場（2025年第三季）",
+     "cells": [
+      "prod_5"
+     ]
+    },
+    {
+     "label": "背光（2025年第三季）",
+     "cells": [
+      "prod_6"
+     ]
+    },
+    {
+     "label": "其他（2025年第三季）",
+     "cells": [
+      "prod_7"
+     ]
+    },
+    {
+     "label": "資訊運算（2026年第二季）",
+     "cells": [
+      "prod_8"
+     ]
+    },
+    {
+     "label": "電源（2026年第二季）",
+     "cells": [
+      "prod_9"
+     ]
+    },
+    {
+     "label": "代工（2026年第二季）",
+     "cells": [
+      "prod_10"
+     ]
+    },
+    {
+     "label": "通訊（2026年第二季）",
+     "cells": [
+      "prod_11"
+     ]
+    },
+    {
+     "label": "消費性市場（2026年第二季）",
+     "cells": [
+      "prod_12"
+     ]
+    },
+    {
+     "label": "背光（2026年第二季）",
+     "cells": [
+      "prod_13"
+     ]
+    },
+    {
+     "label": "其他（2026年第二季）",
+     "cells": [
+      "prod_14"
+     ]
+    },
+    {
+     "label": "資訊運算（2026年第三季）",
+     "cells": [
+      "prod_15"
+     ]
+    },
+    {
+     "label": "電源（2026年第三季）",
+     "cells": [
+      "prod_16"
+     ]
+    },
+    {
+     "label": "代工（2026年第三季）",
+     "cells": [
+      "prod_17"
+     ]
+    },
+    {
+     "label": "通訊（2026年第三季）",
+     "cells": [
+      "prod_18"
+     ]
+    },
+    {
+     "label": "消費性市場（2026年第三季）",
+     "cells": [
+      "prod_19"
+     ]
+    },
+    {
+     "label": "其他（2026年第三季）",
+     "cells": [
+      "prod_21"
+     ]
+    },
+    {
+     "label": "陶瓷電容(MLCC)（2025年第三季）",
+     "cells": [
+      "prod_22"
+     ]
+    },
+    {
+     "label": "固態電容(SCP)（2025年第三季）",
+     "cells": [
+      "prod_23"
+     ]
+    },
+    {
+     "label": "電解電容(ECP)（2025年第三季）",
+     "cells": [
+      "prod_24"
+     ]
+    },
+    {
+     "label": "半導體（2025年第三季）",
+     "cells": [
+      "prod_25"
+     ]
+    },
+    {
+     "label": "發光二極體（2025年第三季）",
+     "cells": [
+      "prod_26"
+     ]
+    },
+    {
+     "label": "其他（2025年第三季）",
+     "cells": [
+      "prod_27"
+     ]
+    },
+    {
+     "label": "陶瓷電容(MLCC)（2026年第二季）",
+     "cells": [
+      "prod_28"
+     ]
+    },
+    {
+     "label": "固態電容(SCP)（2026年第二季）",
+     "cells": [
+      "prod_29"
+     ]
+    },
+    {
+     "label": "電解電容(ECP)（2026年第二季）",
+     "cells": [
+      "prod_30"
+     ]
+    },
+    {
+     "label": "半導體（2026年第二季）",
+     "cells": [
+      "prod_31"
+     ]
+    },
+    {
+     "label": "發光二極體（2026年第二季）",
+     "cells": [
+      "prod_32"
+     ]
+    },
+    {
+     "label": "其他（2026年第二季）",
+     "cells": [
+      "prod_33"
+     ]
+    },
+    {
+     "label": "陶瓷電容(MLCC)（2026年第三季）",
+     "cells": [
+      "prod_34"
+     ]
+    },
+    {
+     "label": "固態電容(SCP)（2026年第三季）",
+     "cells": [
+      "prod_35"
+     ]
+    },
+    {
+     "label": "電解電容(ECP)（2026年第三季）",
+     "cells": [
+      "prod_36"
+     ]
+    },
+    {
+     "label": "半導體（2026年第三季）",
+     "cells": [
+      "prod_37"
+     ]
+    },
+    {
+     "label": "發光二極體（2026年第三季）",
+     "cells": [
+      "prod_38"
+     ]
+    },
+    {
+     "label": "其他（2026年第三季）",
+     "cells": [
+      "prod_39"
+     ]
+    }
+   ]
+  }
+ },
+ "chart": {
+  "rev_eps": [
+   {
+    "period": "2021",
+    "rev_id": "y2021_rev",
+    "eps_id": "y2021_eps"
+   },
+   {
+    "period": "2022",
+    "rev_id": "y2022_rev",
+    "eps_id": "y2022_eps"
+   },
+   {
+    "period": "2023",
+    "rev_id": "y2023_rev",
+    "eps_id": "y2023_eps"
+   },
+   {
+    "period": "2024",
+    "rev_id": "y2024_rev",
+    "eps_id": "y2024_eps"
+   },
+   {
+    "period": "2025",
+    "rev_id": "y2025_rev",
+    "eps_id": "y2025_eps"
+   }
+  ],
+  "milestones": []
+ }
+}
