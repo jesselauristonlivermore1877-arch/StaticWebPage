@@ -9,10 +9,15 @@ name: 組合自動掃描
 on:
   schedule:
     - cron: "13 2 * * 6"      # 台北週六 10:13
+    - cron: "43 13 * * *"     # 台北每天 21:43：data/txf 有比上次掃描更新的 K 棒才跑，沒有就停在 gate（12-26：週六那班早於每週 K 棒放進來，會慢一週）
   workflow_dispatch:
     inputs:
       end:
         description: "資料尾（YYYY-MM-DD；空白＝自動取 data/txf 最後一天；2026-11-28＝E103 驗收口徑）"
+        required: false
+        default: ""
+      force:
+        description: "填 1＝不管有沒有新 K 棒都跑"
         required: false
         default: ""
 
@@ -23,7 +28,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - id: g
+        name: 有沒有比上次掃描新的 K 棒
+        env:
+          TOK: ${{ secrets.CODE_REPO_TOKEN }}
+          FORCE: ${{ github.event.inputs.force }}
+          END: ${{ github.event.inputs.end }}
+        run: |
+          API=https://api.github.com/repos/jesselauristonlivermore1877-arch/CustomerServiceANDSales/commits
+          last() { curl -fsS --retry 3 -H "authorization: Bearer $TOK" "$API?sha=main&per_page=1&path=$1" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d[0]['commit']['committer']['date'] if d else '')"; }
+          K=$(last data/txf); S=$(last research/combo_scan/weekly/last_run.txt)
+          go=0
+          if [ "$(TZ=Asia/Taipei date +%u)" = 6 ] || [ -n "$FORCE$END" ]; then go=1; fi
+          [ -n "$K" ] || { echo "::error::查不到 K 棒更新時間"; exit 1; }
+          if [ -z "$S" ] || [[ "$K" > "$S" ]]; then go=1; fi
+          echo "K 棒更新 $K；上次掃描 $S；go=$go"
+          echo "go=$go" >> "$GITHUB_OUTPUT"
   run:
+    needs: gate
+    if: needs.gate.outputs.go == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 75   # 12-23 W：加 E186 面板（e103_mode＋e186_panel）
     steps:
