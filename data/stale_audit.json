@@ -1,8 +1,6 @@
 {
- "asof": "2026-12-26 12:31",
- "first_stale": {
-  "docs/data/lock_date/tail_combo.json|尾部相依現行組合（程式績效）": "2026-12-26"
- },
+ "asof": "2026-12-26 12:53",
+ "first_stale": {},
  "rows": [
   {
    "name": "新聞重要度評分（M18＋M22，週報必收 Top 10 依據）",
@@ -4442,6 +4440,101 @@
    "block_streak": null
   },
   {
+   "name": "EDM 選擇權三大法人・外資選擇權〔opt_cp〕",
+   "path": "docs/data/pick_edm.json#opt_cp",
+   "date": "2026-12-24",
+   "freq": "evx",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 2,
+   "stale": false,
+   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
+   "note": "12-26 E245（第一班 daily.yml 正式出卡後改 td）：期權・選擇權三大法人買權、賣權淨部位（tools/opt_edm.py；期交所原始檔重算，沒過不出）；tools/pick_edm.py 接 more[]，前端「期權」類；",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "paused": false,
+   "cid": "pick_edm",
+   "block_streak": null
+  },
+  {
+   "name": "EDM 三大法人期貨・外資台指期〔opt_fut〕",
+   "path": "docs/data/pick_edm.json#opt_fut",
+   "date": "2026-12-24",
+   "freq": "evx",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 2,
+   "stale": false,
+   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
+   "note": "12-26 E245（第一班 daily.yml 正式出卡後改 td）：期權・三大法人期貨淨未平倉與單日增減（tools/opt_edm.py；期交所原始檔重算，沒過不出）；tools/pick_edm.py 接 more[]，前端「期權」類；",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "paused": false,
+   "cid": "pick_edm",
+   "block_streak": null
+  },
+  {
+   "name": "EDM 夜盤三大法人・外資夜盤〔opt_night〕",
+   "path": "docs/data/pick_edm.json#opt_night",
+   "date": "2026-12-24",
+   "freq": "evx",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 2,
+   "stale": false,
+   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
+   "note": "12-26 E245（第一班 daily.yml 正式出卡後改 td）：期權・夜盤外資大台、買權、賣權買賣淨額（tools/opt_edm.py；期交所原始檔重算，沒過不出）；tools/pick_edm.py 接 more[]，前端「期權」類；",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "paused": false,
+   "cid": "pick_edm",
+   "block_streak": null
+  },
+  {
+   "name": "EDM 散戶多空比・P/C 比・散戶小台〔opt_retail〕",
+   "path": "docs/data/pick_edm.json#opt_retail",
+   "date": "2026-12-24",
+   "freq": "evx",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 2,
+   "stale": false,
+   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
+   "note": "12-26 E245（第一班 daily.yml 正式出卡後改 td）：期權・散戶多空比＋Put/Call 比近 20 個交易日（tools/opt_edm.py；期交所原始檔重算，沒過不出）；tools/pick_edm.py 接 more[]，前端「期權」類；",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "paused": false,
+   "cid": "pick_edm",
+   "block_streak": null
+  },
+  {
+   "name": "EDM 週選月選未平倉・月選未平倉最多〔opt_wall〕",
+   "path": "docs/data/pick_edm.json#opt_wall",
+   "date": "2026-12-24",
+   "freq": "evx",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 2,
+   "stale": false,
+   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
+   "note": "12-26 E245（第一班 daily.yml 正式出卡後改 td）：期權・週選、月選未平倉最多的履約價（tools/opt_edm.py；期交所原始檔重算，沒過不出）；tools/pick_edm.py 接 more[]，前端「期權」類；",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "paused": false,
+   "cid": "pick_edm",
+   "block_streak": null
+  },
+  {
    "name": "EDM 本益比位階・整體本益比〔pe_hist〕",
    "path": "docs/data/pick_edm.json#pe_hist",
    "date": "2026-12-24",
@@ -6154,18 +6247,16 @@
   {
    "name": "尾部相依現行組合（程式績效）",
    "path": "docs/data/lock_date/tail_combo.json",
-   "date": null,
+   "date": "2026-12-25",
    "freq": "wk",
    "allow": 0,
-   "lag_td": null,
-   "days": null,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "W 每週 tools/tail_combo.py（perf_legs）→ 雲端 build_web 複製",
    "who": "W",
    "note": "",
-   "why": [
-    "讀不到內容日期（docs/data/lock_date/tail_combo.json key:date）"
-   ],
+   "why": [],
    "cid": "tail_combo",
    "allow_until": null,
    "paused": false
@@ -7438,7 +7529,7 @@
    "paused": false
   }
  ],
- "n_stale": 1,
+ "n_stale": 0,
  "tg_day": "2026-12-26",
  "fp": {
   "insider_mp": {
@@ -7451,5 +7542,5 @@
   }
  },
  "unmanaged": [],
- "tg_red": true
+ "tg_red": false
 }
