@@ -132,6 +132,9 @@ jobs:
           for u in before["users"]: print("  %s 訂閱 %s｜在線 %d" % (P.tag(u["id"]), P.subs(u["subs"]), u["online"]))
           print("  策略：", P.strat(before["strategies"]))
           ids = {u["id"] for u in before["users"]}
+          # 12-27：這是只有 GEA5、GEA6 時的舊流程，會把訂閱改回只剩兩支 → 已經上架別的策略就停
+          more = [x for x in before["strategies"] if x["listed"] and x["code"] not in ("GEA5", "GEA6")]
+          if more: raise SystemExit("✗ 中繼上另有 %d 支已上架 → 舊流程不再使用，不動任何設定" % len(more))
           for c in ("GEA5", "GEA6"):
               r = call("/admin/strategy?ch=gea&code=" + c, {"listed": True}); print("✓ 上架 1 支 →", r["strategy"]["listed"])
           for i in ("w_office", "evans_nb"):
@@ -213,6 +216,9 @@ jobs:
           have = {x["code"]: x for x in before["strategies"]}
           miss = [c for c in NEW if c not in have]
           if miss: raise SystemExit("✗ 中繼還沒登記（S 還沒送過）：%d 支 → 不動任何設定（哪幾支看管理頁）" % len(miss))
+          # 12-27：26 支以外已經有上架的（之後新上架的策略）→ 停，免得這個舊流程把它們改回下架、訂閱改回 26 支
+          more = [x for x in before["strategies"] if x["listed"] and x["code"] not in NEW]
+          if more: raise SystemExit("✗ 中繼上有 %d 支不在這 26 支內的策略已上架 → 不動任何設定（哪幾支看管理頁）" % len(more))
           for c in NEW:
               if not have[c]["listed"]:
                   r = call("/admin/strategy?ch=gea&code=" + c, {"listed": True}); print("✓ 上架 1 支 →", r["strategy"]["listed"])
