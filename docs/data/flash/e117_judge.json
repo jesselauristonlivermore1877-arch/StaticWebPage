@@ -1,25 +1,25 @@
 {
-"asof": "2026-12-26T06:32+00:00",
+"asof": "2026-12-26T08:02+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。同一事件第一次出現就定版，之後改判 ver+1、舊版留 hist；boot＝影子開跑當下已在的卡（first_seen 不是真的首見，事後打分不算）。",
 "count": {
-"events": 325,
-"judged": 95,
+"events": 330,
+"judged": 97,
 "tg_candidate": 3,
-"new": 0,
+"new": 5,
 "rejudged": 2
 },
 "by_rule": {
-"R00": {
-"n": 51,
+"R03+R14": {
+"n": 4,
 "dir": {
-"unknown": 51
+"neg": 4
 }
 },
-"R09": {
-"n": 3,
+"R00": {
+"n": 53,
 "dir": {
-"neutral": 3
+"unknown": 53
 }
 },
 "R07": {
@@ -46,10 +46,10 @@
 "mixed": 2
 }
 },
-"R03+R14": {
-"n": 3,
+"R09": {
+"n": 2,
 "dir": {
-"neg": 3
+"neutral": 2
 }
 },
 "R08": {
@@ -66,6 +66,154 @@
 }
 },
 "events": [
+{
+"id": "J12261602-000",
+"first_seen": "2026-12-26T08:02+00:00",
+"boot": null,
+"keys": [
+"資安警報+1！雄獅旅遊重訊：部分系統遭異常存取|產業動態|財經",
+"雄獅旅遊(2731)爆資安事件！急發重訊證實「部分系統遭異常存取」…旅遊行程有受",
+"雄獅旅遊爆資安事件！急發重訊：部分系統遭異常存取"
+],
+"ver": 1,
+"hist": [],
+"title": "雄獅旅遊爆資安事件！急發重訊：部分系統遭異常存取",
+"title_en": null,
+"src": "中時新聞網",
+"u": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA2dlJPY1UyVEhBNFNMSWtJU1hncVpvb0hDZE4yUHhieDN5ZFgtWmprYVlqQldjS2ktNW5ZM2gzOUVndlRKLVFXclEtYTNTQ2hEWjdkRFhOZ2tfd3lHbU9YNlpjMTBzd21hb0tCQzFR?oc=5",
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"2731"
+],
+"latest": "2026-12-26T07:05+00:00",
+"last_seen": "2026-12-26T08:02+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "2731",
+"name": "雄獅",
+"market": "",
+"role": "direct",
+"dir": "neg"
+},
+{
+"code": "",
+"name": "資安族群（9 家）",
+"market": "",
+"role": "sector",
+"dir": "pos",
+"theme": true,
+"members": [
+"3029",
+"3147",
+"6221",
+"6690",
+"6697",
+"7714",
+"7747",
+"7765",
+"8099"
+]
+}
+],
+"judge_conf": 55,
+"judge_conf_lv": "中",
+"judge_why": "R03+R14：資安事件→個股短線偏空；10 個交易日內同類 4 起→資安族群偏多（題材）",
+"judge_rule": "R03+R14",
+"judge_plus": [],
+"judge_ts": "2026-12-26T08:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12261602-001",
+"first_seen": "2026-12-26T08:02+00:00",
+"boot": null,
+"keys": [
+"中國準備反擊川普晶片管制？專家揭北京恐斷供「AI命脈」原料：供應鏈緊張了|張大任"
+],
+"ver": 0,
+"hist": [],
+"title": "中國準備反擊川普晶片管制？專家揭北京恐斷供「AI命脈」原料：供應鏈緊張了 | 張大任 | 新聞",
+"title_en": null,
+"src": "風傳媒",
+"u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1uNFkzWG1zNGwzd3I4LXdILWVZbzFqb3l1Tmswal9JSW1OMG1zWWJFQ0NEZmtZZE9iWC1Zb29xR0JhWnprdEpLb3FjblUwdw?oc=5",
+"score": 18,
+"official": false,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-25T15:44+00:00",
+"last_seen": "2026-12-26T08:02+00:00"
+},
+{
+"id": "J12261602-002",
+"first_seen": "2026-12-26T08:02+00:00",
+"boot": null,
+"keys": [
+"晶豪科網路資訊安全事件已採取必要防護及風險控管措施",
+"晶豪科（3006）本公司網路資訊安全事件說明"
+],
+"ver": 0,
+"hist": [],
+"title": "晶豪科網路資訊安全事件 已採取必要防護及風險控管措施",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5612/9963615",
+"score": 16,
+"official": false,
+"n_src": 2,
+"codes": [
+"3006"
+],
+"latest": "2026-12-26T15:50+08:00",
+"last_seen": "2026-12-26T08:02+00:00"
+},
+{
+"id": "J12261602-003",
+"first_seen": "2026-12-26T08:02+00:00",
+"boot": null,
+"keys": [
+"成下個巨大？美強迫勞動清單首納台自行車業者嘆：歐盟也快上路躲不過"
+],
+"ver": 0,
+"hist": [],
+"title": "成下個巨大？美強迫勞動清單首納台自行車 業者嘆：歐盟也快上路躲不過",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5612/9963593",
+"score": 16,
+"official": false,
+"n_src": 2,
+"codes": [],
+"latest": "2026-12-26T15:18+08:00",
+"last_seen": "2026-12-26T08:02+00:00"
+},
+{
+"id": "J12261602-004",
+"first_seen": "2026-12-26T08:02+00:00",
+"boot": null,
+"keys": [
+"雄獅系統遭異常存取已更新防護機制"
+],
+"ver": 0,
+"hist": [],
+"title": "雄獅系統遭異常存取 已更新防護機制",
+"title_en": null,
+"src": "中央社",
+"u": "https://www.cna.com.tw/news/afe/202612260078.aspx",
+"score": 16,
+"official": false,
+"n_src": 2,
+"codes": [],
+"latest": "2026-12-26T07:15+00:00",
+"last_seen": "2026-12-26T08:02+00:00"
+},
 {
 "id": "J12261417-000",
 "first_seen": "2026-12-26T06:17+00:00",
@@ -85,7 +233,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T12:00+08:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12261417-001",
@@ -105,7 +253,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-26T03:40+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12261322-000",
@@ -152,7 +300,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T22:22+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12261257-001",
@@ -193,7 +341,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-25T07:52+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12261217-001",
@@ -213,7 +361,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-25T00:31+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12261217-002",
@@ -233,7 +381,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-25T00:12+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12261142-000",
@@ -299,7 +447,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-25T08:35+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12261112-000",
@@ -319,7 +467,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-25T16:00+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12261037-000",
@@ -339,7 +487,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-25T21:42+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12261027-000",
@@ -361,7 +509,7 @@
 "2357"
 ],
 "latest": "2026-12-26T09:00+08:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12260832-000",
@@ -403,7 +551,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-25T16:37+08:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12260716-000",
@@ -493,7 +641,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-25T21:30+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12260402-001",
@@ -537,7 +685,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-25T16:30+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12260157-001",
@@ -559,7 +707,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-24T23:41+00:00",
-"last_seen": "2026-12-25T23:02+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12260107-000",
@@ -573,6 +721,7 @@
 "Premarketmovers:RareearthstocksfallonU.S",
 "RareearthstockssinkasUS-Chinatradetrucee",
 "StocksRiseAfterU.S.,ChinaExtendTradeTruc",
+"StocksedgehigherfollowingUS-Chinatradetr",
 "TrumpadministrationextendsChinatradetruc",
 "TrumpwarnsChinachipbillcouldtriggertrade",
 "US-Chinatrade‘truce’extendedamidchiplawt"
@@ -585,10 +734,10 @@
 "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOaDBTVkhRSVhWUFdfdUx6eTJ0ZXh2Q3Y0VlJ0VEtBQ2RBWnpwcmpKWGh3OVRrM2Y1SHlrbVdFd1Y4MDcwNks5bDNFMEk4NjBNaEMxRm5ZZkpfTzVSeWJRbTEwRm1zcUoxRkUyLURERHpYelpnanNFRGV0bm1TczZVSGRRUjNuWlFYN2hvc05zem50elpkQjhYODVFWEtCeGZScGpPMFl1el9PVWQ1X1BnSWx6Vzc?oc=5",
 "score": 20,
 "official": false,
-"n_src": 4,
+"n_src": 5,
 "codes": [],
 "latest": "2026-12-25T03:02+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12260047-000",
@@ -638,7 +787,7 @@
 "3045"
 ],
 "latest": "2026-12-26T10:38+08:00",
-"last_seen": "2026-12-26T06:32+00:00",
+"last_seen": "2026-12-26T08:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -708,7 +857,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-25T21:40+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12260031-003",
@@ -732,7 +881,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-25T18:25+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12260031-004",
@@ -753,7 +902,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-25T13:16+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12260031-005",
@@ -800,7 +949,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-25T17:01+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12252117-001",
@@ -822,7 +971,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-25T12:27+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12251931-000",
@@ -842,7 +991,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-25T11:23+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12251931-001",
@@ -863,7 +1012,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-25T03:47+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12251931-002",
@@ -884,7 +1033,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-24T23:49+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12251817-000",
@@ -918,7 +1067,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-25T11:20+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12251732-000",
@@ -931,10 +1080,10 @@
 ],
 "ver": 1,
 "hist": [],
-"title": "退休身家近百億！台積電前財務長「手握4644張股票」　驚人近況曝光",
+"title": "手握「4644張股票」身價近百億！台積電前財務長私下近況曝",
 "title_en": null,
 "src": "Yahoo 股市",
-"u": "https://tw.news.yahoo.com/%E9%80%80%E4%BC%91%E8%BA%AB%E5%AE%B6%E8%BF%91%E7%99%BE%E5%84%84-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%89%8D%E8%B2%A1%E5%8B%99%E9%95%B7-%E6%89%8B%E6%8F%A14644%E5%BC%B5%E8%82%A1%E7%A5%A8-%E9%A9%9A%E4%BA%BA%E8%BF%91%E6%B3%81%E6%9B%9D%E5%85%89-051800939.html",
+"u": "https://tw.news.yahoo.com/%E6%89%8B%E6%8F%A1-4644%E5%BC%B5%E8%82%A1%E7%A5%A8-%E8%BA%AB%E5%83%B9%E8%BF%91%E7%99%BE%E5%84%84-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%89%8D%E8%B2%A1%E5%8B%99%E9%95%B7%E7%A7%81%E4%B8%8B%E8%BF%91%E6%B3%81%E6%9B%9D-115813872.html",
 "score": 24,
 "official": false,
 "n_src": 3,
@@ -942,7 +1091,7 @@
 "2330"
 ],
 "latest": "2026-12-25T11:58+00:00",
-"last_seen": "2026-12-26T06:32+00:00",
+"last_seen": "2026-12-26T08:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1017,28 +1166,20 @@
 "「女股神」AI持股大洗牌！砸近2,000萬美元加碼台積電輝達持股近腰斬",
 "「女股神」AI持股大洗牌！輝達遭砍逾4成台積電獲近2,000萬美元加碼",
 "中國傳擴大稀土出口管制經部：不樂見衝擊全球產業",
+"分析：美晶片管制對台積電影響有限留意台廠客戶結構",
 "女股神二度加碼台積電！方舟投資再砸近3億買2.5萬股本月累計投入逾6億",
+"川普允簽晶片出口管制法案北京重申將反制",
 "川普將簽晶片管制法案！美股耶誕夜多收高、費半轉跌台積電ADR跌0.50%",
+"川普態度逆轉！將簽署晶片管制法案北京揚言反制",
 "川普打破沉默！表態將簽AI晶片出口管制法案坦言恐引發貿易戰",
 "美中貿易休戰延長6個月！美股道瓊漲0.65%重返5萬點台積電ADR漲近1%",
+"美國晶片出口管制趨嚴台廠帳上庫存與資金壓力漸增",
 "路透揭中國考慮擴大稀土出口管制報復美晶片設備新法不排除「全面禁運」",
 "預告很快將晶片出口管制法案簽署成法！川普：可能引發許多問題但我會簽"
 ],
-"ver": 1,
-"hist": [],
-"title": "美中貿易休戰延長6個月！美股道瓊漲0.65%重返5萬點 台積電ADR漲近1%",
-"title_en": null,
-"src": "新頭殼",
-"u": "https://newtalk.tw/news/view/2026-12-24/1078523",
-"score": 40,
-"official": false,
-"n_src": 18,
-"codes": [
-"2330"
-],
-"latest": "2026-12-26T03:03+00:00",
-"last_seen": "2026-12-26T05:37+00:00",
-"j": {
+"ver": 2,
+"hist": [
+{
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
 "judge_targets": [
@@ -1059,6 +1200,42 @@
 "有數字+10"
 ],
 "judge_ts": "2026-12-25T08:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"ver": 1
+}
+],
+"title": "路透揭中國考慮擴大稀土出口管制報復美晶片設備新法 不排除「全面禁運」",
+"title_en": null,
+"src": "新頭殼",
+"u": "https://newtalk.tw/news/view/2026-12-24/1078587",
+"score": 40,
+"official": false,
+"n_src": 19,
+"codes": [
+"2330"
+],
+"latest": "2026-12-26T05:58+00:00",
+"last_seen": "2026-12-26T08:02+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-26T08:02+00:00",
 "judge_horizon": "event",
 "tg_candidate": false,
 "score_after": null
@@ -1109,7 +1286,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T06:10+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12251209-000",
@@ -1164,6 +1341,7 @@
 "keys": [
 "Popepraysfor'peaceofChristmas'asUkrainea",
 "ResidentialbuildinginUkrainiancityofKher",
+"Russia,Ukrainereportrenewedstrikesfollow",
 "ShootingdownRussiantargetsoverUkrainewou",
 "Ukraine,RussiasayChristmastrucelargelyho",
 "UkraineAndRussiaSayChristmasTruceHoldsDe",
@@ -1177,10 +1355,10 @@
 "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOblhpTnJnMi02N1NWMmYyWWFjeXFfejVyaTZxNUpBQXowSzhpa040MnVqZk9XekJKZW52enU5LTZnZDJ4TUp4cnVTZjNhbUI5SVFIaEFRMzJmN1NDVTBhel9iaEN0LWh6akkyWkhMLWdpSzZPbk1vczU1NE5fc2w5dnBad3p0bDdIZGFtVWlJcjdid2NrMy0wNl9LU2g5TWRMN0kwS3NsUTFIclZDd05BdHFUVTdNMmtCMUJTZnpOb1FVNzJPcDlKMw?oc=5",
 "score": 20,
 "official": false,
-"n_src": 6,
+"n_src": 7,
 "codes": [],
-"latest": "2026-12-25T07:51+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"latest": "2026-12-26T06:51+00:00",
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12251042-000",
@@ -1286,7 +1464,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-24T23:07+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12250716-000",
@@ -1430,7 +1608,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-24T23:27+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12250332-000",
@@ -1587,7 +1765,7 @@
 "n_src": 8,
 "codes": [],
 "latest": "2026-12-24T23:07+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12250232-002",
@@ -1660,7 +1838,7 @@
 "n_src": 6,
 "codes": [],
 "latest": "2026-12-25T11:40+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12250142-001",
@@ -1716,7 +1894,7 @@
 "n_src": 7,
 "codes": [],
 "latest": "2026-12-25T10:19+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12250042-001",
@@ -1831,16 +2009,16 @@
 ],
 "ver": 0,
 "hist": [],
-"title": "Battered Ukraine City Enters Christmas Truce With Relief, Scepticism",
+"title": "Ukraine reports lull in strikes on first day of Christmas truce",
 "title_en": null,
-"src": "Barron's",
-"u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMjdNd1l2QjdBQ0RtVzZiR1VORWtMYkMtTFRjOFRXcU5sbEZiZGNTSTg3TEhWTUUzYi1XSlFmWWZKOENqOFpnUWVybkV3aHhNMGlrT0lJdk1lSGJsZEp1dENuaklhbUViWEJEdHZ0ZEZTVnV5Uk1kM0doQVExMktWZ3NDT0d5ZUpxWENqRXRSaTBySnVKeDlxN0pKb0NHZ3Zsam90YXNEbGo?oc=5",
+"src": "法新社",
+"u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOdC1Fb2JJdjl6cE5NTlNvOXhnQVRBaHdkNl9lSmcwRGtvVWwwZFpGTTRvMFV5OVRaMEdVcnB4cXhNdWNaY3FhNXhaRUFDVUZSMHVUQ2t6eG5jdVVPdVpQU3dBSVE1M0c2WmRRc0wzMlFFWm92emV5ejdYVlppRzdXZzFNZw?oc=5",
 "score": 20,
 "official": false,
-"n_src": 3,
+"n_src": 4,
 "codes": [],
 "latest": "2026-12-25T21:14+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12250012-000",
@@ -2089,10 +2267,10 @@
 "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1OVzFwSExUcnFLd2pwMU5PRFAwY1BWakZFVjBaaGlCOHAyMGxJRENEWURDZ28xeVVkOWNXNGdBVWM5dkw1REJLSmNNb3FoQWZaQU1lNjc3R0U4clEwSVE?oc=5",
 "score": 20,
 "official": false,
-"n_src": 5,
+"n_src": 4,
 "codes": [],
 "latest": "2026-12-25T16:00+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12250012-008",
@@ -2153,6 +2331,8 @@
 "keys": [
 "AUS-brokeredChristmastrucebeginsbetweenR",
 "AheadofHolidayTruce,RussiaPummelsUkraine",
+"ChristmasEveTravelChallenges,2026Holiday",
+"Christmastrucetakesholdinwar-wearyUkrain",
 "EUCOMsaysUkraine-Russiaceasefireholdingo",
 "Holidaytravelfacesmajorchaos.And,tempora",
 "Hoursintoholidayceasefire,UkraineandRuss",
@@ -2162,11 +2342,13 @@
 "Russiadeclares3ceasefireswithUkrainecove",
 "Russiandrones,missileshitUkraineinhoursb",
 "TheWorldinBrief:AmericaandChinaextendtra",
+"TrumpSaysUkraineWillGetUSAirDefenseInter",
 "TrumphopestemporaryUkraine-Russiaceasefi",
 "Two-dayChristmasceasefirebetweenUkrainea",
 "UStomonitorChristmasceasefireinUkraine,K",
 "Ukraine,RussiaChristmasceasefireunderstr",
 "Ukraine:Isthereanychanceofanextensiontot",
+"Ukraine:TheChristmastrucetakeseffectafte",
 "Ukraine:WavesofRussianmissileslaunchesho",
 "UkrainemarksChristmaswithtemporaryceasef",
 "Ukrainiandebt‘unsustainable,’IMFwarns,ah",
@@ -2179,22 +2361,23 @@
 ],
 "ver": 0,
 "hist": [],
-"title": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
+"title": "Zelensky thanks Trump for Christmas ceasefire, says Ukraine would prefer not to return to war",
 "title_en": null,
-"src": "BBC",
-"u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ld2NtWTdFekRWQV9ZMVhmVk16ZGstQkxBWlJlYlN0dkRZc1FVVUtEWWZrM3NsMWUxYVQ4SnJENkZiNkNjd2QzSnFwOTB5NUFjRkV3WXd4WWZoQ28?oc=5",
+"src": "烏克蘭國家通訊社",
+"u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNa2lEMTV2ck1pNjU5RjB6MGFkZ1pGZURjRUZJX1M1LWd6TVlWbXUzbWgwVUNjcEhWdHEtUnpNc0MwTjdxMVNfdUNVbEZXMGFIdGpmVmkyWWZ3LUxTcFpQU2dVTktTTTRORnpFVnVkUDlzOWpqZG14LUNFQ0FoVmJZOWI0bVpUdnFXaUkzdE1CT0xhcnJVWV82a1VwakZBcUxYMTFfVGtmOXlVVUNXTUF0SGNrWEJxajhmNDhtbHd0MDJyVWpEcU9HMmxvRzNqcXZHQ3dmZXhadGgzZmF3Z3NXV9IB5gFBVV95cUxQMXJkVmVFTGc4a0RPOFNzQUVYSmV1NEM4TElHTVhSZ0E2d3ZHSnp3ellWYnRuYVlJQWRQSm1yYWF2czZhLUVvaEJuY1F0b0t6Tml4SEpDMFlIMnlkMVNOT3pTVzIxMTVyWS13S1AyaHFxalJpU2VTOVdGYXRjWjE1MzZ6c0V4LUctbUprMU1UUzRTTVcxTUZZUXJTZmdVeUJocDJwWDhXamlQcFpCTFFuUlY3WVQybmpYS1VNTjZFQW0wM2dEZkppb19VUkIxenIxSmN4R00zM1RqX2pYYVBrVnpPbkFwQQ?oc=5",
 "score": 20,
 "official": false,
-"n_src": 11,
+"n_src": 7,
 "codes": [],
-"latest": "2026-12-25T06:43+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"latest": "2026-12-25T10:02+00:00",
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12242132-000",
 "first_seen": "2026-12-24T13:32+00:00",
 "boot": null,
 "keys": [
+"《航運股》長榮航、華航支持台灣選手征戰國際雙雙獲運動推手獎",
 "運動推手獎長榮航空、華航獲金質獎及長期贊助獎",
 "重量級應援團潘政琮、王冠閎共同見證長榮航蟬聯運動推手獎",
 "長榮航勇奪運動推手雙獎",
@@ -2205,7 +2388,7 @@
 "長榮航連四年奪運動推手金質獎潘政琮、鄭怡靜等六好手齊聚",
 "長榮航長期贊助台灣體育發展蟬聯「運動推手獎」二大獎項"
 ],
-"ver": 2,
+"ver": 3,
 "hist": [
 {
 "judge_dir": "unknown",
@@ -2231,17 +2414,40 @@
 "ver": 1
 }
 ],
-"title": "長榮航空再度蟬聯「運動推手獎」《金質獎》和《長期贊助獎》 潘政琮、鄭怡靜等六位體壇好手齊聚見證榮耀",
+"title": "長榮航長期贊助台灣體育發展 蟬聯「運動推手獎」二大獎項",
 "title_en": null,
-"src": "工商時報",
-"u": "https://www.ctee.com.tw/news/20261224701967-430503",
-"score": 20,
+"src": "鉅亨",
+"u": "https://news.cnyes.com/news/id/6704453",
+"score": 24,
 "official": false,
 "n_src": 3,
-"codes": [],
-"latest": "2026-12-24T13:34+00:00",
-"last_seen": "2026-12-25T23:16+00:00",
-"j": null
+"codes": [
+"2618"
+],
+"latest": "2026-12-26T06:18+00:00",
+"last_seen": "2026-12-26T08:02+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2618",
+"name": "長榮航",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-26T08:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
 },
 {
 "id": "J12241932-000",
@@ -2392,7 +2598,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-25T02:24+00:00",
-"last_seen": "2026-12-26T06:32+00:00",
+"last_seen": "2026-12-26T08:02+00:00",
 "j": null
 },
 {
@@ -2840,33 +3046,8 @@
 "川普改口：晶片都來自台灣魏哲家掌握全球近100％市場",
 "川普暗示傾向否決晶片管制法案！輝達、台積電供應鏈再掀變數"
 ],
-"ver": 81,
+"ver": 83,
 "hist": [
-{
-"judge_dir": "neutral",
-"judge_dir_zh": "中性",
-"judge_targets": [
-{
-"code": "2330",
-"name": "台積電",
-"market": "",
-"role": "direct",
-"dir": "neutral"
-}
-],
-"judge_conf": 80,
-"judge_conf_lv": "高",
-"judge_why": "R09：盤勢報導（已反應），不追判方向",
-"judge_rule": "R09",
-"judge_plus": [
-"有數字+10"
-],
-"judge_ts": "2026-12-26T04:02+00:00",
-"judge_horizon": "event",
-"tg_candidate": false,
-"score_after": null,
-"ver": 74
-},
 {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2962,6 +3143,31 @@
 "tg_candidate": false,
 "score_after": null,
 "ver": 80
+},
+{
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 80,
+"judge_conf_lv": "高",
+"judge_why": "R09：盤勢報導（已反應），不追判方向",
+"judge_rule": "R09",
+"judge_plus": [
+"有數字+10"
+],
+"judge_ts": "2026-12-26T08:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"ver": 82
 }
 ],
 "title": "台股下周不妙！川普要簽晶片禁令 台指期夜盤翻車、台積電ADR走低",
@@ -2973,7 +3179,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-25T02:26+00:00",
-"last_seen": "2026-12-26T06:32+00:00",
+"last_seen": "2026-12-26T08:02+00:00",
 "j": null
 },
 {
@@ -4020,7 +4226,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-24T21:39+00:00",
-"last_seen": "2026-12-26T06:32+00:00",
+"last_seen": "2026-12-26T08:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4589,16 +4795,16 @@
 ],
 "ver": 0,
 "hist": [],
-"title": "Ukrainian debt ‘unsustainable,’ IMF warns, ahead of holiday ceasefire with Russia",
+"title": "Russia launches heavy missile attack on Ukraine hours before Christmas ceasefire",
 "title_en": null,
-"src": "CNBC",
-"u": "https://news.google.com/rss/articles/CBMieEFVX3lxTFA3Q2U4TVpPcmZ6LUxOcHZSVWpuLXV2d21MNkdxdDlFVkkyeXNvb3BSZEdncmpYNXZhS0lhekUxdVZoeWNLUGEwbEVYUVJ4SGlrRl9xUTR1eXE3TTJtVWRkaHExT01FSE9YSnpkSmtqOXNwQ2JrOGwyQ9IBfkFVX3lxTE0zRVJ0N3RnTS10SEEwNUpWUHJrbm5VdURBVVV0azIyeXRpWC1RUTM1QmdORE9KalBkWHJCVzhrRlVZeFhnUE1ydnlIRjBnR3hjZmVna05tX3lGdndjQmQwNl9xTnRrLW91TnVsTXFNVUJ1eklVR3VSTHlPa0thZw?oc=5",
+"src": "路透",
+"u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPelVOcUJIZU1CdndDc0kweGRNUkxSUWdFUjZrUWUzUFpYekhMSEdxa3Mta0NLLTdvQmpGdWUwNks5d3p4MHZJME1KZHl1Z1dadzJ4Y1VmVW5JLXo0V0h5STJ1Mk5LbVVYTGJWNjhQbElRSjF6QW1FS2RTQW5sdHl6LXlweVdCa1lPSW5NREI3Nmd4NHRUZFllT3VMeXdMYXFmZE1udXpCMmlNdDBkY1AwSVBoQ201N2lDaWZZeUZ3N09VSjB6?oc=5",
 "score": 20,
 "official": false,
-"n_src": 6,
+"n_src": 13,
 "codes": [],
-"latest": "2026-12-24T18:55+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"latest": "2026-12-24T20:56+00:00",
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12231901-000",
@@ -7512,16 +7718,16 @@
 ],
 "ver": 0,
 "hist": [],
-"title": "Exclusive | Trump Says Bill Restricting Chip Exports to China Will Likely Cause Trade War",
+"title": "President Trump Says He Will Sign AI Export Control Bills",
 "title_en": null,
-"src": "華爾街日報",
-"u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUVhGQ0trY05yMXh0d3lLUUJZSGZIa25HWlloUXBQWlNBZmJIcWh2WFBMZlFwZzV2cjlpTzhaMEVFRndFdkxFTEZDSFZJbk9Zekg2SEIyR3NuVktOVnBrWVFSZzB3bVBYaW9Wa3ZfbnQxZ21qZHN0WXVUOFltNDlGdDVHVURoQzhfTlZlaDVjY0ZmM1pBak5vSDBMMldUSnZ3Qk9weU9mM3ZWVjNxV3c?oc=5",
+"src": "The Information",
+"u": "https://www.theinformation.com/briefings/president-trump-says-will-sign-ai-export-control-bills",
 "score": 20,
 "official": false,
-"n_src": 4,
+"n_src": 7,
 "codes": [],
-"latest": "2026-12-24T19:00+00:00",
-"last_seen": "2026-12-26T06:32+00:00"
+"latest": "2026-12-25T12:50+00:00",
+"last_seen": "2026-12-26T08:02+00:00"
 },
 {
 "id": "J12230437-000",
