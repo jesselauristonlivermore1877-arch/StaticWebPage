@@ -121,6 +121,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
+          import pub_log as P   # 公開紀錄不印代號與訂閱原文
           W = "https://gea-signal-relay.jesselauristonlivermore1877.workers.dev"
           H = {"Authorization": "Bearer " + os.environ["RELAY_ADMIN_TOKEN"], "Content-Type": "application/json", "User-Agent": "gea-relay-admin/1.0"}    # 沒有 UA 會被 Cloudflare 擋 403（10-19 第一次跑）
           def call(path, body=None):
@@ -128,24 +129,24 @@ jobs:
               return json.load(urllib.request.urlopen(r, timeout=30))
           before = call("/admin/state?ch=gea")
           print("── 改之前")
-          for u in before["users"]: print("  用戶 %-12s subs=%-12s exp=%-10s 在線 %d 最後連線 %s" % (u["id"], u["subs"], u["exp"], u["online"], u["last_seen"]))
-          for x in before["strategies"]: print("  策略 %-10s %s 保留 %d 則" % (x["code"], "上架" if x["listed"] else "下架", x["kept"]))
+          for u in before["users"]: print("  %s 訂閱 %s｜在線 %d" % (P.tag(u["id"]), P.subs(u["subs"]), u["online"]))
+          print("  策略：", P.strat(before["strategies"]))
           ids = {u["id"] for u in before["users"]}
           for c in ("GEA5", "GEA6"):
-              r = call("/admin/strategy?ch=gea&code=" + c, {"listed": True}); print("✓ 上架", c, "→", r["strategy"]["listed"])
+              r = call("/admin/strategy?ch=gea&code=" + c, {"listed": True}); print("✓ 上架 1 支 →", r["strategy"]["listed"])
           for i in ("w_office", "evans_nb"):
-              if i not in ids: print("✗ 沒有用戶", i); continue
-              r = call("/admin/set?ch=gea&id=" + i, {"subs": "GEA5,GEA6"}); print("✓ 訂閱", i, "→", r["user"]["subs"])
+              if i not in ids: print("✗ 沒有", P.tag(i)); continue
+              r = call("/admin/set?ch=gea&id=" + i, {"subs": "GEA5,GEA6"}); print("✓ 訂閱", P.tag(i), "→", P.subs(r["user"]["subs"]))
           after = call("/admin/state?ch=gea")
           print("── 改之後")
-          for u in after["users"]: print("  用戶 %-12s subs=%-12s exp=%-10s 在線 %d" % (u["id"], u["subs"], u["exp"], u["online"]))
-          for x in after["strategies"]: print("  策略 %-10s %s" % (x["code"], "上架" if x["listed"] else "下架"))
+          for u in after["users"]: print("  %s 訂閱 %s｜在線 %d" % (P.tag(u["id"]), P.subs(u["subs"]), u["online"]))
+          print("  策略：", P.strat(after["strategies"]))
           print("── 模擬誰會收到（不送任何東西）")
-          for c in ("GEA5", "GEA6", "GEA_NEW_X"):
+          for k, c in enumerate(("GEA5", "GEA6", "GEA_NEW_X"), 1):
               r = call("/admin/simulate?ch=gea", {"strategy": c})
-              print("  %s（%s）：" % (c, "上架" if r["listed"] else "下架／未登記"), "；".join("%s %s（%s）" % (u["id"], "收" if u["receive"] else "不收", u["why"]) for u in r["users"]))
+              print("  第 %d 支（%s）：" % (k, "上架" if r["listed"] else "下架／未登記"), "收 %d 人、不收 %d 人" % (sum(bool(u["receive"]) for u in r["users"]), sum(not u["receive"] for u in r["users"])))
           bad = [u["id"] for u in after["users"] if u["id"] in ("w_office", "evans_nb") and u["subs"] != "GEA5,GEA6"]
-          if bad: raise SystemExit("✗ 沒改成功：%s" % bad)
+          if bad: raise SystemExit("✗ 沒改成功：%s" % [P.tag(i) for i in bad])
           print("✓ 正式訂閱規則套用完成")
           PY
       - name: 自動測試（1 發 3 收；同時 tail 收 CPU）
@@ -195,6 +196,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
+          import pub_log as P   # 公開紀錄不印代號與訂閱原文
           W = "https://gea-signal-relay.jesselauristonlivermore1877.workers.dev"
           H = {"Authorization": "Bearer " + os.environ["RELAY_ADMIN_TOKEN"], "Content-Type": "application/json", "User-Agent": "gea-relay-admin/1.0"}
           def call(path, body=None):
@@ -207,31 +209,31 @@ jobs:
           assert len(NEW) == 26 and len(set(NEW)) == 26
           before = call("/admin/state?ch=gea")
           print("── 改之前")
-          for u in before["users"]: print("  用戶 %-12s subs=%s｜在線 %d" % (u["id"], u["subs"], u["online"]))
+          for u in before["users"]: print("  %s 訂閱 %s｜在線 %d" % (P.tag(u["id"]), P.subs(u["subs"]), u["online"]))
           have = {x["code"]: x for x in before["strategies"]}
           miss = [c for c in NEW if c not in have]
-          if miss: raise SystemExit("✗ 中繼還沒登記（S 還沒送過）：%s → 不動任何設定" % miss)
+          if miss: raise SystemExit("✗ 中繼還沒登記（S 還沒送過）：%d 支 → 不動任何設定（哪幾支看管理頁）" % len(miss))
           for c in NEW:
               if not have[c]["listed"]:
-                  r = call("/admin/strategy?ch=gea&code=" + c, {"listed": True}); print("✓ 上架", c, "→", r["strategy"]["listed"])
+                  r = call("/admin/strategy?ch=gea&code=" + c, {"listed": True}); print("✓ 上架 1 支 →", r["strategy"]["listed"])
           ids = {u["id"] for u in before["users"]}
           for i in USERS:
-              if i not in ids: print("✗ 沒有用戶", i); continue
-              r = call("/admin/set?ch=gea&id=" + i, {"subs": ",".join(NEW)}); print("✓ 訂閱", i, "→", r["user"]["subs"])
+              if i not in ids: print("✗ 沒有", P.tag(i)); continue
+              r = call("/admin/set?ch=gea&id=" + i, {"subs": ",".join(NEW)}); print("✓ 訂閱", P.tag(i), "→", P.subs(r["user"]["subs"]))
           for x in before["strategies"]:
               if x["listed"] and x["code"] not in NEW:
-                  r = call("/admin/strategy?ch=gea&code=" + x["code"], {"listed": False}); print("✓ 下架", x["code"], "→", r["strategy"]["listed"])
+                  r = call("/admin/strategy?ch=gea&code=" + x["code"], {"listed": False}); print("✓ 下架 1 支 →", r["strategy"]["listed"])
           after = call("/admin/state?ch=gea")
           print("── 改之後")
-          for u in after["users"]: print("  用戶 %-12s subs=%s｜在線 %d" % (u["id"], u["subs"], u["online"]))
-          for x in after["strategies"]: print("  策略 %-28s %s" % (x["code"], "上架" if x["listed"] else "下架"))
+          for u in after["users"]: print("  %s 訂閱 %s｜在線 %d" % (P.tag(u["id"]), P.subs(u["subs"]), u["online"]))
+          print("  策略：", P.strat(after["strategies"]))
           print("── 模擬誰會收到（不送任何東西）")
-          for c in ("GEA5", "GEA_HYB_S2", "GEA_NUKE_L1", "GEA_S_V2"):
+          for k, c in enumerate(("GEA5", "GEA_HYB_S2", "GEA_NUKE_L1", "GEA_S_V2"), 1):
               r = call("/admin/simulate?ch=gea", {"strategy": c})
-              print("  %s（%s）：" % (c, "上架" if r["listed"] else "下架"), "；".join("%s %s" % (u["id"], "收" if u["receive"] else "不收") for u in r["users"]))
+              print("  第 %d 支（%s）：" % (k, "上架" if r["listed"] else "下架"), "收 %d 人、不收 %d 人" % (sum(bool(u["receive"]) for u in r["users"]), sum(not u["receive"] for u in r["users"])))
           bad = [u["id"] for u in after["users"] if u["id"] in USERS and u["subs"] != ",".join(NEW)]
           lst = {x["code"] for x in after["strategies"] if x["listed"]}
-          if bad or lst != set(NEW): raise SystemExit("✗ 沒改成功：用戶 %s；上架差異 %s" % (bad, lst ^ set(NEW)))
+          if bad or lst != set(NEW): raise SystemExit("✗ 沒改成功：%s；上架差 %d 支（看管理頁）" % ([P.tag(i) for i in bad], len(lst ^ set(NEW))))
           print("✓ 26 支切換完成")
           PY
       - name: 測試頻道 t1 產 s_probe 開通碼（mode=probe_invite；11-01 14:40 總指揮：給 S 實測）
@@ -257,18 +259,15 @@ jobs:
           PY
       - name: 產開通碼（mode=invite；【舊】總指揮 11-01 21:00 A1：開通碼只用 TG 發給 Evans，公開 log 只印遮罩）
         if: inputs.mode == 'invite'
-        env:
-          INV_ID: ${{ inputs.invite_id }}
-          INV_SUBS: ${{ inputs.invite_subs }}
-          INV_EXP: ${{ inputs.invite_exp }}
-          INV_CH: ${{ inputs.invite_ch }}
         run: |
           python3 - <<'PY'
           import json, os, re, urllib.parse, urllib.request
+          import pub_log as P   # 公開紀錄不印代號與訂閱原文
+          I = P.inputs()
           W = "https://gea-signal-relay.jesselauristonlivermore1877.workers.dev"
           H = {"Authorization": "Bearer " + os.environ["RELAY_ADMIN_TOKEN"], "User-Agent": "gea-relay-admin/1.0", "Content-Type": "application/json"}
-          uid, ch, exp = os.environ["INV_ID"].strip(), (os.environ.get("INV_CH") or "gea").strip(), os.environ["INV_EXP"].strip()
-          raw = os.environ["INV_SUBS"].strip()
+          uid, ch, exp = (I.get("invite_id") or "").strip(), (I.get("invite_ch") or "gea").strip(), (I.get("invite_exp") or "").strip()
+          raw = (I.get("invite_subs") or "").strip()
           if not re.fullmatch(r"[A-Za-z0-9_]{2,32}", uid): raise SystemExit("✗ 代號格式不對")
           if ch not in ("gea", "t1"): raise SystemExit("✗ 頻道只能 gea 或 t1")
           if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", exp): raise SystemExit("✗ 到期日要 YYYY-MM-DD")
@@ -284,10 +283,10 @@ jobs:
                  "下載安裝檔：%s\n開通碼：%s\n（開通碼只能用一次，%s 前要輸入）"
                  % ("正式" if ch == "gea" else "測試", uid, "全部" if subs == "*" else ",".join(subs), exp, url, code, r["expires"][:16].replace("T", " ") + " UTC"))
           urllib.request.urlopen("https://api.telegram.org/bot%s/sendMessage" % tok, urllib.parse.urlencode({"chat_id": chat, "text": txt}).encode(), timeout=15).read()
-          print("✓ 開通碼已用 TG 發給 Evans（log 不印）：頻道 %s、代號 %s、訂閱 %s、服務到期 %s、開通碼有效到 %s" % (ch, uid, "全部" if subs == "*" else ",".join(subs), exp, r["expires"]))
+          print("✓ 開通碼已用 TG 發給 Evans（log 不印）：頻道 %s、%s、訂閱 %s、開通碼有效到 %s" % (ch, P.tag(uid), P.subs(subs), r["expires"]))
           st = json.load(urllib.request.urlopen(urllib.request.Request(W + "/admin/state?ch=" + ch, None, H), timeout=30))
           u = next((x for x in st["users"] if x["id"] == uid), {})
-          print("  用戶 %s：subs=%s exp=%s" % (uid, u.get("subs"), u.get("exp")))
+          print("  中繼現在：%s 訂閱 %s、到期日%s" % (P.tag(uid), P.subs(u.get("subs")), "相符" if u.get("exp") == exp else "不符（看管理頁）"))
           PY
       - name: 解除測試頻道 t1 的 GEA_TEST 風控暫停（mode=unpause_t1；11-01 18:35 總指揮第 1 項：W 用管理權限解除，給 S 重跑延遲測試）
         if: inputs.mode == 'unpause_t1'
@@ -306,60 +305,60 @@ jobs:
         run: |
           python3 - <<'PY2'
           import json, os, urllib.request
+          import pub_log as P   # 公開紀錄不印代號與訂閱原文
           W = "https://gea-signal-relay.jesselauristonlivermore1877.workers.dev"
           H = {"Authorization": "Bearer " + os.environ["RELAY_ADMIN_TOKEN"], "User-Agent": "gea-relay-admin/1.0", "Content-Type": "application/json"}
           def get(path): return json.load(urllib.request.urlopen(urllib.request.Request(W + path, None, H), timeout=30))
           def post(path, body): return json.load(urllib.request.urlopen(urllib.request.Request(W + path, json.dumps(body).encode(), H), timeout=30))
           st = get("/admin/state?ch=gea")
           u = next(x for x in st["users"] if x["id"] == "w_office")
-          print("改前 w_office：subs=%s、綁定身分證 %s" % (u["subs"], [(b["mask"], "管理者" if b["admin"] else "一般") for b in u["ids"]]))
+          print("改前：訂閱 %s、綁定 %d 個（管理者 %d）" % (P.subs(u["subs"]), len(u["ids"]), sum(bool(b["admin"]) for b in u["ids"])))
           if len(u["ids"]) != 1: raise SystemExit("✗ w_office 綁定的身分證不是剛好 1 個，停下不改")
           sh = u["ids"][0]["sh"]
           r = post("/admin/idadmin?ch=gea", {"sh": sh})
           print("標管理者：", r.get("admin"))
           r = post("/admin/set?ch=gea&id=w_office", {"subs": "*"})
-          print("w_office 訂閱改：", r["user"]["subs"], "；off=", r["user"]["off"])
+          print("訂閱改：", P.subs(r["user"]["subs"]), "；off=", r["user"]["off"])
           st = get("/admin/state?ch=gea")
           u = next(x for x in st["users"] if x["id"] == "w_office")
-          print("改後 w_office：subs=%s、綁定身分證 %s、在線 %s" % (u["subs"], [(b["mask"], "管理者" if b["admin"] else "一般") for b in u["ids"]], u["online"]))
+          print("改後：訂閱 %s、綁定 %d 個（管理者 %d）、在線 %s" % (P.subs(u["subs"]), len(u["ids"]), sum(bool(b["admin"]) for b in u["ids"]), u["online"]))
           PY2
       - name: 查用戶訂閱與部位快照（mode=who；只讀，invite_id＝要查的代號，空白＝全部；11-02 10:35 第 1 項）
         if: inputs.mode == 'who'
-        env:
-          WHO_ID: ${{ inputs.invite_id }}
-          WHO_CH: ${{ inputs.invite_ch }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
+          import pub_log as P   # 公開紀錄不印代號與訂閱原文
           W = "https://gea-signal-relay.jesselauristonlivermore1877.workers.dev"
           H = {"Authorization": "Bearer " + os.environ["RELAY_ADMIN_TOKEN"], "User-Agent": "gea-relay-admin/1.0"}
-          ch = os.environ.get("WHO_CH") or "gea"; who = os.environ.get("WHO_ID", "")
+          I = P.inputs(); ch = I.get("invite_ch") or "gea"; who = (I.get("invite_id") or "").strip()
           st = json.load(urllib.request.urlopen(urllib.request.Request(W + "/admin/state?ch=" + ch, None, H), timeout=30))
           print("頻道 %s｜最後序號 %s" % (ch, st["last_seq"]))
           for u in st["users"]:
               if who and u["id"] != who: continue
-              print("  用戶 %-12s subs=%r｜exp=%s｜停用=%s｜狀態=%s｜版本=%s｜在線 %d｜最後連線 %s" % (u["id"], u["subs"], u["exp"], not u["enabled"], u["off"] or "正常", u.get("ver"), u["online"], u["last_seen"]))
-          print("── 策略（上架／暫停／保留則數／快照序號）")
-          for x in st["strategies"]:
-              print("  %-10s %s｜%s｜保留 %d 則｜快照 %s｜最後 %s" % (x["code"], "上架" if x["listed"] else "下架", "暫停" if x["paused"] else "正常", x["kept"], x["snap_seq"], x["last"]))
+              print("  %s 訂閱 %s｜停用=%s｜狀態=%s｜在線 %d" % (P.tag(u["id"]), P.subs(u["subs"]), not u["enabled"], u["off"] or "正常", u["online"]))
+          print("── 策略：", P.strat(st["strategies"]))
           if who:
+              got = miss = 0
               for c in [x["code"] for x in st["strategies"]]:
                   r = json.load(urllib.request.urlopen(urllib.request.Request(W + "/admin/simulate?ch=" + ch, json.dumps({"strategy": c}).encode(), dict(H, **{"Content-Type": "application/json"})), timeout=30))
                   for u in r["users"]:
-                      if u["id"] == who: print("  模擬 %-10s → %s %s（%s）" % (c, who, "收" if u["receive"] else "不收", u["why"]))
+                      if u["id"] == who: got += bool(u["receive"]); miss += not u["receive"]
+              print("  模擬 %s：收 %d 支、不收 %d 支（哪幾支看管理頁）" % (P.tag(who), got, miss))
           PY
       - name: 連線明細（mode=conns；deploy／rotate 跑完也印）
         if: always() && (inputs.mode == 'conns' || inputs.mode == 'deploy' || inputs.mode == 'rotate')
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
+          import pub_log as P   # 公開紀錄不印代號與訂閱原文
           W = "https://gea-signal-relay.jesselauristonlivermore1877.workers.dev"
           H = {"Authorization": "Bearer " + os.environ["RELAY_ADMIN_TOKEN"], "User-Agent": "gea-relay-admin/1.0"}
           st = json.load(urllib.request.urlopen(urllib.request.Request(W + "/admin/state?ch=gea", None, H), timeout=30))
           print("頻道 gea｜最後序號 %s｜發送端在線 %s｜本次清掉殭屍 %s" % (st["last_seq"], st["pubs_online"], st.get("swept", "（舊版沒有）")))
-          for u in st["users"]: print("  用戶 %-12s 在線 %d 條｜subs=%s｜最後連線 %s" % (u["id"], u["online"], u["subs"], u["last_seen"]))
+          for u in st["users"]: print("  %s 在線 %d 條｜訂閱 %s" % (P.tag(u["id"]), u["online"], P.subs(u["subs"])))
           if "conns" not in st: print("（中繼還是舊版，沒有逐條連線明細）")
-          for c in st.get("conns", []): print("  連線 %-3s %-12s 連上 %s｜閒置 %4d 秒｜機房 %s" % (c["role"], c["id"], c["since"], c["idle_s"], c["colo"]))
+          for c in st.get("conns", []): print("  連線 %-3s %s 閒置 %4d 秒" % (c["role"], P.tag(c["id"]), c["idle_s"]))
           PY
       - name: CPU 用量（GraphQL 近 24 小時；Worker 與 Durable Object 分開）
         if: inputs.mode == 'stats'
