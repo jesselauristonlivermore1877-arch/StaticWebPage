@@ -1,15 +1,20 @@
 {
- "asof": "2026-12-26 07:30",
- "first_stale": {},
+ "asof": "2026-12-26 12:08",
+ "first_stale": {
+  "docs/data/lock_date/tail_combo.json|尾部相依現行組合（程式績效）": "2026-12-26",
+  "docs/data/lock_date/gea_combos.json|GEA策略組合（策略 › GEA策略組合，跟程式績效同一層）": "2026-12-26",
+  "docs/data/lock_date/gea_combo_tail.json|GEA策略組合 › 尾部相依（每組成分兩兩配對＋整組，組合精神頁同一個 tcBlock）": "2026-12-26",
+  "docs/data/lock_date/combo_lots.json|GEA策略組合 › 組合實際口數（E103-L：每小時淨口數階梯、累積損益、分桶、賺／賠時段平均口數；戰情站與會員站同一份）": "2026-12-26"
+ },
  "rows": [
   {
    "name": "新聞重要度評分（M18＋M22，週報必收 Top 10 依據）",
    "path": "data/news_score/20*.json",
-   "date": "2026-12-19",
+   "date": "2026-12-26",
    "freq": "wk",
    "allow": 0,
-   "lag_td": 4,
-   "days": 7,
+   "lag_td": 0,
+   "days": 0,
    "stale": false,
    "owner": "雲端 macro.yml 尾端週六一步（tools/news_score.py --auto，M22）",
    "who": "雲端",
@@ -252,11 +257,11 @@
   {
    "name": "新聞分類",
    "path": "data/macro_tags.json",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 macro_tags_daily",
    "who": "W",
@@ -355,11 +360,11 @@
   {
    "name": "總經",
    "path": "docs/data/macro.json",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml／macro.yml",
    "who": "雲端",
@@ -387,6 +392,23 @@
    "paused": false
   },
   {
+   "name": "期權籌碼當天到齊狀態（E239）",
+   "path": "docs/data/chips_day.json",
+   "date": "2026-12-24",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 0,
+   "days": 2,
+   "stale": false,
+   "owner": "雲端 chips_today.yml tools/chips_today.py（交易日 15:00～23:50 每 10 分鐘、隔天 06:00～11:40 每 20 分鐘）",
+   "who": "雲端",
+   "note": "want＝該有的資料日，15:00 後第一輪就會換成今天；miss 不空＝還沒到齊，網頁會寫「今天還沒到」",
+   "why": [],
+   "cid": "chips_day",
+   "allow_until": null,
+   "paused": false
+  },
+  {
    "name": "事件重要度（總經／產業行事曆「重要度」欄、每週脈絡排序；E110）",
    "path": "docs/data/event_imp.json",
    "date": "2026-12-26",
@@ -406,11 +428,11 @@
   {
    "name": "總經 M36（事件／指標）",
    "path": "docs/data/m36_macro.json",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 macro.yml",
    "who": "雲端",
@@ -440,11 +462,11 @@
   {
    "name": "全球利率匯率",
    "path": "docs/data/world.json",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml world_data.py",
    "who": "雲端",
@@ -458,11 +480,11 @@
   {
    "name": "國際指數",
    "path": "docs/data/world_idx.json",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 macro.yml＋daily.yml world_idx.py",
    "who": "雲端",
@@ -475,11 +497,11 @@
   {
    "name": "今天最重要的事（今天頁）",
    "path": "docs/data/today_top.json",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml tools/today_top.py（D16，12-21）",
    "who": "雲端",
@@ -532,9 +554,9 @@
    "lag_td": 0,
    "days": 0,
    "stale": false,
-   "owner": "W 本機排程 market_alert",
+   "owner": "W 本機排程 market_alert＋雲端 market_alert.yml",
    "who": "W",
-   "note": "掉班門檻 LATE_MIN 暫放 45 分鐘，12-27 到期；sched_relay 修好（12-20 已改寬限 4 分鐘）實測後改回 30",
+   "note": "台指期價格（E240）：雲端先讀 S 報價，停住或讀不到才用期交所行情；px_state.ok＝0 就是兩邊都抓不到；掉班門檻 LATE_MIN 暫放 45 分鐘，12-27 到期；sched_relay 修好（12-20 已改寬限 4 分鐘）實測後改回 30",
    "why": [],
    "cid": "market_alert",
    "allow_until": null,
@@ -898,7 +920,7 @@
    "cid": "fcf_ai",
    "allow_until": null,
    "paused": false,
-   "at": "2026-12-25"
+   "at": "2026-12-26"
   },
   {
    "name": "美國普查局經濟指標：零售銷售、中國／台灣貿易、製造業新訂單 M3（預覽 preview/census；Evans 點頭才接正式頁）",
@@ -3798,11 +3820,11 @@
   {
    "name": "EDM 市場主軸・市場主軸〔fcf〕",
    "path": "docs/data/pick_edm.json#fcf",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -6134,17 +6156,19 @@
   },
   {
    "name": "尾部相依現行組合（程式績效）",
-   "path": "docs/data/tail_combo.json",
-   "date": "2026-12-25",
+   "path": "docs/data/lock_date/tail_combo.json",
+   "date": null,
    "freq": "wk",
    "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
+   "lag_td": null,
+   "days": null,
+   "stale": true,
    "owner": "W 每週 tools/tail_combo.py（perf_legs）→ 雲端 build_web 複製",
    "who": "W",
    "note": "",
-   "why": [],
+   "why": [
+    "讀不到內容日期（docs/data/lock_date/tail_combo.json key:date）"
+   ],
    "cid": "tail_combo",
    "allow_until": null,
    "paused": false
@@ -6253,8 +6277,8 @@
    "up_info": [
     {
      "up": "flash_latest",
-     "first_newer": "2026-12-25",
-     "up_last": "2026-12-25",
+     "first_newer": "2026-12-26",
+     "up_last": "2026-12-26",
      "lag_td": 0
     }
    ]
@@ -6668,11 +6692,11 @@
   {
    "name": "E117 即時快訊最新 50 則（輪詢分類後輸出）",
    "path": "docs/data/flash/latest.json",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 flash_poll.yml research/flash/poll_once.py（每 5 分鐘）",
    "who": "雲端",
@@ -7092,51 +7116,57 @@
   },
   {
    "name": "GEA策略組合（策略 › GEA策略組合，跟程式績效同一層）",
-   "path": "docs/data/gea_combos.json",
-   "date": "2026-12-25",
+   "path": "docs/data/lock_date/gea_combos.json",
+   "date": null,
    "freq": "td",
    "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
+   "lag_td": null,
+   "days": null,
+   "stale": true,
    "owner": "W 本機排程 GEA 策略組合（tools/gea_combos_daily.py → research/gea_combo/build.py，K 棒讀永豐鏡像 TXF_SJ，截止日＝前一交易日；核對沒過不覆蓋＋TG）",
    "who": "W",
-   "note": "每交易日 06:45（週二～六）延伸到前一交易日；combos.md／names.json 改了照樣自動帶入；M62：freshness 06:13 班在 W 06:45 推檔前跑，07:30 前落後 1 交易日不算紅，07:30 後照舊",
-   "why": [],
+   "note": "每交易日 07:10（週二～六）延伸到前一交易日；combos.md／names.json 改了照樣自動帶入；M62：freshness 06:13 班在 W 07:10 推檔前跑，07:30 前落後 1 交易日不算紅，07:30 後照舊",
+   "why": [
+    "讀不到內容日期（docs/data/lock_date/gea_combos.json key:date）"
+   ],
    "cid": "gea_combos",
    "allow_until": "1@07:30",
    "paused": false
   },
   {
    "name": "GEA策略組合 › 尾部相依（每組成分兩兩配對＋整組，組合精神頁同一個 tcBlock）",
-   "path": "docs/data/gea_combo_tail.json",
-   "date": "2026-12-25",
+   "path": "docs/data/lock_date/gea_combo_tail.json",
+   "date": null,
    "freq": "td",
    "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
+   "lag_td": null,
+   "days": null,
+   "stale": true,
    "owner": "W 本機排程 GEA 策略組合（tools/gea_combos_daily.py 跑完 build.py 接著跑 research/gea_combo/tail.py；tail 核對沒過只是這份不覆蓋＋TG）",
    "who": "W",
-   "note": "每交易日 06:45 跟 gea_combos.json 一起；日期＝gea_combos 的 period[1]；M62：07:30 前落後 1 交易日不算紅，07:30 後照舊",
-   "why": [],
+   "note": "每交易日 07:10 跟 gea_combos.json 一起；日期＝gea_combos 的 period[1]；M62：07:30 前落後 1 交易日不算紅，07:30 後照舊",
+   "why": [
+    "讀不到內容日期（docs/data/lock_date/gea_combo_tail.json key:date）"
+   ],
    "cid": "gea_combo_tail",
    "allow_until": "1@07:30",
    "paused": false
   },
   {
    "name": "GEA策略組合 › 組合實際口數（E103-L：每小時淨口數階梯、累積損益、分桶、賺／賠時段平均口數；戰情站與會員站同一份）",
-   "path": "docs/data/combo_lots.json",
-   "date": "2026-12-25",
+   "path": "docs/data/lock_date/combo_lots.json",
+   "date": null,
    "freq": "td",
    "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
+   "lag_td": null,
+   "days": null,
+   "stale": true,
    "owner": "W 本機排程 GEA 策略組合（tools/gea_combos_daily.py 跑完 build.py 接著跑 research/gea_combo/lots_preview.py --site；每日損益逐日對 build.py、核對沒過只是這份不覆蓋＋TG）",
    "who": "W",
-   "note": "12-17 深夜起；每交易日 06:45 跟 gea_combos.json 一起；M62：07:30 前落後 1 交易日不算紅，07:30 後照舊；12-18 起會員站訊號區（套餐名對得上組名時）也直接讀這一份（GitHub Pages 網址，CORS *），會員站不另存；12-21 E176c：檔內加全期格點軸 ga，會員站口數卡改用本頁逐筆即時算（15 套餐、單支、自選、原型研究研究組合／組合掃描 ↗ 都有卡，含持倉中部位），只取這份的時間軸；沒有 ga 時退回只畫 15 套餐",
-   "why": [],
+   "note": "12-17 深夜起；每交易日 06:45 跟 gea_combos.json 一起；M62：07:30 前落後 1 交易日不算紅，07:30 後照舊；12-26 E242：公開 repo 只放密文，會員站改讀自己的 data_lots.json（gea_combos_daily 同一班上傳）；12-21 E176c：檔內加全期格點軸 ga，會員站口數卡改用本頁逐筆即時算（15 套餐、單支、自選、原型研究研究組合／組合掃描 ↗ 都有卡，含持倉中部位），只取這份的時間軸；沒有 ga 時退回只畫 15 套餐",
+   "why": [
+    "讀不到內容日期（docs/data/lock_date/combo_lots.json key:date）"
+   ],
    "cid": "combo_lots",
    "allow_until": "1@07:30",
    "paused": false
@@ -7161,11 +7191,11 @@
   {
    "name": "Threads 關鍵字搜尋（意見領袖／財經話題趨勢，預覽中）",
    "path": "docs/data/threads/index.json",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "freq": "td",
    "allow": 2,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 threads.yml tools/threads_search.py",
    "who": "雲端",
@@ -7178,11 +7208,11 @@
   {
    "name": "台股公司整合資料＋報告（E171，財報法說 › 台股公司總覽）：一家一份月營收、法說指引新舊對帳、逐字稿原話、意見領袖、重訊",
    "path": "docs/data/tw_co/index.json",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml「台股公司整合資料（E171）」＋tw_co.yml（tools/tw_co.py --changed）",
    "who": "雲端",
@@ -7191,15 +7221,7 @@
    "cid": "tw_co",
    "allow_until": null,
    "paused": false,
-   "at": "2026-12-25",
-   "up_info": [
-    {
-     "up": "revenue_tab",
-     "first_newer": "2026-12-26",
-     "up_last": "2026-12-26",
-     "lag_td": 0
-    }
-   ]
+   "at": "2026-12-26"
   },
   {
    "name": "台股法說逐字稿 Gemini 結構化摘要（E171，給 tw_co 用）",
@@ -7244,9 +7266,9 @@
    "lag_td": null,
    "days": null,
    "stale": false,
-   "owner": "W 本機排程 GEA 組合每日監控（tools/combo_scan_daily.bat，每天 06:55，接 06:45 GEA 策略組合之後）",
+   "owner": "W 本機排程 GEA 組合每日監控（tools/combo_scan_daily.bat，每天 07:22，接 07:10 GEA 策略組合之後）",
    "who": "W",
-   "note": "本機／外部產出（C:\\GEA_feed\\combo_scan\\data_adm_combo_scan.html；每天 06:55），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；12-19 新總指揮裁示；K 棒讀本機永豐鏡像 TXF_SJ（只讀不登入）；核對全過才用 member_push 上傳；沒過不上傳、發 TG；12-20 E176-W4：週報與每日同口徑（未平倉照收盤浮動計），同源重算每筆差 ≤ 1 點才過、跨源差 > 25 點才算沒過",
+   "note": "本機／外部產出（C:\\GEA_feed\\combo_scan\\data_adm_combo_scan.html；每天 07:22），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；12-19 新總指揮裁示；K 棒讀本機永豐鏡像 TXF_SJ（只讀不登入）；核對全過才用 member_push 上傳；沒過不上傳、發 TG；12-20 E176-W4：週報與每日同口徑（未平倉照收盤浮動計），同源重算每筆差 ≤ 1 點才過、跨源差 > 25 點才算沒過",
    "why": [],
    "cid": "combo_scan_daily",
    "allow_until": null,
@@ -7261,7 +7283,7 @@
    "lag_td": 4,
    "days": 7,
    "stale": false,
-   "owner": "雲端 combo_scan.yml 週六 10:13（run.py 全格重跑 → e103_mode.py → e186_panel.py --out → 私有 repo research/combo_scan/weekly/data_adm_pv_combo_panel.bin）；W 每天 06:55 tools/combo_scan_daily.py 上傳會員站",
+   "owner": "雲端 combo_scan.yml 週六 10:13（run.py 全格重跑 → e103_mode.py → e186_panel.py --out → 私有 repo research/combo_scan/weekly/data_adm_pv_combo_panel.bin）；W 每天 07:22 tools/combo_scan_daily.py 上傳會員站",
    "who": "雲端",
    "note": "12-22 W：條件照 research/combo_scan/COMBO_RULES.md＋config.json e103；門檻在瀏覽器端套、組合只重新篩不重新配；自訂條件存 /api/prefs?k=combo_panel；member_shot flow=panel 驗（Evans 標準＝700 格，同 E103 模式）。預覽階段不判停，Evans 點頭套正式時改 freq 並接每日／週六排程；12-23 Evans 點頭「可以」→ 接週六排程＋W 每日上傳，freq static→wk（bin 是 gzip、跟同一班 scan_*.json 一起產，新鮮度看 scan_*.json 檔名日期）；暫不開給客戶（I3 等 12-24 新總指揮討論）",
    "why": [],
@@ -7382,11 +7404,28 @@
    "lag_td": null,
    "days": null,
    "stale": false,
-   "owner": "W 排程 06:55 tools/combo_scan_daily.py：組合掃描頁上傳後同一班上傳（report.split_lists，跟組合掃描頁同一段）；失敗發 TG、面板沿用舊清單",
+   "owner": "W 排程 07:22 tools/combo_scan_daily.py：組合掃描頁上傳後同一班上傳（report.split_lists，跟組合掃描頁同一段）；失敗發 TG、面板沿用舊清單",
    "who": "W",
-   "note": "本機／外部產出（會員站 /data_adm_combo_list.json（管理者限定）；每天 06:55（內容隨每週掃描更新）），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；12-21 Evans 點頭換正式：原型研究右欄「組合清單」（combo_lab.py --apply-prod 寫進 index.html）＋組合掃描頁按鈕切換（report.TABS_DEFAULT＝True）",
+   "note": "本機／外部產出（會員站 /data_adm_combo_list.json（管理者限定）；每天 07:22（內容隨每週掃描更新）），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；12-21 Evans 點頭換正式：原型研究右欄「組合清單」（combo_lab.py --apply-prod 寫進 index.html）＋組合掃描頁按鈕切換（report.TABS_DEFAULT＝True）",
    "why": [],
    "cid": "combo_list",
+   "allow_until": null,
+   "paused": false
+  },
+  {
+   "name": "會員站訊號區「一多一空」清單（data_adm_pair.json；19 組、標觀察）",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "research/e237/pair_list.py 讀 result.json 產（重掃才會變）；W 本機排程 GEA 會員區更新（member_push.py）一起上傳",
+   "who": "W",
+   "note": "本機／外部產出（會員站 /data_adm_pair.json（管理者）、/data_sub_pair.json（會員，後端依訂閱過濾）；不定期：重新掃描時手動重產），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；E237（12-26）：清單數字停在 2026-12-19；選了一組後的曲線、口數、明細由頁面用每日更新的策略檔即時算",
+   "why": [],
+   "cid": "member_pair",
    "allow_until": null,
    "paused": false
   },
@@ -7399,7 +7438,7 @@
    "lag_td": 1,
    "days": 3,
    "stale": false,
-   "owner": "W 排程「GEA 結算套利監控」到期日 12:57～13:31（research/settle_arb/monitor.py → settle_live.py：會員站 data_settle_live.json 每 20 秒、戰情站 GitHub 每 2 分鐘＋收盤）＋「GEA 結算套利對帳」15:10 補官方結算價",
+   "owner": "W 排程「GEA 結算套利監控」到期日 12:57～13:31（research/settle_arb/monitor.py → settle_live.py：只傳會員站 data_settle_live.json，每 20 秒）＋「GEA 結算套利對帳」15:10 補官方結算價並更新戰情站（12-26 Evans：盤中只傳會員站）",
    "who": "W",
    "note": "12-23 晚 W（Evans「上正式沒問題」）：只在到期日（週三 W、週五 F、月結算）更新，兩次到期最多隔 4 個交易日；畫面程式 research/settle_arb/settle_card.js 三處共用（預覽、戰情站 build_web STC 佔位、會員站 tools/settle_card_sync.py，member_push 上傳前檢查一致）；資料只用證交所 MIS、期交所行情網，不登入永豐",
    "why": [],
@@ -7408,8 +7447,8 @@
    "paused": false
   }
  ],
- "n_stale": 0,
- "tg_day": "2026-12-25",
+ "n_stale": 4,
+ "tg_day": "2026-12-26",
  "fp": {
   "insider_mp": {
    "h": "1364eff47caf2bee",
@@ -7421,5 +7460,5 @@
   }
  },
  "unmanaged": [],
- "tg_red": false
+ "tg_red": true
 }
