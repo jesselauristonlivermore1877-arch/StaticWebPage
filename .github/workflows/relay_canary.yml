@@ -48,7 +48,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: cloudflare/relay/version.json
+          sparse-checkout: |
+            cloudflare/relay/version.json
+            cloudflare/relay/pub_log.py
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: "22.23.3"
@@ -63,7 +66,9 @@ jobs:
       - name: 比對上架策略 vs 監控接收端
         run: |
           python3 - <<'PY'
-          import datetime, json, os, re, urllib.parse, urllib.request
+          import datetime, json, os, re, sys, urllib.parse, urllib.request
+          sys.path.insert(0, "cloudflare/relay")
+          import pub_log as P   # 公開紀錄不印代號與訂閱原文（明細只進 TG）
           W = "https://gea-signal-relay.jesselauristonlivermore1877.workers.dev"
           H = {"Authorization": "Bearer " + os.environ["RELAY_ADMIN_TOKEN"], "User-Agent": "gea-relay-admin/1.0"}
           cid = os.environ["CANARY_ID"]
@@ -80,8 +85,8 @@ jobs:
               subs = {x.strip() for x in raw.replace("，", ",").split(",") if x.strip()}
               allsub = raw in ("*", "**") or "*" in subs
               miss = [] if allsub else [c for c in listed if c not in subs]
-              print("上架策略：%s" % ",".join(listed))
-              print("%s：subs=%s ver=%s online=%s enabled=%s off=%s last_seen=%s" % (cid, raw or "（空）", u.get("ver"), u.get("online"), u.get("enabled"), u.get("off"), u.get("last_seen")))
+              print("策略：", P.strat(st["strategies"]))
+              print("監控接收端：訂閱 %s ver=%s online=%s enabled=%s off=%s" % (P.subs(raw), u.get("ver"), u.get("online"), u.get("enabled"), u.get("off")))
               print("版號基準（version.json）：%s；最低可用 %s" % (want_ver, min_ver or "（不檢查）"))
               if miss: bad.append("訂閱缺：%s（目前 %s）" % (",".join(miss), raw or "空"))
               m = re.search(r"\d{8}[a-z]", u.get("ver") or ""); have = m.group(0) if m else ""
@@ -95,7 +100,7 @@ jobs:
               if not warn:
                   print("✓ 一致"); raise SystemExit(0)
               txt = "⚠ 中繼監控接收端 %s 提醒：\n- %s" % (cid, "\n- ".join(warn))
-              print(txt)
+              print("⚠ 提醒 %d 項（版號落後），內容在 TG" % len(warn))
               tw = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
               auto = os.environ.get("EVENT") == "schedule" or os.environ.get("ACTOR") == "github-actions[bot]"   # 接力班也算自動班
               if auto and tw.hour >= 12:
@@ -105,7 +110,7 @@ jobs:
                   print("已發 TG（提醒）")
               raise SystemExit(0)
           txt = "✗ 中繼監控接收端 %s 跟上架清單不一致：\n- %s\n上架：%s" % (cid, "\n- ".join(bad + warn), ",".join(listed))
-          print(txt)
+          print("✗ 不一致 %d 項、提醒 %d 項，內容在 TG%s" % (len(bad), len(warn), "" if tok and chat else "（沒設 TG，請看管理頁）"))
           if tok and chat:
               urllib.request.urlopen("https://api.telegram.org/bot%s/sendMessage" % tok, urllib.parse.urlencode({"chat_id": chat, "text": txt}).encode(), timeout=15).read()
               print("已發 TG")
