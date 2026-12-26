@@ -58,11 +58,12 @@
   },
   "ocf": {
    "v": 1202.0,
-   "calc": "新聞稿表格（單季）",
+   "calc": "新聞稿表格（單季）；繼續營業部門",
+   "scope": "繼續營業部門",
    "prev_q": 2366.0,
    "qoq": -49.2,
-   "prior_y": 2159.0,
-   "yoy": -44.3
+   "prior_y": 1788.0,
+   "yoy": -32.8
   },
   "capex": {
    "v": 648.0,
@@ -79,6 +80,14 @@
    "qoq": null,
    "prior_y": 1530.0,
    "yoy": -63.8
+  },
+  "eps_nongaap": {
+   "v": 2.09,
+   "calc": "新聞稿每股盈餘表「Non-GAAP net income / earnings per share」列（單季）",
+   "prev_q": 1.66,
+   "prior_y": 1.2,
+   "qoq": 25.9,
+   "yoy": 74.2
   }
  },
  "segments": [
@@ -120,6 +129,7 @@
   }
  ],
  "sub_breakdowns": [],
+ "biz_text": [],
  "facts": {},
  "prev_facts": {},
  "guidance_raw": [
@@ -140,9 +150,12 @@
    "accession": "0000002488-25-000106",
    "revenue": 7685.0,
    "op_income": -134.0,
-   "ocf": null,
+   "ocf": 1462.0,
    "capex": 282.0,
    "fcf": 1180.0,
+   "gross_profit": 3059.0,
+   "net_income": 872.0,
+   "eps_diluted": 0.54,
    "segments": {
     "Data Center Segment": 3240.0,
     "Client": 2499.0,
@@ -157,9 +170,12 @@
    "accession": "0000002488-25-000163",
    "revenue": 9246.0,
    "op_income": 1270.0,
-   "ocf": null,
+   "ocf": 1788.0,
    "capex": 258.0,
    "fcf": 1530.0,
+   "gross_profit": 4780.0,
+   "net_income": 1243.0,
+   "eps_diluted": 0.75,
    "segments": {
     "Data Center Segment": 4341.0,
     "Client": 2750.0,
@@ -174,9 +190,12 @@
    "accession": "0000002488-26-000014",
    "revenue": 10270.0,
    "op_income": 1752.0,
-   "ocf": 2600.0,
+   "ocf": 2304.0,
    "capex": 222.0,
    "fcf": 2082.0,
+   "gross_profit": 5577.0,
+   "net_income": 1511.0,
+   "eps_diluted": 0.92,
    "segments": {
     "Data Center Segment": 5380.0,
     "Client": 3097.0,
@@ -191,9 +210,12 @@
    "accession": "0000002488-26-000072",
    "revenue": 10253.0,
    "op_income": 1476.0,
-   "ocf": null,
+   "ocf": 2955.0,
    "capex": 389.0,
    "fcf": 2566.0,
+   "gross_profit": 5416.0,
+   "net_income": 1383.0,
+   "eps_diluted": 0.84,
    "segments": {
     "Data Center Segment": 5775.0,
     "Client": 2885.0,
@@ -211,6 +233,9 @@
    "ocf": 2366.0,
    "capex": 808.0,
    "fcf": 1558.0,
+   "gross_profit": 6203.0,
+   "net_income": 2297.0,
+   "eps_diluted": 1.38,
    "segments": {
     "Data Center Segment": 6718.0,
     "Client": 3062.0,
@@ -228,6 +253,9 @@
    "ocf": 1202.0,
    "capex": 648.0,
    "fcf": 554.0,
+   "gross_profit": 7210.0,
+   "net_income": 2428.0,
+   "eps_diluted": 1.46,
    "segments": {
     "Data Center Segment": 8546.0,
     "Client": 2949.0,
@@ -286,30 +314,532 @@
     "mark": "✓"
    }
   ],
-  "checked": "2026-12-24 19:48"
+  "checked": "2026-12-26 17:35"
  },
- "built": "2026-12-24 19:48",
+ "built": "2026-12-26 17:35",
  "note": "數字由程式從 SEC 8-K EX-99.1（公司新聞稿）表格與內文摘出；單位見 unit。季增比上一季 8-K、年增比新聞稿去年同期欄。現金流量表為年初累計時，單季由程式相減（calc 欄寫明）。10-Q／10-K 出來後以 XBRL companyfacts 再對一次（xbrl 欄）。資料整理，非投資建議。",
  "missing": [],
  "layout_bad": [],
+ "xbrl_cells": {
+  "cells": {
+   "revenue|2025-06-28|series": {
+    "a": 7685.0,
+    "b": 7685.0,
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "form": "10-Q",
+    "ok": true
+   },
+   "revenue|2025-09-27|series": {
+    "a": 9246.0,
+    "b": 9246.0,
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "form": "10-Q",
+    "ok": true
+   },
+   "revenue|2025-12-27|series": {
+    "a": 10270.0,
+    "b": 10270.0,
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "form": "10-K",
+    "ok": true
+   },
+   "revenue|2026-03-28|series": {
+    "a": 10253.0,
+    "b": 10253.0,
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "form": "10-Q",
+    "ok": true
+   },
+   "revenue|2026-06-27|series": {
+    "a": 11536.0,
+    "b": 11536.0,
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "form": "10-Q",
+    "ok": true
+   },
+   "revenue|2026-09-26|series": {
+    "a": 13377.0,
+    "b": 13377.0,
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "form": "10-Q",
+    "ok": true
+   },
+   "revenue|2025-09-27|prior_y": {
+    "a": 9246.0,
+    "b": 9246.0,
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "form": "10-Q",
+    "ok": true
+   },
+   "revenue|2026-06-27|prev_q": {
+    "a": 11536.0,
+    "b": 11536.0,
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "form": "10-Q",
+    "ok": true
+   },
+   "revenue|2026-09-26|v": {
+    "a": 13377.0,
+    "b": 13377.0,
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "form": "10-Q",
+    "ok": true
+   },
+   "gross_profit|2025-06-28|series": {
+    "a": 3059.0,
+    "b": 3059.0,
+    "tag": "GrossProfit",
+    "form": "10-Q",
+    "ok": true
+   },
+   "gross_profit|2025-09-27|series": {
+    "a": 4780.0,
+    "b": 4780.0,
+    "tag": "GrossProfit",
+    "form": "10-Q",
+    "ok": true
+   },
+   "gross_profit|2025-12-27|series": {
+    "a": 5577.0,
+    "b": 5577.0,
+    "tag": "GrossProfit",
+    "form": "10-K",
+    "ok": true
+   },
+   "gross_profit|2026-03-28|series": {
+    "a": 5416.0,
+    "b": 5416.0,
+    "tag": "GrossProfit",
+    "form": "10-Q",
+    "ok": true
+   },
+   "gross_profit|2026-06-27|series": {
+    "a": 6203.0,
+    "b": 6203.0,
+    "tag": "GrossProfit",
+    "form": "10-Q",
+    "ok": true
+   },
+   "gross_profit|2026-09-26|series": {
+    "a": 7210.0,
+    "b": 7210.0,
+    "tag": "GrossProfit",
+    "form": "10-Q",
+    "ok": true
+   },
+   "gross_profit|2025-09-27|prior_y": {
+    "a": 4780.0,
+    "b": 4780.0,
+    "tag": "GrossProfit",
+    "form": "10-Q",
+    "ok": true
+   },
+   "gross_profit|2026-06-27|prev_q": {
+    "a": 6203.0,
+    "b": 6203.0,
+    "tag": "GrossProfit",
+    "form": "10-Q",
+    "ok": true
+   },
+   "gross_profit|2026-09-26|v": {
+    "a": 7210.0,
+    "b": 7210.0,
+    "tag": "GrossProfit",
+    "form": "10-Q",
+    "ok": true
+   },
+   "op_income|2025-06-28|series": {
+    "a": -134.0,
+    "b": -134.0,
+    "tag": "OperatingIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "op_income|2025-09-27|series": {
+    "a": 1270.0,
+    "b": 1270.0,
+    "tag": "OperatingIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "op_income|2025-12-27|series": {
+    "a": 1752.0,
+    "b": 1752.0,
+    "tag": "OperatingIncomeLoss",
+    "form": "10-K",
+    "ok": true
+   },
+   "op_income|2026-03-28|series": {
+    "a": 1476.0,
+    "b": 1476.0,
+    "tag": "OperatingIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "op_income|2026-06-27|series": {
+    "a": 1990.0,
+    "b": 1990.0,
+    "tag": "OperatingIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "op_income|2026-09-26|series": {
+    "a": 2832.0,
+    "b": 2832.0,
+    "tag": "OperatingIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "op_income|2025-09-27|prior_y": {
+    "a": 1270.0,
+    "b": 1270.0,
+    "tag": "OperatingIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "op_income|2026-06-27|prev_q": {
+    "a": 1990.0,
+    "b": 1990.0,
+    "tag": "OperatingIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "op_income|2026-09-26|v": {
+    "a": 2832.0,
+    "b": 2832.0,
+    "tag": "OperatingIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2025-06-28|series": {
+    "a": 872.0,
+    "b": 872.0,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2025-09-27|series": {
+    "a": 1243.0,
+    "b": 1243.0,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2025-12-27|series": {
+    "a": 1511.0,
+    "b": 1511.0,
+    "tag": "NetIncomeLoss",
+    "form": "10-K",
+    "ok": true
+   },
+   "net_income|2026-03-28|series": {
+    "a": 1383.0,
+    "b": 1383.0,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2026-06-27|series": {
+    "a": 2297.0,
+    "b": 2297.0,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2026-09-26|series": {
+    "a": 2428.0,
+    "b": 2428.0,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2025-09-27|prior_y": {
+    "a": 1243.0,
+    "b": 1243.0,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2026-06-27|prev_q": {
+    "a": 2297.0,
+    "b": 2297.0,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2026-09-26|v": {
+    "a": 2428.0,
+    "b": 2428.0,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "eps_diluted|2025-06-28|series": {
+    "a": 0.54,
+    "b": 0.54,
+    "tag": "EarningsPerShareDiluted",
+    "form": "10-Q",
+    "ok": true
+   },
+   "eps_diluted|2025-09-27|series": {
+    "a": 0.75,
+    "b": 0.75,
+    "tag": "EarningsPerShareDiluted",
+    "form": "10-Q",
+    "ok": true
+   },
+   "eps_diluted|2025-12-27|series": {
+    "a": 0.92,
+    "b": null,
+    "tag": null,
+    "form": null,
+    "ok": null
+   },
+   "eps_diluted|2026-03-28|series": {
+    "a": 0.84,
+    "b": 0.84,
+    "tag": "EarningsPerShareDiluted",
+    "form": "10-Q",
+    "ok": true
+   },
+   "eps_diluted|2026-06-27|series": {
+    "a": 1.38,
+    "b": 1.38,
+    "tag": "EarningsPerShareDiluted",
+    "form": "10-Q",
+    "ok": true
+   },
+   "eps_diluted|2026-09-26|series": {
+    "a": 1.46,
+    "b": 1.46,
+    "tag": "EarningsPerShareDiluted",
+    "form": "10-Q",
+    "ok": true
+   },
+   "eps_diluted|2025-09-27|prior_y": {
+    "a": 0.75,
+    "b": 0.75,
+    "tag": "EarningsPerShareDiluted",
+    "form": "10-Q",
+    "ok": true
+   },
+   "eps_diluted|2026-06-27|prev_q": {
+    "a": 1.38,
+    "b": 1.38,
+    "tag": "EarningsPerShareDiluted",
+    "form": "10-Q",
+    "ok": true
+   },
+   "eps_diluted|2026-09-26|v": {
+    "a": 1.46,
+    "b": 1.46,
+    "tag": "EarningsPerShareDiluted",
+    "form": "10-Q",
+    "ok": true
+   },
+   "ocf|2025-06-28|series": {
+    "a": 1462.0,
+    "b": 1462.0,
+    "tag": "繼續營業",
+    "form": "10-Q",
+    "ok": true
+   },
+   "ocf|2025-09-27|series": {
+    "a": 1788.0,
+    "b": 1788.0,
+    "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "form": "10-Q",
+    "ok": true
+   },
+   "ocf|2025-12-27|series": {
+    "a": 2304.0,
+    "b": 2304.0,
+    "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "form": "10-K",
+    "ok": true
+   },
+   "ocf|2026-03-28|series": {
+    "a": 2955.0,
+    "b": 2955.0,
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "form": "10-Q",
+    "ok": true
+   },
+   "ocf|2026-06-27|series": {
+    "a": 2366.0,
+    "b": 2366.0,
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "form": "10-Q",
+    "ok": true
+   },
+   "ocf|2026-09-26|series": {
+    "a": 1202.0,
+    "b": 1202.0,
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "form": "10-Q",
+    "ok": true
+   },
+   "ocf|2025-09-27|prior_y": {
+    "a": 1788.0,
+    "b": 1788.0,
+    "tag": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "form": "10-Q",
+    "ok": true
+   },
+   "ocf|2026-06-27|prev_q": {
+    "a": 2366.0,
+    "b": 2366.0,
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "form": "10-Q",
+    "ok": true
+   },
+   "ocf|2026-09-26|v": {
+    "a": 1202.0,
+    "b": 1202.0,
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "form": "10-Q",
+    "ok": true
+   },
+   "capex|2025-06-28|series": {
+    "a": 282.0,
+    "b": 282.0,
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "form": "10-Q",
+    "ok": true
+   },
+   "capex|2025-09-27|series": {
+    "a": 258.0,
+    "b": 258.0,
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "form": "10-Q",
+    "ok": true
+   },
+   "capex|2025-12-27|series": {
+    "a": 222.0,
+    "b": 222.0,
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "form": "10-K",
+    "ok": true
+   },
+   "capex|2026-03-28|series": {
+    "a": 389.0,
+    "b": 389.0,
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "form": "10-Q",
+    "ok": true
+   },
+   "capex|2026-06-27|series": {
+    "a": 808.0,
+    "b": 808.0,
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "form": "10-Q",
+    "ok": true
+   },
+   "capex|2026-09-26|series": {
+    "a": 648.0,
+    "b": 648.0,
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "form": "10-Q",
+    "ok": true
+   },
+   "capex|2025-09-27|prior_y": {
+    "a": 258.0,
+    "b": 258.0,
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "form": "10-Q",
+    "ok": true
+   },
+   "capex|2026-06-27|prev_q": {
+    "a": 808.0,
+    "b": 808.0,
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "form": "10-Q",
+    "ok": true
+   },
+   "capex|2026-09-26|v": {
+    "a": 648.0,
+    "b": 648.0,
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "form": "10-Q",
+    "ok": true
+   }
+  },
+  "ok": 62,
+  "round": [],
+  "bad": [],
+  "wait": [
+   "eps_diluted|2025-12-27|series"
+  ],
+  "checked": "2026-12-26 17:35"
+ },
  "report": {
   "gate": "✓",
   "gate_bad": [],
   "gen": "範本",
-  "gen_note": "Gemini 呼叫失敗（HTTPError）→ 用範本句",
+  "gen_note": "沒設 GEMINI_API_KEY 或 US_EARN_GEMINI=off → 用範本句",
   "derived": {
    "rev_qoq_abs": 1841.0,
    "op_margin": 21.2,
+   "margins": {
+    "gross_profit": {
+     "v": 53.9,
+     "prev_q": 53.8,
+     "prior_y": 51.7
+    },
+    "op_income": {
+     "v": 21.2,
+     "prev_q": 17.3,
+     "prior_y": 13.7
+    }
+   },
+   "series_margins": [
+    {
+     "gross_profit": 39.8,
+     "op_income": -1.7
+    },
+    {
+     "gross_profit": 51.7,
+     "op_income": 13.7
+    },
+    {
+     "gross_profit": 54.3,
+     "op_income": 17.1
+    },
+    {
+     "gross_profit": 52.8,
+     "op_income": 14.4
+    },
+    {
+     "gross_profit": 53.8,
+     "op_income": 17.3
+    },
+    {
+     "gross_profit": 53.9,
+     "op_income": 21.2
+    }
+   ],
    "gross_margin": 53.9,
    "capex_to_ocf": 53.9
   },
-  "vs_guide": [],
+  "vs_guide": [
+   {
+    "what": "總營收",
+    "lo": 12700.0,
+    "hi": 13300.0,
+    "act": 13377.0,
+    "unit": "M",
+    "basis": "原文中值 130 億美元、上下 3 億美元",
+    "sent": "For the third quarter of 2026, AMD expects revenue to be approximately $13 billion, plus or minus $300 million.",
+    "verdict": "高於財測上緣"
+   }
+  ],
   "sections": [
    {
     "id": "tldr",
     "h": "TL;DR",
     "p": [
      "超微 FY26Q3 營收 133.8 億美元，年增 +44.7%、季增 +16%。",
+     "總營收 133.8 億美元（公司上季給的財測 127～133 億美元，高於財測上緣）。",
      "單季自由現金流 5.5 億美元（營業現金流 12 億美元 − 資本支出 6.5 億美元）。"
     ],
     "gen": "template"
@@ -363,12 +893,18 @@
        "1.46 美元",
        "+94.7%",
        "+5.8%"
+      ],
+      [
+       "調整後 EPS（Non-GAAP）",
+       "2.09 美元",
+       "—",
+       "—"
       ]
      ]
     },
     "p": [
      "營業利益率 21.2%、毛利率 53.9%。",
-     "上一季新聞稿沒有可程式比對的本季營收／EPS 財測區間，這段不比。",
+     "對公司上季自己給的財測：總營收 實際 133.8 億美元，財測 127～133 億美元（原文中值 130 億美元、上下 3 億美元），高於財測上緣。",
      "市場預估（分析師共識）沒有一手來源，本報告不引用；公司高層法說會發言未取得逐字稿，也不轉述。"
     ]
    },
@@ -415,7 +951,7 @@
      ]
     },
     "p": [
-     "業務線取自新聞稿損益表營收區塊，各線加總等於總營收（程式核對誤差 ≤ 0.3%）。",
+     "業務線取自新聞稿的營收表，各線加總等於總營收（程式核對誤差 ≤ 0.3%）。",
      "最大一塊是 Data Center Segment，占總營收 63.9%，年增 +96.9%。"
     ]
    },
@@ -430,8 +966,8 @@
     "id": "s4",
     "h": "四、現金流與預付",
     "p": [
-     "單季營業現金流 12 億美元（新聞稿表格（單季））、資本支出 6.5 億美元、自由現金流 5.5 億美元。",
-     "跟去年同季比：營業現金流 -44.3%、資本支出 +151.2%。"
+     "單季營業現金流 12 億美元（新聞稿表格（單季）；繼續營業部門）、資本支出 6.5 億美元、自由現金流 5.5 億美元。",
+     "跟去年同季比：營業現金流 -32.8%、資本支出 +151.2%。"
     ]
    },
    {
@@ -499,72 +1035,216 @@
     "est": false
    }
   ],
-  "made": "2026-12-24 19:48",
+  "made": "2026-12-26 17:35",
   "edm": {
    "key": "us_earn",
    "tag": "美股財報",
    "title": "超微 FY26Q3：",
-   "hl": "營收 133.8 億美元、年增 +44.7%",
-   "subt": "SEC 8-K 財報新聞稿，程式摘數字；季增比上一季 8-K、年增比去年同期",
+   "hl": "營收 133.8 億美元，年增 +44.7%",
+   "subt": "AMD，季末日 2026-09-26；季增比上一季、年增比去年同季",
    "date": "2026-11-04",
-   "src": "來源：SEC 8-K EX-99.1（accession 0000002488-26-000188）；XBRL 對帳：✓ 一致",
-   "kpi": [
-    [
-     {
-      "lab": "總營收",
-      "num": "133.8",
-      "u": "億美元",
-      "c": "",
-      "sub": "年增 +44.7%"
-     },
-     {
-      "lab": "營業利益",
-      "num": "28.3",
-      "u": "億美元",
-      "c": "",
-      "sub": "年增 +123%"
-     },
-     {
-      "lab": "稀釋 EPS",
-      "num": "1.46",
-      "u": "美元",
-      "c": "",
-      "sub": "年增 +94.7%"
-     }
-    ],
-    [
-     {
-      "lab": "營業現金流",
-      "num": "12",
-      "u": "億美元",
-      "c": "",
-      "sub": ""
-     },
-     {
-      "lab": "資本支出",
-      "num": "6.5",
-      "u": "億美元",
-      "c": "",
-      "sub": ""
-     },
-     {
-      "lab": "自由現金流",
-      "num": "5.5",
-      "u": "億美元",
-      "c": "up",
-      "sub": ""
-     }
-    ]
-   ],
+   "src": "來源：SEC 8-K 新聞稿 EX-99.1（0000002488-26-000188）；正式申報（XBRL）對帳：62 格一致",
+   "kpi": [],
    "boxes": [
+    {
+     "h": "損益",
+     "small": "金額億美元、EPS 美元",
+     "span": 1,
+     "cols": [
+      "項目",
+      "本季",
+      "上季",
+      "去年同季",
+      "季增",
+      "年增"
+     ],
+     "al": [
+      "",
+      "n",
+      "n",
+      "n",
+      "n",
+      "n"
+     ],
+     "rows": [
+      [
+       "營收",
+       "133.8",
+       "115.4",
+       "92.5",
+       {
+        "v": "+16.0%",
+        "c": "up"
+       },
+       {
+        "v": "+44.7%",
+        "c": "up"
+       }
+      ],
+      [
+       "毛利率",
+       "53.9%",
+       "53.8%",
+       "51.7%",
+       {
+        "v": "+0.1 個百分點",
+        "c": "up"
+       },
+       {
+        "v": "+2.2 個百分點",
+        "c": "up"
+       }
+      ],
+      [
+       "營業利益率",
+       "21.2%",
+       "17.3%",
+       "13.7%",
+       {
+        "v": "+3.9 個百分點",
+        "c": "up"
+       },
+       {
+        "v": "+7.5 個百分點",
+        "c": "up"
+       }
+      ],
+      [
+       "淨利",
+       "24.3",
+       "23.0",
+       "12.4",
+       {
+        "v": "+5.7%",
+        "c": "up"
+       },
+       {
+        "v": "+95.3%",
+        "c": "up"
+       }
+      ],
+      [
+       "稀釋 EPS（GAAP）",
+       "1.46",
+       "1.38",
+       "0.75",
+       {
+        "v": "+5.8%",
+        "c": "up"
+       },
+       {
+        "v": "+94.7%",
+        "c": "up"
+       }
+      ],
+      [
+       "調整後 EPS（Non-GAAP）",
+       "2.09",
+       "1.66",
+       "1.20",
+       {
+        "v": "+25.9%",
+        "c": "up"
+       },
+       {
+        "v": "+74.2%",
+        "c": "up"
+       }
+      ]
+     ]
+    },
     {
      "h": "各業務線",
      "small": "億美元",
+     "span": 1,
      "cols": [
       "業務線",
       "本季",
+      "季增",
       "年增",
-      "占比"
+      "占總營收"
+     ],
+     "al": [
+      "",
+      "n",
+      "n",
+      "n",
+      "n"
+     ],
+     "rows": [
+      [
+       {
+        "v": "資料中心",
+        "en": "Data Center"
+       },
+       "85.5",
+       {
+        "v": "+27.2%",
+        "c": "up"
+       },
+       {
+        "v": "+96.9%",
+        "c": "up"
+       },
+       "63.9%"
+      ],
+      [
+       {
+        "v": "個人電腦晶片",
+        "en": "Client"
+       },
+       "29.5",
+       {
+        "v": "-3.7%",
+        "c": "dn"
+       },
+       {
+        "v": "+7.2%",
+        "c": "up"
+       },
+       "22.0%"
+      ],
+      [
+       {
+        "v": "遊戲",
+        "en": "Gaming"
+       },
+       "7.7",
+       {
+        "v": "-0.8%",
+        "c": "dn"
+       },
+       {
+        "v": "-40.4%",
+        "c": "dn"
+       },
+       "5.8%"
+      ],
+      [
+       {
+        "v": "嵌入式",
+        "en": "Embedded"
+       },
+       "11.1",
+       {
+        "v": "+13.5%",
+        "c": "up"
+       },
+       {
+        "v": "+29.4%",
+        "c": "up"
+       },
+       "8.3%"
+      ]
+     ]
+    },
+    {
+     "h": "實際對上季財測",
+     "cols": [
+      "項目",
+      "實際",
+      "財測",
+      "結果"
      ],
      "al": [
       "",
@@ -574,52 +1254,176 @@
      ],
      "rows": [
       [
-       "Data Center Segment",
-       "85.5",
+       "總營收",
+       "133.8 億",
+       "127～133 億",
        {
-        "v": "+96.9%",
+        "v": "高於上緣",
         "c": "up"
-       },
-       "63.9%"
-      ],
-      [
-       "Client",
-       "29.5",
-       {
-        "v": "+7.2%",
-        "c": "up"
-       },
-       "22%"
-      ],
-      [
-       "Gaming",
-       "7.7",
-       {
-        "v": "-40.4%",
-        "c": "dn"
-       },
-       "5.8%"
-      ],
-      [
-       "Embedded Segment",
-       "11.1",
-       {
-        "v": "+29.4%",
-        "c": "up"
-       },
-       "8.3%"
+       }
       ]
-     ]
+     ],
+     "span": 1,
+     "pair": 1
+    },
+    {
+     "h": "公司給的財測",
+     "small": "下一季 FY26Q4",
+     "cols": [
+      "項目",
+      "新聞稿原文",
+      "換算"
+     ],
+     "al": [
+      "",
+      "",
+      "n"
+     ],
+     "rows": [
+      [
+       "營收",
+       "$17 billion, plus or minus 3%",
+       "164.9～175.1 億"
+      ],
+      [
+       "毛利率（Non-GAAP）",
+       "approximately 55%",
+       "—"
+      ]
+     ],
+     "span": 1,
+     "pair": 1
     }
    ],
    "chart": null,
-   "grid": 1,
-   "note": null,
+   "grid": 2,
+   "note": "營業現金流是繼續營業部門口徑。",
    "foot": "資料整理，非投資建議",
+   "charts": [
+    [
+     {
+      "k": "qv",
+      "w": 480,
+      "name": "營收",
+      "unit": "億美元",
+      "labs": [
+       "FY25Q2",
+       "FY25Q3",
+       "FY25Q4",
+       "FY26Q1",
+       "FY26Q2",
+       "FY26Q3"
+      ],
+      "vals": [
+       76.8,
+       92.5,
+       102.7,
+       102.5,
+       115.4,
+       133.8
+      ]
+     },
+     {
+      "k": "ql",
+      "w": 480,
+      "name": "獲利率",
+      "unit": "%",
+      "labs": [
+       "FY25Q2",
+       "FY25Q3",
+       "FY25Q4",
+       "FY26Q1",
+       "FY26Q2",
+       "FY26Q3"
+      ],
+      "lines": [
+       {
+        "name": "毛利率",
+        "col": "#2F5DA8",
+        "vals": [
+         39.8,
+         51.7,
+         54.3,
+         52.8,
+         53.8,
+         53.9
+        ]
+       },
+       {
+        "name": "營業利益率",
+        "col": "#B8862B",
+        "vals": [
+         -1.7,
+         13.7,
+         17.1,
+         14.4,
+         17.3,
+         21.2
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "k": "qg",
+      "w": 976,
+      "name": "現金流",
+      "unit": "億美元",
+      "labs": [
+       "FY25Q2",
+       "FY25Q3",
+       "FY25Q4",
+       "FY26Q1",
+       "FY26Q2",
+       "FY26Q3"
+      ],
+      "series": [
+       {
+        "name": "營業現金流",
+        "col": "#2F5DA8",
+        "vals": [
+         14.6,
+         17.9,
+         23.0,
+         29.6,
+         23.7,
+         12.0
+        ]
+       },
+       {
+        "name": "資本支出",
+        "col": "#B8862B",
+        "vals": [
+         2.8,
+         2.6,
+         2.2,
+         3.9,
+         8.1,
+         6.5
+        ]
+       },
+       {
+        "name": "自由現金流",
+        "col": "#7A4FA0",
+        "vals": [
+         11.8,
+         15.3,
+         20.8,
+         25.7,
+         15.6,
+         5.5
+        ]
+       }
+      ]
+     }
+    ]
+   ],
+   "flex": 1,
    "verify": {
     "ok": true,
     "bad": [],
-    "checked": "數字閘門 ✓（每個數字都在 json）；趨勢表核對 無"
+    "checked": "數字閘門 ✓（每個數字都在 json）；XBRL 逐格 62 格一致、0 格不一致、1 格待對帳；趨勢表核對 無"
    }
   },
   "video": {
