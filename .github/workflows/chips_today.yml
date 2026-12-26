@@ -1,0 +1,78 @@
+# chips_today.yml ─ 期權籌碼、夜盤三大法人當天到（E239，2026-12-26；程式 CustomerServiceANDSales/tools/chips_today.py）
+#   Evans：「不能晚一個交易日這資料誰要看」。交易日 15:00～23:50 每 10 分鐘查一次還缺哪幾項，到齊就叫每日更新重出網頁；
+#   隔天 06:00～11:40 每 20 分鐘再查（夜盤法人約 06:00 公布；前一晚沒到齊的也在這裡補）。已到齊的班不打任何網站。
+#   來源：期交所主站（擋就停，不繞）→ W 本機代抓檔 → 期交所 OpenAPI。休市日由程式判斷，不會誤叫。
+name: 期權籌碼當天到
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/10 7-15 * * 1-5"
+    - cron: "*/20 22-23 * * 0-5"
+    - cron: "*/20 0-3 * * 1-6"
+
+permissions:
+  contents: write
+  actions: write     # 到齊時叫 daily.yml
+
+concurrency:
+  group: chips-today
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+          sparse-checkout: |
+            /data/web_data.json
+            /data/taifex_local/
+            /docs/data/chips_day.json
+            /docs/data/night_inst.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: code
+          sparse-checkout: |
+            /taifex_web.py
+            /tools/chips_today.py
+            /tools/night_inst.py
+            /tools/tw_day.py
+            /ordermachine/contracts/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - run: pip install -q requests
+      - name: 查今天的到了沒
+        working-directory: code
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: "1"
+        run: python tools/chips_today.py ../site
+      - name: 提交
+        working-directory: site
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          F="docs/data/chips_day.json docs/data/night_inst.json"
+          git add $F
+          if git diff --staged --quiet; then echo "沒有變動，不提交。"; exit 0; fi
+          CH=$(git diff --staged --name-only)
+          git commit -qm "data: 期權籌碼當天到 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          mkdir -p "$RUNNER_TEMP/ct"; for f in $CH; do cp "$f" "$RUNNER_TEMP/ct/$(basename "$f")"; done
+          for i in 1 2 3 4; do
+            git push -q origin HEAD:main && exit 0
+            git fetch -q origin main && git reset -q --hard origin/main
+            for f in $CH; do cp "$RUNNER_TEMP/ct/$(basename "$f")" "$f"; done
+            git add $CH
+            git diff --staged --quiet && exit 0
+            git commit -qm "data: 期權籌碼當天到 $(TZ=Asia/Taipei date '+%F %H:%M')"
+            sleep $((2 ** i))
+          done
+          exit 1
