@@ -8,10 +8,10 @@
     "market": 0.2
   },
   "pool": [
-    "macro_flow 週報候選 54 則（2026-12-20～2026-12-26）",
-    "news_live 本週 20819 則（公開版只留 48 小時，正式排程讀站上 data/ 版近 72 小時；週窗靠 macro 補齊）",
-    "聚類 14509 群（候選 20873 則）",
-    "只評國內來源家數前 60 群，其餘 14449 群未評（--max-items 可調）"
+    "macro_flow 週報候選 68 則（2026-12-20～2026-12-26）",
+    "news_live 本週 20687 則（公開版只留 48 小時，正式排程讀站上 data/ 版近 72 小時；週窗靠 macro 補齊）",
+    "聚類 14440 群（候選 20755 則）",
+    "只評國內來源家數前 60 群，其餘 14380 群未評（--max-items 可調）"
   ],
   "gdelt": {
     "window_utc": [
@@ -19,15 +19,14 @@
       "2026-12-26T14:00Z"
     ],
     "stride_min": 720,
-    "files_ok": 12,
-    "records": 9276,
+    "files_ok": 13,
+    "records": 9647,
     "errors": [
-      "20261226000000.gkg.csv.zip: HTTPError HTTP Error 404: Not Found",
       "20261226120000.gkg.csv.zip: HTTPError HTTP Error 404: Not Found"
     ],
     "note": "抽樣窗家數為下限估計；GDELT 引用：The GDELT Project (gdeltproject.org)"
   },
-  "hot_note": "國內熱門榜快照：news_live trends.TW 共 18 條（含熱搜詞與其新聞標題）",
+  "hot_note": "國內熱門榜快照：news_live trends.TW 共 17 條（含熱搜詞與其新聞標題）",
   "guardian_note": "無英文關鍵字，Guardian 佐證留空",
   "search_note": "Google Trends API 僅 alpha，搜尋熱度先空欄位",
   "items": [
@@ -38,13 +37,13 @@
       "keywords": [
         "trump"
       ],
-      "media_count": 335,
+      "media_count": 348,
       "cohit_count": 0,
       "effective_count": 0,
-      "gkg_hits": 830,
-      "hot_rank": null,
-      "domestic_sources": 17,
-      "member_count": 136,
+      "gkg_hits": 858,
+      "hot_rank": 1,
+      "domestic_sources": 16,
+      "member_count": 131,
       "member_titles": [
         "川普表態將簽署晶片出口管制法案- 國際",
         "川普表態將簽晶片管制法案 暗示放寬執行 - 中國時報- 翻爆",
@@ -57,13 +56,49 @@
       ],
       "guardian_count": 118,
       "scores": {
-        "media": 94.9,
+        "media": 93.1,
+        "hot": 100.0,
+        "search": null,
+        "market": null
+      },
+      "total": 95.0,
+      "rank": 1,
+      "top10": true
+    },
+    {
+      "title": "台積電上漲55元台股收漲768點站穩38000點大關| 證券",
+      "source": "中央社 CNA",
+      "ts": "2026-12-24",
+      "keywords": [
+        "tsmc",
+        "taiwan stocks"
+      ],
+      "media_count": 0,
+      "cohit_count": 0,
+      "effective_count": 0,
+      "gkg_hits": 0,
+      "hot_rank": null,
+      "domestic_sources": 12,
+      "member_count": 47,
+      "member_titles": [
+        "台積電上漲55元台股收漲768點站穩38000點大關| 證券",
+        "台股平安夜強彈768點！收復3萬8千點大關，台積電上漲55元，美中貿易休戰延長帶動市場反彈",
+        "台股收漲768.89點 收38040.02點",
+        "台積電領軍！台股大漲768點 收復38000大關",
+        "台積電上漲55元台股收漲768點站穩38000點大關| 證券",
+        "台積電上漲55元 台股收漲768點站穩38000點大關",
+        "台股收盤大漲768點 收復38K關卡",
+        "台股漲768.89點"
+      ],
+      "guardian_count": 0,
+      "scores": {
+        "media": 84.2,
         "hot": null,
         "search": null,
         "market": null
       },
-      "total": 94.9,
-      "rank": 1,
+      "total": 84.2,
+      "rank": 2,
       "top10": true
     },
     {
@@ -96,40 +131,6 @@
         "market": null
       },
       "total": 78.8,
-      "rank": 2,
-      "top10": true
-    },
-    {
-      "title": "川普宣布美中貿易休戰再延半年！｜以「台灣有事」為前提！沖繩將舉辦大規模撤離演練｜盲人重見光明！馬斯克宣布「盲視」準備首次植入人體｜2026/12/24 中央社全球午間快報",
-      "source": "中央社",
-      "ts": "2026-12-24",
-      "keywords": [
-        "trump",
-        "elon musk"
-      ],
-      "media_count": 335,
-      "cohit_count": 52,
-      "effective_count": 52,
-      "gkg_hits": 830,
-      "hot_rank": 5,
-      "domestic_sources": 5,
-      "member_count": 6,
-      "member_titles": [
-        "川普宣布美中貿易休戰再延半年！｜以「台灣有事」為前提！沖繩將舉辦大規模撤離演練｜盲人重見光明！馬斯克宣布「盲視」準備首次植入人體｜2026/12/24 中央社全球午間快報",
-        "馬斯克宣布「盲視」準備首次植入人體 只待FDA核准",
-        "馬斯克打造光明之路 「盲視」首植人體只待核准",
-        "馬斯克打造光明之路 「盲視」首植人體只待核准 | 國際焦點 | 國際",
-        "馬斯克又一驚人之舉要讓盲人重見光明！Neuralink「盲視」準備植入人體- 國際",
-        "馬斯克又一驚人之舉 要讓盲人重見光明！Neuralink「盲視」準備植入人體"
-      ],
-      "guardian_count": 9,
-      "scores": {
-        "media": 74.9,
-        "hot": 80.0,
-        "search": null,
-        "market": null
-      },
-      "total": 76.3,
       "rank": 3,
       "top10": true
     },
@@ -167,6 +168,40 @@
       "top10": true
     },
     {
+      "title": "川普宣布美中貿易休戰再延半年！｜以「台灣有事」為前提！沖繩將舉辦大規模撤離演練｜盲人重見光明！馬斯克宣布「盲視」準備首次植入人體｜2026/12/24 中央社全球午間快報",
+      "source": "中央社",
+      "ts": "2026-12-24",
+      "keywords": [
+        "trump",
+        "elon musk"
+      ],
+      "media_count": 348,
+      "cohit_count": 52,
+      "effective_count": 52,
+      "gkg_hits": 858,
+      "hot_rank": null,
+      "domestic_sources": 5,
+      "member_count": 6,
+      "member_titles": [
+        "川普宣布美中貿易休戰再延半年！｜以「台灣有事」為前提！沖繩將舉辦大規模撤離演練｜盲人重見光明！馬斯克宣布「盲視」準備首次植入人體｜2026/12/24 中央社全球午間快報",
+        "馬斯克宣布「盲視」準備首次植入人體 只待FDA核准",
+        "馬斯克打造光明之路 「盲視」首植人體只待核准",
+        "馬斯克打造光明之路 「盲視」首植人體只待核准 | 國際焦點 | 國際",
+        "馬斯克又一驚人之舉要讓盲人重見光明！Neuralink「盲視」準備植入人體- 國際",
+        "馬斯克又一驚人之舉 要讓盲人重見光明！Neuralink「盲視」準備植入人體"
+      ],
+      "guardian_count": 9,
+      "scores": {
+        "media": 74.9,
+        "hot": null,
+        "search": null,
+        "market": null
+      },
+      "total": 74.9,
+      "rank": 5,
+      "top10": true
+    },
+    {
       "title": "致伸攜鴻準 推機器人進軍日本",
       "source": "中時新聞網",
       "ts": "2026-12-24",
@@ -196,7 +231,7 @@
         "market": null
       },
       "total": 72.2,
-      "rank": 5,
+      "rank": 6,
       "top10": true
     },
     {
@@ -211,7 +246,7 @@
       "media_count": 98,
       "cohit_count": 45,
       "effective_count": 45,
-      "gkg_hits": 135,
+      "gkg_hits": 136,
       "hot_rank": null,
       "domestic_sources": 7,
       "member_count": 10,
@@ -233,42 +268,6 @@
         "market": null
       },
       "total": 72.2,
-      "rank": 6,
-      "top10": true
-    },
-    {
-      "title": "川普改口認了「晶片都來自台灣」 大讚魏哲家掌握全球近100%市場｜撐了5112個「火星日」！NASA「好奇號」創火星任務新紀錄｜2026/12/24 中央社全球晚間新聞",
-      "source": "中央社",
-      "ts": "2026-12-24",
-      "keywords": [
-        "trump",
-        "nasa"
-      ],
-      "media_count": 335,
-      "cohit_count": 0,
-      "effective_count": 0,
-      "gkg_hits": 830,
-      "hot_rank": 5,
-      "domestic_sources": 6,
-      "member_count": 8,
-      "member_titles": [
-        "川普改口認了「晶片都來自台灣」 大讚魏哲家掌握全球近100%市場｜撐了5112個「火星日」！NASA「好奇號」創火星任務新紀錄｜2026/12/24 中央社全球晚間新聞",
-        "川普說對了！讚魏哲家掌握100％市場 晶片全來自台灣",
-        "川普改口了！大讚魏哲家掌握全球100％市場 強調「晶片全來自台灣」",
-        "川普改口：魏哲家掌握全球近100%市場 晶片皆來自台 - 頭條新聞 - 新聞",
-        "川普再談台灣改口了！點名魏哲家：掌握近100%晶片市場",
-        "川普改口澄清：魏哲家掌握全球近100%市場晶片都來自台灣| 政治",
-        "川普說對了！讚魏哲家掌握100％市場晶片全來自台灣- 政治圈",
-        "川普說對了！讚魏哲家掌握100％市場晶片全來自台灣- 國際"
-      ],
-      "guardian_count": 2,
-      "scores": {
-        "media": 63.9,
-        "hot": 80.0,
-        "search": null,
-        "market": null
-      },
-      "total": 68.5,
       "rank": 7,
       "top10": true
     },
@@ -348,10 +347,10 @@
       "keywords": [
         "trump"
       ],
-      "media_count": 335,
+      "media_count": 348,
       "cohit_count": 0,
       "effective_count": 0,
-      "gkg_hits": 830,
+      "gkg_hits": 858,
       "hot_rank": null,
       "domestic_sources": 7,
       "member_count": 12,
@@ -449,10 +448,10 @@
       "keywords": [
         "trump"
       ],
-      "media_count": 335,
+      "media_count": 348,
       "cohit_count": 0,
       "effective_count": 0,
-      "gkg_hits": 830,
+      "gkg_hits": 858,
       "hot_rank": null,
       "domestic_sources": 7,
       "member_count": 8,
@@ -613,6 +612,42 @@
       "top10": false
     },
     {
+      "title": "川普改口認了「晶片都來自台灣」 大讚魏哲家掌握全球近100%市場｜撐了5112個「火星日」！NASA「好奇號」創火星任務新紀錄｜2026/12/24 中央社全球晚間新聞",
+      "source": "中央社",
+      "ts": "2026-12-24",
+      "keywords": [
+        "trump",
+        "nasa"
+      ],
+      "media_count": 348,
+      "cohit_count": 0,
+      "effective_count": 0,
+      "gkg_hits": 858,
+      "hot_rank": null,
+      "domestic_sources": 6,
+      "member_count": 8,
+      "member_titles": [
+        "川普改口認了「晶片都來自台灣」 大讚魏哲家掌握全球近100%市場｜撐了5112個「火星日」！NASA「好奇號」創火星任務新紀錄｜2026/12/24 中央社全球晚間新聞",
+        "川普說對了！讚魏哲家掌握100％市場 晶片全來自台灣",
+        "川普改口了！大讚魏哲家掌握全球100％市場 強調「晶片全來自台灣」",
+        "川普改口：魏哲家掌握全球近100%市場 晶片皆來自台 - 頭條新聞 - 新聞",
+        "川普再談台灣改口了！點名魏哲家：掌握近100%晶片市場",
+        "川普改口澄清：魏哲家掌握全球近100%市場晶片都來自台灣| 政治",
+        "川普說對了！讚魏哲家掌握100％市場晶片全來自台灣- 政治圈",
+        "川普說對了！讚魏哲家掌握100％市場晶片全來自台灣- 國際"
+      ],
+      "guardian_count": 2,
+      "scores": {
+        "media": 63.9,
+        "hot": null,
+        "search": null,
+        "market": null
+      },
+      "total": 63.9,
+      "rank": 18,
+      "top10": false
+    },
+    {
       "title": "AI需求帶動！11月工業、製造業生產創高 連33紅",
       "source": "聯合新聞網",
       "ts": "2026-12-23",
@@ -641,7 +676,7 @@
         "market": null
       },
       "total": 63.9,
-      "rank": 18,
+      "rank": 19,
       "top10": false
     },
     {
@@ -675,7 +710,7 @@
         "market": null
       },
       "total": 63.9,
-      "rank": 19,
+      "rank": 20,
       "top10": false
     },
     {
@@ -707,7 +742,7 @@
         "market": null
       },
       "total": 63.9,
-      "rank": 20,
+      "rank": 21,
       "top10": false
     },
     {
@@ -717,10 +752,10 @@
       "keywords": [
         "meta"
       ],
-      "media_count": 230,
+      "media_count": 235,
       "cohit_count": 0,
       "effective_count": 0,
-      "gkg_hits": 402,
+      "gkg_hits": 411,
       "hot_rank": null,
       "domestic_sources": 6,
       "member_count": 6,
@@ -740,69 +775,7 @@
         "market": null
       },
       "total": 63.9,
-      "rank": 21,
-      "top10": false
-    },
-    {
-      "title": "《財政》駁護盤虧損 國安基金：前九次處分利益760億、繳庫664.03億",
-      "source": "MoneyDJ",
-      "ts": "2026-12-24",
-      "keywords": [],
-      "media_count": 0,
-      "cohit_count": 0,
-      "effective_count": 0,
-      "gkg_hits": 0,
-      "hot_rank": 10,
-      "domestic_sources": 6,
-      "member_count": 7,
-      "member_titles": [
-        "《財政》駁護盤虧損 國安基金：前九次處分利益760億、繳庫664.03億",
-        "國安基金前九次護盤 處分持股獲利繳庫數達664.03億元",
-        "國安基金：前3次護盤處分後淨利益186億元 並無虧損",
-        "國安基金：前3次護盤處分後淨利益186億元並無虧損| 財經",
-        "國安基金：前3次護盤處分後淨利益186億元 並無虧損 | 產業熱點 | 產業",
-        "國安基金闢謠：9次護盤均獲利 合計繳庫664億",
-        "國安基金護盤9次 繳庫數達664.03億"
-      ],
-      "guardian_count": null,
-      "scores": {
-        "media": 63.9,
-        "hot": 55.0,
-        "search": null,
-        "market": null
-      },
-      "total": 61.4,
       "rank": 22,
-      "top10": false
-    },
-    {
-      "title": "全球人壽深耕台灣體育不間斷第12度獲頒運動推手獎贊助類金質獎- 其他",
-      "source": "MoneyDJ",
-      "ts": "2026-12-24",
-      "keywords": [],
-      "media_count": 0,
-      "cohit_count": 0,
-      "effective_count": 0,
-      "gkg_hits": 0,
-      "hot_rank": 5,
-      "domestic_sources": 4,
-      "member_count": 5,
-      "member_titles": [
-        "全球人壽深耕台灣體育不間斷第12度獲頒運動推手獎贊助類金質獎- 其他",
-        "深耕體育不間斷全球人壽第12度獲頒運動推手獎- 其他",
-        "深耕體育不間斷 全球人壽第12度獲頒運動推手獎",
-        "全球人壽深耕台灣體育不間斷 第12度獲頒運動推手獎贊助類金質獎",
-        "深耕台灣體育 全球人壽第12度獲頒運動推手獎 榮獲贊助類金質獎"
-      ],
-      "guardian_count": null,
-      "scores": {
-        "media": 52.9,
-        "hot": 80.0,
-        "search": null,
-        "market": null
-      },
-      "total": 60.6,
-      "rank": 23,
       "top10": false
     },
     {
@@ -816,7 +789,7 @@
       "gkg_hits": 0,
       "hot_rank": null,
       "domestic_sources": 5,
-      "member_count": 374,
+      "member_count": 368,
       "member_titles": [
         "愛普* 公告本公司董事會決議取得有價證券- 新聞",
         "愛普* 公告本公司董事會決議取得有價證券 - 頭條新聞 - 新聞",
@@ -835,7 +808,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 24,
+      "rank": 23,
       "top10": false
     },
     {
@@ -868,7 +841,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 25,
+      "rank": 24,
       "top10": false
     },
     {
@@ -904,7 +877,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 26,
+      "rank": 25,
       "top10": false
     },
     {
@@ -937,16 +910,15 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 27,
+      "rank": 26,
       "top10": false
     },
     {
-      "title": "台股「耶誕紅」重返38K 台積電漲55元",
-      "source": "東森財經新聞",
-      "ts": "2026-12-24",
+      "title": "女股神二度加碼台積電！方舟投資再砸近3億買2.5萬股 本月累計投入逾6億",
+      "source": "Yahoo 股市",
+      "ts": "2026-12-25",
       "keywords": [
-        "tsmc",
-        "taiwan stocks"
+        "tsmc"
       ],
       "media_count": 0,
       "cohit_count": 0,
@@ -956,13 +928,13 @@
       "domestic_sources": 5,
       "member_count": 7,
       "member_titles": [
-        "台股「耶誕紅」重返38K 台積電漲55元",
-        "重返38K！台股大漲768點收38040點 台積電漲55元 - 頭條新聞 - 新聞",
-        "台積電領軍！台股大漲768點 收復38000大關",
-        "台積電上漲55元 台股收漲768點站穩38000點大關",
-        "台股收盤／台積電漲55元！台股大漲768點 PCB、載板這幾檔回神",
-        "台積電盤中漲55元 台股站上38000點",
-        "台股盤中站上38000點 台積電漲75元"
+        "女股神二度加碼台積電！方舟投資再砸近3億買2.5萬股 本月累計投入逾6億",
+        "女股神伍德本月第2度出手！ 加碼台積電股票砸近 3億",
+        "女股神伍德出手了！單日砸3億元加碼台積電",
+        "女股神伍德出手了！單日砸3億元加碼台積電2.6萬股 | 國際要聞 | 全球",
+        "不怕晶片法案！女股神伍德單日砸3億加碼台積電 狂掃2.6萬股",
+        "川普猶豫晶片管制？「女股神」伍德逆勢加碼台積電 單日豪砸近3億元",
+        "女股神伍德加碼台積電 單日砸3億買進約2.6萬股"
       ],
       "guardian_count": 0,
       "scores": {
@@ -972,7 +944,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 28,
+      "rank": 27,
       "top10": false
     },
     {
@@ -1007,7 +979,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 29,
+      "rank": 28,
       "top10": false
     },
     {
@@ -1040,7 +1012,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 30,
+      "rank": 29,
       "top10": false
     },
     {
@@ -1071,7 +1043,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 31,
+      "rank": 30,
       "top10": false
     },
     {
@@ -1105,7 +1077,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 32,
+      "rank": 31,
       "top10": false
     },
     {
@@ -1136,7 +1108,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 33,
+      "rank": 32,
       "top10": false
     },
     {
@@ -1167,7 +1139,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 34,
+      "rank": 33,
       "top10": false
     },
     {
@@ -1200,7 +1172,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 35,
+      "rank": 34,
       "top10": false
     },
     {
@@ -1211,10 +1183,10 @@
         "ukraine",
         "spacex"
       ],
-      "media_count": 71,
+      "media_count": 73,
       "cohit_count": 6,
       "effective_count": 6,
-      "gkg_hits": 86,
+      "gkg_hits": 91,
       "hot_rank": null,
       "domestic_sources": 5,
       "member_count": 6,
@@ -1234,38 +1206,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 36,
-      "top10": false
-    },
-    {
-      "title": "跳出「我不是機器人」先別按！密碼、信用卡資料恐被偷",
-      "source": "東森財經新聞",
-      "ts": "2026-12-23",
-      "keywords": [],
-      "media_count": 0,
-      "cohit_count": 0,
-      "effective_count": 0,
-      "gkg_hits": 0,
-      "hot_rank": null,
-      "domestic_sources": 5,
-      "member_count": 6,
-      "member_titles": [
-        "跳出「我不是機器人」先別按！密碼、信用卡資料恐被偷",
-        "跳出「我不是機器人」先別急著點！110萬台電腦被駭 信用卡恐遭盜刷 | 蔣季容 | 新聞",
-        "跳出「我不是機器人」先別急著點！110萬台電腦被駭 信用卡恐遭盜刷",
-        "突跳出「我不是機器人」別急驗證！密碼恐被偷光 110萬台電腦中招",
-        "網頁跳出「我不是機器人」別急著按！ 這些操作恐害密碼、信用卡資料全被偷",
-        "網頁突跳「我不是機器人」別急驗證！密碼恐遭竊逾110萬台電腦中招- 生活"
-      ],
-      "guardian_count": null,
-      "scores": {
-        "media": 58.9,
-        "hot": null,
-        "search": null,
-        "market": null
-      },
-      "total": 58.9,
-      "rank": 37,
+      "rank": 35,
       "top10": false
     },
     {
@@ -1295,7 +1236,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 38,
+      "rank": 36,
       "top10": false
     },
     {
@@ -1325,7 +1266,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 39,
+      "rank": 37,
       "top10": false
     },
     {
@@ -1355,7 +1296,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 40,
+      "rank": 38,
       "top10": false
     },
     {
@@ -1365,10 +1306,10 @@
       "keywords": [
         "trump"
       ],
-      "media_count": 335,
+      "media_count": 348,
       "cohit_count": 0,
       "effective_count": 0,
-      "gkg_hits": 830,
+      "gkg_hits": 858,
       "hot_rank": null,
       "domestic_sources": 5,
       "member_count": 5,
@@ -1387,7 +1328,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 41,
+      "rank": 39,
       "top10": false
     },
     {
@@ -1420,7 +1361,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 42,
+      "rank": 40,
       "top10": false
     },
     {
@@ -1450,7 +1391,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 43,
+      "rank": 41,
       "top10": false
     },
     {
@@ -1460,10 +1401,10 @@
       "keywords": [
         "china"
       ],
-      "media_count": 115,
+      "media_count": 124,
       "cohit_count": 0,
       "effective_count": 0,
-      "gkg_hits": 195,
+      "gkg_hits": 211,
       "hot_rank": null,
       "domestic_sources": 5,
       "member_count": 5,
@@ -1482,7 +1423,7 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 44,
+      "rank": 42,
       "top10": false
     },
     {
@@ -1512,43 +1453,39 @@
         "market": null
       },
       "total": 58.9,
-      "rank": 45,
+      "rank": 43,
       "top10": false
     },
     {
-      "title": "台股收盤／大跌1,396點收37,271點 台積電收2,065元跌3.72% | AI 人機協作 | 證券",
-      "source": "經濟日報",
-      "ts": "2026-12-23",
-      "keywords": [
-        "tsmc",
-        "taiwan stocks"
-      ],
+      "title": "《財政》駁護盤虧損 國安基金：前九次處分利益760億、繳庫664.03億",
+      "source": "MoneyDJ",
+      "ts": "2026-12-24",
+      "keywords": [],
       "media_count": 0,
       "cohit_count": 0,
       "effective_count": 0,
       "gkg_hits": 0,
-      "hot_rank": null,
-      "domestic_sources": 5,
-      "member_count": 15,
+      "hot_rank": 13,
+      "domestic_sources": 6,
+      "member_count": 7,
       "member_titles": [
-        "台股收盤／大跌1,396點收37,271點 台積電收2,065元跌3.72% | AI 人機協作 | 證券",
-        "台股收盤／漲1,083點收39,520點、漲幅2.81% 台積電漲3.29% | AI 人機協作 | 證券",
-        "台股收漲768.89點 收38040.02點",
-        "台股收盤／漲768點收38,040點漲幅2.06% 台積電漲2.66% | AI 人機協作 | 證券",
-        "台股收盤／漲768點收38,040點漲幅2.06% 台積電漲2.66%",
-        "台股收盤》台積電勁揚55元！指數大漲768點收38040點",
-        "重返38K！台股大漲768點收38040點 台積電漲55元",
-        "台股收盤／台積電漲55元！台股大漲768點 PCB、載板這幾檔回神| 財經"
+        "《財政》駁護盤虧損 國安基金：前九次處分利益760億、繳庫664.03億",
+        "國安基金前九次護盤 處分持股獲利繳庫數達664.03億元",
+        "國安基金：前3次護盤處分後淨利益186億元 並無虧損",
+        "國安基金：前3次護盤處分後淨利益186億元並無虧損| 財經",
+        "國安基金：前3次護盤處分後淨利益186億元 並無虧損 | 產業熱點 | 產業",
+        "國安基金闢謠：9次護盤均獲利 合計繳庫664億",
+        "國安基金護盤9次 繳庫數達664.03億"
       ],
-      "guardian_count": 0,
+      "guardian_count": null,
       "scores": {
-        "media": 58.9,
-        "hot": null,
+        "media": 63.9,
+        "hot": 40.0,
         "search": null,
-        "market": 56.2
+        "market": null
       },
-      "total": 58.1,
-      "rank": 46,
+      "total": 57.1,
+      "rank": 44,
       "top10": false
     },
     {
@@ -1581,7 +1518,7 @@
         "market": null
       },
       "total": 52.9,
-      "rank": 47,
+      "rank": 45,
       "top10": false
     },
     {
@@ -1614,7 +1551,7 @@
         "market": null
       },
       "total": 52.9,
-      "rank": 48,
+      "rank": 46,
       "top10": false
     },
     {
@@ -1625,10 +1562,10 @@
         "trust",
         "award"
       ],
-      "media_count": 120,
+      "media_count": 122,
       "cohit_count": 4,
       "effective_count": 4,
-      "gkg_hits": 183,
+      "gkg_hits": 185,
       "hot_rank": null,
       "domestic_sources": 4,
       "member_count": 15,
@@ -1650,7 +1587,7 @@
         "market": null
       },
       "total": 52.9,
-      "rank": 49,
+      "rank": 47,
       "top10": false
     },
     {
@@ -1683,14 +1620,19 @@
         "market": null
       },
       "total": 52.9,
-      "rank": 50,
+      "rank": 48,
       "top10": false
     },
     {
-      "title": "美時癌症藥獲美藥證",
-      "source": "聯合新聞網",
-      "ts": "2026-12-23",
-      "keywords": [],
+      "title": "方舟ARKK大砍輝達持股近五成，砸近2千萬美元加碼台積電ADR",
+      "source": "鏈新聞 ABMedia",
+      "ts": "2026-12-26",
+      "keywords": [
+        "tsmc",
+        "nvidia",
+        "arkk",
+        "adr"
+      ],
       "media_count": 0,
       "cohit_count": 0,
       "effective_count": 0,
@@ -1699,15 +1641,15 @@
       "domestic_sources": 4,
       "member_count": 7,
       "member_titles": [
-        "美時癌症藥獲美藥證",
-        "美時首款505(b)(2)癌症新藥獲美藥證搶攻20億美元商機- 上市櫃",
-        "美時首項505（b）（2）口服癌症新藥 獲准在美國上市",
-        "美時首款505(b)(2)癌症新藥獲美藥證 搶攻20億美元商機",
-        "美時首項505(b)(2)口服癌症新藥上市申請獲FDA核准 - 頭條新聞 - 新聞",
-        "美時首項505(b)(2)癌症新藥獲美藥證 搶攻20億美元市場",
-        "《生醫股》美時505(b)(2)新藥在美取得藥證- 上市櫃"
+        "方舟ARKK大砍輝達持股近五成，砸近2千萬美元加碼台積電ADR",
+        "「女股神」買台積ADR 大砍輝達",
+        "「女股神」AI持股大洗牌！砸近2,000萬美元加碼台積電 輝達持股近腰斬",
+        "「女股神」AI持股大洗牌！輝達遭砍逾4成 台積電獲近2,000萬美元加碼",
+        "「女股神」大舉加碼台積電近日至少砸近2,000萬美元輝達持股幾腰斬| 全球財經| 全球",
+        "「女股神」大舉加碼台積電 近日至少砸近2,000萬美元 輝達持股幾腰斬",
+        "「女股神」大舉加碼台積電 近日至少砸近2,000萬美元 輝達持股幾腰斬 | 美股動態 | 國際"
       ],
-      "guardian_count": null,
+      "guardian_count": 0,
       "scores": {
         "media": 52.9,
         "hot": null,
@@ -1715,7 +1657,7 @@
         "market": null
       },
       "total": 52.9,
-      "rank": 51,
+      "rank": 49,
       "top10": false
     },
     {
@@ -1747,7 +1689,7 @@
         "market": null
       },
       "total": 52.9,
-      "rank": 52,
+      "rank": 50,
       "top10": false
     },
     {
@@ -1778,7 +1720,7 @@
         "market": null
       },
       "total": 52.9,
-      "rank": 53,
+      "rank": 51,
       "top10": false
     },
     {
@@ -1788,10 +1730,10 @@
       "keywords": [
         "atm"
       ],
-      "media_count": 64,
+      "media_count": 65,
       "cohit_count": 0,
       "effective_count": 0,
-      "gkg_hits": 82,
+      "gkg_hits": 83,
       "hot_rank": null,
       "domestic_sources": 4,
       "member_count": 6,
@@ -1811,7 +1753,38 @@
         "market": null
       },
       "total": 52.9,
-      "rank": 54,
+      "rank": 52,
+      "top10": false
+    },
+    {
+      "title": "美時癌症藥獲美藥證",
+      "source": "聯合新聞網",
+      "ts": "2026-12-23",
+      "keywords": [],
+      "media_count": 0,
+      "cohit_count": 0,
+      "effective_count": 0,
+      "gkg_hits": 0,
+      "hot_rank": null,
+      "domestic_sources": 4,
+      "member_count": 6,
+      "member_titles": [
+        "美時癌症藥獲美藥證",
+        "美時首款505(b)(2)癌症新藥獲美藥證搶攻20億美元商機- 上市櫃",
+        "美時首項505（b）（2）口服癌症新藥 獲准在美國上市",
+        "美時首款505(b)(2)癌症新藥獲美藥證 搶攻20億美元商機",
+        "美時首項505(b)(2)口服癌症新藥上市申請獲FDA核准 - 頭條新聞 - 新聞",
+        "美時首項505(b)(2)癌症新藥獲美藥證 搶攻20億美元市場"
+      ],
+      "guardian_count": null,
+      "scores": {
+        "media": 52.9,
+        "hot": null,
+        "search": null,
+        "market": null
+      },
+      "total": 52.9,
+      "rank": 53,
       "top10": false
     },
     {
@@ -1844,7 +1817,7 @@
         "market": null
       },
       "total": 52.9,
-      "rank": 55,
+      "rank": 54,
       "top10": false
     },
     {
@@ -1877,7 +1850,7 @@
         "market": null
       },
       "total": 52.9,
-      "rank": 56,
+      "rank": 55,
       "top10": false
     },
     {
@@ -1898,6 +1871,36 @@
         "中職》陳鏞基擔任二軍打擊教練 胡金龍留職停薪",
         "中職／獅隊公布教練團！ 陳鏞基任二軍打教 胡金龍留職停薪赴美深造",
         "中職／統一獅公布新賽季教練團！陳鏞基、胡金龍角色曝光"
+      ],
+      "guardian_count": null,
+      "scores": {
+        "media": 52.9,
+        "hot": null,
+        "search": null,
+        "market": null
+      },
+      "total": 52.9,
+      "rank": 56,
+      "top10": false
+    },
+    {
+      "title": "全球人壽深耕台灣體育不間斷第12度獲頒運動推手獎贊助類金質獎- 其他",
+      "source": "MoneyDJ",
+      "ts": "2026-12-24",
+      "keywords": [],
+      "media_count": 0,
+      "cohit_count": 0,
+      "effective_count": 0,
+      "gkg_hits": 0,
+      "hot_rank": null,
+      "domestic_sources": 4,
+      "member_count": 5,
+      "member_titles": [
+        "全球人壽深耕台灣體育不間斷第12度獲頒運動推手獎贊助類金質獎- 其他",
+        "深耕體育不間斷全球人壽第12度獲頒運動推手獎- 其他",
+        "深耕體育不間斷 全球人壽第12度獲頒運動推手獎",
+        "全球人壽深耕台灣體育不間斷 第12度獲頒運動推手獎贊助類金質獎",
+        "深耕台灣體育 全球人壽第12度獲頒運動推手獎 榮獲贊助類金質獎"
       ],
       "guardian_count": null,
       "scores": {
@@ -1941,29 +1944,27 @@
       "top10": false
     },
     {
-      "title": "台積電ADR挫3％ 台指期夜盤跌334點 台股關注2類股動向",
-      "source": "工商時報",
-      "ts": "2026-12-23",
+      "title": "吳釗燮：中國對台灣東部海域執法為擴張主義、令人憤慨",
+      "source": "三立新聞",
+      "ts": "2026-12-25",
       "keywords": [
-        "tsmc",
-        "taiwan stocks",
-        "adr"
+        "china"
       ],
-      "media_count": 0,
+      "media_count": 124,
       "cohit_count": 0,
       "effective_count": 0,
-      "gkg_hits": 0,
+      "gkg_hits": 211,
       "hot_rank": null,
       "domestic_sources": 4,
       "member_count": 5,
       "member_titles": [
-        "台積電ADR挫3％ 台指期夜盤跌334點 台股關注2類股動向",
-        "台積電ADR挫3%台指期夜盤跌334點台股關注AI權值股| 股市要聞| 股市",
-        "【盤前焦點】台積電ADR挫3% 台股關注AI權值股",
-        "台積電ADR挫3%台指期夜盤跌334點台股關注AI權值股| 證券",
-        "台積電ADR挫3%台指期夜盤跌334點 台股關注AI權值股"
+        "吳釗燮：中國對台灣東部海域執法為擴張主義、令人憤慨",
+        "大陸宣稱台灣東部海域執法吳釗燮批擴張主義| 軍事 | 要聞",
+        "中國宣稱台灣東部海域執法 吳釗燮批擴張主義 | 政經焦點 | 要聞",
+        "中國宣稱台灣東部海域執法 吳釗燮批擴張主義",
+        "陸委會：遺憾中國宣稱對台灣東部海域執法"
       ],
-      "guardian_count": 0,
+      "guardian_count": 44,
       "scores": {
         "media": 52.9,
         "hot": null,
@@ -1975,36 +1976,32 @@
       "top10": false
     },
     {
-      "title": "女股神二度加碼台積電！方舟投資再砸近3億買2.5萬股 本月累計投入逾6億",
-      "source": "Yahoo 股市",
-      "ts": "2026-12-25",
-      "keywords": [
-        "tsmc"
-      ],
+      "title": "彰縣議長改選 謝典霖退選 謝家改推顧張配",
+      "source": "聯合新聞網",
+      "ts": "2026-12-23",
+      "keywords": [],
       "media_count": 0,
       "cohit_count": 0,
       "effective_count": 0,
       "gkg_hits": 0,
-      "hot_rank": 18,
-      "domestic_sources": 5,
-      "member_count": 7,
+      "hot_rank": null,
+      "domestic_sources": 4,
+      "member_count": 5,
       "member_titles": [
-        "女股神二度加碼台積電！方舟投資再砸近3億買2.5萬股 本月累計投入逾6億",
-        "女股神伍德本月第2度出手！ 加碼台積電股票砸近 3億",
-        "女股神伍德出手了！單日砸3億元加碼台積電",
-        "女股神伍德出手了！單日砸3億元加碼台積電2.6萬股 | 國際要聞 | 全球",
-        "不怕晶片法案！女股神伍德單日砸3億加碼台積電 狂掃2.6萬股",
-        "川普猶豫晶片管制？「女股神」伍德逆勢加碼台積電 單日豪砸近3億元",
-        "女股神伍德加碼台積電 單日砸3億買進約2.6萬股"
+        "彰縣議長改選 謝典霖退選 謝家改推顧張配",
+        "彰化議長選舉震撼彈！謝家宣布謝典霖退選 改挺新秀「顧張配」",
+        "彰化縣議長選戰添變數！謝典霖宣布退選…謝家全力支持新秀「顧張配」",
+        "彰化議長選戰變天！謝典霖退選了 謝家宣布全力挺「顧張配」",
+        "快訊》彰化議長選戰震撼彈！謝家宣布謝典霖退選 改挺「顧張配」"
       ],
-      "guardian_count": 0,
+      "guardian_count": null,
       "scores": {
-        "media": 58.9,
-        "hot": 15.0,
+        "media": 52.9,
+        "hot": null,
         "search": null,
         "market": null
       },
-      "total": 46.3,
+      "total": 52.9,
       "rank": 60,
       "top10": false
     }
