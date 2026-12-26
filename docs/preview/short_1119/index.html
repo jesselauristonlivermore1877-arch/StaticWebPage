@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="gea-gate" content="v2">
+<meta name="gea-gate" content="v3">
 <title>GEA 戰情</title>
 <style>
 html,body{margin:0;height:100%;background:#0f1419;color:#e6e6e6;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
@@ -14,7 +14,15 @@ input[type=password]{width:100%;box-sizing:border-box;padding:12px;font-size:16p
 label{display:flex;gap:8px;align-items:center;margin:12px 0 16px;font-size:14px;color:#c3cad1}
 button{width:100%;padding:12px;font-size:16px;border:0;border-radius:8px;background:#2f81f7;color:#fff;cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-height:20px;margin-top:10px}.n{margin-top:14px;font-size:12px;color:#6e7781}
-</style></head><body>
+.w{display:none;position:absolute;left:0;right:0;top:40vh;text-align:center;color:#9aa4ae;font-size:14px}
+html.au .c{visibility:hidden}html.au .w{display:block}html.inf .w{top:32px}html.inf.au,html.inf.au body{background:transparent}
+</style>
+<script>/* 有記住的金鑰就先不畫密碼框，只寫「載入中」；解不開才把密碼框叫出來（v3） */
+(function(){var KEY="gea_gate_v1", SK="gea_gate_s1", H=document.documentElement;
+try{if(window.self!==window.top)H.className+=" inf";}catch(e){H.className+=" inf";}
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(window.GEA_GATE_PW||sessionStorage.getItem(SK)||(s&&s.exp>Date.now()))H.className+=" au";}catch(e){}})();
+</script></head><body>
+<div class="w">載入中…</div>
 <div class="g"><form class="c" id="f" autocomplete="on">
 <h1>GEA 戰情</h1><p>請輸入密碼。</p>
 <input type="text" name="username" value="gea" autocomplete="username" hidden>
@@ -24,8 +32,8 @@ button:disabled{opacity:.6;cursor:wait}.e{color:#ff7b72;font-size:14px;min-heigh
 </form></div>
 <script>
 (function(){
-var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "ch7HNnS8dcHtIwG1", "ct": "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", "days": 30}, KEY="gea_gate_v1", SK="gea_gate_s1";
-try{if(window.self!==window.top)document.documentElement.className+=" inf";}catch(e){document.documentElement.className+=" inf";}
+var G={"salt": "GEA-gate-v1", "n": 600000, "iv": "i17iRD9HSM9Bzo4P", "ct": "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", "days": 30}, KEY="gea_gate_v1", SK="gea_gate_s1";
+var show=function(){document.documentElement.classList.remove("au");};
 var b64=function(s){var x=atob(s),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;};
 var u64=function(a){var s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);};
 var $=function(i){return document.getElementById(i);};
@@ -39,16 +47,16 @@ function open(raw,ok){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,[
   if(ok)ok();document.open();document.write(html);document.close();});}
 function remember(raw){try{localStorage.setItem(KEY,JSON.stringify({k:u64(raw),n:G.n,exp:Date.now()+G.days*864e5}));}catch(e){}}
 function forget(){try{localStorage.removeItem(KEY);}catch(e){}}
-if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;return;}
+if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined"){$("e").textContent="這個瀏覽器太舊，無法解鎖（請用新版 Chrome／Edge／Safari）。";$("b").disabled=true;show();return;}
 // 自動化：addInitScript 設 window.GEA_GATE_PW → 直接解（不存裝置）
-if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";});return;}
+if(window.GEA_GATE_PW){derive(window.GEA_GATE_PW).then(open).catch(function(){$("e").textContent="自動解鎖失敗（密碼不對）";show();});return;}
 // 同一分頁已解鎖過（sessionStorage，iframe 與子頁共用）：直接解；解不開就清掉往下走
 try{var ss=JSON.parse(sessionStorage.getItem(SK)||"null");
-  if(ss&&ss.n===G.n){$("b").disabled=true;open(b64(ss.k)).catch(function(){try{sessionStorage.removeItem(SK);}catch(e){}$("b").disabled=false;});return;}}catch(e){}
+  if(ss&&ss.n===G.n){$("b").disabled=true;open(b64(ss.k)).catch(function(){try{sessionStorage.removeItem(SK);}catch(e){}$("b").disabled=false;show();});return;}}catch(e){}
 // 記住的裝置：用存的金鑰解；解不開（換過密碼）就清掉、出輸入框
 try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
-  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;});}
-  else if(s)forget();}catch(e){forget();}
+  if(s&&s.exp>Date.now()&&s.n===G.n){$("b").disabled=true;$("e").textContent="";open(b64(s.k)).catch(function(){forget();$("b").disabled=false;show();});}
+  else{if(s)forget();show();}}catch(e){forget();show();}
 $("f").addEventListener("submit",function(ev){ev.preventDefault();var pw=$("p").value;if(!pw)return;$("b").disabled=true;$("e").textContent="解鎖中…";
   var keep=$("r").checked;
   derive(pw).then(function(raw){return open(raw,function(){if(keep)remember(raw);else forget();});})
