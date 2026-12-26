@@ -131,6 +131,8 @@ jobs:
 
       - name: 產出資料與網頁
         working-directory: code
+        env:
+          GEA_GATE_PW: ${{ secrets.GATE_PW }}   # E242：策略段沒產成時要解開上一版的密文當備援；程式不印
         run: |
           python build_web.py \
             --out ../site/data \
@@ -615,6 +617,18 @@ jobs:
           [ -n "$GEA_GATE_PW" ] || { echo "::error::GATE_ON=1 但 secret GATE_PW 沒設 → 不提交（免得明文上線）"; exit 1; }
           python -c 'import cryptography' 2>/dev/null || pip install -q cryptography
           python tools/login_gate.py --tree ../site/docs --exclude preview/ --exclude data/   # data/ 底下的 html 是頁籤片段（fetch 進 index），不能加密
+
+      # 🔒 12-26 E242（Evans「先鎖重要資料檔」）：四個組合資料檔、策略圖、web_data.json 的策略段 → 密文；內容沒變沿用上一份密文，不會每班長大。
+      #    開關＝repo 變數 LOCK_ON（1＝加密、off＝明確關掉；上線後被誤刪會擋下不提交）。失敗整班不提交，免得明文上線。
+      #    維運牆讀 docs/data/lock_date/ 的日期；要退回：LOCK_ON 改 off 再跑一班。
+      - name: 策略資料加密
+        working-directory: code
+        env:
+          LOCK_ON: ${{ vars.LOCK_ON }}
+          GEA_GATE_PW: ${{ secrets.GATE_PW }}
+        run: |
+          if [ "$LOCK_ON" = 1 ] && [ "${{ vars.GATE_ON }}" != 1 ]; then echo "::error::LOCK_ON=1 但登入閘沒開（GATE_ON）→ 網頁拿不到金鑰，不提交"; exit 1; fi
+          python tools/gea_lock.py seal ../site
 
       - name: 提交
         working-directory: site

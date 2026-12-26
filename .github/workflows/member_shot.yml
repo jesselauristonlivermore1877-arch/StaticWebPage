@@ -258,10 +258,11 @@ jobs:
               await pg.waitForTimeout(3000);
               const R = await pg.evaluate(async (KNOWN) => { const c = document.getElementById("clmCard"); if (!c) return { err: "沒有卡" };
                 const t = c.innerText, rng = (t.match(/回測 [^）]*?～[^（]*(（盤中即時至 [^）]*）)?/) || [""])[0], live = (t.match(/最後一個交易日之後[^）；]*/) || [""])[0];
+                if (window.clmFull) await window.clmFull();   // E242：各組完整版只給管理者，先載進來再核對
                 const mx = cut => { try { const o = window.clmCheck ? window.clmCheck(cut) : null; if (!o || typeof o !== "object") return null; let m = 0; Object.values(o).forEach(r => { if (r && typeof r === "object") ["p", "dh", "mx", "cn", "hl", "hs", "hq"].forEach(f => { if (r[f]) m = Math.max(m, r[f][0]); }); }); return m; } catch (e) { return "錯 " + e; } };
                 const chk = mx(1), chk0 = mx(0);
                 // 12-23 W（總指揮：差值有已知原因才 ✓、沒有就黃）：逐項差（不含最後一天，同 chk）帶日期（整點欄對回交易日），對 KNOWN 已知原因
-                let det = []; try { const o = window.clmCheck(1), J = await fetch("https://jesselauristonlivermore1877-arch.github.io/StaticWebPage/data/combo_lots.json?t=" + Date.now()).then(r => r.json()).catch(() => ({})), D = J.days || [], HD = (J.h || {}).day || [];
+                let det = []; try { const o = window.clmCheck(1), J = await fetch("data_adm_lots.json?t=" + Date.now()).then(r => r.json()).catch(() => ({})), D = J.days || [], HD = (J.h || {}).day || [];
                   Object.entries(o).forEach(([nm, r]) => { if (r && typeof r === "object") ["p", "dh", "mx", "cn", "hl", "hs", "hq"].forEach(f => { if (r[f] && r[f][0] > 0) {
                     const day = D[f[0] === "h" ? HD[r[f][1]] : r[f][1]] || "?", k = KNOWN.find(x => new RegExp(x.grp).test(nm) && x.days.includes(day));
                     det.push({ d: r[f][0], grp: nm, f, i: r[f][1], day, why: k ? k.why : "" }); } }); });

@@ -1,0 +1,95 @@
+# 🔒 策略資料加密上網（E242；Evans 2026-12-26「先鎖重要資料檔」）
+#   W 每交易日 06:45 把三份明文推進私有 repo（data/site_lock/），再推一個只有日期的通知檔 data/lock_req/ 到這裡 → 這支加密後放上 docs/data/。
+#   另外兩種時候也跑：有人把明文直接推進 docs/data/ 這四個檔（馬上補鎖，並發 TG）；每小時兜底一次（通知沒接到）。
+#   開關＝repo 變數 LOCK_ON（1＝加密、off＝明確關掉）；密碼＝secret GATE_PW（跟登入閘同一把，只有 Evans 設）。程式：CustomerServiceANDSales tools/gea_lock.py。
+#   🔴 執行紀錄是公開的：只印檔名與日期，不印內容。
+name: 策略資料加密
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/lock_req/**"
+      - "docs/data/gea_combos.json"
+      - "docs/data/gea_combo_tail.json"
+      - "docs/data/combo_lots.json"
+      - "docs/data/tail_combo.json"
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: lock-data
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LOCK_ON: ${{ vars.LOCK_ON }}
+      GEA_GATE_PW: ${{ secrets.GATE_PW }}
+    steps:
+      - name: 取網站 repo（只取策略資料檔）
+        uses: actions/checkout@v4
+        with:
+          path: site
+          sparse-checkout: |
+            /docs/data/gea_combos.json
+            /docs/data/gea_combo_tail.json
+            /docs/data/combo_lots.json
+            /docs/data/tail_combo.json
+            /docs/data/lock_date/
+            /docs/data/strategy/pub/
+            /data/web_data.json
+            /data/lock_req/
+          sparse-checkout-cone-mode: false
+      - name: 取私有 repo（加密程式與明文）
+        uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: code
+          sparse-checkout: |
+            /tools/gea_lock.py
+            /data/site_lock/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 檢查開關
+        run: |
+          if [ "$LOCK_ON" = 1 ] && [ "${{ vars.GATE_ON }}" != 1 ]; then echo "::error::LOCK_ON=1 但登入閘沒開（GATE_ON）→ 網頁拿不到金鑰，不動"; exit 1; fi
+          pip install -q cryptography
+      - name: 明文直接推上來的，先補鎖
+        id: plain
+        if: vars.LOCK_ON == '1'
+        run: |
+          python code/tools/gea_lock.py check site && exit 0
+          echo "found=1" >> "$GITHUB_OUTPUT"
+          echo "::warning::公開 repo 有策略明文（舊程式直接推？），馬上補鎖"
+          python code/tools/gea_lock.py seal site
+      - name: 加密上網
+        run: |
+          [ -d code/data/site_lock ] || { echo "私有 repo 還沒有 data/site_lock（W 新版還沒跑過），跳過"; exit 0; }
+          python code/tools/gea_lock.py intake site code/data/site_lock
+          [ "$LOCK_ON" != 1 ] || python code/tools/gea_lock.py check site
+      - name: 提交
+        working-directory: site
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse docs/data data/web_data.json
+          git diff --staged --quiet && { echo "沒有變動"; exit 0; }
+          git commit -q -m "data: 策略資料更新（$(TZ=Asia/Taipei date '+%F %H:%M')）"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; git rebase --abort 2>/dev/null; sleep $((2**i)); done
+          echo "::error::推 4 次都沒成功"; exit 1
+      - name: 發 TG（有明文外露或這班失敗）
+        if: ${{ failure() || steps.plain.outputs.found == '1' }}
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          M: ${{ steps.plain.outputs.found == '1' && '⚠️ 公開 repo 出現策略明文，雲端已處理，請查是哪支程式推的' || '✗ 策略資料加密這班失敗，網站維持舊檔' }}
+        run: |
+          [ -n "$TG_BOT_TOKEN" ] || exit 0
+          curl -s -m 20 "https://api.telegram.org/bot$TG_BOT_TOKEN/sendMessage" --data-urlencode "chat_id=$TG_CHAT_ID" --data-urlencode "text=$M
+          $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null || echo "::warning::TG 沒發成"
