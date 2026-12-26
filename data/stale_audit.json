@@ -1,10 +1,7 @@
 {
- "asof": "2026-12-26 12:08",
+ "asof": "2026-12-26 12:31",
  "first_stale": {
-  "docs/data/lock_date/tail_combo.json|尾部相依現行組合（程式績效）": "2026-12-26",
-  "docs/data/lock_date/gea_combos.json|GEA策略組合（策略 › GEA策略組合，跟程式績效同一層）": "2026-12-26",
-  "docs/data/lock_date/gea_combo_tail.json|GEA策略組合 › 尾部相依（每組成分兩兩配對＋整組，組合精神頁同一個 tcBlock）": "2026-12-26",
-  "docs/data/lock_date/combo_lots.json|GEA策略組合 › 組合實際口數（E103-L：每小時淨口數階梯、累積損益、分桶、賺／賠時段平均口數；戰情站與會員站同一份）": "2026-12-26"
+  "docs/data/lock_date/tail_combo.json|尾部相依現行組合（程式績效）": "2026-12-26"
  },
  "rows": [
   {
@@ -5302,11 +5299,11 @@
   {
    "name": "EDM 台股法說・法說指引對帳〔tw_guide〕",
    "path": "docs/data/pick_edm.json#tw_guide",
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "freq": "evx",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -7117,18 +7114,16 @@
   {
    "name": "GEA策略組合（策略 › GEA策略組合，跟程式績效同一層）",
    "path": "docs/data/lock_date/gea_combos.json",
-   "date": null,
+   "date": "2026-12-25",
    "freq": "td",
    "allow": 0,
-   "lag_td": null,
-   "days": null,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "W 本機排程 GEA 策略組合（tools/gea_combos_daily.py → research/gea_combo/build.py，K 棒讀永豐鏡像 TXF_SJ，截止日＝前一交易日；核對沒過不覆蓋＋TG）",
    "who": "W",
    "note": "每交易日 07:10（週二～六）延伸到前一交易日；combos.md／names.json 改了照樣自動帶入；M62：freshness 06:13 班在 W 07:10 推檔前跑，07:30 前落後 1 交易日不算紅，07:30 後照舊",
-   "why": [
-    "讀不到內容日期（docs/data/lock_date/gea_combos.json key:date）"
-   ],
+   "why": [],
    "cid": "gea_combos",
    "allow_until": "1@07:30",
    "paused": false
@@ -7136,18 +7131,16 @@
   {
    "name": "GEA策略組合 › 尾部相依（每組成分兩兩配對＋整組，組合精神頁同一個 tcBlock）",
    "path": "docs/data/lock_date/gea_combo_tail.json",
-   "date": null,
+   "date": "2026-12-25",
    "freq": "td",
    "allow": 0,
-   "lag_td": null,
-   "days": null,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "W 本機排程 GEA 策略組合（tools/gea_combos_daily.py 跑完 build.py 接著跑 research/gea_combo/tail.py；tail 核對沒過只是這份不覆蓋＋TG）",
    "who": "W",
    "note": "每交易日 07:10 跟 gea_combos.json 一起；日期＝gea_combos 的 period[1]；M62：07:30 前落後 1 交易日不算紅，07:30 後照舊",
-   "why": [
-    "讀不到內容日期（docs/data/lock_date/gea_combo_tail.json key:date）"
-   ],
+   "why": [],
    "cid": "gea_combo_tail",
    "allow_until": "1@07:30",
    "paused": false
@@ -7155,18 +7148,16 @@
   {
    "name": "GEA策略組合 › 組合實際口數（E103-L：每小時淨口數階梯、累積損益、分桶、賺／賠時段平均口數；戰情站與會員站同一份）",
    "path": "docs/data/lock_date/combo_lots.json",
-   "date": null,
+   "date": "2026-12-25",
    "freq": "td",
    "allow": 0,
-   "lag_td": null,
-   "days": null,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "W 本機排程 GEA 策略組合（tools/gea_combos_daily.py 跑完 build.py 接著跑 research/gea_combo/lots_preview.py --site；每日損益逐日對 build.py、核對沒過只是這份不覆蓋＋TG）",
    "who": "W",
    "note": "12-17 深夜起；每交易日 06:45 跟 gea_combos.json 一起；M62：07:30 前落後 1 交易日不算紅，07:30 後照舊；12-26 E242：公開 repo 只放密文，會員站改讀自己的 data_lots.json（gea_combos_daily 同一班上傳）；12-21 E176c：檔內加全期格點軸 ga，會員站口數卡改用本頁逐筆即時算（15 套餐、單支、自選、原型研究研究組合／組合掃描 ↗ 都有卡，含持倉中部位），只取這份的時間軸；沒有 ga 時退回只畫 15 套餐",
-   "why": [
-    "讀不到內容日期（docs/data/lock_date/combo_lots.json key:date）"
-   ],
+   "why": [],
    "cid": "combo_lots",
    "allow_until": "1@07:30",
    "paused": false
@@ -7447,7 +7438,7 @@
    "paused": false
   }
  ],
- "n_stale": 4,
+ "n_stale": 1,
  "tg_day": "2026-12-26",
  "fp": {
   "insider_mp": {
