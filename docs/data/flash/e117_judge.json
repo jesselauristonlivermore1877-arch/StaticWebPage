@@ -1,15 +1,27 @@
 {
-"asof": "2026-12-27T15:47+00:00",
+"asof": "2026-12-27T15:57+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。同一事件第一次出現就定版，之後改判 ver+1、舊版留 hist；boot＝影子開跑當下已在的卡（first_seen 不是真的首見，事後打分不算）。",
 "count": {
-"events": 401,
-"judged": 76,
+"events": 402,
+"judged": 78,
 "tg_candidate": 1,
-"new": 1,
-"rejudged": 2
+"new": 2,
+"rejudged": 1
 },
 "by_rule": {
+"R00": {
+"n": 43,
+"dir": {
+"unknown": 43
+}
+},
+"R01": {
+"n": 2,
+"dir": {
+"mixed": 2
+}
+},
 "R12": {
 "n": 1,
 "dir": {
@@ -17,21 +29,15 @@
 }
 },
 "R09": {
-"n": 3,
+"n": 4,
 "dir": {
-"neutral": 3
+"neutral": 4
 }
 },
 "R03+R14": {
 "n": 5,
 "dir": {
 "neg": 5
-}
-},
-"R00": {
-"n": 43,
-"dir": {
-"unknown": 43
 }
 },
 "R07": {
@@ -52,12 +58,6 @@
 "unknown": 7
 }
 },
-"R01": {
-"n": 1,
-"dir": {
-"mixed": 1
-}
-},
 "R08": {
 "n": 1,
 "dir": {
@@ -72,6 +72,84 @@
 }
 },
 "events": [
+{
+"id": "J12272357-000",
+"first_seen": "2026-12-27T15:57+00:00",
+"boot": null,
+"keys": [
+"DeterminationRegardingPrice-BasedBeefSaf"
+],
+"ver": 1,
+"hist": [],
+"title": "Determination Regarding Price-Based Beef Safeguard Under the U.S.-Australia Free Trade Agreement",
+"title_en": null,
+"src": "Federal Register",
+"u": "https://www.federalregister.gov/documents/2026/12/28/2026-26229/determination-regarding-price-based-beef-safeguard-under-the-us-australia-free-trade-agreement",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-28T00:00+08:00",
+"last_seen": "2026-12-27T15:57+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-27T15:57+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12272357-001",
+"first_seen": "2026-12-27T15:57+00:00",
+"boot": null,
+"keys": [
+"NoticeofOFACSanctionsActions"
+],
+"ver": 1,
+"hist": [],
+"title": "Notice of OFAC Sanctions Actions",
+"title_en": null,
+"src": "Federal Register",
+"u": "https://www.federalregister.gov/documents/2026/12/28/2026-26296/notice-of-ofac-sanctions-actions",
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-28T00:00+08:00",
+"last_seen": "2026-12-27T15:57+00:00",
+"j": {
+"judge_dir": "mixed",
+"judge_dir_zh": "多空交雜",
+"judge_targets": [
+{
+"code": "TAIEX",
+"name": "加權指數",
+"market": "",
+"role": "index",
+"dir": "mixed"
+}
+],
+"judge_conf": 85,
+"judge_conf_lv": "高",
+"judge_why": "R01：出口管制／制裁名單，未點名台股→大盤交雜",
+"judge_rule": "R01",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-27T15:57+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
+},
 {
 "id": "J12272347-000",
 "first_seen": "2026-12-27T15:47+00:00",
@@ -91,7 +169,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-27T14:09+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12272336-000",
@@ -111,7 +189,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-27T15:06+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12272336-001",
@@ -132,7 +210,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-27T14:29+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12272226-000",
@@ -154,7 +232,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T13:41+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12272212-000",
@@ -243,7 +321,7 @@
 "n_src": 6,
 "codes": [],
 "latest": "2026-12-27T14:37+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12272127-002",
@@ -284,7 +362,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T19:27+08:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12272031-000",
@@ -408,7 +486,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-26T10:53+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271917-001",
@@ -428,7 +506,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-26T14:00+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271917-002",
@@ -552,7 +630,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T18:17+08:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271832-001",
@@ -575,7 +653,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T21:41+08:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271832-002",
@@ -889,7 +967,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-27T10:57+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271732-001",
@@ -974,7 +1052,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-27T13:47+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271716-001",
@@ -1175,7 +1253,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-27T22:03+08:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271631-005",
@@ -1259,7 +1337,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T12:40+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271631-009",
@@ -1444,7 +1522,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T15:00+08:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271502-001",
@@ -1465,7 +1543,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T14:21+08:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271502-002",
@@ -1530,7 +1608,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-27T14:18+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271416-001",
@@ -1550,7 +1628,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-27T06:00+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271416-002",
@@ -1636,7 +1714,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T13:45+08:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271416-006",
@@ -1701,7 +1779,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T13:04+08:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271307-000",
@@ -1721,7 +1799,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-27T10:22+08:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271307-001",
@@ -1741,7 +1819,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-27T01:09+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12271222-000",
@@ -1891,7 +1969,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T00:50+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12270937-001",
@@ -1911,7 +1989,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-27T00:25+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12270937-002",
@@ -2306,7 +2384,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T21:21+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12270732-000",
@@ -2341,22 +2419,24 @@
 "Hezbollahtopmilitarycommanderkilled:Isra",
 "IsraelKillsHezbollahMilitaryChiefasMidea",
 "IsraelTargetsSeniorHezbollahLeaderinLeba",
+"IsraeliairstrikeshiteasternLebanon,secur",
 "IsraeliarmyclaimsittargetedseniorHezboll",
+"Israeliarmyissuesevacuationwarningaheado",
 "IsraellauncheswaveofstrikesoneasternLeba",
 "IsraeltargetsHezbollahmilitaryofficial,t"
 ],
 "ver": 0,
 "hist": [],
-"title": "Israeli army claims it targeted senior Hezbollah military member in Mount Lebanon",
+"title": "Israeli army issues evacuation warning ahead of planned strike in eastern Lebanon",
 "title_en": null,
 "src": "安納托利亞通訊社",
-"u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOckpjcUpaQU93U01kdHdjYnZ6WFp5emVDQ0JCVGdlV0xoU09RZHh5WXdoWW9TZmRpSS1NbE9sMXRiNTFPUGtfTnRHUjBnR3hVTXlHYUFvSmlaXzRwYzMyd0JTN21CRzktOXNZaGVhVUlKd0o5ZWZmdXBycnpaeC1DZVhBS3lOdjBQeWtGM19BT0tBSWU0Rk5mLXF2NlgtbEg0ZkpTc0V4SGZFZnpaM0JBLUZ3eU9ZMnhXb1c1QkFFOA?oc=5",
+"u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPYWNrXzgxdkFTUmJEaG14Um1scFdWRFd4ZUdSTzdpNlhEelFkQlZmQmtwREE0T21uYmNSTWJENEZfcTltUnJSOVNhT0VHSnFMUGlWcXJlNVhyU050X193OGppUF9BYTRDRDRJa1ZVVGRWUmtSeklqSkdBcmdIV2x6NE1mRWlOaXp3OTBpbkxqd2ZmeHI4V3B3MWZ0dms2aGd6NTlXMl9kY1lKbkxXS1I0Q3lfdTB5ZUlEaG1hUGk2VQ?oc=5",
 "score": 20,
 "official": false,
-"n_src": 6,
+"n_src": 3,
 "codes": [],
-"latest": "2026-12-27T14:56+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"latest": "2026-12-27T14:23+00:00",
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12270442-000",
@@ -2405,7 +2485,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T09:26+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12270427-001",
@@ -2430,7 +2510,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T18:42+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12270252-000",
@@ -2517,7 +2597,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T21:30+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12270037-000",
@@ -2539,7 +2619,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T16:00+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12270012-000",
@@ -2861,7 +2941,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-26T04:01+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12262017-001",
@@ -2923,7 +3003,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T01:13+08:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12261917-001",
@@ -3050,7 +3130,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T18:17+08:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12261817-002",
@@ -3117,7 +3197,7 @@
 "3006"
 ],
 "latest": "2026-12-26T10:01+00:00",
-"last_seen": "2026-12-27T15:47+00:00",
+"last_seen": "2026-12-27T15:57+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -3297,7 +3377,7 @@
 "2731"
 ],
 "latest": "2026-12-26T07:38+00:00",
-"last_seen": "2026-12-27T15:47+00:00",
+"last_seen": "2026-12-27T15:57+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -3410,7 +3490,7 @@
 "3006"
 ],
 "latest": "2026-12-26T18:12+00:00",
-"last_seen": "2026-12-27T15:47+00:00",
+"last_seen": "2026-12-27T15:57+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -3970,7 +4050,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T21:19+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12260157-001",
@@ -4258,7 +4338,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T19:35+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12252117-001",
@@ -4467,7 +4547,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T12:21+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12251602-000",
@@ -4505,7 +4585,7 @@
 "美國會祭晶片出口管制措施經部評估對台灣經濟影響",
 "美國會祭晶片出口管制措施經部評估對台灣經濟影響有限"
 ],
-"ver": 43,
+"ver": 44,
 "hist": [
 {
 "judge_dir": "neutral",
@@ -4638,17 +4718,43 @@
 "ver": 42
 }
 ],
-"title": "川普打破沉默！表態將簽AI晶片出口管制法案 坦言恐引發貿易戰",
+"title": "川普將簽晶片管制法案！美股耶誕夜多收高、費半轉跌 台積電ADR跌0.50%",
 "title_en": null,
-"src": "鉅亨",
-"u": "https://news.cnyes.com/news/id/6704569",
-"score": 20,
+"src": "新頭殼",
+"u": "https://newtalk.tw/news/view/2026-12-25/1078719",
+"score": 40,
 "official": false,
-"n_src": 12,
-"codes": [],
-"latest": "2026-12-26T05:58+00:00",
-"last_seen": "2026-12-27T15:47+00:00",
-"j": null
+"n_src": 5,
+"codes": [
+"2330"
+],
+"latest": "2026-12-27T01:58+00:00",
+"last_seen": "2026-12-27T15:57+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R09：盤勢報導（已反應），不追判方向",
+"judge_rule": "R09",
+"judge_plus": [
+"5家+10",
+"有數字+10"
+],
+"judge_ts": "2026-12-27T15:57+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null
+}
 },
 {
 "id": "J12251602-001",
@@ -4815,7 +4921,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T06:10+00:00",
-"last_seen": "2026-12-27T15:47+00:00",
+"last_seen": "2026-12-27T15:57+00:00",
 "j": null
 },
 {
@@ -5397,7 +5503,7 @@
 "n_src": 9,
 "codes": [],
 "latest": "2026-12-27T14:37+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12250232-003",
@@ -5645,7 +5751,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-26T16:14+00:00",
-"last_seen": "2026-12-27T15:47+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12250012-000",
@@ -6677,34 +6783,8 @@
 "川普將簽晶片管制法案！美股耶誕夜多收高、費半轉跌台積電ADR跌0.50%",
 "川普將簽署史上最嚴晶片管制法案！台積電還剩多少自主空間？"
 ],
-"ver": 218,
+"ver": 219,
 "hist": [
-{
-"judge_dir": "neutral",
-"judge_dir_zh": "中性",
-"judge_targets": [
-{
-"code": "2330",
-"name": "台積電",
-"market": "",
-"role": "direct",
-"dir": "neutral"
-}
-],
-"judge_conf": 90,
-"judge_conf_lv": "高",
-"judge_why": "R09：盤勢報導（已反應），不追判方向",
-"judge_rule": "R09",
-"judge_plus": [
-"5家+10",
-"有數字+10"
-],
-"judge_ts": "2026-12-27T15:06+00:00",
-"judge_horizon": "event",
-"tg_candidate": false,
-"score_after": null,
-"ver": 212
-},
 {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6802,21 +6882,8 @@
 "tg_candidate": false,
 "score_after": null,
 "ver": 217
-}
-],
-"title": "「女股神」AI持股大洗牌！砸近2,000萬美元加碼台積電　輝達持股近腰斬",
-"title_en": null,
-"src": "新頭殼",
-"u": "https://newtalk.tw/news/view/2026-12-25/1078768",
-"score": 32,
-"official": false,
-"n_src": 4,
-"codes": [
-"2330"
-],
-"latest": "2026-12-26T13:10+00:00",
-"last_seen": "2026-12-27T15:47+00:00",
-"j": {
+},
+{
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
 "judge_targets": [
@@ -6836,8 +6903,21 @@
 "judge_ts": "2026-12-27T15:47+00:00",
 "judge_horizon": "event",
 "tg_candidate": false,
-"score_after": null
+"score_after": null,
+"ver": 218
 }
+],
+"title": "川普打破沉默！表態將簽AI晶片出口管制法案 坦言恐引發貿易戰",
+"title_en": null,
+"src": "鉅亨",
+"u": "https://news.cnyes.com/news/id/6704569",
+"score": 20,
+"official": false,
+"n_src": 12,
+"codes": [],
+"latest": "2026-12-26T05:58+00:00",
+"last_seen": "2026-12-27T15:57+00:00",
+"j": null
 },
 {
 "id": "J12241432-000",
@@ -8467,7 +8547,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-26T21:11+00:00",
-"last_seen": "2026-12-27T15:26+00:00"
+"last_seen": "2026-12-27T15:57+00:00"
 },
 {
 "id": "J12231901-000",
@@ -8732,7 +8812,7 @@
 "2330"
 ],
 "latest": "2026-12-27T14:23+00:00",
-"last_seen": "2026-12-27T15:47+00:00",
+"last_seen": "2026-12-27T15:57+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -12218,55 +12298,6 @@
 "tg_candidate": false,
 "score_after": null
 }
-},
-{
-"id": "J12230142-000",
-"first_seen": "2026-12-22T17:42+00:00",
-"boot": null,
-"keys": [
-"AnthropicPilots“SpeedLimit”OnSelf-Improv",
-"Anthropicexpectsself-improvingAItoarrive",
-"Anthropicexpectsself-improvingAItoemerge",
-"Anthropic’sself-improvingAIbumpsuptimeli"
-],
-"ver": 0,
-"hist": [],
-"title": "Anthropic expects self-improving AI to arrive by next summer",
-"title_en": null,
-"src": "金融時報",
-"u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbkZhNGNFYWhvN3ZtUF9DSkJUa0ZNcF8yS3dTaGl4R3d0clpoWnVSR2c3X0s0WEIyaWZjanlHREFrNnpTdGtKeGIyMGhmMVozcUZZc3NaRXJMN1YzTDNIUE1SR0M2b0JycXJ4a3VvcFdhSUZTaHhLU2hIYmtDamhOd1hpb0U?oc=5",
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-22T17:01+00:00",
-"last_seen": "2026-12-22T18:17+00:00"
-},
-{
-"id": "J12230142-001",
-"first_seen": "2026-12-22T17:42+00:00",
-"boot": null,
-"keys": [
-"Dowendsflat,Nasdaqsharplyloweraschipstoc",
-"NASDAQfallsasinvestorsworryaboutnewchips",
-"NasdaqFuturesFallasCongressMovestoRestri",
-"S&P500,Nasdaqfuturesdipaschipexport-cont",
-"S&P500,Nasdaqfuturesslipaschipexport-con",
-"StockMarketToday:StockFuturesTickUp,butC",
-"U.S.stockfuturessteadyafterWallStdecline"
-],
-"ver": 0,
-"hist": [],
-"title": "Nasdaq Futures Fall as Congress Moves to Restrict Chip Exports",
-"title_en": null,
-"src": "華爾街日報",
-"u": "https://www.wsj.com/finance/stocks/nasdaq-futures-fall-as-congress-moves-to-restrict-chip-exports-4fa37926?mod=rss_markets_main",
-"score": 20,
-"official": false,
-"n_src": 5,
-"codes": [],
-"latest": "2026-12-23T10:05+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
 }
 ]
 }
