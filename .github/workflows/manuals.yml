@@ -1,0 +1,39 @@
+name: 功能手冊（個人密碼上鎖）
+# E283：手冊內容在私有的程式 repo（research/manual），這裡只放上鎖後的頁。沒設個人密碼就停，不退回共用密碼、不放明文。
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: manuals
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          ref: main
+          path: code
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          sparse-checkout: |
+            tools
+            research/manual
+            research/freshness
+      - name: 產生並上鎖
+        env:
+          GEA_OWNER_PW: ${{ secrets.OWNER_PW }}
+        run: |
+          set -e
+          pip install -q cryptography pyyaml pillow
+          python3 code/tools/manual_web.py --out docs/manuals
+          for f in $(find docs/manuals -name '*.html'); do grep -q 'name="gea-gate"' "$f" || { echo "::error::$f 沒有上鎖，不提交"; exit 1; }; done
+          git add docs/manuals
+          git diff --cached --quiet && { echo "手冊沒變"; exit 0; }
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "data: 功能手冊更新（上鎖版）"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          echo "::error::推不上去"; exit 1
