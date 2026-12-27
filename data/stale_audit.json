@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-27 13:09",
+ "asof": "2026-12-27 18:35",
  "first_stale": {},
  "rows": [
   {
@@ -353,6 +353,23 @@
    "paused": false
   },
   {
+   "name": "台指選擇權每日行情存檔（E284，內部）",
+   "path": "data/txo_daily/20*.csv.gz",
+   "date": "2026-12-24",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 3,
+   "stale": false,
+   "owner": "雲端 txo_daily.yml → tools/txo_fear.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "txo_daily",
+   "allow_until": null,
+   "paused": false
+  },
+  {
    "name": "總經",
    "path": "docs/data/macro.json",
    "date": "2026-12-27",
@@ -571,6 +588,40 @@
    "note": "",
    "why": [],
    "cid": "root_cause",
+   "allow_until": null,
+   "paused": false
+  },
+  {
+   "name": "根因開盤前推論（封存，寫了不改）",
+   "path": "data/root_cause/preopen/20*.json",
+   "date": "2026-12-24",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 3,
+   "stale": false,
+   "owner": "root_cause.py 盤前班 → tools/rc_preopen.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "rc_preopen",
+   "allow_until": null,
+   "paused": false
+  },
+  {
+   "name": "根因開盤前推論核對",
+   "path": "data/root_cause/preopen/verify.json",
+   "date": "2026-12-24",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 3,
+   "stale": false,
+   "owner": "root_cause.py 每班 → tools/rc_preopen.py",
+   "who": "雲端",
+   "note": "",
+   "why": [],
+   "cid": "rc_preopen_verify",
    "allow_until": null,
    "paused": false
   },
@@ -5390,25 +5441,6 @@
    "block_streak": null
   },
   {
-   "name": "EDM 台股公司・群聯（8299）〔tw_co_8299〕",
-   "path": "docs/data/pick_edm.json#tw_co_8299",
-   "date": "2026-12-25",
-   "freq": "evx",
-   "allow": 0,
-   "lag_td": 0,
-   "days": 2,
-   "stale": false,
-   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
-   "who": "雲端",
-   "note": "12-17 總指揮：台股單一公司卡（tools/tw_co_edm.py；市值前 50、因法說／季報／帳本重產 1 天內才出）；12-17 Evans「EDM上正式版」已接 pick_edm（前端「台股公司」類）；",
-   "why": [],
-   "blocked": false,
-   "edm": true,
-   "paused": false,
-   "cid": "pick_edm",
-   "block_streak": null
-  },
-  {
    "name": "EDM 台股法說・法說指引對帳〔tw_guide〕",
    "path": "docs/data/pick_edm.json#tw_guide",
    "date": "2026-12-26",
@@ -7465,11 +7497,11 @@
   {
    "name": "程式策略圖文（web_data.strategy）",
    "path": "data/web_data.json",
-   "date": "2026-12-25",
+   "date": "2026-12-27",
    "freq": "wk",
    "allow": 0,
    "lag_td": 0,
-   "days": 2,
+   "days": 0,
    "stale": false,
    "owner": "W 本機排程 GEA 週度K棒（weekly_bake 預烘 apply）→ 雲端 daily.yml build_web.py（烤進 docs/index.html 的 web_data）",
    "who": "W",
