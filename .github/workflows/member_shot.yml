@@ -85,6 +85,8 @@ jobs:
           const b = await chromium.launch();
           const ctx = await b.newContext({ locale: "zh-TW", timezoneId: "Asia/Taipei" });
           const pg = await ctx.newPage();
+          // 12-27（Evans 同意「改成不拍」）：預設整支都不拍照，一處關掉全部（逐行擋會漏）；要拍才帶 tabshot=1，而且只以密文上傳
+          if (process.env.TABSHOT !== "1") for (const o of [pg, pg.locator("body")]) Object.getPrototypeOf(o).screenshot = async () => Buffer.alloc(0);
           const errs = [];
           pg.on("pageerror", e => errs.push(String(e).slice(0, 200)));
           await pg.goto(BASE + "/login?k=" + encodeURIComponent(k), { waitUntil: "domcontentloaded" });
@@ -500,7 +502,7 @@ jobs:
             const bad = (L.rows || []).filter(r => r.err || r.live_pos == null ? !!r.err : r.lab_pos !== r.live_pos);
             console.log(`原型研究部位核對：${(L.rows || []).length} 支，即時層至 ${L.live_end}，烘焙 B0 ${L.b0}，頁面對照表 ${L.page_map ? "有" : "沒有（用 workflow 內建）"}，對不上 ${bad.length} 支 ${JSON.stringify(L.ok || L.err)}`);
             // 12-24 Evans：公開 repo 的執行紀錄誰都看得到 → 不逐支印策略名稱、部位、最後一筆；明細在 shots/labpos.json
-            await pg.screenshot({ path: "shots/labpos.png" }).catch(() => {});
+            // E262：這頁有策略參數、部位、組合績效 → 不拍圖；labpos.json 由下面「結果加密」包成密文才上傳
           }
           // 12-21 W E176e：組合掃描頁「單支掃描（各族前 10）」：SW1 分頁有前 10＋現用列、↗ 可開原型研究（有口數卡）、JS 0
           if ((process.env.FLOW || "").includes("single")) {
@@ -744,10 +746,20 @@ jobs:
           process.exit(bad ? 1 : 0);
           JS
           node shot.mjs
+      - name: 結果加密（E262：公開 repo 的附檔誰都能下載）
+        if: always()
+        env:
+          ARTIFACT_KEY: ${{ secrets.ARTIFACT_KEY }}
+        run: |
+          rm -f sealed.enc
+          [ -n "$(ls -A shots 2>/dev/null)" ] || { echo "這次沒有要加密的檔"; exit 0; }
+          if [ "${#ARTIFACT_KEY}" -lt 32 ]; then echo "::warning::沒設 ARTIFACT_KEY（或不到 32 字）→ 結果不上傳"; exit 0; fi
+          set -o pipefail
+          tar -C shots -czf - . | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:ARTIFACT_KEY -out sealed.enc
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: member_shot_${{ inputs.who }}_${{ github.run_id }}
-          path: shots/
+          path: sealed.enc           # 12-27：只傳密文；shots/ 裡的圖與 JSON 一律不以明文上傳
           retention-days: 1          # 12-24 止血（總指揮，Evans 同意刪掉既有 92 份）：公開 repo 的 artifact 誰都能下載 → 只留 1 天
           if-no-files-found: ignore
