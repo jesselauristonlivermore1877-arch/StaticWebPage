@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-27 18:35",
+ "asof": "2026-12-27 18:55",
  "first_stale": {},
  "rows": [
   {
@@ -896,7 +896,7 @@
    "cid": "insider_mp",
    "allow_until": null,
    "paused": false,
-   "fp_since": "2026-12-24"
+   "fp_since": "2026-12-27"
   },
   {
    "name": "內部人持股增減排行",
@@ -914,7 +914,7 @@
    "cid": "insider_rank",
    "allow_until": null,
    "paused": false,
-   "fp_since": "2026-12-26"
+   "fp_since": "2026-12-27"
   },
   {
    "name": "季報損益",
@@ -5251,6 +5251,25 @@
    "block_streak": null
   },
   {
+   "name": "EDM 台股公司・中華電（2412）〔tw_co_2412〕",
+   "path": "docs/data/pick_edm.json#tw_co_2412",
+   "date": "2026-12-27",
+   "freq": "evx",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
+   "note": "12-17 總指揮：台股單一公司卡（tools/tw_co_edm.py；市值前 50、因法說／季報／帳本重產 1 天內才出）；12-17 Evans「EDM上正式版」已接 pick_edm（前端「台股公司」類）；",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "paused": false,
+   "cid": "pick_edm",
+   "block_streak": null
+  },
+  {
    "name": "EDM 台股公司・聯發科（2454）〔tw_co_2454〕",
    "path": "docs/data/pick_edm.json#tw_co_2454",
    "date": "2026-12-26",
@@ -5258,6 +5277,25 @@
    "allow": 0,
    "lag_td": 0,
    "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
+   "note": "12-17 總指揮：台股單一公司卡（tools/tw_co_edm.py；市值前 50、因法說／季報／帳本重產 1 天內才出）；12-17 Evans「EDM上正式版」已接 pick_edm（前端「台股公司」類）；",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "paused": false,
+   "cid": "pick_edm",
+   "block_streak": null
+  },
+  {
+   "name": "EDM 台股公司・長榮（2603）〔tw_co_2603〕",
+   "path": "docs/data/pick_edm.json#tw_co_2603",
+   "date": "2026-12-27",
+   "freq": "evx",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -5443,11 +5481,11 @@
   {
    "name": "EDM 台股法說・法說指引對帳〔tw_guide〕",
    "path": "docs/data/pick_edm.json#tw_guide",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "freq": "evx",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -7308,6 +7346,23 @@
    "paused": false
   },
   {
+   "name": "站上月線歷史（新名單重算 240 天）",
+   "path": "data/web_data.json",
+   "date": "2026-12-24",
+   "freq": "td",
+   "allow": 1,
+   "lag_td": 0,
+   "days": 3,
+   "stale": false,
+   "owner": "雲端 daily.yml build_web.py → breadth_zone.above20_hist（E286，12-27 名單統一後才有）",
+   "who": "雲端",
+   "note": "名單切換後，市場動態的站上月線比例用新名單整條重算；退回舊名單（universe_list.USE=core）時這個鍵會消失，要一起拿掉這列",
+   "why": [],
+   "cid": "wd_breadth_hist",
+   "allow_until": null,
+   "paused": false
+  },
+  {
    "name": "大盤（web_data.market／series／breadth）",
    "path": "data/web_data.json",
    "date": "2026-12-24",
@@ -7774,12 +7829,12 @@
  "tg_day": "2026-12-27",
  "fp": {
   "insider_mp": {
-   "h": "1364eff47caf2bee",
-   "since": "2026-12-24"
+   "h": "4ad4d53f2443b58f",
+   "since": "2026-12-27"
   },
   "insider_rank": {
-   "h": "cb0f1eae54fff8e8",
-   "since": "2026-12-26"
+   "h": "dcaf18dd2af7acc8",
+   "since": "2026-12-27"
   }
  },
  "unmanaged": [],
