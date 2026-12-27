@@ -558,6 +558,17 @@ jobs:
           rc=${PIPESTATUS[0]}
           if [ "$rc" != 0 ] || grep -q '^::warning::' "$RUNNER_TEMP/e216_hist.log"; then echo "選股條件庫每日存檔失敗或被容量上限擋下（看這一步的 log）" >> "$RUNNER_TEMP/soft_fail.txt"; fi
 
+      # 🟢 12-27（E259，Evans「兩個都接正式」）：選股條件頁籤 → docs/data/cond_pick.json（約 0.9MB、1～2 分鐘）。
+      #    公式＝程式 repo research/e216；只讀上面各步寫好的檔、不上網。法人、融資沒到齊的班自己沿用上一個交易日。
+      #    失敗記 soft_fail、不擋上線，頁籤沿用上一份（exit 3＝少數條件算壞、其他照寫，也記 soft_fail）。
+      - name: 選股條件（E259）
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          if [ ! -f tools/cond_pick.py ]; then echo "程式 repo 還沒有 tools/cond_pick.py，跳過"; exit 0; fi
+          python tools/cond_pick.py ../site || { echo "::warning::選股條件失敗或部分條件算壞（看這一步的 log）"; echo "選股條件失敗或部分條件算壞（頁籤沿用上一份或少幾個條件）" >> "$RUNNER_TEMP/soft_fail.txt"; }
+
       # 「今天」頁第二版的小檔（約 4KB）：時間表、族群強弱、處置、主動式 ETF 同方向、高級風險公告 → docs/data/today_v2.json
       #    放在所有資料步驟之後；只讀已產出的檔，另外只查一次證交所休市日曆；失敗不擋，頁面會寫「這一份沒載到」
       - name: 今天頁資料（today_v2）
