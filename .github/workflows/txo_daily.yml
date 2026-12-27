@@ -1,0 +1,53 @@
+# txo_daily.yml ─ 台指選擇權每日行情存檔（E284，12-27）
+#   政府資料開放平臺 11320 只給最新一天，漏一天補不回來 → 一天跑四次，已經有的日期不動。只寫 data/txo_daily/。
+#   12-27 看到的檔案更新時間是台北早上 06:36，所以隔天早上那兩班才是主力，晚上兩班是提早拿。
+name: 台指選擇權存檔
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 10 * * 1-5"     # 台北 18:40
+    - cron: "40 15 * * 1-5"     # 台北 23:40
+    - cron: "10 23 * * 1-5"     # 台北隔天 07:10
+    - cron: "40 2 * * 2-6"      # 台北隔天 10:40
+
+permissions:
+  contents: write
+
+concurrency:
+  group: txo_daily
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - run: pip install -c "$GITHUB_WORKSPACE/code/requirements-lock.txt" requests
+      - name: 抓最新一天、存檔
+        working-directory: code
+        run: python tools/txo_fear.py --site ../site --save
+      - name: 提交
+        working-directory: site
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/txo_daily
+          if git diff --staged --quiet; then echo "沒有新的一天，不提交。"; exit 0; fi
+          git commit -qm "data: 台指選擇權每日行情 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true; sleep $((2 ** i))
+          done
+          exit 1
