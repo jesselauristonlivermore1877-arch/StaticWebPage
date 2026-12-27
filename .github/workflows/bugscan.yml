@@ -91,11 +91,20 @@ jobs:
             node research/bugscan/scan_shell.js --width ${{ matrix.w }} --out ../out/shell_${{ matrix.w }}.json --shots ../shell_shots | tail -n 80 || echo "::warning::scan_shell 結束碼非 0"
           fi
           echo "耗時 $(( $(date +%s) - t0 )) 秒"
+      - name: 結果加密（E262：公開 repo 的附檔誰都能下載）
+        if: always()
+        env:
+          ARTIFACT_KEY: ${{ secrets.ARTIFACT_KEY }}
+        run: |
+          ls out/*.json >/dev/null 2>&1 || { echo "沒有結果檔"; exit 0; }
+          if [ "${#ARTIFACT_KEY}" -lt 32 ]; then echo "::warning::沒設 ARTIFACT_KEY（或不到 32 字）→ 這份結果不上傳，合併會標「沒跑完」"; exit 0; fi
+          set -o pipefail
+          tar -C out -czf - $(cd out && ls *.json) | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:ARTIFACT_KEY -out out/sealed.enc
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: bugscan_${{ matrix.kind }}_${{ matrix.w }}
-          path: out/*.json           # 12-24 止血（總指揮）：截圖不上傳（登入閘後的戰情站畫面，公開 repo 的 artifact 誰都能下載）；merge 只讀 JSON
+          path: out/sealed.enc       # E262：只傳密文；截圖與明文 JSON 都不傳（登入閘後的戰情站內容，公開 repo 的 artifact 誰都能下載）
           retention-days: 1
           if-no-files-found: ignore
 
@@ -135,6 +144,15 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: art
+      - name: 解開各段結果（E262）
+        env:
+          ARTIFACT_KEY: ${{ secrets.ARTIFACT_KEY }}
+        run: |
+          set -o pipefail
+          for f in art/*/sealed.enc; do
+            [ -f "$f" ] || continue
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:ARTIFACT_KEY -in "$f" | tar -C "$(dirname "$f")" -xzf - || echo "::warning::解不開 $f → 合併會標「沒跑完」"
+          done
       - name: 合併 → docs/data/bugscan.json
         run: |
           ls -R art | head -n 40
