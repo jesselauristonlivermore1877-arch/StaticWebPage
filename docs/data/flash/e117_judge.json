@@ -1,15 +1,21 @@
 {
-"asof": "2026-12-28T01:37+00:00",
+"asof": "2026-12-28T01:51+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。同一事件第一次出現就定版，之後改判 ver+1、舊版留 hist；boot＝影子開跑當下已在的卡（first_seen 不是真的首見，事後打分不算）。",
 "count": {
-"events": 401,
-"judged": 74,
+"events": 403,
+"judged": 75,
 "tg_candidate": 1,
-"new": 1,
+"new": 3,
 "rejudged": 0
 },
 "by_rule": {
+"R09": {
+"n": 4,
+"dir": {
+"neutral": 4
+}
+},
 "R00": {
 "n": 42,
 "dir": {
@@ -26,12 +32,6 @@
 "n": 1,
 "dir": {
 "neutral": 1
-}
-},
-"R09": {
-"n": 3,
-"dir": {
-"neutral": 3
 }
 },
 "R03+R14": {
@@ -67,6 +67,105 @@
 },
 "events": [
 {
+"id": "J12280951-000",
+"first_seen": "2026-12-28T01:51+00:00",
+"boot": null,
+"keys": [
+"2026封關倒數！台股早盤於3萬8千點附近震盪台積電最高漲至2130元",
+"【台股開盤】跌74.31點",
+"台積電陷多空交戰台股早盤跌逾400點38K得而復失",
+"台股早盤跌821.98點台積電跌25元",
+"台股早盤跌821.98點台積電跌30元",
+"台股開盤漲74.31點台積電跌10元",
+"台股開盤跌74點失守3萬8早盤500點震盪、台積電跌20元",
+"大陸攻台不可避免？台股盤中重摔逾800點台積電砍30元"
+],
+"ver": 1,
+"hist": [],
+"title": "【台股開盤】跌74.31點",
+"title_en": null,
+"src": "Yahoo 股市",
+"u": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%96%8B%E7%9B%A4-%E8%B7%8C74-31%E9%BB%9E-010418268.html",
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"2330"
+],
+"latest": "2026-12-28T09:28+08:00",
+"last_seen": "2026-12-28T01:51+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 80,
+"judge_conf_lv": "高",
+"judge_why": "R09：盤勢報導（已反應），不追判方向",
+"judge_rule": "R09",
+"judge_plus": [
+"有數字+10"
+],
+"judge_ts": "2026-12-28T01:51+00:00",
+"judge_horizon": "intraday",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12280951-001",
+"first_seen": "2026-12-28T01:51+00:00",
+"boot": null,
+"keys": [
+"川普示警晶片管制恐引爆第三次世界大戰！稱「台灣是中國的一部分」",
+"川普簡訊直言「台灣就是中國」警告晶片管制恐引爆第三次世界大戰",
+"川普簡訊直言「台灣就是中國」警告晶片管制恐引爆第三次世界大戰|國際焦點|全球"
+],
+"ver": 0,
+"hist": [],
+"title": "川普簡訊直言「台灣就是中國」 警告晶片管制恐引爆第三次世界大戰",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5599/9965433",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-28T09:36+08:00",
+"last_seen": "2026-12-28T01:51+00:00"
+},
+{
+"id": "J12280951-002",
+"first_seen": "2026-12-28T01:51+00:00",
+"boot": null,
+"keys": [
+"川普不簽也不否決AI晶片管制法案元月生效",
+"川普不簽署也不否決AI晶片管制法案仍將於1/2生效",
+"川普不簽署也不否決晶片管制法案逾「10天期限」將自動生效",
+"川普對晶片管制法案不簽署也不否決超過「10天期限」將自動生效",
+"川普改口稱「不簽署也不否決」AI晶片管制法案！預計將於明年1/2自動生效"
+],
+"ver": 0,
+"hist": [],
+"title": "川普不簽也不否決　AI晶片管制法案元月生效",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5599/9965454",
+"score": 20,
+"official": false,
+"n_src": 4,
+"codes": [],
+"latest": "2026-12-28T09:18+08:00",
+"last_seen": "2026-12-28T01:51+00:00"
+},
+{
 "id": "J12280937-000",
 "first_seen": "2026-12-28T01:37+00:00",
 "boot": null,
@@ -89,7 +188,7 @@
 "2330"
 ],
 "latest": "2026-12-28T00:06+00:00",
-"last_seen": "2026-12-28T01:37+00:00",
+"last_seen": "2026-12-28T01:51+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -133,7 +232,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T07:23+08:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12280746-000",
@@ -155,7 +254,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T23:01+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12280727-000",
@@ -177,7 +276,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T23:05+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12280727-001",
@@ -201,10 +300,10 @@
 "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWUzdCd2ZGSlhhOUhpOFB2ZGNTWnlEWmwtalZUcEdVU0xlb0xoT2NFcVR1Uy1wUEZuUHBVX1lldDFvdUFtbl9LX01SRUtHWnItVXhmNEV3Qnhjd2s?oc=5",
 "score": 20,
 "official": false,
-"n_src": 7,
+"n_src": 8,
 "codes": [],
-"latest": "2026-12-28T00:39+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"latest": "2026-12-28T00:49+00:00",
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12280727-002",
@@ -217,20 +316,21 @@
 "川普改口拒簽晶片管制法案!稱嚴重損害美中關係「恐引發第三次世界大戰」",
 "川普改口拒簽晶片管制法案稱傷美中關係與美農民",
 "川普突改口拒簽AI晶片出口管制法案仍將於元旦正式生效",
-"憂破壞中美關係川普改口拒簽晶片出口管制法"
+"憂破壞中美關係川普改口拒簽晶片出口管制法",
+"自詡唯一理性人！川普拒簽《2026年出口管制現代化法案》稱將嚴重損害美中關係與農"
 ],
 "ver": 0,
 "hist": [],
-"title": "川普改口拒簽晶片管制法案　稱傷美中關係與美農民",
+"title": "自詡唯一理性人！川普拒簽《2026年出口管制現代化法案》 稱將嚴重損害美中關係與農民利益",
 "title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/5599/9965407",
+"src": "鉅亨",
+"u": "https://news.cnyes.com/news/id/6706144",
 "score": 20,
 "official": false,
-"n_src": 7,
+"n_src": 8,
 "codes": [],
-"latest": "2026-12-28T09:04+08:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"latest": "2026-12-28T01:40+00:00",
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12280727-003",
@@ -252,7 +352,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T00:10+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12280602-000",
@@ -383,7 +483,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-27T23:47+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12280346-001",
@@ -428,7 +528,7 @@
 "2887"
 ],
 "latest": "2026-12-27T20:10+00:00",
-"last_seen": "2026-12-28T01:37+00:00",
+"last_seen": "2026-12-28T01:51+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -595,7 +695,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T22:13+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12280107-000",
@@ -619,7 +719,7 @@
 "2344"
 ],
 "latest": "2026-12-27T17:43+00:00",
-"last_seen": "2026-12-28T01:37+00:00",
+"last_seen": "2026-12-28T01:51+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -703,7 +803,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T19:37+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12280026-000",
@@ -763,7 +863,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T00:00+08:00",
-"last_seen": "2026-12-28T01:37+00:00",
+"last_seen": "2026-12-28T01:51+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -797,7 +897,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T00:00+08:00",
-"last_seen": "2026-12-28T01:37+00:00",
+"last_seen": "2026-12-28T01:51+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -906,7 +1006,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-27T19:02+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12272212-000",
@@ -996,7 +1096,7 @@
 "n_src": 8,
 "codes": [],
 "latest": "2026-12-27T18:56+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12272127-002",
@@ -1016,7 +1116,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-27T20:51+08:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12272101-000",
@@ -1037,7 +1137,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T19:27+08:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12272031-000",
@@ -1306,7 +1406,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T18:17+08:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12271832-001",
@@ -1331,7 +1431,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T00:29+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12271832-002",
@@ -1646,7 +1746,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-27T10:57+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12271732-001",
@@ -1731,7 +1831,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-27T13:47+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12271716-001",
@@ -1798,7 +1898,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T21:11+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12271646-000",
@@ -1936,7 +2036,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-27T22:03+08:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12271631-005",
@@ -2021,7 +2121,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T18:21+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12271631-009",
@@ -2207,7 +2307,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T15:00+08:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12271502-001",
@@ -2228,7 +2328,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T14:21+08:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12271502-002",
@@ -2293,7 +2393,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-27T14:18+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12271416-001",
@@ -2399,7 +2499,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T13:45+08:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12271416-006",
@@ -2696,7 +2796,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T21:30+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12270937-003",
@@ -3071,7 +3171,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T21:21+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12270732-000",
@@ -3124,7 +3224,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T14:47+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12270442-000",
@@ -3173,7 +3273,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T19:03+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12270427-001",
@@ -3199,7 +3299,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T18:21+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12270252-000",
@@ -3286,7 +3386,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T21:30+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12270037-000",
@@ -3932,7 +4032,7 @@
 "3006"
 ],
 "latest": "2026-12-27T18:40+00:00",
-"last_seen": "2026-12-28T01:37+00:00",
+"last_seen": "2026-12-28T01:51+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -4040,10 +4140,10 @@
 "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPQ2hxaWR4QzFCdjMtS2ZzZlk1NlF5RndQd1NaaERSR2F3d21tZXdTM0VKZDlvZkZkWUhPeml4enZxakxnSGhhY0NaY1V1OHZRM3FrMmw2U3YxNlU2VGtzX1dTLTh6N0pFMzFFSHBMeHlGOVd2aXoxX1lWcy1mRF9KdkJXN0Q?oc=5",
 "score": 20,
 "official": false,
-"n_src": 6,
+"n_src": 7,
 "codes": [],
-"latest": "2026-12-26T20:29+00:00",
-"last_seen": "2026-12-28T01:22+00:00"
+"latest": "2026-12-26T21:11+00:00",
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12261602-000",
@@ -4226,7 +4326,7 @@
 "3006"
 ],
 "latest": "2026-12-26T18:12+00:00",
-"last_seen": "2026-12-28T01:37+00:00",
+"last_seen": "2026-12-28T01:51+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -4786,7 +4886,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T21:19+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12260157-001",
@@ -4968,6 +5068,7 @@
 "first_seen": "2026-12-25T16:31+00:00",
 "boot": null,
 "keys": [
+"2killedasRussia,Ukrainereportrenewedstri",
 "AftermathofRussianattackonUkraineafterCh",
 "ChristmastrucebetweenRussiaandUkrainecom",
 "ChristmastrucebetweenRussiaandUkraineend",
@@ -4979,12 +5080,17 @@
 "RussiaandUkraineChristmastruceholdsbutKr",
 "RussiaandUkraineswapaccusationsoverChris",
 "RussiaattacksKyivafterChristmasceasefire",
+"Russiabreaches48-hourceasefire7,383times",
+"RussialaunchesmissilestrikesonUkraineasc",
+"RussianairstrikesinUkrainemarkdeadlyendt",
 "Russianattackkills2asMoscowandKyivtradea",
 "RussianattackskilltwoinUkraineamidclaims",
 "Russianstrikeskillatleast2,injure20inUkr",
 "RussianstrikesonKyivkill1,wound13afterCh",
 "RussiapoundsKyivwithmissilesshortlyafter",
+"RussiaresumesstrikesacrossUkraineafterce",
 "RussiastrikesUkraineafterChristmasceasef",
+"Ukraine:Onekilled,13woundedinKyivasChris",
 "Ukraine:SeveralRussianstrikesreportedaft",
 "Ukraine’sChristmasceasefireendswithmissi",
 "Video:RussiaAttacksUkraineCapitalAfterCh",
@@ -4992,16 +5098,16 @@
 ],
 "ver": 0,
 "hist": [],
-"title": "Russian attack kills 2 as Moscow and Kyiv trade accusations of Christmas truce violations - ABC News",
+"title": "Russia breaches 48-hour ceasefire 7,383 times, Ukraine's General Staff says",
 "title_en": null,
-"src": "ABC News",
-"u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRTJqQnAzZ1FmX0huQXAwVHdna2FONXhfRXVDQ2VjX1FGejREU3BZODF2d2V4OVdrZlVsaXl1ZGl4T3Y5dmZYVE1hZDRBM2RPWVI2QnVqSFFLbzNMLUpTVUpiTzJ2QllCOFRvUzZVVmE2dTFJdm9raVJJTHNOQzFLLXJWQWdzSG56VXdtVmYxVFk1dkcyRGlLUmVjeUdqMWNNT2UwT2JNN2FqUdIBrwFBVV95cUxOYjNXZGljZEttZ2oyeTQwVTZhQVl5ZHFBMTd6ckowUWdsUTlMUlR2YWlxaVlmN1hZSXpjWnJmU19GMXIwb0pmRmpsWkw3X21zbHY3Zk14eXc1S2xQOUh5bHE1OXJsZ1JEWm9iUUE1a25xUzJKMGY1cmg4Z24zUWY5NXVhbVJLbTUzQW83bVkyOWNhYW1iZjBWRjltQmtyQXVibzZ4aHY1d1V2NEZ4R01v?oc=5",
+"src": "烏克蘭國家通訊社",
+"u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNd2JUeEZWR0tiTGR4OXgwTjFIZ3RFVmtWZ1JtMVVvc09vVkc0OTZabjZBTENfR1I2MVRwMEt0d3NtOVRTS1JMelhXVXNZVFUwb0VTSnpvNjBRcWljSmxoc0hXbFVRSkxRZXFRYVdmYWFrTF9ZQThpbDg1TWFZYktRcU8tZU9ONWlSdmJscmNDS3pIUFBsVHdGcmx4RE5QVzEzZVVPRVZpUjBTZ3N3UWRTWHg5OWI0alFxZFdHV25vYXNMY25HckoxYkVkNNIB0AFBVV95cUxObG9FaUFDZGpId0txSUhlNFVwZmhETWswSWFNRU5LQkFsUDRzbEw0cm8xcklGVWpObmVIREc3VlJ0Z0lzbjRFWHoxcEUtUWR0dzd6N0hyVmVYcDRHZjBZdEdBZEFWTzlrVFJIUGFJMXlTNDVJbEM0ZEVKV3JFdDVRUndEM055Q1ZGNWFveTM1LURPU0NHSEdFYnhRcjEtc3VPM01manZkQ1dPYXhpbzFzSWNieHBMY0ZZSFhqYmEtNkVYc09wYWtORUtocW1KenNU?oc=5",
 "score": 20,
 "official": false,
-"n_src": 5,
+"n_src": 4,
 "codes": [],
-"latest": "2026-12-26T16:14+00:00",
-"last_seen": "2026-12-27T20:16+00:00"
+"latest": "2026-12-26T19:29+00:00",
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12260031-004",
@@ -5081,7 +5187,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T19:35+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12252117-001",
@@ -6526,7 +6632,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-26T16:14+00:00",
-"last_seen": "2026-12-28T01:37+00:00"
+"last_seen": "2026-12-28T01:51+00:00"
 },
 {
 "id": "J12250012-000",
@@ -7687,14 +7793,14 @@
 "title_en": null,
 "src": "中央社",
 "u": "https://www.cna.com.tw/news/afe/202612250032.aspx",
-"score": 32,
+"score": 40,
 "official": false,
-"n_src": 4,
+"n_src": 5,
 "codes": [
 "2330"
 ],
 "latest": "2026-12-28T09:25+08:00",
-"last_seen": "2026-12-28T01:37+00:00",
+"last_seen": "2026-12-28T01:51+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -9635,7 +9741,7 @@
 "2330"
 ],
 "latest": "2026-12-28T00:45+00:00",
-"last_seen": "2026-12-28T01:37+00:00",
+"last_seen": "2026-12-28T01:51+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -12024,97 +12130,6 @@
 "codes": [],
 "latest": "2026-12-23T03:15+00:00",
 "last_seen": "2026-12-23T04:27+00:00"
-},
-{
-"id": "J12230646-000",
-"first_seen": "2026-12-22T22:46+00:00",
-"boot": null,
-"keys": [
-"OpenAI「Voyager計畫」揭GPT-Ada突破！晶片行業怎麼看？新拐點將",
-"OpenAI以Voyager計畫開放GPT-Ada鎖定遊戲開發與科研難題",
-"OpenAI同步發表「Voyager」先行計畫、跨領域模型「GPT-Ada」與資",
-"OpenAI發表Voyager計畫，開放特定企業搶先使用首款GPT-Ada模型"
-],
-"ver": 0,
-"hist": [],
-"title": "OpenAI「Voyager計畫」揭GPT-Ada突破！晶片行業怎麼看？新拐點將現？",
-"title_en": null,
-"src": "鉅亨",
-"u": "https://news.cnyes.com/news/id/6701830",
-"score": 20,
-"official": false,
-"n_src": 4,
-"codes": [],
-"latest": "2026-12-22T23:30+00:00",
-"last_seen": "2026-12-23T01:32+00:00"
-},
-{
-"id": "J12230631-000",
-"first_seen": "2026-12-22T22:31+00:00",
-"boot": null,
-"keys": [
-"美股進場良機來了？外媒曝台積電內部人士最近在「這價位」買進",
-"美股進場良機來了？外媒曝台積電內部人士最近在「這價位」買進|全球財經|全球",
-"美股進場良機？台積電內部人士被曝「這價位」砸逾2000萬買進"
-],
-"ver": 1,
-"hist": [],
-"title": "美股進場良機來了？外媒曝台積電內部人士最近在「這價位」買進",
-"title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/123398/9956464",
-"score": 24,
-"official": false,
-"n_src": 3,
-"codes": [
-"2330"
-],
-"latest": "2026-12-22T21:56+00:00",
-"last_seen": "2026-12-23T06:47+00:00",
-"j": {
-"judge_dir": "unknown",
-"judge_dir_zh": "待確認",
-"judge_targets": [
-{
-"code": "2330",
-"name": "台積電",
-"market": "",
-"role": "direct",
-"dir": "unknown"
-}
-],
-"judge_conf": 20,
-"judge_conf_lv": "低",
-"judge_why": "R00：規則都沒命中，待確認",
-"judge_rule": "R00",
-"judge_plus": [],
-"judge_ts": "2026-12-22T22:31+00:00",
-"judge_horizon": "event",
-"tg_candidate": false,
-"score_after": null
-}
-},
-{
-"id": "J12230631-001",
-"first_seen": "2026-12-22T22:31+00:00",
-"boot": null,
-"keys": [
-"AlliesandRivalsUniteAgainstU.S.ChipCrack",
-"ChinaChipCrackdownSendsCoherentStockTumb",
-"USchipcrackdowntestsChinatradetruceahead"
-],
-"ver": 0,
-"hist": [],
-"title": "US chip crackdown tests China trade truce ahead of Jan. 10 deadline",
-"title_en": null,
-"src": "日經",
-"u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQQmIzQWFiRnJZRlc0dEt3dkhJRTkydFJlajZ0ZXR5SUNaR1ItSmFqUHpBcjBqdThWeERobWw5RGhHTHBXNFNPVWZXaS1mVVhsNXF5THkwc2ZjSHdZeF9ZT3pUT2pRdXpRWThhT1pjNV9CWm8xeDZkSWFDbUtrOXdURGhhRXBXcDY2c3J2ZVJ3VEZlTzM4Y1dOeC1LclhVaEVqdEwzQklLQkEyajJPODBRQlVBdmw3dDF1UzdURHB2LUl0MG1WZUx4VTAyWUc1SGpRdXRFR0d2ajNFQQ?oc=5",
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-22T22:19+00:00",
-"last_seen": "2026-12-23T01:06+00:00"
 }
 ]
 }
