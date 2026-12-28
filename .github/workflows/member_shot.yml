@@ -286,24 +286,6 @@ jobs:
           }
           // 12-22 W E183（總指揮加項：資料新鮮度）：flow=fresh → 記頁首「資料截至」、訊號區選第一個 ◆ 組合後的口數卡區間（含盤中即時至）、#sLiveTag「最後一根」。
           //   只讀，寫 shots/fresh.json；判斷落後幾個交易日由 CustomerServiceANDSales tools/bugscan_merge.py 做（今天口數卡停在 12-21 那種）。
-          // 12-28 總指揮：flow=rank → 格點排行四個特性、量化積木組數；只印數量，不印策略代號與參數
-          if ((process.env.FLOW || "").includes("rank")) {
-            const N = JSON.parse(process.env.BLK || "[]");
-            for (const w of [1366, 390]) {
-              await pg.setViewportSize({ width: w, height: 900 }); const e0 = errs.length;
-              await pg.goto(BASE + "/", { waitUntil: "networkidle" }).catch(() => {}); await pg.waitForTimeout(3000);
-              const nav = await pg.evaluate(() => [...document.querySelectorAll("#nav button")].filter(b => b.offsetParent).map(b => b.textContent.trim()));
-              console.log(`${w}px 頁籤：${nav.join("、")}`);
-              for (const q of ["blocks", "menu"]) { const b = pg.locator(`#nav button[data-p='${q}']`).first(); if (!(await b.isVisible().catch(() => false))) { console.log(`  ${q}：看不到`); continue; }
-                await b.click(); await pg.waitForTimeout(4000); const t = await pg.evaluate(() => (document.querySelector(".page.on") || {}).innerText || "");
-                const G = [...new Set(t.match(/(?:快閃積木|擺盪積木|原型積木|壓縮積木) ?[A-Z]\d?|量化積木 ?[甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申]/g) || [])]; console.log(`  ${q}：量化積木名稱 ${G.length} 個、舊名稱 ${(t.match(/實單主機|研究主力組|波動平衡組|BLK\d/g) || []).length} 處`); }
-              const l = pg.locator("#nav button[data-p='lab']").first(); if (!(await l.isVisible().catch(() => false))) { console.log("  原型研究：看不到"); continue; }
-              await l.click(); await pg.waitForTimeout(4000); const go = pg.locator("button", { hasText: "格點排行" }).first(); console.log("  格點排行按鈕", await go.isVisible().catch(() => false)); await go.click().catch(() => {});
-              await pg.waitForSelector("#rkBox tr", { timeout: 60000 }).catch(() => {}); await pg.waitForTimeout(3000);
-              const r = await pg.evaluate(() => { const c = document.getElementById("rkBox"), t = (c || {}).innerText || ""; return { rows: c ? c.querySelectorAll("tr").length : 0, ch: ["適應性", "魯棒性", "擇時有效", "抗脆弱"].map(x => x + (t.split(x).length - 1)), fail: /載不到/.test(t), un: (t.match(/沒測/g) || []).length, year: /年/.test(t), at: Math.round(document.getElementById("rankCard").getBoundingClientRect().top + scrollY), full: document.documentElement.scrollHeight }; });
-              console.log(`  格點排行：${JSON.stringify(r)}｜JS ${errs.length - e0}`);
-            }
-          }
           if ((process.env.FLOW || "").includes("fresh")) {
             const F = { when: new Date().toISOString(), items: [] };
             for (const w of [1366, 375]) {
