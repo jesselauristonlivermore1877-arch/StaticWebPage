@@ -1,16 +1,22 @@
 {
-"asof": "2026-12-28T11:47+00:00",
+"asof": "2026-12-28T12:17+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。判讀時間＝真的判讀的那一刻；只有出現新事實（官方說明、新數字、新點名公司、命中別的規則）才改判，ver+1、原因在 judge_change、舊版留 hist；這份留判讀過的 14 天、沒判讀的 2 天，pre_fix＝12-28 修正前的舊紀錄（打分另計）。boot＝影子開跑當下已在的卡（事後打分不算）。",
 "count": {
-"events": 333,
-"judged": 95,
+"events": 336,
+"judged": 96,
 "tg_candidate": 1,
-"new": 3,
+"new": 4,
 "rejudged": 0,
 "dup": 0
 },
 "by_rule": {
+"R07": {
+"n": 10,
+"dir": {
+"neg": 10
+}
+},
 "R00": {
 "n": 53,
 "dir": {
@@ -27,12 +33,6 @@
 "n": 5,
 "dir": {
 "neutral": 5
-}
-},
-"R07": {
-"n": 9,
-"dir": {
-"neg": 9
 }
 },
 "R02": {
@@ -68,6 +68,144 @@
 },
 "events": [
 {
+"id": "J12282017-000",
+"first_seen": "2026-12-28T12:17+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"當沖客慘翻船？穩懋、華星光驚見違約交割 合計2560萬元"
+],
+"facts": [
+"數字 2560萬",
+"規則 R07",
+"點名 華星光"
+],
+"title": "當沖客慘翻船？穩懋、華星光驚見違約交割 合計2560萬元",
+"title_en": null,
+"src": "鉅亨",
+"u": "https://news.cnyes.com/news/id/6706839",
+"keys": [
+"又傳翻車事故！穩懋、華星光爆違約交割",
+"快訊／台股韭菜翻車！穩懋、華星光爆違約交割共2560萬元",
+"當沖客慘翻船？穩懋、華星光驚見違約交割合計2560萬元",
+"穩懋、華星光爆違約交割金額合計2560.15萬元",
+"韭菜又翻車！穩懋、華星光違約交割2560萬這檔今年5度踩雷|財經"
+],
+"score": 40,
+"official": false,
+"n_src": 5,
+"codes": [
+"4979"
+],
+"latest": "2026-12-28T19:57+08:00",
+"last_seen": "2026-12-28T12:17+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "4979",
+"name": "華星光",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 95,
+"judge_conf_lv": "高",
+"judge_why": "R07：停牌／違約／董監經理人異動／財報延後→個股偏空",
+"judge_rule": "R07",
+"judge_plus": [
+"5家+10",
+"有數字+10"
+],
+"judge_ts": "2026-12-28T12:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12282017-001",
+"first_seen": "2026-12-28T12:17+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"US hit military targets in Cuba, says Trump"
+],
+"facts": [],
+"title": "US hit military targets in Cuba, says Trump",
+"title_en": null,
+"src": "路透",
+"u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSmN0ZVBEYU9RbDg4aU9CTmxUN1VQeGdIeUpZRll1eXFHc3o1Wk9fQlBlUzRSLVJRZ3pyOUdBTE1PM1E0S05kc0x5MlpZZWxWcjNBbXdZTTNSVzg2QjVVU3lGTWI3cVhmV0FzeklHOHAyTTRGcUhOSVZFZWRLazJaOWgwNmRkMTNGSlZjWlltbDduaEpJQk1pUzVxTXdoTFg0ZWVhYllidFAydm1RbFpvdE9B?oc=5",
+"keys": [
+"TrumpRaisestheStakesinMilitaryStrikesonC",
+"TrumpsaysUSstruckmilitarytargetsinCuba,d",
+"Trump’sMilitaryAttackonCuba",
+"UShitmilitarytargetsinCuba,saysTrump"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-28T12:08+00:00",
+"last_seen": "2026-12-28T12:17+00:00"
+},
+{
+"id": "J12282017-002",
+"first_seen": "2026-12-28T12:17+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"新加坡起訴涉輝達晶片走私案的Megaspeed 下次開庭延至明年2月"
+],
+"facts": [],
+"title": "新加坡起訴涉輝達晶片走私案的Megaspeed 下次開庭延至明年2月",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5599/9965877",
+"keys": [
+"全球第一槍！新加坡起訴Megaspeed捲輝達晶片、黃仁勳醜聞",
+"新加坡起訴Megaspeed！涉非法轉移1.6億美元輝達晶片伺服器-政治圈",
+"新加坡起訴涉輝達晶片走私案的Megaspeed下次開庭延至明年2月"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-28T20:02+08:00",
+"last_seen": "2026-12-28T12:17+00:00"
+},
+{
+"id": "J12282017-003",
+"first_seen": "2026-12-28T12:17+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"長榮海運總經理吳光輝退休 林文貴2月1日起接任"
+],
+"facts": [],
+"title": "長榮海運總經理吳光輝退休 林文貴2月1日起接任",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5612/9966852",
+"keys": [
+"長榮海運總經理吳光輝退休林文貴2月1日起接任",
+"長榮海運總經理吳光輝退休林文貴明年2月接任"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-28T19:45+08:00",
+"last_seen": "2026-12-28T12:17+00:00"
+},
+{
 "id": "J12281947-000",
 "first_seen": "2026-12-28T11:47+00:00",
 "boot": null,
@@ -94,7 +232,7 @@
 "7879"
 ],
 "latest": "2026-12-28T11:41+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -139,10 +277,10 @@
 ],
 "score": 20,
 "official": false,
-"n_src": 3,
+"n_src": 4,
 "codes": [],
 "latest": "2026-12-28T19:28+08:00",
-"last_seen": "2026-12-28T11:47+00:00"
+"last_seen": "2026-12-28T12:17+00:00"
 },
 {
 "id": "J12281947-002",
@@ -167,7 +305,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T19:13+08:00",
-"last_seen": "2026-12-28T11:47+00:00"
+"last_seen": "2026-12-28T12:17+00:00"
 },
 {
 "id": "J12281917-000",
@@ -200,7 +338,7 @@
 "3045"
 ],
 "latest": "2026-12-28T19:10+08:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -254,7 +392,7 @@
 "6446"
 ],
 "latest": "2026-12-28T18:55+08:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -302,7 +440,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T18:14+08:00",
-"last_seen": "2026-12-28T11:47+00:00"
+"last_seen": "2026-12-28T12:17+00:00"
 },
 {
 "id": "J12281917-003",
@@ -319,16 +457,18 @@
 "src": "金融時報",
 "u": "https://www.ft.com/content/8f813d2c-bb30-4ab0-8cae-f117cefe6dbb?syn-25a6b1a6=1",
 "keys": [
+"CubanPresidentDiaz-CanelrejectsUSjustifi",
 "TrumpannouncesUSmilitarystrikeonCubatarg",
 "USbuildsupmilitarypresencenearCubaasspec",
+"USstrikesCubanmilitarytargetsinlong-thre",
 "WorldreactstoUSmilitarystrikesonCubaanno"
 ],
 "score": 20,
 "official": false,
-"n_src": 3,
+"n_src": 4,
 "codes": [],
-"latest": "2026-12-28T09:56+00:00",
-"last_seen": "2026-12-28T11:47+00:00"
+"latest": "2026-12-28T11:44+00:00",
+"last_seen": "2026-12-28T12:17+00:00"
 },
 {
 "id": "J12281832-000",
@@ -353,7 +493,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T17:59+08:00",
-"last_seen": "2026-12-28T11:47+00:00"
+"last_seen": "2026-12-28T12:17+00:00"
 },
 {
 "id": "J12281817-000",
@@ -380,12 +520,12 @@
 ],
 "score": 40,
 "official": false,
-"n_src": 5,
+"n_src": 6,
 "codes": [
 "2618"
 ],
 "latest": "2026-12-28T19:21+08:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -438,7 +578,7 @@
 "2756"
 ],
 "latest": "2026-12-28T10:22+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -488,7 +628,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T18:13+08:00",
-"last_seen": "2026-12-28T11:47+00:00"
+"last_seen": "2026-12-28T12:17+00:00"
 },
 {
 "id": "J12281817-003",
@@ -514,7 +654,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T09:29+00:00",
-"last_seen": "2026-12-28T11:47+00:00"
+"last_seen": "2026-12-28T12:17+00:00"
 },
 {
 "id": "J12281817-004",
@@ -549,7 +689,8 @@
 "hist": [],
 "heads": [
 "00929等三檔台股 ETF 換股出爐！成分股納入台積電、環球晶、群聯等",
-"52萬股東快看！00919成分股32檔大風吹「納台積電、群聯」　聯電、鴻海、緯創則遭踢出"
+"52萬股東快看！00919成分股32檔大風吹「納台積電、群聯」　聯電、鴻海、緯創則遭踢出",
+"52萬股東快看！00929成分股32檔大風吹「納台積電、群聯」　聯電、鴻海、緯創則遭踢出"
 ],
 "facts": [
 "點名 台積電",
@@ -565,7 +706,7 @@
 "00929成分股16進16出台積電入列、刪除鴻海",
 "00929等三檔台股ETF換股出爐成分股納入台積電、環球晶、群聯等",
 "00929等三檔台股ETF換股出爐！成分股納入台積電、環球晶、群聯等",
-"52萬股東快看！00919成分股32檔大風吹「納台積電、群聯」聯電、鴻海、緯創則",
+"52萬股東快看！00929成分股32檔大風吹「納台積電、群聯」聯電、鴻海、緯創則",
 "〈ETF成分股調整〉00929換股聚焦半導體！台積電、群聯入列鴻海、廣達遭剔除",
 "高息ETF成分股大洗牌！台積電也入列33進33出名單出爐"
 ],
@@ -577,7 +718,7 @@
 "6488"
 ],
 "latest": "2026-12-28T10:56+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -633,7 +774,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T17:22+08:00",
-"last_seen": "2026-12-28T11:47+00:00"
+"last_seen": "2026-12-28T12:17+00:00"
 },
 {
 "id": "J12281732-000",
@@ -713,7 +854,7 @@
 "2412"
 ],
 "latest": "2026-12-28T17:22+08:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -762,7 +903,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T10:19+00:00",
-"last_seen": "2026-12-28T11:47+00:00"
+"last_seen": "2026-12-28T12:17+00:00"
 },
 {
 "id": "J12281732-004",
@@ -922,7 +1063,7 @@
 "2330"
 ],
 "latest": "2026-12-28T08:08+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -999,7 +1140,7 @@
 "7915"
 ],
 "latest": "2026-12-28T11:41+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1051,7 +1192,7 @@
 "7849"
 ],
 "latest": "2026-12-28T11:41+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1180,7 +1321,7 @@
 "6873"
 ],
 "latest": "2026-12-28T09:30+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1391,7 +1532,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-28T10:32+00:00",
-"last_seen": "2026-12-28T11:47+00:00"
+"last_seen": "2026-12-28T12:17+00:00"
 },
 {
 "id": "J12281502-000",
@@ -1426,7 +1567,7 @@
 "2059"
 ],
 "latest": "2026-12-28T06:44+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1508,7 +1649,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-28T17:31+08:00",
-"last_seen": "2026-12-28T11:47+00:00"
+"last_seen": "2026-12-28T12:17+00:00"
 },
 {
 "id": "J12281347-000",
@@ -1620,7 +1761,7 @@
 "n_src": 10,
 "codes": [],
 "latest": "2026-12-28T09:30+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "pre_fix": true,
 "heads": [
 "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal"
@@ -1649,7 +1790,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T09:40+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "pre_fix": true,
 "heads": [
 "Former Nvidia customer Megaspeed International charged over alleged criminal proceeds"
@@ -1705,7 +1846,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T18:40+08:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "pre_fix": true,
 "heads": [
 "Taiwan PASS雙省方案熱銷逾10萬張 觀光署提醒12／31前須完成開通"
@@ -1735,7 +1876,7 @@
 "5285"
 ],
 "latest": "2026-12-28T03:39+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1790,7 +1931,7 @@
 "2330"
 ],
 "latest": "2026-12-28T18:23+08:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1815,7 +1956,8 @@
 },
 "pre_fix": true,
 "heads": [
-"中國晶片製造與台積電差距擴大至5至6年！中芯國際共同創辦人：設備出口限制成關鍵"
+"中國晶片製造與台積電差距擴大至5至6年！中芯國際共同創辦人：設備出口限制成關鍵",
+"魏哲家超市挑商品！台積電創辦人「張忠謀搭火車神照」被挖出　搭區間火車竟是1原因"
 ],
 "facts": []
 },
@@ -1841,7 +1983,7 @@
 "6598"
 ],
 "latest": "2026-12-28T10:28+08:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1892,7 +2034,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T09:37+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "pre_fix": true,
 "heads": [
 "U.S. stock futures dip as Trump lets China AI chip bill become law"
@@ -1920,7 +2062,7 @@
 "2351"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1970,7 +2112,7 @@
 "6515"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2020,7 +2162,7 @@
 "7427"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2070,7 +2212,7 @@
 "5274"
 ],
 "latest": "2026-12-28T01:49+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2123,7 +2265,7 @@
 "2344"
 ],
 "latest": "2026-12-28T15:45+08:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2221,7 +2363,7 @@
 "3596"
 ],
 "latest": "2026-12-28T02:29+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2272,7 +2414,7 @@
 "2504"
 ],
 "latest": "2026-12-28T10:15+08:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2624,10 +2766,10 @@
 "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWUzdCd2ZGSlhhOUhpOFB2ZGNTWnlEWmwtalZUcEdVU0xlb0xoT2NFcVR1Uy1wUEZuUHBVX1lldDFvdUFtbl9LX01SRUtHWnItVXhmNEV3Qnhjd2s?oc=5",
 "score": 20,
 "official": false,
-"n_src": 8,
+"n_src": 9,
 "codes": [],
-"latest": "2026-12-28T00:49+00:00",
-"last_seen": "2026-12-28T07:47+00:00",
+"latest": "2026-12-28T11:32+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "pre_fix": true,
 "heads": [
 "Trump says he will not sign bill that puts tight limits on AI chip exports"
@@ -2661,7 +2803,7 @@
 "2330"
 ],
 "latest": "2026-12-28T05:15+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2905,7 +3047,7 @@
 "2887"
 ],
 "latest": "2026-12-27T20:10+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3113,7 +3255,7 @@
 "2344"
 ],
 "latest": "2026-12-27T17:43+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3272,7 +3414,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T00:00+08:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3311,7 +3453,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T00:00+08:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -3429,7 +3571,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T09:43+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "pre_fix": true,
 "heads": [
 "Israeli protest against new government turns violent as Eisenkot warns against incitement"
@@ -3553,7 +3695,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-28T06:30+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "pre_fix": true,
 "heads": [
 "陸官媒批 Anthropic 是「科技為惡典型」 籲更多陸企、開發者站出來抵制"
@@ -5125,7 +5267,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-27T01:09+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "pre_fix": true,
 "heads": [
 "國際大毒梟滲透輝達！高層疑收賄給晶片外媒爆最新內幕- 財經"
@@ -6558,7 +6700,7 @@
 "3006"
 ],
 "latest": "2026-12-27T18:40+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -6958,27 +7100,6 @@
 "latest": "2026-12-25T18:58+00:00",
 "last_seen": "2026-12-27T06:16+00:00",
 "j": null,
-"pre_fix": true
-},
-{
-"id": "J12261112-000",
-"first_seen": "2026-12-26T03:12+00:00",
-"boot": null,
-"keys": [
-"放棄對抗川普允簽晶片管制法"
-],
-"ver": 0,
-"hist": [],
-"title": "放棄對抗 川普允簽晶片管制法",
-"title_en": null,
-"src": "聯合新聞網",
-"u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9WbGtodGNJUVBUcGV0ZTJYSGdXektKQkdxcjAxSDBuZmlJajUtekY2blRaM25kajMxWWdwb0hjaXZuZzFuN2xZLXEyeVNncXNV0gFWQVVfeXFMTVY0ZXlYNGJBdTQzMWR1SjNldThlN3NhMUlsSE5sWlFCcVlQWjF6emxndGRMNS1KbkNlWXZOeGJXSWpyU2dycnhFNGJsMnRKa0VmelJnb1E?oc=5",
-"score": 18,
-"official": false,
-"n_src": 1,
-"codes": [],
-"latest": "2026-12-25T16:00+00:00",
-"last_seen": "2026-12-26T12:17+00:00",
 "pre_fix": true
 },
 {
@@ -10824,8 +10945,8 @@
 "boot": null,
 "keys": [
 "台積電創2590元新高重摔至2120元不敗教主點2利多：明年衝3字頭",
+"台積電破2100元驚險翻紅！封關倒數分析師：先過2145元月線這關",
 "台積電能否卡位上車？專家：2027兩大利多「挑戰3字頭」",
-"台積電自2590元崩跌！陳重銘揭「1好事」：明年衝上3字頭",
 "台股收盤跌169.68點失守38000點台積電平盤2120元",
 "台股早盤跌422.43點台積電跌15元",
 "台股早盤震盪最多跌逾800點台積電跌30元",
@@ -10887,12 +11008,12 @@
 "u": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB2027%E9%82%84%E6%9C%83%E6%BC%B2-%E9%99%B3%E9%87%8D%E9%8A%98%E7%9C%8B%E5%A5%BD-%E8%A1%9D3%E5%AD%97%E9%A0%AD-%E6%9C%89%E6%A9%9F%E6%9C%83-093952718.html",
 "score": 40,
 "official": false,
-"n_src": 7,
+"n_src": 6,
 "codes": [
 "2330"
 ],
 "latest": "2026-12-28T07:49+00:00",
-"last_seen": "2026-12-28T11:47+00:00",
+"last_seen": "2026-12-28T12:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -10918,7 +11039,8 @@
 "pre_fix": true,
 "heads": [
 "台積電2027還會漲？陳重銘看好「衝3字頭」有機會",
-"台積電自2590元崩跌！陳重銘揭「1好事」：明年衝上3字頭"
+"台積電自2590元崩跌！陳重銘揭「1好事」：明年衝上3字頭",
+"台積電能否卡位上車？　專家：2027兩大利多「挑戰3字頭」"
 ],
 "facts": []
 },
