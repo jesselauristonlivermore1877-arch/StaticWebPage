@@ -1,20 +1,26 @@
 {
-"asof": "2026-12-28T11:02+00:00",
+"asof": "2026-12-28T11:17+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。判讀時間＝真的判讀的那一刻；只有出現新事實（官方說明、新數字、新點名公司、命中別的規則）才改判，ver+1、原因在 judge_change、舊版留 hist；這份留判讀過的 14 天、沒判讀的 2 天，pre_fix＝12-28 修正前的舊紀錄（打分另計）。boot＝影子開跑當下已在的卡（事後打分不算）。",
 "count": {
-"events": 331,
-"judged": 92,
+"events": 334,
+"judged": 94,
 "tg_candidate": 1,
-"new": 0,
+"new": 4,
 "rejudged": 0,
 "dup": 0
 },
 "by_rule": {
-"R00": {
-"n": 51,
+"R10": {
+"n": 7,
 "dir": {
-"unknown": 51
+"neutral": 7
+}
+},
+"R00": {
+"n": 52,
+"dir": {
+"unknown": 52
 }
 },
 "R09": {
@@ -53,12 +59,6 @@
 "neutral": 1
 }
 },
-"R10": {
-"n": 6,
-"dir": {
-"neutral": 6
-}
-},
 "R08": {
 "n": 1,
 "dir": {
@@ -67,6 +67,167 @@
 }
 },
 "events": [
+{
+"id": "J12281917-000",
+"first_seen": "2026-12-28T11:17+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"台灣大擴大 AIDC 布局 投資15億元 參與富邦智能運算現增"
+],
+"facts": [
+"數字 15億",
+"規則 R10",
+"點名 台灣大"
+],
+"title": "台灣大擴大 AIDC 布局 投資15億元 參與富邦智能運算現增",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5612/9966922",
+"keys": [
+"台灣大:說明經濟日報相關報導",
+"台灣大擴大AIDC布局投資15億元參與富邦智能運算現增",
+"台灣大（3045）本公司董事會決議參與富邦智能運算股份有限公司現金增資",
+"台灣大（3045）說明經濟日報相關報導"
+],
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"3045"
+],
+"latest": "2026-12-28T19:10+08:00",
+"last_seen": "2026-12-28T11:17+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "3045",
+"name": "台灣大",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 65,
+"judge_conf_lv": "中",
+"judge_why": "R10：資本支出／租賃／併購金額公告，無獲利對照→中性",
+"judge_rule": "R10",
+"judge_plus": [
+"有數字+10"
+],
+"judge_ts": "2026-12-28T11:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12281917-001",
+"first_seen": "2026-12-28T11:17+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"藥華藥 Ropeg 逾7.5年臨床數據獲國際醫學期刊刊登 疾病修飾添實證"
+],
+"facts": [
+"點名 藥華藥"
+],
+"title": "藥華藥 Ropeg 逾7.5年臨床數據獲國際醫學期刊刊登 疾病修飾添實證",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5612/9966780",
+"keys": [
+"藥華藥Ropeg逾7.5年臨床數據獲國際醫學期刊刊登疾病修飾添實證",
+"藥華藥Ropeg長期療效獲實證強化全球市場競爭力"
+],
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"6446"
+],
+"latest": "2026-12-28T18:55+08:00",
+"last_seen": "2026-12-28T11:17+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "6446",
+"name": "藥華藥",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-28T11:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12281917-002",
+"first_seen": "2026-12-28T11:17+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"續破紀錄！景氣燈號連12紅 國發會估明年出口雙位數成長"
+],
+"facts": [],
+"title": "續破紀錄！景氣燈號連12紅 國發會估明年出口雙位數成長",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/10869/9966711",
+"keys": [
+"景氣燈號連12紅創紀錄國發會估明年成長溫和穩健",
+"續破紀錄！景氣燈號連12紅國發會估明年出口雙位數成長"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-28T18:14+08:00",
+"last_seen": "2026-12-28T11:17+00:00"
+},
+{
+"id": "J12281917-003",
+"first_seen": "2026-12-28T11:17+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"US builds up military presence near Cuba as speculation of strike mounts"
+],
+"facts": [],
+"title": "US builds up military presence near Cuba as speculation of strike mounts",
+"title_en": null,
+"src": "金融時報",
+"u": "https://www.ft.com/content/8f813d2c-bb30-4ab0-8cae-f117cefe6dbb?syn-25a6b1a6=1",
+"keys": [
+"TrumpannouncesUSmilitarystrikeonCubatarg",
+"USbuildsupmilitarypresencenearCubaasspec",
+"WorldreactstoUSmilitarystrikesonCubaanno"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-28T09:56+00:00",
+"last_seen": "2026-12-28T11:17+00:00"
+},
 {
 "id": "J12281832-000",
 "first_seen": "2026-12-28T10:32+00:00",
@@ -90,7 +251,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T17:59+08:00",
-"last_seen": "2026-12-28T11:02+00:00"
+"last_seen": "2026-12-28T11:17+00:00"
 },
 {
 "id": "J12281817-000",
@@ -119,7 +280,7 @@
 "2618"
 ],
 "latest": "2026-12-28T10:03+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -172,7 +333,7 @@
 "2756"
 ],
 "latest": "2026-12-28T10:22+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -222,7 +383,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T18:13+08:00",
-"last_seen": "2026-12-28T11:02+00:00"
+"last_seen": "2026-12-28T11:17+00:00"
 },
 {
 "id": "J12281817-003",
@@ -248,7 +409,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T09:29+00:00",
-"last_seen": "2026-12-28T11:02+00:00"
+"last_seen": "2026-12-28T11:17+00:00"
 },
 {
 "id": "J12281817-004",
@@ -273,7 +434,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T08:39+00:00",
-"last_seen": "2026-12-28T11:02+00:00"
+"last_seen": "2026-12-28T11:17+00:00"
 },
 {
 "id": "J12281747-000",
@@ -310,8 +471,8 @@
 "2330",
 "6488"
 ],
-"latest": "2026-12-28T10:31+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"latest": "2026-12-28T10:56+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -367,7 +528,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T17:22+08:00",
-"last_seen": "2026-12-28T11:02+00:00"
+"last_seen": "2026-12-28T11:17+00:00"
 },
 {
 "id": "J12281732-000",
@@ -447,7 +608,7 @@
 "2412"
 ],
 "latest": "2026-12-28T17:22+08:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -493,10 +654,10 @@
 ],
 "score": 20,
 "official": false,
-"n_src": 4,
+"n_src": 3,
 "codes": [],
 "latest": "2026-12-28T10:19+00:00",
-"last_seen": "2026-12-28T11:02+00:00"
+"last_seen": "2026-12-28T11:17+00:00"
 },
 {
 "id": "J12281732-004",
@@ -514,14 +675,15 @@
 "u": "https://money.udn.com/money/story/5612/9966709",
 "keys": [
 "福八第2顆衛星FS-8B起運、明年2月升空帶動15家台廠元件認證",
-"福衛八號第2顆衛星FS-8B起運赴美拚明年2月升空"
+"福衛八號第2顆衛星FS-8B起運赴美拚明年2月升空",
+"福衛八號第2顆衛星FS-8B起運赴美拚明年2月升空[影]"
 ],
 "score": 20,
 "official": false,
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T17:07+08:00",
-"last_seen": "2026-12-28T11:02+00:00"
+"last_seen": "2026-12-28T11:17+00:00"
 },
 {
 "id": "J12281732-005",
@@ -546,7 +708,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T16:54+08:00",
-"last_seen": "2026-12-28T11:02+00:00"
+"last_seen": "2026-12-28T11:17+00:00"
 },
 {
 "id": "J12281732-006",
@@ -572,7 +734,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T16:35+08:00",
-"last_seen": "2026-12-28T11:02+00:00"
+"last_seen": "2026-12-28T11:17+00:00"
 },
 {
 "id": "J12281732-007",
@@ -591,15 +753,16 @@
 "src": "Yahoo 股市",
 "u": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%94%B6%E9%BB%91-%E5%A4%96%E8%B3%87%E9%80%86%E5%8B%A2%E8%B2%B7%E8%B6%85-%E6%96%B0%E5%8F%B0%E5%B9%A3%E5%8C%AF%E7%8E%87%E9%80%B1-%E9%87%8F%E7%B8%AE%E5%B0%8F%E5%8D%871-2%E5%88%86%E6%94%B633-081230028.html",
 "keys": [
+"〈台幣〉交投清淡收33.031元升值1.2分",
 "台股收黑、外資逆勢買超，新台幣匯率週一量縮小升1.2分收33.031元",
 "新台幣升1.2分收33.031元"
 ],
 "score": 20,
 "official": false,
-"n_src": 3,
+"n_src": 4,
 "codes": [],
-"latest": "2026-12-28T08:13+00:00",
-"last_seen": "2026-12-28T11:02+00:00"
+"latest": "2026-12-28T17:06+08:00",
+"last_seen": "2026-12-28T11:17+00:00"
 },
 {
 "id": "J12281647-000",
@@ -654,7 +817,7 @@
 "2330"
 ],
 "latest": "2026-12-28T08:08+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -731,7 +894,7 @@
 "7915"
 ],
 "latest": "2026-12-28T08:25+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -783,7 +946,7 @@
 "7849"
 ],
 "latest": "2026-12-28T08:25+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -832,7 +995,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T16:15+08:00",
-"last_seen": "2026-12-28T11:02+00:00"
+"last_seen": "2026-12-28T11:17+00:00"
 },
 {
 "id": "J12281617-000",
@@ -912,7 +1075,7 @@
 "6873"
 ],
 "latest": "2026-12-28T09:30+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1122,8 +1285,8 @@
 "official": false,
 "n_src": 5,
 "codes": [],
-"latest": "2026-12-28T07:52+00:00",
-"last_seen": "2026-12-28T11:02+00:00"
+"latest": "2026-12-28T10:32+00:00",
+"last_seen": "2026-12-28T11:17+00:00"
 },
 {
 "id": "J12281502-000",
@@ -1158,7 +1321,7 @@
 "2059"
 ],
 "latest": "2026-12-28T06:44+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1240,7 +1403,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-28T17:31+08:00",
-"last_seen": "2026-12-28T11:02+00:00"
+"last_seen": "2026-12-28T11:17+00:00"
 },
 {
 "id": "J12281347-000",
@@ -1352,7 +1515,7 @@
 "n_src": 10,
 "codes": [],
 "latest": "2026-12-28T09:30+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "pre_fix": true,
 "heads": [
 "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal"
@@ -1381,7 +1544,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T09:40+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "pre_fix": true,
 "heads": [
 "Former Nvidia customer Megaspeed International charged over alleged criminal proceeds"
@@ -1437,7 +1600,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T18:40+08:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "pre_fix": true,
 "heads": [
 "Taiwan PASS雙省方案熱銷逾10萬張 觀光署提醒12／31前須完成開通"
@@ -1467,7 +1630,7 @@
 "5285"
 ],
 "latest": "2026-12-28T03:39+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1522,7 +1685,7 @@
 "2330"
 ],
 "latest": "2026-12-28T18:23+08:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1573,7 +1736,7 @@
 "6598"
 ],
 "latest": "2026-12-28T10:28+08:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1624,7 +1787,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T09:37+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "pre_fix": true,
 "heads": [
 "U.S. stock futures dip as Trump lets China AI chip bill become law"
@@ -1652,7 +1815,7 @@
 "2351"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1702,7 +1865,7 @@
 "6515"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1752,7 +1915,7 @@
 "7427"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1802,7 +1965,7 @@
 "5274"
 ],
 "latest": "2026-12-28T01:49+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1855,7 +2018,7 @@
 "2344"
 ],
 "latest": "2026-12-28T15:45+08:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1953,7 +2116,7 @@
 "3596"
 ],
 "latest": "2026-12-28T02:29+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2004,7 +2167,7 @@
 "2504"
 ],
 "latest": "2026-12-28T10:15+08:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2196,7 +2359,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-28T08:30+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "pre_fix": true,
 "heads": [
 "川普不簽也不否決　AI晶片管制法案元月生效"
@@ -2393,7 +2556,7 @@
 "2330"
 ],
 "latest": "2026-12-28T05:15+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2637,7 +2800,7 @@
 "2887"
 ],
 "latest": "2026-12-27T20:10+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2845,7 +3008,7 @@
 "2344"
 ],
 "latest": "2026-12-27T17:43+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3004,7 +3167,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T00:00+08:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3043,7 +3206,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T00:00+08:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -3161,7 +3324,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T09:43+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "pre_fix": true,
 "heads": [
 "Israeli protest against new government turns violent as Eisenkot warns against incitement"
@@ -3285,7 +3448,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-28T06:30+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "pre_fix": true,
 "heads": [
 "陸官媒批 Anthropic 是「科技為惡典型」 籲更多陸企、開發者站出來抵制"
@@ -4857,7 +5020,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-27T01:09+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "pre_fix": true,
 "heads": [
 "國際大毒梟滲透輝達！高層疑收賄給晶片外媒爆最新內幕- 財經"
@@ -6290,7 +6453,7 @@
 "3006"
 ],
 "latest": "2026-12-27T18:40+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -6911,29 +7074,6 @@
 "codes": [],
 "latest": "2026-12-26T21:19+00:00",
 "last_seen": "2026-12-28T02:37+00:00",
-"pre_fix": true
-},
-{
-"id": "J12260157-001",
-"first_seen": "2026-12-25T17:57+00:00",
-"boot": null,
-"keys": [
-"3JapaneseAIChipStocksRidingDataCenterDem",
-"CoreinflationinJapan'scapitalaccelerates",
-"FOCUS:DatacentersinJapan'sresidentialare"
-],
-"ver": 0,
-"hist": [],
-"title": "FOCUS: Data centers in Japan's residential areas fuel growing discontent",
-"title_en": null,
-"src": "共同社",
-"u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hVFc2R3RTZWgzeG52YXpuUXhiTGRTcTREWnBLQXo2ZjBpbC1NbmdLM3NyamRRaXo4Z0g3M1FOTFZpZ0tPTlUtX2U3MklrQ3BXVkxlTWVKLW5zZw?oc=5",
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-24T23:41+00:00",
-"last_seen": "2026-12-26T11:17+00:00",
 "pre_fix": true
 },
 {
@@ -10731,7 +10871,7 @@
 "2330"
 ],
 "latest": "2026-12-28T07:49+00:00",
-"last_seen": "2026-12-28T11:02+00:00",
+"last_seen": "2026-12-28T11:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
