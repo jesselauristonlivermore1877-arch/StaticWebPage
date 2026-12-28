@@ -1,16 +1,22 @@
 {
-"asof": "2026-12-28T13:24+00:00",
+"asof": "2026-12-28T13:37+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。判讀時間＝真的判讀的那一刻；只有出現新事實（官方說明、新數字、新點名公司、命中別的規則）才改判，ver+1、原因在 judge_change、舊版留 hist；這份留判讀過的 14 天、沒判讀的 2 天，pre_fix＝12-28 修正前的舊紀錄（打分另計）。boot＝影子開跑當下已在的卡（事後打分不算）。",
 "count": {
-"events": 350,
-"judged": 103,
+"events": 351,
+"judged": 104,
 "tg_candidate": 1,
-"new": 5,
+"new": 2,
 "rejudged": 0,
 "dup": 0
 },
 "by_rule": {
+"R04": {
+"n": 1,
+"dir": {
+"pos": 1
+}
+},
 "R00": {
 "n": 60,
 "dir": {
@@ -68,6 +74,98 @@
 },
 "events": [
 {
+"id": "J12282137-000",
+"first_seen": "2026-12-28T13:37+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"環球晶迎矽晶圓漲價潮！高盛估明年營收增30％、目標價喊到637元"
+],
+"facts": [
+"數字 30％",
+"數字 637元",
+"規則 R04",
+"點名 環球晶"
+],
+"title": "環球晶迎矽晶圓漲價潮！高盛估明年營收增30％、目標價喊到637元",
+"title_en": null,
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261228701294-430201",
+"keys": [
+"環球晶迎矽晶圓漲價潮！高盛估明年營收增30％、目標價喊到637元",
+"高盛：環球晶受惠於晶圓漲價與產能滿載維持目標價637元"
+],
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"6488"
+],
+"latest": "2026-12-28T21:16+08:00",
+"last_seen": "2026-12-28T13:37+00:00",
+"j": {
+"judge_dir": "pos",
+"judge_dir_zh": "偏多",
+"judge_targets": [
+{
+"code": "6488",
+"name": "環球晶",
+"market": "",
+"role": "direct",
+"dir": "pos"
+},
+{
+"code": "",
+"name": "矽晶圓族群",
+"market": "",
+"role": "sector",
+"dir": "pos"
+}
+],
+"judge_conf": 75,
+"judge_conf_lv": "高",
+"judge_why": "R04：產能售罄／漲價／訂單滿載→個股與族群偏多",
+"judge_rule": "R04",
+"judge_plus": [
+"有數字+10"
+],
+"judge_ts": "2026-12-28T13:37+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12282137-001",
+"first_seen": "2026-12-28T13:37+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"U.S. Cruise Stocks Fall in Early Extended Hours After Cuba Strike"
+],
+"facts": [],
+"title": "U.S. Cruise Stocks Fall in Early Extended Hours After Cuba Strike",
+"title_en": null,
+"src": "華爾街日報",
+"u": "https://www.wsj.com/finance/stocks/nikkei-declines-0-3-as-investors-weigh-u-s-chip-export-legislation-b2a93cea?mod=rss_markets_main",
+"keys": [
+"Cruise,AirlineStocksFallAfterU.S.StrikeA",
+"CruiseStocksFaceAnotherGeopoliticalHeadw",
+"HotelStocksMostlyUpAfterCubaStrikes",
+"U.S.CruiseStocksFallinEarlyExtendedHours",
+"U.S.strikesCuba.Whytechstockswerealready"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-28T13:13+00:00",
+"last_seen": "2026-12-28T13:37+00:00"
+},
+{
 "id": "J12282124-000",
 "first_seen": "2026-12-28T13:24+00:00",
 "boot": null,
@@ -96,7 +194,7 @@
 "2330"
 ],
 "latest": "2026-12-28T13:15+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -143,14 +241,14 @@
 "華新科大擴產今明年資本支出120億元",
 "華新科看好明年3大成長引擎AI業績占比拚3成"
 ],
-"score": 24,
+"score": 32,
 "official": false,
-"n_src": 3,
+"n_src": 4,
 "codes": [
 "2492"
 ],
 "latest": "2026-12-28T21:10+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -205,7 +303,7 @@
 "3026"
 ],
 "latest": "2026-12-28T21:08+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -306,7 +404,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T09:07+00:00",
-"last_seen": "2026-12-28T13:24+00:00"
+"last_seen": "2026-12-28T13:37+00:00"
 },
 {
 "id": "J12282102-001",
@@ -330,7 +428,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T08:18+00:00",
-"last_seen": "2026-12-28T13:24+00:00"
+"last_seen": "2026-12-28T13:37+00:00"
 },
 {
 "id": "J12282102-002",
@@ -356,7 +454,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T15:59+08:00",
-"last_seen": "2026-12-28T13:24+00:00"
+"last_seen": "2026-12-28T13:37+00:00"
 },
 {
 "id": "J12282102-003",
@@ -380,7 +478,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T11:57+08:00",
-"last_seen": "2026-12-28T13:24+00:00"
+"last_seen": "2026-12-28T13:37+00:00"
 },
 {
 "id": "J12282102-004",
@@ -406,7 +504,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T01:54+00:00",
-"last_seen": "2026-12-28T13:24+00:00"
+"last_seen": "2026-12-28T13:37+00:00"
 },
 {
 "id": "J12282102-005",
@@ -431,7 +529,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-27T23:51+00:00",
-"last_seen": "2026-12-28T13:24+00:00"
+"last_seen": "2026-12-28T13:37+00:00"
 },
 {
 "id": "J12282102-006",
@@ -451,7 +549,8 @@
 "u": "https://www.ctee.com.tw/news/20261228701498-430201",
 "keys": [
 "〈眾達-KY法說〉搭上AI網通商機馬來西亞廠力拚2027年放量出貨",
-"《通網股》眾達-KY三箭齊發！馬國新廠明年放量、CPO量產仍待2028年"
+"《通網股》眾達-KY三箭齊發！馬國新廠明年放量、CPO量產仍待2028年",
+"眾達-KY：CPO量產趨勢仍看2028年併品固將規劃擴增產能"
 ],
 "score": 24,
 "official": false,
@@ -459,8 +558,8 @@
 "codes": [
 "4977"
 ],
-"latest": "2026-12-28T20:35+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"latest": "2026-12-28T21:31+08:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -512,7 +611,7 @@
 "2301"
 ],
 "latest": "2026-12-28T12:14+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -563,7 +662,7 @@
 "5351"
 ],
 "latest": "2026-12-28T12:14+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -615,7 +714,7 @@
 "2474"
 ],
 "latest": "2026-12-28T12:14+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -673,7 +772,7 @@
 "4979"
 ],
 "latest": "2026-12-28T20:31+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -806,7 +905,7 @@
 "7879"
 ],
 "latest": "2026-12-28T11:41+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -912,7 +1011,7 @@
 "3045"
 ],
 "latest": "2026-12-28T19:10+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -966,7 +1065,7 @@
 "6446"
 ],
 "latest": "2026-12-28T18:55+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1101,7 +1200,7 @@
 "2618"
 ],
 "latest": "2026-12-28T19:21+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1154,7 +1253,7 @@
 "2756"
 ],
 "latest": "2026-12-28T10:22+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1294,7 +1393,7 @@
 "6488"
 ],
 "latest": "2026-12-28T10:56+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1376,7 +1475,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T07:38+00:00",
-"last_seen": "2026-12-28T13:24+00:00"
+"last_seen": "2026-12-28T13:37+00:00"
 },
 {
 "id": "J12281732-001",
@@ -1400,7 +1499,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T07:22+00:00",
-"last_seen": "2026-12-28T13:24+00:00"
+"last_seen": "2026-12-28T13:37+00:00"
 },
 {
 "id": "J12281732-002",
@@ -1430,7 +1529,7 @@
 "2412"
 ],
 "latest": "2026-12-28T17:22+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1608,7 +1707,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-28T16:37+08:00",
-"last_seen": "2026-12-28T13:24+00:00"
+"last_seen": "2026-12-28T13:37+00:00"
 },
 {
 "id": "J12281647-001",
@@ -1639,7 +1738,7 @@
 "2330"
 ],
 "latest": "2026-12-28T08:08+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -1716,7 +1815,7 @@
 "7915"
 ],
 "latest": "2026-12-28T11:41+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1768,7 +1867,7 @@
 "7849"
 ],
 "latest": "2026-12-28T11:41+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1841,7 +1940,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T07:27+00:00",
-"last_seen": "2026-12-28T13:24+00:00"
+"last_seen": "2026-12-28T13:37+00:00"
 },
 {
 "id": "J12281617-001",
@@ -1865,7 +1964,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T07:20+00:00",
-"last_seen": "2026-12-28T13:24+00:00"
+"last_seen": "2026-12-28T13:37+00:00"
 },
 {
 "id": "J12281617-002",
@@ -1897,7 +1996,7 @@
 "6873"
 ],
 "latest": "2026-12-28T09:30+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1974,7 +2073,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T21:09+08:00",
-"last_seen": "2026-12-28T13:24+00:00"
+"last_seen": "2026-12-28T13:37+00:00"
 },
 {
 "id": "J12281617-005",
@@ -2145,7 +2244,7 @@
 "2059"
 ],
 "latest": "2026-12-28T06:44+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2195,7 +2294,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T01:52+00:00",
-"last_seen": "2026-12-28T13:24+00:00"
+"last_seen": "2026-12-28T13:37+00:00"
 },
 {
 "id": "J12281417-000",
@@ -2248,7 +2347,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-28T11:32+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "pre_fix": true,
 "heads": [
 "川崎重工社長：人形機器人難取代專用設備　量產效益有限"
@@ -2454,7 +2553,7 @@
 "5285"
 ],
 "latest": "2026-12-28T03:39+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2509,7 +2608,7 @@
 "2330"
 ],
 "latest": "2026-12-28T18:23+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2561,7 +2660,7 @@
 "6598"
 ],
 "latest": "2026-12-28T10:28+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2640,7 +2739,7 @@
 "2351"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2690,7 +2789,7 @@
 "6515"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2740,7 +2839,7 @@
 "7427"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2790,7 +2889,7 @@
 "5274"
 ],
 "latest": "2026-12-28T01:49+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2843,7 +2942,7 @@
 "2344"
 ],
 "latest": "2026-12-28T15:45+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2941,7 +3040,7 @@
 "3596"
 ],
 "latest": "2026-12-28T02:29+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2992,7 +3091,7 @@
 "2504"
 ],
 "latest": "2026-12-28T10:15+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3381,7 +3480,7 @@
 "2330"
 ],
 "latest": "2026-12-28T05:15+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3625,7 +3724,7 @@
 "2887"
 ],
 "latest": "2026-12-27T20:10+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3717,7 +3816,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-27T16:00+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "pre_fix": true,
 "heads": [
 "Anthropic掃書餵AI再設限 陸群起抵制封殺"
@@ -3837,7 +3936,7 @@
 "2344"
 ],
 "latest": "2026-12-27T17:43+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3983,7 +4082,8 @@
 "first_seen": "2026-12-27T15:57+00:00",
 "boot": null,
 "keys": [
-"DeterminationRegardingPrice-BasedBeefSaf"
+"DeterminationRegardingPrice-BasedBeefSaf",
+"U.S.-ChinaTradeTensionsareGreatforMPMate"
 ],
 "ver": 1,
 "hist": [],
@@ -3991,12 +4091,12 @@
 "title_en": null,
 "src": "Federal Register",
 "u": "https://www.federalregister.gov/documents/2026/12/28/2026-26229/determination-regarding-price-based-beef-safeguard-under-the-us-australia-free-trade-agreement",
-"score": 48,
+"score": 56,
 "official": true,
-"n_src": 1,
+"n_src": 2,
 "codes": [],
-"latest": "2026-12-28T00:00+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"latest": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4035,7 +4135,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T00:00+08:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -7282,7 +7382,7 @@
 "3006"
 ],
 "latest": "2026-12-27T18:40+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -7726,29 +7826,6 @@
 ],
 "latest": "2026-12-26T09:00+08:00",
 "last_seen": "2026-12-26T15:47+00:00",
-"pre_fix": true
-},
-{
-"id": "J12260832-000",
-"first_seen": "2026-12-26T00:32+00:00",
-"boot": null,
-"keys": [
-"偽裝成「電子廢料」闖關！外媒揭輝達AI伺服器走私中國新手法，黑市加價50%轉賣",
-"輝達大陸AI生意走到盡頭？連合規晶片都要停供明年440億美元營收告急|外媒解析|",
-"輝達捲美中科技角力美加速收緊晶片禁令抗衡中國AI"
-],
-"ver": 0,
-"hist": [],
-"title": "輝達捲美中科技角力 美加速收緊晶片禁令抗衡中國AI",
-"title_en": null,
-"src": "Yahoo 股市",
-"u": "https://news.google.com/rss/articles/CBMi5wJBVV95cUxNLWlpWEZtcG9EZ213b3FwMk1SZEFnbWZmTWVWVWNQWW9JZ3gtOVFiQWZ1SW5iMi1WNWFFUnpvY3lTei1XbmkyLXVRTk9hOXlMd3lnazhLYThKaGp2TW9ZLW8tSWNPMFMxQllETmxrbU44MzdmdFZldjFoRF9fVDI4RzhfTllfZG1nVFhFZGs5VHdlUWdlNUgzR2RUX2VzZ05xZVg0YkhrME5mVVc5Q3p4WVVYa3IxMFlDRnAwYTNPdk9QZTctMFZYTTFGSFJ0anZTWFV4TVYzOHZTcS1NSTBUYnRSLS1YUHZrTzRVQktpNmRueS13dUlkMEVPZHEtNmVOVXdTRVB5M0Q1OW8zWGEwZjB4NXVqNlNWSlBXVWxOTExITXhoN2ctNE10ZTl3Wk1LNzdYV0pTT2pwSXMzWnl5SklHUkQ1S1c2MGhlMWdWMVBFZmN3bnk4a1pRdllSRmEwWXBpT3Bfcw?oc=5",
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-25T01:47+00:00",
-"last_seen": "2026-12-26T13:37+00:00",
 "pre_fix": true
 },
 {
@@ -11574,7 +11651,7 @@
 "2330"
 ],
 "latest": "2026-12-28T07:49+00:00",
-"last_seen": "2026-12-28T13:24+00:00",
+"last_seen": "2026-12-28T13:37+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
