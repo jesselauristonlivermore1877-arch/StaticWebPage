@@ -4,7 +4,9 @@
 同一個子產業並排兩種「流向」，兩種都是我們自己用公開資料算的：
 
 ① 量能軌跡流向（H8b，日K 價量推估）
-    名單＝data/sector_map_snapshot.csv 全部代號（約 253 檔）；子產業＝「細類」。
+    名單＝程式 repo 當下的 sector_map.csv 全部代號（跟網站其他族群同一份）；子產業＝「細類」。
+    🔴 12-27（E294）：以前讀 data/sector_map_snapshot.csv，那是 11-20 做預覽時手動放的一次性複本，沒有程式更新它，名單加了營建也不會跟上。
+       現在 daily.yml 用 --sector ../code/sector_map.csv 指定正本；快照改由本檔每班從正本寫出（只給沒有程式 repo 的地方當備份）。
     個股佔比＝當天成交金額 ÷ 名單當天總成交金額。
     H4b＝（今天佔比 − 前 20 個交易日佔比平均）× 100，單位 pp。
     H8b＝H4b 為正、但當天收跌 → 取負（「量增價跌＝流出」）；其他照 H4b。
@@ -33,7 +35,7 @@
 
     python site_tools/flow_two.py 2026-11-27            印兩種口徑與核對結果
     python site_tools/flow_two.py --fetch 2026-11-27    先抓官方日資料（核對用）再印
-    python site_tools/flow_two.py --json docs/data/flow_two.json [--days 5]
+    python site_tools/flow_two.py --json docs/data/flow_two.json [--days 5] [--sector ../code/sector_map.csv]
                                                         正式版：最近 N 個交易日（缺的官方日資料先抓）寫成網站要讀的 JSON
 本檔只算，不產頁；預覽頁由 site_tools/flow_two_page.py 呼叫同一個 compute()。
 """
@@ -41,6 +43,7 @@ import csv
 import glob
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -51,6 +54,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
 OFF = os.path.join(DATA, "flow_two", "official_total")   # 總量版（11-29 起；舊 official/ 是扣過的一般交易版）
+STK = re.compile(r"[1-9]\d{3}$").match      # 四碼普通股
 NBASE = 20            # 量能軌跡基準：前 20 個交易日
 COVER_MIN = 0.70      # 主動買賣：成員成交金額涵蓋率門檻
 TOL_PP = 0.02         # 量能軌跡核對容許差（pp）
@@ -58,9 +62,38 @@ TOL_REL = 0.10        # 或相對差 10%（取大者）；正負號一定要相�
 
 
 # ───────────────────────── 共用 ─────────────────────────
+SNAP = os.path.join(DATA, "sector_map_snapshot.csv")
+SECTOR = None         # --sector 指定的名單正本；沒指定就找旁邊的程式 repo
+
+
+def sector_path():
+    """名單正本：--sector ＞ ../code（Actions）＞ ../CustomerServiceANDSales（本機）。都沒有才用快照，並印出來。"""
+    for p in (SECTOR, os.path.join(ROOT, "..", "code", "sector_map.csv"), os.path.join(ROOT, "..", "CustomerServiceANDSales", "sector_map.csv")):
+        if p and os.path.exists(p):
+            return p
+    if SECTOR:
+        raise SystemExit("找不到名單正本 %s" % SECTOR)
+    print("  ! 找不到名單正本 sector_map.csv，用快照 %s（可能是舊的）" % SNAP, flush=True)
+    return SNAP
+
+
 def sector_map():
-    rows = list(csv.DictReader(open(os.path.join(DATA, "sector_map_snapshot.csv"), encoding="utf-8-sig")))
-    return [(r["code"], r["name"], r["大類"], r["細類"]) for r in rows]
+    with open(sector_path(), encoding="utf-8-sig") as f:
+        return [(r["code"], r["name"], r["大類"], r["細類"]) for r in csv.DictReader(f) if r.get("大類")]
+
+
+def write_snapshot():
+    """快照＝名單正本的複本，內容不同才寫。"""
+    p = sector_path()
+    if os.path.abspath(p) == os.path.abspath(SNAP):
+        return False
+    new = open(p, "rb").read()
+    if os.path.exists(SNAP) and open(SNAP, "rb").read() == new:
+        return False
+    with open(SNAP, "wb") as f:
+        f.write(new)
+    print("  名單快照更新：%d 檔" % len(sector_map()), flush=True)
+    return True
 
 
 def groups(sm):
@@ -194,8 +227,22 @@ def _date_ok(j, day, roc=False):
     return bool(want & got)
 
 
+FILL = os.path.join(DATA, "flow_two", "official_fill.json")   # 12-27（E294）：名單新增的檔，舊快取沒有存 → 從別的來源補的 {src, rows:{日:{代號:[收盤, 成交金額]}}}
+
+
 def fetch_official(day, codes):
-    """抓官方收盤行情，只留名單代號 {代號: [收盤, 成交金額]}；已有快取就不抓。
+    """官方收盤行情＋補值檔（只補快取沒有的代號，不蓋官方值）。"""
+    res = _fetch_official(day, codes)
+    if any(c not in res for c in codes) and os.path.exists(FILL):
+        with open(FILL, encoding="utf-8") as f:
+            for c, v in ((json.load(f).get("rows") or {}).get(day) or {}).items():
+                res.setdefault(c, v)
+    return res
+
+
+def _fetch_official(day, codes):
+    """抓官方收盤行情 {代號: [收盤, 成交金額]}；已有快取就不抓。
+    12-27（E294）起整個市場的四碼股票都存（以前只存當時的名單，名單一加新股票，舊快取就缺、核對永遠過不了）。
     跟日K 同口徑（總量版）：
       上市＝MI_INDEX（ALLBUT0999）成交金額原值（含盤後定價、零股、鉅額；不扣）
       上櫃＝櫃買「每日收盤行情（不含定價）」成交金額（日K 也是讀這份）
@@ -223,7 +270,7 @@ def fetch_official(day, codes):
                     if q == q and q > 0:
                         n_all += 1
                         n_k += (q % 1000 == 0)
-                if r[a] in want:
+                if STK(r[a]) or r[a] in want:
                     res[r[a]] = [_num(r[b]), _num(r[c])]
     kr = n_k / n_all if n_all else 1.0
     print("  %s 上市 MI_INDEX：%d 檔有量，整千股比例 %.1f%%" % (day, n_all, kr * 100), flush=True)
@@ -238,11 +285,13 @@ def fetch_official(day, codes):
         if "代號" in fl and "收盤" in fl and "成交金額(元)" in fl:
             a, b, c = fl.index("代號"), fl.index("收盤"), fl.index("成交金額(元)")
             for r in tb["data"]:
-                if r[a] in want and r[a] not in res:
+                if (STK(r[a]) or r[a] in want) and r[a] not in res:
                     res[r[a]] = [_num(r[b]), _num(r[c])]
     time.sleep(10)
-    if len(res) < len(want) * 0.9:
-        raise RuntimeError("%s 官方資料只對到 %d／%d 檔，不寫快取" % (day, len(res), len(want)))
+    res = {c: v for c, v in res.items() if v[0] == v[0] and v[1] == v[1]}      # 沒成交的（收盤是 --）不存
+    hit = len(want & set(res))
+    if hit < len(want) * 0.9:
+        raise RuntimeError("%s 官方資料只對到 %d／%d 檔，不寫快取" % (day, hit, len(want)))
     json.dump(res, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     return res
 
@@ -467,11 +516,19 @@ def write_json(out, ndays=5):
     import datetime as dt
     D = load_daily()
     days = D["dates"][-ndays:][::-1]
+    write_snapshot()
     data = [build_day(d, D, fetch=True) for d in days]
+    # 名單對帳：最新一天算進去的檔數要等於名單檔數；少的列出代號。對得上才給 match（維運牆 contracts.json expects 沒看到它就亮燈）
+    sm, have = sector_map(), {m["c"] for r in data[0]["rows"] for m in r["mem"]}
+    lost = [c + " " + n for c, n, *_ in sm if c not in have]
+    lst = {"n": len(sm), "used": len(have), "src": os.path.basename(sector_path()), "lost": lost}
+    if not lost and sector_path() != SNAP:
+        lst["match"] = "%d＝%d" % (len(have), len(sm))
+    print("  名單 %d 檔，算進 %d 檔%s" % (len(sm), len(have), "；漏 " + "、".join(lost) if lost else ""), flush=True)
     made = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     tmp = out + ".tmp"
-    json.dump({"made": made, "days": data}, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({"made": made, "list": lst, "verify": {"stk": {"list.match": lost or ([] if "match" in lst else ["用的是快照、不是名單正本"])}}, "days": data}, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, out)
     for d in data:
         print(d["day"], d["stat"], flush=True)
@@ -479,6 +536,11 @@ def write_json(out, ndays=5):
 
 
 def main(argv):
+    global SECTOR
+    if "--sector" in argv:
+        k = argv.index("--sector")
+        SECTOR = argv[k + 1]
+        argv = argv[:k] + argv[k + 2:]
     if "--json" in argv:
         k = argv.index("--json")
         nd = int(argv[argv.index("--days") + 1]) if "--days" in argv else 5

@@ -108,16 +108,10 @@ jobs:
 
       - name: commit
         run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/bars/margin.npz
-          if git diff --staged --quiet; then
-            echo "margin.npz 沒有變化，不提交。"
-          else
-            git commit -m "data(N-32): 回補逐檔信用交易 $(TZ=Asia/Taipei date +%F)"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          # E232（12-27）：撞到別班先推 → 換最新 main 重新合併再推，最多 5 次；都不成就報失敗（site_tools/push_retry.sh）
+          bash site_tools/push_retry.sh "data(N-32): 回補逐檔信用交易 $(TZ=Asia/Taipei date +%F)" \
+            "cd code && python merge_margin_raw.py --raw ../dl --npz ../data/bars/margin.npz" \
+            data/bars/margin.npz
 
   # 10-18（Evans D9：首頁個股查詢的融資融券只到 10/5）：上櫃逐檔信用往回補，舊的日子插進 margin_otc.npz 中間
   otc:
@@ -145,12 +139,8 @@ jobs:
         run: python margin_otc.py ../data --backfill ${{ inputs.otc_days }}
       - name: commit
         run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 -c "import numpy as np; z=np.load('data/bars/margin_otc.npz'); print('margin_otc.npz', len(z['dates']), '天', z['dates'][0], '～', z['dates'][-1], len(z['codes']), '檔')"
-          git add data/bars/margin_otc.npz
-          if git diff --staged --quiet; then echo "沒有變化"; else
-            git commit -m "data: 回補上櫃逐檔信用 $(TZ=Asia/Taipei date +%F)"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          # E232（12-27）：撞到別班先推 → 換最新 main 重新合併再推，最多 5 次；都不成就報失敗（site_tools/push_retry.sh）
+          bash site_tools/push_retry.sh "data: 回補上櫃逐檔信用 $(TZ=Asia/Taipei date +%F)" \
+            'python3 site_tools/merge3.py "$BASE_DIR" "$MINE_DIR" .' \
+            data/bars/margin_otc.npz

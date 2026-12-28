@@ -93,15 +93,11 @@ jobs:
             echo "::error::staged 有 ${PREVIEW_DIR} 以外的檔案：$BAD"
             exit 1
           fi
-          git commit -m "preview: v2 資料與頁面 $(TZ=Asia/Taipei date '+%F %H:%M')"
-          git pull --rebase origin main
-          # rebase 之後，這個 commit 相對遠端 main 仍然只能動預覽資料夾
-          BAD=$(git diff --name-only origin/main HEAD | grep -v "^${PREVIEW_DIR}" || true)
-          if [ -n "$BAD" ]; then
-            echo "::error::rebase 後相對 main 多出 ${PREVIEW_DIR} 以外的差異，不 push：$BAD"
-            exit 1
-          fi
-          git push origin HEAD:main
+          # E232（12-27）：撞到別班先推 → 換最新 main 重新合併再推，最多 5 次；都不成就報失敗（site_tools/push_retry.sh）
+          # 整包是這班重新產的，別班也改了預覽頁就用這班的；ONLY＝推之前再確認只動預覽資料夾
+          ONLY="$PREVIEW_DIR" bash site_tools/push_retry.sh "preview: v2 資料與頁面 $(TZ=Asia/Taipei date '+%F %H:%M')" \
+            'cp -a "$MINE_DIR/." .' \
+            "$PREVIEW_DIR"
       - name: 登入閘重鎖（12-23 W：workflow_run 不一定接得到 → 寫完頁直接叫登入閘掃描；每小時 :17 兜底）
         if: always() && vars.GATE_ON == '1'
         env:

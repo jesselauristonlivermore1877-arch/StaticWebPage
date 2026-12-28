@@ -51,6 +51,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          left=0
           for seg in $(seq 1 ${{ inputs.segments }}); do
             echo "── 第 $seg 段 ──"
             set +e
@@ -60,12 +61,15 @@ jobs:
             git add data/margin_total/${{ matrix.mkt }}.json
             if ! git diff --staged --quiet; then
               git commit -m "data: 回補 融資總額歷史 ${{ matrix.mkt }} 第 $seg 段 $(TZ=Asia/Taipei date '+%F %H:%M')"
-              for i in 1 2 3 4; do
-                git pull --rebase origin main && git push origin HEAD:main && break
-                sleep $((i * 15))
+              left=1      # E232（12-27）：原本 4 次都沒推成也照樣顯示成功；改成記下來，最後報失敗
+              for i in 1 2 3 4 5; do
+                git pull --rebase origin main && git push origin HEAD:main && { left=0; break; }
+                git rebase --abort 2>/dev/null || true
+                [ "$i" = 5 ] || sleep $((i * 15))
               done
             fi
             if [ "$rc" = "3" ]; then echo "::warning::${{ matrix.mkt }} 被擋或異常回應，停（不繞過），已補的已推上"; break; fi
             if grep -q '"floor":"' data/margin_total/${{ matrix.mkt }}.json; then echo "✓ ${{ matrix.mkt }} 已補到資料起點"; break; fi
             if [ "$rc" != "0" ]; then echo "::warning::回補程式 exit $rc"; break; fi
           done
+          if [ "$left" = 1 ]; then echo "::error::推了 5 次都沒成功，最後一段沒有上 main"; exit 1; fi
