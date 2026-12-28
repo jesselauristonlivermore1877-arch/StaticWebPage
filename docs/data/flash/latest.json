@@ -1,13 +1,13 @@
 {
- "asof": "2026-12-28T10:32:50.304139+00:00",
+ "asof": "2026-12-28T11:02:23.368076+00:00",
  "generated_by": "flash_poll (muse/m11)",
- "ref_time": "2026-12-28T10:32:32.932056+00:00",
+ "ref_time": "2026-12-28T11:02:07.139617+00:00",
  "sources": {
   "sec_edgar_8k": {
    "src": "sec_edgar_8k",
    "status": "ok",
    "count": 10,
-   "new": 0,
+   "new": 2,
    "note": ""
   },
   "boj_whatsnew": {
@@ -41,50 +41,50 @@
   "cnyes_rss": {
    "src": "cnyes_rss",
    "status": "ok",
-   "count": 44,
-   "new": 3,
+   "count": 46,
+   "new": 0,
    "note": ""
   },
   "cnyes_api": {
    "src": "cnyes_api",
    "status": "ok",
-   "count": 80,
+   "count": 81,
    "new": 2,
    "note": ""
   },
   "mops_material": {
    "src": "mops_material",
-   "status": "failed",
-   "count": 0,
+   "status": "ok",
+   "count": 8,
    "new": 0,
-   "note": "RuntimeError: 觀測站重大訊息三天都抓不到：{'2026-12-28': 'TimeoutError: The read operation timed out', '2026-12-27': 'TimeoutError: The read operation timed out', '2026-12-26': 'TimeoutError: The read operation timed out'}"
+   "note": ""
   },
   "twse_news": {
    "src": "twse_news",
    "status": "ok",
    "count": 40,
-   "new": 0,
+   "new": 1,
    "note": ""
   },
   "cna_aie": {
    "src": "cna_aie",
    "status": "ok",
    "count": 33,
-   "new": 2,
+   "new": 1,
    "note": ""
   },
   "udn_money": {
    "src": "udn_money",
    "status": "ok",
-   "count": 128,
-   "new": 13,
+   "count": 121,
+   "new": 3,
    "note": ""
   },
   "yahoo_tw_stock": {
    "src": "yahoo_tw_stock",
    "status": "ok",
    "count": 50,
-   "new": 3,
+   "new": 5,
    "note": ""
   },
   "moneydj_news": {
@@ -98,14 +98,14 @@
    "src": "newtalk_news",
    "status": "ok",
    "count": 120,
-   "new": 2,
+   "new": 0,
    "note": ""
   },
   "ctee_relay": {
    "src": "ctee_relay",
    "status": "ok",
-   "count": 55,
-   "new": 2,
+   "count": 58,
+   "new": 3,
    "note": ""
   },
   "api_eia_wpsr": {
@@ -136,7 +136,7 @@
    "id": "ctee_relay:https://www.ctee.com.tw/news/20261228701637-430301",
    "src": "ctee_relay",
    "ts_pub": "2026-12-28T17:53:15+08:00",
-   "ts_got": "2026-12-28T10:32:32.910903+00:00",
+   "ts_got": "2026-12-28T11:02:07.121380+00:00",
    "first_seen": "2026-12-28T10:17:18.870676+00:00",
    "title": "央行宣佈升息半碼打破連十凍！重貼現率調升至2.125％",
    "url": "https://www.ctee.com.tw/news/20261228701637-430301",
@@ -144,7 +144,7 @@
    "market": "tw",
    "cat": "央行利率決議",
    "imp": 100.0,
-   "imp_decayed": 100.0,
+   "imp_decayed": 99.8,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -155,7 +155,7 @@
    "id": "udn_money:https://money.udn.com/money/story/5603/9966879",
    "src": "udn_money",
    "ts_pub": "2026-12-28T18:23:00+08:00",
-   "ts_got": "2026-12-28T10:32:30.289399+00:00",
+   "ts_got": "2026-12-28T11:02:04.958829+00:00",
    "first_seen": "2026-12-28T10:32:30.289399+00:00",
    "title": "兩岸五大聚焦／2027年 ECFA 繼續實施 中芯聯合創始人：陸晶片製造與台積電差距擴大",
    "url": "https://money.udn.com/money/story/5603/9966879",
@@ -180,7 +180,7 @@
    "id": "cnyes-api:6706371",
    "src": "cnyes_api",
    "ts_pub": "2026-12-28T07:00:05+00:00",
-   "ts_got": "2026-12-28T10:31:57.010476+00:00",
+   "ts_got": "2026-12-28T11:01:58.948498+00:00",
    "first_seen": "2026-12-28T07:02:15.206707+00:00",
    "title": "Megaspeed遭新加坡起訴！涉處理犯罪所得、曾進口至少46億美元輝達硬體",
    "url": "https://news.cnyes.com/news/id/6706371",
@@ -188,7 +188,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 54.0,
-   "imp_decayed": 52.1,
+   "imp_decayed": 51.7,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -207,7 +207,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 54.0,
-   "imp_decayed": 51.2,
+   "imp_decayed": 50.8,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -226,7 +226,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 54.0,
-   "imp_decayed": 49.0,
+   "imp_decayed": 48.6,
    "tickers": [
     {
      "code": "2330",
@@ -251,32 +251,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 54.0,
-   "imp_decayed": 48.6,
-   "tickers": [
-    {
-     "code": "2330",
-     "name": "台積電",
-     "market": "tw"
-    }
-   ],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.2,
-   "dup_urls": []
-  },
-  {
-   "id": "udn_money:https://money.udn.com/money/story/5603/9965546",
-   "src": "udn_money",
-   "ts_pub": "2026-12-28T09:25:00+08:00",
-   "ts_got": "2026-12-28T03:16:52.190057+00:00",
-   "first_seen": "2026-12-28T01:26:51.729582+00:00",
-   "title": "胡錫進：美國「出口管制現代化法案」將迫使大陸奪取台積電",
-   "url": "https://money.udn.com/money/story/5603/9965546",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "出口管制／地緣政治",
-   "imp": 54.0,
-   "imp_decayed": 47.8,
+   "imp_decayed": 48.2,
    "tickers": [
     {
      "code": "2330",
@@ -301,7 +276,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 54.0,
-   "imp_decayed": 47.7,
+   "imp_decayed": 47.4,
    "tickers": [
     {
      "code": "2454",
@@ -315,10 +290,35 @@
    "dup_urls": []
   },
   {
+   "id": "udn_money:https://money.udn.com/money/story/5603/9965546",
+   "src": "udn_money",
+   "ts_pub": "2026-12-28T09:25:00+08:00",
+   "ts_got": "2026-12-28T03:16:52.190057+00:00",
+   "first_seen": "2026-12-28T01:26:51.729582+00:00",
+   "title": "胡錫進：美國「出口管制現代化法案」將迫使大陸奪取台積電",
+   "url": "https://money.udn.com/money/story/5603/9965546",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "出口管制／地緣政治",
+   "imp": 54.0,
+   "imp_decayed": 47.4,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "tw"
+    }
+   ],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 1.2,
+   "dup_urls": []
+  },
+  {
    "id": "cnyes-api:6706049",
    "src": "cnyes_api",
    "ts_pub": "2026-12-28T00:16:25+00:00",
-   "ts_got": "2026-12-28T10:31:57.010476+00:00",
+   "ts_got": "2026-12-28T11:01:58.948498+00:00",
    "first_seen": "2026-12-28T00:16:57.537183+00:00",
    "title": "川普稱將放行中國AI晶片管制法案！白宮：恐使中國攻擊台灣成「不可避免」結果、引發第三次世界大戰",
    "url": "https://news.cnyes.com/news/id/6706049",
@@ -326,7 +326,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 54.0,
-   "imp_decayed": 47.0,
+   "imp_decayed": 46.6,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -345,7 +345,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 54.0,
-   "imp_decayed": 46.2,
+   "imp_decayed": 45.9,
    "tickers": [
     {
      "code": "2330",
@@ -362,7 +362,7 @@
    "id": "cnyes-api:6706720",
    "src": "cnyes_api",
    "ts_pub": "2026-12-28T10:20:05+00:00",
-   "ts_got": "2026-12-28T10:31:57.010476+00:00",
+   "ts_got": "2026-12-28T11:01:58.948498+00:00",
    "first_seen": "2026-12-28T10:31:57.010476+00:00",
    "title": "中國發布2027年關稅調整方案 調降936項商品進口關稅",
    "url": "https://news.cnyes.com/news/id/6706720",
@@ -381,7 +381,7 @@
    "id": "udn_money:https://money.udn.com/money/story/5599/9966788",
    "src": "udn_money",
    "ts_pub": "2026-12-28T17:45:00+08:00",
-   "ts_got": "2026-12-28T10:32:30.289399+00:00",
+   "ts_got": "2026-12-28T11:02:04.958829+00:00",
    "first_seen": "2026-12-28T09:47:03.623580+00:00",
    "title": "憂美晶片管制法衝擊亞股挫低 美打擊古巴美指期下跌",
    "url": "https://money.udn.com/money/story/5599/9966788",
@@ -389,7 +389,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 45.0,
+   "imp_decayed": 44.8,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -408,7 +408,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 44.4,
+   "imp_decayed": 44.1,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -419,7 +419,7 @@
    "id": "mops:202612281625:7915:2",
    "src": "mops_material",
    "ts_pub": "2026-12-28T08:25:00+00:00",
-   "ts_got": "2026-12-28T10:01:50.972430+00:00",
+   "ts_got": "2026-12-28T11:02:01.582235+00:00",
    "first_seen": "2026-12-28T08:31:43.672282+00:00",
    "title": "廌家（7915）公告本公司董事會決議辦理初次上櫃前現金增資發行新股",
    "url": "https://mopsov.twse.com.tw/mops/web/t05st02",
@@ -427,7 +427,7 @@
    "market": "tw",
    "cat": "一般公司公告",
    "imp": 45.0,
-   "imp_decayed": 44.3,
+   "imp_decayed": 44.0,
    "tickers": [
     {
      "code": "7915",
@@ -444,7 +444,7 @@
    "id": "cnyes-api:6705832",
    "src": "cnyes_api",
    "ts_pub": "2026-12-28T08:30:03+00:00",
-   "ts_got": "2026-12-28T10:31:57.010476+00:00",
+   "ts_got": "2026-12-28T11:01:58.948498+00:00",
    "first_seen": "2026-12-28T08:31:39.347037+00:00",
    "title": "〈陸股盤後〉川普不簽署也不否決AI晶片管制法案 三大指數漲跌互見",
    "url": "https://news.cnyes.com/news/id/6705832",
@@ -452,7 +452,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 44.3,
+   "imp_decayed": 44.0,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -471,7 +471,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 44.3,
+   "imp_decayed": 44.0,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -482,7 +482,7 @@
    "id": "cnyes-api:6706588",
    "src": "cnyes_api",
    "ts_pub": "2026-12-28T08:17:40+00:00",
-   "ts_got": "2026-12-28T10:31:57.010476+00:00",
+   "ts_got": "2026-12-28T11:01:58.948498+00:00",
    "first_seen": "2026-12-28T08:31:39.347037+00:00",
    "title": "封關倒數能抱股跨年？ 別搶跌深反彈，右側交易盯月季線拚元月",
    "url": "https://news.cnyes.com/news/id/6706588",
@@ -490,7 +490,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 44.2,
+   "imp_decayed": 43.9,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -509,7 +509,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 44.0,
+   "imp_decayed": 43.7,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -520,7 +520,7 @@
    "id": "yahoo_tw_stock:https://tw.stock.yahoo.com/news/%E7%B5%B1-%E6%9C%9F%E8%B2%A8-%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E5%85%83%E6%97%A6%E7%94%9F%E6%95%88-%E5%8F%B0%E8%82%A1%E9%96%8B%E4%BD%8E%E8%B7%8C%E5%B9%85%E6%94%B6%E6%96%82-%E4%B8%89%E5%A4%A7%E6%B3%95%E4%BA%BA%E8%B2%B7%E8%B6%8526%E5%84%84-073101497.html",
    "src": "yahoo_tw_stock",
    "ts_pub": "2026-12-28T07:31:01+00:00",
-   "ts_got": "2026-12-28T10:32:30.861544+00:00",
+   "ts_got": "2026-12-28T11:02:05.099654+00:00",
    "first_seen": "2026-12-28T07:47:32.737919+00:00",
    "title": "統一期貨：晶片管制法元旦生效，台股開低跌幅收斂，三大法人買超26億",
    "url": "https://tw.stock.yahoo.com/news/%E7%B5%B1-%E6%9C%9F%E8%B2%A8-%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E5%85%83%E6%97%A6%E7%94%9F%E6%95%88-%E5%8F%B0%E8%82%A1%E9%96%8B%E4%BD%8E%E8%B7%8C%E5%B9%85%E6%94%B6%E6%96%82-%E4%B8%89%E5%A4%A7%E6%B3%95%E4%BA%BA%E8%B2%B7%E8%B6%8526%E5%84%84-073101497.html",
@@ -528,7 +528,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 43.7,
+   "imp_decayed": 43.4,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -547,7 +547,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 43.6,
+   "imp_decayed": 43.3,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -566,7 +566,7 @@
    "market": "tw",
    "cat": "權值股月營收",
    "imp": 50.0,
-   "imp_decayed": 43.4,
+   "imp_decayed": 43.0,
    "tickers": [
     {
      "code": "2330",
@@ -583,7 +583,7 @@
    "id": "cnyes-api:6706482",
    "src": "cnyes_api",
    "ts_pub": "2026-12-28T06:33:33+00:00",
-   "ts_got": "2026-12-28T10:31:57.010476+00:00",
+   "ts_got": "2026-12-28T11:01:58.948498+00:00",
    "first_seen": "2026-12-28T06:46:37.943485+00:00",
    "title": "晶片管制元旦生效、新AI雲端籌資再受挫！台股留長下影線是真落底？盯緊1月三大關鍵變數",
    "url": "https://news.cnyes.com/news/id/6706482",
@@ -591,7 +591,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 43.1,
+   "imp_decayed": 42.8,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -602,7 +602,7 @@
    "id": "cnyes-rss:https://news.cnyes.com/news/id/6706481",
    "src": "cnyes_rss",
    "ts_pub": "2026-12-28T14:29:33+08:00",
-   "ts_got": "2026-12-28T10:31:52.953636+00:00",
+   "ts_got": "2026-12-28T11:01:55.261254+00:00",
    "first_seen": "2026-12-28T06:46:34.579752+00:00",
    "title": "川普再提晶片與台海風險 宏碁創辦人施振榮喊全世界保護台灣",
    "url": "https://news.cnyes.com/news/id/6706481",
@@ -610,7 +610,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 43.1,
+   "imp_decayed": 42.8,
    "tickers": [],
    "dup_group_size": 2,
    "low_relevance": false,
@@ -634,7 +634,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 43.0,
+   "imp_decayed": 42.7,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -653,7 +653,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 42.8,
+   "imp_decayed": 42.4,
    "tickers": [],
    "dup_group_size": 2,
    "low_relevance": false,
@@ -677,7 +677,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 42.3,
+   "imp_decayed": 42.0,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -696,7 +696,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 42.1,
+   "imp_decayed": 41.8,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -715,7 +715,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 42.1,
+   "imp_decayed": 41.8,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -726,7 +726,7 @@
    "id": "mops:202612281132:5285:1",
    "src": "mops_material",
    "ts_pub": "2026-12-28T03:32:00+00:00",
-   "ts_got": "2026-12-28T10:01:50.972430+00:00",
+   "ts_got": "2026-12-28T11:02:01.582235+00:00",
    "first_seen": "2026-12-28T03:36:56.839580+00:00",
    "title": "界霖（5285）澄清115年12月26日經濟日報B01報導之新聞內容",
    "url": "https://mopsov.twse.com.tw/mops/web/t05st02",
@@ -734,7 +734,7 @@
    "market": "tw",
    "cat": "一般公司公告",
    "imp": 45.0,
-   "imp_decayed": 41.2,
+   "imp_decayed": 40.9,
    "tickers": [
     {
      "code": "5285",
@@ -759,7 +759,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 41.2,
+   "imp_decayed": 40.9,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -770,7 +770,7 @@
    "id": "mops:202612281101:7427:2",
    "src": "mops_material",
    "ts_pub": "2026-12-28T03:01:00+00:00",
-   "ts_got": "2026-12-28T10:01:50.972430+00:00",
+   "ts_got": "2026-12-28T11:02:01.582235+00:00",
    "first_seen": "2026-12-28T03:01:51.037652+00:00",
    "title": "華上生醫（7427）澄清媒體報導",
    "url": "https://mopsov.twse.com.tw/mops/web/t05st02",
@@ -778,7 +778,7 @@
    "market": "tw",
    "cat": "一般公司公告",
    "imp": 45.0,
-   "imp_decayed": 40.9,
+   "imp_decayed": 40.6,
    "tickers": [
     {
      "code": "7427",
@@ -795,7 +795,7 @@
    "id": "mops:202612281102:6515:1",
    "src": "mops_material",
    "ts_pub": "2026-12-28T03:02:00+00:00",
-   "ts_got": "2026-12-28T10:01:50.972430+00:00",
+   "ts_got": "2026-12-28T11:02:01.582235+00:00",
    "first_seen": "2026-12-28T03:07:01.440017+00:00",
    "title": "穎崴（6515）澄清媒體報導",
    "url": "https://mopsov.twse.com.tw/mops/web/t05st02",
@@ -803,7 +803,7 @@
    "market": "tw",
    "cat": "一般公司公告",
    "imp": 45.0,
-   "imp_decayed": 40.9,
+   "imp_decayed": 40.6,
    "tickers": [
     {
      "code": "6515",
@@ -820,7 +820,7 @@
    "id": "mops:202612281104:2351:1",
    "src": "mops_material",
    "ts_pub": "2026-12-28T03:04:00+00:00",
-   "ts_got": "2026-12-28T10:01:50.972430+00:00",
+   "ts_got": "2026-12-28T11:02:01.582235+00:00",
    "first_seen": "2026-12-28T03:07:01.440017+00:00",
    "title": "順德（2351）澄清12/25經濟日報對本公司之新聞報導",
    "url": "https://mopsov.twse.com.tw/mops/web/t05st02",
@@ -828,7 +828,7 @@
    "market": "tw",
    "cat": "一般公司公告",
    "imp": 45.0,
-   "imp_decayed": 40.9,
+   "imp_decayed": 40.6,
    "tickers": [
     {
      "code": "2351",
@@ -845,7 +845,7 @@
    "id": "newtalk_news:https://newtalk.tw/news/view/2026-12-28/1079043",
    "src": "newtalk_news",
    "ts_pub": "2026-12-28T10:44:33+08:00",
-   "ts_got": "2026-12-28T10:32:32.903537+00:00",
+   "ts_got": "2026-12-28T11:02:07.114712+00:00",
    "first_seen": "2026-12-28T03:27:05.086230+00:00",
    "title": "我不會簽! 川普對出口管制晶片法案變臉 稱損害美中關係 還批會危及台灣",
    "url": "https://newtalk.tw/news/view/2026-12-28/1079043",
@@ -853,7 +853,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 40.7,
+   "imp_decayed": 40.4,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -872,7 +872,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 40.6,
+   "imp_decayed": 40.2,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -891,7 +891,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 40.5,
+   "imp_decayed": 40.2,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -902,7 +902,7 @@
    "id": "mops:202612281021:3596:1",
    "src": "mops_material",
    "ts_pub": "2026-12-28T02:21:00+00:00",
-   "ts_got": "2026-12-28T10:01:50.972430+00:00",
+   "ts_got": "2026-12-28T11:02:01.582235+00:00",
    "first_seen": "2026-12-28T02:26:52.231692+00:00",
    "title": "智易（3596）澄清媒體報導",
    "url": "https://mopsov.twse.com.tw/mops/web/t05st02",
@@ -910,7 +910,7 @@
    "market": "tw",
    "cat": "一般公司公告",
    "imp": 45.0,
-   "imp_decayed": 40.4,
+   "imp_decayed": 40.1,
    "tickers": [
     {
      "code": "3596",
@@ -924,10 +924,78 @@
    "dup_urls": []
   },
   {
+   "id": "cnyes-rss:https://news.cnyes.com/news/id/6706722",
+   "src": "cnyes_rss",
+   "ts_pub": "2026-12-28T18:02:56+08:00",
+   "ts_got": "2026-12-28T11:01:55.261254+00:00",
+   "first_seen": "2026-12-28T10:16:43.158999+00:00",
+   "title": "搶1.7兆大餅！矽光子國家隊20廠成軍 上詮打入台積電CPO拚市占50%",
+   "url": "https://news.cnyes.com/news/id/6706722",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "產業／科技動態",
+   "imp": 40.0,
+   "imp_decayed": 40.0,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "tw"
+    }
+   ],
+   "dup_group_size": 3,
+   "low_relevance": false,
+   "boost": 2.0,
+   "dup_urls": [
+    [
+     "cnyes_api",
+     "https://news.cnyes.com/news/id/6706722"
+    ],
+    [
+     "yahoo_tw_stock",
+     "https://tw.stock.yahoo.com/news/%E6%90%B61-7%E5%85%86%E5%A4%A7%E9%A4%85-%E7%9F%BD%E5%85%89%E5%AD%90%E5%9C%8B%E5%AE%B6%E9%9A%8A20%E5%BB%A0%E6%88%90%E8%BB%8D-%E4%B8%8A%E8%A9%AE%E6%89%93%E5%85%A5%E5%8F%B0%E7%A9%8D%E9%9B%BBcpo%E6%8B%9A%E5%B8%82%E5%8D%A050-100256315.html"
+    ]
+   ]
+  },
+  {
+   "id": "cnyes-rss:https://news.cnyes.com/news/id/6706734",
+   "src": "cnyes_rss",
+   "ts_pub": "2026-12-28T18:13:05+08:00",
+   "ts_got": "2026-12-28T11:01:55.261254+00:00",
+   "first_seen": "2026-12-28T10:31:52.953636+00:00",
+   "title": "〈ETF成分股調整〉00929換股聚焦半導體！台積電、群聯入列 鴻海、廣達遭剔除",
+   "url": "https://news.cnyes.com/news/id/6706734",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "產業／科技動態",
+   "imp": 40.0,
+   "imp_decayed": 40.0,
+   "tickers": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "tw"
+    }
+   ],
+   "dup_group_size": 3,
+   "low_relevance": false,
+   "boost": 2.0,
+   "dup_urls": [
+    [
+     "cnyes_api",
+     "https://news.cnyes.com/news/id/6706734"
+    ],
+    [
+     "yahoo_tw_stock",
+     "https://tw.stock.yahoo.com/news/etf%E6%88%90%E5%88%86%E8%82%A1%E8%AA%BF%E6%95%B4-00929%E6%8F%9B%E8%82%A1%E8%81%9A%E7%84%A6%E5%8D%8A%E5%B0%8E%E9%AB%94-%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E7%BE%A4%E8%81%AF%E5%85%A5%E5%88%97-%E9%B4%BB%E6%B5%B7-101305834.html"
+    ]
+   ]
+  },
+  {
    "id": "newtalk_news:https://newtalk.tw/news/view/2026-12-28/1079006",
    "src": "newtalk_news",
    "ts_pub": "2026-12-28T10:04:02+08:00",
-   "ts_got": "2026-12-28T10:32:32.903537+00:00",
+   "ts_got": "2026-12-28T11:02:07.114712+00:00",
    "first_seen": "2026-12-28T01:26:53.912048+00:00",
    "title": "川普改口稱「不簽署也不否決」AI晶片管制法案！預計將於明年1/2自動生效",
    "url": "https://newtalk.tw/news/view/2026-12-28/1079006",
@@ -935,7 +1003,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 40.3,
+   "imp_decayed": 39.9,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -946,7 +1014,7 @@
    "id": "cnyes-api:6706144",
    "src": "cnyes_api",
    "ts_pub": "2026-12-28T01:40:03+00:00",
-   "ts_got": "2026-12-28T10:31:57.010476+00:00",
+   "ts_got": "2026-12-28T11:01:58.948498+00:00",
    "first_seen": "2026-12-28T01:42:08.080851+00:00",
    "title": "自詡唯一理性人！川普拒簽《2026年出口管制現代化法案》 稱將嚴重損害美中關係與農民利益",
    "url": "https://news.cnyes.com/news/id/6706144",
@@ -954,7 +1022,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 40.0,
+   "imp_decayed": 39.7,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -973,7 +1041,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 40.0,
+   "imp_decayed": 39.7,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -984,7 +1052,7 @@
    "id": "newtalk_news:https://newtalk.tw/news/view/2026-12-28/1079015",
    "src": "newtalk_news",
    "ts_pub": "2026-12-28T09:43:05+08:00",
-   "ts_got": "2026-12-28T10:32:32.903537+00:00",
+   "ts_got": "2026-12-28T11:02:07.114712+00:00",
    "first_seen": "2026-12-28T02:26:58.567702+00:00",
    "title": "又矮化！ 川普拒簽晶片管制法案 更稱我國是「中國台灣」！",
    "url": "https://newtalk.tw/news/view/2026-12-28/1079015",
@@ -992,7 +1060,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 40.0,
+   "imp_decayed": 39.7,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -1000,70 +1068,10 @@
    "dup_urls": []
   },
   {
-   "id": "cnyes-rss:https://news.cnyes.com/news/id/6706722",
-   "src": "cnyes_rss",
-   "ts_pub": "2026-12-28T18:02:56+08:00",
-   "ts_got": "2026-12-28T10:31:52.953636+00:00",
-   "first_seen": "2026-12-28T10:16:43.158999+00:00",
-   "title": "搶1.7兆大餅！矽光子國家隊20廠成軍 上詮打入台積電CPO拚市占50%",
-   "url": "https://news.cnyes.com/news/id/6706722",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "產業／科技動態",
-   "imp": 40.0,
-   "imp_decayed": 40.0,
-   "tickers": [
-    {
-     "code": "2330",
-     "name": "台積電",
-     "market": "tw"
-    }
-   ],
-   "dup_group_size": 2,
-   "low_relevance": false,
-   "boost": 2.0,
-   "dup_urls": [
-    [
-     "cnyes_api",
-     "https://news.cnyes.com/news/id/6706722"
-    ]
-   ]
-  },
-  {
-   "id": "cnyes-rss:https://news.cnyes.com/news/id/6706734",
-   "src": "cnyes_rss",
-   "ts_pub": "2026-12-28T18:13:05+08:00",
-   "ts_got": "2026-12-28T10:31:52.953636+00:00",
-   "first_seen": "2026-12-28T10:31:52.953636+00:00",
-   "title": "〈ETF成分股調整〉00929換股聚焦半導體！台積電、群聯入列 鴻海、廣達遭剔除",
-   "url": "https://news.cnyes.com/news/id/6706734",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "產業／科技動態",
-   "imp": 40.0,
-   "imp_decayed": 40.0,
-   "tickers": [
-    {
-     "code": "2330",
-     "name": "台積電",
-     "market": "tw"
-    }
-   ],
-   "dup_group_size": 2,
-   "low_relevance": false,
-   "boost": 2.0,
-   "dup_urls": [
-    [
-     "cnyes_api",
-     "https://news.cnyes.com/news/id/6706734"
-    ]
-   ]
-  },
-  {
    "id": "newtalk_news:https://newtalk.tw/news/view/2026-12-28/1079002",
    "src": "newtalk_news",
    "ts_pub": "2026-12-28T09:24:39+08:00",
-   "ts_got": "2026-12-28T10:32:32.903537+00:00",
+   "ts_got": "2026-12-28T11:02:07.114712+00:00",
    "first_seen": "2026-12-28T01:26:53.912048+00:00",
    "title": "川普改口拒簽晶片管制法案! 稱嚴重損害美中關係「恐引發第三次世界大戰」",
    "url": "https://newtalk.tw/news/view/2026-12-28/1079002",
@@ -1071,26 +1079,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 39.8,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "cnyes-api:6706051",
-   "src": "cnyes_api",
-   "ts_pub": "2026-12-28T01:06:47+00:00",
-   "ts_got": "2026-12-28T10:31:57.010476+00:00",
-   "first_seen": "2026-12-28T01:11:39.782338+00:00",
-   "title": "中國稀土處罰新規 北京戰術性亮劍 反制美國晶片管制",
-   "url": "https://news.cnyes.com/news/id/6706051",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "出口管制／地緣政治",
-   "imp": 45.0,
-   "imp_decayed": 39.7,
+   "imp_decayed": 39.5,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -1109,7 +1098,26 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 39.7,
+   "imp_decayed": 39.4,
+   "tickers": [],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": []
+  },
+  {
+   "id": "cnyes-api:6706051",
+   "src": "cnyes_api",
+   "ts_pub": "2026-12-28T01:06:47+00:00",
+   "ts_got": "2026-12-28T11:01:58.948498+00:00",
+   "first_seen": "2026-12-28T01:11:39.782338+00:00",
+   "title": "中國稀土處罰新規 北京戰術性亮劍 反制美國晶片管制",
+   "url": "https://news.cnyes.com/news/id/6706051",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "出口管制／地緣政治",
+   "imp": 45.0,
+   "imp_decayed": 39.3,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -1120,7 +1128,7 @@
    "id": "cnyes-api:6706584",
    "src": "cnyes_api",
    "ts_pub": "2026-12-28T08:34:31+00:00",
-   "ts_got": "2026-12-28T10:31:57.010476+00:00",
+   "ts_got": "2026-12-28T11:01:58.948498+00:00",
    "first_seen": "2026-12-28T08:46:44.168026+00:00",
    "title": "〈港股盤後〉主要指數全線收低 科技與晶片股重挫 智譜暴跌逾19%",
    "url": "https://news.cnyes.com/news/id/6706584",
@@ -1128,7 +1136,7 @@
    "market": "tw",
    "cat": "產業／科技動態",
    "imp": 40.0,
-   "imp_decayed": 39.5,
+   "imp_decayed": 39.2,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -1139,7 +1147,7 @@
    "id": "cnyes-api:6706050",
    "src": "cnyes_api",
    "ts_pub": "2026-12-28T08:40:04+00:00",
-   "ts_got": "2026-12-28T10:31:57.010476+00:00",
+   "ts_got": "2026-12-28T11:01:58.948498+00:00",
    "first_seen": "2026-12-28T08:46:44.168026+00:00",
    "title": "黃仁勳稱輝達將進軍AI模型領域！不只賣晶片、更要成為頂尖AI模型公司",
    "url": "https://news.cnyes.com/news/id/6706050",
@@ -1147,7 +1155,7 @@
    "market": "tw",
    "cat": "產業／科技動態",
    "imp": 40.0,
-   "imp_decayed": 39.5,
+   "imp_decayed": 39.2,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -1166,7 +1174,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 39.4,
+   "imp_decayed": 39.1,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -1185,7 +1193,7 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 39.3,
+   "imp_decayed": 39.0,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
@@ -1193,5 +1201,5 @@
    "dup_urls": []
   }
  ],
- "last_commit": "2026-12-28T10:32:50.304139+00:00"
+ "last_commit": "2026-12-28T11:02:23.368076+00:00"
 }
