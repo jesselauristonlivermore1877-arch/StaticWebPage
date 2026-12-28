@@ -1,15 +1,21 @@
 {
-"asof": "2026-12-28T02:37+00:00",
+"asof": "2026-12-28T02:52+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。同一事件第一次出現就定版，之後改判 ver+1、舊版留 hist；boot＝影子開跑當下已在的卡（first_seen 不是真的首見，事後打分不算）。",
 "count": {
-"events": 400,
-"judged": 75,
+"events": 402,
+"judged": 76,
 "tg_candidate": 1,
-"new": 0,
+"new": 2,
 "rejudged": 0
 },
 "by_rule": {
+"R03+R14": {
+"n": 5,
+"dir": {
+"neg": 5
+}
+},
 "R02": {
 "n": 8,
 "dir": {
@@ -40,12 +46,6 @@
 "neutral": 1
 }
 },
-"R03+R14": {
-"n": 4,
-"dir": {
-"neg": 4
-}
-},
 "R07": {
 "n": 8,
 "dir": {
@@ -67,6 +67,92 @@
 },
 "events": [
 {
+"id": "J12281052-000",
+"first_seen": "2026-12-28T02:52+00:00",
+"boot": null,
+"keys": [
+"華邦電資訊系統遭駭資料是否外洩仍待調查",
+"華邦電資訊系統遭駭資料是否外洩在調查評估中"
+],
+"ver": 1,
+"hist": [],
+"title": "華邦電資訊系統遭駭 資料是否外洩在調查評估中",
+"title_en": null,
+"src": "中央社",
+"u": "https://www.cna.com.tw/news/afe/202612280015.aspx",
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"2344"
+],
+"latest": "2026-12-28T02:13+00:00",
+"last_seen": "2026-12-28T02:52+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "2344",
+"name": "華邦電",
+"market": "",
+"role": "direct",
+"dir": "neg"
+},
+{
+"code": "",
+"name": "資安族群（9 家）",
+"market": "",
+"role": "sector",
+"dir": "pos",
+"theme": true,
+"members": [
+"3029",
+"3147",
+"6221",
+"6690",
+"6697",
+"7714",
+"7747",
+"7765",
+"8099"
+]
+}
+],
+"judge_conf": 55,
+"judge_conf_lv": "中",
+"judge_why": "R03+R14：資安事件→個股短線偏空；10 個交易日內同類 5 起→資安族群偏多（題材）",
+"judge_rule": "R03+R14",
+"judge_plus": [],
+"judge_ts": "2026-12-28T02:52+00:00",
+"judge_horizon": "intraday",
+"tg_candidate": false,
+"score_after": null
+}
+},
+{
+"id": "J12281052-001",
+"first_seen": "2026-12-28T02:52+00:00",
+"boot": null,
+"keys": [
+"AsianEquitiesSlipAmidRenewedConcernsOver",
+"HouthisclaimresponsibilityforattackonSau",
+"SantaClausrallyhopescollidewithchipexpor"
+],
+"ver": 0,
+"hist": [],
+"title": "Santa Claus rally hopes collide with chip export concerns. How we're positioning our portfolio",
+"title_en": null,
+"src": "CNBC",
+"u": "https://www.cnbc.com/investingclub/2026/12/27/santa-claus-rally-hopes-collide-with-chip-export-concerns-how-were-positioning-our-portfolio.html",
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-28T02:20+00:00",
+"last_seen": "2026-12-28T02:52+00:00"
+},
+{
 "id": "J12281027-000",
 "first_seen": "2026-12-28T02:27+00:00",
 "boot": null,
@@ -86,7 +172,7 @@
 "3596"
 ],
 "latest": "2026-12-28T02:21+00:00",
-"last_seen": "2026-12-28T02:37+00:00",
+"last_seen": "2026-12-28T02:52+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -132,7 +218,7 @@
 "2504"
 ],
 "latest": "2026-12-28T10:15+08:00",
-"last_seen": "2026-12-28T02:37+00:00",
+"last_seen": "2026-12-28T02:52+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -176,7 +262,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T10:03+08:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12281012-001",
@@ -197,7 +283,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T09:52+08:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12280951-000",
@@ -228,7 +314,7 @@
 "2330"
 ],
 "latest": "2026-12-28T09:28+08:00",
-"last_seen": "2026-12-28T02:37+00:00",
+"last_seen": "2026-12-28T02:52+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -272,10 +358,10 @@
 "u": "https://money.udn.com/money/story/5599/9965433",
 "score": 20,
 "official": false,
-"n_src": 4,
+"n_src": 3,
 "codes": [],
-"latest": "2026-12-28T01:48+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"latest": "2026-12-28T09:36+08:00",
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12280951-002",
@@ -299,7 +385,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T10:04+08:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12280937-000",
@@ -324,7 +410,7 @@
 "2330"
 ],
 "latest": "2026-12-28T00:06+00:00",
-"last_seen": "2026-12-28T02:37+00:00",
+"last_seen": "2026-12-28T02:52+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -368,7 +454,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T07:23+08:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12280746-000",
@@ -390,7 +476,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T23:01+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12280727-000",
@@ -399,6 +485,7 @@
 "keys": [
 "UkraineCallsStrikeUsingHomegrownBallisti",
 "UkrainestrikesRussiausingonlydomesticmis",
+"Ukrainewarbriefing:Zelenskyyhailsstrikeo",
 "ZelenskyhailsstrikeonRussiausingonlyUkra"
 ],
 "ver": 0,
@@ -409,10 +496,10 @@
 "u": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNMVVYX0FNTTlGM3JBTGxqYk04c0xVVHFISG13N3NOa0MyVXNCOXBQV2FmMXpRNU8tOTBZRExVRTRFM21wUW9sRGFsVzBHd2ZibEgyXzVXSGJfRVNVUmViZDV1QlozMWZXNEpHNGlCYmVuNHpBZ3lXRDNsMVdwcEJoSU1GTC1iVzhsTkk0dGpLVFFvMUFtNUEzOGtRYWZMZzAwcnJFTEh1cmRmRUNDZTUybDk5N2tHc05ZVmVzSjRBSEd1UzhFR3dZZlk1b2hnbmFEQVFtZXV5VQ?oc=5",
 "score": 20,
 "official": false,
-"n_src": 3,
+"n_src": 4,
 "codes": [],
-"latest": "2026-12-27T23:05+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"latest": "2026-12-28T02:15+00:00",
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12280727-001",
@@ -439,7 +526,7 @@
 "n_src": 8,
 "codes": [],
 "latest": "2026-12-28T00:49+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12280727-002",
@@ -447,6 +534,7 @@
 "boot": null,
 "keys": [
 "分析：美晶片管制對台積電影響有限留意台廠客戶結構",
+"又矮化！川普拒簽晶片管制法案更稱我國是「中國台灣」！",
 "大轉彎！川普拒簽晶片管制法案聲稱嚴重損害美中關係",
 "川普將簽晶片管制法案專家說對台積電影響有限毛利率要這樣看",
 "川普將簽署晶片管制法《韓聯社》採訪台灣業者認為對台積電影響有限",
@@ -456,22 +544,23 @@
 "川普改口拒簽晶片管制法案稱傷美中關係與美農民",
 "川普突改口拒簽AI晶片出口管制法案仍將於元旦正式生效",
 "憂破壞中美關係川普改口拒簽晶片出口管制法",
+"胡錫進：美國「出口管制現代化法案」將迫使大陸奪取台積電",
 "自詡唯一理性人！川普拒簽《2026年出口管制現代化法案》稱將嚴重損害美中關係與農"
 ],
 "ver": 1,
 "hist": [],
-"title": "分析：美晶片管制對台積電影響有限 留意台廠客戶結構",
+"title": "自詡唯一理性人！川普拒簽《2026年出口管制現代化法案》 稱將嚴重損害美中關係與農民利益",
 "title_en": null,
-"src": "中央社",
-"u": "https://www.cna.com.tw/news/afe/202612250032.aspx",
+"src": "鉅亨",
+"u": "https://news.cnyes.com/news/id/6706144",
 "score": 40,
 "official": false,
-"n_src": 11,
+"n_src": 9,
 "codes": [
 "2330"
 ],
 "latest": "2026-12-28T01:55+00:00",
-"last_seen": "2026-12-28T02:12+00:00",
+"last_seen": "2026-12-28T02:52+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -515,7 +604,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-28T00:10+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12280602-000",
@@ -646,7 +735,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-27T23:47+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12280346-001",
@@ -691,7 +780,7 @@
 "2887"
 ],
 "latest": "2026-12-27T20:10+00:00",
-"last_seen": "2026-12-28T02:37+00:00",
+"last_seen": "2026-12-28T02:52+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -858,7 +947,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T22:13+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12280107-000",
@@ -882,7 +971,7 @@
 "2344"
 ],
 "latest": "2026-12-27T17:43+00:00",
-"last_seen": "2026-12-28T02:37+00:00",
+"last_seen": "2026-12-28T02:52+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -966,7 +1055,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T19:37+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12280026-000",
@@ -1026,7 +1115,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T00:00+08:00",
-"last_seen": "2026-12-28T02:37+00:00",
+"last_seen": "2026-12-28T02:52+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1060,7 +1149,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T00:00+08:00",
-"last_seen": "2026-12-28T02:37+00:00",
+"last_seen": "2026-12-28T02:52+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
@@ -1169,7 +1258,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-27T19:02+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12272212-000",
@@ -1259,7 +1348,7 @@
 "n_src": 8,
 "codes": [],
 "latest": "2026-12-27T18:56+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12272127-002",
@@ -1279,7 +1368,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-27T20:51+08:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12272101-000",
@@ -1300,7 +1389,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T19:27+08:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12272031-000",
@@ -1569,7 +1658,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T18:17+08:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12271832-001",
@@ -1594,7 +1683,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-28T00:29+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12271832-002",
@@ -1909,7 +1998,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-27T10:57+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12271732-001",
@@ -1994,7 +2083,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-27T13:47+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12271716-001",
@@ -2061,7 +2150,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T21:11+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12271646-000",
@@ -2199,7 +2288,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-27T22:03+08:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12271631-005",
@@ -2284,7 +2373,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T18:21+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12271631-009",
@@ -2470,7 +2559,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T15:00+08:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12271502-001",
@@ -2491,7 +2580,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T14:21+08:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12271502-002",
@@ -2513,7 +2602,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T13:45+08:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12271502-003",
@@ -2556,7 +2645,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-27T14:18+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12271416-001",
@@ -2662,7 +2751,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T13:45+08:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12271416-006",
@@ -2959,7 +3048,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T21:30+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12270937-003",
@@ -3387,7 +3476,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T14:47+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12270442-000",
@@ -3436,7 +3525,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T19:03+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12270427-001",
@@ -3462,7 +3551,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-27T18:21+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12270252-000",
@@ -3549,7 +3638,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-26T21:30+00:00",
-"last_seen": "2026-12-28T02:37+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12270037-000",
@@ -4195,7 +4284,7 @@
 "3006"
 ],
 "latest": "2026-12-27T18:40+00:00",
-"last_seen": "2026-12-28T02:37+00:00",
+"last_seen": "2026-12-28T02:52+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -4489,7 +4578,7 @@
 "3006"
 ],
 "latest": "2026-12-26T18:12+00:00",
-"last_seen": "2026-12-28T02:37+00:00",
+"last_seen": "2026-12-28T02:52+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -6545,7 +6634,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-27T14:37+00:00",
-"last_seen": "2026-12-28T02:27+00:00"
+"last_seen": "2026-12-28T02:52+00:00"
 },
 {
 "id": "J12250232-003",
@@ -9827,6 +9916,7 @@
 "1/14登場！台積電法說3焦點受矚",
 "1／14登場！台積電法說3焦點受矚",
 "2027台股風向球台積電法說預計1／14登場",
+"傳台積電2027年調漲報價已定案業界看未來四年價格不是問題",
 "台積電2027還會漲？陳重銘看好「衝3字頭」有機會",
 "台積電公告本公司115年第四季法人說明會將於116年1月14日召開-台股-新聞",
 "台積電創2590元新高重摔至2120元不敗教主點2利多：明年衝3字頭",
@@ -9893,18 +9983,18 @@
 "ver": 3
 }
 ],
-"title": "2027台股風向球　台積電法說預計1／14登場",
+"title": "管中閔喊2028台積電獨霸優勢恐不再　科技專家：我一秒笑出來",
 "title_en": null,
 "src": "Yahoo 股市",
-"u": "https://tw.news.yahoo.com/2027%E5%8F%B0%E8%82%A1%E9%A2%A8%E5%90%91%E7%90%83-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%B3%95%E8%AA%AA%E9%A0%90%E8%A8%881-14%E7%99%BB%E5%A0%B4-015835755.html",
+"u": "https://tw.news.yahoo.com/%E7%AE%A1%E4%B8%AD%E9%96%94%E5%96%8A2028%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%8D%A8%E9%9C%B8%E5%84%AA%E5%8B%A2%E6%81%90%E4%B8%8D%E5%86%8D-%E7%A7%91%E6%8A%80%E5%B0%88%E5%AE%B6-%E6%88%91-%E7%A7%92%E7%AC%91%E5%87%BA%E4%BE%86-031300555.html",
 "score": 24,
 "official": false,
 "n_src": 3,
 "codes": [
 "2330"
 ],
-"latest": "2026-12-28T00:45+00:00",
-"last_seen": "2026-12-28T01:51+00:00",
+"latest": "2026-12-28T10:44+08:00",
+"last_seen": "2026-12-28T02:52+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -12106,57 +12196,6 @@
 "codes": [],
 "latest": "2026-12-22T23:31+00:00",
 "last_seen": "2026-12-23T00:32+00:00"
-},
-{
-"id": "J12230817-005",
-"first_seen": "2026-12-23T00:17+00:00",
-"boot": null,
-"keys": [
-"BitcoinRallies7%AfterAnthropicResearchon",
-"BitcoinRalliesAfterAnthropicResearchonQu",
-"BitcoinSurgesAfterAnthropicResearchonQua",
-"Bitcoinralliesabove$49,000asAnthropicres",
-"BitcoinralliesafterAnthropicresearchappe",
-"CryptostocksrallyasBitcoinjumpsonAnthrop"
-],
-"ver": 0,
-"hist": [],
-"title": "Bitcoin Rallies After Anthropic Research on Quantum Threat",
-"title_en": null,
-"src": "彭博",
-"u": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-23T01:38+00:00",
-"last_seen": "2026-12-23T03:26+00:00"
-},
-{
-"id": "J12230817-006",
-"first_seen": "2026-12-23T00:17+00:00",
-"boot": null,
-"keys": [
-"FormerU.S.ambassadortoIsraelonGadiEisenk",
-"GadiEisenkotmeetsDonaldTrumptorebootUS-I",
-"Macronsays‘returntowar’withIranisnotsolu",
-"TrumpHostsEisenkotatMar-a-Lago,WithIrana",
-"TrumpSaysNoImmediatePlantoHitIranAfterMe",
-"TrumpandIsraeliLeaderEisenkotSayMeetingi",
-"Trumpsays'noimmediateplan'fornewstrikeso"
-],
-"ver": 0,
-"hist": [],
-"title": "Macron says ‘return to war’ with Iran is not solution ahead of Trump-Eisenkot meeting",
-"title_en": null,
-"src": "安納托利亞通訊社",
-"u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYTE3N2pnSHIyRmtEejlSUFhZallmZ3lGSnlVVzZldE80VlF1LU5HRk0wOGdBM1MtbkdwdGpNNWx6b3ZxeWtTcWZuRk93YVdndzY2VmlQczFIR0NkTVZnNXU5ZXNUc05pbDB0QXhJakk0MmZFLVNoMHBhV05Mck4yT1BVSW5IUExVdE9kWHhYS094U21KQUI2cW00MmZ2M2FFOURoaW5rUW0yM09LcXl0akE1R1lwQlM2Qk5qRzhLd0c?oc=5",
-"score": 20,
-"official": false,
-"n_src": 6,
-"codes": [],
-"latest": "2026-12-23T09:41+00:00",
-"last_seen": "2026-12-23T11:01+00:00"
 }
 ]
 }
