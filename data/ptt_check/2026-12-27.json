@@ -1,51 +1,19 @@
 {
  "date": "2026-12-27",
- "asof": "2026-12-27T16:02+00:00",
+ "asof": "2026-12-27T20:10+00:00",
  "rule": "PTT Stock 當天 ≥50 推（爆＝100）逐篇對 市場快訊／產業訊息（當天 00:00～隔天 12:00 台北每一版）／熱度榜前 10；三處都沒有＝red（只算 [新聞][情報][公告][轉錄][爆料]，心得、閒聊、標的、請益照列不標紅）。對到＝去分類標頭後二元字相似 ≥ 0.30，或同代號／公司名且相似 ≥ 0.15；產業訊息 rg ≤ 30 算前段",
  "sources": {
   "ptt": "PTT Stock 翻 4 頁抓 27 篇；complete=True",
-  "flash_versions": 82,
+  "flash_versions": 94,
   "flash_history": true,
-  "news_versions": 33,
+  "news_versions": 37,
   "news_history": true,
   "heat": null,
   "heat_complete": null
  },
- "count": 6,
- "red": 3,
+ "count": 7,
+ "red": 1,
  "items": [
-  {
-   "title": "Re: [新聞]NVIDIA 宣告成為前沿 AI 模型公司 黃仁勳",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798337972.A.3D1.html",
-   "push": 100,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": true
-  },
-  {
-   "title": "Re: [新聞]NVIDIA 宣告成為前沿 AI 模型公司 黃仁勳",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798365499.A.B46.html",
-   "push": 100,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": true
-  },
   {
    "title": "[新聞] 主管員工兩樣情　研究揭多數Z世代批AI反",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798306076.A.245.html",
@@ -63,9 +31,51 @@
    "red": true
   },
   {
+   "title": "Re: [新聞]NVIDIA 宣告成為前沿 AI 模型公司 黃仁勳",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798337972.A.3D1.html",
+   "push": 100,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "輝達揪夥進軍前沿AI模型",
+    "sim": 0.323,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "Re: [新聞]NVIDIA 宣告成為前沿 AI 模型公司 黃仁勳",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798365499.A.B46.html",
+   "push": 100,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "輝達揪夥進軍前沿AI模型",
+    "sim": 0.323,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
    "title": "[新聞] 國際大毒梟滲透輝達！高層疑收賄給晶片",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798339089.A.51A.html",
-   "push": 97,
+   "push": 99,
    "flash": {
     "hit": false
    },
@@ -100,6 +110,27 @@
     "sim": 0.478,
     "rg": null,
     "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 陸官媒批Anthropic是「科技為惡典型」",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798383453.A.778.html",
+   "push": 56,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "陸官媒批Anthropic是「科技為惡典型」 籲更多陸企、開發者站出來抵制",
+    "sim": 0.745,
+    "rg": 101,
+    "rk": 2,
     "front": false
    },
    "heat": {
