@@ -1,72 +1,31 @@
 {
  "date": "2026-12-24",
  "data_date": "2026-12-24",
- "made": "2026-12-28T09:31+08:00",
- "built_at": "2026-12-28T09:14:35+08:00",
- "run": "52200504973",
+ "made": "2026-12-28T10:17+08:00",
+ "built_at": "2026-12-28T10:01:27+08:00",
+ "run": "52202976098",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
-  "web_data.market.taiex": "2026-12-24",
+  "web_data.market.taiex": null,
   "web_data.market.otc": "2026-12-24",
-  "web_data.market.tsmc": "2026-12-24",
+  "web_data.market.tsmc": "2026-12-28",
   "web_data.breadth": "2026-12-24",
   "web_data.orders": "2026-12-24",
   "web_data.inst.summary": "2026-12-24",
   "web_data.market.margin_balance": "2026-12-24",
   "web_data.elecfin": "2026-12-24",
-  "web_data.screen.sector_score": "2026-12-24",
+  "web_data.screen.sector_score": "2026-12-28",
   "docs/data/rrg.json": "2026-12-24",
   "docs/data/chips.json": "2026-12-24",
   "docs/data/disposal.json": "2026-12-24",
   "docs/data/etf_flow.json": "2026-12-23"
  },
- "skipped": {},
+ "skipped": {
+  "web_data.market.taiex": "來源資料日 None ≠ 資料日 2026-12-24",
+  "web_data.market.tsmc": "來源資料日 2026-12-28 ≠ 資料日 2026-12-24",
+  "web_data.screen.sector_score": "來源資料日 2026-12-28 ≠ 資料日 2026-12-24"
+ },
  "facts": [
-  {
-   "id": "taiex_close",
-   "sec": "大盤",
-   "label": "加權指數收盤",
-   "value": 38040.02,
-   "unit": " 點",
-   "text": "38040.02 點",
-   "src": "web_data.market.taiex"
-  },
-  {
-   "id": "taiex_chg",
-   "sec": "大盤",
-   "label": "加權指數漲跌點",
-   "value": 768.89,
-   "unit": " 點",
-   "text": "+768.89 點",
-   "src": "web_data.market.taiex"
-  },
-  {
-   "id": "taiex_r1",
-   "sec": "大盤",
-   "label": "加權指數漲跌幅",
-   "value": 2.06,
-   "unit": "%",
-   "text": "+2.06%",
-   "src": "web_data.market.taiex"
-  },
-  {
-   "id": "taiex_dd52",
-   "sec": "大盤",
-   "label": "加權指數距 52 週高點",
-   "value": -23.87,
-   "unit": "%",
-   "text": "-23.87%",
-   "src": "web_data.market.taiex"
-  },
-  {
-   "id": "taiex_ma20",
-   "sec": "大盤",
-   "label": "加權指數距 20 日均線",
-   "value": -2.29,
-   "unit": "%",
-   "text": "-2.29%",
-   "src": "web_data.market.taiex"
-  },
   {
    "id": "otc_close",
    "sec": "大盤",
@@ -84,24 +43,6 @@
    "unit": "%",
    "text": "-0.93%",
    "src": "web_data.market.otc"
-  },
-  {
-   "id": "tsmc_close",
-   "sec": "大盤",
-   "label": "台積電收盤",
-   "value": 2120.0,
-   "unit": " 元",
-   "text": "2120.00 元",
-   "src": "web_data.market.tsmc"
-  },
-  {
-   "id": "tsmc_r1",
-   "sec": "大盤",
-   "label": "台積電漲跌幅",
-   "value": 2.66,
-   "unit": "%",
-   "text": "+2.66%",
-   "src": "web_data.market.tsmc"
   },
   {
    "id": "br_tw_0",
@@ -237,60 +178,6 @@
    "unit": "",
    "text": "0.8038",
    "src": "web_data.elecfin"
-  },
-  {
-   "id": "sec_top1",
-   "sec": "族群",
-   "label": "族群評分第 1 名：資安",
-   "value": 89.4,
-   "unit": " 分",
-   "text": "89.4 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_top2",
-   "sec": "族群",
-   "label": "族群評分第 2 名：網通與衛星",
-   "value": 77.5,
-   "unit": " 分",
-   "text": "77.5 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_top3",
-   "sec": "族群",
-   "label": "族群評分第 3 名：生技醫療",
-   "value": 59.4,
-   "unit": " 分",
-   "text": "59.4 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot1",
-   "sec": "族群",
-   "label": "族群評分倒數第 1 名：測試設備與介面",
-   "value": 0.0,
-   "unit": " 分",
-   "text": "0.0 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot2",
-   "sec": "族群",
-   "label": "族群評分倒數第 2 名：CCL與電子材料",
-   "value": 0.1,
-   "unit": " 分",
-   "text": "0.1 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot3",
-   "sec": "族群",
-   "label": "族群評分倒數第 3 名：封裝測試",
-   "value": 0.7,
-   "unit": " 分",
-   "text": "0.7 分",
-   "src": "web_data.screen.sector_score"
   },
   {
    "id": "rrg_領先",
