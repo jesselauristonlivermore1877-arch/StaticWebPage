@@ -137,13 +137,7 @@ jobs:
 
       - name: commit
         run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/pcf
-          if git diff --staged --quiet; then
-            echo "沒有新增任何快照，不提交。"
-          else
-            git commit -m "data(X-9b): 回補 ETF 歷史持股快照 $(TZ=Asia/Taipei date +%F)"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          # E232（12-27）：撞到別班先推 → 換最新 main 重新合併再推，最多 5 次；都不成就報失敗（site_tools/push_retry.sh）
+          bash site_tools/push_retry.sh "data(X-9b): 回補 ETF 歷史持股快照 $(TZ=Asia/Taipei date +%F)" \
+            "mkdir -p data/pcf; cp -rn dl/. data/pcf/ 2>/dev/null || true" \
+            data/pcf

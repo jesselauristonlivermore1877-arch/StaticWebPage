@@ -598,6 +598,18 @@ jobs:
             --steps "corp:${{ steps.corp.outcome }} quant:${{ steps.quant.outcome }} world:${{ steps.world.outcome }} pickedm:${{ steps.pickedm.outcome }}" \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 
+      # E285（Evans 12-27「好同意」：接進每日更新、只報不擋）：網站數字每日檢查 → data/number_guard.json（不上網頁）。
+      #    不連網、不改資料；有紅字也不擋上線。排在加密之前（要讀明文）、停更總表之前（合約同一班就讀得到日期）。
+      - name: 數字每日檢查（只報不擋）
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          if [ ! -f tools/number_guard.py ]; then echo "程式 repo 還沒有 tools/number_guard.py，跳過"; exit 0; fi
+          set -o pipefail
+          python tools/number_guard.py ../site --json ../site/data/number_guard.json | tee /tmp/number_guard.txt
+          { echo "### 數字每日檢查"; echo '```'; cat /tmp/number_guard.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
       # 🟢 11-17（雲端舊20，Evans 11-17「到底有多少東西不會自己更新」）：停更總表 —— 讀每份產出的檔內資料日、對照預期頻率，
       #    停了就 ::warning:: 列「停 N 天、負責誰」；寫 data/stale_audit.json（每項第一次判停的日期）。
       #    台北 08:00 後第一班發一則 TG 彙總（同一天只發一次；新停整段、持續停一行）。只警告、不擋上線、不記 soft_fail。
