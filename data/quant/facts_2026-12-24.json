@@ -1,12 +1,12 @@
 {
  "date": "2026-12-24",
  "data_date": "2026-12-24",
- "made": "2026-12-28T10:17+08:00",
- "built_at": "2026-12-28T10:01:27+08:00",
- "run": "52202976098",
+ "made": "2026-12-28T12:53+08:00",
+ "built_at": "2026-12-28T12:42:17+08:00",
+ "run": "52225805458",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
-  "web_data.market.taiex": null,
+  "web_data.market.taiex": "2026-12-24",
   "web_data.market.otc": "2026-12-24",
   "web_data.market.tsmc": "2026-12-28",
   "web_data.breadth": "2026-12-24",
@@ -21,27 +21,71 @@
   "docs/data/etf_flow.json": "2026-12-23"
  },
  "skipped": {
-  "web_data.market.taiex": "來源資料日 None ≠ 資料日 2026-12-24",
   "web_data.market.tsmc": "來源資料日 2026-12-28 ≠ 資料日 2026-12-24",
   "web_data.screen.sector_score": "來源資料日 2026-12-28 ≠ 資料日 2026-12-24"
  },
  "facts": [
   {
+   "id": "taiex_close",
+   "sec": "大盤",
+   "label": "加權指數收盤",
+   "value": 37935.03,
+   "unit": " 點",
+   "text": "37935.03 點",
+   "src": "web_data.market.taiex"
+  },
+  {
+   "id": "taiex_chg",
+   "sec": "大盤",
+   "label": "加權指數漲跌點",
+   "value": -104.99,
+   "unit": " 點",
+   "text": "-104.99 點",
+   "src": "web_data.market.taiex"
+  },
+  {
+   "id": "taiex_r1",
+   "sec": "大盤",
+   "label": "加權指數漲跌幅",
+   "value": -0.28,
+   "unit": "%",
+   "text": "-0.28%",
+   "src": "web_data.market.taiex"
+  },
+  {
+   "id": "taiex_dd52",
+   "sec": "大盤",
+   "label": "加權指數距 52 週高點",
+   "value": -23.99,
+   "unit": "%",
+   "text": "-23.99%",
+   "src": "web_data.market.taiex"
+  },
+  {
+   "id": "taiex_ma20",
+   "sec": "大盤",
+   "label": "加權指數距 20 日均線",
+   "value": -2.27,
+   "unit": "%",
+   "text": "-2.27%",
+   "src": "web_data.market.taiex"
+  },
+  {
    "id": "otc_close",
    "sec": "大盤",
    "label": "櫃買指數收盤",
-   "value": 287.51,
+   "value": 289.58,
    "unit": " 點",
-   "text": "287.51 點",
+   "text": "289.58 點",
    "src": "web_data.market.otc"
   },
   {
    "id": "otc_r1",
    "sec": "大盤",
    "label": "櫃買指數漲跌幅",
-   "value": -0.93,
+   "value": -0.22,
    "unit": "%",
-   "text": "-0.93%",
+   "text": "-0.22%",
    "src": "web_data.market.otc"
   },
   {

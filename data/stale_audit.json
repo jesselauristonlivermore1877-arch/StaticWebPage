@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-28 10:38",
+ "asof": "2026-12-28 13:10",
  "first_stale": {},
  "rows": [
   {
@@ -4400,21 +4400,21 @@
   {
    "name": "EDM 融資流向・族群融資流向〔msec〕",
    "path": "docs/data/pick_edm.json#msec",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 5,
+   "lag_td": 0,
+   "days": 4,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
-   "note": "今天核對沒過、沒出卡（上次通過 12-23）：IC設計 amt：margin.json 76693866374 ≠ 重算 78116266900；IC設計 d1：margin.json -208114997 ≠ 重算 -114560000",
+   "note": "",
    "why": [],
-   "blocked": true,
+   "blocked": false,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": 1
+   "block_streak": null
   },
   {
    "name": "EDM 每日新聞・台股新聞〔news_tw〕",
@@ -6922,7 +6922,7 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2026-12-28 09:01：正常 資料到 09:02",
+   "note": "最後檢查 2026-12-28 12:01：正常 資料到 12:02",
    "why": [],
    "cid": "live_watch"
   },
@@ -7289,11 +7289,11 @@
   {
    "name": "美國國會聽證行程（congress.gov 官方 API；總經行事曆併入檔 cal.json）",
    "path": "docs/data/api_feeds/hearings.json",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 api_feeds.yml tools/api_feeds.py congress（10 小時一次）",
    "who": "雲端",
