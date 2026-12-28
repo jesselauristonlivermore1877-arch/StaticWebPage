@@ -1,10 +1,9 @@
 {
- "asof": "2026-12-29 01:17",
+ "asof": "2026-12-29 03:33",
  "first_stale": {
   "docs/data/pick_edm.json#aetf_c_ETF27|EDM 主動式 ETF 推估成本・ETF27・復華台灣新星式ETF基金〔aetf_c_ETF27〕": "2026-12-28",
   "docs/data/pick_edm.json#aetf_h_ETF27|EDM 主動式 ETF 依基金・ETF27・復華台灣新星式ETF基金〔aetf_h_ETF27〕": "2026-12-28",
-  "data/txo_daily/20*.csv.gz|台指選擇權每日行情存檔（E284，內部）": "2026-12-29",
-  "docs/data/pick_edm.json#aetf_h_00415A|EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕": "2026-12-29"
+  "data/txo_daily/20*.csv.gz|台指選擇權每日行情存檔（E284，內部）": "2026-12-29"
  },
  "rows": [
   {
@@ -355,7 +354,7 @@
    "allow_until": null,
    "paused": false,
    "warn_days": null,
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   },
   {
    "name": "即時信息流",
@@ -831,11 +830,11 @@
   {
    "name": "分析師共識",
    "path": "docs/data/analyst.json",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml／backfill_extra.yml broker.py",
    "who": "雲端",
@@ -867,11 +866,11 @@
   {
    "name": "注意股",
    "path": "docs/data/attention.json",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml attention.py",
    "who": "雲端",
@@ -3237,12 +3236,12 @@
   {
    "name": "EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00415A",
-   "date": "2026-12-23",
+   "date": "2026-12-28",
    "freq": "td",
    "allow": 0,
-   "lag_td": 2,
-   "days": 6,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
    "note": "",
@@ -3674,11 +3673,11 @@
   {
    "name": "EDM 關注度排行・關注度排行〔attn〕",
    "path": "docs/data/pick_edm.json#attn",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -4130,11 +4129,11 @@
   {
    "name": "EDM 意見領袖・股癌〔kol_gooaye〕",
    "path": "docs/data/pick_edm.json#kol_gooaye",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -4149,11 +4148,11 @@
   {
    "name": "EDM 意見領袖・哈利說〔kol_harry〕",
    "path": "docs/data/pick_edm.json#kol_harry",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -4168,11 +4167,11 @@
   {
    "name": "EDM 意見領袖・游庭皓的財經皓角〔kol_yutinghao〕",
    "path": "docs/data/pick_edm.json#kol_yutinghao",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -5268,7 +5267,7 @@
    "block_streak": null
   },
   {
-   "name": "EDM 本週市場主軸・AI 燒錢，〔theme_week〕",
+   "name": "EDM 本週市場主軸・本週主軸〔theme_week〕",
    "path": "docs/data/pick_edm.json#theme_week",
    "date": "2026-12-28",
    "freq": "wk",
@@ -6666,11 +6665,11 @@
   {
    "name": "正式站巡檢",
    "path": "docs/data/site_smoke.json",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 site_smoke.yml",
    "who": "雲端",
@@ -7185,11 +7184,11 @@
   {
    "name": "美國官方來源（EDGAR／Federal Register／Fed／白宮）",
    "path": "docs/data/us_official/latest.json",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 rc_chain.yml tools/us_official.py（每小時 :23）",
    "who": "雲端",
@@ -7239,11 +7238,11 @@
   {
    "name": "EIA 每週原油庫存（官方 API；預覽 docs/preview/api_feeds/）",
    "path": "docs/data/api_feeds/eia_wpsr.json",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 api_feeds.yml tools/api_feeds.py eia（每小時 :41；公布後 3 小時內每班、平常 20 小時一次）",
    "who": "雲端",
@@ -7275,11 +7274,11 @@
   {
    "name": "意見領袖／法說頻道 YouTube 新片與直播預告（YouTube Data API）",
    "path": "docs/data/api_feeds/yt_new.json",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 api_feeds.yml tools/api_feeds.py youtube（每小時；約 20 單位／班）",
    "who": "雲端",
@@ -7383,11 +7382,11 @@
   {
    "name": "首頁報價列表（E114 正式 12-10，指數／全球市值前十大／台股 ADR／重要公司／原物料與加密／匯率與利率）",
    "path": "docs/data/quote_list.json",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 rc_chain.yml tools/quote_list.py（每小時，跟比特幣同一班）",
    "who": "雲端",
@@ -7401,11 +7400,11 @@
   {
    "name": "比特幣報價（首頁細列／會員站外盤）",
    "path": "docs/data/btc.json",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 rc_chain.yml tools/btc_quote.py（每小時，跟事件鏈同一班）",
    "who": "雲端",
@@ -8146,7 +8145,7 @@
    "warn_days": null
   }
  ],
- "n_stale": 4,
+ "n_stale": 3,
  "tg_day": "2026-12-28",
  "fp": {
   "insider_mp": {
