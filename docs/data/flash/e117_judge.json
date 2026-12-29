@@ -1,26 +1,26 @@
 {
-"asof": "2026-12-29T09:42+00:00",
+"asof": "2026-12-29T10:02+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。判讀時間＝真的判讀的那一刻；只有出現新事實（官方說明、新數字、新點名公司、命中別的規則）才改判，ver+1、原因在 judge_change、舊版留 hist；這份留判讀過的 14 天、沒判讀的 2 天，pre_fix＝12-28 修正前的舊紀錄（打分另計）。boot＝影子開跑當下已在的卡（事後打分不算）。",
 "count": {
-"events": 353,
-"judged": 135,
+"events": 345,
+"judged": 136,
 "tg_candidate": 1,
 "new": 2,
 "rejudged": 0,
 "dup": 0
 },
 "by_rule": {
+"R00": {
+"n": 76,
+"dir": {
+"unknown": 76
+}
+},
 "R07": {
 "n": 12,
 "dir": {
 "neg": 12
-}
-},
-"R00": {
-"n": 75,
-"dir": {
-"unknown": 75
 }
 },
 "R08": {
@@ -74,6 +74,82 @@
 },
 "events": [
 {
+"id": "J12291802-000",
+"first_seen": "2026-12-29T10:02+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"威剛（3260）公告本公司買回庫藏股金額累積達新台幣三億元以上"
+],
+"facts": [
+"點名 威剛"
+],
+"title": "威剛（3260）公告本公司買回庫藏股金額累積達新台幣三億元以上",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"威剛（3260）公告本公司買回庫藏股金額累積達新台幣三億元以上"
+],
+"score": 24,
+"official": false,
+"n_src": 1,
+"codes": [
+"3260"
+],
+"latest": "2026-12-29T09:20+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "3260",
+"name": "威剛",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-29T10:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12291802-001",
+"first_seen": "2026-12-29T10:02+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"TrendForce：估明年首季 DRAM 合約價漲幅收斂 NAND 轉為下跌"
+],
+"facts": [],
+"title": "TrendForce：估明年首季 DRAM 合約價漲幅收斂 NAND 轉為下跌",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5612/9968885",
+"keys": [
+"TrendForce：估明年首季DRAM合約價漲幅收斂NAND轉為下跌",
+"集邦估下季DRAM合約價漲幅收斂；NAND轉跌-頭條新聞-新聞"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-29T16:12+08:00",
+"last_seen": "2026-12-29T10:02+00:00"
+},
+{
 "id": "J12291742-000",
 "first_seen": "2026-12-29T09:42+00:00",
 "boot": null,
@@ -101,7 +177,7 @@
 "6876"
 ],
 "latest": "2026-12-29T09:24+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -155,7 +231,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-29T17:26+08:00",
-"last_seen": "2026-12-29T09:42+00:00"
+"last_seen": "2026-12-29T10:02+00:00"
 },
 {
 "id": "J12291717-000",
@@ -181,7 +257,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-29T17:14+08:00",
-"last_seen": "2026-12-29T09:42+00:00"
+"last_seen": "2026-12-29T10:02+00:00"
 },
 {
 "id": "J12291717-001",
@@ -198,6 +274,7 @@
 "src": "經濟日報",
 "u": "https://money.udn.com/money/story/5612/9968897",
 "keys": [
+"東元攜手氫谷動能、供應鏈夥伴首開發國產氫能巴士",
 "東元攜手氫谷動能等業者簽MOU開發國產氫能巴士",
 "東元攜手氫谷動能簽MOU搶攻國產氫能巴士商機",
 "東元攜手氫谷動能簽署MOU首開發國產氫能巴士",
@@ -205,10 +282,10 @@
 ],
 "score": 20,
 "official": false,
-"n_src": 4,
+"n_src": 5,
 "codes": [],
-"latest": "2026-12-29T16:59+08:00",
-"last_seen": "2026-12-29T09:42+00:00"
+"latest": "2026-12-29T09:19+00:00",
+"last_seen": "2026-12-29T10:02+00:00"
 },
 {
 "id": "J12291717-002",
@@ -235,7 +312,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-29T08:33+00:00",
-"last_seen": "2026-12-29T09:42+00:00"
+"last_seen": "2026-12-29T10:02+00:00"
 },
 {
 "id": "J12291717-003",
@@ -261,7 +338,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-29T08:21+00:00",
-"last_seen": "2026-12-29T09:42+00:00"
+"last_seen": "2026-12-29T10:02+00:00"
 },
 {
 "id": "J12291702-000",
@@ -290,7 +367,7 @@
 "7815"
 ],
 "latest": "2026-12-29T08:56+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -342,7 +419,7 @@
 "8234"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -395,7 +472,7 @@
 "6588"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -448,7 +525,7 @@
 "6245"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -500,7 +577,7 @@
 "4174"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -552,7 +629,7 @@
 "7823"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -604,7 +681,7 @@
 "5388"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -655,7 +732,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-29T08:29+00:00",
-"last_seen": "2026-12-29T09:42+00:00"
+"last_seen": "2026-12-29T10:02+00:00"
 },
 {
 "id": "J12291702-008",
@@ -681,7 +758,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-29T08:10+00:00",
-"last_seen": "2026-12-29T09:42+00:00"
+"last_seen": "2026-12-29T10:02+00:00"
 },
 {
 "id": "J12291702-009",
@@ -709,7 +786,7 @@
 "n_src": 5,
 "codes": [],
 "latest": "2026-12-29T08:50+00:00",
-"last_seen": "2026-12-29T09:42+00:00"
+"last_seen": "2026-12-29T10:02+00:00"
 },
 {
 "id": "J12291642-000",
@@ -739,7 +816,7 @@
 "8345"
 ],
 "latest": "2026-12-29T08:14+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -796,7 +873,7 @@
 "2356"
 ],
 "latest": "2026-12-29T16:18+08:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -851,7 +928,7 @@
 "3045"
 ],
 "latest": "2026-12-29T16:43+08:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1023,7 +1100,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-29T07:05+00:00",
-"last_seen": "2026-12-29T09:42+00:00"
+"last_seen": "2026-12-29T10:02+00:00"
 },
 {
 "id": "J12291517-002",
@@ -1205,8 +1282,7 @@
 "便宜換iPhone原廠電池！台灣大哥大推換修優惠省千元21款最低67折",
 "台灣大iPhone原廠電池換修最低67折1800個名額線上搶約",
 "台灣大iPhone原廠電池換修最低67折開放1,800名線上搶約",
-"台灣大iPhone原廠電池換修最低67折開放1,800名線上搶約-上市櫃",
-"最低67折起！台灣大哥大推iPhone原廠電池換修開放1,800名線上搶約|手機"
+"台灣大iPhone原廠電池換修最低67折開放1,800名線上搶約-上市櫃"
 ],
 "score": 32,
 "official": false,
@@ -1214,8 +1290,8 @@
 "codes": [
 "3045"
 ],
-"latest": "2026-12-29T08:14+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"latest": "2026-12-29T07:05+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1349,7 +1425,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-29T07:27+00:00",
-"last_seen": "2026-12-29T09:42+00:00"
+"last_seen": "2026-12-29T10:02+00:00"
 },
 {
 "id": "J12291417-003",
@@ -1405,7 +1481,7 @@
 "8131"
 ],
 "latest": "2026-12-29T06:01+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1540,7 +1616,7 @@
 "2374"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1595,7 +1671,7 @@
 "2211"
 ],
 "latest": "2026-12-29T05:39+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1892,7 +1968,7 @@
 "6706"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1936,17 +2012,16 @@
 "src": "公開資訊觀測站",
 "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
 "keys": [
-"豐祥-KY澄清媒體報導-頭條新聞-新聞",
 "豐祥-KY（5288）澄清媒體報導"
 ],
-"score": 56,
+"score": 64,
 "official": true,
-"n_src": 2,
+"n_src": 1,
 "codes": [
 "5288"
 ],
-"latest": "2026-12-29T02:14+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"latest": "2026-12-29T05:09+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2108,7 +2183,7 @@
 "2330"
 ],
 "latest": "2026-12-29T11:02+08:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2163,7 +2238,7 @@
 "9917"
 ],
 "latest": "2026-12-29T01:54+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2305,7 +2380,7 @@
 "6488"
 ],
 "latest": "2026-12-29T13:36+08:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2358,7 +2433,7 @@
 "6697"
 ],
 "latest": "2026-12-29T02:25+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2414,7 +2489,7 @@
 "2603"
 ],
 "latest": "2026-12-29T01:16+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2467,7 +2542,7 @@
 "2330"
 ],
 "latest": "2026-12-29T08:10+08:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2522,7 +2597,7 @@
 "6706"
 ],
 "latest": "2026-12-29T03:00+08:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2583,7 +2658,7 @@
 "2211"
 ],
 "latest": "2026-12-28T22:44+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2636,7 +2711,7 @@
 "6558"
 ],
 "latest": "2026-12-28T20:10+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2994,7 +3069,7 @@
 "3008"
 ],
 "latest": "2026-12-29T04:38+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3051,7 +3126,7 @@
 "2492"
 ],
 "latest": "2026-12-29T13:01+08:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3107,7 +3182,7 @@
 "3026"
 ],
 "latest": "2026-12-29T03:00+08:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3416,8 +3491,8 @@
 "codes": [
 "2301"
 ],
-"latest": "2026-12-28T12:14+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"latest": "2026-12-29T09:20+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3467,8 +3542,8 @@
 "codes": [
 "5351"
 ],
-"latest": "2026-12-28T12:14+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"latest": "2026-12-29T09:20+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3519,8 +3594,8 @@
 "codes": [
 "2474"
 ],
-"latest": "2026-12-28T12:14+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"latest": "2026-12-29T09:20+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3579,7 +3654,7 @@
 "4979"
 ],
 "latest": "2026-12-28T21:24+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -3712,7 +3787,7 @@
 "7879"
 ],
 "latest": "2026-12-29T08:56+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3821,7 +3896,7 @@
 "3045"
 ],
 "latest": "2026-12-28T21:40+08:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -3963,7 +4038,8 @@
 "hist": [],
 "heads": [
 "〈CES大展〉啓碁聚焦AI連網應用 展示家庭、車用與Physical AI應用",
-"啟碁前進 CES 2027 秀聚焦 AI 連網的家庭、車用與 Physical AI 應用"
+"啟碁前進 CES 2027 秀聚焦 AI 連網的家庭、車用與 Physical AI 應用",
+"啓碁CES 2027聚焦AI連網 展示家庭、車用與Physical AI應用"
 ],
 "facts": [],
 "title": "〈CES大展〉啓碁聚焦AI連網應用 展示家庭、車用與Physical AI應用",
@@ -3977,10 +4053,10 @@
 ],
 "score": 20,
 "official": false,
-"n_src": 4,
+"n_src": 3,
 "codes": [],
 "latest": "2026-12-29T17:16+08:00",
-"last_seen": "2026-12-29T09:42+00:00"
+"last_seen": "2026-12-29T10:02+00:00"
 },
 {
 "id": "J12281817-000",
@@ -4012,7 +4088,7 @@
 "2618"
 ],
 "latest": "2026-12-29T02:35+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4179,7 +4255,8 @@
 "heads": [
 "00929等三檔台股 ETF 換股出爐！成分股納入台積電、環球晶、群聯等",
 "52萬股東快看！00919成分股32檔大風吹「納台積電、群聯」　聯電、鴻海、緯創則遭踢出",
-"52萬股東快看！00929成分股32檔大風吹「納台積電、群聯」　聯電、鴻海、緯創則遭踢出"
+"52萬股東快看！00929成分股32檔大風吹「納台積電、群聯」　聯電、鴻海、緯創則遭踢出",
+"高息ETF成分股大洗牌！台積電也入列　33進33出名單出爐"
 ],
 "facts": [
 "點名 台積電",
@@ -4192,8 +4269,7 @@
 "keys": [
 "00929大換股！新增及刪除16檔台積電入列、聯電和鴻海遭剔除",
 "00929成分股16進16出台積電入列、刪除鴻海",
-"52萬股東快看！00919成分股32檔大風吹「納台積電、群聯」聯電、鴻海、緯創則",
-"52萬股東快看！00929成分股32檔大風吹「納台積電、群聯」聯電、鴻海、緯創則",
+"00929換股！16進16出增台積電刪鴻海",
 "54萬人注意！3檔ETF換股揭曉00929迎回台積電、鴻海僅待半年就出局",
 "〈ETF成分股調整〉00929換股聚焦半導體！台積電、群聯入列鴻海、廣達遭剔除",
 "高息ETF成分股大洗牌！台積電也入列33進33出名單出爐"
@@ -4205,7 +4281,7 @@
 "2330"
 ],
 "latest": "2026-12-29T11:05+08:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4498,7 +4574,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-29T16:41+08:00",
-"last_seen": "2026-12-29T09:42+00:00"
+"last_seen": "2026-12-29T10:02+00:00"
 },
 {
 "id": "J12281647-000",
@@ -4563,7 +4639,7 @@
 "3443"
 ],
 "latest": "2026-12-29T07:03+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -4642,7 +4718,7 @@
 "7915"
 ],
 "latest": "2026-12-29T08:56+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4694,7 +4770,7 @@
 "7849"
 ],
 "latest": "2026-12-29T08:56+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5063,7 +5139,8 @@
 "川湖公告本公司申請展延國內第四次無擔保轉換公司債募集期間-頭條新聞-新聞",
 "川湖（2059）公告本公司審計委員會、薪資報酬委員會及提名委員會之委員逝世解任",
 "川湖（2059）公告本公司申請展延國內第三次無擔保轉換公司債募集期間",
-"川湖（2059）公告本公司申請展延國內第四次無擔保轉換公司債募集期間"
+"川湖（2059）公告本公司申請展延國內第四次無擔保轉換公司債募集期間",
+"德勝公告本公司審計委員會及薪資報酬委員會委員逝世-頭條新聞-新聞"
 ],
 "score": 56,
 "official": true,
@@ -5071,8 +5148,8 @@
 "codes": [
 "2059"
 ],
-"latest": "2026-12-28T06:44+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"latest": "2026-12-29T08:59+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -5381,7 +5458,7 @@
 "5285"
 ],
 "latest": "2026-12-28T03:39+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5432,7 +5509,7 @@
 "2330"
 ],
 "latest": "2026-12-29T06:21+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5567,7 +5644,7 @@
 "2351"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5617,7 +5694,7 @@
 "6515"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5666,7 +5743,7 @@
 "7427"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5766,7 +5843,7 @@
 "2344"
 ],
 "latest": "2026-12-28T02:13+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -5862,7 +5939,7 @@
 "3596"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6760,7 +6837,7 @@
 "2344"
 ],
 "latest": "2026-12-28T14:20+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6920,7 +6997,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-28T13:24+00:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -7787,50 +7864,6 @@
 "pre_fix": true
 },
 {
-"id": "J12271802-001",
-"first_seen": "2026-12-27T10:02+00:00",
-"boot": null,
-"keys": [
-"台鐵新自強號1天半出軌3次、卡平交道民眾傻眼：螺絲鎖緊點"
-],
-"ver": 0,
-"hist": [],
-"title": "台鐵新自強號1天半出軌3次、卡平交道 民眾傻眼：螺絲鎖緊點",
-"title_en": null,
-"src": "工商時報",
-"u": "https://www.ctee.com.tw/news/20261227700581-431401",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [],
-"latest": "2026-12-27T16:42+08:00",
-"last_seen": "2026-12-27T10:02+00:00",
-"pre_fix": true
-},
-{
-"id": "J12271802-002",
-"first_seen": "2026-12-27T10:02+00:00",
-"boot": null,
-"keys": [
-"AllianzSE(ALVG.DE)|StockPrice&LatestNews",
-"ElevanceHealth,Inc.(ELV)StockPrice,News,",
-"NewZealandDollar/CanadianDollarFXCrossRa"
-],
-"ver": 0,
-"hist": [],
-"title": "Allianz SE (ALVG.DE) | Stock Price & Latest News",
-"title_en": null,
-"src": "路透",
-"u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqcVVsYlRlUzJsdEJPVnc1LXFvc1JLNkhBaGZxNjBGdU1wOGhZRXgwODJILUk3WnpjUGI3a3pEYjhXZ1B0UjhOaFEwS3Bfc19oN01HTnowSmhGOFpUT01n?oc=5",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [],
-"latest": "2026-12-27T08:31+00:00",
-"last_seen": "2026-12-27T10:02+00:00",
-"pre_fix": true
-},
-{
 "id": "J12271747-000",
 "first_seen": "2026-12-27T09:47+00:00",
 "boot": null,
@@ -7897,50 +7930,6 @@
 "pre_fix": true
 },
 {
-"id": "J12271732-002",
-"first_seen": "2026-12-27T09:32+00:00",
-"boot": null,
-"keys": [
-"外資大賣該退場嗎？鉅亨買基金：長線看企業獲利定期定額別急著停扣",
-"外資大賣該退場嗎？鉅亨買基金：長線看企業獲利定期定額別急著停扣|基金|股市"
-],
-"ver": 0,
-"hist": [],
-"title": "外資大賣該退場嗎？鉅亨買基金：長線看企業獲利 定期定額別急著停扣",
-"title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/5618/9964845",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [],
-"latest": "2026-12-27T17:02+08:00",
-"last_seen": "2026-12-27T10:02+00:00",
-"pre_fix": true
-},
-{
-"id": "J12271732-003",
-"first_seen": "2026-12-27T09:32+00:00",
-"boot": null,
-"keys": [
-"華南永昌證高階主管共識營聚焦AI數位藍圖與跨域協作、鍛造變局應變力",
-"華南永昌證高階主管共識營聚焦AI數位藍圖與跨域協作鍛造變局應變力"
-],
-"ver": 0,
-"hist": [],
-"title": "華南永昌證高階主管共識營 聚焦AI數位藍圖與跨域協作 鍛造變局應變力",
-"title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/5613/9964771",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [],
-"latest": "2026-12-27T15:56+08:00",
-"last_seen": "2026-12-27T09:47+00:00",
-"pre_fix": true
-},
-{
 "id": "J12271716-000",
 "first_seen": "2026-12-27T09:16+00:00",
 "boot": null,
@@ -7962,50 +7951,6 @@
 "codes": [],
 "latest": "2026-12-27T13:47+00:00",
 "last_seen": "2026-12-28T03:47+00:00",
-"pre_fix": true
-},
-{
-"id": "J12271716-001",
-"first_seen": "2026-12-27T09:16+00:00",
-"boot": null,
-"keys": [
-"黃國昌批國民黨情勒要求解釋議長選舉為何藍綠合作"
-],
-"ver": 0,
-"hist": [],
-"title": "黃國昌批國民黨情勒　要求解釋議長選舉為何藍綠合作",
-"title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/7307/9964835",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [],
-"latest": "2026-12-27T16:51+08:00",
-"last_seen": "2026-12-27T10:02+00:00",
-"pre_fix": true
-},
-{
-"id": "J12271716-002",
-"first_seen": "2026-12-27T09:16+00:00",
-"boot": null,
-"keys": [
-"富威電力綠能耕耘有成獲證交所一級綠色證券評比肯定"
-],
-"ver": 0,
-"hist": [],
-"title": "富威電力綠能耕耘有成 獲證交所一級綠色證券評比肯定",
-"title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/5612/9964831",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [
-"6994"
-],
-"latest": "2026-12-27T16:48+08:00",
-"last_seen": "2026-12-27T10:02+00:00",
 "pre_fix": true
 },
 {
@@ -8036,107 +7981,6 @@
 "Zelensky warns of Russia strikes before New Year as thousands without heating in Kyiv"
 ],
 "facts": []
-},
-{
-"id": "J12271646-000",
-"first_seen": "2026-12-27T08:46+00:00",
-"boot": null,
-"keys": [
-"BlackBerryLimited(BB)LatestStockNews&Hea",
-"BoozAllenHamiltonHoldingCorporation(BAH)",
-"CopperExResourcesCorporation(CUEXF.PK)|S",
-"GeneralDynamicsCorporation(GD)LatestStoc",
-"Kohl'sCorporation(KSS)LatestStockNews&He",
-"Medtronicplc(MDT)LatestStockNews&Headlin",
-"RocketCompanies,Inc.(RKT)LatestStockNews",
-"TheSouthernCompany(SO)LatestStockNews&He"
-],
-"ver": 0,
-"hist": [],
-"title": "General Dynamics Corporation (GD) Latest Stock News & Headlines",
-"title_en": null,
-"src": "Yahoo Finance",
-"u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1pMU1rSG51dndkQmdoMmlYQlFxYzRNUFhkOEh2cGFQbnVNMHQ5RGdBNmtjRW90dFFBVHZsSHV0Tm92X1FMbnVUZ1NCWklSa0ZOaEE?oc=5",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [],
-"latest": "2026-12-27T09:04+00:00",
-"last_seen": "2026-12-27T09:47+00:00",
-"pre_fix": true
-},
-{
-"id": "J12271631-000",
-"first_seen": "2026-12-27T08:31+00:00",
-"boot": null,
-"keys": [
-"AI智能體帶動！陸全國日均Token調用量已逾1,200兆"
-],
-"ver": 0,
-"hist": [],
-"title": "AI智能體帶動！陸全國日均Token調用量已逾1,200兆",
-"title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/5603/9964793",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [],
-"latest": "2026-12-27T16:15+08:00",
-"last_seen": "2026-12-27T10:02+00:00",
-"pre_fix": true
-},
-{
-"id": "J12271631-001",
-"first_seen": "2026-12-27T08:31+00:00",
-"boot": null,
-"keys": [
-"不是0050和台積電小資族存股7小福"
-],
-"ver": 0,
-"hist": [],
-"title": "不是0050和台積電　小資族存股7小福",
-"title_en": null,
-"src": "Yahoo 股市",
-"u": "https://tw.news.yahoo.com/%E4%B8%8D%E6%98%AF0050%E5%92%8C%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E5%B0%8F%E8%B3%87%E6%97%8F%E5%AD%98%E8%82%A17%E5%B0%8F%E7%A6%8F-080500747.html",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [
-"2330"
-],
-"latest": "2026-12-27T08:05+00:00",
-"last_seen": "2026-12-27T10:02+00:00",
-"pre_fix": true
-},
-{
-"id": "J12271631-002",
-"first_seen": "2026-12-27T08:31+00:00",
-"boot": null,
-"keys": [
-"BritishAmericanTobaccop.l.c.(BATS.L)|Sto",
-"BrookfieldCorporation(BRCFF.PK)|StockPri",
-"IGPortInc(IGPTF.PK)|StockPrice&LatestNew",
-"MelisronLtd(MLSRF.PK)|StockPrice&LatestN",
-"NextleafSolutionsLtd.(OILFF.PK)|StockPri",
-"PhilipMorrisCRas(PHPMF.PK)|StockPrice&La",
-"RegeneraInsightsInc(DCTIF.PK)|StockPrice",
-"RegionsFinancialCorporation(RF-PC)StockP",
-"TBR.H-|StockPrice&LatestNews"
-],
-"ver": 0,
-"hist": [],
-"title": "Brookfield Corporation (BRCFF.PK) | Stock Price & Latest News",
-"title_en": null,
-"src": "路透",
-"u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5tb191UUJGaVpUczNmQ01oUURhakZiMEdyWVNaZFIteTRjdlJ4aTVRRTYtaXloTHN6RDUwSnJja2o0Q0prdDctYi1ZelBCck53bUtZQkZ6WndMa1VGTFYwbw?oc=5",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [],
-"latest": "2026-12-27T08:00+00:00",
-"last_seen": "2026-12-27T09:47+00:00",
-"pre_fix": true
 },
 {
 "id": "J12271631-004",
@@ -12322,7 +12166,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T21:45+08:00",
-"last_seen": "2026-12-29T09:42+00:00",
+"last_seen": "2026-12-29T10:02+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
