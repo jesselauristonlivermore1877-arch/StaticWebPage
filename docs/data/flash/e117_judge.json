@@ -1,16 +1,22 @@
 {
-"asof": "2026-12-29T04:12+00:00",
+"asof": "2026-12-29T04:27+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。判讀時間＝真的判讀的那一刻；只有出現新事實（官方說明、新數字、新點名公司、命中別的規則）才改判，ver+1、原因在 judge_change、舊版留 hist；這份留判讀過的 14 天、沒判讀的 2 天，pre_fix＝12-28 修正前的舊紀錄（打分另計）。boot＝影子開跑當下已在的卡（事後打分不算）。",
 "count": {
-"events": 333,
-"judged": 119,
+"events": 340,
+"judged": 120,
 "tg_candidate": 1,
-"new": 0,
+"new": 7,
 "rejudged": 0,
 "dup": 0
 },
 "by_rule": {
+"R09": {
+"n": 7,
+"dir": {
+"neutral": 7
+}
+},
 "R02": {
 "n": 15,
 "dir": {
@@ -21,12 +27,6 @@
 "n": 70,
 "dir": {
 "unknown": 70
-}
-},
-"R09": {
-"n": 6,
-"dir": {
-"neutral": 6
 }
 },
 "R12": {
@@ -74,6 +74,224 @@
 },
 "events": [
 {
+"id": "J12291227-000",
+"first_seen": "2026-12-29T04:27+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"封關週成交量續縮水！台股收跌169.68點　收37870.34點"
+],
+"facts": [
+"數字 169.68點",
+"數字 37870.34點"
+],
+"title": "封關週成交量續縮水！台股收跌169.68點　收37870.34點",
+"title_en": null,
+"src": "Yahoo 股市",
+"u": "https://tw.news.yahoo.com/%E5%B0%81%E9%97%9C%E9%80%B1%E6%88%90%E4%BA%A4%E9%87%8F%E7%BA%8C%E7%B8%AE%E6%B0%B4-%E5%8F%B0%E8%82%A1%E6%94%B6%E8%B7%8C169-68%E9%BB%9E-%E6%94%B637870-34%E9%BB%9E-053700015.html",
+"keys": [
+"台積電平盤台股下跌169.68點收37870.34點",
+"台股收盤／跌169.68點收37,870.34點台積電收2,120元平盤|AI人",
+"封關週成交量續縮水！台股收跌169.68點收37870.34點"
+],
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"2330"
+],
+"latest": "2026-12-28T06:06+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
+"j": {
+"judge_dir": "neutral",
+"judge_dir_zh": "中性",
+"judge_targets": [
+{
+"code": "2330",
+"name": "台積電",
+"market": "",
+"role": "direct",
+"dir": "neutral"
+}
+],
+"judge_conf": 80,
+"judge_conf_lv": "高",
+"judge_why": "R09：盤勢報導（已反應），不追判方向",
+"judge_rule": "R09",
+"judge_plus": [
+"有數字+10"
+],
+"judge_ts": "2026-12-29T04:27+00:00",
+"judge_horizon": "intraday",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12291227-001",
+"first_seen": "2026-12-29T04:27+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"Trump claims Cuba is expanding its drone, missile arsenal"
+],
+"facts": [],
+"title": "Trump claims Cuba is expanding its drone, missile arsenal",
+"title_en": null,
+"src": "安納托利亞通訊社",
+"u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQQTVHSFdpUU1raThoNVdZdG05SWQ2RnVaTGMzVENXNDFUNmMxZ1JQMFk4dG1jVUlhYWJJdFZPeFNQMGhyWTdMcnlFSVdiTlgtdHlORm9aSU1NbUllNTlBUFc3cnBMcnZzd1dVSUp1azNqNUwzcFdFcm81dkt3Vi1BUzdYaGhaa1JGUjB3ZlBuOExCbkNPUVh6UHRR?oc=5",
+"keys": [
+"Newspaperheadlines:Trump's'Cubanmissilec",
+"TrumpclaimsCubaisexpandingitsdrone,missi",
+"USTargetsCubanDroneandMissileSites",
+"USattacktargetsCuba’sdroneandmissileprog"
+],
+"score": 20,
+"official": false,
+"n_src": 4,
+"codes": [],
+"latest": "2026-12-29T03:46+00:00",
+"last_seen": "2026-12-29T04:27+00:00"
+},
+{
+"id": "J12291227-002",
+"first_seen": "2026-12-29T04:27+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"黃仁勳風波延燒！Megaspeed遭新加坡起訴 涉非法轉移576台輝達伺服器"
+],
+"facts": [
+"數字 576台"
+],
+"title": "黃仁勳風波延燒！Megaspeed遭新加坡起訴 涉非法轉移576台輝達伺服器",
+"title_en": null,
+"src": "鉅亨",
+"u": "https://news.cnyes.com/news/id/6707094",
+"keys": [
+"新加坡正式起訴Megaspeed，涉及576台輝達伺服器|美股",
+"新加坡起訴Megaspeed涉非法轉運576台伺服器、搭載價值逾1.61億美元輝",
+"新加坡起訴Megaspeed！涉非法轉移53億元輝達晶片伺服器，包含華碩設備…會",
+"涉非法轉移53億元伺服器新加坡起訴Megaspeed",
+"黃仁勳風波延燒！Megaspeed遭新加坡起訴涉非法轉移576台輝達伺服器"
+],
+"score": 20,
+"official": false,
+"n_src": 4,
+"codes": [],
+"latest": "2026-12-29T02:38+00:00",
+"last_seen": "2026-12-29T04:27+00:00"
+},
+{
+"id": "J12291227-003",
+"first_seen": "2026-12-29T04:27+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"應中俄要求 聯合國安理會將召開古巴緊急會議"
+],
+"facts": [],
+"title": "應中俄要求 聯合國安理會將召開古巴緊急會議",
+"title_en": null,
+"src": "鉅亨",
+"u": "https://news.cnyes.com/news/id/6707310",
+"keys": [
+"應中俄要求聯合國安理會將召開古巴緊急會議",
+"美空襲古巴引爆外交風暴！陸俄要求聯合國安理會開緊急會議",
+"美軍空襲哈瓦那古巴要求聯合國安理會開緊急會議"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-29T02:38+00:00",
+"last_seen": "2026-12-29T04:27+00:00"
+},
+{
+"id": "J12291227-004",
+"first_seen": "2026-12-29T04:27+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"馬克宏批美軍攻擊古巴違反國際法 川普反嗆：去關心你家的大革命"
+],
+"facts": [],
+"title": "馬克宏批美軍攻擊古巴違反國際法 川普反嗆：去關心你家的大革命",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5599/9967734",
+"keys": [
+"馬克宏批美軍打古巴違反國際法川普酸法國正上演「法國大革命」",
+"馬克宏批美軍攻擊古巴違反國際法川普反嗆：去關心你家的大革命"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-29T09:44+08:00",
+"last_seen": "2026-12-29T04:27+00:00"
+},
+{
+"id": "J12291227-005",
+"first_seen": "2026-12-29T04:27+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"China 'strongly condemns' US strike on Cuba, urges immediate stop to military operations"
+],
+"facts": [],
+"title": "China 'strongly condemns' US strike on Cuba, urges immediate stop to military operations",
+"title_en": null,
+"src": "路透",
+"u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZjNTWkpsNU5yZnBubFl5SnRUMHhYTGpTSzczTmtpMzlKclg2SVFvME9uY1pPZFlJZVFtd0tQZDVaWkhXTWoxUDFxeE1TTTJRb2l1TUIxRUtjbjc5VFR6cmYxWkpMRFRrVVdIa0FzdDNhSXFEaGp1aTZfYzVaYmZsaWdOY0tFZzlWZnpxUG5wbDVJZzllZWczTlhTc3pic21nWWVVNUJmUHowNWpmS0dYYVVkWEUwdWdJdUNEMnQyS182NkV5R1E?oc=5",
+"keys": [
+"AsianCurrenciesConsolidateasTradersAsses",
+"China'stronglycondemns'USstrikeonCuba,ur",
+"USMilitaryStrikesonCubaCondemnedFromChin"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-29T01:27+00:00",
+"last_seen": "2026-12-29T04:27+00:00"
+},
+{
+"id": "J12291227-006",
+"first_seen": "2026-12-29T04:27+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"Presidents of Finland, Ukraine discuss Russian cruise missile incident"
+],
+"facts": [],
+"title": "Presidents of Finland, Ukraine discuss Russian cruise missile incident",
+"title_en": null,
+"src": "路透",
+"u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc09QNjA0eG9LaGZTbVUyRkhtZ3NIMF9UZ090Ny1MS2xPTnY5ZUNJVFc1RGplM19DU0NQS2hRbjNZREZuWThxUmhBeWdxSU5IOE9JZGh1QnNyN0ZkeGhuVzRxQlpRdjhFRGM2MzViOFJ6Ny1UMzVEMnFDc01TbzBiR054UTZ1cy1xR2F0cElYY1RoYjVpRHVLMFpPWEFmWHlIVjFUVHdWelNqa3lXZFhMdkFjOEVBOXdoNlg5ZEN6LUU2MC0tS3Zfbw?oc=5",
+"keys": [
+"FinlandbriefsUkraineonRussiancruisemissi",
+"PresidentsofFinland,UkrainediscussRussia",
+"PutinadmitsRussianmissilewasshotdownover",
+"PutinconfirmsRussianmissilecrossedintoFi",
+"Ukrainewarbriefing:PutinadmitsRussianmis"
+],
+"score": 20,
+"official": false,
+"n_src": 4,
+"codes": [],
+"latest": "2026-12-29T01:04+00:00",
+"last_seen": "2026-12-29T04:27+00:00"
+},
+{
 "id": "J12291201-000",
 "first_seen": "2026-12-29T04:01+00:00",
 "boot": null,
@@ -102,7 +320,7 @@
 "6706"
 ],
 "latest": "2026-12-29T03:14+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -156,7 +374,7 @@
 "5288"
 ],
 "latest": "2026-12-29T02:14+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -216,7 +434,7 @@
 "2330"
 ],
 "latest": "2026-12-29T03:12+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -277,7 +495,7 @@
 "2330"
 ],
 "latest": "2026-12-29T11:02+08:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -332,7 +550,7 @@
 "9917"
 ],
 "latest": "2026-12-29T01:54+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -522,7 +740,7 @@
 "6697"
 ],
 "latest": "2026-12-29T02:25+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -578,7 +796,7 @@
 "2603"
 ],
 "latest": "2026-12-29T01:16+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -631,7 +849,7 @@
 "2330"
 ],
 "latest": "2026-12-29T08:10+08:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -686,7 +904,7 @@
 "6706"
 ],
 "latest": "2026-12-29T03:00+08:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -747,7 +965,7 @@
 "2211"
 ],
 "latest": "2026-12-28T22:44+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -800,7 +1018,7 @@
 "6558"
 ],
 "latest": "2026-12-28T20:10+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1001,18 +1219,20 @@
 "src": "經濟日報",
 "u": "https://money.udn.com/money/story/5599/9967187",
 "keys": [
+"【熱門時事】美軍空襲古巴古巴宣布與美國斷交",
 "古巴宣布與美國斷交",
 "古巴宣布與美國斷交外長：完全有權利自衛",
 "古巴遭襲宣布與美斷交",
 "快訊／古巴宣布與美國斷交！美古衝突急升溫",
-"美襲古巴》古巴宣布與美國斷交限期美外交官離境-政治圈"
+"美襲古巴》古巴宣布與美國斷交限期美外交官離境-政治圈",
+"遭軍事打擊！古巴宣布與美國斷交總統「暫時」沒被抓走..."
 ],
-"score": 40,
+"score": 20,
 "official": false,
-"n_src": 4,
+"n_src": 6,
 "codes": [],
-"latest": "2026-12-29T03:00+08:00",
-"last_seen": "2026-12-29T00:32+00:00",
+"latest": "2026-12-29T11:37+08:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1059,7 +1279,7 @@
 "6488"
 ],
 "latest": "2026-12-28T21:16+08:00",
-"last_seen": "2026-12-29T00:18+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "pos",
 "judge_dir_zh": "偏多",
@@ -1156,7 +1376,7 @@
 "3008"
 ],
 "latest": "2026-12-29T03:00+08:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1212,7 +1432,7 @@
 "2492"
 ],
 "latest": "2026-12-29T03:00+08:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1256,7 +1476,6 @@
 "src": "工商時報",
 "u": "https://www.ctee.com.tw/news/20261228701544-430502",
 "keys": [
-"禾伸堂現增價每股235元",
 "禾伸堂現增定價235元折價24%預計募資16.45億元因應擴產",
 "禾伸堂現增拍板235元折價幅度達24.5％",
 "禾伸堂現增訂價每股235元折價24.5%擬籌資16.45億"
@@ -1267,8 +1486,8 @@
 "codes": [
 "3026"
 ],
-"latest": "2026-12-29T03:00+08:00",
-"last_seen": "2026-12-29T00:32+00:00",
+"latest": "2026-12-28T21:08+08:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1526,7 +1745,7 @@
 "4977"
 ],
 "latest": "2026-12-28T21:31+08:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1578,7 +1797,7 @@
 "2301"
 ],
 "latest": "2026-12-28T12:14+00:00",
-"last_seen": "2026-12-29T00:18+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1629,7 +1848,7 @@
 "5351"
 ],
 "latest": "2026-12-28T12:14+00:00",
-"last_seen": "2026-12-29T00:18+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1681,7 +1900,7 @@
 "2474"
 ],
 "latest": "2026-12-28T12:14+00:00",
-"last_seen": "2026-12-29T00:18+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1740,7 +1959,7 @@
 "4979"
 ],
 "latest": "2026-12-28T21:24+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1873,7 +2092,7 @@
 "7879"
 ],
 "latest": "2026-12-28T11:41+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1982,7 +2201,7 @@
 "3045"
 ],
 "latest": "2026-12-28T21:40+08:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2036,7 +2255,7 @@
 "6446"
 ],
 "latest": "2026-12-28T18:55+08:00",
-"last_seen": "2026-12-28T23:31+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2172,7 +2391,7 @@
 "2618"
 ],
 "latest": "2026-12-29T02:35+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2225,7 +2444,7 @@
 "2756"
 ],
 "latest": "2026-12-28T10:22+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2268,14 +2487,15 @@
 "keys": [
 "前進CES鴻海旗下富智康展示新一代車用電子電氣架構與自駕通訊技術",
 "富智康前進CES2027展示新一代車用電子電氣架構與自動駕駛通訊技術",
-"鴻海旗下富智康前進CES2027展示新一代車用E/EA與自駕通訊技術"
+"鴻海旗下富智康前進CES2027展示新一代車用E/EA與自駕通訊技術",
+"鴻海旗下富智康前進CES2027，展示新一代車用電子電氣架構與自駕通訊"
 ],
 "score": 20,
 "official": false,
-"n_src": 4,
+"n_src": 5,
 "codes": [],
-"latest": "2026-12-28T18:13+08:00",
-"last_seen": "2026-12-28T12:32+00:00"
+"latest": "2026-12-28T23:20+00:00",
+"last_seen": "2026-12-29T04:27+00:00"
 },
 {
 "id": "J12281817-003",
@@ -2318,15 +2538,16 @@
 "src": "經濟日報",
 "u": "https://money.udn.com/money/story/10869/9966606",
 "keys": [
+"國發會：11月景氣燈號續亮「景氣熱絡」的紅燈",
 "景氣燈號連12紅！國發會公布11月景氣數據曝光",
 "連12紅國發會發布11月景氣燈號續亮紅燈"
 ],
 "score": 20,
 "official": false,
-"n_src": 3,
+"n_src": 4,
 "codes": [],
-"latest": "2026-12-28T08:39+00:00",
-"last_seen": "2026-12-28T11:47+00:00"
+"latest": "2026-12-29T01:46+00:00",
+"last_seen": "2026-12-29T04:27+00:00"
 },
 {
 "id": "J12281747-000",
@@ -2353,19 +2574,19 @@
 "00929成分股16進16出台積電入列、刪除鴻海",
 "00929等三檔台股ETF換股出爐！成分股納入台積電、環球晶、群聯等",
 "52萬股東快看！00929成分股32檔大風吹「納台積電、群聯」聯電、鴻海、緯創則",
-"54萬人注意！3檔ETF換股揭曉00929迎回台積電、鴻海僅待半年就出局",
 "〈ETF成分股調整〉00929換股聚焦半導體！台積電、群聯入列鴻海、廣達遭剔除",
+"環球晶展望高盛中立看待",
 "高息ETF成分股大洗牌！台積電也入列33進33出名單出爐"
 ],
 "score": 40,
 "official": false,
-"n_src": 7,
+"n_src": 9,
 "codes": [
 "2330",
 "6488"
 ],
-"latest": "2026-12-29T03:05+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"latest": "2026-12-29T11:54+08:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2414,14 +2635,15 @@
 "keys": [
 "因應升息半碼央行：即日起調整金融機構準備金乙戶存款利率",
 "央行宣布28日起調升金融機構存放行央行準備金乙戶存款利率",
+"央行：12/28起調整金融機構存放本行準備金乙戶存款之利率-頭條新聞-新聞",
 "自115年12月28日起調整金融機構存放本行準備金乙戶存款之利率"
 ],
 "score": 20,
 "official": false,
-"n_src": 4,
+"n_src": 5,
 "codes": [],
-"latest": "2026-12-28T17:22+08:00",
-"last_seen": "2026-12-28T12:17+00:00"
+"latest": "2026-12-28T23:52+00:00",
+"last_seen": "2026-12-29T04:27+00:00"
 },
 {
 "id": "J12281732-000",
@@ -2794,7 +3016,7 @@
 "7915"
 ],
 "latest": "2026-12-28T11:41+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2846,7 +3068,7 @@
 "7849"
 ],
 "latest": "2026-12-28T11:41+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2975,7 +3197,7 @@
 "6873"
 ],
 "latest": "2026-12-28T09:30+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3045,14 +3267,15 @@
 "外媒曝川普再稱「台灣是中國一部分」！外交部駁斥：台灣就是台灣",
 "川普稱台灣是中國、恐爆三戰！外交部：台灣就是台灣",
 "川普稱台灣是中國一部分吳釗燮：台灣就是台灣",
+"川普稱台灣是中國一部分賴總統：台灣就是台灣",
 "川普稱台灣為中國一部分！外交部強勢反擊：台灣就是台灣"
 ],
 "score": 20,
 "official": false,
 "n_src": 4,
 "codes": [],
-"latest": "2026-12-28T21:09+08:00",
-"last_seen": "2026-12-28T13:37+00:00"
+"latest": "2026-12-29T12:02+08:00",
+"last_seen": "2026-12-29T04:27+00:00"
 },
 {
 "id": "J12281617-005",
@@ -3223,7 +3446,7 @@
 "2059"
 ],
 "latest": "2026-12-28T06:44+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -3414,10 +3637,10 @@
 "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9tU3EzbzdBQi0xX01DZGs2dXp5RkFpV05tbG1vbWFyVUlCeTdYVlo3amxpeE5HWjllR1pIM2lOY0xnYk92QlNPTzF0TzY3Y3hreXRGVXUybVZOaGJEZWc?oc=5",
 "score": 20,
 "official": false,
-"n_src": 10,
+"n_src": 13,
 "codes": [],
-"latest": "2026-12-28T09:30+00:00",
-"last_seen": "2026-12-28T12:32+00:00",
+"latest": "2026-12-29T02:45+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "pre_fix": true,
 "heads": [
 "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal"
@@ -3532,7 +3755,7 @@
 "5285"
 ],
 "latest": "2026-12-28T03:39+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3585,7 +3808,7 @@
 "2330"
 ],
 "latest": "2026-12-28T18:23+08:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3717,7 +3940,7 @@
 "2351"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3767,7 +3990,7 @@
 "6515"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3817,7 +4040,7 @@
 "7427"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3918,7 +4141,7 @@
 "2344"
 ],
 "latest": "2026-12-28T15:45+08:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -4016,7 +4239,7 @@
 "3596"
 ],
 "latest": "2026-12-29T03:14+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4434,12 +4657,12 @@
 "boot": null,
 "keys": [
 "又矮化！川普拒簽晶片管制法案更稱我國是「中國台灣」！",
-"川普改口拒簽出口管制法案憂嚴重破壞美中關係-國際",
 "川普改口拒簽晶片管制法案!稱嚴重損害美中關係「恐引發第三次世界大戰」",
 "川普改口拒簽晶片管制法案稱傷美中關係與美農民",
 "川普突改口拒簽AI晶片出口管制法案仍將於元旦正式生效",
 "晶片出口管制法案川普急轉彎：不簽也不否決",
-"胡錫進：美國「出口管制現代化法案」將迫使大陸奪取台積電",
+"美晶片出口管制法案將生效經長：AI趨勢不變、訂單持續",
+"美晶片出口管制法案將生效經長：對台影響「中性」",
 "自詡唯一理性人！川普拒簽《2026年出口管制現代化法案》稱將嚴重損害美中關係與農"
 ],
 "ver": 1,
@@ -4448,14 +4671,12 @@
 "title_en": null,
 "src": "鉅亨",
 "u": "https://news.cnyes.com/news/id/6706144",
-"score": 40,
+"score": 20,
 "official": false,
-"n_src": 11,
-"codes": [
-"2330"
-],
-"latest": "2026-12-28T23:50+00:00",
-"last_seen": "2026-12-29T00:32+00:00",
+"n_src": 12,
+"codes": [],
+"latest": "2026-12-29T12:14+08:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4912,7 +5133,7 @@
 "2344"
 ],
 "latest": "2026-12-28T14:20+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5072,7 +5293,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-28T13:24+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -8894,7 +9115,7 @@
 "2330"
 ],
 "latest": "2026-12-28T22:05+00:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -11176,7 +11397,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T21:45+08:00",
-"last_seen": "2026-12-29T04:12+00:00",
+"last_seen": "2026-12-29T04:27+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
