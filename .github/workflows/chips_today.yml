@@ -1,5 +1,6 @@
 # chips_today.yml ─ 期權籌碼、夜盤三大法人當天到（E239，2026-12-26；程式 CustomerServiceANDSales/tools/chips_today.py）
-#   Evans：「不能晚一個交易日這資料誰要看」。交易日 15:00～23:50 每 10 分鐘查一次還缺哪幾項，到齊就叫每日更新重出網頁；
+#   Evans：「不能晚一個交易日這資料誰要看」。交易日 15:00～23:50 每 10 分鐘查一次還缺哪幾項，到齊就只重出期權籌碼那一塊（約 1 分鐘）；
+#   單獨重出沒成功才叫整班每日更新。16:40 還沒到齊發一則 TG（12-28 Evans「兩項都做」）。
 #   隔天 06:00～11:40 每 20 分鐘再查（夜盤法人約 06:00 公布；前一晚沒到齊的也在這裡補）。已到齊的班不打任何網站。
 #   來源：期交所主站（擋就停，不繞）→ W 本機代抓檔 → 期交所 OpenAPI。休市日由程式判斷，不會誤叫。
 name: 期權籌碼當天到
@@ -19,6 +20,9 @@ concurrency:
   group: chips-today
   cancel-in-progress: false
 
+env:
+  GEA_TG_LEDGER_DIR: /tmp/tg_ledger      # TG 警示總帳：這班送的 TG 先記在這，最後一步存進 data/tg_ledger/
+
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -30,6 +34,8 @@ jobs:
           sparse-checkout: |
             /data/web_data.json
             /data/taifex_local/
+            /data/optchips_snap.json
+            /docs/data/options_now.json
             /docs/data/chips_day.json
             /docs/data/night_inst.json
           sparse-checkout-cone-mode: false
@@ -43,6 +49,7 @@ jobs:
             /tools/chips_today.py
             /tools/night_inst.py
             /tools/tw_day.py
+            /tools/tg_ledger.py
             /ordermachine/contracts/
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
@@ -50,17 +57,42 @@ jobs:
           python-version: "3.12.14"
       - run: pip install -q requests
       - name: 查今天的到了沒
+        id: chk
         working-directory: code
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONUNBUFFERED: "1"
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: python tools/chips_today.py ../site
+      # 到齊那一班才跑：取完整程式、只算期權籌碼那一塊。失敗不擋（下一班 chips_today 會改叫整班每日更新）
+      - uses: actions/checkout@v4
+        if: steps.chk.outputs.opt == '1'
+        continue-on-error: true
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: full
+          sparse-checkout: |
+            tools
+            ordermachine/contracts
+      - name: 只重出期權籌碼那一塊
+        if: steps.chk.outputs.opt == '1'
+        continue-on-error: true
+        timeout-minutes: 6
+        working-directory: full
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          pip install -q -c requirements-lock.txt requests numpy pandas
+          python tools/options_now.py ../site
       - name: 提交
         working-directory: site
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           F="docs/data/chips_day.json docs/data/night_inst.json"
+          if [ -f docs/data/options_now.json ]; then F="$F docs/data/options_now.json"; fi
           git add $F
           if git diff --staged --quiet; then echo "沒有變動，不提交。"; exit 0; fi
           CH=$(git diff --staged --name-only)
@@ -76,3 +108,15 @@ jobs:
             sleep $((2 ** i))
           done
           exit 1
+      - name: TG 總帳入庫（E180-2）
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls /tmp/tg_ledger/*.jsonl >/dev/null 2>&1 || { echo "這班沒有送 TG"; exit 0; }
+          wf=$(basename "${GITHUB_WORKFLOW_REF%%@*}" .yml)
+          for f in /tmp/tg_ledger/*.jsonl; do
+            b=$(basename "$f" .jsonl); n="${b:0:10}_gha-${wf}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${GITHUB_JOB}__${b:11}.jsonl"
+            gh api -X PUT "repos/${GITHUB_REPOSITORY}/contents/data/tg_ledger/$n" -f message="data: TG 警示總帳 $n" -f content="$(base64 -w0 "$f")" >/dev/null \
+              && echo "→ data/tg_ledger/$n" || echo "::warning::TG 總帳沒寫進去（$n，不影響這班）"
+          done
