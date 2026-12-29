@@ -1,15 +1,15 @@
 {
  "date": "2026-12-28",
- "asof": "2026-12-28T16:04+00:00",
+ "asof": "2026-12-29T00:21+00:00",
  "rule": "PTT Stock 當天 ≥50 推（爆＝100）逐篇對 市場快訊／產業訊息（當天 00:00～隔天 12:00 台北每一版）／熱度榜前 10；三處都沒有＝red（只算 [新聞][情報][公告][轉錄][爆料]，心得、閒聊、標的、請益照列不標紅）。對到＝去分類標頭後二元字相似 ≥ 0.30，或同代號／公司名且相似 ≥ 0.15；產業訊息 rg ≤ 30 算前段",
  "sources": {
   "ptt": "PTT Stock 翻 6 頁抓 73 篇；complete=True",
-  "flash_versions": 76,
+  "flash_versions": 99,
   "flash_history": true,
-  "news_versions": 46,
+  "news_versions": 56,
   "news_history": true,
-  "heat": null,
-  "heat_complete": null
+  "heat": "heat_2026-12-28.json",
+  "heat_complete": true
  },
  "count": 18,
  "red": 3,
@@ -33,7 +33,7 @@
   {
    "title": "[新聞] 渣打銀公告明年2/15收帳戶管理費　最高",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798448479.A.916.html",
-   "push": 82,
+   "push": 84,
    "flash": {
     "hit": false
    },
@@ -49,7 +49,7 @@
   {
    "title": "Re: [新聞] 大陸微短劇超夯 九成業者仍賠錢 觀眾注意",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798426056.A.285.html",
-   "push": 60,
+   "push": 61,
    "flash": {
     "hit": false
    },
@@ -61,6 +61,27 @@
    },
    "newsy": true,
    "red": true
+  },
+  {
+   "title": "[新聞] 古巴外長：與美國斷交　驅逐美外交官離境",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798469852.A.5A9.html",
+   "push": 100,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "古巴外長記者會宣布與美斷交 將驅逐美外交官",
+    "sim": 0.571,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
   },
   {
    "title": "[情報] 川普：美軍已成功摧毀古巴軍事設施",
@@ -78,7 +99,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 1,
+    "topic": "川普"
    },
    "newsy": true,
    "red": false
@@ -120,7 +143,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 7,
+    "topic": "ETF"
    },
    "newsy": true,
    "red": false
@@ -183,7 +208,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 6,
+    "topic": "Anthropic"
    },
    "newsy": true,
    "red": false
@@ -208,7 +235,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 2,
+    "topic": "晶片管制"
    },
    "newsy": true,
    "red": false
@@ -219,10 +248,10 @@
    "push": 97,
    "flash": {
     "hit": true,
-    "title": "川普拒簽晶片出口管制法案 再稱晶片都在「中國（台灣）」製造",
-    "sim": 0.324,
+    "title": "晶片出口管制法案川普急轉彎：不簽也不否決",
+    "sim": 0.424,
     "imp": 45.0,
-    "src": "udn_money"
+    "src": "ctee_relay"
    },
    "news": {
     "hit": true,
@@ -233,7 +262,9 @@
     "front": true
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 2,
+    "topic": "晶片管制"
    },
    "newsy": true,
    "red": false
@@ -266,7 +297,7 @@
   {
    "title": "Re: [新聞] 川崎重工社長：人形機器人難取代專用設備",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798452046.A.12B.html",
-   "push": 66,
+   "push": 69,
    "flash": {
     "hit": false
    },
@@ -285,30 +316,9 @@
    "red": false
   },
   {
-   "title": "[新聞] 古巴外長：與美國斷交　驅逐美外交官離境",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798469852.A.5A9.html",
-   "push": 63,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": true,
-    "title": "古巴外長記者會宣布與美斷交 將驅逐美外交官",
-    "sim": 0.571,
-    "rg": null,
-    "rk": null,
-    "front": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": false
-  },
-  {
    "title": "[情報] Live 川普 說明古巴精準打擊行動",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798467700.A.BF8.html",
-   "push": 54,
+   "push": 57,
    "flash": {
     "hit": false
    },
@@ -321,7 +331,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 1,
+    "topic": "川普"
    },
    "newsy": true,
    "red": false
@@ -337,7 +349,9 @@
     "hit": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 5,
+    "topic": "築間／下市"
    },
    "newsy": false,
    "red": false
