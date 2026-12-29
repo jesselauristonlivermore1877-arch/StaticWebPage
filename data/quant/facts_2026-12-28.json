@@ -1,107 +1,92 @@
 {
  "date": "2026-12-28",
  "data_date": "2026-12-28",
- "made": "2026-12-29T08:15+08:00",
- "built_at": "2026-12-29T07:51:44+08:00",
- "run": "52411050515",
+ "made": "2026-12-29T09:55+08:00",
+ "built_at": "2026-12-29T09:43:00+08:00",
+ "run": "52426645385",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
   "web_data.market.taiex": "2026-12-28",
   "web_data.market.otc": "2026-12-28",
-  "web_data.market.tsmc": "2026-12-28",
+  "web_data.market.tsmc": "2026-12-29",
   "web_data.breadth": "2026-12-28",
   "web_data.orders": "2026-12-28",
   "web_data.inst.summary": "2026-12-28",
   "web_data.market.margin_balance": "2026-12-28",
   "web_data.elecfin": "2026-12-28",
-  "web_data.screen.sector_score": "2026-12-28",
+  "web_data.screen.sector_score": "2026-12-29",
   "docs/data/rrg.json": "2026-12-28",
   "docs/data/chips.json": "2026-12-28",
   "docs/data/disposal.json": "2026-12-28",
   "docs/data/etf_flow.json": "2026-12-24"
  },
- "skipped": {},
+ "skipped": {
+  "web_data.market.tsmc": "來源資料日 2026-12-29 ≠ 資料日 2026-12-28",
+  "web_data.screen.sector_score": "來源資料日 2026-12-29 ≠ 資料日 2026-12-28"
+ },
  "facts": [
   {
    "id": "taiex_close",
    "sec": "大盤",
    "label": "加權指數收盤",
-   "value": 37870.34,
+   "value": 38450.66,
    "unit": " 點",
-   "text": "37870.34 點",
+   "text": "38450.66 點",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_chg",
    "sec": "大盤",
    "label": "加權指數漲跌點",
-   "value": -169.68,
+   "value": 580.32,
    "unit": " 點",
-   "text": "-169.68 點",
+   "text": "+580.32 點",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_r1",
    "sec": "大盤",
    "label": "加權指數漲跌幅",
-   "value": -0.45,
+   "value": 1.53,
    "unit": "%",
-   "text": "-0.45%",
+   "text": "+1.53%",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_dd52",
    "sec": "大盤",
    "label": "加權指數距 52 週高點",
-   "value": -24.21,
+   "value": -22.89,
    "unit": "%",
-   "text": "-24.21%",
+   "text": "-22.89%",
    "src": "web_data.market.taiex"
   },
   {
    "id": "taiex_ma20",
    "sec": "大盤",
    "label": "加權指數距 20 日均線",
-   "value": -2.54,
+   "value": -0.51,
    "unit": "%",
-   "text": "-2.54%",
+   "text": "-0.51%",
    "src": "web_data.market.taiex"
   },
   {
    "id": "otc_close",
    "sec": "大盤",
    "label": "櫃買指數收盤",
-   "value": 288.87,
+   "value": 296.15,
    "unit": " 點",
-   "text": "288.87 點",
+   "text": "296.15 點",
    "src": "web_data.market.otc"
   },
   {
    "id": "otc_r1",
    "sec": "大盤",
    "label": "櫃買指數漲跌幅",
-   "value": -0.47,
+   "value": 2.52,
    "unit": "%",
-   "text": "-0.47%",
+   "text": "+2.52%",
    "src": "web_data.market.otc"
-  },
-  {
-   "id": "tsmc_close",
-   "sec": "大盤",
-   "label": "台積電收盤",
-   "value": 2120.0,
-   "unit": " 元",
-   "text": "2120.00 元",
-   "src": "web_data.market.tsmc"
-  },
-  {
-   "id": "tsmc_r1",
-   "sec": "大盤",
-   "label": "台積電漲跌幅",
-   "value": 0.0,
-   "unit": "%",
-   "text": "+0.00%",
-   "src": "web_data.market.tsmc"
   },
   {
    "id": "br_tw_0",
@@ -239,60 +224,6 @@
    "src": "web_data.elecfin"
   },
   {
-   "id": "sec_top1",
-   "sec": "族群",
-   "label": "族群評分第 1 名：資安",
-   "value": 80.6,
-   "unit": " 分",
-   "text": "80.6 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_top2",
-   "sec": "族群",
-   "label": "族群評分第 2 名：網通與衛星",
-   "value": 65.0,
-   "unit": " 分",
-   "text": "65.0 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_top3",
-   "sec": "族群",
-   "label": "族群評分第 3 名：生技醫療",
-   "value": 48.1,
-   "unit": " 分",
-   "text": "48.1 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot1",
-   "sec": "族群",
-   "label": "族群評分倒數第 1 名：光通訊上游",
-   "value": 0.0,
-   "unit": " 分",
-   "text": "0.0 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot2",
-   "sec": "族群",
-   "label": "族群評分倒數第 2 名：CCL與電子材料",
-   "value": 0.0,
-   "unit": " 分",
-   "text": "0.0 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
-   "id": "sec_bot3",
-   "sec": "族群",
-   "label": "族群評分倒數第 3 名：測試設備與介面",
-   "value": 0.0,
-   "unit": " 分",
-   "text": "0.0 分",
-   "src": "web_data.screen.sector_score"
-  },
-  {
    "id": "rrg_領先",
    "sec": "族群",
    "label": "RRG 週線「領先」象限族群數",
@@ -340,7 +271,7 @@
   {
    "id": "etf_xnet",
    "sec": "主動式 ETF",
-   "label": "主動式 ETF 經理人自己調整持股的淨額（扣申購贖回；5 檔沒有單位數、無法扣除，不含）（最近一個有資料的交易日）",
+   "label": "主動式 ETF 經理人自己調整持股的淨額（扣申購贖回；6 檔沒有單位數、無法扣除，不含）（最近一個有資料的交易日）",
    "value": 59.0,
    "unit": " 億元",
    "text": "+59.0 億元",
