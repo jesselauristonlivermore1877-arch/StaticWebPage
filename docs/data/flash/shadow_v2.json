@@ -1,8 +1,8 @@
 {
- "asof": "2026-12-29T06:17+00:00",
+ "asof": "2026-12-29T06:32+00:00",
  "rule": "影子排序 v2（D10／M94）：官方 40＋來源家數×8（上限 40）＋PTT ≥50 推 10／≥100 推 20＋意見領袖 5；同事件一卡；快訊＋產業訊息＋美國官方互通。不影響正式快訊。",
  "inputs": {
-  "news_live": 16212,
+  "news_live": 16288,
   "us_official": 120,
   "ptt": 3,
   "kol_names": 0
@@ -26,6 +26,7 @@
    "codes": [
     "2374",
     "3596",
+    "6515",
     "6706",
     "7427"
    ],
@@ -39,6 +40,11 @@
    "also": [
     {
      "t": "華上生醫（7427）澄清媒體報導",
+     "src": "公開資訊觀測站",
+     "u": "https://mopsov.twse.com.tw/mops/web/t05st02"
+    },
+    {
+     "t": "穎崴（6515）澄清媒體報導",
      "src": "公開資訊觀測站",
      "u": "https://mopsov.twse.com.tw/mops/web/t05st02"
     },
@@ -63,12 +69,7 @@
      "u": "https://mopsov.twse.com.tw/mops/web/t05st02"
     },
     {
-     "t": "惠特（6706）澄清媒體報導",
-     "src": "公開資訊觀測站",
-     "u": "https://mopsov.twse.com.tw/mops/web/t05st02"
-    },
-    {
-     "t": "佳能（2374）澄清媒體報導",
+     "t": "穎崴（6515）澄清媒體報導",
      "src": "公開資訊觀測站",
      "u": "https://mopsov.twse.com.tw/mops/web/t05st02"
     }
@@ -316,42 +317,6 @@
   {
    "score": 56,
    "why": "官方 +40（公開資訊觀測站）；2 家 +16",
-   "title": "穎崴（6515）澄清媒體報導",
-   "title_zh": "穎崴（6515）澄清媒體報導",
-   "src": "公開資訊觀測站",
-   "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
-   "official": true,
-   "n_src": 2,
-   "srcs": [
-    "MoneyDJ",
-    "公開資訊觀測站"
-   ],
-   "codes": [
-    "6515"
-   ],
-   "ptt": null,
-   "ptt_title": null,
-   "pools": [
-    "快訊",
-    "產業訊息"
-   ],
-   "latest": "2026-12-28T03:09+00:00",
-   "also": [
-    {
-     "t": "穎崴（6515）澄清媒體報導",
-     "src": "公開資訊觀測站",
-     "u": "https://mopsov.twse.com.tw/mops/web/t05st02"
-    },
-    {
-     "t": "穎崴 澄清媒體報導 - 頭條新聞 - 新聞",
-     "src": "MoneyDJ",
-     "u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxONU1DUDRacFBsMUxMNzBsRG5kMXdycmRLd21mVnFrcnZQbTB2SGEtSUpiNkNSZFpxclR4eVkxSUgtMDZlRHNpcUZIZElaXzRBQVdJRHJQbnRJOE1Fek5KMWh1eHdCWEppVUFpdnQyOHBVYUxJNThvU1AydkxpZkQtSnZtWjIzOWstSnp5NG5mVDBtQQ?oc=5"
-    }
-   ]
-  },
-  {
-   "score": 56,
-   "why": "官方 +40（公開資訊觀測站）；2 家 +16",
    "title": "順德（2351）澄清12/25經濟日報對本公司之新聞報導",
    "title_zh": "順德（2351）澄清12/25經濟日報對本公司之新聞報導",
    "src": "公開資訊觀測站",
@@ -478,15 +443,16 @@
   },
   {
    "score": 40,
-   "why": "9 家 +40",
+   "why": "10 家 +40",
    "title": "川普突襲古巴！台指期夜盤急跌近500點 台積電ADR盤前重摔",
    "title_zh": "川普突襲古巴！台指期夜盤急跌近500點 台積電ADR盤前重摔",
    "src": "Yahoo 股市",
    "u": "https://tw.stock.yahoo.com/news/%E5%B7%9D%E6%99%AE%E7%AA%81%E8%A5%B2%E5%8F%A4%E5%B7%B4-%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4%E6%80%A5%E8%B7%8C%E8%BF%91500%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E7%9B%A4%E5%89%8D%E9%87%8D%E6%91%94-080831831.html",
    "official": false,
-   "n_src": 9,
+   "n_src": 10,
    "srcs": [
     "ETtoday",
+    "NOWnews",
     "Yahoo 股市",
     "三立新聞",
     "中時新聞網",
@@ -500,7 +466,8 @@
     "2303",
     "2308",
     "2330",
-    "2454"
+    "2454",
+    "3443"
    ],
    "ptt": null,
    "ptt_title": null,
@@ -508,7 +475,7 @@
     "快訊",
     "產業訊息"
    ],
-   "latest": "2026-12-29T05:54+00:00",
+   "latest": "2026-12-29T06:25+00:00",
    "also": [
     {
      "t": "美股開盤／4大指數全倒！台積電ADR挫1.3%、台指期夜盤跌出38K",
@@ -544,6 +511,70 @@
      "t": "開盤／晶片法案+美空襲古巴雙重夾擊！台股仍強漲近500點　台積電噴35元",
      "src": "Yahoo 股市",
      "u": "https://tw.news.yahoo.com/%E9%96%8B%E7%9B%A4-%E6%99%B6%E7%89%87%E6%B3%95%E6%A1%88-%E7%BE%8E%E7%A9%BA%E8%A5%B2%E5%8F%A4%E5%B7%B4%E9%9B%99%E9%87%8D%E5%A4%BE%E6%93%8A-%E5%8F%B0%E8%82%A1%E4%BB%8D%E5%BC%B7%E6%BC%B2%E8%BF%91500%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%99%B435%E5%85%83-011200301.html"
+    }
+   ]
+  },
+  {
+   "score": 40,
+   "why": "5 家 +40",
+   "title": "張忠謀神預言！中芯創辦人認台積電「3大關鍵」難複製：先進晶片技術落後5到6年",
+   "title_zh": "張忠謀神預言！中芯創辦人認台積電「3大關鍵」難複製：先進晶片技術落後5到6年",
+   "src": "Yahoo 股市",
+   "u": "https://tw.news.yahoo.com/%E5%BC%B5%E5%BF%A0%E8%AC%80%E7%A5%9E%E9%A0%90%E8%A8%80-%E4%B8%AD%E8%8A%AF%E5%89%B5%E8%BE%A6%E4%BA%BA%E8%AA%8D%E5%8F%B0%E7%A9%8D%E9%9B%BB-3%E5%A4%A7%E9%97%9C%E9%8D%B5-%E9%9B%A3%E8%A4%87%E8%A3%BD-%E5%85%88%E9%80%B2%E6%99%B6%E7%89%87%E6%8A%80%E8%A1%93%E8%90%BD%E5%BE%8C5%E5%88%B06%E5%B9%B4-063907820.html",
+   "official": false,
+   "n_src": 5,
+   "srcs": [
+    "Yahoo 股市",
+    "今周刊",
+    "經濟日報",
+    "聯合新聞網",
+    "風傳媒"
+   ],
+   "codes": [
+    "2330"
+   ],
+   "ptt": null,
+   "ptt_title": null,
+   "pools": [
+    "快訊",
+    "產業訊息"
+   ],
+   "latest": "2026-12-29T06:13+00:00",
+   "also": [
+    {
+     "t": "中芯聯合創始人：大陸國產晶片與台積電差距擴大到五、六年",
+     "src": "經濟日報",
+     "u": "https://money.udn.com/money/story/5603/9966757"
+    },
+    {
+     "t": "兩岸五大聚焦／2027年 ECFA 繼續實施 中芯聯合創始人：陸晶片製造與台積電差距擴大",
+     "src": "經濟日報",
+     "u": "https://money.udn.com/money/story/5603/9966879"
+    },
+    {
+     "t": "中芯國際聯合創辦人：中國晶片製造與台積電差距擴大至5、6年",
+     "src": "Yahoo 股市",
+     "u": "https://tw.stock.yahoo.com/news/%E4%B8%AD%E8%8A%AF%E5%9C%8B%E9%9A%9B%E8%81%AF%E5%90%88%E5%89%B5%E8%BE%A6%E4%BA%BA-%E4%B8%AD%E5%9C%8B%E6%99%B6%E7%89%87%E8%A3%BD%E9%80%A0%E8%88%87%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B7%AE%E8%B7%9D%E6%93%B4%E5%A4%A7%E8%87%B35-6%E5%B9%B4-061342566.html"
+    },
+    {
+     "t": "張忠謀神預言！中芯創辦人認台積電「3大關鍵」難複製：先進晶片技術落後5到6年 | 張庭維 | 新聞",
+     "src": "風傳媒",
+     "u": "https://www.storm.mg/article/11195065?utm_source=rss"
+    },
+    {
+     "t": "張忠謀早預言！中芯共同創辦人：中國晶片製造與台積電差距「從落後1年變5、6年」…認3優勢難複製",
+     "src": "今周刊",
+     "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQU29TeVdTZ2NWUXROY1laMW5JZzZRTW1vUGxfb25CZVNKdkJ2RTdSYk9hUzJwQUlvYWNOTkVENnRoWkdzYlFYaERHY0FzRmRWaHpqaEZkSjVuQU9OV1VRd09qbV9KQU0wZ1g0UUNncjZxNW50UkRKTTRGck91N0JrTA?oc=5"
+    },
+    {
+     "t": "中芯聯合創始人：大陸國產晶片與台積電差距擴大到五、六年| 陸港經貿| 兩岸",
+     "src": "聯合新聞網",
+     "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBKZzAxNk14Sjh6RWRFMS1iQU52emFCajhLeG8zM1FDdGdSaXlmbFRZdXZOWnBpWG9wcWhVZTNzSEpfNjM5ZHhlUWttYXd1aEZC?oc=5"
+    },
+    {
+     "t": "兩岸五大聚焦／2027年 ECFA 繼續實施中芯聯合創始人：陸晶片製造與台積電差距擴大| 大陸政經| 兩岸",
+     "src": "經濟日報",
+     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0zX2JJOTcyYjZnMXFLWEpyQjNtTHB1ZExFRFlySTlJaTZ4RFlYVkk4OVdHTzBacGw1U3JSc0ZYWjl0eGt1YmJodXpXcjhNOHJSUG0wOEJNVWc2dw?oc=5"
     }
    ]
   },
@@ -1243,6 +1274,43 @@
   {
    "score": 24,
    "why": "3 家 +24",
+   "title": "台灣大iPhone原廠電池換修最低67折 開放1,800名線上搶約",
+   "title_zh": "台灣大iPhone原廠電池換修最低67折 開放1,800名線上搶約",
+   "src": "工商時報",
+   "u": "https://www.ctee.com.tw/news/20261229701204-430502",
+   "official": false,
+   "n_src": 3,
+   "srcs": [
+    "中時新聞網",
+    "工商時報",
+    "聯合新聞網"
+   ],
+   "codes": [
+    "3045"
+   ],
+   "ptt": null,
+   "ptt_title": null,
+   "pools": [
+    "快訊",
+    "產業訊息"
+   ],
+   "latest": "2026-12-29T06:16+00:00",
+   "also": [
+    {
+     "t": "台灣大iPhone原廠電池換修最低67折 1800個名額線上搶約",
+     "src": "中時新聞網",
+     "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5uQVFsTDBCV1kyeWtSNHIyUWpnRlB1dzVodlFkWDctQlh1S3JPSXR2bzNwUG9hTVNYTWFaMWJ5QV81QmNaTTZpSnI3VGFXcEtPTElWcXJZT1Z4WURFUnN1dTVCWUN6eVEzWWM2TlNn?oc=5"
+    },
+    {
+     "t": "便宜換iPhone原廠電池！台灣大哥大推換修優惠省千元 21款最低67折",
+     "src": "聯合新聞網",
+     "u": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOT3c0ZHg2YUxfUUdMWEI2WjdLeHdERGNpZWJpTlRwVk9jR09RTFl0YjdNSUtQbDJUSmJSUDhjQXVZQ0lvblQxZ2VNLTU1VEpaX003Tl9QeEdQUDVZQ3RMeExNdmUwQ3pOX0NzOGtmdzBOanQ3OF9qcFJ6UG5nN19aRkhmQnBiN3RNODVV0gFfQVVfeXFMTW10MV95RXY4YzIxTk9JUllOM25TLXdTTU1LdjhQU0RtUFkwNlZkenZwazY3VlQ5VktibFlZU3lsYkp4RWZxUFpLVlhCbnV4NDZlN1dXZkw4VWx2X3FvZEk?oc=5"
+    }
+   ]
+  },
+  {
+   "score": 24,
+   "why": "3 家 +24",
    "title": "東捷資訊攜手奧登經銷二大資安產品 搶進半導體科技鏈",
    "title_zh": "東捷資訊攜手奧登經銷二大資安產品 搶進半導體科技鏈",
    "src": "鉅亨",
@@ -1693,6 +1761,41 @@
      "t": "藥華藥Ropeg長期療效獲實證 強化全球市場競爭力",
      "src": "工商時報",
      "u": "https://www.ctee.com.tw/news/20261228701777-430504"
+    }
+   ]
+  },
+  {
+   "score": 20,
+   "why": "3 家 +20（無台股代號上限 20）",
+   "title": "美軍攻擊古巴　外交部發布紅色旅遊警示",
+   "title_zh": "美軍攻擊古巴　外交部發布紅色旅遊警示",
+   "src": "經濟日報",
+   "u": "https://money.udn.com/money/story/7307/9968442",
+   "official": false,
+   "n_src": 3,
+   "srcs": [
+    "中央社",
+    "東森財經新聞",
+    "經濟日報"
+   ],
+   "codes": [],
+   "ptt": null,
+   "ptt_title": null,
+   "pools": [
+    "快訊",
+    "產業訊息"
+   ],
+   "latest": "2026-12-29T06:19+00:00",
+   "also": [
+    {
+     "t": "美軍攻擊古巴 外交部發布紅色旅遊警示",
+     "src": "中央社",
+     "u": "https://www.cna.com.tw/news/aipl/202612290115.aspx"
+    },
+    {
+     "t": "美空襲古巴！外交部升「紅色旅遊警示」：籲國人別去",
+     "src": "東森財經新聞",
+     "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE05aThKS0tWdnpHUlZPNk56SFdBSFFVT2M2dG8yUFJxSTRFSHRGT01NUkx6MXVaUU4wRWNaX0tzYTVQVDd2cUtUQ3hPVUtSX1ByUW00?oc=5"
     }
    ]
   },
@@ -2292,384 +2395,308 @@
      "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1FamJ3NzBJNnV0ZUphTE5tWEIydGZ6SE16WkItTlpFSDRaY2JNY3A5Y01GVXBFRUhXbTM5TUJ3YXJqbnd3bXIyQVpGMDR6NnZqVEJmeG9ZM0gtRzRHMm5TT295OWJZVnIxZ3JmSl9B?oc=5"
     }
    ]
-  },
-  {
-   "score": 20,
-   "why": "4 家 +20（無台股代號上限 20）",
-   "title": "連12紅 國發會發布11月景氣燈號續亮紅燈",
-   "title_zh": "連12紅 國發會發布11月景氣燈號續亮紅燈",
-   "src": "經濟日報",
-   "u": "https://money.udn.com/money/story/10869/9966606",
-   "official": false,
-   "n_src": 4,
-   "srcs": [
-    "三立新聞",
-    "中時新聞網",
-    "經濟日報",
-    "聯合新聞網"
-   ],
-   "codes": [],
-   "ptt": null,
-   "ptt_title": null,
-   "pools": [
-    "快訊",
-    "產業訊息"
-   ],
-   "latest": "2026-12-29T01:46+00:00",
-   "also": [
-    {
-     "t": "連12紅 國發會發布11月景氣燈號續亮紅燈",
-     "src": "聯合新聞網",
-     "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAzSENvZHgxVWVGTlBJZW1OUEhldWd4bHVCZE1pRExackdjT2Nad19Ldi1PSmpzUkxYTG5uYU9xWlZJRndSTGhDQXhxN09OUTR00gFWQVVfeXFMTzlyaWNBclRpbDZ0YlBrcEF3ODNVSDlhQTVLMVZXb1NmOUQ3ZThoYlBGbFdLSXowRGZtTU1Rb3lGOFJhdmI2R3BXa2ZsRjY0cDFLcWRkUGc?oc=5"
-    },
-    {
-     "t": "景氣燈號連12紅！國發會公布11月景氣數據曝光",
-     "src": "三立新聞",
-     "u": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAtOERNYV9PWnB2RE1Ec1R1LWhrd3k1NmowV1V4RklsNVZ3bGxkMWdPZ0RKQlJGenBsaUVsLWxFYXJSOVdiLVZrUtIBTEFVX3lxTE8zbEsxdGhSY25IQ3FLTjNNMmdKNWZBZ1ZGeGtrMGd6LVFPeFNnVTUzUFdxd00yUm9MWmVwRUtmZEZURXB1eF8ybjZ0UlU?oc=5"
-    },
-    {
-     "t": "國發會：11月景氣燈號續亮「景氣熱絡」的紅燈",
-     "src": "中時新聞網",
-     "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9Qazlmajl3c2UzMHI5WW0xQmdrQXY3aVNtLURCR2hxUmRsdkpQNGVHNy00YS1xZTFGQjg3Rkk5R1lfbzhmVmxjM3pkLTVCUjdFSTZkZWMwZnpHU1BrVzFz?oc=5"
-    }
-   ]
-  },
-  {
-   "score": 20,
-   "why": "3 家 +20（無台股代號上限 20）",
-   "title": "馬克宏批美軍攻擊古巴違反國際法 川普反嗆：去關心你家的大革命",
-   "title_zh": "馬克宏批美軍攻擊古巴違反國際法 川普反嗆：去關心你家的大革命",
-   "src": "經濟日報",
-   "u": "https://money.udn.com/money/story/5599/9967734",
-   "official": false,
-   "n_src": 3,
-   "srcs": [
-    "經濟日報",
-    "聯合新聞網",
-    "自由財經"
-   ],
-   "codes": [],
-   "ptt": null,
-   "ptt_title": null,
-   "pools": [
-    "快訊",
-    "產業訊息"
-   ],
-   "latest": "2026-12-29T09:44+08:00",
-   "also": [
-    {
-     "t": "馬克宏批美軍打古巴違反國際法 川普酸法國正上演「法國大革命」",
-     "src": "自由財經",
-     "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9tdUI0dlN0ZnQ2Q3FFUTFmY05TNERQU09uTnVCLWpjS2RNX2lXeDluaWxSRHJDd19EUFNiSEFBMkQ2U2ZOaHBuczBONDJEVUxuaFhEM3Z6TV9DOEt5NXEtQ2xlZHBwZ9IBa0FVX3lxTFBDaTVxZG9hY3drMTNweDlXU2V3YTdCMlVvTHowZVJKeW9Oam1ab3hQRHVzNzl4OWRXRE41ci1fdVhVNXY4WVpENGpCaTFINTJMN2VybW1OVVhDMmJPNy00bTBkSkR2UDJEZGpj?oc=5"
-    },
-    {
-     "t": "馬克宏批美軍攻擊古巴違反國際法 川普反嗆：去關心你家的大革命",
-     "src": "聯合新聞網",
-     "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9MdXAzbi03S1lJd3c2U21zaWZEaHVRYzhxZ3dERTNNRkRjQ2hHR2JRYkhPRW9Wcm83bV91TmIyNmdjZEZINEhvanp1OWFGTTQ5YjFr0gFYQVVfeXFMTUswSVN1Xy05NTVuQTA1YWhwMnpsTVNZYm83RTJoOXJadjM3N1RvUkZFb196a2JSQnZEUnc1VUxzY05CTXNpUnIyM21QczZBakJjRmRnbDZ1NQ?oc=5"
-    }
-   ]
   }
  ],
  "old_top": [
   {
    "rank": 1,
-   "title": "央行宣佈升息半碼打破連十凍！重貼現率調升至2.125％",
-   "imp_decayed": 72.7,
-   "src": "ctee_relay"
+   "title": "野村投信最新台股看法--【台股操盤人筆記】AI供應鏈去蕪存菁，2027年布局首重技術門檻與定價權",
+   "imp_decayed": 90.0,
+   "src": "cnyes_api"
   },
   {
    "rank": 2,
+   "title": "央行宣佈升息半碼打破連十凍！重貼現率調升至2.125％",
+   "imp_decayed": 72.3,
+   "src": "ctee_relay"
+  },
+  {
+   "rank": 3,
+   "title": "晶片管制連維修都管！11檔台股「7受惠4承壓」名單曝光　台積電、鴻海上榜",
+   "imp_decayed": 54.0,
+   "src": "yahoo_tw_stock"
+  },
+  {
+   "rank": 4,
    "title": "輝達提「以租代售」新模式 法人評估四大代工廠影響有限",
    "imp_decayed": 54.0,
    "src": "udn_money"
   },
   {
-   "rank": 3,
+   "rank": 5,
    "title": "算力「只租不賣」 輝達、新雲如何分潤？鴻海、緯創、技嘉、華碩…受惠受災股一次看",
-   "imp_decayed": 48.5,
+   "imp_decayed": 48.3,
    "src": "yahoo_tw_stock"
   },
   {
-   "rank": 4,
+   "rank": 6,
    "title": "川普關稅倒數！加拿大汽車恐遭課50%重稅 全北美車廠恐停擺",
    "imp_decayed": 45.0,
    "src": "cnyes_api"
   },
   {
-   "rank": 5,
+   "rank": 7,
    "title": "美國空襲古巴、晶片禁令雙重測試，台股力守37,000點！2027年底部進場關鍵",
    "imp_decayed": 45.0,
    "src": "cnyes_api"
   },
   {
-   "rank": 6,
+   "rank": 8,
    "title": "福懋科（8131）公告本公司獨立董事逝世解任",
    "imp_decayed": 45.0,
    "src": "mops_material"
   },
   {
-   "rank": 7,
+   "rank": 9,
+   "title": "因擔心美國AI晶片管制引發中國報復 黃豆等農產品價格暴跌",
+   "imp_decayed": 45.0,
+   "src": "cnyes_api"
+  },
+  {
+   "rank": 10,
    "title": "美晶片管制法案即將生效 會讓中國武力犯台？彭博：不至於",
    "imp_decayed": 45.0,
    "src": "udn_money"
   },
   {
-   "rank": 8,
+   "rank": 11,
    "title": "佳能（2374）澄清媒體報導",
-   "imp_decayed": 44.8,
+   "imp_decayed": 44.7,
    "src": "mops_material"
   },
   {
-   "rank": 9,
-   "title": "美晶片出口管制法案將生效 經長：對台影響「中性」",
-   "imp_decayed": 44.3,
-   "src": "udn_money"
-  },
-  {
-   "rank": 10,
-   "title": "股市震盪、台海風險催出海外置產潮！專家看好馬來西亞「這優勢」可布局",
-   "imp_decayed": 44.2,
-   "src": "ctee_relay"
-  },
-  {
-   "rank": 11,
-   "title": "美國晶片管制法案助攻 3檔廠務工程股接單旺 訂單看到2028年",
-   "imp_decayed": 44.2,
-   "src": "udn_money"
-  },
-  {
    "rank": 12,
-   "title": "韓股KOSPI年漲幅從翻倍縮至22%！晶片雙雄高點回落50% 光通訊、資安與韓妝股大漲",
-   "imp_decayed": 43.9,
-   "src": "cnyes_api"
+   "title": "美晶片出口管制法案將生效 經長：對台影響「中性」",
+   "imp_decayed": 44.2,
+   "src": "udn_money"
   },
   {
    "rank": 13,
-   "title": "中國公布關稅調整方案 2027年ECFA繼續實施",
-   "imp_decayed": 43.9,
+   "title": "美國晶片管制法案助攻 3檔廠務工程股接單旺 訂單看到2028年",
+   "imp_decayed": 44.1,
    "src": "udn_money"
   },
   {
    "rank": 14,
-   "title": "川普擬元旦將加拿大汽車及零組件關稅　調高至50%",
-   "imp_decayed": 43.9,
-   "src": "udn_money"
+   "title": "股市震盪、台海風險催出海外置產潮！專家看好馬來西亞「這優勢」可布局",
+   "imp_decayed": 44.0,
+   "src": "ctee_relay"
   },
   {
    "rank": 15,
-   "title": "川普打古巴關台灣什麼事？美專家：給北京武力犯台理由 但1原因還不急",
+   "title": "川普擬元旦將加拿大汽車及零組件關稅　調高至50%",
    "imp_decayed": 43.8,
    "src": "udn_money"
   },
   {
    "rank": 16,
-   "title": "賴總統：台灣就是台灣　台海和平穩定攸關全球安全",
+   "title": "韓股KOSPI年漲幅從翻倍縮至22%！晶片雙雄高點回落50% 光通訊、資安與韓妝股大漲",
+   "imp_decayed": 43.7,
+   "src": "cnyes_api"
+  },
+  {
+   "rank": 17,
+   "title": "川普打古巴關台灣什麼事？美專家：給北京武力犯台理由 但1原因還不急",
    "imp_decayed": 43.7,
    "src": "udn_money"
   },
   {
-   "rank": 17,
-   "title": "美加碼封鎖！華為專利引關注：DUV六重圖案化技術解析　探索繞過EUV挑戰1.4奈米",
-   "imp_decayed": 43.6,
-   "src": "cnyes_api"
-  },
-  {
    "rank": 18,
-   "title": "惠特（6706）澄清媒體報導",
-   "imp_decayed": 43.6,
-   "src": "mops_material"
+   "title": "中國公布關稅調整方案 2027年ECFA繼續實施",
+   "imp_decayed": 43.7,
+   "src": "udn_money"
   },
   {
    "rank": 19,
-   "title": "黃仁勳風波延燒！Megaspeed遭新加坡起訴 涉非法轉移576台輝達伺服器",
+   "title": "美加碼封鎖！華為專利引關注：DUV六重圖案化技術解析　探索繞過EUV挑戰1.4奈米",
    "imp_decayed": 43.5,
    "src": "cnyes_api"
   },
   {
    "rank": 20,
-   "title": "中國將打稀土牌反制？美股礦商開高震盪 Critical Metals一度飆逾20%",
-   "imp_decayed": 43.2,
-   "src": "cnyes_api"
+   "title": "惠特（6706）澄清媒體報導",
+   "imp_decayed": 43.5,
+   "src": "mops_material"
   },
   {
    "rank": 21,
-   "title": "大豆和穀物價格暴跌 因擔心美國晶片出口管制法招致中國報復",
-   "imp_decayed": 43.1,
+   "title": "賴總統：台灣就是台灣　台海和平穩定攸關全球安全",
+   "imp_decayed": 43.5,
    "src": "udn_money"
   },
   {
    "rank": 22,
-   "title": "豐祥-KY（5288）澄清媒體報導",
-   "imp_decayed": 43.0,
-   "src": "mops_material"
+   "title": "黃仁勳風波延燒！Megaspeed遭新加坡起訴 涉非法轉移576台輝達伺服器",
+   "imp_decayed": 43.3,
+   "src": "cnyes_api"
   },
   {
    "rank": 23,
-   "title": "〈美股早盤〉川普空襲古巴、晶片管制雙重夾擊！主要指數開低 稀土股逆勢飆漲",
-   "imp_decayed": 42.9,
+   "title": "中國將打稀土牌反制？美股礦商開高震盪 Critical Metals一度飆逾20%",
+   "imp_decayed": 43.0,
    "src": "cnyes_api"
   },
   {
    "rank": 24,
-   "title": "美晶片出口管制法案將生效 經長：AI趨勢不變、訂單持續",
-   "imp_decayed": 42.9,
-   "src": "cna_aie"
+   "title": "大豆和穀物價格暴跌 因擔心美國晶片出口管制法招致中國報復",
+   "imp_decayed": 43.0,
+   "src": "udn_money"
   },
   {
    "rank": 25,
-   "title": "美加汽車關稅1月1日恐翻倍至50%！豐田、本田示警：北美汽車業面臨災難性衝擊",
-   "imp_decayed": 42.4,
-   "src": "cnyes_api"
+   "title": "豐祥-KY（5288）澄清媒體報導",
+   "imp_decayed": 42.8,
+   "src": "mops_material"
   },
   {
    "rank": 26,
-   "title": "空襲古巴沒嚇趴美股！華爾街緊盯這四大風險 耶誕行情反彈恐面臨大考",
-   "imp_decayed": 41.8,
+   "title": "〈美股早盤〉川普空襲古巴、晶片管制雙重夾擊！主要指數開低 稀土股逆勢飆漲",
+   "imp_decayed": 42.7,
    "src": "cnyes_api"
   },
   {
    "rank": 27,
-   "title": "輝達屋漏偏逢連夜雨！三大利空夾擊 年線恐4年來首度收黑",
-   "imp_decayed": 41.5,
-   "src": "cnyes_api"
+   "title": "美晶片出口管制法案將生效 經長：AI趨勢不變、訂單持續",
+   "imp_decayed": 42.7,
+   "src": "cna_aie"
   },
   {
    "rank": 28,
-   "title": "整理包／美晶片管制法案將生效 彭博揭北京反擊有三招 稀土只是其一",
-   "imp_decayed": 41.5,
-   "src": "udn_money"
+   "title": "美加汽車關稅1月1日恐翻倍至50%！豐田、本田示警：北美汽車業面臨災難性衝擊",
+   "imp_decayed": 42.2,
+   "src": "cnyes_api"
   },
   {
    "rank": 29,
-   "title": "《美股》美空襲古巴+晶片管制紛擾 那指跌費半揚",
-   "imp_decayed": 41.1,
-   "src": "ctee_relay"
+   "title": "空襲古巴沒嚇趴美股！華爾街緊盯這四大風險 耶誕行情反彈恐面臨大考",
+   "imp_decayed": 41.6,
+   "src": "cnyes_api"
   },
   {
    "rank": 30,
-   "title": "新加坡起訴涉輝達晶片走私案的Megaspeed 下次開庭延至明年2月",
-   "imp_decayed": 40.9,
-   "src": "udn_money"
+   "title": "輝達屋漏偏逢連夜雨！三大利空夾擊 年線恐4年來首度收黑",
+   "imp_decayed": 41.3,
+   "src": "cnyes_api"
   },
   {
    "rank": 31,
-   "title": "長榮鋼（2211）嚴正澄清對本公司之不實影射，以維護本公司及全體股東權益。",
-   "imp_decayed": 40.8,
-   "src": "mops_material"
+   "title": "整理包／美晶片管制法案將生效 彭博揭北京反擊有三招 稀土只是其一",
+   "imp_decayed": 41.3,
+   "src": "udn_money"
   },
   {
    "rank": 32,
-   "title": "川普擬放行晶片禁令 中國怎麼反擊？《彭博》點名北京3張報復牌",
-   "imp_decayed": 40.8,
-   "src": "cnyes_api"
+   "title": "《美股》美空襲古巴+晶片管制紛擾 那指跌費半揚",
+   "imp_decayed": 41.0,
+   "src": "ctee_relay"
   },
   {
    "rank": 33,
-   "title": "華府送中國記憶體大禮！長鑫存儲獲移出美軍方黑名單 美光、SK海力士ADR齊挫",
-   "imp_decayed": 40.5,
-   "src": "cnyes_api"
+   "title": "新加坡起訴涉輝達晶片走私案的Megaspeed 下次開庭延至明年2月",
+   "imp_decayed": 40.7,
+   "src": "udn_money"
   },
   {
    "rank": 34,
-   "title": "〈美股盤後〉川普放行晶片管制法案 美軍空襲古巴 那指跌近0.4% 費半逆勢收漲",
-   "imp_decayed": 40.3,
-   "src": "cnyes_api"
+   "title": "長榮鋼（2211）嚴正澄清對本公司之不實影射，以維護本公司及全體股東權益。",
+   "imp_decayed": 40.6,
+   "src": "mops_material"
   },
   {
    "rank": 35,
-   "title": "川普關稅擋不住AI狂買！美國11月商品貿易赤字衝1627億美元創紀錄 第4季成長恐剩0.8%",
-   "imp_decayed": 39.7,
+   "title": "川普擬放行晶片禁令 中國怎麼反擊？《彭博》點名北京3張報復牌",
+   "imp_decayed": 40.6,
    "src": "cnyes_api"
   },
   {
    "rank": 36,
-   "title": "劍指十兆參數大模型 ！摩爾線程發布旗艦GPU S6000  創辦人：中美AI算力7:1 差距須靠晶片補",
-   "imp_decayed": 39.7,
+   "title": "華府送中國記憶體大禮！長鑫存儲獲移出美軍方黑名單 美光、SK海力士ADR齊挫",
+   "imp_decayed": 40.4,
    "src": "cnyes_api"
   },
   {
    "rank": 37,
-   "title": "兩岸五大聚焦／2027年 ECFA 繼續實施 中芯聯合創始人：陸晶片製造與台積電差距擴大",
-   "imp_decayed": 39.6,
-   "src": "udn_money"
+   "title": "〈美股盤後〉川普放行晶片管制法案 美軍空襲古巴 那指跌近0.4% 費半逆勢收漲",
+   "imp_decayed": 40.2,
+   "src": "cnyes_api"
   },
   {
    "rank": 38,
-   "title": "OpenAI、Anthropic遭前員工爆料放寬AI安全審查標準！美國4州提告要求獨立審查",
-   "imp_decayed": 39.1,
+   "title": "川普關稅擋不住AI狂買！美國11月商品貿易赤字衝1627億美元創紀錄 第4季成長恐剩0.8%",
+   "imp_decayed": 39.6,
    "src": "cnyes_api"
   },
   {
    "rank": 39,
-   "title": "川普對晶片管制法態度又轉彎 背後三大政治盤算",
-   "imp_decayed": 38.6,
-   "src": "udn_money"
+   "title": "劍指十兆參數大模型 ！摩爾線程發布旗艦GPU S6000  創辦人：中美AI算力7:1 差距須靠晶片補",
+   "imp_decayed": 39.6,
+   "src": "cnyes_api"
   },
   {
    "rank": 40,
-   "title": "川普發出簡訊抨擊晶片管制法 直言台灣是中國",
-   "imp_decayed": 38.6,
+   "title": "兩岸五大聚焦／2027年 ECFA 繼續實施 中芯聯合創始人：陸晶片製造與台積電差距擴大",
+   "imp_decayed": 39.4,
    "src": "udn_money"
   },
   {
    "rank": 41,
-   "title": "晶片管制法 川普不簽不否決 聲稱「幾乎所有晶片都在中國製造」",
-   "imp_decayed": 38.6,
-   "src": "udn_money"
+   "title": "OpenAI、Anthropic遭前員工爆料放寬AI安全審查標準！美國4州提告要求獨立審查",
+   "imp_decayed": 38.9,
+   "src": "cnyes_api"
   },
   {
    "rank": 42,
-   "title": "美晶片管制 施振榮：矽盾優勢不會消失",
+   "title": "晶片管制法 川普不簽不否決 聲稱「幾乎所有晶片都在中國製造」",
    "imp_decayed": 38.5,
-   "src": "ctee_relay"
+   "src": "udn_money"
   },
   {
    "rank": 43,
-   "title": "晶片出口管制法案川普急轉彎：不簽也不否決",
-   "imp_decayed": 38.5,
-   "src": "ctee_relay"
-  },
-  {
-   "rank": 44,
-   "title": "川普開轟對中晶片管制、Fed",
-   "imp_decayed": 38.5,
-   "src": "ctee_relay"
-  },
-  {
-   "rank": 45,
-   "title": "新聞分析》川普開轟對中晶片管制 不簽署、不否決 川普為哪樁？",
-   "imp_decayed": 38.5,
-   "src": "ctee_relay"
-  },
-  {
-   "rank": 46,
-   "title": "AI安全審查形同虛設？美國4州聯手控告OpenAI、Anthropic與Meta",
-   "imp_decayed": 38.4,
-   "src": "cnyes_api"
-  },
-  {
-   "rank": 47,
-   "title": "川普關稅副作用浮現 歐洲築貿易高牆擋美企財路",
+   "title": "川普對晶片管制法態度又轉彎 背後三大政治盤算",
    "imp_decayed": 38.4,
    "src": "udn_money"
   },
   {
-   "rank": 48,
-   "title": "美光、SK海力士壓力更大了？中國DRAM龍頭長鑫存儲獲美軍方除名",
-   "imp_decayed": 38.2,
+   "rank": 44,
+   "title": "川普發出簡訊抨擊晶片管制法 直言台灣是中國",
+   "imp_decayed": 38.4,
+   "src": "udn_money"
+  },
+  {
+   "rank": 45,
+   "title": "AI安全審查形同虛設？美國4州聯手控告OpenAI、Anthropic與Meta",
+   "imp_decayed": 38.3,
    "src": "cnyes_api"
+  },
+  {
+   "rank": 46,
+   "title": "美晶片管制 施振榮：矽盾優勢不會消失",
+   "imp_decayed": 38.3,
+   "src": "ctee_relay"
+  },
+  {
+   "rank": 47,
+   "title": "晶片出口管制法案川普急轉彎：不簽也不否決",
+   "imp_decayed": 38.3,
+   "src": "ctee_relay"
+  },
+  {
+   "rank": 48,
+   "title": "川普開轟對中晶片管制、Fed",
+   "imp_decayed": 38.3,
+   "src": "ctee_relay"
   },
   {
    "rank": 49,
-   "title": "記憶體戰局轉向3D堆疊DRAM！SK海力士首發量產HBM4E  搶攻AI記憶體市場",
-   "imp_decayed": 37.5,
-   "src": "cnyes_api"
+   "title": "新聞分析》川普開轟對中晶片管制 不簽署、不否決 川普為哪樁？",
+   "imp_decayed": 38.3,
+   "src": "ctee_relay"
   },
   {
    "rank": 50,
-   "title": "Megaspeed遭新加坡起訴！涉處理犯罪所得、曾進口至少46億美元輝達硬體",
-   "imp_decayed": 37.0,
-   "src": "cnyes_api"
+   "title": "川普關稅副作用浮現 歐洲築貿易高牆擋美企財路",
+   "imp_decayed": 38.2,
+   "src": "udn_money"
   }
  ]
 }
