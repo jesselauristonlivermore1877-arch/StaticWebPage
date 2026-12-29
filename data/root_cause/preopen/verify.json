@@ -1,6 +1,6 @@
 {
  "schema": "rc_preopen_verify/v1",
- "built": "2026-12-29T15:52",
+ "built": "2026-12-30T00:33",
  "asof": "2026-12-29",
  "days": [
   {
@@ -2978,13 +2978,13 @@
      "status": "確認",
      "sector": "晶圓代工與製造",
      "dir": "漲",
-     "pct": null,
-     "all_median": null,
-     "excess": null,
-     "rank_of_27": null,
-     "basis": null,
-     "verdict": "等收盤",
-     "why": "還沒有當天收盤價",
+     "pct": 3.92,
+     "all_median": 4.05,
+     "excess": -0.13,
+     "rank_of_27": 16,
+     "basis": "sector_map 大類成員漲跌中位數",
+     "verdict": "跟著大盤",
+     "why": null,
      "dup": false
     },
     {
@@ -2993,13 +2993,13 @@
      "status": "確認",
      "sector": "IC設計",
      "dir": "漲",
-     "pct": null,
-     "all_median": null,
-     "excess": null,
-     "rank_of_27": null,
-     "basis": null,
-     "verdict": "等收盤",
-     "why": "還沒有當天收盤價",
+     "pct": 4.06,
+     "all_median": 4.05,
+     "excess": 0.01,
+     "rank_of_27": 14,
+     "basis": "sector_map 大類成員漲跌中位數",
+     "verdict": "跟著大盤",
+     "why": null,
      "dup": false
     },
     {
@@ -3009,12 +3009,12 @@
      "sector": "全市場",
      "dir": "漲",
      "pct": null,
-     "all_median": null,
+     "all_median": 4.05,
      "excess": null,
      "rank_of_27": null,
      "basis": null,
-     "verdict": "等收盤",
-     "why": "還沒有當天收盤價",
+     "verdict": "不判",
+     "why": "寫的是全市場，沒有族群可以比",
      "dup": false
     },
     {
@@ -3024,12 +3024,12 @@
      "sector": "全市場",
      "dir": "漲",
      "pct": null,
-     "all_median": null,
+     "all_median": 4.05,
      "excess": null,
      "rank_of_27": null,
      "basis": null,
-     "verdict": "等收盤",
-     "why": "還沒有當天收盤價",
+     "verdict": "不判",
+     "why": "寫的是全市場，沒有族群可以比",
      "dup": true
     },
     {
@@ -3038,40 +3038,30 @@
      "status": "確認",
      "sector": "晶圓代工與製造",
      "dir": "漲",
-     "pct": null,
-     "all_median": null,
-     "excess": null,
-     "rank_of_27": null,
-     "basis": null,
-     "verdict": "等收盤",
-     "why": "還沒有當天收盤價",
+     "pct": 3.92,
+     "all_median": 4.05,
+     "excess": -0.13,
+     "rank_of_27": 16,
+     "basis": "sector_map 大類成員漲跌中位數",
+     "verdict": "跟著大盤",
+     "why": null,
      "dup": true
     }
    ],
    "count": {
     "有動": 0,
-    "跟著大盤": 0,
+    "跟著大盤": 2,
     "沒動": 0,
     "反著走": 0,
-    "可判": 0
+    "可判": 2
    },
    "both_ways": [],
    "after": {
     "label": "事後",
-    "built": "2026-12-29T15:52",
+    "built": "2026-12-30T00:32",
     "candidates": [
      {
       "rank": 1,
-      "title": "日本載板龍頭 Ibiden 訂單排至 2035 年，引發台股載板與矽晶圓族群產能搶購潮",
-      "status": "確認",
-      "direction": "漲",
-      "tw_sectors": [
-       "載板與PCB",
-       "矽晶圓與化合物半導體"
-      ]
-     },
-     {
-      "rank": 2,
       "title": "中國揚言強化稀土出口管制反制美國，引發台股光通訊與電子材料轉單預期",
       "status": "確認",
       "direction": "漲",
@@ -3079,6 +3069,16 @@
        "光通訊上游",
        "CCL與電子材料",
        "光通訊中下游"
+      ]
+     },
+     {
+      "rank": 2,
+      "title": "日本載板龍頭 Ibiden 訂單排至 2035 年，引發台股載板與矽晶圓族群產能搶購潮",
+      "status": "確認",
+      "direction": "漲",
+      "tw_sectors": [
+       "載板與PCB",
+       "矽晶圓與化合物半導體"
       ]
      },
      {
@@ -3111,22 +3111,22 @@
      },
      {
       "rank": 6,
-      "title": "AI 資料中心搶購記憶體與被動元件產能，帶動零組件族群強勢反彈",
-      "status": "確認",
-      "direction": "漲",
-      "tw_sectors": [
-       "記憶體",
-       "被動元件",
-       "功率元件"
-      ]
-     },
-     {
-      "rank": 7,
       "title": "台股封關前夕投信與集團作帳行情發酵，資金回流跌深權值股",
       "status": "確認",
       "direction": "漲",
       "tw_sectors": [
        "全市場"
+      ]
+     },
+     {
+      "rank": 7,
+      "title": "AI 資料中心搶購記憶體與被動元件產能，帶動零組件族群強勢反彈",
+      "status": "市場說法",
+      "direction": "漲",
+      "tw_sectors": [
+       "記憶體",
+       "被動元件",
+       "功率元件"
       ]
      }
     ]
@@ -3135,17 +3135,17 @@
  ],
  "count": {
   "有動": 12,
-  "跟著大盤": 27,
+  "跟著大盤": 29,
   "沒動": 7,
   "反著走": 31,
-  "可判": 77
+  "可判": 79
  },
  "count_confirmed": {
   "有動": 12,
-  "跟著大盤": 27,
+  "跟著大盤": 29,
   "沒動": 7,
   "反著走": 31,
-  "可判": 77
+  "可判": 79
  },
  "undecided": 9,
  "missing": [],
