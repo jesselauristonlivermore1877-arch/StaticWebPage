@@ -1,20 +1,26 @@
 {
-"asof": "2026-12-29T08:42+00:00",
+"asof": "2026-12-29T09:02+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。判讀時間＝真的判讀的那一刻；只有出現新事實（官方說明、新數字、新點名公司、命中別的規則）才改判，ver+1、原因在 judge_change、舊版留 hist；這份留判讀過的 14 天、沒判讀的 2 天，pre_fix＝12-28 修正前的舊紀錄（打分另計）。boot＝影子開跑當下已在的卡（事後打分不算）。",
 "count": {
-"events": 344,
-"judged": 127,
+"events": 349,
+"judged": 134,
 "tg_candidate": 1,
-"new": 3,
+"new": 10,
 "rejudged": 0,
 "dup": 0
 },
 "by_rule": {
 "R00": {
-"n": 74,
+"n": 75,
 "dir": {
-"unknown": 74
+"unknown": 75
+}
+},
+"R08": {
+"n": 7,
+"dir": {
+"neg": 7
 }
 },
 "R07": {
@@ -64,15 +70,454 @@
 "dir": {
 "mixed": 2
 }
-},
-"R08": {
-"n": 1,
-"dir": {
-"neg": 1
-}
 }
 },
 "events": [
+{
+"id": "J12291702-000",
+"first_seen": "2026-12-29T09:02+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"新特（7815）本公司董事會決議辦理初次上櫃前現金增資發行新股"
+],
+"facts": [
+"官方說明",
+"點名 新特"
+],
+"title": "新特（7815）本公司董事會決議辦理初次上櫃前現金增資發行新股",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"新特（7815）本公司董事會決議辦理初次上櫃前現金增資發行新股"
+],
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"7815"
+],
+"latest": "2026-12-29T08:56+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "7815",
+"name": "新特",
+"market": "興櫃",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-29T09:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12291702-001",
+"first_seen": "2026-12-29T09:02+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"新漢（8234）本公司有價證券近期多次達公布注意交易資訊標準，故公告相關訊息，以利投資人區別瞭解"
+],
+"facts": [
+"規則 R08",
+"點名 新漢"
+],
+"title": "新漢（8234）本公司有價證券近期多次達公布注意交易資訊標準，故公告相關訊息，以利投資人區別瞭解",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"新漢（8234）本公司有價證券近期多次達公布注意交易資訊標準，故公告相關訊息，以"
+],
+"score": 24,
+"official": false,
+"n_src": 1,
+"codes": [
+"8234"
+],
+"latest": "2026-12-29T08:20+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "8234",
+"name": "新漢",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 60,
+"judge_conf_lv": "中",
+"judge_why": "R08：處置／注意股→流動性偏空",
+"judge_rule": "R08",
+"judge_plus": [],
+"judge_ts": "2026-12-29T09:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12291702-002",
+"first_seen": "2026-12-29T09:02+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"東典光電（6588）本公司有價證券近期達公佈注意交易資訊標準，故公告相關訊息，以利投資人區別暸解"
+],
+"facts": [
+"規則 R08",
+"點名 東典光電"
+],
+"title": "東典光電（6588）本公司有價證券近期達公佈注意交易資訊標準，故公告相關訊息，以利投資人區別暸解",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"東典光電:本公司有價證券近期達公佈注意交易資訊標準，故公告相關訊息，以利投資人區",
+"東典光電（6588）本公司有價證券近期達公佈注意交易資訊標準，故公告相關訊息，以"
+],
+"score": 24,
+"official": false,
+"n_src": 2,
+"codes": [
+"6588"
+],
+"latest": "2026-12-29T08:20+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "6588",
+"name": "東典光電",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 60,
+"judge_conf_lv": "中",
+"judge_why": "R08：處置／注意股→流動性偏空",
+"judge_rule": "R08",
+"judge_plus": [],
+"judge_ts": "2026-12-29T09:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12291702-003",
+"first_seen": "2026-12-29T09:02+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"立端（6245）本公司有價證券近期多次達公布注意交易資訊標準，故公告相關訊息，以利投資人區別暸解。"
+],
+"facts": [
+"規則 R08",
+"點名 立端"
+],
+"title": "立端（6245）本公司有價證券近期多次達公布注意交易資訊標準，故公告相關訊息，以利投資人區別暸解。",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"立端本公司有價證券近期多次達公布注意交易資訊標準，故公告相關訊息，以利投資人區別",
+"立端（6245）本公司有價證券近期多次達公布注意交易資訊標準，故公告相關訊息，以"
+],
+"score": 24,
+"official": false,
+"n_src": 2,
+"codes": [
+"6245"
+],
+"latest": "2026-12-29T08:20+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "6245",
+"name": "立端",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 60,
+"judge_conf_lv": "中",
+"judge_why": "R08：處置／注意股→流動性偏空",
+"judge_rule": "R08",
+"judge_plus": [],
+"judge_ts": "2026-12-29T09:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12291702-004",
+"first_seen": "2026-12-29T09:02+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"浩鼎（4174）本公司有價證券近期多次達公布注意交易資訊標準，故公告相關訊息，以利投資人區別暸解"
+],
+"facts": [
+"規則 R08",
+"點名 浩鼎"
+],
+"title": "浩鼎（4174）本公司有價證券近期多次達公布注意交易資訊標準，故公告相關訊息，以利投資人區別暸解",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"浩鼎（4174）本公司有價證券近期多次達公布注意交易資訊標準，故公告相關訊息，以"
+],
+"score": 24,
+"official": false,
+"n_src": 1,
+"codes": [
+"4174"
+],
+"latest": "2026-12-29T08:20+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "4174",
+"name": "浩鼎",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 60,
+"judge_conf_lv": "中",
+"judge_why": "R08：處置／注意股→流動性偏空",
+"judge_rule": "R08",
+"judge_plus": [],
+"judge_ts": "2026-12-29T09:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12291702-005",
+"first_seen": "2026-12-29T09:02+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"奧義賽博-KY創（7823）係因本公司有價證券於集中交易市場達公布注意交易資訊標準，故公布相關財務業務等重大訊息，以利投資人區別瞭解"
+],
+"facts": [
+"規則 R08",
+"點名 奧義賽博-KY創"
+],
+"title": "奧義賽博-KY創（7823）係因本公司有價證券於集中交易市場達公布注意交易資訊標準，故公布相關財務業務等重大訊息，以利投資人區別瞭解",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"奧義賽博-KY創（7823）係因本公司有價證券於集中交易市場達公布注意交易資訊標"
+],
+"score": 24,
+"official": false,
+"n_src": 1,
+"codes": [
+"7823"
+],
+"latest": "2026-12-29T08:20+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "7823",
+"name": "奧義賽博-KY創",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 60,
+"judge_conf_lv": "中",
+"judge_why": "R08：處置／注意股→流動性偏空",
+"judge_rule": "R08",
+"judge_plus": [],
+"judge_ts": "2026-12-29T09:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12291702-006",
+"first_seen": "2026-12-29T09:02+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"中磊（5388）本公司有價證券於集中交易市場達公布注意交易資訊標準故故公布相關財務業務等重大訊息，以利投資人區別瞭解。"
+],
+"facts": [
+"規則 R08",
+"點名 中磊"
+],
+"title": "中磊（5388）本公司有價證券於集中交易市場達公布注意交易資訊標準故故公布相關財務業務等重大訊息，以利投資人區別瞭解。",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"中磊（5388）本公司有價證券於集中交易市場達公布注意交易資訊標準故故公布相關財"
+],
+"score": 24,
+"official": false,
+"n_src": 1,
+"codes": [
+"5388"
+],
+"latest": "2026-12-29T08:20+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "5388",
+"name": "中磊",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 60,
+"judge_conf_lv": "中",
+"judge_why": "R08：處置／注意股→流動性偏空",
+"judge_rule": "R08",
+"judge_plus": [],
+"judge_ts": "2026-12-29T09:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12291702-007",
+"first_seen": "2026-12-29T09:02+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"2026~2031年全球伺服器出貨年複合成長率估9% Arm 架構成長動能受關注"
+],
+"facts": [
+"數字 9%"
+],
+"title": "2026~2031年全球伺服器出貨年複合成長率估9% Arm 架構成長動能受關注",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5612/9968888",
+"keys": [
+"2026~2031年全球伺服器出貨年複合成長率估9%Arm架構成長動能受關注",
+"5年展望：2026~2031年全球伺服器出貨CAGR估9%Arm架構將大獲全勝"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-29T16:12+08:00",
+"last_seen": "2026-12-29T09:02+00:00"
+},
+{
+"id": "J12291702-008",
+"first_seen": "2026-12-29T09:02+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"普達系統上櫃掛牌 搶攻全球智慧零售設備升級商機"
+],
+"facts": [],
+"title": "普達系統上櫃掛牌 搶攻全球智慧零售設備升級商機",
+"title_en": null,
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261229701036-430201",
+"keys": [
+"《電週邊》仁寶小金雞普達系統上櫃攻全球智慧零售設備升級商機",
+"凱基證券輔導普達系統上櫃掛牌搶攻全球智慧零售設備升級商機",
+"普達系統上櫃掛牌搶攻全球智慧零售設備升級商機"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-29T08:10+00:00",
+"last_seen": "2026-12-29T09:02+00:00"
+},
+{
+"id": "J12291702-009",
+"first_seen": "2026-12-29T09:02+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"台塑新智能國產電池切入氫能巴士供應鏈 拓展新能源商用車市場"
+],
+"facts": [],
+"title": "台塑新智能國產電池切入氫能巴士供應鏈 拓展新能源商用車市場",
+"title_en": null,
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261229701368-430503",
+"keys": [
+"台塑新智能國產鋰鐵電池切入氫能巴士拓展新能源商用車市場",
+"台塑新智能國產電池切入氫能巴士供應鏈拓展新能源商用車市場",
+"遠征2.5萬公里通過冰封測試！台塑新智能國產電池切入氫能巴士供應鏈"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-29T07:50+00:00",
+"last_seen": "2026-12-29T09:02+00:00"
+},
 {
 "id": "J12291642-000",
 "first_seen": "2026-12-29T08:42+00:00",
@@ -91,16 +536,17 @@
 "src": "公開資訊觀測站",
 "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
 "keys": [
+"超秦公告本公司股票初次上市前現金增資發行新股承銷價格-頭條新聞-新聞",
 "超秦（8345）公告本公司股票初次上市前現金增資發行新股承銷價格"
 ],
-"score": 48,
+"score": 56,
 "official": true,
-"n_src": 1,
+"n_src": 2,
 "codes": [
 "8345"
 ],
-"latest": "2026-12-29T08:08+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"latest": "2026-12-29T08:14+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -157,7 +603,7 @@
 "2356"
 ],
 "latest": "2026-12-29T16:18+08:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -202,16 +648,17 @@
 "《通網股》台灣大搶攻客廳大螢幕MyVideoTV擴增頻道",
 "《通網股》台灣大搶攻客廳大螢幕MyVideoTV擴增頻道-上市櫃",
 "台灣大MyVideoTV迎愛爾達、緯來體育加入！逾50頻道每月130元起|3C車",
+"台灣大MyVideoTV頻道數擴增至50個以上愛爾達加入攻體育轉播商機",
 "台灣大MyVideoTV頻道數擴增至逾50個愛爾達、緯來體育PLUS加入集結逾3"
 ],
-"score": 24,
+"score": 32,
 "official": false,
-"n_src": 3,
+"n_src": 4,
 "codes": [
 "3045"
 ],
-"latest": "2026-12-29T07:10+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"latest": "2026-12-29T16:43+08:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -258,7 +705,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-29T01:47+00:00",
-"last_seen": "2026-12-29T08:42+00:00"
+"last_seen": "2026-12-29T09:02+00:00"
 },
 {
 "id": "J12291532-001",
@@ -282,7 +729,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-29T00:35+00:00",
-"last_seen": "2026-12-29T08:42+00:00"
+"last_seen": "2026-12-29T09:02+00:00"
 },
 {
 "id": "J12291532-002",
@@ -308,7 +755,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T21:04+00:00",
-"last_seen": "2026-12-29T08:42+00:00"
+"last_seen": "2026-12-29T09:02+00:00"
 },
 {
 "id": "J12291532-003",
@@ -332,7 +779,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T04:13+00:00",
-"last_seen": "2026-12-29T08:42+00:00"
+"last_seen": "2026-12-29T09:02+00:00"
 },
 {
 "id": "J12291517-000",
@@ -357,7 +804,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-29T02:47+08:00",
-"last_seen": "2026-12-29T08:42+00:00"
+"last_seen": "2026-12-29T09:02+00:00"
 },
 {
 "id": "J12291517-001",
@@ -383,7 +830,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-29T07:05+00:00",
-"last_seen": "2026-12-29T08:42+00:00"
+"last_seen": "2026-12-29T09:02+00:00"
 },
 {
 "id": "J12291517-002",
@@ -409,7 +856,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-29T06:57+00:00",
-"last_seen": "2026-12-29T08:42+00:00"
+"last_seen": "2026-12-29T09:02+00:00"
 },
 {
 "id": "J12291517-003",
@@ -490,7 +937,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-29T14:53+08:00",
-"last_seen": "2026-12-29T08:42+00:00"
+"last_seen": "2026-12-29T09:02+00:00"
 },
 {
 "id": "J12291502-001",
@@ -574,7 +1021,7 @@
 "3045"
 ],
 "latest": "2026-12-29T07:05+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -695,6 +1142,7 @@
 "u": "https://www.wsj.com/finance/currencies/yen-consolidates-vs-dollar-but-wide-u-s-japan-rate-differential-may-weigh-d08defed?mod=rss_markets_main",
 "keys": [
 "CubawillstrikeUSifnecessary,envoytoIranw",
+"DollarSteadyinWakeofU.S.AttackonCuba",
 "DollarStrengthensAfterU.S.AnnouncesAttac",
 "DollarStrengthensAfterU.S.AttackonCuba",
 "Dollarstandsstrong,yenstaysweakafterUSst",
@@ -706,8 +1154,8 @@
 "official": false,
 "n_src": 3,
 "codes": [],
-"latest": "2026-12-29T05:04+00:00",
-"last_seen": "2026-12-29T07:17+00:00"
+"latest": "2026-12-29T07:27+00:00",
+"last_seen": "2026-12-29T09:02+00:00"
 },
 {
 "id": "J12291417-003",
@@ -763,7 +1211,7 @@
 "8131"
 ],
 "latest": "2026-12-29T06:01+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -898,7 +1346,7 @@
 "2374"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -953,7 +1401,7 @@
 "2211"
 ],
 "latest": "2026-12-29T05:39+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1250,7 +1698,7 @@
 "6706"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1304,7 +1752,7 @@
 "5288"
 ],
 "latest": "2026-12-29T02:14+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1466,7 +1914,7 @@
 "2330"
 ],
 "latest": "2026-12-29T11:02+08:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1521,7 +1969,7 @@
 "9917"
 ],
 "latest": "2026-12-29T01:54+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1711,7 +2159,7 @@
 "6697"
 ],
 "latest": "2026-12-29T02:25+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1767,7 +2215,7 @@
 "2603"
 ],
 "latest": "2026-12-29T01:16+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1820,7 +2268,7 @@
 "2330"
 ],
 "latest": "2026-12-29T08:10+08:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1875,7 +2323,7 @@
 "6706"
 ],
 "latest": "2026-12-29T03:00+08:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1936,7 +2384,7 @@
 "2211"
 ],
 "latest": "2026-12-28T22:44+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1989,7 +2437,7 @@
 "6558"
 ],
 "latest": "2026-12-28T20:10+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2347,7 +2795,7 @@
 "3008"
 ],
 "latest": "2026-12-29T04:38+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2404,7 +2852,7 @@
 "2492"
 ],
 "latest": "2026-12-29T13:01+08:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2459,7 +2907,7 @@
 "3026"
 ],
 "latest": "2026-12-28T21:08+08:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2769,7 +3217,7 @@
 "2301"
 ],
 "latest": "2026-12-28T12:14+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2820,7 +3268,7 @@
 "5351"
 ],
 "latest": "2026-12-28T12:14+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2872,7 +3320,7 @@
 "2474"
 ],
 "latest": "2026-12-28T12:14+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2931,7 +3379,7 @@
 "4979"
 ],
 "latest": "2026-12-28T21:24+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -3063,8 +3511,8 @@
 "codes": [
 "7879"
 ],
-"latest": "2026-12-28T11:41+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"latest": "2026-12-29T08:56+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3173,7 +3621,7 @@
 "3045"
 ],
 "latest": "2026-12-28T21:40+08:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -3227,7 +3675,7 @@
 "6446"
 ],
 "latest": "2026-12-28T18:55+08:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3363,7 +3811,7 @@
 "2618"
 ],
 "latest": "2026-12-29T02:35+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3558,7 +4006,7 @@
 "6488"
 ],
 "latest": "2026-12-29T13:36+08:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3831,7 +4279,8 @@
 "ver": 0,
 "hist": [],
 "heads": [
-"台股收黑、外資逆勢買超，新台幣匯率週一量縮小升1.2分收33.031元"
+"台股收黑、外資逆勢買超，新台幣匯率週一量縮小升1.2分收33.031元",
+"新台幣收33.031元 升1.2分"
 ],
 "facts": [
 "數字 33.031元"
@@ -3841,16 +4290,16 @@
 "src": "Yahoo 股市",
 "u": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%94%B6%E9%BB%91-%E5%A4%96%E8%B3%87%E9%80%86%E5%8B%A2%E8%B2%B7%E8%B6%85-%E6%96%B0%E5%8F%B0%E5%B9%A3%E5%8C%AF%E7%8E%87%E9%80%B1-%E9%87%8F%E7%B8%AE%E5%B0%8F%E5%8D%871-2%E5%88%86%E6%94%B633-081230028.html",
 "keys": [
-"〈台幣〉交投清淡收33.031元升值1.2分",
 "台股收黑、外資逆勢買超，新台幣匯率週一量縮小升1.2分收33.031元",
-"新台幣升1.2分收33.031元"
+"新台幣升1.2分收33.031元",
+"新台幣收33.031元升1.2分"
 ],
 "score": 20,
 "official": false,
-"n_src": 4,
+"n_src": 3,
 "codes": [],
-"latest": "2026-12-28T17:06+08:00",
-"last_seen": "2026-12-28T11:47+00:00"
+"latest": "2026-12-29T16:41+08:00",
+"last_seen": "2026-12-29T09:02+00:00"
 },
 {
 "id": "J12281647-000",
@@ -3915,7 +4364,7 @@
 "3443"
 ],
 "latest": "2026-12-29T07:03+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -3993,8 +4442,8 @@
 "codes": [
 "7915"
 ],
-"latest": "2026-12-28T11:41+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"latest": "2026-12-29T08:56+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4045,8 +4494,8 @@
 "codes": [
 "7849"
 ],
-"latest": "2026-12-28T11:41+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"latest": "2026-12-29T08:56+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4424,7 +4873,7 @@
 "2059"
 ],
 "latest": "2026-12-28T06:44+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -4733,7 +5182,7 @@
 "5285"
 ],
 "latest": "2026-12-28T03:39+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4786,7 +5235,7 @@
 "2330"
 ],
 "latest": "2026-12-29T06:21+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4920,7 +5369,7 @@
 "2351"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4970,7 +5419,7 @@
 "6515"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5019,7 +5468,7 @@
 "7427"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5119,7 +5568,7 @@
 "2344"
 ],
 "latest": "2026-12-28T02:13+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -5215,7 +5664,7 @@
 "3596"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6113,7 +6562,7 @@
 "2344"
 ],
 "latest": "2026-12-28T14:20+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6273,7 +6722,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-28T13:24+00:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -7492,27 +7941,6 @@
 "pre_fix": true
 },
 {
-"id": "J12271631-003",
-"first_seen": "2026-12-27T08:31+00:00",
-"boot": null,
-"keys": [
-"大盤12月中低點以來台股科技高息型ETF表現奮起"
-],
-"ver": 0,
-"hist": [],
-"title": "大盤12月中低點以來 台股科技高息型 ETF 表現奮起",
-"title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/5618/9964765",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [],
-"latest": "2026-12-27T15:51+08:00",
-"last_seen": "2026-12-27T08:46+00:00",
-"pre_fix": true
-},
-{
 "id": "J12271631-004",
 "first_seen": "2026-12-27T08:31+00:00",
 "boot": null,
@@ -7532,70 +7960,6 @@
 "codes": [],
 "latest": "2026-12-27T22:03+08:00",
 "last_seen": "2026-12-28T04:32+00:00",
-"pre_fix": true
-},
-{
-"id": "J12271631-005",
-"first_seen": "2026-12-27T08:31+00:00",
-"boot": null,
-"keys": [
-"2027年第1季投資關注「五大利多、六大利空」",
-"明年第1季投資關注「五大利多、六大利空」科技股鎖定3大主軸"
-],
-"ver": 0,
-"hist": [],
-"title": "2027年第1季 投資關注「五大利多、六大利空」",
-"title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/5607/9964751",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [],
-"latest": "2026-12-27T15:38+08:00",
-"last_seen": "2026-12-27T08:46+00:00",
-"pre_fix": true
-},
-{
-"id": "J12271631-006",
-"first_seen": "2026-12-27T08:31+00:00",
-"boot": null,
-"keys": [
-"佳醫受惠心臟外科高階耗材等產品法人看好後市營運前景"
-],
-"ver": 0,
-"hist": [],
-"title": "佳醫受惠心臟外科高階耗材等產品 法人看好後市營運前景",
-"title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/11074/9964750",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [],
-"latest": "2026-12-27T15:36+08:00",
-"last_seen": "2026-12-27T08:46+00:00",
-"pre_fix": true
-},
-{
-"id": "J12271631-007",
-"first_seen": "2026-12-27T08:31+00:00",
-"boot": null,
-"keys": [
-"精測加速探針卡布局市場看好明年營運前景"
-],
-"ver": 0,
-"hist": [],
-"title": "精測加速探針卡布局 市場看好明年營運前景",
-"title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/11074/9964745",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [],
-"latest": "2026-12-27T15:32+08:00",
-"last_seen": "2026-12-27T08:46+00:00",
 "pre_fix": true
 },
 {
@@ -7621,28 +7985,6 @@
 "codes": [],
 "latest": "2026-12-27T18:21+00:00",
 "last_seen": "2026-12-28T05:02+00:00",
-"pre_fix": true
-},
-{
-"id": "J12271532-000",
-"first_seen": "2026-12-27T07:32+00:00",
-"boot": null,
-"keys": [
-"中信11度蟬聯前十大「台灣最佳國際品牌」品牌價值達8.06億美元、年增17％",
-"中國信託11度蟬聯前十大「台灣最佳國際品牌」品牌價值8.06億美元"
-],
-"ver": 0,
-"hist": [],
-"title": "中信11度蟬聯前十大「台灣最佳國際品牌」 品牌價值達8.06億美元、年增17％",
-"title_en": null,
-"src": "工商時報",
-"u": "https://www.ctee.com.tw/news/20261227700472-430304",
-"score": 16,
-"official": false,
-"n_src": 2,
-"codes": [],
-"latest": "2026-12-27T15:30+08:00",
-"last_seen": "2026-12-27T08:46+00:00",
 "pre_fix": true
 },
 {
@@ -11832,7 +12174,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T21:45+08:00",
-"last_seen": "2026-12-29T08:42+00:00",
+"last_seen": "2026-12-29T09:02+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
