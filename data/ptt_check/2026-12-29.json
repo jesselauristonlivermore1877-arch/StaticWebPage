@@ -1,17 +1,17 @@
 {
  "date": "2026-12-29",
- "asof": "2026-12-29T16:03+00:00",
+ "asof": "2026-12-29T21:58+00:00",
  "rule": "PTT Stock 當天 ≥50 推（爆＝100）逐篇對 市場快訊／產業訊息（當天 00:00～隔天 12:00 台北每一版）／熱度榜前 10；三處都沒有＝red（只算 [新聞][情報][公告][轉錄][爆料]，心得、閒聊、標的、請益照列不標紅）。對到＝去分類標頭後二元字相似 ≥ 0.30，或同代號／公司名且相似 ≥ 0.15；產業訊息 rg ≤ 30 算前段",
  "sources": {
   "ptt": "PTT Stock 翻 5 頁抓 62 篇；complete=True",
-  "flash_versions": 65,
+  "flash_versions": 77,
   "flash_history": true,
-  "news_versions": 39,
+  "news_versions": 46,
   "news_history": true,
   "heat": null,
   "heat_complete": null
  },
- "count": 16,
+ "count": 17,
  "red": 7,
  "items": [
   {
@@ -97,7 +97,7 @@
   {
    "title": "[新聞] 把用戶當賊防的 Claude：開始偷偷對你的",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798538618.A.781.html",
-   "push": 65,
+   "push": 67,
    "flash": {
     "hit": false
    },
@@ -150,7 +150,7 @@
   {
    "title": "[新聞] 普發現金改發消費券？許舒博轉述卓揆認可",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798535362.A.61B.html",
-   "push": 90,
+   "push": 94,
    "flash": {
     "hit": false
    },
@@ -169,18 +169,22 @@
    "red": false
   },
   {
-   "title": "[新聞] 大賣空 Michael Burry：AI泡沫已破",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798550431.A.DAB.html",
-   "push": 58,
+   "title": "[新聞] Anthropic被曝在Claude隱藏掃描軟體！詳",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798546955.A.173.html",
+   "push": 66,
    "flash": {
-    "hit": false
+    "hit": true,
+    "title": "Claude偷查用戶電腦惹眾怒！Anthropic急喊停、刪資料 資安大老酸：信任一桶一桶流失",
+    "sim": 0.4,
+    "imp": 40.0,
+    "src": "cnyes_api"
    },
    "news": {
     "hit": true,
-    "title": "Michael Burry Spots a Big Problem With Nvidia Stock",
-    "sim": 0.355,
-    "rg": 344,
-    "rk": 2,
+    "title": "Anthropic被曝在Claude隱藏掃描軟體！詳細蒐集用戶設備資訊",
+    "sim": 0.842,
+    "rg": null,
+    "rk": null,
     "front": false
    },
    "heat": {
@@ -190,16 +194,16 @@
    "red": false
   },
   {
-   "title": "[新聞] Anthropic被曝在Claude隱藏掃描軟體！詳",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798546955.A.173.html",
-   "push": 55,
+   "title": "[新聞] 大賣空 Michael Burry：AI泡沫已破",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798550431.A.DAB.html",
+   "push": 65,
    "flash": {
     "hit": false
    },
    "news": {
     "hit": true,
-    "title": "Anthropic被曝在Claude隱藏掃描軟體！詳細蒐集用戶設備資訊",
-    "sim": 0.842,
+    "title": "Michael Burry’s New Broadcom (AVGO) Bet Could Be Timely",
+    "sim": 0.373,
     "rg": null,
     "rk": null,
     "front": false
@@ -224,6 +228,26 @@
     "rg": null,
     "rk": null,
     "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[情報] 115年12月29日信用交易統計",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798550326.A.24F.html",
+   "push": 50,
+   "flash": {
+    "hit": true,
+    "title": "界霖（5285）澄清115年12月26日經濟日報B01報導之新聞內容",
+    "sim": 0.304,
+    "imp": 45.0,
+    "src": "mops_material"
+   },
+   "news": {
+    "hit": false
    },
    "heat": {
     "hit": false
