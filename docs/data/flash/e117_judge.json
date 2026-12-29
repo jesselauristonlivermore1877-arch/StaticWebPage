@@ -1,20 +1,20 @@
 {
-"asof": "2026-12-29T14:22+00:00",
+"asof": "2026-12-29T14:38+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。判讀時間＝真的判讀的那一刻；只有出現新事實（官方說明、新數字、新點名公司、命中別的規則）才改判，ver+1、原因在 judge_change、舊版留 hist；這份留判讀過的 14 天、沒判讀的 2 天，pre_fix＝12-28 修正前的舊紀錄（打分另計）。boot＝影子開跑當下已在的卡（事後打分不算）。",
 "count": {
-"events": 348,
-"judged": 143,
+"events": 352,
+"judged": 144,
 "tg_candidate": 2,
-"new": 0,
+"new": 4,
 "rejudged": 0,
 "dup": 0
 },
 "by_rule": {
 "R00": {
-"n": 80,
+"n": 81,
 "dir": {
-"unknown": 80
+"unknown": 81
 }
 },
 "R10": {
@@ -74,6 +74,124 @@
 },
 "events": [
 {
+"id": "J12292238-000",
+"first_seen": "2026-12-29T14:38+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"8-K - Alphabet Inc. (0001652044) (Filer)"
+],
+"facts": [
+"官方說明"
+],
+"title": "8-K - Alphabet Inc. (0001652044) (Filer)",
+"title_en": null,
+"src": "SEC",
+"u": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm",
+"keys": [
+"8-K-AlphabetInc.(0001652044)(Filer)"
+],
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [],
+"latest": "2026-12-29T09:24-05:00",
+"last_seen": "2026-12-29T14:38+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-29T14:38+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12292238-001",
+"first_seen": "2026-12-29T14:38+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"卓榮泰：食安無從打折　強化農產品農藥殘留源頭管理"
+],
+"facts": [],
+"title": "卓榮泰：食安無從打折　強化農產品農藥殘留源頭管理",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/7307/9969230",
+"keys": [
+"卓榮泰：食安無從打折強化農產品農藥殘留源頭管理",
+"守護國人年節飲食安全！卓榮泰：強化農產品農藥殘留源頭管理"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-29T14:03+00:00",
+"last_seen": "2026-12-29T14:38+00:00"
+},
+{
+"id": "J12292238-002",
+"first_seen": "2026-12-29T14:38+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"Oil steadies as US-Iran talks remain deadlocked, West Asia shipping risks persist"
+],
+"facts": [],
+"title": "Oil steadies as US-Iran talks remain deadlocked, West Asia shipping risks persist",
+"title_en": null,
+"src": "CNBC",
+"u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNNE4yVGdDSW14ekpWODVRcl9nV2hPNDR6TVlpUGpJM0diWmVPbklKV2JZc3otcThEZEowMTg0OFFfYkJOeXU4QmcyNjdFQVV1UDdKOHhxdmFJZ29hR21ObzBzQTJjcmdYRFVSRHBqYTA4QXotLUNHWXBGS19LYXZ4QjlBdHZhLWlfc3h6X3YzREtxaUtHTzY3WXJ0UWtnS2J0Rnc3UUpNbmJDM1QyY2h0SnBJYVRPUFRIVmFiZ1ZwN1VJSFk3VlgtY0VYbkRjbGtrR3hXMmt5bTVDUdIB3wFBVV95cUxNMzREbm5CR2ZjcWlndXdkMmZSOGJRUWlyNDJEY2g0bjZSNVBYLXdzMFJ0aWliS2p1MjFjLVRzTDdobTdYbjh3TUhub2VOWUE3TWlxNmFaMEpaU0FYOWwybGVQa2RYdjZzZ25la3owTS1QQTFzWHktcmhRcVpla0g0eXpfRWxrTERGdzRIdllCYl9HR3daTkNJQmpRcGtoaEcyZjVJS2lqZ2hqRGFsbnJnZ1RvMlFfbTJscFpZcV9KSTNkNUlrblM0RzFueUt5YmFRMUpfd2JxU2tZUXk1THdr?oc=5",
+"keys": [
+"MostGulfboursesrisedespiteU.S.-Irantensi",
+"OilsteadiesasHormuzshippingriskspersist,",
+"OilsteadiesasUS-Irantalksremaindeadlocke"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-29T13:51+00:00",
+"last_seen": "2026-12-29T14:38+00:00"
+},
+{
+"id": "J12292238-003",
+"first_seen": "2026-12-29T14:38+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"US launches 'precision strike' against Cuba, stock futures fall"
+],
+"facts": [],
+"title": "US launches 'precision strike' against Cuba, stock futures fall",
+"title_en": null,
+"src": "Yahoo Finance",
+"u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWTdiTHhtaUlYNjVISm16bEh3WWlyVk9ELU1sY1h3am9aREc0eGVVaTJITDdHRkNXVU5DcjdTeUNiWktCa3BfakZjQVI1QWZUZmU0WUp3WDdodTY1dWw2elMxV1FPVlNjSHJCaWg0M0R4cV9JY21IaTJsbktlWlVvV2c4LV9XTVBRaXpnT3RmbWh5Qy01aDBCVEQ2d3p2N1cyU2Jic1hWZ3ZudHI3RmxJaVUwMXZnTDhf?oc=5",
+"keys": [
+"TrumplaunchesairstrikesintoCuba",
+"USStockFuturesDipAmidAIChipTension,USStr",
+"USlaunches'precisionstrike'againstCuba,s"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-29T13:41+00:00",
+"last_seen": "2026-12-29T14:38+00:00"
+},
+{
 "id": "J12292132-000",
 "first_seen": "2026-12-29T13:32+00:00",
 "boot": null,
@@ -100,7 +218,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-29T13:22+00:00",
-"last_seen": "2026-12-29T14:22+00:00"
+"last_seen": "2026-12-29T14:38+00:00"
 },
 {
 "id": "J12292117-000",
@@ -126,7 +244,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-29T21:12+08:00",
-"last_seen": "2026-12-29T14:22+00:00"
+"last_seen": "2026-12-29T14:38+00:00"
 },
 {
 "id": "J12292117-001",
@@ -226,7 +344,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-29T12:10+08:00",
-"last_seen": "2026-12-29T14:22+00:00"
+"last_seen": "2026-12-29T14:38+00:00"
 },
 {
 "id": "J12292017-000",
@@ -256,7 +374,7 @@
 "2882"
 ],
 "latest": "2026-12-29T11:45+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -309,7 +427,7 @@
 "4958"
 ],
 "latest": "2026-12-29T19:01+08:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -445,7 +563,7 @@
 "7810"
 ],
 "latest": "2026-12-29T12:35+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -580,7 +698,7 @@
 "5548"
 ],
 "latest": "2026-12-29T10:35+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -636,7 +754,7 @@
 "3290"
 ],
 "latest": "2026-12-29T10:31+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -708,18 +826,19 @@
 "keys": [
 "凱基金公告本公司董事會決議向金融監督管理委員會申請同意廢止現金增資發行新股案-頭",
 "凱基金（2883）公告本公司董事會決議向金融監督管理委員會申請同意廢止現金增資發",
+"台股重挫拖累凱基金董事會決議申請廢止現增案",
 "市場波動大！凱基金董事會申請廢止216億現增維護股東權益",
 "維護股東權益凱基金董事會決議申請廢止現增案",
 "資本市場劇烈變化凱基金控董事會決議申請廢止7.2億股現增案"
 ],
 "score": 40,
 "official": false,
-"n_src": 5,
+"n_src": 6,
 "codes": [
 "2883"
 ],
-"latest": "2026-12-29T10:22+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"latest": "2026-12-29T13:58+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -798,7 +917,7 @@
 "3704"
 ],
 "latest": "2026-12-29T09:50+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -961,7 +1080,7 @@
 "3260"
 ],
 "latest": "2026-12-29T10:16+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1039,7 +1158,7 @@
 "6876"
 ],
 "latest": "2026-12-29T09:24+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1231,7 +1350,7 @@
 "7815"
 ],
 "latest": "2026-12-29T08:56+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1283,7 +1402,7 @@
 "8234"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1336,7 +1455,7 @@
 "6588"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1389,7 +1508,7 @@
 "6245"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1441,7 +1560,7 @@
 "4174"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1493,7 +1612,7 @@
 "7823"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1545,7 +1664,7 @@
 "5388"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1681,7 +1800,7 @@
 "8345"
 ],
 "latest": "2026-12-29T08:14+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1739,7 +1858,7 @@
 "2356"
 ],
 "latest": "2026-12-29T10:55+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1796,7 +1915,7 @@
 "3045"
 ],
 "latest": "2026-12-29T10:48+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1843,7 +1962,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-29T01:47+00:00",
-"last_seen": "2026-12-29T14:22+00:00"
+"last_seen": "2026-12-29T14:38+00:00"
 },
 {
 "id": "J12291532-001",
@@ -1867,7 +1986,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-29T00:35+00:00",
-"last_seen": "2026-12-29T14:22+00:00"
+"last_seen": "2026-12-29T14:38+00:00"
 },
 {
 "id": "J12291532-002",
@@ -1893,7 +2012,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T21:04+00:00",
-"last_seen": "2026-12-29T14:22+00:00"
+"last_seen": "2026-12-29T14:38+00:00"
 },
 {
 "id": "J12291532-003",
@@ -1917,7 +2036,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T04:13+00:00",
-"last_seen": "2026-12-29T14:22+00:00"
+"last_seen": "2026-12-29T14:38+00:00"
 },
 {
 "id": "J12291517-000",
@@ -1942,7 +2061,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-29T02:47+08:00",
-"last_seen": "2026-12-29T14:22+00:00"
+"last_seen": "2026-12-29T14:38+00:00"
 },
 {
 "id": "J12291517-001",
@@ -2163,7 +2282,7 @@
 "3045"
 ],
 "latest": "2026-12-29T10:18+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2353,7 +2472,7 @@
 "8131"
 ],
 "latest": "2026-12-29T10:35+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2488,7 +2607,7 @@
 "2374"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2543,7 +2662,7 @@
 "2211"
 ],
 "latest": "2026-12-29T05:39+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2840,7 +2959,7 @@
 "6706"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2884,16 +3003,17 @@
 "src": "公開資訊觀測站",
 "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
 "keys": [
+"豐祥-KY澄清媒體報導-頭條新聞-新聞",
 "豐祥-KY（5288）澄清媒體報導"
 ],
-"score": 64,
+"score": 56,
 "official": true,
-"n_src": 1,
+"n_src": 2,
 "codes": [
 "5288"
 ],
-"latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"latest": "2026-12-29T02:14+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3055,7 +3175,7 @@
 "2330"
 ],
 "latest": "2026-12-29T11:02+08:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3110,7 +3230,7 @@
 "9917"
 ],
 "latest": "2026-12-29T01:54+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3252,7 +3372,7 @@
 "6488"
 ],
 "latest": "2026-12-29T13:36+08:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -3306,7 +3426,7 @@
 "6697"
 ],
 "latest": "2026-12-29T20:36+08:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3362,7 +3482,7 @@
 "2603"
 ],
 "latest": "2026-12-29T01:16+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3415,7 +3535,7 @@
 "2330"
 ],
 "latest": "2026-12-29T08:10+08:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3531,7 +3651,7 @@
 "2211"
 ],
 "latest": "2026-12-28T22:44+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4001,7 +4121,7 @@
 "2492"
 ],
 "latest": "2026-12-29T13:01+08:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4059,7 +4179,7 @@
 "3026"
 ],
 "latest": "2026-12-29T03:00+08:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4369,7 +4489,7 @@
 "2301"
 ],
 "latest": "2026-12-29T10:16+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4420,7 +4540,7 @@
 "5351"
 ],
 "latest": "2026-12-29T10:16+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4472,7 +4592,7 @@
 "2474"
 ],
 "latest": "2026-12-29T10:16+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4531,7 +4651,7 @@
 "4979"
 ],
 "latest": "2026-12-28T21:24+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -4664,7 +4784,7 @@
 "7879"
 ],
 "latest": "2026-12-29T08:56+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4773,7 +4893,7 @@
 "3045"
 ],
 "latest": "2026-12-29T18:29+08:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -5157,7 +5277,7 @@
 "2330"
 ],
 "latest": "2026-12-29T11:05+08:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5515,7 +5635,7 @@
 "3443"
 ],
 "latest": "2026-12-29T07:03+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -5594,7 +5714,7 @@
 "7915"
 ],
 "latest": "2026-12-29T08:56+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5646,7 +5766,7 @@
 "7849"
 ],
 "latest": "2026-12-29T08:56+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6023,7 +6143,7 @@
 "2059"
 ],
 "latest": "2026-12-29T10:35+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -6332,7 +6452,7 @@
 "5285"
 ],
 "latest": "2026-12-28T03:39+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6383,7 +6503,7 @@
 "2330"
 ],
 "latest": "2026-12-29T13:20+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6519,7 +6639,7 @@
 "2351"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6569,7 +6689,7 @@
 "6515"
 ],
 "latest": "2026-12-28T03:09+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6618,7 +6738,7 @@
 "7427"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6814,7 +6934,7 @@
 "3596"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -7712,7 +7832,7 @@
 "2344"
 ],
 "latest": "2026-12-28T14:20+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -7873,7 +7993,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-28T11:56+00:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -12566,7 +12686,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T21:45+08:00",
-"last_seen": "2026-12-29T14:22+00:00",
+"last_seen": "2026-12-29T14:38+00:00",
 "j": {
 "judge_dir": "mixed",
 "judge_dir_zh": "多空交雜",
