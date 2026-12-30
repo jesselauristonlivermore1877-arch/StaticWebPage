@@ -1,26 +1,26 @@
 {
-"asof": "2026-12-30T01:12+00:00",
+"asof": "2026-12-30T01:27+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。判讀時間＝真的判讀的那一刻；只有出現新事實（官方說明、新數字、新點名公司、命中別的規則）才改判，ver+1、原因在 judge_change、舊版留 hist；這份留判讀過的 14 天、沒判讀的 2 天，pre_fix＝12-28 修正前的舊紀錄（打分另計）。boot＝影子開跑當下已在的卡（事後打分不算）。",
 "count": {
-"events": 343,
-"judged": 152,
+"events": 342,
+"judged": 153,
 "tg_candidate": 2,
-"new": 2,
+"new": 1,
 "rejudged": 0,
 "dup": 0
 },
 "by_rule": {
+"R00": {
+"n": 86,
+"dir": {
+"unknown": 86
+}
+},
 "R09": {
 "n": 10,
 "dir": {
 "neutral": 10
-}
-},
-"R00": {
-"n": 85,
-"dir": {
-"unknown": 85
 }
 },
 "R03+R14": {
@@ -74,13 +74,68 @@
 },
 "events": [
 {
+"id": "J12300927-000",
+"first_seen": "2026-12-30T01:27+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"普鴻法說會／深化自主研發 聚焦 PQC、資安國造及虛擬資產"
+],
+"facts": [
+"點名 普鴻"
+],
+"title": "普鴻法說會／深化自主研發 聚焦 PQC、資安國造及虛擬資產",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5612/9969205",
+"keys": [
+"《資服股》普鴻明年聚焦PQC、資安國造及虛擬資產拚搶1成PQC市場",
+"普鴻法說會／深化自主研發聚焦PQC、資安國造及虛擬資產",
+"普鴻法說會／聚焦PQC、資安國造市場2027營運動能再升溫",
+"普鴻法說會／聚焦PQC、資安國造市場2027營運動能再升溫|科技產業|產經"
+],
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"6590"
+],
+"latest": "2026-12-30T08:10+08:00",
+"last_seen": "2026-12-30T01:27+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "6590",
+"name": "普鴻",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-30T01:27+00:00",
+"judge_horizon": "intraday",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
 "id": "J12300912-000",
 "first_seen": "2026-12-30T01:12+00:00",
 "boot": null,
 "ver": 1,
 "hist": [],
 "heads": [
-"美軍轟古巴台股不跌反漲！早盤漲逾600點　台積電2150元開出"
+"美軍轟古巴台股不跌反漲！早盤漲逾600點　台積電2150元開出",
+"台股大反彈逾900點！台積電炸167億成交額盤中漲破20元　聯發科被「這檔逼漲停股」擊敗：…投信作帳行情發酵"
 ],
 "facts": [
 "數字 2150元",
@@ -92,14 +147,14 @@
 "src": "Yahoo 股市",
 "u": "https://tw.news.yahoo.com/%E7%BE%8E%E8%BB%8D%E8%BD%9F%E5%8F%A4%E5%B7%B4%E5%8F%B0%E8%82%A1%E4%B8%8D%E8%B7%8C%E5%8F%8D%E6%BC%B2-%E6%97%A9%E7%9B%A4%E6%BC%B2%E9%80%BE600%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB2150%E5%85%83%E9%96%8B%E5%87%BA-012312781.html",
 "keys": [
+"AI、美債、古巴多重利空夾擊！美股收黑台積電ADR跌近1.6%",
 "今日台股》台積電回神漲20元！台股終場漲904點創意、川湖上演股后爭霸戰",
 "台指期夜盤崩跌近300點！美股4大指數開低狹幅震盪費半跌1%、台積電ADR下滑0",
 "台股大反彈逾900點！台積電炸167億成交額盤中漲破20元聯發科被「這檔逼漲停股",
 "台股收盤／大漲904點收38,774點漲幅2.38%台積電漲20元、電子股走強",
-"台股開高一度漲逾500點！台積電領軍五大權值股反攻信驊觸及萬元關卡",
 "快訊／台股漲904點穩住3萬8！台積電收2140元聯發科、台達電雙雙飆逾5％",
 "快訊／美股開盤費半、那指、台積電ADR小跌台指期夜盤39K拉鋸戰",
-"美軍轟古巴台股不跌反漲！早盤漲逾600點台積電2150元開出"
+"美股科技股賣壓持續！費半重挫190點、台積電ADR摔1.56%台指期夜盤跌370"
 ],
 "score": 40,
 "official": false,
@@ -110,8 +165,8 @@
 "2454",
 "3443"
 ],
-"latest": "2026-12-30T01:07+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"latest": "2026-12-30T01:14+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -184,7 +239,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-30T01:01+00:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12300857-000",
@@ -208,7 +263,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-29T16:05+08:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12300857-001",
@@ -233,7 +288,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-30T00:27+00:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12300857-002",
@@ -259,7 +314,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-30T00:05+00:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12300857-003",
@@ -285,7 +340,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-30T00:02+00:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12300857-004",
@@ -310,7 +365,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-30T00:01+00:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12300832-000",
@@ -340,7 +395,7 @@
 "2357"
 ],
 "latest": "2026-12-30T08:24+08:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -389,7 +444,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-30T08:00+08:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12300817-001",
@@ -442,7 +497,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-29T23:50+00:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12300733-000",
@@ -500,7 +555,7 @@
 "2330"
 ],
 "latest": "2026-12-29T08:16+08:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -604,7 +659,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-30T03:05+08:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12300317-000",
@@ -628,7 +683,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-30T03:00+08:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12300317-001",
@@ -682,7 +737,7 @@
 "2412"
 ],
 "latest": "2026-12-30T01:21+08:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -893,7 +948,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-29T15:56+08:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12300017-001",
@@ -928,7 +983,7 @@
 "2330"
 ],
 "latest": "2026-12-30T00:29+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1056,7 +1111,7 @@
 "2454"
 ],
 "latest": "2026-12-29T15:05+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -1163,7 +1218,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-29T09:24-05:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1410,7 +1465,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-29T12:10+08:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12292017-000",
@@ -1442,7 +1497,7 @@
 "2882"
 ],
 "latest": "2026-12-29T21:30+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1495,7 +1550,7 @@
 "4958"
 ],
 "latest": "2026-12-29T19:01+08:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1631,7 +1686,7 @@
 "7810"
 ],
 "latest": "2026-12-29T12:35+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -1766,7 +1821,7 @@
 "5548"
 ],
 "latest": "2026-12-29T10:35+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1822,7 +1877,7 @@
 "3290"
 ],
 "latest": "2026-12-29T10:31+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -1908,7 +1963,7 @@
 "2883"
 ],
 "latest": "2026-12-29T21:11+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1987,7 +2042,7 @@
 "3704"
 ],
 "latest": "2026-12-29T09:50+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2151,7 +2206,7 @@
 "3260"
 ],
 "latest": "2026-12-29T10:16+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2229,7 +2284,7 @@
 "6876"
 ],
 "latest": "2026-12-29T09:24+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2422,7 +2477,7 @@
 "7815"
 ],
 "latest": "2026-12-29T16:46+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2474,7 +2529,7 @@
 "8234"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2527,7 +2582,7 @@
 "6588"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2580,7 +2635,7 @@
 "6245"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2632,7 +2687,7 @@
 "4174"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2684,7 +2739,7 @@
 "7823"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2736,7 +2791,7 @@
 "5388"
 ],
 "latest": "2026-12-29T08:20+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2818,7 +2873,7 @@
 "6599"
 ],
 "latest": "2026-12-30T00:00+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2900,7 +2955,7 @@
 "8345"
 ],
 "latest": "2026-12-29T08:14+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2958,7 +3013,7 @@
 "2356"
 ],
 "latest": "2026-12-30T02:02+08:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3016,7 +3071,7 @@
 "3045"
 ],
 "latest": "2026-12-30T03:00+08:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3063,7 +3118,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-29T01:47+00:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12291532-001",
@@ -3087,7 +3142,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-29T00:35+00:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12291532-002",
@@ -3161,7 +3216,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-28T18:47+00:00",
-"last_seen": "2026-12-30T01:12+00:00"
+"last_seen": "2026-12-30T01:27+00:00"
 },
 {
 "id": "J12291517-001",
@@ -3386,7 +3441,7 @@
 "3045"
 ],
 "latest": "2026-12-29T10:18+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3578,7 +3633,7 @@
 "8131"
 ],
 "latest": "2026-12-29T10:35+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -3713,7 +3768,7 @@
 "2374"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3769,7 +3824,7 @@
 "2211"
 ],
 "latest": "2026-12-29T17:46+08:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4071,7 +4126,7 @@
 "6706"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4124,7 +4179,7 @@
 "5288"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4287,7 +4342,7 @@
 "2330"
 ],
 "latest": "2026-12-29T22:10+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4342,7 +4397,7 @@
 "9917"
 ],
 "latest": "2026-12-29T01:54+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4430,7 +4485,7 @@
 "6488"
 ],
 "latest": "2026-12-29T13:36+08:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -4545,7 +4600,7 @@
 "6697"
 ],
 "latest": "2026-12-30T03:00+08:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4601,7 +4656,7 @@
 "2603"
 ],
 "latest": "2026-12-29T01:16+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4655,7 +4710,7 @@
 "2330"
 ],
 "latest": "2026-12-29T22:55+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4772,7 +4827,7 @@
 "2211"
 ],
 "latest": "2026-12-30T02:27+08:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5605,7 +5660,7 @@
 "2301"
 ],
 "latest": "2026-12-29T10:16+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5656,7 +5711,7 @@
 "5351"
 ],
 "latest": "2026-12-29T10:16+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5708,7 +5763,7 @@
 "2474"
 ],
 "latest": "2026-12-29T10:16+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5902,7 +5957,7 @@
 "7879"
 ],
 "latest": "2026-12-29T16:46+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6832,7 +6887,7 @@
 "7915"
 ],
 "latest": "2026-12-29T16:46+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6884,7 +6939,7 @@
 "7849"
 ],
 "latest": "2026-12-29T16:46+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -7261,7 +7316,7 @@
 "2059"
 ],
 "latest": "2026-12-29T10:35+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -7621,7 +7676,7 @@
 "2330"
 ],
 "latest": "2026-12-29T13:20+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -7855,7 +7910,7 @@
 "7427"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -8051,7 +8106,7 @@
 "3596"
 ],
 "latest": "2026-12-29T05:09+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -8752,7 +8807,7 @@
 "2344"
 ],
 "latest": "2026-12-28T14:20+00:00",
-"last_seen": "2026-12-30T01:12+00:00",
+"last_seen": "2026-12-30T01:27+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -9352,28 +9407,6 @@
 "台灣超越中國成美國第3大進口來源 近一年達9.7兆元"
 ],
 "facts": []
-},
-{
-"id": "J12270912-001",
-"first_seen": "2026-12-27T01:12+00:00",
-"boot": null,
-"keys": [
-"川普擬對古巴動武！美軍逾10架空中加油機抵佛州",
-"川普考慮對古巴動武美媒：美軍10多架空中加油機抵佛羅里達州"
-],
-"ver": 0,
-"hist": [],
-"title": "川普考慮對古巴動武　美媒：美軍10多架空中加油機抵佛羅里達州",
-"title_en": null,
-"src": "新頭殼",
-"u": "https://newtalk.tw/news/view/2026-12-27/1078916",
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-27T07:40+08:00",
-"last_seen": "2026-12-28T01:22+00:00",
-"pre_fix": true
 },
 {
 "id": "J12270802-000",
@@ -11255,56 +11288,6 @@
 "tg_candidate": false,
 "score_after": null
 },
-"pre_fix": true
-},
-{
-"id": "J12250012-010",
-"first_seen": "2026-12-24T16:12+00:00",
-"boot": null,
-"keys": [
-"'Thesilencefrightensus':Ceasefirebringsu",
-"1killedinKyivasRussia,Ukrainereportrenew",
-"2killedasRussia,Ukrainereportrenewedstri",
-"AUS-brokeredChristmastrucebeginsbetweenR",
-"AftermathofRussianattackonUkraineafterCh",
-"AheadofHolidayTruce,RussiaPummelsUkraine",
-"BatteredUkraineCityEntersChristmasTruceW",
-"BesiegedUkraineCityEntersChristmasTruceW",
-"ChristmasEveTravelChallenges,2026Holiday",
-"ChristmasTruceinUkraineMostlyHolds,SoFar",
-"ChristmasceasefirewithUkrainegenerally'b",
-"ChristmasstarslightupKyivashundredsmarch",
-"ChristmastrucebetweenRussiaandUkrainecom",
-"ChristmastrucebetweenRussiaandUkraineend",
-"Christmastrucetakeseffectinwar-wearyUkra",
-"Christmastrucetakesholdinwar-wearyUkrain",
-"EUCOMsaysUkraine-Russiaceasefireholdingo",
-"Holidaytravelfacesmajorchaos.And,tempora",
-"Hoursintoholidayceasefire,UkraineandRuss",
-"KremlinsaysRussiawillsticktoholidaycease",
-"Kremlinsaysnodiscussionshavetakenplaceab",
-"KyivhitbymissilesafterChristmasceasefire",
-"KyivhitwithmissilesshortlyafterChristmas",
-"MayorsaysmissilesstruckKyivafterChristma",
-"Newshour|RussiaresumesstrikesacrossUkrai",
-"PODCAST:Ukrainetruceends,USwarshipoffCub",
-"PopepraysforChristmaspeaceasUkrainetruce",
-"ResidentialbuildinginUkrainiancityofKher",
-"Russia,Ukrainecontinueswappingaccusation",
-"Russia,Ukraineexchangebodiesof273soldier"
-],
-"ver": 0,
-"hist": [],
-"title": "Residential building in Ukrainian city of Kherson hit by Russian strike despite Christmas ceasefire",
-"title_en": null,
-"src": "美聯社",
-"u": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQS1VVdXZxbFlkRUVrelFoU3k2NHlibXFCekVUNFlaY1N2NlZ4d3QtaGEyU2tHMXR1TWlVRTdzOG90cm5heFR2ejItNHB5dFJzYzFseXAwd2ZFZ0ZUc2ZfN0FiTHJDLW0yckU3Qy1Oa2dZR1FMS2J3OXJ0dFhJeFJRR1ZSYWpESWpZb2hvNC1mYk02S0Vsc1NKdjNVd0lIbkFfZTgwQVhNUExyLTh2QVZZemtaZ2RidVNJU0J3UXlQVUxRYzMtWm1UakxGWUhKbzFSeC1ES19tek9NNExZWHZLTU4yRmQtRWhtc2N4MXBR?oc=5",
-"score": 20,
-"official": false,
-"n_src": 9,
-"codes": [],
-"latest": "2026-12-26T19:18+00:00",
-"last_seen": "2026-12-28T01:22+00:00",
 "pre_fix": true
 },
 {
