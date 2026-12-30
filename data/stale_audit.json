@@ -1,8 +1,9 @@
 {
- "asof": "2026-12-30 18:15",
+ "asof": "2026-12-30 19:09",
  "first_stale": {
   "docs/data/pick_edm.json#aetf_c_ETF27|EDM 主動式 ETF 推估成本・ETF27・復華台灣新星式ETF基金〔aetf_c_ETF27〕": "2026-12-28",
-  "docs/data/pick_edm.json#aetf_h_ETF27|EDM 主動式 ETF 依基金・ETF27・復華台灣新星式ETF基金〔aetf_h_ETF27〕": "2026-12-28"
+  "docs/data/pick_edm.json#aetf_h_ETF27|EDM 主動式 ETF 依基金・ETF27・復華台灣新星式ETF基金〔aetf_h_ETF27〕": "2026-12-28",
+  "docs/data/pick_edm.json#aetf_h_00415A|EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕": "2026-12-30"
  },
  "rows": [
   {
@@ -935,11 +936,11 @@
   {
    "name": "內部人申報",
    "path": "docs/data/insider.json",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml／backfill_insider.yml insider.py",
    "who": "雲端",
@@ -953,11 +954,11 @@
   {
    "name": "內部人最新申報",
    "path": "docs/data/insider_new.json",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml insider.py",
    "who": "雲端",
@@ -1516,11 +1517,11 @@
   {
    "name": "主動 ETF 持股 00984A",
    "path": "docs/data/pcf/00984A",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
    "who": "雲端",
@@ -1660,11 +1661,11 @@
   {
    "name": "主動 ETF 持股 00993A",
    "path": "docs/data/pcf/00993A",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
    "who": "雲端",
@@ -2757,11 +2758,11 @@
   {
    "name": "EDM 主動式 ETF・00984A・安聯台灣高息〔aetf_f_00984A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00984A",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -2928,11 +2929,11 @@
   {
    "name": "EDM 主動式 ETF・00993A・安聯台灣〔aetf_f_00993A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00993A",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -3251,12 +3252,12 @@
   {
    "name": "EDM 主動式 ETF 依基金・00415A・群益核心50〔aetf_h_00415A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00415A",
-   "date": "2026-12-30",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 0,
-   "lag_td": 0,
-   "days": 0,
-   "stale": false,
+   "lag_td": 3,
+   "days": 7,
+   "stale": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
    "note": "",
@@ -3384,11 +3385,11 @@
   {
    "name": "EDM 主動式 ETF 依基金・00984A・安聯台灣高息〔aetf_h_00984A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00984A",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -3555,11 +3556,11 @@
   {
    "name": "EDM 主動式 ETF 依基金・00993A・安聯台灣〔aetf_h_00993A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00993A",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -4513,13 +4514,13 @@
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
-   "note": "今天核對沒過、沒出卡（上次通過 12-29）：IC設計 amt：margin.json 87077715977 ≠ 重算 88665736000；IC設計 d1：margin.json 446422201 ≠ 重算 467892200",
+   "note": "",
    "why": [],
-   "blocked": true,
+   "blocked": false,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": 1
+   "block_streak": null
   },
   {
    "name": "EDM 每日新聞・台股新聞〔news_tw〕",
@@ -7196,11 +7197,11 @@
   {
    "name": "EIA 每週原油庫存（官方 API；預覽 docs/preview/api_feeds/）",
    "path": "docs/data/api_feeds/eia_wpsr.json",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 api_feeds.yml tools/api_feeds.py eia（每小時 :41；公布後 3 小時內每班、平常 20 小時一次）",
    "who": "雲端",
@@ -8095,7 +8096,7 @@
    "warn_days": null
   }
  ],
- "n_stale": 2,
+ "n_stale": 3,
  "tg_day": "2026-12-30",
  "fp": {
   "insider_mp": {
