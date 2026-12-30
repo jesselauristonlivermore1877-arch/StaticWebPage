@@ -1,51 +1,19 @@
 {
  "date": "2026-12-29",
- "asof": "2026-12-29T21:58+00:00",
+ "asof": "2026-12-30T04:23+00:00",
  "rule": "PTT Stock 當天 ≥50 推（爆＝100）逐篇對 市場快訊／產業訊息（當天 00:00～隔天 12:00 台北每一版）／熱度榜前 10；三處都沒有＝red（只算 [新聞][情報][公告][轉錄][爆料]，心得、閒聊、標的、請益照列不標紅）。對到＝去分類標頭後二元字相似 ≥ 0.30，或同代號／公司名且相似 ≥ 0.15；產業訊息 rg ≤ 30 算前段",
  "sources": {
-  "ptt": "PTT Stock 翻 5 頁抓 62 篇；complete=True",
-  "flash_versions": 77,
+  "ptt": "PTT Stock 翻 5 頁抓 61 篇；complete=True",
+  "flash_versions": 97,
   "flash_history": true,
-  "news_versions": 46,
+  "news_versions": 58,
   "news_history": true,
-  "heat": null,
-  "heat_complete": null
+  "heat": "heat_2026-12-29.json",
+  "heat_complete": true
  },
- "count": 17,
- "red": 7,
+ "count": 18,
+ "red": 4,
  "items": [
-  {
-   "title": "[新聞] MyData近46萬戶個資外洩　數發部致歉、明",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798541867.A.5AA.html",
-   "push": 100,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": true
-  },
-  {
-   "title": "[新聞]【股市急凍1】台股還有誰在玩？散戶消失21",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798518069.A.BCE.html",
-   "push": 100,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": true
-  },
   {
    "title": "[情報] 115年12月29日 三大法人買賣金額統計表",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798528435.A.C62.html",
@@ -79,25 +47,9 @@
    "red": true
   },
   {
-   "title": "Re: [新聞]NVIDIA 宣告成為前沿 AI 模型公司 黃仁勳",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798512005.A.EFB.html",
-   "push": 80,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": true
-  },
-  {
-   "title": "[新聞] 把用戶當賊防的 Claude：開始偷偷對你的",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798538618.A.781.html",
-   "push": 67,
+   "title": "[新聞] 黃立成認了慘賠不只11億！交易帳戶僅剩13",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798555444.A.5F8.html",
+   "push": 66,
    "flash": {
     "hit": false
    },
@@ -127,6 +79,45 @@
    "red": true
   },
   {
+   "title": "[新聞] MyData近46萬戶個資外洩　數發部致歉、明",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798541867.A.5AA.html",
+   "push": 100,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "近46萬戶個資疑外洩賴士葆呼籲賴總統換數發部長",
+    "sim": 0.429,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞]【股市急凍1】台股還有誰在玩？散戶消失21",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798518069.A.BCE.html",
+   "push": 100,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": false
+   },
+   "heat": {
+    "hit": true,
+    "rank": 1,
+    "topic": "台股"
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
    "title": "[新聞] 川普： Fed 是美國最危險敵人 非中國、俄",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798526625.A.D76.html",
    "push": 100,
@@ -142,7 +133,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 7,
+    "topic": "川普"
    },
    "newsy": true,
    "red": false
@@ -169,9 +162,32 @@
    "red": false
   },
   {
+   "title": "Re: [新聞]NVIDIA 宣告成為前沿 AI 模型公司 黃仁勳",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798512005.A.EFB.html",
+   "push": 81,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "黃仁勳CES前夕迎硬仗 NVIDIA遭爆客戶轉單動作積極",
+    "sim": 0.304,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": true,
+    "rank": 4,
+    "topic": "輝達"
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
    "title": "[新聞] Anthropic被曝在Claude隱藏掃描軟體！詳",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798546955.A.173.html",
-   "push": 66,
+   "push": 79,
    "flash": {
     "hit": true,
     "title": "Claude偷查用戶電腦惹眾怒！Anthropic急喊停、刪資料 資安大老酸：信任一桶一桶流失",
@@ -188,7 +204,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 3,
+    "topic": "claude"
    },
    "newsy": true,
    "red": false
@@ -196,7 +214,7 @@
   {
    "title": "[新聞] 大賣空 Michael Burry：AI泡沫已破",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798550431.A.DAB.html",
-   "push": 65,
+   "push": 70,
    "flash": {
     "hit": false
    },
@@ -209,7 +227,27 @@
     "front": false
    },
    "heat": {
+    "hit": true,
+    "rank": 2,
+    "topic": "AI"
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 把用戶當賊防的 Claude：開始偷偷對你的",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798538618.A.781.html",
+   "push": 69,
+   "flash": {
     "hit": false
+   },
+   "news": {
+    "hit": false
+   },
+   "heat": {
+    "hit": true,
+    "rank": 3,
+    "topic": "claude"
    },
    "newsy": true,
    "red": false
@@ -223,8 +261,8 @@
    },
    "news": {
     "hit": true,
-    "title": "12/29上市外資及陸資買超排行前20名",
-    "sim": 0.667,
+    "title": "12/29上市外資賣超排行前20名",
+    "sim": 0.741,
     "rg": null,
     "rk": null,
     "front": false
@@ -238,7 +276,7 @@
   {
    "title": "[情報] 115年12月29日信用交易統計",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798550326.A.24F.html",
-   "push": 50,
+   "push": 51,
    "flash": {
     "hit": true,
     "title": "界霖（5285）澄清115年12月26日經濟日報B01報導之新聞內容",
@@ -247,7 +285,12 @@
     "src": "mops_material"
    },
    "news": {
-    "hit": false
+    "hit": true,
+    "title": "12/29上市櫃大盤信用交易明細",
+    "sim": 0.345,
+    "rg": null,
+    "rk": null,
+    "front": false
    },
    "heat": {
     "hit": false
@@ -264,7 +307,7 @@
    },
    "news": {
     "hit": true,
-    "title": "12/29上市投信買超排行前20名",
+    "title": "12/29上市融券增加排行前20名",
     "sim": 0.308,
     "rg": null,
     "rk": null,
@@ -285,7 +328,7 @@
    },
    "news": {
     "hit": true,
-    "title": "12/29上市投信買超排行前20名",
+    "title": "12/29上市融券增加排行前20名",
     "sim": 0.308,
     "rg": null,
     "rk": null,
@@ -308,7 +351,9 @@
     "hit": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 5,
+    "topic": "築間／下市"
    },
    "newsy": false,
    "red": false
