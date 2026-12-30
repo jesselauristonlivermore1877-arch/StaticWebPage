@@ -1,5 +1,16 @@
 {
- "dead": {},
+ "dead": {
+  "2026-12-29": {
+   "gemini-3.8-flash": {
+    "at": "12-30 02:24",
+    "why": "{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: "
+   },
+   "gemini-3.7-flash": {
+    "at": "12-30 02:28",
+    "why": "{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: "
+   }
+  }
+ },
  "count": {
   "2026-12-20": {
    "gemini-3.8-flash": {
@@ -290,19 +301,29 @@
   },
   "2026-12-29": {
    "gemini-3.8-flash": {
-    "req": 6,
-    "tok": 14735
+    "req": 18,
+    "tok": 41671,
+    "e429": 1
    },
    "gemini-3.7-flash": {
-    "req": 1,
-    "tok": 15360
+    "req": 4,
+    "tok": 16602,
+    "e429": 1
+   },
+   "gemini-3.6-flash": {
+    "req": 3,
+    "tok": 7000
    }
   }
  },
  "tpm": [
   [
-   1798535298.0324786,
-   14735
+   1798597810.2272289,
+   2188
+  ],
+  [
+   1798597835.9478972,
+   2789
   ]
  ]
 }
