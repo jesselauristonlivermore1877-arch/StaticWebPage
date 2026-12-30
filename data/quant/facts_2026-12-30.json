@@ -1,9 +1,9 @@
 {
  "date": "2026-12-30",
  "data_date": "2026-12-30",
- "made": "2026-12-30T18:54+08:00",
- "built_at": "2026-12-30T18:43:48+08:00",
- "run": "52732849460",
+ "made": "2026-12-30T21:37+08:00",
+ "built_at": "2026-12-30T21:22:58+08:00",
+ "run": "52758515104",
  "rule": "量化統計日報只能引用這份檔裡的數字；雲端 quant_verify 逐一核對，對不上或出現禁用字眼整篇不顯示。",
  "src_dates": {
   "web_data.market.taiex": "2026-12-30",
@@ -12,7 +12,7 @@
   "web_data.breadth": "2026-12-30",
   "web_data.orders": "2026-12-30",
   "web_data.inst.summary": "2026-12-30",
-  "web_data.market.margin_balance": "2026-12-29",
+  "web_data.market.margin_balance": "2026-12-30",
   "web_data.elecfin": "2026-12-30",
   "web_data.screen.sector_score": "2026-12-30",
   "docs/data/rrg.json": "2026-12-30",
@@ -20,9 +20,7 @@
   "docs/data/disposal.json": "2026-12-30",
   "docs/data/etf_flow.json": "2026-12-29"
  },
- "skipped": {
-  "web_data.market.margin_balance": "來源資料日 2026-12-29 ≠ 資料日 2026-12-30"
- },
+ "skipped": {},
  "facts": [
   {
    "id": "taiex_close",
@@ -208,9 +206,9 @@
    "id": "inst_投信",
    "sec": "法人籌碼",
    "label": "投信買賣超",
-   "value": 14.9,
+   "value": 19.6,
    "unit": " 億元",
-   "text": "+14.9 億元",
+   "text": "+19.6 億元",
    "src": "web_data.inst.summary"
   },
   {
@@ -221,6 +219,15 @@
    "unit": " 億元",
    "text": "+64.0 億元",
    "src": "web_data.inst.summary"
+  },
+  {
+   "id": "margin_twse",
+   "sec": "信用交易",
+   "label": "上市融資餘額",
+   "value": 4202.7,
+   "unit": " 億元",
+   "text": "4202.7 億元",
+   "src": "web_data.market.margin_balance"
   },
   {
    "id": "elecfin",
