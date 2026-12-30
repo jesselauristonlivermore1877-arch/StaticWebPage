@@ -1,26 +1,26 @@
 {
-"asof": "2026-12-30T08:17+00:00",
+"asof": "2026-12-30T08:32+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。判讀時間＝真的判讀的那一刻；只有出現新事實（官方說明、新數字、新點名公司、命中別的規則）才改判，ver+1、原因在 judge_change、舊版留 hist；這份留判讀過的 14 天、沒判讀的 2 天，pre_fix＝12-28 修正前的舊紀錄（打分另計）。boot＝影子開跑當下已在的卡（事後打分不算）。",
 "count": {
-"events": 346,
-"judged": 171,
+"events": 348,
+"judged": 175,
 "tg_candidate": 4,
-"new": 2,
+"new": 4,
 "rejudged": 0,
 "dup": 0
 },
 "by_rule": {
+"R00": {
+"n": 100,
+"dir": {
+"unknown": 100
+}
+},
 "R07": {
 "n": 16,
 "dir": {
 "neg": 16
-}
-},
-"R00": {
-"n": 96,
-"dir": {
-"unknown": 96
 }
 },
 "R02": {
@@ -80,6 +80,216 @@
 },
 "events": [
 {
+"id": "J12301632-000",
+"first_seen": "2026-12-30T08:32+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"饗賓（7883）本公司股票初次上市前現金增資員工認購股款催繳公告"
+],
+"facts": [
+"官方說明",
+"點名 饗賓"
+],
+"title": "饗賓（7883）本公司股票初次上市前現金增資員工認購股款催繳公告",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"饗賓（7883）本公司股票初次上市前現金增資員工認購股款催繳公告"
+],
+"score": 56,
+"official": true,
+"n_src": 1,
+"codes": [
+"7883"
+],
+"latest": "2026-12-30T07:30+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "7883",
+"name": "饗賓",
+"market": "興櫃",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-30T08:32+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12301632-001",
+"first_seen": "2026-12-30T08:32+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"碩正科技（7669）公告本公司股票初次上櫃前現金增資競價拍賣，因合格標不足故不開標。"
+],
+"facts": [
+"官方說明",
+"點名 碩正科技"
+],
+"title": "碩正科技（7669）公告本公司股票初次上櫃前現金增資競價拍賣，因合格標不足故不開標。",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"碩正科技（7669）公告本公司股票初次上櫃前現金增資競價拍賣，因合格標不足故不開"
+],
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"7669"
+],
+"latest": "2026-12-30T08:22+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "7669",
+"name": "碩正科技",
+"market": "興櫃",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-30T08:32+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12301632-002",
+"first_seen": "2026-12-30T08:32+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"永豐金證券2027投資趨勢系列節目 定調台股代表字為「震」"
+],
+"facts": [
+"點名 永豐金"
+],
+"title": "永豐金證券2027投資趨勢系列節目 定調台股代表字為「震」",
+"title_en": null,
+"src": "鉅亨",
+"u": "https://news.cnyes.com/news/id/6708174",
+"keys": [
+"永豐金證券2027投資趨勢系列節目定調台股代表字為「震」",
+"永豐金證券打造長期AI競爭優勢2027組建跨單位AI戰隊"
+],
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"2890"
+],
+"latest": "2026-12-30T16:00+08:00",
+"last_seen": "2026-12-30T08:32+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2890",
+"name": "永豐金",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-30T08:32+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12301632-003",
+"first_seen": "2026-12-30T08:32+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"上銀（2049）代重要子公司邁萃斯精密(股)公司公告現金增資收足股款暨增資基準日"
+],
+"facts": [
+"點名 上銀"
+],
+"title": "上銀（2049）代重要子公司邁萃斯精密(股)公司公告現金增資收足股款暨增資基準日",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"上銀:公告本公司累計取得有價證券之相關資料",
+"上銀代重要子公司邁萃斯精密(股)公司公告現金增資收足股款暨增資基準日-頭條新聞-",
+"上銀（2049）代重要子公司邁萃斯精密(股)公司公告現金增資收足股款暨增資基準日",
+"上銀（2049）公告本公司累計取得有價證券之相關資料"
+],
+"score": 24,
+"official": false,
+"n_src": 3,
+"codes": [
+"2049"
+],
+"latest": "2026-12-30T07:03+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2049",
+"name": "上銀",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-30T08:32+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
 "id": "J12301617-000",
 "first_seen": "2026-12-30T08:17+00:00",
 "boot": null,
@@ -107,7 +317,7 @@
 "8096"
 ],
 "latest": "2026-12-30T08:05+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -152,17 +362,19 @@
 "src": "工商時報",
 "u": "https://www.ctee.com.tw/news/20261230701310-430201",
 "keys": [
+"《通網股》入主精誠後再出招！台灣大攜伊藤忠拓海外版圖",
+"《通網股》入主精誠後再出招！台灣大攜伊藤忠拓海外版圖-上市櫃",
 "《通網股》資安需求升溫！台灣大攜精誠瞄準205億美元商機",
 "電信業搶攻資安商機台灣大攜精誠推新品牌"
 ],
-"score": 24,
+"score": 32,
 "official": false,
-"n_src": 3,
+"n_src": 4,
 "codes": [
 "3045"
 ],
 "latest": "2026-12-30T15:54+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -215,7 +427,7 @@
 "1201"
 ],
 "latest": "2026-12-30T15:28+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -270,7 +482,7 @@
 "2408"
 ],
 "latest": "2026-12-30T07:22+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -321,20 +533,16 @@
 "src": "公開資訊觀測站",
 "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
 "keys": [
-"南亞科公告本公司取得機器設備-頭條新聞-新聞",
-"南亞科本公司召開線上法人說明會-頭條新聞-新聞",
-"南亞科（2408）公告本公司取得機器設備",
-"南亞科（2408）本公司召開線上法人說明會",
 "南亞科（2408）澄清媒體報導"
 ],
-"score": 56,
+"score": 64,
 "official": true,
-"n_src": 2,
+"n_src": 1,
 "codes": [
 "2408"
 ],
-"latest": "2026-12-30T07:31+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"latest": "2026-12-30T07:39+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -386,7 +594,7 @@
 "3595"
 ],
 "latest": "2026-12-30T07:27+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -435,14 +643,14 @@
 "張善政憂台積電赴美擴廠衝擊國安籲中央盡快制定台灣晶片安全法|科技產業|產經",
 "憂台積電赴美帶走供應鏈張善政籲制定「晶片國安法」"
 ],
-"score": 24,
+"score": 32,
 "official": false,
-"n_src": 3,
+"n_src": 4,
 "codes": [
 "2330"
 ],
 "latest": "2026-12-30T07:43+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -495,7 +703,7 @@
 "1777"
 ],
 "latest": "2026-12-30T06:56+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -577,7 +785,7 @@
 "2330"
 ],
 "latest": "2026-12-30T14:45+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "pos",
 "judge_dir_zh": "偏多",
@@ -667,7 +875,7 @@
 "6733"
 ],
 "latest": "2026-12-30T05:54+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -748,7 +956,7 @@
 "7777"
 ],
 "latest": "2026-12-30T05:05+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -830,7 +1038,7 @@
 "4979"
 ],
 "latest": "2026-12-30T13:15+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -892,7 +1100,7 @@
 "2347"
 ],
 "latest": "2026-12-30T13:03+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -975,7 +1183,7 @@
 "2330"
 ],
 "latest": "2026-12-30T04:28+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1029,7 +1237,7 @@
 "2883"
 ],
 "latest": "2026-12-30T03:45+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1106,7 +1314,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-30T02:55+00:00",
-"last_seen": "2026-12-30T08:17+00:00"
+"last_seen": "2026-12-30T08:32+00:00"
 },
 {
 "id": "J12301212-001",
@@ -1214,7 +1422,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-30T11:46+08:00",
-"last_seen": "2026-12-30T08:17+00:00"
+"last_seen": "2026-12-30T08:32+00:00"
 },
 {
 "id": "J12301147-001",
@@ -1299,7 +1507,7 @@
 "2330"
 ],
 "latest": "2026-12-30T03:00+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "pos",
 "judge_dir_zh": "偏多",
@@ -1348,7 +1556,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-30T11:04+08:00",
-"last_seen": "2026-12-30T08:17+00:00"
+"last_seen": "2026-12-30T08:32+00:00"
 },
 {
 "id": "J12301107-001",
@@ -1374,7 +1582,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-30T11:01+08:00",
-"last_seen": "2026-12-30T08:17+00:00"
+"last_seen": "2026-12-30T08:32+00:00"
 },
 {
 "id": "J12301052-000",
@@ -1401,7 +1609,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-30T00:47+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1445,8 +1653,8 @@
 "codes": [
 "7711"
 ],
-"latest": "2026-12-30T02:54+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"latest": "2026-12-30T07:39+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1546,7 +1754,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-30T02:00+00:00",
-"last_seen": "2026-12-30T08:17+00:00"
+"last_seen": "2026-12-30T08:32+00:00"
 },
 {
 "id": "J12301027-001",
@@ -1631,7 +1839,7 @@
 "6590"
 ],
 "latest": "2026-12-30T08:10+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1695,7 +1903,7 @@
 "2454"
 ],
 "latest": "2026-12-30T15:25+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2191,7 +2399,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-30T03:05+08:00",
-"last_seen": "2026-12-30T08:17+00:00"
+"last_seen": "2026-12-30T08:32+00:00"
 },
 {
 "id": "J12300317-000",
@@ -2215,7 +2423,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-30T03:00+08:00",
-"last_seen": "2026-12-30T08:17+00:00"
+"last_seen": "2026-12-30T08:32+00:00"
 },
 {
 "id": "J12300317-001",
@@ -2269,7 +2477,7 @@
 "2412"
 ],
 "latest": "2026-12-30T01:21+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2518,7 +2726,7 @@
 "2330"
 ],
 "latest": "2026-12-30T14:55+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2650,7 +2858,7 @@
 "2454"
 ],
 "latest": "2026-12-30T05:26+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2757,7 +2965,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-29T09:24-05:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3040,7 +3248,7 @@
 "2882"
 ],
 "latest": "2026-12-30T01:19+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3093,7 +3301,7 @@
 "4958"
 ],
 "latest": "2026-12-29T19:01+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3229,7 +3437,7 @@
 "7810"
 ],
 "latest": "2026-12-29T12:35+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -3364,7 +3572,7 @@
 "5548"
 ],
 "latest": "2026-12-30T06:56+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -3420,7 +3628,7 @@
 "3290"
 ],
 "latest": "2026-12-29T10:31+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -3506,7 +3714,7 @@
 "2883"
 ],
 "latest": "2026-12-29T21:11+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3588,7 +3796,7 @@
 "3704"
 ],
 "latest": "2026-12-30T12:18+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3751,7 +3959,7 @@
 "3260"
 ],
 "latest": "2026-12-29T09:20+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3829,7 +4037,7 @@
 "6876"
 ],
 "latest": "2026-12-29T09:24+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -4022,7 +4230,7 @@
 "7815"
 ],
 "latest": "2026-12-29T16:46+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4501,8 +4709,8 @@
 "codes": [
 "8345"
 ],
-"latest": "2026-12-29T08:14+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"latest": "2026-12-30T07:30+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4534,7 +4742,8 @@
 "ver": 1,
 "hist": [],
 "heads": [
-"英業達擴大美國投資 增資美國子公司、擴大廠房裝修規模"
+"英業達擴大美國投資 增資美國子公司、擴大廠房裝修規模",
+"英業達增資北美子公司逾19億元 擴大AI伺服器布局"
 ],
 "facts": [
 "點名 英業達"
@@ -4546,9 +4755,9 @@
 "keys": [
 "〈焦點股〉因應北美AI伺服器需求英業達再砸93億元擴大布局力守紅盤",
 "英業達增資北美子公司逾19億元擴大AI伺服器布局",
-"英業達擴大美國投資增資美國子公司、擴大廠房裝修規模",
 "英業達斥資93億元擴大北美布局鎖定AI伺服器製造",
 "英業達砸93億拚AI法人維持「中立」評等揭股價上攻最大阻礙",
+"英業達（2356）代重要子公司英業達控股(北美)有限公司公告，董事會決議通過增資",
 "英業達（2356）本公司董事會決議處分穩懋半導體股份有限公司股票",
 "英業達（2356）董事會決議對北美地區子公司增資",
 "英業達（2356）董事會通過美國地區子公司Inventec(USA)Corp.，"
@@ -4560,7 +4769,7 @@
 "2356"
 ],
 "latest": "2026-12-30T13:14+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4666,7 +4875,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-29T01:47+00:00",
-"last_seen": "2026-12-30T08:17+00:00"
+"last_seen": "2026-12-30T08:32+00:00"
 },
 {
 "id": "J12291532-001",
@@ -4690,7 +4899,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-29T00:35+00:00",
-"last_seen": "2026-12-30T08:17+00:00"
+"last_seen": "2026-12-30T08:32+00:00"
 },
 {
 "id": "J12291532-002",
@@ -5182,7 +5391,7 @@
 "8131"
 ],
 "latest": "2026-12-30T06:56+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -5316,8 +5525,8 @@
 "codes": [
 "2374"
 ],
-"latest": "2026-12-30T02:54+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"latest": "2026-12-30T07:39+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5673,8 +5882,8 @@
 "codes": [
 "6706"
 ],
-"latest": "2026-12-30T02:54+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"latest": "2026-12-30T07:39+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5726,8 +5935,8 @@
 "codes": [
 "5288"
 ],
-"latest": "2026-12-30T02:54+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"latest": "2026-12-30T07:39+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6148,7 +6357,7 @@
 "6697"
 ],
 "latest": "2026-12-30T03:00+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6258,7 +6467,7 @@
 "2330"
 ],
 "latest": "2026-12-29T22:55+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -6375,7 +6584,7 @@
 "2211"
 ],
 "latest": "2026-12-30T02:27+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -7208,7 +7417,7 @@
 "2301"
 ],
 "latest": "2026-12-29T09:20+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -7259,7 +7468,7 @@
 "5351"
 ],
 "latest": "2026-12-29T09:20+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -7311,7 +7520,7 @@
 "2474"
 ],
 "latest": "2026-12-29T09:20+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -7505,7 +7714,7 @@
 "7879"
 ],
 "latest": "2026-12-29T16:46+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -7618,7 +7827,7 @@
 "3045"
 ],
 "latest": "2026-12-30T03:00+08:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -8439,7 +8648,7 @@
 "7915"
 ],
 "latest": "2026-12-29T16:46+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -8491,7 +8700,7 @@
 "7849"
 ],
 "latest": "2026-12-29T16:46+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -8867,7 +9076,7 @@
 "2059"
 ],
 "latest": "2026-12-30T06:56+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -9461,8 +9670,8 @@
 "codes": [
 "7427"
 ],
-"latest": "2026-12-30T02:54+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"latest": "2026-12-30T07:39+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -9612,33 +9821,6 @@
 "facts": []
 },
 {
-"id": "J12281052-001",
-"first_seen": "2026-12-28T02:52+00:00",
-"boot": null,
-"keys": [
-"AsianEquitiesSlipAmidRenewedConcernsOver",
-"HouthisclaimresponsibilityforattackonSau",
-"SantaClausrallyhopescollidewithchipexpor"
-],
-"ver": 0,
-"hist": [],
-"title": "Santa Claus rally hopes collide with chip export concerns. How we're positioning our portfolio",
-"title_en": null,
-"src": "CNBC",
-"u": "https://www.cnbc.com/investingclub/2026/12/27/santa-claus-rally-hopes-collide-with-chip-export-concerns-how-were-positioning-our-portfolio.html",
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-28T02:20+00:00",
-"last_seen": "2026-12-28T08:32+00:00",
-"pre_fix": true,
-"heads": [
-"Santa Claus rally hopes collide with chip export concerns. How we're positioning our portfolio"
-],
-"facts": []
-},
-{
 "id": "J12281027-000",
 "first_seen": "2026-12-28T02:27+00:00",
 "boot": null,
@@ -9657,8 +9839,8 @@
 "codes": [
 "3596"
 ],
-"latest": "2026-12-30T02:54+00:00",
-"last_seen": "2026-12-30T08:17+00:00",
+"latest": "2026-12-30T07:39+00:00",
+"last_seen": "2026-12-30T08:32+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -10432,35 +10614,6 @@
 "pre_fix": true,
 "heads": [
 "陸官媒批 Anthropic 是「科技為惡典型」 籲更多陸企、開發者站出來抵制"
-],
-"facts": []
-},
-{
-"id": "J12271716-003",
-"first_seen": "2026-12-27T09:16+00:00",
-"boot": null,
-"keys": [
-"RussiandronestrikesonUkraine'sKyivkillon",
-"RussiandronestrikesonUkrainekilloneinKyi",
-"Ukrainewarbriefing:ZelenskyywarnsRussiap",
-"ZelenskywarnsofRussiastrikesbeforeNewYea"
-],
-"ver": 0,
-"hist": [],
-"title": "Russian attacks kill 10 in Ukraine as European nations report drone crashes and incursions",
-"title_en": null,
-"src": "美聯社",
-"u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNM1NFLWVSYVNZZTRvNEhLUlQwRkhHU1NvVFdZdmNSY3I2V1pPdHZMZjQ1cndaaXFablcyVHVjMUtVNVFjbjdQNUg5Umx3NGp4dDZQUDVlMjlRMW94NTBJME9xdFZzajF2LXAzOGNHVER3VUVFc25mR3cyaUVQSFRDaE9Tb2VZUTdNNk1pVU84dURFcU02am5XckU4MDJnWUU?oc=5",
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-28T02:20+00:00",
-"last_seen": "2026-12-28T08:32+00:00",
-"pre_fix": true,
-"heads": [
-"Russian attacks kill 10 in Ukraine as European nations report drone crashes and incursions",
-"Zelensky warns of Russia strikes before New Year as thousands without heating in Kyiv"
 ],
 "facts": []
 },
