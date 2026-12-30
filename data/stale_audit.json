@@ -1,8 +1,10 @@
 {
- "asof": "2026-12-30 14:27",
+ "asof": "2026-12-30 15:03",
  "first_stale": {
   "docs/data/pick_edm.json#aetf_c_ETF27|EDM 主動式 ETF 推估成本・ETF27・復華台灣新星式ETF基金〔aetf_c_ETF27〕": "2026-12-28",
-  "docs/data/pick_edm.json#aetf_h_ETF27|EDM 主動式 ETF 依基金・ETF27・復華台灣新星式ETF基金〔aetf_h_ETF27〕": "2026-12-28"
+  "docs/data/pick_edm.json#aetf_h_ETF27|EDM 主動式 ETF 依基金・ETF27・復華台灣新星式ETF基金〔aetf_h_ETF27〕": "2026-12-28",
+  "docs/data/pick_edm.json#rs|EDM 相對強弱・相對強弱〔rs〕": "2026-12-30",
+  "docs/data/pick_edm.json#rs_fut|EDM 相對強弱・個股期・相對強弱〔rs_fut〕": "2026-12-30"
  },
  "rows": [
   {
@@ -1612,11 +1614,11 @@
   {
    "name": "主動 ETF 持股 00990A",
    "path": "docs/data/pcf/00990A",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） etf_pcf.py",
    "who": "雲端",
@@ -2871,11 +2873,11 @@
   {
    "name": "EDM 主動式 ETF・00990A・元大AI新經濟〔aetf_f_00990A〕",
    "path": "docs/data/pick_edm.json#aetf_f_00990A",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -3498,11 +3500,11 @@
   {
    "name": "EDM 主動式 ETF 依基金・00990A・元大AI新經濟〔aetf_h_00990A〕",
    "path": "docs/data/pick_edm.json#aetf_h_00990A",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 2,
-   "lag_td": 1,
-   "days": 2,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -4923,40 +4925,44 @@
   {
    "name": "EDM 相對強弱・相對強弱〔rs〕",
    "path": "docs/data/pick_edm.json#rs",
-   "date": "2026-12-29",
+   "date": "2026-12-23",
    "freq": "td",
    "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
+   "lag_td": 3,
+   "days": 7,
+   "stale": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
    "note": "",
-   "why": [],
+   "why": [
+    "核對沒過連續 4 份 EDM（上次通過 12-23）：上櫃資料日 2026-12-29 ≠ 上市 2026-12-30；櫃買漲跌 4.11% vs otc_index -0.26%"
+   ],
    "blocked": false,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 4
   },
   {
    "name": "EDM 相對強弱・個股期・相對強弱〔rs_fut〕",
    "path": "docs/data/pick_edm.json#rs_fut",
-   "date": "2026-12-29",
+   "date": "2026-12-23",
    "freq": "evx",
    "allow": 0,
-   "lag_td": 0,
-   "days": 1,
-   "stale": false,
+   "lag_td": 3,
+   "days": 7,
+   "stale": true,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
    "note": "12-21 D9 追加（Evans：「EDM 卡…同步加個股期過熱/過冷」）：相對強弱・個股期（標的現貨）z 最高／最低各 5 檔（research/rel_strength/rs_edm.edm_fut，跟 rs 同一套核對；名單＝rel_strength.json fut／otc.fut＝上一班 sector_sub.json 熱門個股期）；tools/pick_edm.py 接 more[]，前端「個股期」類（template 套 D9 patch 後才看得到）；第一班 daily.yml 正式出卡後改 td；",
-   "why": [],
+   "why": [
+    "核對沒過連續 4 份 EDM（上次通過 12-23）：上櫃資料日 2026-12-29 ≠ 上市 2026-12-30；櫃買漲跌 4.11% vs otc_index -0.26%"
+   ],
    "blocked": false,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": null
+   "block_streak": 4
   },
   {
    "name": "EDM 上櫃借券・上櫃借券〔sbl_otc〕",
@@ -6717,11 +6723,11 @@
   {
    "name": "實盤五環節每日對帳（E189 ④：實盤訊號 vs 回測近 3 交易日、換月日前後 MC 歷史檢查）",
    "path": "code:data/live_log/chain.json",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 排程 live_log.bat 14:05 第二段（python tools/e189_chain.py --daily --publish）→ bugscan.yml 合併（bugscan_merge --chain）",
    "who": "W",
@@ -6771,11 +6777,11 @@
   {
    "name": "快訊漏抓率每日檢查（E190 ④：鉅亨、經濟日報、中央社、新頭殼、工商首頁前 30 則 vs 快訊來源）",
    "path": "code:data/flash_miss.json",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 排程 live_log.bat 14:05 第三段（python tools/flash_miss.py --publish）→ bugscan.yml 合併（bugscan_merge --flashmiss）",
    "who": "W",
@@ -6784,15 +6790,7 @@
    "cid": "flash_miss",
    "allow_until": null,
    "paused": false,
-   "warn_days": null,
-   "up_info": [
-    {
-     "up": "flash_latest",
-     "first_newer": "2026-12-30",
-     "up_last": "2026-12-30",
-     "lag_td": 0
-    }
-   ]
+   "warn_days": null
   },
   {
    "name": "數字每日檢查（E285；只報不擋）",
@@ -6931,7 +6929,7 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2026-12-30 13:01：正常 資料到 13:02",
+   "note": "最後檢查 2026-12-30 14:01：正常 資料到 13:45",
    "why": [],
    "cid": "live_watch"
   },
@@ -8019,11 +8017,11 @@
   {
    "name": "相對強弱（E178：β 調整超額＋z 分數；市場 組第一層頁籤「相對強弱」＋族群動態頁頂精簡卡；12-21 D9 前是族群動態子頁；D9 追加 族群｜個股｜個股期，個股期＝熱門個股期標的現貨 fut／otc.fut＋hist/fut、hist/ofut）",
    "path": "docs/data/rel_strength.json",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml build_web.py（rel_strength.update，沿用 get_official_amounts 那一發 MI_INDEX，零新增請求）",
    "who": "雲端",
@@ -8179,7 +8177,7 @@
    "warn_days": null
   }
  ],
- "n_stale": 2,
+ "n_stale": 4,
  "tg_day": "2026-12-30",
  "fp": {
   "insider_mp": {
