@@ -1,9 +1,8 @@
 {
- "asof": "2026-12-30 11:47",
+ "asof": "2026-12-30 13:05",
  "first_stale": {
   "docs/data/pick_edm.json#aetf_c_ETF27|EDM 主動式 ETF 推估成本・ETF27・復華台灣新星式ETF基金〔aetf_c_ETF27〕": "2026-12-28",
-  "docs/data/pick_edm.json#aetf_h_ETF27|EDM 主動式 ETF 依基金・ETF27・復華台灣新星式ETF基金〔aetf_h_ETF27〕": "2026-12-28",
-  "data/txo_daily/20*.csv.gz|台指選擇權每日行情存檔（E284，內部）": "2026-12-30"
+  "docs/data/pick_edm.json#aetf_h_ETF27|EDM 主動式 ETF 依基金・ETF27・復華台灣新星式ETF基金〔aetf_h_ETF27〕": "2026-12-28"
  },
  "rows": [
   {
@@ -395,18 +394,16 @@
   {
    "name": "台指選擇權每日行情存檔（E284，內部）",
    "path": "data/txo_daily/20*.csv.gz",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 txo_daily.yml → tools/txo_fear.py",
    "who": "雲端",
    "note": "",
-   "why": [
-    "內容停在 12-28（每交易日，落後 1 個交易日）"
-   ],
+   "why": [],
    "cid": "txo_daily",
    "allow_until": null,
    "paused": false,
@@ -3330,11 +3327,11 @@
   {
    "name": "EDM 主動式 ETF 依基金・00981D・中信非投等債〔aetf_h_00981D〕",
    "path": "docs/data/pick_edm.json#aetf_h_00981D",
-   "date": "2026-12-24",
+   "date": "2026-12-28",
    "freq": "td",
    "allow": 2,
-   "lag_td": 2,
-   "days": 6,
+   "lag_td": 1,
+   "days": 2,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（aetf_fund_edm）",
    "who": "雲端",
@@ -6934,7 +6931,7 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2026-12-30 10:01：正常 資料到 10:02",
+   "note": "最後檢查 2026-12-30 11:02：正常 資料到 11:02",
    "why": [],
    "cid": "live_watch"
   },
@@ -6995,11 +6992,11 @@
   {
    "name": "E163-web 大眾討論熱度榜網頁",
    "path": "docs/heat/asof.json",
-   "date": "2026-12-24",
+   "date": "2026-12-29",
    "freq": "td",
    "allow": 2,
-   "lag_td": 2,
-   "days": 6,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "W 排程「GEA 影片熱度榜」video_heat.bat 第四步：tools/heat_page.py --src data/video_radar --out ..\\StaticWebPage\\docs\\heat\\index.html（旁寫 asof.json＝最新完整快照日）→ git_guard 推 StaticWebPage",
    "who": "W",
@@ -8182,7 +8179,7 @@
    "warn_days": null
   }
  ],
- "n_stale": 3,
+ "n_stale": 2,
  "tg_day": "2026-12-30",
  "fp": {
   "insider_mp": {
