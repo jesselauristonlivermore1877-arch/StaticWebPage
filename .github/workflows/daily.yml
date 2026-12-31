@@ -487,6 +487,14 @@ jobs:
         run: |
           python tools/sector_sub.py ../site ../site/docs/data/sector_sub.json || { echo "::warning::族群動態子標籤（個股／個股期）核對沒過或失敗（網站沿用上一份）"; echo "族群動態子標籤（個股／個股期）核對沒過或失敗（網站沿用上一份）" >> "$RUNNER_TEMP/soft_fail.txt"; }
 
+      # 🟢 12-31（E312，Evans 同意照圖上線）：個股小卡（相對強弱、個股評分、搜尋三處共用）→ docs/data/stk_card.json
+      #    讀 rel_strength、集保、產業別、新聞池，另讀期交所 OpenAPI 個股期清單（打不到沿用上一份）；核對沒過太多就不寫，網站沿用上一份
+      - name: 個股小卡
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python tools/stk_card_build.py ../site || echo "::warning::個股小卡這班沒產出（網站沿用上一份）"
+
       # 🟢 11-09（雲端O，Evans 11-09 核准法說逐字稿預覽「照做」）：法說目標帳本 → docs/data/ir/targets.json（累積）＋data/ir/targets_hist/<日期>.json（當天快照）
       #    預覽與正式版同一個 ir_targets.ledger()（沒有 force 類參數）；只讀逐字稿、月營收、綜合損益表、日K，不打網路；失敗不擋（網站沿用上一份）
       - name: 法說目標帳本
