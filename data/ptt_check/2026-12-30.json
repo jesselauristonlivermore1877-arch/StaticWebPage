@@ -1,18 +1,18 @@
 {
  "date": "2026-12-30",
- "asof": "2026-12-30T21:43+00:00",
+ "asof": "2026-12-31T04:23+00:00",
  "rule": "PTT Stock 當天 ≥50 推（爆＝100）逐篇對 市場快訊／產業訊息（當天 00:00～隔天 12:00 台北每一版）／熱度榜前 10；三處都沒有＝red（只算 [新聞][情報][公告][轉錄][爆料]，心得、閒聊、標的、請益照列不標紅）。對到＝去分類標頭後二元字相似 ≥ 0.30，或同代號／公司名且相似 ≥ 0.15；產業訊息 rg ≤ 30 算前段",
  "sources": {
-  "ptt": "PTT Stock 翻 4 頁抓 48 篇；complete=True",
-  "flash_versions": 83,
+  "ptt": "PTT Stock 抓取失敗：HTTPError HTTP Error 525: <none>（不繞驗證，降級）；complete=False",
+  "flash_versions": 107,
   "flash_history": true,
-  "news_versions": 53,
+  "news_versions": 65,
   "news_history": true,
-  "heat": null,
-  "heat_complete": null
+  "heat": "heat_2026-12-30.json",
+  "heat_complete": true
  },
- "count": 13,
- "red": 3,
+ "count": 8,
+ "red": 2,
  "items": [
   {
    "title": "[新聞] 心底話？Gucci 母公司 CEO：砸大錢買精品",
@@ -49,57 +49,17 @@
   {
    "title": "[新聞] 謝金河:台股正在淬礪底部 四萬點以下布局",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798642643.A.715.html",
-   "push": 81,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": true
-  },
-  {
-   "title": "[新聞] 明年通膨仍會超過警戒線 中研院估物價漲2",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798592393.A.E70.html",
    "push": 100,
    "flash": {
     "hit": false
    },
    "news": {
-    "hit": true,
-    "title": "明年通膨仍會超過警戒線 中研院估物價漲幅達2.04%",
-    "sim": 0.85,
-    "rg": null,
-    "rk": null,
-    "front": false
+    "hit": false
    },
    "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": false
-  },
-  {
-   "title": "[新聞] Google證實耶誕節遭駭 兩款Gemini模型程",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798589312.A.67D.html",
-   "push": 98,
-   "flash": {
-    "hit": false
-   },
-   "news": {
     "hit": true,
-    "title": "Google聖誕節遭駭！兩款Gemini 4模型程式碼遭竊",
-    "sim": 0.735,
-    "rg": 2,
-    "rk": 8,
-    "front": true
-   },
-   "heat": {
-    "hit": false
+    "rank": 1,
+    "topic": "台股"
    },
    "newsy": true,
    "red": false
@@ -107,7 +67,7 @@
   {
    "title": "[新聞] 爆出與女下屬不倫戀！華碩全球副總裁張權",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798613473.A.3C4.html",
-   "push": 74,
+   "push": 75,
    "flash": {
     "hit": false
    },
@@ -120,7 +80,9 @@
     "front": false
    },
    "heat": {
-    "hit": false
+    "hit": true,
+    "rank": 4,
+    "topic": "華碩"
    },
    "newsy": true,
    "red": false
@@ -128,7 +90,7 @@
   {
    "title": "Re: [新聞] MyData近46萬戶個資外洩　數發部致歉、明",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798618863.A.770.html",
-   "push": 60,
+   "push": 61,
    "flash": {
     "hit": false
    },
@@ -147,30 +109,9 @@
    "red": false
   },
   {
-   "title": "[新聞] 資安族群漲停噴出 三財報指標找出長線贏",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798602345.A.FDB.html",
-   "push": 56,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": true,
-    "title": "資安族群漲停噴出 三財報指標找出長線贏家",
-    "sim": 0.971,
-    "rg": null,
-    "rk": null,
-    "front": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": false
-  },
-  {
    "title": "[新聞] 輝達霸權鬆動！客戶考慮「變心」傳 Googl",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798625380.A.6BF.html",
-   "push": 53,
+   "push": 57,
    "flash": {
     "hit": true,
     "title": "黃仁勳麻煩不斷！輝達AI霸權鬆動 Google明年晶片產量傳追平",
@@ -187,28 +128,9 @@
     "front": true
    },
    "heat": {
-    "hit": false
-   },
-   "newsy": true,
-   "red": false
-  },
-  {
-   "title": "Re: [新聞] MyData近46萬戶個資外洩　數發部致歉、明",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798600769.A.89B.html",
-   "push": 51,
-   "flash": {
-    "hit": false
-   },
-   "news": {
     "hit": true,
-    "title": "近46萬戶個資疑外洩賴士葆呼籲賴總統換數發部長",
-    "sim": 0.429,
-    "rg": null,
-    "rk": null,
-    "front": false
-   },
-   "heat": {
-    "hit": false
+    "rank": 2,
+    "topic": "輝達"
    },
    "newsy": true,
    "red": false
@@ -222,28 +144,7 @@
    },
    "news": {
     "hit": true,
-    "title": "12/30上市投信賣超排行前20名",
-    "sim": 0.308,
-    "rg": null,
-    "rk": null,
-    "front": false
-   },
-   "heat": {
-    "hit": false
-   },
-   "newsy": false,
-   "red": false
-  },
-  {
-   "title": "[閒聊] 2026/12/30 盤中閒聊",
-   "url": "https://www.ptt.cc/bbs/Stock/M.1798590603.A.6E9.html",
-   "push": 100,
-   "flash": {
-    "hit": false
-   },
-   "news": {
-    "hit": true,
-    "title": "12/30上市投信賣超排行前20名",
+    "title": "12/30上市融資增加排行前20名",
     "sim": 0.308,
     "rg": null,
     "rk": null,
@@ -258,7 +159,7 @@
   {
    "title": "[心得] 2026年報及七年來的一些交易心得",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798638895.A.40F.html",
-   "push": 71,
+   "push": 76,
    "flash": {
     "hit": false
    },
