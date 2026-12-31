@@ -49,12 +49,12 @@
    "yoy": -97.2
   },
   "eps_diluted": {
-   "v": null,
-   "calc": "缺",
-   "prev_q": null,
-   "qoq": null,
-   "prior_y": null,
-   "yoy": null
+   "v": 0.06,
+   "calc": "新聞稿表格（單季）",
+   "prev_q": 1.19,
+   "qoq": -95.0,
+   "prior_y": 1.93,
+   "yoy": -96.9
   },
   "ocf": {
    "v": null,
@@ -146,7 +146,7 @@
    "fcf": null,
    "gross_profit": null,
    "net_income": 590967.0,
-   "eps_diluted": null,
+   "eps_diluted": 2.29,
    "segments": {
     "Homebuilding": 8253675.0,
     "Financial Services": 314195.0,
@@ -166,7 +166,7 @@
    "fcf": null,
    "gross_profit": null,
    "net_income": 490237.0,
-   "eps_diluted": null,
+   "eps_diluted": 1.93,
    "segments": {
     "Homebuilding": 8885273.0,
     "Financial Services": 308827.0,
@@ -186,7 +186,7 @@
    "fcf": null,
    "gross_profit": null,
    "net_income": 229383.0,
-   "eps_diluted": null,
+   "eps_diluted": 0.93,
    "segments": {
     "Homebuilding": 6298563.0,
     "Financial Services": 215555.0,
@@ -206,7 +206,7 @@
    "fcf": null,
    "gross_profit": null,
    "net_income": 304772.0,
-   "eps_diluted": null,
+   "eps_diluted": 1.24,
    "segments": {
     "Homebuilding": 7616314.0,
     "Financial Services": 236939.0,
@@ -226,7 +226,7 @@
    "fcf": null,
    "gross_profit": null,
    "net_income": 283876.0,
-   "eps_diluted": null,
+   "eps_diluted": 1.19,
    "segments": {
     "Homebuilding": 7759497.0,
     "Financial Services": 226121.0,
@@ -246,7 +246,7 @@
    "fcf": null,
    "gross_profit": null,
    "net_income": 13953.0,
-   "eps_diluted": null,
+   "eps_diluted": 0.06,
    "segments": {
     "Homebuilding": 7375176.0,
     "Financial Services": 204216.0,
@@ -260,14 +260,13 @@
  "xbrl": {
   "status": "待 10-Q／10-K",
   "checks": [],
-  "checked": "2027-01-01 04:23"
+  "checked": "2027-01-01 04:40"
  },
- "built": "2027-01-01 04:23",
+ "built": "2027-01-01 04:40",
  "note": "數字由程式從 SEC 8-K EX-99.1（公司新聞稿）表格與內文摘出；單位見 unit。季增比上一季 8-K、年增比新聞稿去年同期欄。現金流量表為年初累計時，單季由程式相減（calc 欄寫明）。10-Q／10-K 出來後以 XBRL companyfacts 再對一次（xbrl 欄）。資料整理，非投資建議。",
  "missing": [
   "毛利",
   "營業利益",
-  "稀釋 EPS（GAAP）",
   "營業現金流",
   "資本支出",
   "自由現金流"
@@ -400,18 +399,85 @@
     "tag": null,
     "form": null,
     "ok": null
+   },
+   "eps_diluted|2025-08-31|series": {
+    "a": 2.29,
+    "b": 2.29,
+    "tag": "EarningsPerShareDiluted",
+    "form": "10-Q",
+    "ok": true
+   },
+   "eps_diluted|2025-11-30|series": {
+    "a": 1.93,
+    "b": null,
+    "tag": null,
+    "form": null,
+    "ok": null
+   },
+   "eps_diluted|2026-02-28|series": {
+    "a": 0.93,
+    "b": 0.93,
+    "tag": "EarningsPerShareDiluted",
+    "form": "10-Q",
+    "ok": true
+   },
+   "eps_diluted|2026-05-31|series": {
+    "a": 1.24,
+    "b": 1.24,
+    "tag": "EarningsPerShareDiluted",
+    "form": "10-Q",
+    "ok": true
+   },
+   "eps_diluted|2026-08-31|series": {
+    "a": 1.19,
+    "b": 1.19,
+    "tag": "EarningsPerShareDiluted",
+    "form": "10-Q",
+    "ok": true
+   },
+   "eps_diluted|2026-11-30|series": {
+    "a": 0.06,
+    "b": null,
+    "tag": null,
+    "form": null,
+    "ok": null
+   },
+   "eps_diluted|2025-11-30|prior_y": {
+    "a": 1.93,
+    "b": null,
+    "tag": null,
+    "form": null,
+    "ok": null
+   },
+   "eps_diluted|2026-08-31|prev_q": {
+    "a": 1.19,
+    "b": 1.19,
+    "tag": "EarningsPerShareDiluted",
+    "form": "10-Q",
+    "ok": true
+   },
+   "eps_diluted|2026-11-30|v": {
+    "a": 0.06,
+    "b": null,
+    "tag": null,
+    "form": null,
+    "ok": null
    }
   },
-  "ok": 14,
+  "ok": 19,
   "round": [],
   "bad": [],
   "wait": [
    "revenue|2026-11-30|series",
    "revenue|2026-11-30|v",
    "net_income|2026-11-30|series",
-   "net_income|2026-11-30|v"
+   "net_income|2026-11-30|v",
+   "eps_diluted|2025-11-30|series",
+   "eps_diluted|2026-11-30|series",
+   "eps_diluted|2025-11-30|prior_y",
+   "eps_diluted|2026-11-30|v"
   ],
-  "checked": "2027-01-01 04:23"
+  "checked": "2027-01-01 04:40"
  },
  "report": {
   "gate": "✓",
@@ -509,9 +575,9 @@
       ],
       [
        "稀釋 EPS（GAAP）",
-       "沒抓到",
-       "—",
-       "—"
+       "0.06 美元",
+       "-96.9%",
+       "-95%"
       ]
      ]
     },
@@ -636,7 +702,7 @@
     "est": false
    }
   ],
-  "made": "2027-01-01 04:23",
+  "made": "2027-01-01 04:40",
   "edm": {
    "key": "us_earn",
    "tag": "美股財報",
@@ -695,6 +761,20 @@
         "v": "-97.2%",
         "c": "dn"
        }
+      ],
+      [
+       "稀釋 EPS（GAAP）",
+       "0.06",
+       "1.19",
+       "1.93",
+       {
+        "v": "-95.0%",
+        "c": "dn"
+       },
+       {
+        "v": "-96.9%",
+        "c": "dn"
+       }
       ]
      ]
     },
@@ -718,7 +798,10 @@
      ],
      "rows": [
       [
-       "Homebuilding",
+       {
+        "v": "房屋建造",
+        "en": "Homebuilding"
+       },
        "73.8",
        {
         "v": "-5.0%",
@@ -731,7 +814,10 @@
        "96.5%"
       ],
       [
-       "Financial Services",
+       {
+        "v": "金融服務",
+        "en": "Financial Services"
+       },
        "2.0",
        {
         "v": "-9.7%",
@@ -744,7 +830,10 @@
        "2.7%"
       ],
       [
-       "Multifamily",
+       {
+        "v": "出租住宅",
+        "en": "Multifamily"
+       },
        "0.5",
        {
         "v": "+22.5%",
@@ -757,7 +846,10 @@
        "0.6%"
       ],
       [
-       "Lennar Other",
+       {
+        "v": "其他",
+        "en": "Lennar Other"
+       },
        "0.2",
        {
         "v": "-10.9%",
@@ -774,7 +866,7 @@
    ],
    "chart": null,
    "grid": 2,
-   "note": "公司新聞稿沒有給財測數字。新聞稿沒有單列毛利，毛利率不寫。",
+   "note": "財測沒有抓到可以逐字核對的數字，請看公司新聞稿。本季毛利率沒有抓到，不寫。本季、去年同季稀釋 EPS 待對帳（10-Q／10-K 還沒出）。",
    "foot": "資料整理，非投資建議",
    "charts": [
     [
@@ -806,7 +898,7 @@
    "verify": {
     "ok": true,
     "bad": [],
-    "checked": "數字閘門 ✓（每個數字都在 json）；XBRL 逐格 14 格一致、0 格不一致、4 格待對帳；趨勢表核對 無"
+    "checked": "數字閘門 ✓（每個數字都在 json）；XBRL 逐格 19 格一致、0 格不一致、8 格待對帳；趨勢表核對 無"
    }
   },
   "video": {
