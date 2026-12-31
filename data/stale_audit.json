@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-31 21:50",
+ "asof": "2026-12-31 23:16",
  "first_stale": {},
  "rows": [
   {
@@ -3913,11 +3913,11 @@
   {
    "name": "EDM 地緣政治・地緣政治〔ev_geo〕",
    "path": "docs/data/pick_edm.json#ev_geo",
-   "date": "2026-12-31",
+   "date": "2026-12-30",
    "freq": "evx",
    "allow": 0,
    "lag_td": 0,
-   "days": 0,
+   "days": 1,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py（pick_edm_event）",
    "who": "雲端",
@@ -4844,11 +4844,11 @@
   {
    "name": "EDM 上櫃借券・上櫃借券〔sbl_otc〕",
    "path": "docs/data/pick_edm.json#sbl_otc",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
@@ -7418,6 +7418,24 @@
    "note": "本機／外部產出（research/preview_b/data_adm_ranges.bin（一起上傳會員站，只發給管理者）；每週（K 棒更新後）；檔內 end＝資料日。超過 10 天的黃燈看 member_lab_feats（同一個資料日）），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；12-27 E288；跟格點檔只比兩邊都有的日子，差太多就不寫、留舊檔（log 有 ✗）；每天重烘不碰它。欄位說明 research/e288/FORMAT.md",
    "why": [],
    "cid": "member_lab_ranges",
+   "allow_until": null,
+   "paused": false,
+   "warn_days": null
+  },
+  {
+   "name": "會員站格點排行「一多一空、多空組合」資料（data_adm_combos.bin）",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "W 排程「GEA 週度K棒」最後一步 tools/feats_weekly.py → tools/lab_combos.py；GEA 會員區更新（member_push.py）每天帶著現有的上傳",
+   "who": "W",
+   "note": "本機／外部產出（research/preview_b/data_adm_combos.bin（一起上傳會員站，只發給管理者）；每週，單支排序檔換新後跑；檔內 end＝資料日），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；12-31 E310；失敗留舊檔、同一份資料最多試 3 次，log 在 weekly_kbars；手動重跑 python tools/lab_combos.py --workers 3",
+   "why": [],
+   "cid": "member_lab_combos",
    "allow_until": null,
    "paused": false,
    "warn_days": null
