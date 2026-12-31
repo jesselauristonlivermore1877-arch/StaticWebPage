@@ -1,0 +1,21 @@
+# 01-01 E274：測 GEA_PRIVATE_TOKEN 能不能寫進 gea-private（只在這條測試分支跑；值不印）
+name: 私有空間金鑰測試
+on:
+  push:
+    branches: ["claude/private-key-check-1798736842"]
+permissions: {}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          T: ${{ secrets.GEA_PRIVATE_TOKEN }}
+        run: |
+          [ -n "$T" ] && echo "✓ 讀得到金鑰" || { echo "✗ 沒有這把金鑰（名稱不對？）"; exit 1; }
+          R=https://api.github.com/repos/jesselauristonlivermore1877-arch
+          B=$(printf '金鑰寫入測試 %s\n' "$(TZ=Asia/Taipei date '+%F %T')" | base64 -w0)
+          c=$(curl -s -o /tmp/o -w '%{http_code}' -X PUT -H "Authorization: Bearer $T" "$R/gea-private/contents/_check/write_test.txt" -d "{\"message\":\"data: 金鑰寫入測試\",\"content\":\"$B\"}")
+          echo "寫 gea-private：HTTP $c"; [ "$c" = 201 ] || { grep -o '"message": *"[^"]*"' /tmp/o; exit 1; }
+          c=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $T" "$R/CustomerServiceANDSales")
+          echo "讀別的私有 repo：HTTP $c（應該 404）"; [ "$c" = 404 ]
