@@ -589,6 +589,25 @@ jobs:
           }
           console.log("頁面 JS 錯誤：", errs.length ? errs.join(" | ") : "無");
           // 12-21 W E176h：原型研究「組合清單」面板（測試頁 data_adm_pv_combo_lab.html）→ 兩種寬度：點「掃描組合」第一列，K 棒／權益／績效卡要真的換成那組（前後截圖對照）
+          // 12-31（E310，Evans：用既有的雲端驗收管理者帳號驗）：flow=rank → 格點排行三種類型真資料載得出來；log 只印列數與有沒有，不印策略名與數字
+          if ((process.env.FLOW || "").includes("rank")) {
+            for (const w of [390, 1366]) {
+              await pg.setViewportSize({ width: w, height: 900 });
+              const e0 = errs.length;
+              const r = await pg.goto(BASE + "/", { waitUntil: "networkidle" }).catch(() => null);
+              await pg.evaluate(() => goTab("rank")).catch(() => {});
+              for (const t of ["one", "pair", "multi"]) {
+                await pg.click(`#rkT button[data-v="${t}"]`).catch(() => {});
+                await pg.waitForSelector("#rkTb tr.m", { timeout: 30000 }).catch(() => {});
+                await pg.waitForTimeout(1500);
+                const n = await pg.$$eval("#rkTb tr.m", x => x.length).catch(() => 0);
+                await pg.click("#rkTb tr.m").catch(() => {}); await pg.waitForTimeout(400);
+                const o = await pg.evaluate(() => ({ d: !!document.querySelector("#rkTb tr.d"), bad: /NaN|undefined/.test((document.getElementById("rkTb") || {}).innerText || ""), ov: document.documentElement.scrollWidth - innerWidth }));
+                const g = r && r.status() === 200 && n > 0 && o.d && !o.bad && o.ov <= 1 && errs.length === e0;
+                console.log(`${g ? "✓" : "✗"} ${w}px 格點排行 ${t}：${n} 列、明細${o.d ? "打得開" : "打不開"}、壞字${o.bad ? "有" : "無"}、溢出 ${Math.max(0, o.ov)}、JS 錯誤 ${errs.length - e0}`); if (!g) bad++;
+              }
+            }
+          }
           if ((process.env.FLOW || "").includes("clab")) {
             for (const w of [375, 1366]) {
               await pg.setViewportSize({ width: w, height: w < 500 ? 844 : 900 });
