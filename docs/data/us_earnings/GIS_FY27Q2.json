@@ -162,26 +162,6 @@
  ],
  "series": [
   {
-   "period_end": "2024-08-25",
-   "fiscal": "FY25Q1",
-   "src": "https://www.sec.gov/Archives/edgar/data/40704/000119312524221059/d805015dex99.htm",
-   "accession": "0001193125-24-221059",
-   "revenue": 4848.1,
-   "op_income": 831.5,
-   "ocf": 624.2,
-   "capex": null,
-   "fcf": null,
-   "gross_profit": null,
-   "net_income": null,
-   "eps_diluted": 1.03,
-   "segments": {
-    "North America Retail": 3016.6,
-    "International": 717.0,
-    "North America Pet": 576.1,
-    "North America Foodservice": 536.2
-   }
-  },
-  {
    "period_end": "2025-08-24",
    "fiscal": "FY26Q1",
    "src": "https://www.sec.gov/Archives/edgar/data/40704/000119312525205477/d945465dex99.htm",
@@ -239,6 +219,26 @@
     "International": 696.3,
     "North America Pet": 640.5,
     "North America Foodservice": 496.4
+   }
+  },
+  {
+   "period_end": "2026-05-31",
+   "fiscal": "FY26Q4",
+   "src": "https://www.sec.gov/Archives/edgar/data/40704/000162828026046337/a20260701ex99.htm",
+   "accession": "0001628280-26-046337",
+   "revenue": 4609.6,
+   "op_income": null,
+   "ocf": null,
+   "capex": null,
+   "fcf": null,
+   "gross_profit": null,
+   "net_income": null,
+   "eps_diluted": null,
+   "segments": {
+    "North America Retail": 2466.6,
+    "International": 858.4,
+    "North America Pet": 702.4,
+    "North America Foodservice": 574.6
    }
   },
   {
@@ -332,9 +332,9 @@
     "mark": "✓"
    }
   ],
-  "checked": "2027-01-01 03:34"
+  "checked": "2027-01-01 03:56"
  },
- "built": "2027-01-01 03:34",
+ "built": "2027-01-01 03:56",
  "note": "數字由程式從 SEC 8-K EX-99.1（公司新聞稿）表格與內文摘出；單位見 unit。季增比上一季 8-K、年增比新聞稿去年同期欄。現金流量表為年初累計時，單季由程式相減（calc 欄寫明）。10-Q／10-K 出來後以 XBRL companyfacts 再對一次（xbrl 欄）。資料整理，非投資建議。",
  "missing": [
   "毛利",
@@ -346,13 +346,6 @@
  "layout_bad": [],
  "xbrl_cells": {
   "cells": {
-   "revenue|2024-08-25|series": {
-    "a": 4848.1,
-    "b": 4848.1,
-    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
-    "form": "10-Q",
-    "ok": true
-   },
    "revenue|2025-08-24|series": {
     "a": 4517.5,
     "b": 4517.5,
@@ -372,6 +365,13 @@
     "b": 4436.7,
     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
     "form": "10-Q",
+    "ok": true
+   },
+   "revenue|2026-05-31|series": {
+    "a": 4609.6,
+    "b": 4609.6,
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "form": "10-K",
     "ok": true
    },
    "revenue|2026-08-30|series": {
@@ -406,13 +406,6 @@
     "a": 4659.9,
     "b": 4659.9,
     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
-    "form": "10-Q",
-    "ok": true
-   },
-   "op_income|2024-08-25|series": {
-    "a": 831.5,
-    "b": 831.5,
-    "tag": "OperatingIncomeLoss",
     "form": "10-Q",
     "ok": true
    },
@@ -472,13 +465,6 @@
     "form": "10-Q",
     "ok": true
    },
-   "eps_diluted|2024-08-25|series": {
-    "a": 1.03,
-    "b": 1.03,
-    "tag": "EarningsPerShareDiluted",
-    "form": "10-Q",
-    "ok": true
-   },
    "eps_diluted|2025-08-24|series": {
     "a": 2.22,
     "b": 2.22,
@@ -535,13 +521,6 @@
     "form": "10-Q",
     "ok": true
    },
-   "ocf|2024-08-25|series": {
-    "a": 624.2,
-    "b": 624.2,
-    "tag": "NetCashProvidedByUsedInOperatingActivities",
-    "form": "10-Q",
-    "ok": true
-   },
    "ocf|2025-08-24|series": {
     "a": 397.0,
     "b": 397.0,
@@ -564,11 +543,11 @@
     "ok": true
    }
   },
-  "ok": 31,
+  "ok": 28,
   "round": [],
   "bad": [],
   "wait": [],
-  "checked": "2027-01-01 03:34"
+  "checked": "2027-01-01 03:56"
  },
  "report": {
   "gate": "✓",
@@ -593,10 +572,6 @@
    "series_margins": [
     {
      "gross_profit": null,
-     "op_income": 17.2
-    },
-    {
-     "gross_profit": null,
      "op_income": 38.2
     },
     {
@@ -606,6 +581,10 @@
     {
      "gross_profit": null,
      "op_income": 11.8
+    },
+    {
+     "gross_profit": null,
+     "op_income": null
     },
     {
      "gross_profit": null,
@@ -816,7 +795,7 @@
     "est": false
    }
   ],
-  "made": "2027-01-01 03:34",
+  "made": "2027-01-01 03:56",
   "edm": {
    "key": "us_earn",
    "tag": "美股財報",
@@ -824,7 +803,7 @@
    "hl": "營收 46.6 億美元，年增 -4.1%",
    "subt": "GIS，季末日 2026-11-29；季增比上一季、年增比去年同季",
    "date": "2026-12-17",
-   "src": "來源：SEC 8-K 新聞稿 EX-99.1（0001628280-26-079908）；正式申報（XBRL）對帳：31 格一致",
+   "src": "來源：SEC 8-K 新聞稿 EX-99.1（0001628280-26-079908）；正式申報（XBRL）對帳：28 格一致",
    "kpi": [],
    "boxes": [
     {
@@ -1000,18 +979,18 @@
       "name": "營收",
       "unit": "億美元",
       "labs": [
-       "FY25Q1",
        "FY26Q1",
        "FY26Q2",
        "FY26Q3",
+       "FY26Q4",
        "FY27Q1",
        "FY27Q2"
       ],
       "vals": [
-       48.5,
        45.2,
        48.6,
        44.4,
+       46.1,
        43.9,
        46.6
       ]
@@ -1022,10 +1001,10 @@
       "name": "獲利率",
       "unit": "%",
       "labs": [
-       "FY25Q1",
        "FY26Q1",
        "FY26Q2",
        "FY26Q3",
+       "FY26Q4",
        "FY27Q1",
        "FY27Q2"
       ],
@@ -1034,10 +1013,10 @@
         "name": "營業利益率",
         "col": "#B8862B",
         "vals": [
-         17.2,
          38.2,
          15.0,
          11.8,
+         null,
          14.4,
          12.3
         ]
@@ -1052,10 +1031,10 @@
       "name": "現金流",
       "unit": "億美元",
       "labs": [
-       "FY25Q1",
        "FY26Q1",
        "FY26Q2",
        "FY26Q3",
+       "FY26Q4",
        "FY27Q1",
        "FY27Q2"
       ],
@@ -1064,8 +1043,8 @@
         "name": "營業現金流",
         "col": "#2F5DA8",
         "vals": [
-         6.2,
          4.0,
+         null,
          null,
          null,
          3.0,
@@ -1104,7 +1083,7 @@
    "verify": {
     "ok": true,
     "bad": [],
-    "checked": "數字閘門 ✓（每個數字都在 json）；XBRL 逐格 31 格一致、0 格不一致、0 格待對帳；趨勢表核對 無"
+    "checked": "數字閘門 ✓（每個數字都在 json）；XBRL 逐格 28 格一致、0 格不一致、0 格待對帳；趨勢表核對 無"
    }
   },
   "video": {

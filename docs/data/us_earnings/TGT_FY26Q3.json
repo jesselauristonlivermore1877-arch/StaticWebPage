@@ -3,7 +3,7 @@
  "name": "目標百貨",
  "cik": 27419,
  "period_end": "2026-10-31",
- "fiscal": "FY27Q3",
+ "fiscal": "FY26Q3",
  "unit": "USD millions",
  "filed": "2026-11-18",
  "accepted_tw": "2026-11-18 19:46",
@@ -49,12 +49,12 @@
    "yoy": 75.8
   },
   "eps_diluted": {
-   "v": 457.6,
+   "v": 2.65,
    "calc": "新聞稿表格（單季）",
-   "prev_q": 456.6,
-   "qoq": 0.2,
-   "prior_y": 455.1,
-   "yoy": 0.5
+   "prev_q": 4.11,
+   "qoq": -35.5,
+   "prior_y": 1.51,
+   "yoy": 75.5
   },
   "ocf": {
    "v": null,
@@ -125,7 +125,7 @@
  "series": [
   {
    "period_end": "2025-08-02",
-   "fiscal": "FY26Q2",
+   "fiscal": "FY25Q2",
    "src": "https://www.sec.gov/Archives/edgar/data/27419/000002741925000115/a2025q2ex-99.htm",
    "accession": "0000027419-25-000115",
    "revenue": 25211.0,
@@ -135,12 +135,12 @@
    "fcf": null,
    "gross_profit": null,
    "net_income": 935.0,
-   "eps_diluted": 455.6,
+   "eps_diluted": 2.05,
    "segments": {}
   },
   {
    "period_end": "2025-11-01",
-   "fiscal": "FY26Q3",
+   "fiscal": "FY25Q3",
    "src": "https://www.sec.gov/Archives/edgar/data/27419/000002741925000123/a2025q3ex-99.htm",
    "accession": "0000027419-25-000123",
    "revenue": 25270.0,
@@ -150,12 +150,12 @@
    "fcf": null,
    "gross_profit": null,
    "net_income": 689.0,
-   "eps_diluted": 455.1,
+   "eps_diluted": 1.51,
    "segments": {}
   },
   {
    "period_end": "2026-01-31",
-   "fiscal": "FY26Q4",
+   "fiscal": "FY25Q4",
    "src": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000012/a2025q4ex-99.htm",
    "accession": "0000027419-26-000012",
    "revenue": 30453.0,
@@ -165,12 +165,12 @@
    "fcf": null,
    "gross_profit": 8110.0,
    "net_income": 1046.0,
-   "eps_diluted": 455.1,
+   "eps_diluted": 2.3,
    "segments": {}
   },
   {
    "period_end": "2026-05-02",
-   "fiscal": "FY27Q1",
+   "fiscal": "FY26Q1",
    "src": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000020/a2026q1ex-99.htm",
    "accession": "0000027419-26-000020",
    "revenue": 25443.0,
@@ -180,12 +180,12 @@
    "fcf": null,
    "gross_profit": 7382.0,
    "net_income": 781.0,
-   "eps_diluted": 455.8,
+   "eps_diluted": 1.71,
    "segments": {}
   },
   {
    "period_end": "2026-08-01",
-   "fiscal": "FY27Q2",
+   "fiscal": "FY26Q2",
    "src": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000034/a2026q2ex-99.htm",
    "accession": "0000027419-26-000034",
    "revenue": 26539.0,
@@ -195,12 +195,12 @@
    "fcf": null,
    "gross_profit": null,
    "net_income": 1877.0,
-   "eps_diluted": 456.6,
+   "eps_diluted": 4.11,
    "segments": {}
   },
   {
    "period_end": "2026-10-31",
-   "fiscal": "FY27Q3",
+   "fiscal": "FY26Q3",
    "src": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000051/a2026q3ex-99.htm",
    "accession": "0000027419-26-000051",
    "revenue": 27067.0,
@@ -210,14 +210,14 @@
    "fcf": null,
    "gross_profit": null,
    "net_income": 1211.0,
-   "eps_diluted": 457.6,
+   "eps_diluted": 2.65,
    "segments": {}
   }
  ],
  "trend_check": [],
  "trend": {},
  "xbrl": {
-  "status": "✗ 不一致",
+  "status": "✓ 一致（營業現金流、資本支出 新聞稿沒抓到，用 10-Q／10-K）",
   "checks": [
    {
     "what": "總營收",
@@ -254,19 +254,19 @@
    },
    {
     "what": "稀釋 EPS（GAAP）",
-    "news": 457.6,
+    "news": 2.65,
     "xbrl": 2.65,
     "tag": "EarningsPerShareDiluted",
     "form": "10-Q",
     "accession": "0000027419-26-000053",
     "filed": "2026-11-25",
-    "ok": false,
-    "mark": "✗"
+    "ok": true,
+    "mark": "✓"
    }
   ],
-  "checked": "2027-01-01 03:34"
+  "checked": "2027-01-01 03:56"
  },
- "built": "2027-01-01 03:34",
+ "built": "2027-01-01 03:56",
  "note": "數字由程式從 SEC 8-K EX-99.1（公司新聞稿）表格與內文摘出；單位見 unit。季增比上一季 8-K、年增比新聞稿去年同期欄。現金流量表為年初累計時，單季由程式相減（calc 欄寫明）。10-Q／10-K 出來後以 XBRL companyfacts 再對一次（xbrl 欄）。資料整理，非投資建議。",
  "missing": [
   "毛利",
@@ -274,9 +274,7 @@
   "資本支出",
   "自由現金流"
  ],
- "layout_bad": [
-  "稀釋 EPS（GAAP） 新聞稿 457.6 跟 SEC 正式申報 2.65 不一致"
- ],
+ "layout_bad": [],
  "xbrl_cells": {
   "cells": {
    "revenue|2025-08-02|series": {
@@ -483,96 +481,82 @@
     "ok": true
    },
    "eps_diluted|2025-08-02|series": {
-    "a": 455.6,
+    "a": 2.05,
     "b": 2.05,
     "tag": "EarningsPerShareDiluted",
     "form": "10-Q",
-    "ok": false
+    "ok": true
    },
    "eps_diluted|2025-11-01|series": {
-    "a": 455.1,
+    "a": 1.51,
     "b": 1.51,
     "tag": "EarningsPerShareDiluted",
     "form": "10-Q",
-    "ok": false
+    "ok": true
    },
    "eps_diluted|2026-01-31|series": {
-    "a": 455.1,
+    "a": 2.3,
     "b": null,
     "tag": null,
     "form": null,
     "ok": null
    },
    "eps_diluted|2026-05-02|series": {
-    "a": 455.8,
+    "a": 1.71,
     "b": 1.71,
     "tag": "EarningsPerShareDiluted",
     "form": "10-Q",
-    "ok": false
+    "ok": true
    },
    "eps_diluted|2026-08-01|series": {
-    "a": 456.6,
+    "a": 4.11,
     "b": 4.11,
     "tag": "EarningsPerShareDiluted",
     "form": "10-Q",
-    "ok": false
+    "ok": true
    },
    "eps_diluted|2026-10-31|series": {
-    "a": 457.6,
+    "a": 2.65,
     "b": 2.65,
     "tag": "EarningsPerShareDiluted",
     "form": "10-Q",
-    "ok": false
+    "ok": true
    },
    "eps_diluted|2025-11-01|prior_y": {
-    "a": 455.1,
+    "a": 1.51,
     "b": 1.51,
     "tag": "EarningsPerShareDiluted",
     "form": "10-Q",
-    "ok": false
+    "ok": true
    },
    "eps_diluted|2026-08-01|prev_q": {
-    "a": 456.6,
+    "a": 4.11,
     "b": 4.11,
     "tag": "EarningsPerShareDiluted",
     "form": "10-Q",
-    "ok": false
+    "ok": true
    },
    "eps_diluted|2026-10-31|v": {
-    "a": 457.6,
+    "a": 2.65,
     "b": 2.65,
     "tag": "EarningsPerShareDiluted",
     "form": "10-Q",
-    "ok": false
+    "ok": true
    }
   },
-  "ok": 27,
+  "ok": 35,
   "round": [],
-  "bad": [
-   "eps_diluted|2025-08-02|series",
-   "eps_diluted|2025-11-01|series",
-   "eps_diluted|2026-05-02|series",
-   "eps_diluted|2026-08-01|series",
-   "eps_diluted|2026-10-31|series",
-   "eps_diluted|2025-11-01|prior_y",
-   "eps_diluted|2026-08-01|prev_q",
-   "eps_diluted|2026-10-31|v"
-  ],
+  "bad": [],
   "wait": [
    "gross_profit|2026-01-31|series",
    "gross_profit|2026-05-02|series",
    "eps_diluted|2026-01-31|series"
   ],
-  "checked": "2027-01-01 03:34"
+  "checked": "2027-01-01 03:56"
  },
  "report": {
-  "gate": "✗",
-  "gate_bad": [
-   [
-    "稀釋 EPS（GAAP） 新聞稿 457.6 跟 SEC 正式申報 2.65 不一致",
-    "整份報告"
-   ]
-  ],
+  "gate": "✓",
+  "gate_bad": [],
   "gen": "範本",
   "gen_note": "Gemini 呼叫失敗（HTTPError）→ 用範本句",
   "derived": {
@@ -623,7 +607,7 @@
     "id": "tldr",
     "h": "TL;DR",
     "p": [
-     "目標百貨 FY27Q3 營收 270.7 億美元，年增 +7.1%、季增 +2%。"
+     "目標百貨 FY26Q3 營收 270.7 億美元，年增 +7.1%、季增 +2%。"
     ],
     "gen": "template"
    },
@@ -632,7 +616,7 @@
     "h": "背景",
     "p": [
      "目標百貨（TGT）於台灣時間 2026-11-18 19:46 向美國證管會（SEC）申報 8-K 表 Item 2.02（財務結果），附件 EX-99.1 為財報新聞稿。",
-     "本季為 FY27Q3，季末日 2026-10-31；金額原文單位為百萬美元，本報告換算為億美元。",
+     "本季為 FY26Q3，季末日 2026-10-31；金額原文單位為百萬美元，本報告換算為億美元。",
      "季增比的是上一季 8-K 新聞稿（0000027419-26-000034），年增比的是本季新聞稿裡的去年同期欄。"
     ]
    },
@@ -667,9 +651,9 @@
       ],
       [
        "稀釋 EPS（GAAP）",
-       "457.60 美元",
-       "+0.5%",
-       "+0.2%"
+       "2.65 美元",
+       "+75.5%",
+       "-35.5%"
       ],
       [
        "調整後 EPS（Non-GAAP）",
@@ -734,7 +718,7 @@
      "SEC 8-K EX-99.1（本季新聞稿）：https://www.sec.gov/Archives/edgar/data/27419/000002741926000051/a2026q3ex-99.htm",
      "SEC 申報索引：https://www.sec.gov/Archives/edgar/data/27419/000002741926000051/0000027419-26-000051-index.htm",
      "上一季 8-K EX-99.1（季增與上季財測）：https://www.sec.gov/Archives/edgar/data/27419/000002741926000034/a2026q2ex-99.htm",
-     "XBRL 對帳（10-Q／10-K 出來後）：✗ 不一致，總營收 ✓、營業現金流 ✗、資本支出 ✗、稀釋 EPS（GAAP） ✗"
+     "XBRL 對帳（10-Q／10-K 出來後）：✓ 一致（營業現金流、資本支出 新聞稿沒抓到，用 10-Q／10-K），總營收 ✓、營業現金流 ✗、資本支出 ✗、稀釋 EPS（GAAP） ✓"
     ]
    },
    {
@@ -761,16 +745,204 @@
   ],
   "charts": [
    {
-    "file": "TGT_FY27Q3_rev.png",
+    "file": "TGT_FY26Q3_rev.png",
     "title": "季營收結構",
     "est": false
    },
    {
-    "file": "TGT_FY27Q3_om.png",
+    "file": "TGT_FY26Q3_om.png",
     "title": "營業利益率",
     "est": false
    }
   ],
-  "made": "2027-01-01 03:34"
+  "made": "2027-01-01 03:56",
+  "edm": {
+   "key": "us_earn",
+   "tag": "美股財報",
+   "title": "目標百貨 FY26Q3：",
+   "hl": "營收 270.7 億美元，年增 +7.1%",
+   "subt": "TGT，季末日 2026-10-31；季增比上一季、年增比去年同季",
+   "date": "2026-11-18",
+   "src": "來源：SEC 8-K 新聞稿 EX-99.1（0000027419-26-000051）；正式申報（XBRL）對帳：35 格一致",
+   "kpi": [],
+   "boxes": [
+    {
+     "h": "損益",
+     "small": "金額億美元、EPS 美元",
+     "span": 1,
+     "cols": [
+      "項目",
+      "本季",
+      "上季",
+      "去年同季",
+      "季增",
+      "年增"
+     ],
+     "al": [
+      "",
+      "n",
+      "n",
+      "n",
+      "n",
+      "n"
+     ],
+     "rows": [
+      [
+       "營收",
+       "270.7",
+       "265.4",
+       "252.7",
+       {
+        "v": "+2.0%",
+        "c": "up"
+       },
+       {
+        "v": "+7.1%",
+        "c": "up"
+       }
+      ],
+      [
+       "營業利益率",
+       "6.2%",
+       "9.6%",
+       "3.8%",
+       {
+        "v": "-3.4 個百分點",
+        "c": "dn"
+       },
+       {
+        "v": "+2.4 個百分點",
+        "c": "up"
+       }
+      ],
+      [
+       "淨利",
+       "12.1",
+       "18.8",
+       "6.9",
+       {
+        "v": "-35.5%",
+        "c": "dn"
+       },
+       {
+        "v": "+75.8%",
+        "c": "up"
+       }
+      ],
+      [
+       "稀釋 EPS（GAAP）",
+       "2.65",
+       "4.11",
+       "1.51",
+       {
+        "v": "-35.5%",
+        "c": "dn"
+       },
+       {
+        "v": "+75.5%",
+        "c": "up"
+       }
+      ],
+      [
+       "調整後 EPS（Non-GAAP）",
+       "1.78",
+       "2.05",
+       "1.78",
+       {
+        "v": "-13.2%",
+        "c": "dn"
+       },
+       {
+        "v": "+0.0%",
+        "c": ""
+       }
+      ]
+     ]
+    }
+   ],
+   "chart": null,
+   "grid": 2,
+   "note": "公司新聞稿沒有給財測數字。新聞稿沒有單列毛利，毛利率不寫。新聞稿沒有列各業務線金額。圖上寫「缺」的季度，公司新聞稿沒有單季數字，不推估。",
+   "foot": "資料整理，非投資建議",
+   "charts": [
+    [
+     {
+      "k": "qv",
+      "w": 480,
+      "name": "營收",
+      "unit": "億美元",
+      "labs": [
+       "FY25Q2",
+       "FY25Q3",
+       "FY25Q4",
+       "FY26Q1",
+       "FY26Q2",
+       "FY26Q3"
+      ],
+      "vals": [
+       252.1,
+       252.7,
+       304.5,
+       254.4,
+       265.4,
+       270.7
+      ]
+     },
+     {
+      "k": "ql",
+      "w": 480,
+      "name": "獲利率",
+      "unit": "%",
+      "labs": [
+       "FY25Q2",
+       "FY25Q3",
+       "FY25Q4",
+       "FY26Q1",
+       "FY26Q2",
+       "FY26Q3"
+      ],
+      "lines": [
+       {
+        "name": "毛利率",
+        "col": "#2F5DA8",
+        "vals": [
+         null,
+         null,
+         26.6,
+         29.0,
+         null,
+         null
+        ]
+       },
+       {
+        "name": "營業利益率",
+        "col": "#B8862B",
+        "vals": [
+         5.2,
+         3.8,
+         4.5,
+         4.5,
+         9.6,
+         6.2
+        ]
+       }
+      ]
+     }
+    ]
+   ],
+   "flex": 1,
+   "verify": {
+    "ok": true,
+    "bad": [],
+    "checked": "數字閘門 ✓（每個數字都在 json）；XBRL 逐格 35 格一致、0 格不一致、3 格待對帳；趨勢表核對 無"
+   }
+  },
+  "video": {
+   "dir": "data/us_earnings_video/TGT_FY26Q3",
+   "lint": "✗",
+   "lint_bad": [
+    "[7b] 旁白或畫面出現「對答案」：只講知道的，不講對不到、驗證不了、回來對答案"
+   ]
+  }
  }
 }

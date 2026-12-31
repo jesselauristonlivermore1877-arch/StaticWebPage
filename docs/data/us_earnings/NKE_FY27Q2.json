@@ -135,26 +135,6 @@
  ],
  "series": [
   {
-   "period_end": "2025-02-28",
-   "fiscal": "FY25Q3",
-   "src": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000011/q3fy25exhibit991er.htm",
-   "accession": "0000320187-25-000011",
-   "revenue": 11269.0,
-   "op_income": null,
-   "ocf": null,
-   "capex": null,
-   "fcf": null,
-   "gross_profit": 4675.0,
-   "net_income": 794.0,
-   "eps_diluted": 0.54,
-   "segments": {
-    "Global Brand Divisions 2": 12.0,
-    "TOTAL NIKE BRAND": 10890.0,
-    "Converse": 405.0,
-    "Corporate 3": -26.0
-   }
-  },
-  {
    "period_end": "2025-08-31",
    "fiscal": "FY26Q1",
    "src": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000091/q1fy26exhibit991er.htm",
@@ -215,6 +195,26 @@
     "TOTAL NIKE BRAND": 11012.0,
     "Converse": 264.0,
     "Corporate 3": 3.0
+   }
+  },
+  {
+   "period_end": "2026-05-31",
+   "fiscal": "FY26Q4",
+   "src": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000076/q4fy26exhibit991er.htm",
+   "accession": "0000320187-26-000076",
+   "revenue": 10972.0,
+   "op_income": null,
+   "ocf": null,
+   "capex": null,
+   "fcf": null,
+   "gross_profit": 5393.0,
+   "net_income": 1069.0,
+   "eps_diluted": 0.72,
+   "segments": {
+    "Global Brand Divisions 2": 24.0,
+    "TOTAL NIKE BRAND 3": 10724.0,
+    "Converse": 244.0,
+    "Corporate 4": 4.0
    }
   },
   {
@@ -308,9 +308,9 @@
     "mark": "✓"
    }
   ],
-  "checked": "2027-01-01 03:34"
+  "checked": "2027-01-01 03:56"
  },
- "built": "2027-01-01 03:34",
+ "built": "2027-01-01 03:56",
  "note": "數字由程式從 SEC 8-K EX-99.1（公司新聞稿）表格與內文摘出；單位見 unit。季增比上一季 8-K、年增比新聞稿去年同期欄。現金流量表為年初累計時，單季由程式相減（calc 欄寫明）。10-Q／10-K 出來後以 XBRL companyfacts 再對一次（xbrl 欄）。資料整理，非投資建議。",
  "missing": [
   "營業現金流",
@@ -320,13 +320,6 @@
  "layout_bad": [],
  "xbrl_cells": {
   "cells": {
-   "revenue|2025-02-28|series": {
-    "a": 11269.0,
-    "b": 11269.0,
-    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
-    "form": "10-Q",
-    "ok": true
-   },
    "revenue|2025-08-31|series": {
     "a": 11720.0,
     "b": 11720.0,
@@ -346,6 +339,13 @@
     "b": 11279.0,
     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
     "form": "10-Q",
+    "ok": true
+   },
+   "revenue|2026-05-31|series": {
+    "a": 10972.0,
+    "b": 10972.0,
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "form": "10-K",
     "ok": true
    },
    "revenue|2026-08-31|series": {
@@ -383,13 +383,6 @@
     "form": "10-Q",
     "ok": true
    },
-   "gross_profit|2025-02-28|series": {
-    "a": 4675.0,
-    "b": 4675.0,
-    "tag": "GrossProfit",
-    "form": "10-Q",
-    "ok": true
-   },
    "gross_profit|2025-08-31|series": {
     "a": 4943.0,
     "b": 4943.0,
@@ -409,6 +402,13 @@
     "b": 4530.0,
     "tag": "GrossProfit",
     "form": "10-Q",
+    "ok": true
+   },
+   "gross_profit|2026-05-31|series": {
+    "a": 5393.0,
+    "b": 5393.0,
+    "tag": "GrossProfit",
+    "form": "10-K",
     "ok": true
    },
    "gross_profit|2026-08-31|series": {
@@ -474,13 +474,6 @@
     "form": "10-Q",
     "ok": true
    },
-   "net_income|2025-02-28|series": {
-    "a": 794.0,
-    "b": 794.0,
-    "tag": "NetIncomeLoss",
-    "form": "10-Q",
-    "ok": true
-   },
    "net_income|2025-08-31|series": {
     "a": 727.0,
     "b": 727.0,
@@ -500,6 +493,13 @@
     "b": 520.0,
     "tag": "NetIncomeLoss",
     "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2026-05-31|series": {
+    "a": 1069.0,
+    "b": 1069.0,
+    "tag": "NetIncomeLoss",
+    "form": "10-K",
     "ok": true
    },
    "net_income|2026-08-31|series": {
@@ -537,13 +537,6 @@
     "form": "10-Q",
     "ok": true
    },
-   "eps_diluted|2025-02-28|series": {
-    "a": 0.54,
-    "b": 0.54,
-    "tag": "EarningsPerShareDiluted",
-    "form": "10-Q",
-    "ok": true
-   },
    "eps_diluted|2025-08-31|series": {
     "a": 0.49,
     "b": 0.49,
@@ -564,6 +557,13 @@
     "tag": "EarningsPerShareDiluted",
     "form": "10-Q",
     "ok": true
+   },
+   "eps_diluted|2026-05-31|series": {
+    "a": 0.72,
+    "b": null,
+    "tag": null,
+    "form": null,
+    "ok": null
    },
    "eps_diluted|2026-08-31|series": {
     "a": 0.48,
@@ -601,11 +601,13 @@
     "ok": true
    }
   },
-  "ok": 40,
+  "ok": 39,
   "round": [],
   "bad": [],
-  "wait": [],
-  "checked": "2027-01-01 03:34"
+  "wait": [
+   "eps_diluted|2026-05-31|series"
+  ],
+  "checked": "2027-01-01 03:56"
  },
  "report": {
   "gate": "✓",
@@ -629,10 +631,6 @@
    },
    "series_margins": [
     {
-     "gross_profit": 41.5,
-     "op_income": null
-    },
-    {
      "gross_profit": 42.2,
      "op_income": null
     },
@@ -642,6 +640,10 @@
     },
     {
      "gross_profit": 40.2,
+     "op_income": null
+    },
+    {
+     "gross_profit": 49.2,
      "op_income": null
     },
     {
@@ -843,7 +845,7 @@
     "est": false
    }
   ],
-  "made": "2027-01-01 03:34",
+  "made": "2027-01-01 03:56",
   "edm": {
    "key": "us_earn",
    "tag": "美股財報",
@@ -851,7 +853,7 @@
    "hl": "營收 110.2 億美元，年增 -11.3%",
    "subt": "NKE，季末日 2026-11-30；季增比上一季、年增比去年同季",
    "date": "2026-12-18",
-   "src": "來源：SEC 8-K 新聞稿 EX-99.1（0000320187-26-000222）；正式申報（XBRL）對帳：40 格一致",
+   "src": "來源：SEC 8-K 新聞稿 EX-99.1（0000320187-26-000222）；正式申報（XBRL）對帳：39 格一致",
    "kpi": [],
    "boxes": [
     {
@@ -1024,18 +1026,18 @@
       "name": "營收",
       "unit": "億美元",
       "labs": [
-       "FY25Q3",
        "FY26Q1",
        "FY26Q2",
        "FY26Q3",
+       "FY26Q4",
        "FY27Q1",
        "FY27Q2"
       ],
       "vals": [
-       112.7,
        117.2,
        124.3,
        112.8,
+       109.7,
        112.1,
        110.2
       ]
@@ -1046,10 +1048,10 @@
       "name": "獲利率",
       "unit": "%",
       "labs": [
-       "FY25Q3",
        "FY26Q1",
        "FY26Q2",
        "FY26Q3",
+       "FY26Q4",
        "FY27Q1",
        "FY27Q2"
       ],
@@ -1058,10 +1060,10 @@
         "name": "毛利率",
         "col": "#2F5DA8",
         "vals": [
-         41.5,
          42.2,
          40.6,
          40.2,
+         49.2,
          42.8,
          40.8
         ]
@@ -1071,8 +1073,8 @@
         "col": "#B8862B",
         "vals": [
          null,
-         null,
          8.1,
+         null,
          null,
          null,
          7.4
@@ -1086,7 +1088,7 @@
    "verify": {
     "ok": true,
     "bad": [],
-    "checked": "數字閘門 ✓（每個數字都在 json）；XBRL 逐格 40 格一致、0 格不一致、0 格待對帳；趨勢表核對 無"
+    "checked": "數字閘門 ✓（每個數字都在 json）；XBRL 逐格 39 格一致、0 格不一致、1 格待對帳；趨勢表核對 無"
    }
   },
   "video": {
