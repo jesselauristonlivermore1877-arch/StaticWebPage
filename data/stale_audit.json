@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-31 23:16",
+ "asof": "2026-12-31 23:55",
  "first_stale": {},
  "rows": [
   {
@@ -4614,6 +4614,25 @@
    "block_streak": null
   },
   {
+   "name": "EDM 期權・結算回放・12-30 結算（202612W5）〔opt_settle〕",
+   "path": "docs/data/pick_edm.json#opt_settle",
+   "date": "2026-12-30",
+   "freq": "evx",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
+   "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
+   "who": "雲端",
+   "note": "12-31 E241／D42 上線：期權結算回放（結算日收盤後；tools/settle_edm.py）；官方最後結算價、完整 5 秒資料、監控紀錄三邊核對過才出，沒過不出；tools/pick_edm.py 接 more[]；",
+   "why": [],
+   "blocked": false,
+   "edm": true,
+   "paused": false,
+   "cid": "pick_edm",
+   "block_streak": null
+  },
+  {
    "name": "EDM 週選月選未平倉・月選未平倉最多〔opt_wall〕",
    "path": "docs/data/pick_edm.json#opt_wall",
    "date": "2026-12-31",
@@ -7941,6 +7960,24 @@
    "note": "E178 12-19 Evans 點頭上正式；計算 research/rel_strength/rs_build.py＋rs_norm.py（預覽 docs/preview/rel_strength 同一段）；庫 data/rel_strength/mi_<YYYYMM>.json.gz 不對外；斷班用 python rel_strength.py ../site/data --backfill 10 補（回補只補最近 2 週）",
    "why": [],
    "cid": "rel_strength",
+   "allow_until": null,
+   "paused": false,
+   "warn_days": null
+  },
+  {
+   "name": "個股小卡（E312：近 20 日 z、個股期、集保 400 張、產業、近期相關新聞；相對強弱、個股評分、搜尋資訊框共用）",
+   "path": "docs/data/stk_card.json",
+   "date": "2026-12-31",
+   "freq": "td",
+   "allow": 0,
+   "lag_td": 0,
+   "days": 0,
+   "stale": false,
+   "owner": "雲端 daily.yml「個股小卡」（tools/stk_card_build.py；接在 build_web 之後）",
+   "who": "雲端",
+   "note": "12-31 Evans 同意接三處；核對沒過太多就不寫、網站沿用上一份；個股期清單打不到期交所時沿用上一份並寫明清單日期",
+   "why": [],
+   "cid": "stk_card",
    "allow_until": null,
    "paused": false,
    "warn_days": null
