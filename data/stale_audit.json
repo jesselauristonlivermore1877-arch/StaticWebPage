@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-01 04:51",
+ "asof": "2027-01-01 05:10",
  "first_stale": {
   "data/txo_daily/20*.csv.gz|台指選擇權每日行情存檔（E284，內部）": "2027-01-01",
   "docs/data/pcf/00405A|主動 ETF 持股 00405A": "2027-01-01",
@@ -1088,7 +1088,7 @@
    "allow_until": null,
    "paused": false,
    "warn_days": null,
-   "at": "2026-12-30"
+   "at": "2027-01-01"
   },
   {
    "name": "美國進口 AI 供應鏈：HS 細項（8471／8473／8542／8517／8504，台灣等 8 國＋全世界）＋先進科技產品 ATP（預覽 preview/census_ai；Evans 點頭才接正式頁）",
@@ -1107,7 +1107,7 @@
    "allow_until": null,
    "paused": false,
    "warn_days": null,
-   "at": "2026-12-30"
+   "at": "2027-01-01"
   },
   {
    "name": "CFTC 持倉報告（Commitments of Traders）每週落地（預覽 preview/cot；Evans 點頭才接正式頁）",
@@ -7236,6 +7236,24 @@
    "note": "本機／外部產出（C:\\GEA_feed\\spread_0050\\YYYY-MM-DD.csv → 推 StaticWebPage data/spread_0050/；交易日 08:45～13:45 每 5 秒一筆），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；12-21 總指揮選 (a)：只訂兩腿五檔（BidAsk 2 個主題），永豐這條主題 252＋2＝254／255，剩 1 個不要再用；不記 last、不輪詢 snapshots、不出網頁、不發 TG、不下單",
    "why": [],
    "cid": "spread_0050",
+   "allow_until": null,
+   "paused": false,
+   "warn_days": null
+  },
+  {
+   "name": "E309 開盤前推導存檔（先只記錄，不上網站）",
+   "path": "",
+   "date": null,
+   "freq": "local",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "W 排程「GEA_E309_day」tools/e309_day.bat（tools/e309_day.py → research/e309/root_infer.py day）",
+   "who": "W",
+   "note": "本機／外部產出（research/e309/archive/<交易日>.json（CustomerServiceANDSales main）；交易日一份：07:30 跑，Gemini 沒回就 07:50、08:10、08:30 再試，09:00 前推上；休市不跑），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；01-01 總指揮派工。排程 2027-01-04 起，要等 root_infer.py 有 --last 的版本進 main、且 Evans 在 W 窗同意後才安裝。沒存成或沒推上＝結束碼 1，由每天 07:00 的排程健康檢查亮黃／連兩天發警示",
+   "why": [],
+   "cid": "e309_day",
    "allow_until": null,
    "paused": false,
    "warn_days": null
