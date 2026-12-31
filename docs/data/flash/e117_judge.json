@@ -1,16 +1,22 @@
 {
-"asof": "2026-12-31T13:48+00:00",
+"asof": "2026-12-31T15:02+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。判讀時間＝真的判讀的那一刻；只有出現新事實（官方說明、新數字、新點名公司、命中別的規則）才改判，ver+1、原因在 judge_change、舊版留 hist；這份留判讀過的 14 天、沒判讀的 2 天，pre_fix＝12-28 修正前的舊紀錄（打分另計）。boot＝影子開跑當下已在的卡（事後打分不算）。",
 "count": {
-"events": 390,
-"judged": 222,
+"events": 386,
+"judged": 223,
 "tg_candidate": 7,
-"new": 0,
+"new": 1,
 "rejudged": 0,
 "dup": 0
 },
 "by_rule": {
+"R03+R14": {
+"n": 7,
+"dir": {
+"neg": 7
+}
+},
 "R00": {
 "n": 127,
 "dir": {
@@ -65,12 +71,6 @@
 "pos": 1
 }
 },
-"R03+R14": {
-"n": 6,
-"dir": {
-"neg": 6
-}
-},
 "R01": {
 "n": 2,
 "dir": {
@@ -79,6 +79,80 @@
 }
 },
 "events": [
+{
+"id": "J12312302-000",
+"first_seen": "2026-12-31T15:02+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"碩網（7547）公告本公司發生資通安全事件"
+],
+"facts": [
+"官方說明",
+"規則 R03",
+"點名 碩網"
+],
+"title": "碩網（7547）公告本公司發生資通安全事件",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"碩網（7547）公告本公司發生資通安全事件"
+],
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"7547"
+],
+"latest": "2026-12-31T14:58+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "7547",
+"name": "碩網",
+"market": "",
+"role": "direct",
+"dir": "neg"
+},
+{
+"code": "",
+"name": "資安族群（9 家）",
+"market": "",
+"role": "sector",
+"dir": "pos",
+"theme": true,
+"members": [
+"3029",
+"3147",
+"6221",
+"6690",
+"6697",
+"7714",
+"7747",
+"7765",
+"8099"
+]
+}
+],
+"judge_conf": 70,
+"judge_conf_lv": "高",
+"judge_why": "R03+R14：資安事件→個股短線偏空；10 個交易日內同類 7 起→資安族群偏多（題材）",
+"judge_rule": "R03+R14",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-31T15:02+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
 {
 "id": "J12312017-000",
 "first_seen": "2026-12-31T12:17+00:00",
@@ -102,7 +176,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-31T11:37+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-001",
@@ -128,7 +202,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-31T11:42+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-002",
@@ -152,7 +226,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-31T10:29+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-003",
@@ -176,7 +250,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-31T10:27+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-004",
@@ -200,7 +274,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-31T09:57+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-005",
@@ -224,7 +298,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-31T17:54+08:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-006",
@@ -248,7 +322,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-31T07:55+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-007",
@@ -272,7 +346,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-31T07:52+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-008",
@@ -296,7 +370,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-31T07:32+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-009",
@@ -322,7 +396,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-31T07:29+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-010",
@@ -346,7 +420,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-31T07:27+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-011",
@@ -370,7 +444,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-31T15:00+08:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-012",
@@ -395,7 +469,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-31T06:26+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-013",
@@ -419,7 +493,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-31T11:55+08:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-014",
@@ -443,7 +517,7 @@
 "n_src": 1,
 "codes": [],
 "latest": "2026-12-30T23:13+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12312017-015",
@@ -531,7 +605,7 @@
 "2454"
 ],
 "latest": "2026-12-31T12:05+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -591,7 +665,7 @@
 "2317"
 ],
 "latest": "2026-12-31T11:03+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -672,7 +746,7 @@
 "6622"
 ],
 "latest": "2026-12-31T10:19+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -781,7 +855,7 @@
 "4127"
 ],
 "latest": "2026-12-31T10:19+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -837,7 +911,7 @@
 "4804"
 ],
 "latest": "2026-12-31T09:59+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1001,7 +1075,7 @@
 "2330"
 ],
 "latest": "2026-12-31T08:52+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1197,7 +1271,7 @@
 "3706"
 ],
 "latest": "2026-12-31T08:13+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1249,7 +1323,7 @@
 "2881"
 ],
 "latest": "2026-12-31T08:13+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1300,7 +1374,7 @@
 "2881"
 ],
 "latest": "2026-12-31T08:02+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1515,7 +1589,7 @@
 "2881"
 ],
 "latest": "2026-12-31T07:54+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1575,7 +1649,7 @@
 "2330"
 ],
 "latest": "2026-12-31T07:00+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1655,7 +1729,7 @@
 "6418"
 ],
 "latest": "2026-12-31T07:23+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1814,7 +1888,7 @@
 "7427"
 ],
 "latest": "2026-12-31T07:09+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1869,7 +1943,7 @@
 "2388"
 ],
 "latest": "2026-12-31T06:54+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1924,7 +1998,7 @@
 "2388"
 ],
 "latest": "2026-12-31T06:54+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -1978,7 +2052,7 @@
 "7729"
 ],
 "latest": "2026-12-31T07:11+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2037,7 +2111,7 @@
 "2308"
 ],
 "latest": "2026-12-31T18:13+08:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2085,7 +2159,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-31T06:39+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12311517-006",
@@ -2114,7 +2188,7 @@
 "2308"
 ],
 "latest": "2026-12-31T06:04+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2244,7 +2318,7 @@
 "2890"
 ],
 "latest": "2026-12-31T08:02+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2295,7 +2369,7 @@
 "2885"
 ],
 "latest": "2026-12-31T08:02+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2347,7 +2421,7 @@
 "2884"
 ],
 "latest": "2026-12-31T08:02+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2455,7 +2529,7 @@
 "8103"
 ],
 "latest": "2026-12-31T06:54+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -2513,7 +2587,7 @@
 "2330"
 ],
 "latest": "2026-12-31T07:24+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2759,7 +2833,7 @@
 "3711"
 ],
 "latest": "2026-12-31T04:30+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2809,7 +2883,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-31T04:20+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12311252-001",
@@ -3048,7 +3122,7 @@
 "6585"
 ],
 "latest": "2026-12-31T03:04+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3102,7 +3176,7 @@
 "6284"
 ],
 "latest": "2026-12-31T03:04+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3481,7 +3555,7 @@
 "6588"
 ],
 "latest": "2026-12-31T12:35+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3900,7 +3974,7 @@
 "6945"
 ],
 "latest": "2026-12-30T22:38+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4340,7 +4414,7 @@
 "2454"
 ],
 "latest": "2026-12-30T23:53+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -5114,7 +5188,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-30T07:30+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12301647-001",
@@ -5163,7 +5237,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-30T03:25+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12301632-000",
@@ -5192,7 +5266,7 @@
 "7883"
 ],
 "latest": "2026-12-30T07:30+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5245,7 +5319,7 @@
 "7669"
 ],
 "latest": "2026-12-30T08:29+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5405,7 +5479,7 @@
 "8096"
 ],
 "latest": "2026-12-31T09:59+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -5576,7 +5650,7 @@
 "2408"
 ],
 "latest": "2026-12-31T10:16+08:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5643,7 +5717,7 @@
 "6147"
 ],
 "latest": "2026-12-31T08:24+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5695,7 +5769,7 @@
 "3595"
 ],
 "latest": "2026-12-31T07:09+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5805,7 +5879,7 @@
 "1777"
 ],
 "latest": "2026-12-30T06:56+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -5980,7 +6054,7 @@
 "6733"
 ],
 "latest": "2026-12-31T06:54+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -7331,7 +7405,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-30T20:39+00:00",
-"last_seen": "2026-12-31T13:48+00:00"
+"last_seen": "2026-12-31T15:02+00:00"
 },
 {
 "id": "J12300817-001",
@@ -8316,82 +8390,6 @@
 "last_seen": "2026-12-30T04:02+00:00"
 },
 {
-"id": "J12292117-001",
-"first_seen": "2026-12-29T13:17+00:00",
-"boot": null,
-"ver": 0,
-"hist": [],
-"heads": [
-"European stocks starts final week of year higher as energy, defensives gain"
-],
-"facts": [],
-"title": "European stocks starts final week of year higher as energy, defensives gain",
-"title_en": null,
-"src": "Yahoo Finance",
-"u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVDlEU0ZRMDd2bXZCNWN0ekE4cV9EMFhhVzQzR2ZBTGdrYjBvdzZUcUVVa1BBR2EzWDlzY3BOZGplM0h4TXZkeU1EY3JhNlJRN0JBakVzd2ZvSFhzbmlpX2RIWDNfZkRYQVlkOTBPZW5tX3lNZGFwM2xZc1NhelJGNEdyRU02RTNsYnFMVG5pTjBSWTVXUVlTclJDZnhXUWl6bTRkR0JSQ1hjQQ?oc=5",
-"keys": [
-"EuropeanStockMarketsOpenHigheronEnergySe",
-"Europeanstocksstartsfinalweekofyearhighe",
-"Europeanstockssteady,USfuturesweakenasAI"
-],
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-29T12:51+00:00",
-"last_seen": "2026-12-29T14:22+00:00"
-},
-{
-"id": "J12292117-002",
-"first_seen": "2026-12-29T13:17+00:00",
-"boot": null,
-"ver": 0,
-"hist": [],
-"heads": [
-"韓國會通過擴大海外反海盜任務範圍　更靠近荷莫茲海峽"
-],
-"facts": [],
-"title": "韓國會通過擴大海外反海盜任務範圍　更靠近荷莫茲海峽",
-"title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/5599/9969304",
-"keys": [
-"韓國國會通過擴大反海盜任務，更近荷莫茲海峽！不得介入國家間戰爭的條件無法律約束力",
-"韓國會通過擴大海外反海盜任務範圍更靠近荷莫茲海峽"
-],
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-29T12:38+00:00",
-"last_seen": "2026-12-29T14:22+00:00"
-},
-{
-"id": "J12292102-000",
-"first_seen": "2026-12-29T13:02+00:00",
-"boot": null,
-"ver": 0,
-"hist": [],
-"heads": [
-"中國DRAM大廠長鑫存儲　被美國防部移出黑名單"
-],
-"facts": [],
-"title": "中國DRAM大廠長鑫存儲　被美國防部移出黑名單",
-"title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/5599/9967502",
-"keys": [
-"中國DRAM大廠長鑫存儲被美國防部移出黑名單",
-"美國防部將長鑫存儲移出黑名單DRAM市場添變數"
-],
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-29T20:42+08:00",
-"last_seen": "2026-12-29T14:22+00:00"
-},
-{
 "id": "J12292048-000",
 "first_seen": "2026-12-29T12:48+00:00",
 "boot": null,
@@ -8525,59 +8523,6 @@
 }
 },
 {
-"id": "J12292017-002",
-"first_seen": "2026-12-29T12:17+00:00",
-"boot": null,
-"ver": 0,
-"hist": [],
-"heads": [
-"Ant Group’s Robotics Arm Raises $840 million"
-],
-"facts": [],
-"title": "Ant Group’s Robotics Arm Raises $840 million",
-"title_en": null,
-"src": "The Information",
-"u": "https://www.theinformation.com/briefings/ant-groups-robotics-arm-raises-840-million",
-"keys": [
-"AntGroup-foundedAIfirmRobbyAntraises$840",
-"AntGroup’sRoboticsArmRaises$840million",
-"IsraelPlansOneMillionDronesinRoboticsWar"
-],
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-29T11:58+00:00",
-"last_seen": "2026-12-29T14:22+00:00"
-},
-{
-"id": "J12292017-003",
-"first_seen": "2026-12-29T12:17+00:00",
-"boot": null,
-"ver": 0,
-"hist": [],
-"heads": [
-"Oil edges up as Hormuz attacks stoke supply concern"
-],
-"facts": [],
-"title": "Oil edges up as Hormuz attacks stoke supply concern",
-"title_en": null,
-"src": "路透",
-"u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5",
-"keys": [
-"OiledgesupasHormuzattacksstokesupplyconc",
-"OilpricesriseasHormuzrisks,USstrikesonCu",
-"OilpricesriseasHormuztankerattacksrevive",
-"Oilpricessteady,thoughHormuztankerattack"
-],
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-29T11:54+00:00",
-"last_seen": "2026-12-29T14:22+00:00"
-},
-{
 "id": "J12291917-000",
 "first_seen": "2026-12-29T11:17+00:00",
 "boot": null,
@@ -8664,7 +8609,7 @@
 "5548"
 ],
 "latest": "2026-12-30T06:56+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -9529,7 +9474,7 @@
 "8345"
 ],
 "latest": "2026-12-30T07:30+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -9990,7 +9935,7 @@
 "8131"
 ],
 "latest": "2026-12-30T06:56+00:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -10473,13 +10418,13 @@
 "u": "https://newtalk.tw/news/view/2026-12-28/1079086",
 "keys": [
 "2026年十大熱門台股榜台積電5連霸",
+"台積電ADR週三盤前漲逾2%大摩估2027年資本支出衝850億美元",
 "台積電先進製程供不應求業界估明年Q1最高漲10％客戶追加太多訂單還要收費",
 "台積電先進製程供不應求！傳明年代工價調漲5％至10％最新回應曝光",
+"台股2026封關日盤中跌逾500點失守3萬9上櫃指數率先翻紅台積電跌40元",
+"台股早盤跌逾500點台積電跌40元",
 "台股重返39,000點背後的雙面現實台積電獨撐九成漲點、外資空單破10.4萬口",
-"哪些台股最受ETF青睞？台積電、聯發科領跑主動也愛奇鋐",
-"美股盤前／台積電ADR強彈逾2％重返350美元！輝達、博通齊揚市場緊盯聯準會升息",
-"美股開盤／4大指數漲跌互見！台積電ADR升1.64%、台指期夜盤守住39K",
-"美股開盤／台積電ADR漲逾1％、輝達開高後急殺！Google遭駭資安股逆勢噴逾7"
+"哪些台股最受ETF青睞？台積電、聯發科領跑主動也愛奇鋐"
 ],
 "score": 40,
 "official": false,
@@ -10490,8 +10435,8 @@
 "2454",
 "2887"
 ],
-"latest": "2026-12-31T20:49+08:00",
-"last_seen": "2026-12-31T13:48+00:00",
+"latest": "2026-12-31T14:40+00:00",
+"last_seen": "2026-12-31T15:02+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
