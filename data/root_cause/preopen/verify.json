@@ -1,6 +1,6 @@
 {
  "schema": "rc_preopen_verify/v1",
- "built": "2026-12-31T15:51",
+ "built": "2027-01-01T01:48",
  "asof": "2026-12-31",
  "days": [
   {
@@ -3362,12 +3362,12 @@
      "sector": "全市場",
      "dir": "跌",
      "pct": null,
-     "all_median": null,
+     "all_median": -0.31,
      "excess": null,
      "rank_of_27": null,
      "basis": null,
-     "verdict": "等收盤",
-     "why": "還沒有當天收盤價",
+     "verdict": "不判",
+     "why": "寫的是全市場，沒有族群可以比",
      "dup": false
     },
     {
@@ -3376,13 +3376,13 @@
      "status": "確認",
      "sector": "資安",
      "dir": "看不出方向",
-     "pct": null,
-     "all_median": null,
-     "excess": null,
-     "rank_of_27": null,
-     "basis": null,
-     "verdict": "等收盤",
-     "why": "還沒有當天收盤價",
+     "pct": 7.53,
+     "all_median": -0.31,
+     "excess": 7.84,
+     "rank_of_27": 1,
+     "basis": "sector_map 大類成員漲跌中位數",
+     "verdict": "不判",
+     "why": "推論寫看不出方向",
      "dup": false
     },
     {
@@ -3391,13 +3391,13 @@
      "status": "確認",
      "sector": "IC設計",
      "dir": "看不出方向",
-     "pct": null,
-     "all_median": null,
-     "excess": null,
-     "rank_of_27": null,
-     "basis": null,
-     "verdict": "等收盤",
-     "why": "還沒有當天收盤價",
+     "pct": 0.55,
+     "all_median": -0.31,
+     "excess": 0.86,
+     "rank_of_27": 7,
+     "basis": "sector_map 大類成員漲跌中位數",
+     "verdict": "不判",
+     "why": "推論寫看不出方向",
      "dup": false
     },
     {
@@ -3406,13 +3406,13 @@
      "status": "確認",
      "sector": "記憶體",
      "dir": "跌",
-     "pct": null,
-     "all_median": null,
-     "excess": null,
-     "rank_of_27": null,
-     "basis": null,
-     "verdict": "等收盤",
-     "why": "還沒有當天收盤價",
+     "pct": -1.18,
+     "all_median": -0.31,
+     "excess": -0.87,
+     "rank_of_27": 25,
+     "basis": "sector_map 大類成員漲跌中位數",
+     "verdict": "跟著大盤",
+     "why": null,
      "dup": false
     },
     {
@@ -3422,26 +3422,26 @@
      "sector": "全市場",
      "dir": "跌",
      "pct": null,
-     "all_median": null,
+     "all_median": -0.31,
      "excess": null,
      "rank_of_27": null,
      "basis": null,
-     "verdict": "等收盤",
-     "why": "還沒有當天收盤價",
+     "verdict": "不判",
+     "why": "寫的是全市場，沒有族群可以比",
      "dup": true
     }
    ],
    "count": {
     "有動": 0,
-    "跟著大盤": 0,
+    "跟著大盤": 1,
     "沒動": 0,
     "反著走": 0,
-    "可判": 0
+    "可判": 1
    },
    "both_ways": [],
    "after": {
     "label": "事後",
-    "built": "2026-12-31T15:50",
+    "built": "2027-01-01T01:47",
     "candidates": [
      {
       "rank": 1,
@@ -3489,19 +3489,19 @@
  ],
  "count": {
   "有動": 12,
-  "跟著大盤": 30,
+  "跟著大盤": 31,
   "沒動": 10,
   "反著走": 33,
-  "可判": 85
+  "可判": 86
  },
  "count_confirmed": {
   "有動": 12,
-  "跟著大盤": 30,
+  "跟著大盤": 31,
   "沒動": 10,
   "反著走": 33,
-  "可判": 85
+  "可判": 86
  },
- "undecided": 10,
+ "undecided": 12,
  "missing": [],
  "tampered": [],
  "rule": "只核對開盤前封存的推論。反著走＝往反方向 0.5% 以上；有動＝比各族群中位數往推論方向多 1 個百分點以上；跟著大盤＝方向對但沒有比別的族群明顯；其餘＝沒動。同一天同族群同方向只算一次；全市場、看不出方向或沒寫方向、對不到族群的不判（寫看不出方向的筆數記在 undecided）。門檻是試走用",
