@@ -374,18 +374,18 @@ jobs:
               await pg.goto(BASE + "/index.html", { waitUntil: "networkidle" }).catch(() => null); await pg.waitForTimeout(2500);
               const has = await pg.evaluate(() => typeof goTab === "function" && (goTab("rank"), true)).catch(() => false);
               const up = has && await pg.waitForSelector("#rkTb tr.m", { timeout: 60000 }).then(() => true, () => false);
-              let n = 0, ok = 0, bell = 0, k3 = 0, bad2 = 0, wide = 0;
+              let n = 0, ok = 0, nt = 0, bell = 0, k3 = 0, bad2 = 0, wide = 0;
               for (const k of up ? (await pg.$$eval("#rkTb tr.m", r => r.map(x => x.dataset.k))).slice(0, 5) : []) {
                 await pg.click(`#rkTb tr.m[data-k="${k}"]`); await pg.waitForTimeout(400);
                 const o = await pg.evaluate(() => { const d = document.querySelector("#rkTb tr.d"); if (!d) return null; const t = d.textContent, sv = [...d.querySelectorAll("svg.rk-svg")]; let b = 0;
                   for (const s of sv) { const T = [...s.querySelectorAll("text")].map(x => x.getBoundingClientRect()), B = s.getBoundingClientRect(); if (B.width < 100 || B.height < 40) b++;
                     T.forEach((r, i) => { if (r.left < B.left - 1 || r.right > B.right + 1) b++; T.slice(i + 1).forEach(q => { if (r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 3 && q.top < r.bottom - 3) b++; }); }); }
-                  return { sv: sv.length, four: ["抗脆弱", "魯棒性", "適應性", "排列檢定"].every(x => t.includes(x)), k3: /3,?000/.test(t), nb: !!d.querySelector(".nb"), bar: d.querySelectorAll(".bar").length, b, w: document.documentElement.scrollWidth - innerWidth }; });
-                n++; if (o) { if (o.four && o.sv >= 2 && o.nb && o.bar > 3) ok++; bell += o.sv; if (o.k3) k3++; bad2 += o.b; if (o.w > 1) wide++; }
+                  return { sv: sv.length, four: ["抗脆弱", "魯棒性", "適應性", "排列檢定"].every(x => t.includes(x)), k3: /3,?000/.test(t), nt: t.includes("還沒測，不算通過"), nb: !!d.querySelector(".nb"), bar: d.querySelectorAll(".bar").length, b, w: document.documentElement.scrollWidth - innerWidth }; });
+                n++; if (o) { if (o.nt) nt++; if (o.four && o.sv >= (o.nt ? 1 : 2) && (o.nt || o.k3) && o.nb && o.bar > 3) ok++; bell += o.sv; if (o.k3) k3++; bad2 += o.b; if (o.w > 1) wide++; }
                 await pg.click(`#rkTb tr.m[data-k="${k}"]`).catch(() => {}); await pg.waitForTimeout(150);
               }
-              const g = n > 0 && ok === n && k3 === n && !bad2 && !wide && errs.length === e0; if (!g) bad++;
-              console.log(`${g ? "✓" : "✗"} ${w}px 格點排行：展開 ${n} 格、四個特性都有圖 ${ok} 格、向量圖共 ${bell} 張、寫 3,000 次 ${k3} 格、文字重疊或出界 ${bad2}、橫向溢出 ${wide}、JS ${errs.length - e0}`);
+              const g = n > 0 && ok === n && k3 > 0 && !bad2 && !wide && errs.length === e0; if (!g) bad++;
+              console.log(`${g ? "✓" : "✗"} ${w}px 格點排行：展開 ${n} 格、該有的圖都有 ${ok} 格（其中排列檢定本來就沒測 ${nt} 格）、向量圖共 ${bell} 張、寫 3,000 次 ${k3} 格、文字重疊或出界 ${bad2}、橫向溢出 ${wide}、JS ${errs.length - e0}`);
             }
           }
           if ((process.env.FLOW || "").includes("settle")) {
