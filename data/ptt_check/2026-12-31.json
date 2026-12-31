@@ -1,17 +1,17 @@
 {
  "date": "2026-12-31",
- "asof": "2026-12-31T16:04+00:00",
+ "asof": "2026-12-31T21:37+00:00",
  "rule": "PTT Stock 當天 ≥50 推（爆＝100）逐篇對 市場快訊／產業訊息（當天 00:00～隔天 12:00 台北每一版）／熱度榜前 10；三處都沒有＝red（只算 [新聞][情報][公告][轉錄][爆料]，心得、閒聊、標的、請益照列不標紅）。對到＝去分類標頭後二元字相似 ≥ 0.30，或同代號／公司名且相似 ≥ 0.15；產業訊息 rg ≤ 30 算前段",
  "sources": {
   "ptt": "PTT Stock 翻 7 頁抓 88 篇；complete=True",
-  "flash_versions": 70,
+  "flash_versions": 84,
   "flash_history": true,
-  "news_versions": 44,
+  "news_versions": 50,
   "news_history": true,
   "heat": null,
   "heat_complete": null
  },
- "count": 12,
+ "count": 13,
  "red": 4,
  "items": [
   {
@@ -87,11 +87,11 @@
    },
    "news": {
     "hit": true,
-    "title": "台達電（2308）公告本公司董事逝世",
-    "sim": 0.462,
-    "rg": 73,
-    "rk": 4,
-    "front": false
+    "title": "台達電創辦人鄭崇華辭世",
+    "sim": 0.476,
+    "rg": 29,
+    "rk": 5,
+    "front": true
    },
    "heat": {
     "hit": false
@@ -108,8 +108,29 @@
    },
    "news": {
     "hit": true,
-    "title": "川普簽署豪豬法案 外交部：有助提升對台軍售效率",
-    "sim": 0.571,
+    "title": "川普簽署「豪豬法案」 加速對台軍售流程",
+    "sim": 1.0,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 傳美國擬再對伊朗動武　國際油價聞訊飆漲",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798730624.A.4F9.html",
+   "push": 66,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "傳美國擬再對伊朗動武 國際油價聞訊飆漲逾5%",
+    "sim": 0.944,
     "rg": null,
     "rk": null,
     "front": false
@@ -212,7 +233,12 @@
     "hit": false
    },
    "news": {
-    "hit": false
+    "hit": true,
+    "title": "和碩2026年股漲34％ 冠同業",
+    "sim": 0.308,
+    "rg": 30,
+    "rk": 5,
+    "front": true
    },
    "heat": {
     "hit": false
