@@ -38,6 +38,8 @@ jobs:
             /docs/data/options_now.json
             /docs/data/chips_day.json
             /docs/data/night_inst.json
+            /docs/data/pick_edm.json
+            /data/opt_edm_raw.json
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with:
@@ -67,7 +69,7 @@ jobs:
         run: python tools/chips_today.py ../site
       # 到齊那一班才跑：取完整程式、只算期權籌碼那一塊。失敗不擋（下一班 chips_today 會改叫整班每日更新）
       - uses: actions/checkout@v4
-        if: steps.chk.outputs.opt == '1'
+        if: steps.chk.outputs.opt == '1' || steps.chk.outputs.edm == '1'
         continue-on-error: true
         with:
           repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
@@ -86,6 +88,17 @@ jobs:
         run: |
           pip install -q -c requirements-lock.txt requests numpy pandas
           python tools/options_now.py ../site
+      # 12-31（Evans：月選圖卡、夜盤幾點更新）：籌碼或夜盤一到，只換量化 EDM 的期權 5 張，不等整班每日更新。核對沒過的那張不換；失敗不擋
+      - name: 只換量化 EDM 的期權圖卡
+        if: steps.chk.outputs.opt == '1' || steps.chk.outputs.edm == '1'
+        continue-on-error: true
+        timeout-minutes: 4
+        working-directory: full
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          pip install -q -c requirements-lock.txt requests numpy pandas
+          python tools/opt_edm.py ../site --patch-edm
       - name: 提交
         working-directory: site
         run: |
@@ -93,14 +106,19 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           F="docs/data/chips_day.json docs/data/night_inst.json"
           if [ -f docs/data/options_now.json ]; then F="$F docs/data/options_now.json"; fi
+          F="$F docs/data/pick_edm.json data/opt_edm_raw.json"
           git add $F
           if git diff --staged --quiet; then echo "沒有變動，不提交。"; exit 0; fi
           CH=$(git diff --staged --name-only)
+          PE=docs/data/pick_edm.json; PE0=$(git rev-parse HEAD:$PE)
           git commit -qm "data: 期權籌碼當天到 $(TZ=Asia/Taipei date '+%F %H:%M')"
           mkdir -p "$RUNNER_TEMP/ct"; for f in $CH; do cp "$f" "$RUNNER_TEMP/ct/$(basename "$f")"; done
           for i in 1 2 3 4; do
             git push -q origin HEAD:main && exit 0
             git fetch -q origin main && git reset -q --hard origin/main
+            # 圖卡檔被每日更新換過 → 不拿舊檔蓋它，這次不推圖卡（下一次查到還舊會再換）
+            if [ "$(git rev-parse HEAD:$PE)" != "$PE0" ]; then CH=$(echo "$CH" | grep -v -e "^$PE$" -e "^data/opt_edm_raw.json$" || true); fi
+            [ -z "$CH" ] && { echo "圖卡檔已被每日更新換過，這次不推"; exit 0; }
             for f in $CH; do cp "$RUNNER_TEMP/ct/$(basename "$f")" "$f"; done
             git add $CH
             git diff --staged --quiet && exit 0
