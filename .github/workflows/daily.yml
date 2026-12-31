@@ -401,6 +401,19 @@ jobs:
           python site_tools/etf_margin.py land . || { echo "::warning::ETF 逐檔融資落地失敗（明天再補）"; echo "ETF 逐檔融資落地失敗（明天再補）" >> "$RUNNER_TEMP/run_warn.txt"; }
           python site_tools/etf_margin.py patch . || { echo "::warning::維持率含 ETF 修正沒套用（ETF 歷史未補齊或核對沒過，沿用舊值）"; echo "維持率含 ETF 修正沒套用（ETF 歷史未補齊或核對沒過，沿用舊值）" >> "$RUNNER_TEMP/run_warn.txt"; }
 
+      # 🟢 12-31 D51（E307；Evans 12-31 看過圖：「全部都照你建議」）：散戶動向三條線圖卡 → data/retail_card/（data 不對外；不發社群、不上網頁）
+      #    排在「官方融資總額往後接」（data/margin_total/twse.json）與上一步（etf_margin.py land 寫 data/margin_full/twse_<日>.json）之後；
+      #    orders_hist 由前面「產出資料與網頁」寫好。資料日＝融資最後一天；融資日期沒前進就不出圖、結束代碼 0（不報錯）；
+      #    成交筆數還沒到那天這班不出；出圖前另一段程式從原始檔重算，對不上不出圖（結束代碼 2）。
+      #    PNG 用 runner 內建的 google-chrome，字型用上面裝的 Noto CJK。失敗不擋上線。
+      - name: 散戶動向圖卡
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: pip install -q pillow; python research/e307/daily_card.py --swp ../site || { echo "::warning::散戶動向圖卡沒出（重算核對沒過或失敗，下一班再出）"; echo "散戶動向圖卡沒出（重算核對沒過或失敗，下一班再出）" >> "$RUNNER_TEMP/soft_fail.txt"; }
+
       # 🟢 11-21（雲端新16，【新】總指揮代 Evans 裁示：籌碼組新子頁籤「維持率」，排在現貨籌碼後面）：
       #    個股／族群融資維持率（本站推估）→ docs/data/stock_maint.json（網站「籌碼 → 維持率」讀這份）。
       #    排在上一步之後：要讀這一班剛落地的 data/margin_full、margin*.npz、daily.npz、mkt_overlay.json；族群讀程式 repo 當下的 sector_map.csv。
