@@ -367,6 +367,27 @@ jobs:
             await pq.close();
           }
           // 12-23 晚 W：flow=settle → 看盤區「結算價計算」卡（E198 上正式）：卡片有數字、橫幅、圖線，1366／375 不橫捲、JS 0 錯
+          // 01-01 E310：flow=rankfig → 開格點排行，展開前 5 格，數每格有沒有四個特性、圖有沒有畫出來、字有沒有重疊或出界。公開 log 只印張數，不印策略名與數字；不截圖。
+          if ((process.env.FLOW || "").includes("rankfig")) {
+            for (const w of [1366, 390]) {
+              const e0 = errs.length; await pg.setViewportSize({ width: w, height: 900 });
+              await pg.goto(BASE + "/index.html", { waitUntil: "networkidle" }).catch(() => null); await pg.waitForTimeout(2500);
+              const has = await pg.evaluate(() => typeof goTab === "function" && (goTab("rank"), true)).catch(() => false);
+              const up = has && await pg.waitForSelector("#rkTb tr.m", { timeout: 60000 }).then(() => true, () => false);
+              let n = 0, ok = 0, bell = 0, k3 = 0, bad2 = 0, wide = 0;
+              for (const k of up ? (await pg.$$eval("#rkTb tr.m", r => r.map(x => x.dataset.k))).slice(0, 5) : []) {
+                await pg.click(`#rkTb tr.m[data-k="${k}"]`); await pg.waitForTimeout(400);
+                const o = await pg.evaluate(() => { const d = document.querySelector("#rkTb tr.d"); if (!d) return null; const t = d.textContent, sv = [...d.querySelectorAll("svg.rk-svg")]; let b = 0;
+                  for (const s of sv) { const T = [...s.querySelectorAll("text")].map(x => x.getBoundingClientRect()), B = s.getBoundingClientRect(); if (B.width < 100 || B.height < 40) b++;
+                    T.forEach((r, i) => { if (r.left < B.left - 1 || r.right > B.right + 1) b++; T.slice(i + 1).forEach(q => { if (r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 3 && q.top < r.bottom - 3) b++; }); }); }
+                  return { sv: sv.length, four: ["抗脆弱", "魯棒性", "適應性", "排列檢定"].every(x => t.includes(x)), k3: /3,?000/.test(t), nb: !!d.querySelector(".nb"), bar: d.querySelectorAll(".bar").length, b, w: document.documentElement.scrollWidth - innerWidth }; });
+                n++; if (o) { if (o.four && o.sv >= 2 && o.nb && o.bar > 3) ok++; bell += o.sv; if (o.k3) k3++; bad2 += o.b; if (o.w > 1) wide++; }
+                await pg.click(`#rkTb tr.m[data-k="${k}"]`).catch(() => {}); await pg.waitForTimeout(150);
+              }
+              const g = n > 0 && ok === n && k3 === n && !bad2 && !wide && errs.length === e0; if (!g) bad++;
+              console.log(`${g ? "✓" : "✗"} ${w}px 格點排行：展開 ${n} 格、四個特性都有圖 ${ok} 格、向量圖共 ${bell} 張、寫 3,000 次 ${k3} 格、文字重疊或出界 ${bad2}、橫向溢出 ${wide}、JS ${errs.length - e0}`);
+            }
+          }
           if ((process.env.FLOW || "").includes("settle")) {
             for (const w of [1366, 375]) {
               const pq = await ctx.newPage(); const e0 = []; pq.on("pageerror", e => e0.push(String(e).slice(0, 120)));
