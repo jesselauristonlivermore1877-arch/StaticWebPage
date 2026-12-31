@@ -41,12 +41,12 @@
    "yoy": -21.4
   },
   "net_income": {
-   "v": null,
-   "calc": "缺",
-   "prev_q": null,
-   "qoq": null,
-   "prior_y": null,
-   "yoy": null
+   "v": 843.6,
+   "calc": "新聞稿表格（單季）",
+   "prev_q": 397.0,
+   "qoq": 112.5,
+   "prior_y": 413.0,
+   "yoy": 104.3
   },
   "eps_diluted": {
    "v": 1.57,
@@ -82,7 +82,7 @@
   },
   "eps_nongaap": {
    "v": 1.06,
-   "calc": "新聞稿內文：Adjusted diluted EPS of $1.06 was down 4 percent in constant currency, driven primarily by lower adjusted operating profit and higher net interest expense excluding a net gain on debt extinguishment, ",
+   "calc": "新聞稿調節表「Adjusted diluted earnings per share」列（單季）",
    "prev_q": 0.75,
    "prior_y": 1.1,
    "qoq": 41.3,
@@ -172,7 +172,7 @@
    "capex": null,
    "fcf": null,
    "gross_profit": null,
-   "net_income": null,
+   "net_income": 1204.2,
    "eps_diluted": 2.22,
    "segments": {
     "North America Retail": 2625.5,
@@ -192,7 +192,7 @@
    "capex": null,
    "fcf": null,
    "gross_profit": null,
-   "net_income": null,
+   "net_income": 413.0,
    "eps_diluted": 0.78,
    "segments": {
     "North America Retail": 2883.3,
@@ -212,7 +212,7 @@
    "capex": null,
    "fcf": null,
    "gross_profit": null,
-   "net_income": null,
+   "net_income": 303.1,
    "eps_diluted": 0.56,
    "segments": {
     "North America Retail": 2596.4,
@@ -252,7 +252,7 @@
    "capex": null,
    "fcf": null,
    "gross_profit": null,
-   "net_income": null,
+   "net_income": 397.0,
    "eps_diluted": 0.74,
    "segments": {
     "North America Retail": 2451.8,
@@ -272,7 +272,7 @@
    "capex": null,
    "fcf": null,
    "gross_profit": null,
-   "net_income": null,
+   "net_income": 843.6,
    "eps_diluted": 1.57,
    "segments": {
     "North America Retail": 2763.5,
@@ -332,13 +332,12 @@
     "mark": "✓"
    }
   ],
-  "checked": "2027-01-01 03:56"
+  "checked": "2027-01-01 04:16"
  },
- "built": "2027-01-01 03:56",
+ "built": "2027-01-01 04:16",
  "note": "數字由程式從 SEC 8-K EX-99.1（公司新聞稿）表格與內文摘出；單位見 unit。季增比上一季 8-K、年增比新聞稿去年同期欄。現金流量表為年初累計時，單季由程式相減（calc 欄寫明）。10-Q／10-K 出來後以 XBRL companyfacts 再對一次（xbrl 欄）。資料整理，非投資建議。",
  "missing": [
   "毛利",
-  "淨利",
   "營業現金流",
   "資本支出",
   "自由現金流"
@@ -465,6 +464,62 @@
     "form": "10-Q",
     "ok": true
    },
+   "net_income|2025-08-24|series": {
+    "a": 1204.2,
+    "b": 1204.2,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2025-11-23|series": {
+    "a": 413.0,
+    "b": 413.0,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2026-02-22|series": {
+    "a": 303.1,
+    "b": 303.1,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2026-08-30|series": {
+    "a": 397.0,
+    "b": 397.0,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2026-11-29|series": {
+    "a": 843.6,
+    "b": 843.6,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2025-11-23|prior_y": {
+    "a": 413.0,
+    "b": 413.0,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2026-08-30|prev_q": {
+    "a": 397.0,
+    "b": 397.0,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
+   "net_income|2026-11-29|v": {
+    "a": 843.6,
+    "b": 843.6,
+    "tag": "NetIncomeLoss",
+    "form": "10-Q",
+    "ok": true
+   },
    "eps_diluted|2025-08-24|series": {
     "a": 2.22,
     "b": 2.22,
@@ -543,11 +598,11 @@
     "ok": true
    }
   },
-  "ok": 28,
+  "ok": 36,
   "round": [],
   "bad": [],
   "wait": [],
-  "checked": "2027-01-01 03:56"
+  "checked": "2027-01-01 04:16"
  },
  "report": {
   "gate": "✓",
@@ -640,9 +695,9 @@
       ],
       [
        "淨利",
-       "沒抓到",
-       "—",
-       "—"
+       "8.4 億美元",
+       "+104.3%",
+       "+112.5%"
       ],
       [
        "稀釋 EPS（GAAP）",
@@ -795,7 +850,7 @@
     "est": false
    }
   ],
-  "made": "2027-01-01 03:56",
+  "made": "2027-01-01 04:16",
   "edm": {
    "key": "us_earn",
    "tag": "美股財報",
@@ -803,7 +858,7 @@
    "hl": "營收 46.6 億美元，年增 -4.1%",
    "subt": "GIS，季末日 2026-11-29；季增比上一季、年增比去年同季",
    "date": "2026-12-17",
-   "src": "來源：SEC 8-K 新聞稿 EX-99.1（0001628280-26-079908）；正式申報（XBRL）對帳：28 格一致",
+   "src": "來源：SEC 8-K 新聞稿 EX-99.1（0001628280-26-079908）；正式申報（XBRL）對帳：36 格一致",
    "kpi": [],
    "boxes": [
     {
@@ -857,11 +912,17 @@
       ],
       [
        "淨利",
-       "—",
-       "—",
-       "—",
-       "—",
-       "—"
+       "8.4",
+       "4.0",
+       "4.1",
+       {
+        "v": "+112.5%",
+        "c": "up"
+       },
+       {
+        "v": "+104.3%",
+        "c": "up"
+       }
       ],
       [
        "稀釋 EPS（GAAP）",
@@ -1083,7 +1144,7 @@
    "verify": {
     "ok": true,
     "bad": [],
-    "checked": "數字閘門 ✓（每個數字都在 json）；XBRL 逐格 28 格一致、0 格不一致、0 格待對帳；趨勢表核對 無"
+    "checked": "數字閘門 ✓（每個數字都在 json）；XBRL 逐格 36 格一致、0 格不一致、0 格待對帳；趨勢表核對 無"
    }
   },
   "video": {
