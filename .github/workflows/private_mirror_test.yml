@@ -1,0 +1,42 @@
+# private_mirror.yml ─ 內部資料同步到私有空間 gea-private（E274，01-01；Evans 要求重要資料搬進私有空間）
+#   第一批：data/l2_sum（12-21 後已停、只搬一次）、data/intraday（W 每個交易日盤後推）。
+#   程式：CustomerServiceANDSales tools/private_mirror.py。只補、只比，公開這邊一個檔都不刪。
+#   金鑰 GEA_PRIVATE_TOKEN 只能寫 gea-private（2027-12-31 到期）。
+#   觸發：W 推這兩個資料夾就跑；每天 15:43 再跑一次兜底；手動可選只比對。
+name: 私有空間同步測試
+
+on:
+  push:
+    branches: ["claude/mirror-check-1798737152"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: private-mirror-test
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: code
+          ref: claude/e274-private
+          persist-credentials: false
+          sparse-checkout: tools/private_mirror.py
+          sparse-checkout-cone-mode: false
+      - name: 同步並逐檔比對
+        env:
+          GEA_PRIVATE_TOKEN: ${{ secrets.GEA_PRIVATE_TOKEN }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          D="--only data/intraday/2026-12-31"; P="python3 code/tools/private_mirror.py --work $RUNNER_TEMP/pm"
+          echo "一、同步前只比對"; $P $D --check || true
+          echo "二、同步"; time $P $D
+          echo "三、再跑一次"; $P $D
+          echo "四、全部還缺多少"; $P --check || true
