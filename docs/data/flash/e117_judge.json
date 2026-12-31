@@ -1,26 +1,26 @@
 {
-"asof": "2026-12-31T06:32+00:00",
+"asof": "2026-12-31T07:17+00:00",
 "spec": "research/muse/E117_spec.md（P1 影子跑：不上 TG、不寫買賣字眼）",
 "rule": "方向：偏多／偏空／中性／多空交雜／待確認；信心＝規則基礎分＋官方15＋來源≥5家10＋有數字10（5～95，待確認≤30）；高≥70、中40～69、低<40。判讀時間＝真的判讀的那一刻；只有出現新事實（官方說明、新數字、新點名公司、命中別的規則）才改判，ver+1、原因在 judge_change、舊版留 hist；這份留判讀過的 14 天、沒判讀的 2 天，pre_fix＝12-28 修正前的舊紀錄（打分另計）。boot＝影子開跑當下已在的卡（事後打分不算）。",
 "count": {
-"events": 364,
-"judged": 201,
-"tg_candidate": 5,
-"new": 3,
+"events": 370,
+"judged": 207,
+"tg_candidate": 7,
+"new": 10,
 "rejudged": 0,
 "dup": 0
 },
 "by_rule": {
 "R00": {
-"n": 116,
+"n": 120,
 "dir": {
-"unknown": 116
+"unknown": 120
 }
 },
 "R07": {
-"n": 17,
+"n": 19,
 "dir": {
-"neg": 17
+"neg": 19
 }
 },
 "R10": {
@@ -80,6 +80,435 @@
 },
 "events": [
 {
+"id": "J12311517-000",
+"first_seen": "2026-12-31T07:17+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"華上生醫（7427）公告本公司股票初次上櫃前現金增資認股繳款期間暨暫定承銷價相關事宜"
+],
+"facts": [
+"官方說明",
+"點名 華上生醫"
+],
+"title": "華上生醫（7427）公告本公司股票初次上櫃前現金增資認股繳款期間暨暫定承銷價相關事宜",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"華上生醫（7427）公告本公司股票初次上櫃前現金增資認股繳款期間暨暫定承銷價相關"
+],
+"score": 56,
+"official": true,
+"n_src": 1,
+"codes": [
+"7427"
+],
+"latest": "2026-12-31T07:09+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "7427",
+"name": "華上生醫",
+"market": "興櫃",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-31T07:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12311517-001",
+"first_seen": "2026-12-31T07:17+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"威盛（2388）公告本公司審計委員及薪資報酬委員辭任"
+],
+"facts": [
+"官方說明",
+"規則 R07",
+"點名 威盛"
+],
+"title": "威盛（2388）公告本公司審計委員及薪資報酬委員辭任",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"威盛公告本公司審計委員及薪資報酬委員辭任-頭條新聞-新聞",
+"威盛（2388）公告本公司審計委員及薪資報酬委員辭任",
+"精誠公告本公司審計委員會與薪資報酬委員會成員異動-頭條新聞-新聞"
+],
+"score": 56,
+"official": true,
+"n_src": 2,
+"codes": [
+"2388"
+],
+"latest": "2026-12-31T06:54+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "2388",
+"name": "威盛",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R07：停牌／違約／董監經理人異動／財報延後→個股偏空",
+"judge_rule": "R07",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-31T07:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": true,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12311517-002",
+"first_seen": "2026-12-31T07:17+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"威盛（2388）公告本公司獨立董事辭任"
+],
+"facts": [
+"官方說明",
+"規則 R07",
+"點名 威盛"
+],
+"title": "威盛（2388）公告本公司獨立董事辭任",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"威盛（2388）公告本公司獨立董事辭任"
+],
+"score": 56,
+"official": true,
+"n_src": 1,
+"codes": [
+"2388"
+],
+"latest": "2026-12-31T06:54+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
+"j": {
+"judge_dir": "neg",
+"judge_dir_zh": "偏空",
+"judge_targets": [
+{
+"code": "2388",
+"name": "威盛",
+"market": "",
+"role": "direct",
+"dir": "neg"
+}
+],
+"judge_conf": 90,
+"judge_conf_lv": "高",
+"judge_why": "R07：停牌／違約／董監經理人異動／財報延後→個股偏空",
+"judge_rule": "R07",
+"judge_plus": [
+"官方+15"
+],
+"judge_ts": "2026-12-31T07:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": true,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12311517-003",
+"first_seen": "2026-12-31T07:17+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"仲恩生醫（7729）公告本公司股票初次上市前現金增資發行新股承銷價格"
+],
+"facts": [
+"官方說明",
+"點名 仲恩生醫"
+],
+"title": "仲恩生醫（7729）公告本公司股票初次上市前現金增資發行新股承銷價格",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"仲恩生醫（7729）公告本公司股票初次上市前現金增資發行新股承銷價格"
+],
+"score": 48,
+"official": true,
+"n_src": 1,
+"codes": [
+"7729"
+],
+"latest": "2026-12-31T07:11+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "7729",
+"name": "仲恩生醫",
+"market": "興櫃",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-31T07:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12311517-004",
+"first_seen": "2026-12-31T07:17+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"快訊》台達電創辦人鄭崇華辭世！享耆壽92歲 用30萬元起家打造全球電源龍頭"
+],
+"facts": [
+"數字 30萬",
+"點名 台達電"
+],
+"title": "快訊》台達電創辦人鄭崇華辭世！享耆壽92歲 用30萬元起家打造全球電源龍頭",
+"title_en": null,
+"src": "工商時報",
+"u": "https://www.ctee.com.tw/news/20261231701303-430502",
+"keys": [
+"台達電創辦人暨榮譽董事長鄭崇華辭世享壽92歲",
+"台達電創辦人暨榮譽董事長鄭崇華辭世享耆壽92歲",
+"台達電創辦人鄭崇華辭世遵遺願不發訃聞、不辦公祭",
+"台達電創辦人鄭崇華逝從15人小廠走向全球小行星「Chengbruce」留名星空",
+"快訊》台達電創辦人鄭崇華辭世！享耆壽92歲用30萬元起家打造全球電源龍頭",
+"快訊》台達電創辦人鄭崇華辭世！享耆壽92歲用30萬元起家打造全球電源龍頭-產業",
+"快訊／台達電創辦人鄭崇華辭世！享壽92歲，遺願不發訃聞、不辦公祭"
+],
+"score": 40,
+"official": false,
+"n_src": 13,
+"codes": [
+"2308"
+],
+"latest": "2026-12-31T15:15+08:00",
+"last_seen": "2026-12-31T07:17+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2308",
+"name": "台達電",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-31T07:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12311517-005",
+"first_seen": "2026-12-31T07:17+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"快訊／台達電創辦人鄭崇華逝世！享耆壽92歲、生前遺願曝光 | 陳得馥 | 風生活"
+],
+"facts": [],
+"title": "快訊／台達電創辦人鄭崇華逝世！享耆壽92歲、生前遺願曝光 | 陳得馥 | 風生活",
+"title_en": null,
+"src": "風傳媒",
+"u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1TRTNyVHg0eHRheTI3b3dTTGJCTU1NX2FjZ3RvMUoxeEx1Z3l0NmpYWmtBOUNRSDBNbUk0bHpyR1BRQVBpUEoyYVkwSFJnTEE2?oc=5",
+"keys": [
+"快訊／台達電創辦人鄭崇華逝世！享耆壽92歲、生前遺願曝光|陳得馥|風生活",
+"快訊／台達電創辦人鄭崇華逝世！享耆壽92歲將遵照遺願不辦公祭、不發訃聞"
+],
+"score": 26,
+"official": false,
+"n_src": 2,
+"codes": [],
+"latest": "2026-12-31T06:39+00:00",
+"last_seen": "2026-12-31T07:17+00:00"
+},
+{
+"id": "J12311517-006",
+"first_seen": "2026-12-31T07:17+00:00",
+"boot": null,
+"ver": 1,
+"hist": [],
+"heads": [
+"台達電（2308）公告本公司董事逝世"
+],
+"facts": [
+"點名 台達電"
+],
+"title": "台達電（2308）公告本公司董事逝世",
+"title_en": null,
+"src": "公開資訊觀測站",
+"u": "https://mopsov.twse.com.tw/mops/web/t05st02",
+"keys": [
+"台達電公告本公司董事逝世-頭條新聞-新聞",
+"台達電（2308）公告本公司董事逝世"
+],
+"score": 26,
+"official": false,
+"n_src": 2,
+"codes": [
+"2308"
+],
+"latest": "2026-12-31T06:04+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
+"j": {
+"judge_dir": "unknown",
+"judge_dir_zh": "待確認",
+"judge_targets": [
+{
+"code": "2308",
+"name": "台達電",
+"market": "",
+"role": "direct",
+"dir": "unknown"
+}
+],
+"judge_conf": 20,
+"judge_conf_lv": "低",
+"judge_why": "R00：規則都沒命中，待確認",
+"judge_rule": "R00",
+"judge_plus": [],
+"judge_ts": "2026-12-31T07:17+00:00",
+"judge_horizon": "event",
+"tg_candidate": false,
+"score_after": null,
+"judge_change": "第一次判讀"
+}
+},
+{
+"id": "J12311517-007",
+"first_seen": "2026-12-31T07:17+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"智邦成美晶片管制受災戶 租倉庫躺槍連2天跌停！台廠苦喊：「現在是KYCCC C不完！」"
+],
+"facts": [],
+"title": "智邦成美晶片管制受災戶 租倉庫躺槍連2天跌停！台廠苦喊：「現在是KYCCC C不完！」",
+"title_en": null,
+"src": "新頭殼",
+"u": "https://newtalk.tw/news/view/2026-12-30/1079519",
+"keys": [
+"智邦成美晶片管制受災戶租倉庫躺槍連2天跌停！台廠苦喊：「現在是KYCCCC不完！",
+"智邦成美晶片管制受災戶，租倉庫躺槍連2天跌停！美中夾縫路變窄…台廠苦喊：「現在是",
+"租倉庫也躺槍！智邦捲美晶片管制風暴連2天跌停台廠苦喊「現在是KYCCC，C不完」"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-31T06:42+00:00",
+"last_seen": "2026-12-31T07:17+00:00"
+},
+{
+"id": "J12311517-008",
+"first_seen": "2026-12-31T07:17+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"川普簽法案 美將禁止中國汽車進口至少到2042年"
+],
+"facts": [],
+"title": "川普簽法案 美將禁止中國汽車進口至少到2042年",
+"title_en": null,
+"src": "經濟日報",
+"u": "https://money.udn.com/money/story/5599/9973187",
+"keys": [
+"川普又出手！新法案「禁止中國汽車進口」至少到2042年",
+"川普簽法案美將禁止中國汽車進口至少到2042年"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-31T14:30+08:00",
+"last_seen": "2026-12-31T07:17+00:00"
+},
+{
+"id": "J12311517-009",
+"first_seen": "2026-12-31T07:17+00:00",
+"boot": null,
+"ver": 0,
+"hist": [],
+"heads": [
+"馬斯克踢鐵板！SpaceX遭爆偷偷用Claude訓練Grok 特斯拉也遭停權"
+],
+"facts": [],
+"title": "馬斯克踢鐵板！SpaceX遭爆偷偷用Claude訓練Grok 特斯拉也遭停權",
+"title_en": null,
+"src": "鉅亨",
+"u": "https://news.cnyes.com/news/id/6709668",
+"keys": [
+"SpaceX遭爆偷用Claude訓練Grok！帳號被封仍繞道使用馬斯克反擊了",
+"SpaceX遭爆用Claude訓練Grok馬斯克未明確否認",
+"自家AI不夠強？SpaceX遭爆偷用Claude訓練Grok馬斯克：這點資料微不",
+"馬斯克踢鐵板！SpaceX遭爆偷偷用Claude訓練Grok特斯拉也遭停權"
+],
+"score": 20,
+"official": false,
+"n_src": 3,
+"codes": [],
+"latest": "2026-12-31T14:15+08:00",
+"last_seen": "2026-12-31T07:17+00:00"
+},
+{
 "id": "J12311432-000",
 "first_seen": "2026-12-31T06:32+00:00",
 "boot": null,
@@ -106,7 +535,7 @@
 "2890"
 ],
 "latest": "2026-12-31T05:59+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -157,7 +586,7 @@
 "2885"
 ],
 "latest": "2026-12-31T05:59+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -209,7 +638,7 @@
 "2884"
 ],
 "latest": "2026-12-31T05:59+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -258,7 +687,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-31T05:39+00:00",
-"last_seen": "2026-12-31T06:32+00:00"
+"last_seen": "2026-12-31T07:17+00:00"
 },
 {
 "id": "J12311417-001",
@@ -306,7 +735,6 @@
 "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
 "keys": [
 "瀚荃公告本公司獨立董事辭任-頭條新聞-新聞",
-"瀚荃公告本公司獨立董事辭任功能性委員會職務-頭條新聞-新聞",
 "瀚荃（8103）公告本公司獨立董事辭任",
 "瀚荃（8103）公告本公司獨立董事辭任功能性委員會職務"
 ],
@@ -316,8 +744,8 @@
 "codes": [
 "8103"
 ],
-"latest": "2026-12-31T05:54+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"latest": "2026-12-31T06:54+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -374,7 +802,7 @@
 "2330"
 ],
 "latest": "2026-12-31T05:55+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -426,7 +854,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-31T13:56+08:00",
-"last_seen": "2026-12-31T06:32+00:00"
+"last_seen": "2026-12-31T07:17+00:00"
 },
 {
 "id": "J12311318-000",
@@ -484,7 +912,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-31T06:05+00:00",
-"last_seen": "2026-12-31T06:32+00:00"
+"last_seen": "2026-12-31T07:17+00:00"
 },
 {
 "id": "J12311318-002",
@@ -579,14 +1007,15 @@
 "u": "https://money.udn.com/money/story/5612/9972835",
 "keys": [
 "11月製造業景氣燈號續亮黃紅燈台經院示警業者面臨3挑戰",
+"11月製造業景氣燈號續亮黃紅燈，台經院示警業者面臨三挑戰",
 "11月製造業景氣燈號連亮7顆黃紅燈台經院點名AI投資風險浮現"
 ],
 "score": 20,
 "official": false,
 "n_src": 3,
 "codes": [],
-"latest": "2026-12-31T12:21+08:00",
-"last_seen": "2026-12-31T05:42+00:00"
+"latest": "2026-12-31T05:30+00:00",
+"last_seen": "2026-12-31T07:17+00:00"
 },
 {
 "id": "J12311307-000",
@@ -617,7 +1046,7 @@
 "3711"
 ],
 "latest": "2026-12-31T04:30+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -667,7 +1096,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-31T04:20+00:00",
-"last_seen": "2026-12-31T06:32+00:00"
+"last_seen": "2026-12-31T07:17+00:00"
 },
 {
 "id": "J12311252-001",
@@ -826,7 +1255,7 @@
 "2330"
 ],
 "latest": "2026-12-31T06:08+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -906,7 +1335,7 @@
 "6585"
 ],
 "latest": "2026-12-31T03:04+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -960,7 +1389,7 @@
 "6284"
 ],
 "latest": "2026-12-31T03:04+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1086,14 +1515,15 @@
 "川普簽了！豪豬法案加速對台軍售外媒指武器未必更快到手",
 "川普簽署豪豬法案加速對台軍售流程",
 "川普簽署豪豬法案外交部：有助提升對台軍售效率",
+"川普簽署豪豬法案對台軍售國會審查期限縮短至15天",
 "川普簽豪豬法案將加速對台軍售流程汪浩揭背後意義"
 ],
 "score": 20,
 "official": false,
-"n_src": 4,
+"n_src": 5,
 "codes": [],
-"latest": "2026-12-31T13:39+08:00",
-"last_seen": "2026-12-31T06:32+00:00"
+"latest": "2026-12-31T14:49+08:00",
+"last_seen": "2026-12-31T07:17+00:00"
 },
 {
 "id": "J12311017-001",
@@ -1275,7 +1705,7 @@
 "5007"
 ],
 "latest": "2026-12-31T01:20+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1334,7 +1764,7 @@
 "6588"
 ],
 "latest": "2026-12-31T12:19+08:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1591,7 +2021,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-31T05:41+00:00",
-"last_seen": "2026-12-31T06:32+00:00"
+"last_seen": "2026-12-31T07:17+00:00"
 },
 {
 "id": "J12310732-000",
@@ -1753,7 +2183,7 @@
 "6945"
 ],
 "latest": "2026-12-30T22:38+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -1809,7 +2239,7 @@
 "5007"
 ],
 "latest": "2026-12-30T22:30+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2193,7 +2623,7 @@
 "2454"
 ],
 "latest": "2026-12-30T23:53+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2356,7 +2786,7 @@
 "3022"
 ],
 "latest": "2026-12-31T03:00+08:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2437,7 +2867,7 @@
 "2330"
 ],
 "latest": "2026-12-30T10:32+08:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2568,7 +2998,7 @@
 "3008"
 ],
 "latest": "2026-12-31T03:00+08:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2673,7 +3103,7 @@
 "7765"
 ],
 "latest": "2026-12-31T01:17+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "neutral",
 "judge_dir_zh": "中性",
@@ -2780,7 +3210,7 @@
 "6257"
 ],
 "latest": "2026-12-30T14:33+08:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2893,7 +3323,7 @@
 "2547"
 ],
 "latest": "2026-12-30T23:31+08:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -2941,7 +3371,7 @@
 "n_src": 3,
 "codes": [],
 "latest": "2026-12-30T07:30+00:00",
-"last_seen": "2026-12-31T06:32+00:00"
+"last_seen": "2026-12-31T07:17+00:00"
 },
 {
 "id": "J12301647-001",
@@ -2990,7 +3420,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-30T03:25+00:00",
-"last_seen": "2026-12-31T06:32+00:00"
+"last_seen": "2026-12-31T07:17+00:00"
 },
 {
 "id": "J12301632-000",
@@ -3019,7 +3449,7 @@
 "7883"
 ],
 "latest": "2026-12-30T07:30+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3072,7 +3502,7 @@
 "7669"
 ],
 "latest": "2026-12-30T08:29+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3125,7 +3555,7 @@
 "2890"
 ],
 "latest": "2026-12-30T17:02+08:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3179,7 +3609,7 @@
 "2049"
 ],
 "latest": "2026-12-30T07:03+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3232,7 +3662,7 @@
 "8096"
 ],
 "latest": "2026-12-30T08:05+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -3404,7 +3834,7 @@
 "2408"
 ],
 "latest": "2026-12-31T10:16+08:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3470,7 +3900,7 @@
 "2408"
 ],
 "latest": "2026-12-30T07:39+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3513,17 +3943,16 @@
 "src": "公開資訊觀測站",
 "u": "https://mopsov.twse.com.tw/mops/web/t05st02",
 "keys": [
-"山太士（3595）公告本公司股票初次上櫃前現金增資認股繳款期間暨暫定承銷價相關事",
-"瑞宇公告本公司股票初次創新板上市前現金增資發行新股暨暫定承銷價相關事宜-頭條新聞"
+"山太士（3595）公告本公司股票初次上櫃前現金增資認股繳款期間暨暫定承銷價相關事"
 ],
 "score": 56,
 "official": true,
-"n_src": 2,
+"n_src": 1,
 "codes": [
 "3595"
 ],
-"latest": "2026-12-30T09:49+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"latest": "2026-12-31T07:09+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -3632,8 +4061,8 @@
 "codes": [
 "1777"
 ],
-"latest": "2026-12-30T06:56+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"latest": "2026-12-30T07:59+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -3807,8 +4236,8 @@
 "codes": [
 "6733"
 ],
-"latest": "2026-12-31T05:54+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"latest": "2026-12-31T06:54+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -4578,7 +5007,7 @@
 "n_src": 2,
 "codes": [],
 "latest": "2026-12-30T00:47+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -4624,7 +5053,7 @@
 "7711"
 ],
 "latest": "2026-12-30T02:54+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -5159,7 +5588,7 @@
 "n_src": 4,
 "codes": [],
 "latest": "2026-12-30T20:39+00:00",
-"last_seen": "2026-12-31T06:32+00:00"
+"last_seen": "2026-12-31T07:17+00:00"
 },
 {
 "id": "J12300817-001",
@@ -5705,7 +6134,7 @@
 "2330"
 ],
 "latest": "2026-12-31T03:16+08:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -6597,8 +7026,8 @@
 "codes": [
 "5548"
 ],
-"latest": "2026-12-30T06:56+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"latest": "2026-12-30T07:59+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -6987,7 +7416,7 @@
 "3260"
 ],
 "latest": "2026-12-30T09:14+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -7738,7 +8167,7 @@
 "8345"
 ],
 "latest": "2026-12-30T07:30+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -8416,8 +8845,8 @@
 "codes": [
 "8131"
 ],
-"latest": "2026-12-30T06:56+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"latest": "2026-12-30T07:59+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "neg",
 "judge_dir_zh": "偏空",
@@ -8470,59 +8899,6 @@
 "codes": [],
 "latest": "2026-12-29T13:37+08:00",
 "last_seen": "2026-12-29T08:02+00:00"
-},
-{
-"id": "J12291347-001",
-"first_seen": "2026-12-29T05:47+00:00",
-"boot": null,
-"ver": 0,
-"hist": [],
-"heads": [
-"新台幣午盤貶1.2分　暫收33.043元"
-],
-"facts": [
-"數字 33.043元"
-],
-"title": "新台幣午盤貶1.2分　暫收33.043元",
-"title_en": null,
-"src": "經濟日報",
-"u": "https://money.udn.com/money/story/5612/9968234",
-"keys": [
-"新台幣午盤持平暫收33.043元",
-"新台幣午盤貶1.2分暫收33.043元"
-],
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-29T12:12+08:00",
-"last_seen": "2026-12-29T07:02+00:00"
-},
-{
-"id": "J12291347-002",
-"first_seen": "2026-12-29T05:47+00:00",
-"boot": null,
-"ver": 0,
-"hist": [],
-"heads": [
-"Defense Stocks Move on Cuba Strike; Nvidia Falls on Chip Curb News | Stock Movers"
-],
-"facts": [],
-"title": "Defense Stocks Move on Cuba Strike; Nvidia Falls on Chip Curb News | Stock Movers",
-"title_en": null,
-"src": "彭博",
-"u": "https://www.bloomberg.com/news/videos/2026-12-28/defense-stocks-move-on-cuba-strike-nvidia-falls-video",
-"keys": [
-"AsiastocksreboundasinvestorsshrugoffU.S.",
-"CruisestockstakeahitasU.S.strikesonCubaf",
-"DefenseStocksMoveonCubaStrike;NvidiaFall"
-],
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-29T04:03+00:00",
-"last_seen": "2026-12-29T07:02+00:00"
 },
 {
 "id": "J12291332-000",
@@ -8687,62 +9063,6 @@
 "score_after": null,
 "judge_change": "第一次判讀"
 }
-},
-{
-"id": "J12291227-002",
-"first_seen": "2026-12-29T04:27+00:00",
-"boot": null,
-"ver": 0,
-"hist": [],
-"heads": [
-"黃仁勳風波延燒！Megaspeed遭新加坡起訴 涉非法轉移576台輝達伺服器"
-],
-"facts": [
-"數字 576台"
-],
-"title": "黃仁勳風波延燒！Megaspeed遭新加坡起訴 涉非法轉移576台輝達伺服器",
-"title_en": null,
-"src": "鉅亨",
-"u": "https://news.cnyes.com/news/id/6707094",
-"keys": [
-"新加坡正式起訴Megaspeed，涉及576台輝達伺服器|美股",
-"新加坡起訴Megaspeed涉非法轉運576台伺服器、搭載價值逾1.61億美元輝",
-"新加坡起訴Megaspeed！涉非法轉移53億元輝達晶片伺服器，包含華碩設備…會",
-"涉非法轉移53億元伺服器新加坡起訴Megaspeed",
-"黃仁勳風波延燒！Megaspeed遭新加坡起訴涉非法轉移576台輝達伺服器"
-],
-"score": 20,
-"official": false,
-"n_src": 4,
-"codes": [],
-"latest": "2026-12-29T02:38+00:00",
-"last_seen": "2026-12-29T06:47+00:00"
-},
-{
-"id": "J12291227-003",
-"first_seen": "2026-12-29T04:27+00:00",
-"boot": null,
-"ver": 0,
-"hist": [],
-"heads": [
-"應中俄要求 聯合國安理會將召開古巴緊急會議"
-],
-"facts": [],
-"title": "應中俄要求 聯合國安理會將召開古巴緊急會議",
-"title_en": null,
-"src": "鉅亨",
-"u": "https://news.cnyes.com/news/id/6707310",
-"keys": [
-"應中俄要求聯合國安理會將召開古巴緊急會議",
-"美空襲古巴引爆外交風暴！陸俄要求聯合國安理會開緊急會議",
-"美軍空襲哈瓦那古巴要求聯合國安理會開緊急會議"
-],
-"score": 20,
-"official": false,
-"n_src": 3,
-"codes": [],
-"latest": "2026-12-29T02:38+00:00",
-"last_seen": "2026-12-29T06:47+00:00"
 },
 {
 "id": "J12291227-005",
@@ -9038,22 +9358,22 @@
 "台積電先進製程「2027年漲定了？」大摩最新「目標價」曝：本益比超驚人",
 "台積電先進製程供不應求業界估明年Q1最高漲10％客戶追加太多訂單還要收費",
 "台積電先進製程供不應求！傳明年代工價調漲5％至10％最新回應曝光",
+"台積電遭錯殺？外媒喊買進機會來了2027年有望迎3大利多",
 "台股尾盤急拉301點收復3萬9！台積電漲35元收2175元",
-"台股收復39000點台積電撐盤、資安股多檔漲停",
 "台股翻紅漲301點收39,075點熱錢衝資安、航運台積電尾盤撐盤",
 "哪些台股最受ETF青睞？台積電、聯發科領跑主動也愛奇鋐",
 "統一期貨：台股開低，尾盤台積電、聯發科獲拉抬帶動大盤翻紅"
 ],
 "score": 40,
 "official": false,
-"n_src": 12,
+"n_src": 13,
 "codes": [
 "2308",
 "2330",
 "2454"
 ],
-"latest": "2026-12-31T14:22+08:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"latest": "2026-12-31T07:00+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -10043,7 +10363,7 @@
 "2301"
 ],
 "latest": "2026-12-30T09:14+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -10094,7 +10414,7 @@
 "5351"
 ],
 "latest": "2026-12-30T09:14+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
@@ -10146,7 +10466,7 @@
 "2474"
 ],
 "latest": "2026-12-30T09:14+00:00",
-"last_seen": "2026-12-31T06:32+00:00",
+"last_seen": "2026-12-31T07:17+00:00",
 "j": {
 "judge_dir": "unknown",
 "judge_dir_zh": "待確認",
