@@ -1,0 +1,115 @@
+# ir_report.yml ─ 法說報告、法說重磅的雲端備援（E325 第三批；程式同 W：CustomerServiceANDSales/tools/ir_report_watch.py）
+#   W：重磅每 10 分鐘、一般平日 20:40／21:40／22:40。這支 08:10～23:40 每 30 分鐘看一次，平日 21～23 點整點後那班做一般班，其餘只做重磅。
+#   怎麼避免重複：① W 心跳 2 小時內有跳 → 整班不做（tools/cloud_shift.py）
+#     ② 站上已有同一份簡報的報告 → 不做 ③ 開工前先把「正在做」推上 data/registry/ir_report_cloud.json，做完記「做過」；W 也讀這份，不重產、不重發 TG。
+#   Gemini 用雲端那把免費金鑰：一班最多 3 場，同一場一天最多試 2 次，撞 429 的模型當天不再打。
+name: 法說報告（雲端備援）
+
+on:
+  schedule:
+    - cron: "10,40 0-15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ir-report-cloud
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Taipei
+  GEA_TG_LEDGER_DIR: /tmp/tg_ledger
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.c.outputs.ir_report }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+          ref: main
+          sparse-checkout: docs/data/ops/local_W.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: code
+          sparse-checkout: tools/cloud_shift.py
+          sparse-checkout-cone-mode: false
+      - id: c
+        run: python3 code/tools/cloud_shift.py ir_report --site StaticWebPage
+  run:
+    needs: check
+    if: needs.check.outputs.run == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - run: pip install -q -c CustomerServiceANDSales/requirements-lock.txt requests certifi numpy pypdf cryptography
+      - name: 產報告
+        working-directory: CustomerServiceANDSales
+        env:
+          PYTHONUNBUFFERED: "1"
+          GEA_CLOUD: "1"
+          GEA_BAKE_DIR: ${{ runner.temp }}/bake
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TASK_ROUTE: api
+          GEMINI_QUOTA_STATE: ${{ runner.temp }}/ir_report_quota.json
+          GEMINI_QUOTA_SHARED: ${{ github.workspace }}/StaticWebPage/data/gemini_quota
+          GEA_TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          GEA_TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          git -C ../StaticWebPage config user.name  "github-actions[bot]"
+          git -C ../StaticWebPage config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C ../StaticWebPage rev-parse HEAD > "$RUNNER_TEMP/h0"
+          cp ../StaticWebPage/data/gemini_quota/ir_report.json "$GEMINI_QUOTA_STATE" 2>/dev/null || true
+          a=(--heavy)
+          if [ "$(date +%u)" -le 5 ] && [ "$(date +%-H)" -ge 21 ] && [ "$(date +%-M)" -lt 40 ]; then a=(--notes-max 3); fi
+          echo "這班：${a[*]}"
+          python tools/ir_report_watch.py "${a[@]}"
+      - name: 記額度
+        if: ${{ !cancelled() }}
+        run: |
+          [ -f "$RUNNER_TEMP/ir_report_quota.json" ] || exit 0
+          cp "$RUNNER_TEMP/ir_report_quota.json" StaticWebPage/data/gemini_quota/ir_report.json
+          python CustomerServiceANDSales/tools/cloud_push.py --site StaticWebPage --msg "data: Gemini 額度紀錄（法說報告雲端備援）" data/gemini_quota/ir_report.json
+      - name: 上架（內建金鑰推的檔不會自己觸發別支）
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f "$RUNNER_TEMP/h0" ] || exit 0
+          git -C StaticWebPage log --author="github-actions" --format=%s "$(cat "$RUNNER_TEMP/h0")..HEAD" | grep -q "公司產業報告.*雲端備援" || { echo "沒有新報告"; exit 0; }
+          gh workflow run company_reports.yml -R "$GITHUB_REPOSITORY" --ref main
+
+      # E180-2（新-TG監控，【新】總指揮派工）：這班送過的 TG（/tmp/tg_ledger）存成 data/tg_ledger/<日期>_gha-<workflow>-<run>-<attempt>-<job>__<原檔>.jsonl。
+      #   用 GitHub API 建檔（每班不同檔名，不必 checkout、不跟別支 push 打架；data/ 不觸發任何 workflow）；沒送 TG 就什麼都不做；失敗只警告、不擋這班。
+      - name: TG 總帳入庫（E180-2）
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls /tmp/tg_ledger/*.jsonl >/dev/null 2>&1 || { echo "這班沒有送 TG"; exit 0; }
+          wf=$(basename "${GITHUB_WORKFLOW_REF%%@*}" .yml)
+          for f in /tmp/tg_ledger/*.jsonl; do
+            b=$(basename "$f" .jsonl); n="${b:0:10}_gha-${wf}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${GITHUB_JOB}__${b:11}.jsonl"
+            gh api -X PUT "repos/${GITHUB_REPOSITORY}/contents/data/tg_ledger/$n" -f message="data: TG 警示總帳 $n" -f content="$(base64 -w0 "$f")" >/dev/null \
+              && echo "→ data/tg_ledger/$n" || echo "::warning::TG 總帳沒寫進去（$n，不影響這班）"
+          done
