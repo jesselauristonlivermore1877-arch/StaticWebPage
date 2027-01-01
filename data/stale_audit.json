@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-01 14:42",
+ "asof": "2027-01-01 15:12",
  "first_stale": {
   "data/txo_daily/20*.csv.gz|台指選擇權每日行情存檔（E284，內部）": "2027-01-01",
   "docs/data/pcf/00405A|主動 ETF 持股 00405A": "2027-01-01",
@@ -7677,11 +7677,11 @@
   {
    "name": "盤中資金流落地（data/intraday）",
    "path": "data/intraday/*",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 本機 dash_live／intraday_flow（讀 S 的 TXF_SJ 共用檔）",
    "who": "W",
@@ -8478,7 +8478,7 @@
    "stale": false,
    "owner": "雲端 daily.yml tools/sector_sub.py、pick_edm.py（tools/ssf_store.py 存）；W 排程「GEA 期交所代抓」補得更完整",
    "who": "雲端",
-   "note": "data/taifex_local/optchips.json 是 W 代抓的期權籌碼原料，W 沒開機就用 OpenAPI，不判停。E320（2027-01-01）：同資料夾 oa_SSFLists.json、oa_SingleStockFuturesMargining.json、oa_DailyMarketReportOpt.json.gz、oa_DailyMarketReportFut.json.gz 是 W 代抓的 OpenAPI 備援（tools/oa_local.py），雲端 OpenAPI 打不到才讀；清單類可沿用較舊的並標抓取日，選擇權、期貨兩份資料日不對就不用，所以不判停；arrive.json 是 2027-01-04～01-06 量到位時間的紀錄，之後不再更新是正常的",
+   "note": "data/taifex_local/optchips.json 是 W 代抓的期權籌碼原料，W 沒開機就用 OpenAPI，不判停。E320（2027-01-01）：同資料夾 oa_SSFLists.json、oa_SingleStockFuturesMargining.json、oa_DailyMarketReportOpt.json.gz、oa_DailyMarketReportFut.json.gz、oa_STFTop10.json.gz、oa_va12.json.gz（後兩份是熱門個股期的核對數字）是 W 代抓的 OpenAPI 備援（tools/oa_local.py），雲端 OpenAPI 打不到才讀；清單類可沿用較舊的並標抓取日，選擇權、期貨兩份資料日不對就不用，所以不判停；arrive.json 是 2027-01-04～01-06 量到位時間的紀錄，之後不再更新是正常的",
    "why": [],
    "cid": "ssf_day",
    "allow_until": null,
