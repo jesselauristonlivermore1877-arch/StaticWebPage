@@ -1,9 +1,10 @@
 {
- "asof": "2027-01-01 18:55",
+ "asof": "2027-01-01 19:28",
  "first_stale": {
   "docs/data/pcf/00405A|主動 ETF 持股 00405A": "2027-01-01",
   "docs/data/pick_edm.json#aetf_f_00405A|EDM 主動式 ETF・00405A・富邦台灣龍耀〔aetf_f_00405A〕": "2027-01-01",
-  "docs/data/pick_edm.json#aetf_h_00405A|EDM 主動式 ETF 依基金・00405A・富邦台灣龍耀〔aetf_h_00405A〕": "2027-01-01"
+  "docs/data/pick_edm.json#aetf_h_00405A|EDM 主動式 ETF 依基金・00405A・富邦台灣龍耀〔aetf_h_00405A〕": "2027-01-01",
+  "docs/data/e309/today.json|今天的事件鏈（E309 開盤前推導上站，只給資訊、不是訊號）": "2027-01-01"
  },
  "rows": [
   {
@@ -7402,7 +7403,27 @@
    "warn_days": null
   },
   {
-   "name": "E309 開盤前推導存檔（先只記錄，不上網站）",
+   "name": "今天的事件鏈（E309 開盤前推導上站，只給資訊、不是訊號）",
+   "path": "docs/data/e309/today.json",
+   "date": null,
+   "freq": "td",
+   "allow": 1,
+   "lag_td": null,
+   "days": null,
+   "stale": true,
+   "owner": "W 排程「GEA_E309_day」存檔後由 tools/e309_day.py publish() 推（research/e309/today_json.py）",
+   "who": "W",
+   "note": "沒跑成那天也會推一份當天日期、status「沒跑成」的，所以日期新不代表有推導，要看 status",
+   "why": [
+    "讀不到內容日期（docs/data/e309/today.json key:for_day）"
+   ],
+   "cid": "e309_today",
+   "allow_until": null,
+   "paused": false,
+   "warn_days": null
+  },
+  {
+   "name": "E309 開盤前推導存檔（先只記錄）",
    "path": "",
    "date": null,
    "freq": "local",
