@@ -32,15 +32,8 @@ jobs:
           ref: claude/e325-batch3
           path: CustomerServiceANDSales
       - run: pip install -q requests
-      - name: 準點觸發（只看不打）
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 CustomerServiceANDSales/tools/gh_cron.py --cloud --dry
-      - name: 這一班要不要做
-        working-directory: CustomerServiceANDSales
-        run: for i in macro_tags f13 fcf_ai ir_report lite_room; do python3 tools/cloud_shift.py $i; done
       - name: 其他各項的來源
-        run: python3 CustomerServiceANDSales/research/e325/batch3_probe.py sources
+        run: python3 CustomerServiceANDSales/research/e325/batch3_check.py sources
   sec:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -69,15 +62,15 @@ jobs:
           cp ../StaticWebPage/docs/data/f13.json /tmp/f13_w.json; cp ../StaticWebPage/docs/data/fcf_ai.json /tmp/fcf_w.json
           python3 -c "import json;p='../StaticWebPage/data/f13_cache.json';d=json.load(open(p));d['key'].pop('0001067983');json.dump(d,open(p,'w'),ensure_ascii=False)"
           time python3 thirteenf.py ../StaticWebPage/data
-          python3 research/e325/batch3_probe.py f13 /tmp/f13_w.json
+          python3 research/e325/batch3_check.py f13 /tmp/f13_w.json
       - name: AI 自由現金流
         if: ${{ !cancelled() }}
         working-directory: CustomerServiceANDSales
         env:
           GEA_SEC_UA: ${{ secrets.SEC_UA }}
         run: |
-          time python3 tools/fcf_ai.py ../StaticWebPage --check 3
-          python3 research/e325/batch3_probe.py fcf /tmp/fcf_w.json
+          time GEA_CLOUD=1 python3 tools/fcf_ai.py ../StaticWebPage --check 3
+          python3 research/e325/batch3_check.py fcf /tmp/fcf_w.json
   tags:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -106,38 +99,6 @@ jobs:
           GEMINI_QUOTA_STATE: /tmp/quota.json
           GEMINI_QUOTA_SHARED: ${{ github.workspace }}/StaticWebPage/data/gemini_quota
         run: |
-          python research/e325/batch3_probe.py tags_cut 50
+          python research/e325/batch3_check.py tags_cut 50
           time python tools/macro_tags.py --max 50 --batch 25 | grep -v "^  [✗?]"
-          python research/e325/batch3_probe.py tags_cmp
-  report:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: StaticWebPage
-          ref: main
-      - uses: actions/checkout@v4
-        with:
-          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
-          token: ${{ secrets.CODE_REPO_TOKEN }}
-          ref: claude/e325-batch3
-          path: CustomerServiceANDSales
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12.14"
-      - run: pip install -q -c CustomerServiceANDSales/requirements-lock.txt requests certifi numpy pypdf cryptography
-      - name: 法說報告（先看 W 做過的會不會跳過，再拿掉 6706 重產一次，不推）
-        working-directory: CustomerServiceANDSales
-        env:
-          GEA_CLOUD: "1"
-          GEA_BAKE_DIR: /tmp/bake
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_TASK_ROUTE: api
-          GEMINI_QUOTA_STATE: /tmp/quota.json
-          GEMINI_QUOTA_SHARED: ${{ github.workspace }}/StaticWebPage/data/gemini_quota
-        run: |
-          echo "── 現況：要產的有幾場"; python tools/ir_report_watch.py --list | grep -E "▶|站上已有|產業動向" || echo "0 場"
-          S=../StaticWebPage/data/company_report; cp $S/6706_2026-12-31.facts.json /tmp/w_6706.json; rm $S/6706_*
-          time python tools/ir_report_watch.py --only 6706_2026-12-28 --no-push
-          python research/e325/batch3_probe.py report 6706 /tmp/w_6706.json
+          python research/e325/batch3_check.py tags_cmp
