@@ -1,0 +1,78 @@
+# edm_arrival.yml ─ 量 EDM 各資料來源「當天資料第一次出現」的時間（E320 第 1 步；程式 CustomerServiceANDSales/tools/edm_arrival.py）
+#   只記錄：不改圖卡、不觸發重出、不發 TG。紀錄在 data/edm_arrival.json（不在 docs/）。
+#   2027-01-04（一）起連記三個交易日，之後每班幾秒就結束；看完結果就可以把這支刪掉。
+#   一班在同一台機器上迴圈查最多 325 分鐘，時間到自己叫下一班；下面的排程是起點和備援。
+#   證交所一次都不連；櫃買網站每項每天固定時點最多查 2 次（Evans 01-01）；期交所、櫃買、投信回 403、429 或驗證頁就停那一組，不重試。
+name: EDM 來源到位時間紀錄
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "乾跑：填舊日期（2026-12-31），每個來源各查一次，只印不寫；空白＝正式記錄"
+        required: false
+        default: ""
+      only:
+        description: "乾跑只查哪幾組（day,night,otc,etf,site,chips；otcw＝櫃買網站，會多連一次，要查才填）"
+        required: false
+        default: "day,night,otc,etf,site,chips"
+  schedule:
+    - cron: "20 21 * * *"   # 台北 05:20
+    - cron: "40 2 * * *"    # 台北 10:40
+    - cron: "40 5 * * *"    # 台北 13:40（14:30 密查之前一定有一班在）
+    - cron: "10 11 * * *"   # 台北 19:10
+
+permissions:
+  contents: write
+  actions: write     # 時間用完時叫自己的下一班
+
+concurrency:
+  group: edm-arrival  # 自己一條隊伍；不要用 daily-build
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+          sparse-checkout: |
+            /data/pcf/
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: code
+          sparse-checkout: |
+            tools
+            pcf
+            data
+            ordermachine/contracts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - name: 安裝套件
+        run: pip install -q -c code/requirements-lock.txt requests feedparser pandas numpy yfinance curl-cffi
+      - name: 查各來源到了沒
+        id: rec
+        working-directory: code
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: "1"
+          TZ: Asia/Taipei
+          DRY: ${{ inputs.dry }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          if [ -n "$DRY" ]; then
+            python tools/edm_arrival.py ../site --dry "$DRY" --only "${ONLY:-day,night,otc,etf,site,chips}"
+          else
+            python tools/edm_arrival.py ../site
+          fi
+      - name: 還沒收工就叫下一班
+        if: steps.rec.outputs.more == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run edm_arrival.yml --repo "$GITHUB_REPOSITORY" --ref main
