@@ -14,6 +14,8 @@
     資料：data/bars/daily.npz（close、amt）。
 
 ② 主動買賣流向（盤中逐筆內外盤）
+    🔴 2027-01-01（E323）：L2 摘要 12-22 起停錄 → 沒有 L2 的日子改用 data/intraday/<日>/flow_final.json（W 盤中資金流同一份，
+       內外盤金額直接相減，13:25 以後的收盤撮合不算）；核對＝錄到的成交金額對官方日成交金額（LIVE_LO～LIVE_HI）。以下是 L2 的算法：
     資料：data/l2_sum/<日>/<代號>.json（L2 逐筆每分鐘彙總：外盤量 out_vol、內盤量 in_vol、無法判斷 na_vol，單位張）。
     個股淨主動量比＝（外盤量 − 內盤量）÷ 總量；淨主動金額 ≈ 淨主動量比 × 當天成交金額（daily.npz）。
     子產業值＝有錄到逐筆的成員淨主動金額相加（億元）與淨比（÷ 這些成員成交金額）。
@@ -57,6 +59,7 @@ OFF = os.path.join(DATA, "flow_two", "official_total")   # 總量版（11-29 起
 STK = re.compile(r"[1-9]\d{3}$").match      # 四碼普通股
 NBASE = 20            # 量能軌跡基準：前 20 個交易日
 COVER_MIN = 0.70      # 主動買賣：成員成交金額涵蓋率門檻
+LIVE_LO, LIVE_HI = 0.85, 1.02   # 盤中資金流錄到的成交金額 ÷ 官方日成交金額（官方含盤後定價、零股、鉅額，所以會少一點）
 TOL_PP = 0.02         # 量能軌跡核對容許差（pp）
 TOL_REL = 0.10        # 或相對差 10%（取大者）；正負號一定要相同
 
@@ -147,8 +150,15 @@ def l2_stock(day, code):
     return {"out": o, "in": i, "na": n, "tot": o + i + n, "last": j["min"][-1][0] if j["min"] else ""}
 
 
+def live_stock(day):
+    """盤中資金流的收盤留底（W tools/breadth_live.py，每檔外盤／內盤金額，億元；13:25 以後的收盤撮合不算）。沒有檔回 {}。"""
+    f = os.path.join(DATA, "intraday", day, "flow_final.json")
+    return (json.load(open(f, encoding="utf-8")).get("stocks") or {}) if os.path.exists(f) else {}
+
+
 def active_flow(day, sm, D):
-    """② 主動買賣：回傳 {代號: {...}}，只含有錄到逐筆的個股"""
+    """② 主動買賣：回傳 {代號: {...}}，只含有錄到逐筆的個股。
+    當天有 L2 摘要就用 L2；12-22 起 L2 停錄（E323），改用盤中資金流的內外盤金額：淨額＝外盤−內盤，淨比＝淨額 ÷（外盤＋內盤）。"""
     ci = {c: i for i, c in enumerate(D["codes"])}
     t = D["dates"].index(day)
     out = {}
@@ -159,6 +169,13 @@ def active_flow(day, sm, D):
         amt = float(D["amt"][t, ci[c]])
         ratio = (s["out"] - s["in"]) / s["tot"]
         out[c] = dict(s, ratio=ratio, net=ratio * amt / 1e8, amt=amt / 1e8)
+    if out:
+        return out
+    for c, v in live_stock(day).items():
+        b, n = v.get("buy") or 0.0, v.get("sell") or 0.0
+        if c not in ci or b + n <= 0 or not any(c == x[0] for x in sm):
+            continue
+        out[c] = {"src": "live", "ratio": (b - n) / (b + n), "net": b - n, "amt": float(D["amt"][t, ci[c]]) / 1e8, "rec": v.get("amt") or 0.0}
     return out
 
 
@@ -435,6 +452,16 @@ def verify_active(res, D, fetch=False):
     day = res["day"]
     if not any(r["act"] is not None for r in res["rows"]):
         return {}
+    if any(v.get("src") == "live" for v in res["stock_af"].values()):      # 盤中資金流：錄到的成交金額要對得上官方日成交金額（沒錄滿整天的不放）
+        out = {}
+        for r in res["rows"]:
+            if r["act"] is None:
+                continue
+            af = res["stock_af"]
+            bad = [c for c in r["act_codes"] if not LIVE_LO <= af[c]["rec"] / max(af[c]["amt"], 1e-9) <= LIVE_HI]
+            out[r["sub"]] = (None, not bad, "" if not bad else "盤中錄到的成交金額跟官方日成交金額差太多：" + "、".join(
+                "%s（錄到 %.1f／官方 %.1f 億）" % (c, af[c]["rec"], af[c]["amt"]) for c in bad))
+        return out
     reg, why = None, ""
     f = os.path.join(REG, day + ".json")
     if os.path.exists(f) or fetch:
