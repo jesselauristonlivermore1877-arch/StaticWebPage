@@ -9,6 +9,10 @@ main = "src/worker.js"
 compatibility_date = "2026-06-01"
 workers_dev = true
 
+# E325：會員站台指期看盤與訊號以誰為主。w＝W 主要、雲端備援（預設）；cloud＝雲端主要、W 備援。🔴 改成 cloud 要 Evans 同意；改完跑 cloudflare_member.yml deploy，改回來也一樣。
+[vars]
+FEED_MAIN = "w"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "gea-member"

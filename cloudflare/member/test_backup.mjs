@@ -127,4 +127,23 @@ t("重算超過 20 分鐘還沒好 → 當 W 停", (await st()).w.live.down === 
 await go("/api/admin/live", {method: "PUT", headers: AD, body: "不是 gzip"});
 t("W 推的內容讀不出時間 → 當 W 正常，不接手", (await st()).w.live.down === false && (await go("/api/live", {headers: M})).headers.get("x-live-src") === null);
 
+console.log("── 換月紀錄（S 的 TXF_SJ.state.json，只收接縫時間與價差）");
+const RL = [{label: "2027-01-19T13:37", diff: -169}];
+r = await feed({roll: RL}); t("收下並給雲端讀", r.st === 200 && JSON.stringify((await st()).roll) === JSON.stringify(RL));
+t("格式不對 → 400", (await feed({roll: [{label: "x", diff: 1}]})).st === 400 && (await feed({roll: "x"})).st === 400);
+await feed({g: 2, hours: hours(T("2027-01-19 15:24:00"), T("2027-01-19 15:25:00"))}); t("之後送K不會把它洗掉", (await st()).roll.length === 1);
+
+console.log("── 雲端主要（FEED_MAIN=cloud；預設 w，上面全部都是預設）");
+t("預設是 W 主要", (await st()).main === 0);
+const CM = {"x-test-main": "cloud"}, cs = async k => see(k, {...M, ...CM}), cst = async () => J(await go("/api/admin/feed", {headers: {...AD, ...CM}})), cbk = async (k, end) => J(await go(`/api/admin/backup?k=${k}&end=${end}`, {method: "PUT", headers: {...AD, ...CM}, body: gzipSync(JSON.stringify({end, made: clock, who: "B"}))}));
+const cf = o => feed(o, {...FD, ...CM}), C0 = T("2027-01-20 10:00:00");
+clock = C0 + 2; await wLive(C0); await wLive(C0, "adm"); await wTick(C0); r = await cf({g: 2, hours: hours(C0, C0), tick: tick(C0 + 1)});
+t("W 正常也照樣要雲端算、S 每 3 秒送", r.fast === true && (await cst()).w.live.down === true && (await cbk("live", C0)).st === 200 && (await cbk("adm", C0)).st === 200);
+let q = await cs(""); t("同時間發雲端的，標 cloud（不顯示備援）", q.o.who === "B" && q.src === "cloud"); t("逐筆也發 S 的", (await cs("tick")).src === "cloud");
+clock = C0 + 64; await wLive(C0 + 60); await wTick(C0 + 63); q = await cs(""); t("W 只快一根 → 不換來換去", q.o.who === "B");
+for (let i = 2; i <= 3; i++) { clock = C0 + i * 60 + 4; await wLive(C0 + i * 60); await wLive(C0 + i * 60, "adm"); await wTick(clock - 1); }
+q = await cs(""); t("雲端落後 3 分鐘 → 換 W，標 w-backup", q.o.who === "W" && q.src === "w-backup"); t("S 逐筆停了 → 換 W 的逐筆", (await cs("tick")).src === "w-backup");
+await cf({g: 2, hours: hours(C0, C0 + 180), tick: tick(clock)}); await cbk("live", C0 + 180); q = await cs(""); t("雲端恢復 → 換回雲端", q.o.who === "B" && q.o.end === C0 + 180);
+t("改回 w 馬上回到原本行為", (await see("")).o.who === "W" && (await bk("live", C0 + 180)).st === 409);
+
 console.log(`通過 ${ok}，失敗 ${bad}`); child && child.kill(); process.exit(bad ? 1 : 0);
