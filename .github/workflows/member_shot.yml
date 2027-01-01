@@ -319,10 +319,10 @@ jobs:
                 await pg.selectOption("#rpDay", d).catch(() => {}); await pg.waitForTimeout(1500);
                 const tab = pg.locator("#rpTabs button", { hasText: "事件鏈" }).first(); if (await tab.isVisible().catch(() => false)) { await tab.click(); await pg.waitForTimeout(400); }
                 const o = await pg.evaluate(async () => { const q = [...document.querySelectorAll("#rpP_ev,#rpPane")].find(x => /事件鏈（截至/.test(x.innerText)); if (!q) return { err: "沒有事件鏈" };
-                  const t = q.innerText, m = (re) => (t.match(re) || [])[1]; const B = q.querySelector("[data-evall]"); const a = { h: m(/事件鏈（(截至[^）]+)）/), key: +m(/重要新聞 (\d+)/), all: +m(/顯示全部新聞（(\d+) 則/), nokey: (t.match(/沒有重要新聞（另有/g) || []).length, ai: (t.match(/AI 判讀 /g) || []).length, none: /\bNone\b|undefined|NaN/.test(document.body.innerText), wait: /待 FRED/.test(document.body.innerText), bad: 0 };
+                  const t = q.innerText, m = (re) => (t.match(re) || [])[1]; const B = q.querySelector("[data-evall]"); const a = { h: m(/事件鏈（(截至[^）]+)）/), key: +m(/重要新聞 (\d+)/), all: +m(/顯示全部新聞（(\d+) 則/), nokey: (t.match(/沒有重要新聞（另有/g) || []).length, ai: (t.match(/AI 判讀 /g) || []).length, none: /\bNone\b|undefined|NaN/.test(document.body.innerText), wait: /待 FRED/.test(document.body.innerText), nozh: [...q.querySelectorAll("a")].filter(x => { const p = x.parentElement.cloneNode(true); p.querySelectorAll(".src").forEach(y => y.remove()); return !/[\u4e00-\u9fff]/.test(p.textContent); }).map(x => x.textContent.slice(0, 50)), aib: q.querySelectorAll(".rp-ai").length };
                   if (B) { B.click(); await new Promise(r => setTimeout(r, 400)); const q2 = [...document.querySelectorAll("#rpP_ev,#rpPane")].find(x => /事件鏈（截至/.test(x.innerText)); a.open = +((q2.innerText.match(/共 (\d+) 則/) || [])[1]); const B2 = q2.querySelector("[data-evall]"); if (B2) B2.click(); }
                   a.over = document.documentElement.scrollWidth - innerWidth; return a; }).catch(e => ({ err: String(e).slice(0, 120) }));
-                const g = !o.err && o.key > 0 && o.all > o.key && o.open > o.key && !o.none && !o.wait && o.over <= 1; if (!g) bad++;
+                const g = !o.err && o.key > 0 && o.all > o.key && o.open > o.key && !o.none && !o.wait && o.over <= 1 && o.nozh.length <= (d === "N:2026-12-28" ? 1 : 0); if (!g) bad++;
                 console.log(`${g ? "✓" : "✗"} ${w}px ${d} ${JSON.stringify(o)}`);
               }
               if (errs.length > e0) bad++; console.log(`${w}px JS 錯誤 ${errs.length - e0}`);
