@@ -32,6 +32,10 @@ const NAME_RE = /^[A-Za-z0-9_\-][A-Za-z0-9_.\-\/]{0,199}$/;
 const EVANS_ID = "c00f2e16a59e", TRASH_DAYS = 7;
 
 const SCHEMA = [
+  // E325 備援（2027-01-01）：S 送來的台指期 1 分K（每小時一列，g＝第幾版：換月整段平移時換新版）、S 目前狀態、雲端備援算好的內容。會員的 API 只讀 bkp 與 feed_state.tick，K 棒原始檔不給會員
+  "CREATE TABLE IF NOT EXISTS feed_hour(g INTEGER NOT NULL, h INTEGER NOT NULL, crc INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY(g, h)) WITHOUT ROWID",
+  "CREATE TABLE IF NOT EXISTS feed_state(id INTEGER PRIMARY KEY, g INTEGER NOT NULL, bt INTEGER NOT NULL, at INTEGER NOT NULL, rx INTEGER NOT NULL, bk INTEGER NOT NULL, tick TEXT)",
+  "CREATE TABLE IF NOT EXISTS bkp(k TEXT PRIMARY KEY, ts INTEGER NOT NULL, e INTEGER NOT NULL, data TEXT NOT NULL)",
   "CREATE TABLE IF NOT EXISTS members(id TEXT PRIMARY KEY, name TEXT NOT NULL, contact TEXT, exp TEXT NOT NULL, on_ INTEGER NOT NULL DEFAULT 1, admin INTEGER NOT NULL DEFAULT 0, key_hash TEXT UNIQUE, line_sub TEXT UNIQUE, created INTEGER, last_seen INTEGER)",
   "CREATE TABLE IF NOT EXISTS sessions(sid TEXT PRIMARY KEY, member_id TEXT NOT NULL, created INTEGER NOT NULL, last INTEGER NOT NULL, ua TEXT)",
   "CREATE INDEX IF NOT EXISTS sessions_member ON sessions(member_id, created)",
@@ -234,6 +238,175 @@ function countUse(env, ctx, path) {
   if (USE.n >= 20 || now - USE.at > 30000) later(flushUse(env, take()));
 }
 
+// ───────── 備援（E325，2027-01-01）：W 停掉時，看盤區台指期與訊號區改用 S 的行情＋雲端計算 ─────────
+//   W、S、雲端各寫各的格子：W 寫 live／livek（照舊，一個字都沒改）；S 寫 feed_hour／feed_state；雲端寫 bkp。讀的時候才決定發哪一份 → 不會搶寫。
+//   判斷只比「資料自己的時間」，不看行事曆：S 有比 W 新的 K 棒、而且 W 該推卻超過 3 分鐘沒推＝W 停了。休市日 S 也沒有新資料 → 不會誤判。
+//   發哪一份＝資料時間比較新的那份，同時間用 W 的 → 畫面不會倒退；W 一追上就自動讓回。
+//   S 的接口 PUT /api/feed/txf 用另一把金鑰 FEED_TOKEN：只能寫 feed_hour／feed_state，回應只有它自己送過的時間與檢查碼；管理 API、會員 API 都不認這把。
+const BK_TICK = 45, BK_LIVE = 180, BK_FRESH = 600, BK_ROLL = 1200, BK_TICK_TTL = 30;   // 秒：W 逐筆落後多久算停、整分鐘落後多久算停、S 的K多舊就不接手、W 換月重算中最多等多久、S 逐筆多舊就不發
+const FEED_KEEP = 135 * DAY;
+const twNow = () => now() + 8 * 3600;                                          // 台北時間當 UTC 存（同 live_push 的 t）
+const atSec = a => { const t = Date.parse(String(a || "").slice(0, 19) + "Z"); return isNaN(t) ? 0 : t / 1000; };
+/* t（K 棒結束時間）屬於哪一盤的開盤；不在交易時段回 0 */
+function sessOpen(t) {
+  const d = t - t % DAY, m = (t - d) / 60;
+  if (m > 525 && m <= 825) return d + 525 * 60;
+  if (m > 900) return d + 900 * 60;
+  return m <= 300 ? d - DAY + 900 * 60 : 0;
+}
+/* W 推的內容是 gzip JSON，最前面就是 {"end":…}（換月重算中是 {"rolling":1…}）→ 只解開頭，不整包解；同一份只解一次 */
+const HEADS = new Map();
+async function gzHead(key, b) {
+  if (HEADS.has(key)) return HEADS.get(key);
+  let txt = "";
+  try {
+    const ds = new DecompressionStream("gzip"), w = ds.writable.getWriter(), r = ds.readable.getReader();
+    w.write(unb64(b.slice(0, b.length - b.length % 4))).catch(() => {}); w.close().catch(() => {});
+    const dec = new TextDecoder();
+    while (txt.length < 60) { const x = await r.read(); if (x.done) break; txt += dec.decode(x.value, {stream: true}); }
+    r.cancel().catch(() => {});
+  } catch (e) { /* 只拿到一半就壞掉也沒關係，前面解出來的夠用 */ }
+  const m = txt.match(/^\{"end":\s*(\d+)\D/), o = {end: m ? +m[1] : 0, rolling: txt.startsWith('{"rolling"')}; o.bad = !o.end && !o.rolling;   // bad＝W 推了但讀不出時間 → 一律當 W 正常，不接手
+  if (HEADS.size > 200) HEADS.clear();
+  HEADS.set(key, o);
+  return o;
+}
+const feedState = env => env.DB.prepare("SELECT g, bt, at, rx, bk, tick FROM feed_state WHERE id = 1").first();
+const HEAD_SQL = {live: "SELECT ts, substr(data, 1, 2000) AS hd FROM live WHERE id = 1", k: "SELECT ts, substr(data, 1, 2000) AS hd FROM livek WHERE k = ?"};
+/* W 那一格現在的樣子：k＝null 整分鐘那份；其他＝livek 的 k */
+async function wHead(env, k) {
+  const r = await (k == null ? env.DB.prepare(HEAD_SQL.live) : env.DB.prepare(HEAD_SQL.k).bind(k)).first();
+  return r ? {ts: r.ts, ...(await gzHead((k || "") + ":" + r.ts, r.hd))} : {ts: 0, end: 0, rolling: false};
+}
+/* W 停了沒：S 的 K 比 W 新，而且 W 的下一根早就該到了 */
+function wDown(w, f) {
+  if (!f || !f.bt || twNow() - f.bt > BK_FRESH) return false;                  // S 也停了（或休市）→ 沒有東西可以接手
+  if (w.bad) return false;
+  if (w.rolling) return now() - Math.floor(w.ts / 1000) > BK_ROLL;
+  return f.bt > w.end && twNow() - (Math.max(w.end, sessOpen(f.bt)) + 60) >= BK_LIVE;
+}
+async function feedPut(req, env) {
+  const a = req.headers.get("authorization") || "";
+  if (!env.FEED_TOKEN) return json({error: "備援接口還沒開"}, 503);
+  if (!(a.startsWith("Bearer ") && same(a.slice(7), env.FEED_TOKEN))) return json({error: "金鑰不對"}, 401);
+  if (req.method !== "PUT") return json({error: "請用 PUT"}, 405);
+  const txt = await req.text();
+  if (txt.length > 400 * 1024) return json({error: "一次最多 400 KB"}, 413);
+  let o; try { o = JSON.parse(txt); } catch (e) { return json({error: "不是 JSON"}, 400); }
+  if (!o || typeof o !== "object") return json({error: "格式不對"}, 400);
+  const db = env.DB, f = (await feedState(env)) || {g: 0, bt: 0, at: 0, rx: 0, bk: 0, tick: null}, tn = twNow(), ops = [];
+  const px = v => Number.isFinite(v) && v > 0 && v < 1e6;
+  let g = f.g, bt = f.bt;
+  if (o.hours != null) {
+    if (!Array.isArray(o.hours) || o.hours.length > 120 || ![f.g, f.g + 1].includes(o.g) || o.g < 1) return json({error: "hours／g 不對", g: f.g}, 409);
+    const rows = [];
+    for (const x of o.hours) {
+      if (!Array.isArray(x) || !Number.isInteger(x[0]) || x[0] % 3600 || !Number.isInteger(x[1]) || !Array.isArray(x[2]) || !x[2].length || x[2].length > 60) return json({error: "hours 格式不對"}, 400);
+      let last = 0;
+      for (const b of x[2]) {
+        if (!Array.isArray(b) || b.length !== 6 || !Number.isInteger(b[0]) || b[0] % 60 || b[0] - b[0] % 3600 !== x[0] || b[0] <= last || b[0] > tn + 120 || b[0] < tn - 2 * FEED_KEEP
+            || !px(b[1]) || !px(b[2]) || !px(b[3]) || !px(b[4]) || b[2] < b[3] || !(Number.isInteger(b[5]) && b[5] >= 0)) return json({error: "K 棒不合理"}, 400);
+        last = b[0];
+      }
+      rows.push({h: x[0], c: x[1], d: JSON.stringify(x[2])});
+      if (o.g === f.g && last > bt) bt = last;
+    }
+    if (o.begin === 1) ops.push(db.prepare("DELETE FROM feed_hour WHERE g <> ?").bind(f.g));
+    if (rows.length) ops.push(db.prepare("INSERT INTO feed_hour(g, h, crc, data) SELECT ?1, json_extract(value, '$.h'), json_extract(value, '$.c'), json_extract(value, '$.d') FROM json_each(?2) WHERE true ON CONFLICT(g, h) DO UPDATE SET crc = excluded.crc, data = excluded.data")
+      .bind(o.g, JSON.stringify(rows)));
+  }
+  if (o.commit != null) {                                                       // 新的一版送齊了才切過去，切換前雲端讀到的都是完整的舊版
+    if (o.commit !== f.g + 1) return json({error: "commit 的版號不對", g: f.g}, 409);
+    const m = await db.prepare("SELECT data FROM feed_hour WHERE g = ? ORDER BY h DESC LIMIT 1").bind(o.commit).first();
+    if (!m) return json({error: "新的一版是空的", g: f.g}, 409);
+    g = o.commit; bt = JSON.parse(m.data).at(-1)[0];
+    ops.push(db.prepare("DELETE FROM feed_hour WHERE g <> ?").bind(g));
+  }
+  // 逐筆：W 的逐筆落後 S 超過 BK_TICK 秒＝W 停了（兩邊的 at 都是 S 那台 datafeed 寫的，同一個時鐘）
+  let {at, bk, tick, rx} = f;
+  const wt = await db.prepare("SELECT data FROM livek WHERE k = 'tick'").first();
+  let wat = 0; try { wat = wt ? atSec(JSON.parse(new TextDecoder().decode(unb64(wt.data))).at) : 0; } catch (e) { /* 壞掉當沒有 */ }
+  if (o.tick != null) {
+    const t = o.tick, ta = atSec(t.at);
+    if (!Number.isInteger(t.t) || ![t.o, t.h, t.l, t.c].every(px) || !Number.isFinite(t.v) || Math.abs(ta - tn) > 120) return json({error: "逐筆不合理"}, 400);
+    const down = ta - wat > BK_TICK;
+    if (down || wat >= at) {                                                    // 後半：W 追過 S 最後發出去的那筆才讓回，不然畫面會倒退幾秒
+      bk = down ? 1 : 0; at = ta; rx = Date.now();
+      tick = JSON.stringify({t: t.t, o: t.o, h: t.h, l: t.l, c: t.c, v: t.v, at: String(t.at).slice(0, 19)});
+    }
+  }
+  if (o.hours != null || o.commit != null || o.tick != null)
+    ops.push(db.prepare("INSERT INTO feed_state(id, g, bt, at, rx, bk, tick) VALUES(1,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET g = excluded.g, bt = excluded.bt, at = excluded.at, rx = excluded.rx, bk = excluded.bk, tick = excluded.tick").bind(g, bt, at, rx, bk, tick));
+  if (bt - bt % DAY > f.bt - f.bt % DAY && f.bt) ops.push(db.prepare("DELETE FROM feed_hour WHERE h < ?").bind(bt - FEED_KEEP));   // 換日時清一次太舊的
+  if (ops.length) await db.batch(ops);
+  const out = {g, bt, fast: bk === 1};
+  if (o.hello === 1) out.hours = (await db.prepare("SELECT h, crc FROM feed_hour WHERE g = ? ORDER BY h").bind(g).all()).results.map(x => [x.h, x.crc]);
+  return json(out);
+}
+/* 會員讀即時：回 {src: "w"|"b", id, load()}；id＝給網頁比對有沒有變的字串（W 的照舊是 ts） */
+async function pickLive(env, k) {
+  const sql = k == null ? "SELECT ts FROM live WHERE id = 1" : "SELECT ts FROM livek WHERE k = ?", bound = p => k == null ? p : p.bind(k);
+  const W = async () => { const m = await bound(env.DB.prepare(sql)).first();
+    return m ? {src: "w", id: String(m.ts), load: async () => { const r = await bound(env.DB.prepare(sql.replace("ts", "ts, data"))).first(); return {id: String(r.ts), body: unb64(r.data)}; }} : null; };
+  if (k === "tick") {
+    const f = await feedState(env);
+    if (!f || f.bk !== 1 || !f.tick) return W();
+    const r = await env.DB.prepare("SELECT ts, data FROM livek WHERE k = 'tick'").first();
+    let wat = 0; try { wat = r ? atSec(JSON.parse(new TextDecoder().decode(unb64(r.data))).at) : 0; } catch (e) { /* 壞掉當沒有 */ }
+    if (wat >= f.at) return W();
+    if (Date.now() - f.rx > BK_TICK_TTL * 1000) return null;                    // S 也停了：不發舊的
+    return {src: "b", id: "b" + f.rx, load: async () => ({id: "b" + f.rx, body: f.tick})};
+  }
+  if (k != null && k !== "adm" && !k.startsWith("s_")) return W();              // 盤中資金、個股、復盤沒有備援
+  const b = await env.DB.prepare("SELECT ts, e FROM bkp WHERE k = ?").bind(k || "live").first();
+  if (!b) return W();
+  const w = await wHead(env, k);
+  let ref = w.end;
+  if (k != null && k !== "adm") ref = Math.max(ref, (await wHead(env, "adm")).end);   // s_<代碼> 交易沒變就不重推 → 新舊看同一輪最後推的 adm
+  const roll = w.rolling && now() - Math.floor(w.ts / 1000) <= BK_ROLL;         // W 換月重算中：照 W 的（網頁顯示「換月重算中」）
+  if (roll || w.bad || ref >= b.e) return W();
+  return {src: "b", id: "b" + b.ts, load: async () => { const r = await env.DB.prepare("SELECT ts, data FROM bkp WHERE k = ?").bind(k || "live").first(); return {id: "b" + r.ts, body: unb64(r.data)}; }};
+}
+async function sendLive(env, k, v) {
+  const p = await pickLive(env, k), h = {"cache-control": "no-store", ...SEC};
+  if (!p) return new Response(null, {status: 204, headers: h});
+  if (p.src === "b") h["x-live-src"] = "backup";
+  if (p.id === v) return new Response(null, {status: 204, headers: {...h, "x-live-ts": p.id}});
+  const r = await p.load();
+  return new Response(r.body, {headers: {...h, "content-type": "application/octet-stream", "x-live-ts": r.id}});
+}
+/* 雲端備援用的管理接口（ADMIN_TOKEN）：讀 S 的 K 棒、讀烘焙那兩個檔、寫備援那一格 */
+async function backupApi(req, env, url, path) {
+  const db = env.DB;
+  if (path === "/api/admin/feed" && req.method === "GET") {
+    const f = await feedState(env), w = {live: await wHead(env, null), adm: await wHead(env, "adm")};
+    const st = {now: twNow(), g: f ? f.g : 0, bt: f ? f.bt : 0, w: Object.fromEntries(Object.entries(w).map(([k, x]) => [k, {...x, down: wDown(x, f)}]))};
+    if (!url.searchParams.has("since") || !f) return json(st);
+    const r = (await db.prepare("SELECT h, crc, data FROM feed_hour WHERE g = ? AND h >= ? ORDER BY h LIMIT 301").bind(f.g, Number(url.searchParams.get("since")) || 0).all()).results;
+    const body = JSON.stringify({...st, more: r.length > 300}).slice(0, -1) + ',"rows":[' + r.slice(0, 300).map(x => `[${x.h},${x.crc},${x.data}]`).join(",") + "]}";
+    return new Response(body, {headers: {"content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...SEC}});
+  }
+  if (path === "/api/admin/bake" && req.method === "GET") {
+    const n = url.searchParams.get("name") || "";
+    if (!/^data_(watch\.js|w1_\d{1,4}\.bin)$/.test(n)) return json({error: "只給看盤區的烘焙檔"}, 400);
+    const r = await fileGet(env, n);
+    return r ? new Response(r.body, {headers: {"content-type": "application/octet-stream", "cache-control": "no-store", ...SEC}}) : json({error: "找不到"}, 404);
+  }
+  if (path === "/api/admin/backup" && req.method === "PUT") {
+    const k = url.searchParams.get("k") || "", e = Number(url.searchParams.get("end"));
+    if (k !== "live" && k !== "adm" && !/^s_[A-Za-z0-9_]{1,40}$/.test(k)) return json({error: "k 只收 live、adm、s_<代碼>"}, 400);
+    const buf = await req.arrayBuffer();
+    if (buf.byteLength > 1400 * 1024) return json({error: "超過 1.4 MB"}, 413);
+    const f = await feedState(env);
+    if (!Number.isInteger(e) || !f || e > f.bt || e < f.bt - 3600) return json({error: "end 跟 S 的K對不上"}, 400);
+    if (!wDown(await wHead(env, k === "live" ? null : "adm"), f)) return json({error: "W 還在推，備援不寫"}, 409);
+    const ts = Date.now();
+    const r = await db.prepare("INSERT INTO bkp(k, ts, e, data) VALUES(?,?,?,?) ON CONFLICT(k) DO UPDATE SET ts = excluded.ts, e = excluded.e, data = excluded.data WHERE excluded.e >= bkp.e").bind(k, ts, e, b64(buf)).run();
+    return r.meta && r.meta.changes === 0 ? json({error: "比現有的舊，不寫"}, 409) : json({k, ts, size: buf.byteLength});
+  }
+  return null;
+}
+
 // ───────── 管理 API ─────────
 function qrSvg(text) {
   const q = qrcode(0, "M"); q.addData(text); q.make();
@@ -371,6 +544,7 @@ async function adminApi(req, env, url, path, s) {
     await env.DB.prepare("INSERT INTO live(id, ts, data) VALUES(1, ?, ?) ON CONFLICT(id) DO UPDATE SET ts = excluded.ts, data = excluded.data").bind(ts, b64(buf)).run();
     return json({ts, size: buf.byteLength});
   }
+  if (path === "/api/admin/feed" || path === "/api/admin/bake" || path === "/api/admin/backup") { const r = await backupApi(req, env, url, path); if (r) return r; }   // E325 備援
   if (path === "/api/admin/tg_log" && req.method === "GET") {                // E180-2：TG 警示總帳（W tools/tg_digest.py --worker 拉）
     const since = Number(url.searchParams.get("since")) || now() - 3 * DAY;
     const r = await db.prepare("SELECT id, ts, prog, text, sent FROM tg_log WHERE ts >= ? ORDER BY id LIMIT 500").bind(since).all();
@@ -494,6 +668,7 @@ export default {
         if (!(a.startsWith("Bearer ") && env.ADMIN_TOKEN && same(a.slice(7), env.ADMIN_TOKEN))) return json({error: "需要 ADMIN_TOKEN（header：Authorization: Bearer …）"}, 401);
         return rescue(req, env, url);
       }
+      if (path === "/api/feed/txf") return feedPut(req, env);                        // E325：S 送台指期 K 棒（FEED_TOKEN，只能寫這一份）
       if (path.startsWith("/api/admin/")) { const as = await session(req, env); return (await isAdmin(req, env, as)) ? adminApi(req, env, url, path, as) : json({error: "需要管理權限"}, 401); }
 
       const s = await session(req, env);
@@ -524,19 +699,9 @@ export default {
           const k = url.searchParams.get("k"), v = url.searchParams.get("v") || "", sm = k.match(/^s_([A-Za-z0-9_]{1,40})$/);
           if (!LIVE_K.test(k)) return json({error: "沒有這個即時資料"}, 404);
           if (k === "adm" ? s.admin !== 1 : k !== "tick" && k !== "dash" && k !== "dbars" && k !== "rp" && !canFile(s, "data_s_" + sm[1] + ".js")) return json({error: "沒有訂閱這支策略"}, 403);
-          const m = await env.DB.prepare("SELECT ts FROM livek WHERE k = ?").bind(k).first();
-          if (!m) return new Response(null, {status: 204, headers: {"cache-control": "no-store", ...SEC}});
-          if (String(m.ts) === v) return new Response(null, {status: 204, headers: {"cache-control": "no-store", "x-live-ts": String(m.ts), ...SEC}});
-          const r = await env.DB.prepare("SELECT ts, data FROM livek WHERE k = ?").bind(k).first();
-          return new Response(unb64(r.data), {headers: {"content-type": "application/octet-stream", "cache-control": "no-store", "x-live-ts": String(r.ts), ...SEC}});
+          return sendLive(env, k, v);
         }
-        if (path === "/api/live") {                                                    // ?v=上次的 ts：沒變回 204（只查 ts，不讀內容）
-          const v = url.searchParams.get("v") || "", m = await env.DB.prepare("SELECT ts FROM live WHERE id = 1").first();
-          if (!m) return new Response(null, {status: 204, headers: {"cache-control": "no-store", ...SEC}});
-          if (String(m.ts) === v) return new Response(null, {status: 204, headers: {"cache-control": "no-store", "x-live-ts": String(m.ts), ...SEC}});
-          const r = await env.DB.prepare("SELECT ts, data FROM live WHERE id = 1").first();
-          return new Response(unb64(r.data), {headers: {"content-type": "application/octet-stream", "cache-control": "no-store", "x-live-ts": String(r.ts), ...SEC}});
-        }
+        if (path === "/api/live") return sendLive(env, null, url.searchParams.get("v") || "");   // ?v=上次的 ts：沒變回 204（只查 ts，不讀內容）
         if (path === "/api/prices") { const r = await env.DB.prepare("SELECT value, updated FROM conf WHERE name = 'prices'").first(); return json(r ? Object.assign(JSON.parse(r.value), {updated: r.updated}) : null); }
         if (path === "/api/packages") {   // 11-12（雲端P）：非管理者只看上架的（on !== false）；下架不影響已訂閱者（訂閱記的是策略代碼，照常服務到到期日）
           const r = await env.DB.prepare("SELECT value, updated FROM conf WHERE name = 'packages'").first();
