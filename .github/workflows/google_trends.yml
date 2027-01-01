@@ -1,0 +1,51 @@
+# google_trends.yml ─ Google 搜尋熱度的雲端備援（E325 第三批第二組；程式同 W：tools/google_trends.py）
+#   W 每 20 分鐘抓一次。這支每 30 分鐘看一次（tools/cloud_shift.py google）：W 心跳是新的 → 不抓；W 停了才抓。
+#   只讀官方 RSS，一次一個請求；403／429 → 寫 blocked.json，當天不再抓。存 data/google_trends/（檔名跟 W 本機一樣），W 回來由 video_heat.bat 抄回合併。不用 Gemini、不發 TG。
+name: Google 搜尋熱度（雲端備援）
+
+on:
+  schedule:
+    - cron: "12,42 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: google-trends-cloud
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Taipei
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+          ref: main
+          sparse-checkout: |
+            docs/data/ops/local_W.json
+            data/google_trends
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+          sparse-checkout: tools
+      - name: W 停了才抓
+        id: c
+        working-directory: CustomerServiceANDSales
+        run: python3 tools/cloud_shift.py google
+      - name: 抓一次並推上
+        if: steps.c.outputs.google == '1'
+        working-directory: CustomerServiceANDSales
+        run: |
+          git -C ../StaticWebPage config user.name  "github-actions[bot]"
+          git -C ../StaticWebPage config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/heat_cloud.py google --site ../StaticWebPage
+          python3 tools/cloud_push.py --site ../StaticWebPage --msg "data: Google 搜尋熱度（雲端備援）" data/google_trends
