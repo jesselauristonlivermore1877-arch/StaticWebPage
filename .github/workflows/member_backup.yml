@@ -1,0 +1,96 @@
+# member_backup.yml ─ 會員站備援計算（E325，2027-01-01；Evans 01-01：「S送資料雲端計算先做備援」）
+#   W 停掉時，看盤區台指期與訊號區改由這裡算：S 把台指期 1 分K送到會員站 → 這支在交易時段待命，W 超過約 3 分鐘沒推才接手 → 寫進會員站的備援那一格。
+#   W 正常時只問狀態、不寫任何東西。計算程式在私有程式 repo（tools/live_backup.py，跟 W 的 live_push 共用 tools/live_core.py）。
+#   待命時段（台北）：日盤 08:00～13:57、夜盤 14:10～隔天 05:12；休市日照證交所休市表，直接結束。
+#   接棒：GitHub 單一工作上限 6 小時，夜盤 15 小時 → 一班最多 340 分鐘，時間到自己叫下一班；同名佇列一次只跑一班，交班空檔約 1～2 分鐘（逐筆由會員站直接發，不受影響）。
+#   準時：開盤前 40 分鐘就排一班（08:05、14:20），並放進 sched_relay 白名單 → GitHub 漏跑時最慢 18 分鐘內補上（08:23、14:38）。20:00、01:50 兩班是接棒斷掉時的保險。
+#   金鑰：沿用既有的 CODE_REPO_TOKEN（讀程式 repo）、CLOUDFLARE_API_TOKEN／CLOUDFLARE_ACCOUNT_ID（照 cloudflare_member.yml 從 D1 gea-member 的 keys 表取 ADMIN_TOKEN）；不用新設 secret。
+#   🔴 執行紀錄是公開的：程式只印固定代碼；其他輸出留在機器上的暫存檔，不上傳、跑完就沒了。
+#   開關：repo 變數 MEMBER_BACKUP＝1 才會跑（部署與 S 安裝都同意以前不設，排程到了也直接結束）。
+name: 會員站備援計算
+
+on:
+  schedule:
+    - cron: "5 0 * * 1-5"      # 台北 08:05
+    - cron: "20 6 * * 1-5"     # 台北 14:20
+    - cron: "0 12 * * 1-5"     # 台北 20:00（保險）
+    - cron: "50 17 * * 1-5"    # 台北隔天 01:50（保險）
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: write               # 只用來叫自己的下一班
+
+concurrency:
+  group: member-backup
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: vars.MEMBER_BACKUP == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - name: checkout 程式 repo
+        uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          persist-credentials: false
+          path: code
+          sparse-checkout: |
+            strategies
+            viewer
+            tools
+            advisor_pack
+            watch_pack
+            ordermachine/contracts
+            data/txf
+            research/combo_scan/e295
+            requirements-lock.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - name: 現在要不要待命
+        id: plan
+        run: echo "go=$(python code/tools/live_backup.py --plan)" >> "$GITHUB_OUTPUT"
+      - name: 安裝套件
+        if: steps.plan.outputs.go == 'GO'
+        run: |
+          pip install -q -c code/requirements-lock.txt numpy pandas
+          npm i -g wrangler@4.147.0 >/dev/null 2>&1
+      - name: 待命與接手
+        id: run
+        if: steps.plan.outputs.go == 'GO'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w"
+          ID=$(wrangler d1 list --json 2>/dev/null | python3 -c "import json,sys; print(next((d['uuid'] for d in json.load(sys.stdin) if d['name']=='gea-member'), ''))") || true
+          [ -n "$ID" ] || { echo "::error::找不到會員站資料庫"; exit 1; }
+          printf 'name = "x"\n[[d1_databases]]\nbinding = "DB"\ndatabase_name = "gea-member"\ndatabase_id = "%s"\n' "$ID" > wrangler.toml
+          V=$(wrangler d1 execute gea-member --remote --json --command "SELECT value FROM keys WHERE name='ADMIN_TOKEN'" 2>/dev/null | python3 -c "import json,sys; r=json.load(sys.stdin)[0]['results']; print(r[0]['value'] if r else '')") || true
+          [ -n "$V" ] || { echo "::error::取不到管理金鑰"; exit 1; }
+          echo "::add-mask::$V"
+          cd "$GITHUB_WORKSPACE/code"
+          rc=0
+          env -u CLOUDFLARE_API_TOKEN -u CLOUDFLARE_ACCOUNT_ID GEA_MEMBER_ADMIN_TOKEN="$V" OMP_NUM_THREADS=2 python tools/live_backup.py --minutes 340 || rc=$?
+          [ "$rc" = 3 ] && echo "next=1" >> "$GITHUB_OUTPUT"
+          [ "$rc" = 0 ] || [ "$rc" = 3 ] || { echo "::error::備援計算中斷（代碼見上一行）"; exit 1; }
+      - name: 叫下一班接手
+        if: always() && steps.plan.outputs.go == 'GO' && (steps.run.outputs.next == '1' || failure())
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BAD: ${{ steps.run.outcome == 'failure' }}
+        run: |
+          if [ "$BAD" = true ]; then          # 中斷：等 2 分鐘重來；前 3 班也都失敗＝不是偶發，停手等下一個排程，免得一直重跑
+            f=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/member_backup.yml/runs?status=completed&per_page=3" --jq '[.workflow_runs[] | select(.conclusion == "failure")] | length' 2>/dev/null || echo 0)
+            [ "${f:-0}" -ge 3 ] && { echo "連續失敗，不再自動重來"; exit 0; }
+            sleep 120
+          fi
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/member_backup.yml/runs?per_page=10" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .status != \"completed\")] | length" 2>/dev/null || echo 0)
+          [ "${n:-0}" -gt 0 ] && { echo "已經有下一班在排隊"; exit 0; }
+          for i in 1 2 3; do gh workflow run member_backup.yml --repo "$GITHUB_REPOSITORY" --ref main && { echo "已叫下一班"; exit 0; }; sleep 15; done
+          echo "::error::叫不到下一班（排程接力會補）"; exit 1
