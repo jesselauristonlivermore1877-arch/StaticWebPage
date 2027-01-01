@@ -63,6 +63,11 @@ jobs:
         with:
           python-version: "3.12.14"
       - run: pip install -q -c CustomerServiceANDSales/requirements-lock.txt requests certifi numpy pypdf cryptography
+      - uses: actions/cache@v4        # 全市場財報表抓過就留著（同 W 的 C:\GEA_bake\mops_cache），不必每班重打公開資訊觀測站
+        with:
+          path: ${{ runner.temp }}/bake/mops_cache
+          key: mops-${{ github.run_id }}
+          restore-keys: mops-
       - name: 產報告
         working-directory: CustomerServiceANDSales
         env:
