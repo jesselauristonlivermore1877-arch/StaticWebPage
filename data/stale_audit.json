@@ -1,7 +1,6 @@
 {
- "asof": "2027-01-01 16:38",
+ "asof": "2027-01-01 18:55",
  "first_stale": {
-  "data/txo_daily/20*.csv.gz|台指選擇權每日行情存檔（E284，內部）": "2027-01-01",
   "docs/data/pcf/00405A|主動 ETF 持股 00405A": "2027-01-01",
   "docs/data/pick_edm.json#aetf_f_00405A|EDM 主動式 ETF・00405A・富邦台灣龍耀〔aetf_f_00405A〕": "2027-01-01",
   "docs/data/pick_edm.json#aetf_h_00405A|EDM 主動式 ETF 依基金・00405A・富邦台灣龍耀〔aetf_h_00405A〕": "2027-01-01"
@@ -396,18 +395,16 @@
   {
    "name": "台指選擇權每日行情存檔（E284，內部）",
    "path": "data/txo_daily/20*.csv.gz",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "freq": "td",
    "allow": 0,
-   "lag_td": 1,
-   "days": 2,
-   "stale": true,
+   "lag_td": 0,
+   "days": 1,
+   "stale": false,
    "owner": "雲端 txo_daily.yml → tools/txo_fear.py",
    "who": "雲端",
    "note": "",
-   "why": [
-    "內容停在 12-30（每交易日，落後 1 個交易日）"
-   ],
+   "why": [],
    "cid": "txo_daily",
    "allow_until": null,
    "paused": false,
@@ -7983,11 +7980,11 @@
   {
    "name": "格點排行整份排序資料＋四個特性的燈（每週 K 棒更新後重算）",
    "path": "code:research/e288/out/feats_static.json",
-   "date": "2026-12-24",
+   "date": "2026-12-31",
    "freq": "evx",
    "allow": 0,
-   "lag_td": 4,
-   "days": 8,
+   "lag_td": 0,
+   "days": 1,
    "stale": false,
    "owner": "W 排程「GEA 週度K棒」weekly_kbars.bat 最後一步 tools/feats_weekly.py（log 在 weekly_kbars 那份）",
    "who": "W",
@@ -8702,7 +8699,7 @@
    "warn_days": null
   }
  ],
- "n_stale": 4,
+ "n_stale": 3,
  "tg_day": "2027-01-01",
  "fp": {
   "insider_mp": {
@@ -8714,6 +8711,13 @@
    "since": "2027-01-01"
   }
  },
- "unmanaged": [],
+ "unmanaged": [
+  {
+   "kind": "網頁讀取路徑",
+   "item": "docs/data/e309/today.json",
+   "n": 1,
+   "ex": []
+  }
+ ],
  "tg_red": true
 }
