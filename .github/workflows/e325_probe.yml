@@ -1,39 +1,50 @@
-# E325 第三批實測（只在測試分支）：只讀、不推檔、不帶 TG 金鑰；每個來源打一次，被擋就停。
-name: E325 第三批實測
+# 測試分支專用：E325 第三批第二組實測。只讀；不推檔、不發 TG、不進 main。
+name: E325 實測（測試分支）
 on:
   push:
     branches: [claude/e325-batch3-probe]
 permissions:
   contents: read
-  actions: read
 env:
   TZ: Asia/Taipei
-  PYTHONUNBUFFERED: "1"
 jobs:
-  facts:
+  run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           path: StaticWebPage
           ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            docs/data/ops/local_W.json
+            docs/data/company.json
+            docs/heat
+          sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with:
           repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          ref: claude/e325-batch3b
           token: ${{ secrets.CODE_REPO_TOKEN }}
-          ref: claude/e325-batch3
+          persist-credentials: false
           path: CustomerServiceANDSales
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12.14"
-      - run: pip install -q -c CustomerServiceANDSales/requirements-lock.txt requests certifi numpy pypdf cryptography
-      - name: 法說報告的數字檔（只重算數字，不叫 Gemini、不推）
+      - name: 判斷＋抓＋產頁＋比對
+        working-directory: CustomerServiceANDSales
+        run: |
+          python tools/cloud_shift.py google
+          python tools/cloud_shift.py heat
+          python research/e325/heat_check.py ../StaticWebPage 2027-01-01 2026-12-30 2026-12-31
+      - name: 登入閘加密
+        if: vars.GATE_ON == '1'
         working-directory: CustomerServiceANDSales
         env:
-          GEA_CLOUD: "1"
-          GEA_BAKE_DIR: /tmp/bake
+          GEA_GATE_PW: ${{ secrets.GATE_PW }}
         run: |
-          cp ../StaticWebPage/data/company_report/6706_2026-12-31.facts.json /tmp/w_6706.json
-          time python tools/company_report.py 6706 --date 2026-12-31 --refresh-facts
-          python research/e325/batch3_check.py report 6706 /tmp/w_6706.json
+          pip install -q cryptography
+          python tools/login_gate.py --tree ../StaticWebPage/docs --sub heat
+          echo "加密後頁內看得到 ptt.cc 的行數：$(grep -c 'ptt.cc' ../StaticWebPage/docs/heat/index.html || true)"
+          git -C ../StaticWebPage status --short -- docs data
