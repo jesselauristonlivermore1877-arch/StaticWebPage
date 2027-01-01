@@ -309,6 +309,25 @@ jobs:
           }
           // 12-22 W E186（Evans 構想 I7）：flow=panel → 組合掃描器「條件面板」預覽 data_adm_pv_combo_panel.html，1366／375 各一次：
           //   載入、四個預設鈕（自訂沒存過會提示）、改一格門檻看數字有沒有跟著變、橫向捲動、JS 錯誤、↗ 連結格式。存到帳號會被攔（寫入請求一律攔），只看按鈕在。
+          if ((process.env.FLOW || "").includes("rpnews")) {
+            for (const w of [1366, 390]) {
+              const e0 = errs.length; await pg.setViewportSize({ width: w, height: 900 });
+              await pg.goto(BASE + "/replay_live.html", { waitUntil: "networkidle" }).catch(() => {}); await pg.waitForTimeout(3000);
+              const days = await pg.$$eval("#rpDay option", o => o.map(x => x.value).filter(v => /^N:/.test(v)));
+              console.log(`夜盤 ${days.length} 晚：${days.join(",")}`);
+              for (const d of days) {
+                await pg.selectOption("#rpDay", d).catch(() => {}); await pg.waitForTimeout(1500);
+                const tab = pg.locator("#rpTabs button", { hasText: "事件鏈" }).first(); if (await tab.isVisible().catch(() => false)) { await tab.click(); await pg.waitForTimeout(400); }
+                const o = await pg.evaluate(async () => { const q = [...document.querySelectorAll("#rpP_ev,#rpPane")].find(x => /事件鏈（截至/.test(x.innerText)); if (!q) return { err: "沒有事件鏈" };
+                  const t = q.innerText, m = (re) => (t.match(re) || [])[1]; const B = q.querySelector("[data-evall]"); const a = { h: m(/事件鏈（(截至[^）]+)）/), key: +m(/重要新聞 (\d+)/), all: +m(/顯示全部新聞（(\d+) 則/), nokey: (t.match(/沒有重要新聞（另有/g) || []).length, ai: (t.match(/AI 判讀 /g) || []).length, none: /\bNone\b|undefined|NaN/.test(document.body.innerText), wait: /待 FRED/.test(document.body.innerText), bad: 0 };
+                  if (B) { B.click(); await new Promise(r => setTimeout(r, 400)); const q2 = [...document.querySelectorAll("#rpP_ev,#rpPane")].find(x => /事件鏈（截至/.test(x.innerText)); a.open = +((q2.innerText.match(/共 (\d+) 則/) || [])[1]); const B2 = q2.querySelector("[data-evall]"); if (B2) B2.click(); }
+                  a.over = document.documentElement.scrollWidth - innerWidth; return a; }).catch(e => ({ err: String(e).slice(0, 120) }));
+                const g = !o.err && o.key > 0 && o.all > o.key && o.open > o.key && !o.none && !o.wait && o.over <= 1; if (!g) bad++;
+                console.log(`${g ? "✓" : "✗"} ${w}px ${d} ${JSON.stringify(o)}`);
+              }
+              if (errs.length > e0) bad++; console.log(`${w}px JS 錯誤 ${errs.length - e0}`);
+            }
+          }
           if ((process.env.FLOW || "").includes("panel")) {
             for (const w of [1366, 375]) {
               await pg.setViewportSize({ width: w, height: w > 900 ? 900 : 812 }); const e0 = errs.length;
