@@ -10,15 +10,14 @@ env:
   TZ: Asia/Taipei
   PYTHONUNBUFFERED: "1"
 jobs:
-  tags:
+  facts:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           path: StaticWebPage
           ref: main
-          sparse-checkout: data
       - uses: actions/checkout@v4
         with:
           repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
@@ -28,14 +27,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12.14"
-      - run: pip install -q -c CustomerServiceANDSales/requirements-lock.txt feedparser requests numpy
-      - name: 新聞分類（50 則標兩次，4 次 Gemini）
+      - run: pip install -q -c CustomerServiceANDSales/requirements-lock.txt requests certifi numpy pypdf cryptography
+      - name: 法說報告的數字檔（只重算數字，不叫 Gemini、不推）
         working-directory: CustomerServiceANDSales
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_TASK_ROUTE: api
-          GEMINI_TASK_EFFORT: low
-          GEMINI_QUOTA_STATE: /tmp/quota.json
-          GEMINI_QUOTA_SHARED: ${{ github.workspace }}/StaticWebPage/data/gemini_quota
+          GEA_CLOUD: "1"
+          GEA_BAKE_DIR: /tmp/bake
         run: |
-          python research/e325/batch3_check.py tags_cut 50 | grep -v '^  [✗?]'
+          cp ../StaticWebPage/data/company_report/6706_2026-12-31.facts.json /tmp/w_6706.json
+          time python tools/company_report.py 6706 --date 2026-12-31 --refresh-facts
+          python research/e325/batch3_check.py report 6706 /tmp/w_6706.json
