@@ -10,67 +10,6 @@ env:
   TZ: Asia/Taipei
   PYTHONUNBUFFERED: "1"
 jobs:
-  cron_and_sources:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: StaticWebPage
-          ref: main
-          sparse-checkout: |
-            docs/data/ops/local_W.json
-            docs/data/f13.json
-            docs/data/fcf_ai.json
-            data/macro_tags.json
-            data/gemini_quota
-          sparse-checkout-cone-mode: false
-      - uses: actions/checkout@v4
-        with:
-          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
-          token: ${{ secrets.CODE_REPO_TOKEN }}
-          ref: claude/e325-batch3
-          path: CustomerServiceANDSales
-      - run: pip install -q requests
-      - name: 其他各項的來源
-        run: python3 CustomerServiceANDSales/research/e325/batch3_check.py sources
-  sec:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: StaticWebPage
-          ref: main
-          sparse-checkout: |
-            docs/data/f13.json
-            docs/data/fcf_ai.json
-            data/f13_cache.json
-          sparse-checkout-cone-mode: false
-      - uses: actions/checkout@v4
-        with:
-          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
-          token: ${{ secrets.CODE_REPO_TOKEN }}
-          ref: claude/e325-batch3
-          path: CustomerServiceANDSales
-      - run: pip install -q -c CustomerServiceANDSales/requirements-lock.txt requests openpyxl
-      - name: 13F（清掉波克夏的快取，讓它真的重抓申報檔）
-        working-directory: CustomerServiceANDSales
-        env:
-          GEA_SEC_UA: ${{ secrets.SEC_UA }}
-        run: |
-          cp ../StaticWebPage/docs/data/f13.json /tmp/f13_w.json; cp ../StaticWebPage/docs/data/fcf_ai.json /tmp/fcf_w.json
-          python3 -c "import json;p='../StaticWebPage/data/f13_cache.json';d=json.load(open(p));d['key'].pop('0001067983');json.dump(d,open(p,'w'),ensure_ascii=False)"
-          time python3 thirteenf.py ../StaticWebPage/data
-          python3 research/e325/batch3_check.py f13 /tmp/f13_w.json
-      - name: AI 自由現金流
-        if: ${{ !cancelled() }}
-        working-directory: CustomerServiceANDSales
-        env:
-          GEA_SEC_UA: ${{ secrets.SEC_UA }}
-        run: |
-          time GEA_CLOUD=1 python3 tools/fcf_ai.py ../StaticWebPage --check 3
-          python3 research/e325/batch3_check.py fcf /tmp/fcf_w.json
   tags:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -99,6 +38,4 @@ jobs:
           GEMINI_QUOTA_STATE: /tmp/quota.json
           GEMINI_QUOTA_SHARED: ${{ github.workspace }}/StaticWebPage/data/gemini_quota
         run: |
-          python research/e325/batch3_check.py tags_cut 50
-          time python tools/macro_tags.py --max 50 --batch 25 | grep -v "^  [✗?]"
-          python research/e325/batch3_check.py tags_cmp
+          python research/e325/batch3_check.py tags_cut 50 | grep -v '^  [✗?]'
