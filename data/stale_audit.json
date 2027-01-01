@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-01 12:12",
+ "asof": "2027-01-01 14:42",
  "first_stale": {
   "data/txo_daily/20*.csv.gz|台指選擇權每日行情存檔（E284，內部）": "2027-01-01",
   "docs/data/pcf/00405A|主動 ETF 持股 00405A": "2027-01-01",
@@ -463,6 +463,24 @@
    "note": "want＝該有的資料日，15:00 後第一輪就會換成今天；miss 不空＝還沒到齊，網頁會寫「今天還沒到」",
    "why": [],
    "cid": "chips_day",
+   "allow_until": null,
+   "paused": false,
+   "warn_days": null
+  },
+  {
+   "name": "EDM 各資料來源到位時間紀錄（E320；2027-01-04～01-06 只記三天）",
+   "path": "data/edm_arrival.json",
+   "date": null,
+   "freq": "evx",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": false,
+   "owner": "雲端 edm_arrival.yml tools/edm_arrival.py（1-4 起三個交易日，台北 05:30～23:50 連續查；之後每班幾秒就結束）",
+   "who": "雲端",
+   "note": "只記錄，不餵任何網頁或圖卡；三天後不再更新是正常的，所以不判停。看結果：python tools/edm_arrival.py ../StaticWebPage --sum",
+   "why": [],
+   "cid": "edm_arrival",
    "allow_until": null,
    "paused": false,
    "warn_days": null
@@ -4640,7 +4658,7 @@
    "block_streak": null
   },
   {
-   "name": "EDM opt_wall〔opt_wall〕",
+   "name": "EDM 週選月選未平倉・月選未平倉最多〔opt_wall〕",
    "path": "docs/data/pick_edm.json#opt_wall",
    "date": "2026-12-31",
    "freq": "evx",
@@ -4650,13 +4668,13 @@
    "stale": false,
    "owner": "雲端 daily.yml（每日戰情更新） tools/pick_edm.py",
    "who": "雲端",
-   "note": "12-26 E245（第一班 daily.yml 正式出卡後改 td）：期權・週選、月選未平倉最多的履約價（tools/opt_edm.py；期交所原始檔重算，沒過不出）；tools/pick_edm.py 接 more[]，前端「期權」類；；今天核對沒過、沒出卡（上次通過 12-31）：期交所履約價原始檔抓不到",
+   "note": "12-26 E245（第一班 daily.yml 正式出卡後改 td）：期權・週選、月選未平倉最多的履約價（tools/opt_edm.py；期交所原始檔重算，沒過不出）；tools/pick_edm.py 接 more[]，前端「期權」類；",
    "why": [],
-   "blocked": true,
+   "blocked": false,
    "edm": true,
    "paused": false,
    "cid": "pick_edm",
-   "block_streak": 1
+   "block_streak": null
   },
   {
    "name": "EDM 本益比位階・整體本益比〔pe_hist〕",
@@ -7158,11 +7176,11 @@
   {
    "name": "實盤五環節每日對帳（E189 ④：實盤訊號 vs 回測近 3 交易日、換月日前後 MC 歷史檢查）",
    "path": "code:data/live_log/chain.json",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 排程 live_log.bat 14:05 第二段（python tools/e189_chain.py --daily --publish）→ bugscan.yml 合併（bugscan_merge --chain）",
    "who": "W",
@@ -7212,11 +7230,11 @@
   {
    "name": "快訊漏抓率每日檢查（E190 ④：鉅亨、經濟日報、中央社、新頭殼、工商首頁前 30 則 vs 快訊來源）",
    "path": "code:data/flash_miss.json",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "freq": "td",
    "allow": 0,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "W 排程 live_log.bat 14:05 第三段（python tools/flash_miss.py --publish）→ bugscan.yml 合併（bugscan_merge --flashmiss）",
    "who": "W",
@@ -7225,15 +7243,7 @@
    "cid": "flash_miss",
    "allow_until": null,
    "paused": false,
-   "warn_days": null,
-   "up_info": [
-    {
-     "up": "flash_latest",
-     "first_newer": "2027-01-01",
-     "up_last": "2027-01-01",
-     "lag_td": 0
-    }
-   ]
+   "warn_days": null
   },
   {
    "name": "數字每日檢查（E285；只報不擋）",
@@ -7372,7 +7382,7 @@
    "stale": false,
    "owner": "W 本機 live_push／dash_live（檢查：雲端 live_watch.yml）",
    "who": "W",
-   "note": "最後檢查 2027-01-01 11:01：休市 資料到 ",
+   "note": "最後檢查 2027-01-01 14:01：休市 資料到 ",
    "why": [],
    "cid": "live_watch"
   },
@@ -8468,7 +8478,7 @@
    "stale": false,
    "owner": "雲端 daily.yml tools/sector_sub.py、pick_edm.py（tools/ssf_store.py 存）；W 排程「GEA 期交所代抓」補得更完整",
    "who": "雲端",
-   "note": "data/taifex_local/optchips.json 是 W 代抓的期權籌碼原料，W 沒開機就用 OpenAPI，不判停",
+   "note": "data/taifex_local/optchips.json 是 W 代抓的期權籌碼原料，W 沒開機就用 OpenAPI，不判停。E320（2027-01-01）：同資料夾 oa_SSFLists.json、oa_SingleStockFuturesMargining.json、oa_DailyMarketReportOpt.json.gz、oa_DailyMarketReportFut.json.gz 是 W 代抓的 OpenAPI 備援（tools/oa_local.py），雲端 OpenAPI 打不到才讀；清單類可沿用較舊的並標抓取日，選擇權、期貨兩份資料日不對就不用，所以不判停；arrive.json 是 2027-01-04～01-06 量到位時間的紀錄，之後不再更新是正常的",
    "why": [],
    "cid": "ssf_day",
    "allow_until": null,
