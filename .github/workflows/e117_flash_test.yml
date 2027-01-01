@@ -1,0 +1,50 @@
+# E117 測試（只在測試分支跑，不合併）：同一台機器跑新舊兩版 poll_once 各兩輪，不 commit、不寫快取、不接力。
+name: E117 快訊新來源測試
+on:
+  push:
+    branches: [claude/e117-flash-test]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: StaticWebPage }
+      - uses: actions/checkout@v4
+        with: { repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales, token: "${{ secrets.CODE_REPO_TOKEN }}", path: old }
+      - uses: actions/checkout@v4
+        with: { repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales, token: "${{ secrets.CODE_REPO_TOKEN }}", ref: claude/e117-wire-sources, path: new }
+      - uses: actions/cache/restore@v4
+        with:
+          path: StaticWebPage/data/flash
+          key: flash-seen-none
+          restore-keys: |
+            flash-seen-
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12.14" }
+      - run: pip install -c new/requirements-lock.txt requests certifi
+      - name: 新舊各兩輪
+        env:
+          PYTHONUNBUFFERED: "1"
+          GEA_SEC_UA: ${{ secrets.SEC_UA }}
+        run: |
+          for v in old new; do cp -r StaticWebPage/data/flash st_$v; mkdir -p out_$v; done
+          for i in 1 2; do for v in old new; do
+            echo "=== $v 第 $i 輪"; s=$(date +%s.%N)
+            (cd $v && python research/flash/poll_once.py --site ../StaticWebPage --state-dir ../st_$v --out ../out_$v/latest.json)
+            echo "=== $v 第 $i 輪耗時 $(echo "$(date +%s.%N) - $s" | bc) 秒"
+          done; done
+          python - <<'P'
+          import json
+          a, b = (json.load(open("out_%s/latest.json" % v))["items"] for v in ("old", "new"))
+          A, B = {x["id"]: x for x in a}, {x["id"]: x for x in b}
+          new = ("whitehouse", "state_dept", "cftc_press", "rba_media")
+          print("前50 舊", len(a), "新", len(b), "新來源進前50", sum(x["src"] in new for x in b))
+          print("新版多出", [(x["src"], x["title"][:40]) for i, x in B.items() if i not in A])
+          print("新版少掉", [(x["src"], x["title"][:40]) for i, x in A.items() if i not in B])
+          print("同一則類別或分數不同", sum((A[i]["cat"], A[i]["imp"]) != (B[i]["cat"], B[i]["imp"]) for i in A if i in B))
+          print("最低分", b[-1]["imp_decayed"])
+          P
+          ls -la st_new out_new; head -c 900 out_new/latency.json
