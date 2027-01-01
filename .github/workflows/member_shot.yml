@@ -386,6 +386,19 @@ jobs:
               }
               const g = n > 0 && ok === n && k3 > 0 && !bad2 && !wide && errs.length === e0; if (!g) bad++;
               console.log(`${g ? "✓" : "✗"} ${w}px 格點排行：展開 ${n} 格、該有的圖都有 ${ok} 格（其中排列檢定本來就沒測 ${nt} 格）、向量圖共 ${bell} 張、寫 3,000 次 ${k3} 格、文字重疊或出界 ${bad2}、橫向溢出 ${wide}、JS ${errs.length - e0}`);
+              // 01-01 驗收用：截止日、適應性「為什麼差」、魯棒性三鈕（只印日期與個數）
+              const hd = await pg.evaluate(() => (document.querySelector("#rkHd") || {}).textContent || "").catch(() => "");
+              const ks = up ? (await pg.$$eval("#rkTb tr.m", r => r.map(x => x.dataset.k))).slice(0, 8) : []; let wy = 0, pb = 0, sw3 = 0, w4 = 0, of = 0, nn = 0;
+              for (const k of ks) {
+                await pg.click(`#rkTb tr.m[data-k="${k}"]`); await pg.waitForTimeout(300); nn++;
+                const a = await pg.evaluate(async () => { const d = () => document.querySelector("#rkTb tr.d"); const b = [...d().querySelectorAll("[data-pan]")], S = []; 
+                  for (let i = 0; i < b.length; i++) { d().querySelectorAll("[data-pan]")[i].click(); await new Promise(r => setTimeout(r, 120)); const w = d().querySelector(".rk-pw"); S.push(w.innerHTML.length + ":" + w.textContent.slice(0, 400) + [...w.querySelectorAll("[data-pan]")].findIndex(x => x.getAttribute("aria-pressed") === "true")); }
+                  return { wy: !!d().querySelector(".rk-why2"), nul: /NaN|undefined|Infinity/.test(d().textContent), b: b.length, s: new Set(S).size, w4: d().textContent.includes("拆開看"), o: document.documentElement.scrollWidth - innerWidth }; });
+                if (a.wy) wy++; if (a.b === 3) pb++; if (a.s === 3) sw3++; if (a.w4) w4++; if (a.o > 1 || a.nul) of++;
+                await pg.click(`#rkTb tr.m[data-k="${k}"]`).catch(() => {}); await pg.waitForTimeout(100);
+              }
+              const dd = (hd.match(/資料到.{0,18}/) || [""])[0]; const g2 = nn > 0 && pb === nn && sw3 === nn && w4 === nn && wy > 0 && !of && /12 月 31/.test(dd) && errs.length === e0; if (!g2) bad++;
+              console.log(`${g2 ? "✓" : "✗"} ${w}px 新段落：${dd}｜展開 ${nn} 格、為什麼差 ${wy}、三鈕 ${pb}、三鈕切換各不同 ${sw3}、拆開看 ${w4}、溢出或壞字 ${of}、JS ${errs.length - e0}`);
             }
           }
           if ((process.env.FLOW || "").includes("settle")) {
