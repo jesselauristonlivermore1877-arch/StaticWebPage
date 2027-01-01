@@ -309,6 +309,21 @@ jobs:
           }
           // 12-22 W E186（Evans 構想 I7）：flow=panel → 組合掃描器「條件面板」預覽 data_adm_pv_combo_panel.html，1366／375 各一次：
           //   載入、四個預設鈕（自訂沒存過會提示）、改一格門檻看數字有沒有跟著變、橫向捲動、JS 錯誤、↗ 連結格式。存到帳號會被攔（寫入請求一律攔），只看按鈕在。
+          if ((process.env.FLOW || "").includes("ssfbtn")) {
+            for (const w of [1366, 390]) {
+              const e0 = errs.length; await pg.setViewportSize({ width: w, height: 900 });
+              await pg.goto(BASE + "/", { waitUntil: "networkidle" }).catch(() => {}); await pg.waitForTimeout(2500);
+              await pg.locator("nav button[data-p='flow']").first().click().catch(() => {});
+              await pg.waitForSelector('#fx2Sw button[data-m="run"]', { timeout: 60000 }).catch(() => {});
+              await pg.click('#fx2Sw button[data-m="run"]').catch(() => {}); await pg.waitForTimeout(800);
+              const two = await pg.$$eval("#fx3Box [data-md]", b => b.map(x => x.textContent).join("|")).catch(() => "");
+              await pg.click('#fx3Box [data-md="fut"]', { timeout: 5000 }).catch(() => {}); await pg.waitForTimeout(800);
+              const o = await pg.evaluate(() => { const q = document.querySelector("#fx3Box"), rows = [...q.querySelectorAll("tr[data-k]")].map(r => [...r.children].map(c => c.innerText.replace(/\s+/g, " ")));
+                return { note: (q.querySelector(".note") || {}).innerText, th: [...q.querySelectorAll("th")].map(x => x.innerText).join("/"), n: rows.length, s: rows.slice(0, 3), gp: rows.filter(r => /\d/.test(r[5] || "")).length, pl: q.querySelectorAll("svg polyline").length, nan: /NaN|undefined/.test(q.innerHTML), over: document.documentElement.scrollWidth - innerWidth }; }).catch(e => ({ err: String(e).slice(0, 200) }));
+              const g = two === "個股現貨|個股期" && o.n > 0 && o.gp > 0 && o.pl > 2 && !o.nan && o.over <= 1 && errs.length === e0; if (!g) bad++;
+              console.log(`${g ? "✓" : "✗"} ${w}px 個股期：按鈕 ${two}｜${JSON.stringify(o)}｜JS ${errs.length - e0}`);
+            }
+          }
           if ((process.env.FLOW || "").includes("panel")) {
             for (const w of [1366, 375]) {
               await pg.setViewportSize({ width: w, height: w > 900 ? 900 : 812 }); const e0 = errs.length;
