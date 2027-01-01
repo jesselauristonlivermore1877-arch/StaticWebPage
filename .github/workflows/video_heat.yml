@@ -1,0 +1,70 @@
+# video_heat.yml ─ 影片熱度榜的雲端備援（E325 第三批第二組；程式同 W：tools/video_radar.py、tools/heat_page.py）
+#   W 平日 07:40 做前一天。這支 09:30、11:30 各看一次（tools/cloud_shift.py heat）：
+#     docs/heat/asof.json 已經有昨天 → 跳過；還沒有但 W 心跳是新的 → 09:30 讓給 W，11:30 還沒有才接手。
+#   PTT 403、429、驗證頁 → 寫 blocked.json，當天不再連（留在 W）；沒抓完整、核對有差 → 不推。
+#   快照放 data/video_radar_cloud/（CMoney 標題不落檔，只留數字）；docs/heat/index.html 在推上之前就先過登入閘加密。不用 Gemini、不發 TG。
+name: 影片熱度榜（雲端備援）
+
+on:
+  schedule:
+    - cron: "30 1,3 * * 1-5"      # 台北平日 09:30、11:30
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-heat-cloud
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Taipei
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+          ref: main
+          sparse-checkout: |
+            docs/data/ops/local_W.json
+            docs/data/company.json
+            docs/heat
+            data/google_trends
+            data/video_radar_cloud
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - name: 這一班要不要做
+        id: c
+        working-directory: CustomerServiceANDSales
+        run: python tools/cloud_shift.py heat
+      - name: 抓、算榜、產頁、核對
+        if: steps.c.outputs.heat == '1'
+        working-directory: CustomerServiceANDSales
+        run: python tools/heat_cloud.py heat --site ../StaticWebPage
+      - name: 登入閘加密（沒加密成功就不推）
+        if: steps.c.outputs.heat == '1' && vars.GATE_ON == '1'
+        working-directory: CustomerServiceANDSales
+        env:
+          GEA_GATE_PW: ${{ secrets.GATE_PW }}
+        run: |
+          [ -n "$GEA_GATE_PW" ] || { echo "::error::GATE_ON=1 但 secret GATE_PW 沒設 → 不推"; exit 1; }
+          pip install -q cryptography
+          python tools/login_gate.py --tree ../StaticWebPage/docs --sub heat
+      - name: 推上
+        if: steps.c.outputs.heat == '1'
+        working-directory: CustomerServiceANDSales
+        run: |
+          git -C ../StaticWebPage config user.name  "github-actions[bot]"
+          git -C ../StaticWebPage config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python tools/cloud_push.py --site ../StaticWebPage --msg "data: 大眾討論熱度榜（雲端備援）" docs/heat data/video_radar_cloud
