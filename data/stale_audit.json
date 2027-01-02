@@ -1,10 +1,11 @@
 {
- "asof": "2027-01-02 17:18",
+ "asof": "2027-01-02 22:45",
  "first_stale": {
   "docs/data/pcf/00405A|主動 ETF 持股 00405A": "2027-01-01",
   "docs/data/pick_edm.json#aetf_f_00405A|EDM 主動式 ETF・00405A・富邦台灣龍耀〔aetf_f_00405A〕": "2027-01-01",
   "docs/data/pick_edm.json#aetf_h_00405A|EDM 主動式 ETF 依基金・00405A・富邦台灣龍耀〔aetf_h_00405A〕": "2027-01-01",
-  "docs/data/art/roll_article.json|研究文：策略特性與換月價差（每月換月後重跑）": "2027-01-02"
+  "docs/data/art/roll_article.json|研究文：策略特性與換月價差（每月換月後重跑）": "2027-01-02",
+  "data/src_record/summary.json|媒體準確度紀錄（E328，只記錄不上畫面）": "2027-01-02"
  },
  "rows": [
   {
@@ -389,6 +390,26 @@
    "note": "",
    "why": [],
    "cid": "news_open",
+   "allow_until": null,
+   "paused": false,
+   "warn_days": null
+  },
+  {
+   "name": "媒體準確度紀錄（E328，只記錄不上畫面）",
+   "path": "data/src_record/summary.json",
+   "date": null,
+   "freq": "td",
+   "allow": 0,
+   "lag_td": null,
+   "days": null,
+   "stale": true,
+   "owner": "雲端 daily.yml",
+   "who": "雲端",
+   "note": "",
+   "why": [
+    "讀不到內容日期（data/src_record/summary.json asof）"
+   ],
+   "cid": "src_record",
    "allow_until": null,
    "paused": false,
    "warn_days": null
@@ -7439,8 +7460,8 @@
    "lag_td": null,
    "days": null,
    "stale": false,
-   "owner": "W 排程「GEA_E309_day」存檔後由 tools/e309_day.py publish() 推（research/e309/today_json.py）",
-   "who": "W",
+   "owner": "雲端 e309_day.yml 與 W 排程「GEA_E309_day」跑同一支 tools/e309_day.py，先存檔的算數，publish() 推（research/e309/today_json.py）",
+   "who": "雲端",
    "note": "排程剛接上，第一次自動班 01-04；之前不判停（灰）；沒跑成那天也會推一份當天日期、status「沒跑成」的，所以日期新不代表有推導，要看 status",
    "why": [
     "讀不到內容日期（docs/data/e309/today.json key:for_day）"
@@ -7459,9 +7480,9 @@
    "lag_td": null,
    "days": null,
    "stale": false,
-   "owner": "W 排程「GEA_E309_day」tools/e309_day.bat（tools/e309_day.py → research/e309/root_infer.py day）",
-   "who": "W",
-   "note": "本機／外部產出（research/e309/archive/<交易日>.json（CustomerServiceANDSales main）；交易日一份：07:30 跑，Gemini 沒回就 07:50、08:10、08:30 再試，09:00 前推上；休市不跑），雲端讀不到，由 W 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；01-01 總指揮派工。排程 2027-01-04 起，要等 root_infer.py 有 --last 的版本進 main、且 Evans 在 W 窗同意後才安裝。沒存成或沒推上＝結束碼 1，由每天 07:00 的排程健康檢查亮黃／連兩天發警示",
+   "owner": "雲端 StaticWebPage e309_day.yml（台北 06:40 起跑、等到 07:30）與 W 排程「GEA_E309_day」tools/e309_day.bat，跑同一支 tools/e309_day.py → research/e309/root_infer.py day",
+   "who": "雲端",
+   "note": "本機／外部產出（research/e309/archive/<交易日>.json（CustomerServiceANDSales main）；交易日一份：07:30 跑，Gemini 沒回就 07:50、08:10、08:30 再試，09:00 前推上；休市不跑；一天只有一份，先推上的算數，存檔的 host 寫哪台跑的），雲端讀不到，由 雲端 判停（W／S 本機健康檢查；Muse 以產出檔 commit 時間）；01-01 總指揮派工。排程 2027-01-04 起，要等 root_infer.py 有 --last 的版本進 main、且 Evans 在 W 窗同意後才安裝。沒存成或沒推上＝結束碼 1，由每天 07:00 的排程健康檢查亮黃／連兩天發警示",
    "why": [],
    "cid": "e309_day",
    "allow_until": null,
@@ -7777,11 +7798,11 @@
   {
    "name": "PTT Stock ≥50 推每日對照（快訊／產業訊息／熱度榜都沒有的列紅，D10）",
    "path": "data/ptt_check/20*.json",
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "freq": "td",
    "allow": 1,
    "lag_td": 0,
-   "days": 1,
+   "days": 0,
    "stale": false,
    "owner": "雲端 ptt_check.yml tools/ptt_check.py（每天台北 23:50；PTT 只有 Actions 連得到）",
    "who": "雲端",
@@ -8784,7 +8805,7 @@
    "warn_days": null
   }
  ],
- "n_stale": 4,
+ "n_stale": 5,
  "tg_day": "2027-01-02",
  "fp": {
   "insider_mp": {
