@@ -601,6 +601,16 @@ jobs:
       # 健康檢查放在提交之前，而且允許它擋下這次更新：
       # 數字荒謬時，寧可網站停在昨天的正確資料，也不要蓋上今天的錯誤資料。
       # （只有「不可能的數字」才會 exit 1；缺漏只是警告，不會擋。）
+      # 🟢 01-02（E328，Evans 同意先記錄一週）：每家媒體誰先報、公司澄清點名哪家、標題對不對得上內文 → data/src_record/；不影響任何畫面
+      #    一天只做一份（前一天 15:00～當天 15:00）；證交所、櫃買 OpenAPI 各一個請求，原文抽樣最多 24 篇
+      - name: 媒體準確度紀錄（E328）
+        working-directory: code
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python tools/src_record.py ../site || { echo "::warning::媒體準確度紀錄沒產出"; echo "媒體準確度紀錄沒產出" >> "$RUNNER_TEMP/soft_fail.txt"; }
+
       - name: 健康檢查
         working-directory: code
         run: python check_web.py ../site/data/web_data.json
