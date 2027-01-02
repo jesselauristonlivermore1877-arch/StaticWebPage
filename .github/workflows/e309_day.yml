@@ -1,0 +1,89 @@
+# e309_day.yml ─ 今天的事件鏈：雲端備援（總指揮 2027-01-01 派工；W 常整台凍住，1-4 首跑不能只靠 W）
+#   跑的是跟 W 同一支 CustomerServiceANDSales tools/e309_day.py，不另寫推導：07:30、07:50、08:10、08:30 推導一次到有存檔為止。
+#   一天只有一份存檔：開跑前、每次推之前都重抓遠端看；W 與雲端先推上的算數，後到的不推。08:45 前沒存成就推「沒跑成」，不補做。
+#   產出：程式 repo research/e309/archive/<日>.json（私有）＋本 repo docs/data/e309/today.json＋data/gemini_quota/e309_day.json（用量）。
+#   GitHub 排程會遲到 → 台北 06:40 就叫、程式自己等到 07:30；漏叫由 sched_relay（每 10 分鐘）補；07:40 再排一班，前一班半路死掉時接手（前一班好好的，這班看到存檔就停）。
+#   界線：不登入永豐、不抓新來源、不發 TG。存檔推程式 repo 用 KOL_DEPLOY_KEY（CODE_REPO_TOKEN 只能讀），放在最後一步才拿出來。
+#   不看 github.event_name，可放 sched_relay 白名單。手動 dry=1＝試跑：不寫正式存檔、不推任何東西。
+name: 今天的事件鏈（雲端備援）
+
+on:
+  schedule:
+    - cron: "40 22 * * 0-4"   # 台北週一～五 06:40
+    - cron: "40 23 * * 0-4"   # 台北週一～五 07:40
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1＝試跑（休市日也能跑、不等時間、不推任何東西）"
+        required: false
+        default: "0"
+      code_ref:
+        description: "試跑用的程式 repo 分支（正式一律 main，填了也不看）"
+        required: false
+        default: "main"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: e309-day
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONIOENCODING: utf-8
+      E309_HOST: 雲端
+    steps:
+      - name: 取出網頁 repo
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: StaticWebPage
+      - name: 接上最近 12 天的紀錄（新聞檔只留 72 小時，週末加連假要從舊版接回；檔案用到才下載）
+        run: git -C StaticWebPage fetch -q --shallow-since="$(date -u -d '12 days ago' +%F)" --filter=blob:none origin main
+      - name: 取出程式 repo（唯讀）
+        uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          ref: ${{ inputs.dry == '1' && inputs.code_ref || 'main' }}
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+          cache: pip
+          cache-dependency-path: CustomerServiceANDSales/requirements-lock.txt
+      - name: 安裝套件
+        run: pip install -q -c CustomerServiceANDSales/requirements-lock.txt requests feedparser numpy pandas
+      - name: 推導並存檔（只存在這台，還沒推）
+        working-directory: CustomerServiceANDSales
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_QUOTA_STATE: ${{ github.workspace }}/StaticWebPage/data/gemini_quota/e309_day.json
+          GEMINI_QUOTA_SHARED: ${{ github.workspace }}/StaticWebPage/data/gemini_quota
+          DRY: ${{ inputs.dry }}
+        run: |
+          if [ "$DRY" = 1 ]; then
+            python tools/e309_day.py --dir "$RUNNER_TEMP/dry" --now --trial
+          else
+            python tools/e309_day.py --step infer || echo "::warning::這班沒有存檔，下一步會寫「沒跑成」"
+          fi
+      - name: 推存檔與網站（先看遠端有沒有今天的）
+        if: always() && inputs.dry != '1'
+        working-directory: CustomerServiceANDSales
+        env:
+          KEY: ${{ secrets.KOL_DEPLOY_KEY }}
+          GEMINI_QUOTA_STATE: ${{ github.workspace }}/StaticWebPage/data/gemini_quota/e309_day.json
+        run: |
+          umask 077; K="$RUNNER_TEMP/k"; printf '%s\n' "$KEY" > "$K"; unset KEY
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$RUNNER_TEMP/kh"
+          export GIT_SSH_COMMAND="ssh -i $K -o IdentitiesOnly=yes -o UserKnownHostsFile=$RUNNER_TEMP/kh"
+          trap 'rm -f "$K"' EXIT
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote set-url --push origin git@github.com:jesselauristonlivermore1877-arch/CustomerServiceANDSales.git
+          python tools/e309_day.py --step push
