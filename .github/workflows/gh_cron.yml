@@ -1,0 +1,44 @@
+# gh_cron.yml ─ 準點觸發的雲端備援（E325 第三批）
+#   W 的「GEA 準點觸發」照舊準點打 daily／macro／news_live／root_cause；W 停了，這支補打。
+#   班表與 W 同一份：CustomerServiceANDSales/tools/gh_cron.py。W 會補打到班表時間後 10 分鐘；這支第 10～50 分鐘才看，兩邊時間不重疊。
+#   怎麼判斷做過：那支 workflow 從班表時間起有過任何一次 workflow_dispatch（W、排程接力、手動都算）→ 跳過。查不到紀錄 → 不打，下一輪再看。
+#   本檔不看 event_name，由 sched_relay 每 10 分鐘叫一次；GitHub 原生排程晚到也無害。
+name: 準點觸發（雲端備援）
+
+on:
+  schedule:
+    - cron: "5-55/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1＝只印要補哪些，不真的打"
+        required: false
+        default: "0"
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: gh-cron-cloud
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: code
+          sparse-checkout: tools/gh_cron.py
+          sparse-checkout-cone-mode: false
+      - name: 看有沒有漏打的班
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY: ${{ inputs.dry }}
+        run: |
+          a=(--cloud); [ "$DRY" = "1" ] && a+=(--dry)
+          python3 code/tools/gh_cron.py "${a[@]}"

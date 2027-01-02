@@ -1,0 +1,74 @@
+# sec_daily.yml ─ 13F 機構持股、AI 大廠自由現金流的雲端備援（E325 第三批；程式同 W：thirteenf.py、tools/fcf_ai.py）
+#   W 每天 07:10、07:20 做。這支 09:20、11:20 各看一次（tools/cloud_shift.py）：
+#     檔裡的 asof 是今天 → 跳過；13F 非申報季又不是週一 → 跳過；還沒做但 W 心跳是新的 → 09:20 讓給 W，11:20 還沒有才接手。
+#   推檔時 main 上的同一份若剛被 W 更新 → 用 W 的。只打 SEC EDGAR；Nasdaq 在 Actions 連不到（01-01 實測逾時）→ 新上市兩家的股價沿用 W 最後一筆。不用 Gemini、不發 TG。
+name: SEC 每日（雲端備援）
+
+on:
+  schedule:
+    - cron: "20 1,3 * * *"      # 台北 09:20、11:20
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sec-daily-cloud
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Taipei
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+          ref: main
+          sparse-checkout: |
+            docs/data/ops/local_W.json
+            docs/data/f13.json
+            docs/data/fcf_ai.json
+            data/f13_cache.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: CustomerServiceANDSales
+          sparse-checkout: |
+            thirteenf.py
+            requirements-lock.txt
+            tools
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - run: pip install -q -c CustomerServiceANDSales/requirements-lock.txt requests openpyxl
+      - name: 這一班要不要做
+        id: c
+        working-directory: CustomerServiceANDSales
+        run: |
+          python tools/cloud_shift.py f13
+          python tools/cloud_shift.py fcf_ai
+          git -C ../StaticWebPage config user.name  "github-actions[bot]"
+          git -C ../StaticWebPage config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: 13F
+        if: steps.c.outputs.f13 == '1'
+        working-directory: CustomerServiceANDSales
+        env:
+          GEA_SEC_UA: ${{ secrets.SEC_UA }}
+        run: |
+          python thirteenf.py --gate ../StaticWebPage/data
+          python tools/cloud_push.py --site ../StaticWebPage --msg "data: 13F 美國機構持股（雲端備援）" docs/data/f13.json data/f13_cache.json
+      - name: AI 自由現金流
+        if: ${{ !cancelled() && steps.c.outputs.fcf_ai == '1' }}
+        working-directory: CustomerServiceANDSales
+        env:
+          GEA_SEC_UA: ${{ secrets.SEC_UA }}
+        run: |
+          GEA_CLOUD=1 python tools/fcf_ai.py ../StaticWebPage --check 3
+          python tools/cloud_push.py --site ../StaticWebPage --msg "data: 美股 AI 大廠自由現金流（雲端備援）" docs/data/fcf_ai.json

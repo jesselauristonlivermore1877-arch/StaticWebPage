@@ -14,6 +14,7 @@ on:
         default: "2"
   schedule:
     - cron: "*/30 0-5 * * 1-5"     # 台北 08:00～13:30 盤中，每 30 分鐘
+    - cron: "7 0-5 * * 0,6"        # 01-02 E327：週末台北 08:07～13:07 每小時（原本週末早上沒有班，空襲伊朗那天隔了 3 小時 45 分）
     - cron: "7 6-23 * * *"         # 台北 07:07、14:07～隔天 07:07 每小時（11-08 雲端H：補 UTC 16～22＝台北 00:07～06:07 夜間加班，接夜盤新聞）
 
 permissions:
@@ -67,6 +68,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/gemini_quota data/news_live.json docs/data/news_live.json data/registry/news_layers.json data/registry/news_big_weights.json data/registry/geo_ai.json data/registry/news_gist.json
+          git add data/news_open.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "沒有變動，不提交。"
             exit 0
@@ -76,6 +78,7 @@ jobs:
           # 🔴 10-04：09-30、10-01 10:00 那兩班 rebase 撞到 news_live.json 衝突、重試 4 次都卡在未解決的衝突 →
           #    衝突時 abort、把這一班的結果先存起來、reset 到最新 main、用程式重併（news_live.py --merge-from），再提交。
           cp data/news_live.json "$RUNNER_TEMP/mine.json"
+          cp data/news_open.json "$RUNNER_TEMP/open.json" 2>/dev/null || true   # E327：待證實池（只有這個 workflow 寫，reset 後放回）
           cp data/registry/news_gist.json "$RUNNER_TEMP/gist.json"     # 10-25：新聞一行結論快取（重併時 reset 會洗掉，要併回來）
           cp data/gemini_quota/news_live.json "$RUNNER_TEMP/gq.json" 2>/dev/null || true   # 10-30：Gemini 額度紀錄（只有這個 workflow 寫這檔，reset 後放回）
           for i in 1 2 3 4; do
@@ -85,10 +88,12 @@ jobs:
               echo "rebase 衝突（第 $i 次）→ 改用程式重併"
               git rebase --abort 2>/dev/null || true
               git fetch origin main && git reset --hard origin/main
+              [ -f "$RUNNER_TEMP/open.json" ] && cp "$RUNNER_TEMP/open.json" data/news_open.json
               [ -f "$RUNNER_TEMP/gq.json" ] && mkdir -p data/gemini_quota && cp "$RUNNER_TEMP/gq.json" data/gemini_quota/news_live.json
               python3 -c "import json,sys;p='data/registry/news_gist.json';a=json.load(open(p,encoding='utf-8'));a.update(json.load(open(sys.argv[1],encoding='utf-8')));json.dump(a,open(p,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))" "$RUNNER_TEMP/gist.json"
               (cd ../code && python news_live.py ../site/data --merge-from "$RUNNER_TEMP/mine.json")
               git add data/gemini_quota data/news_live.json docs/data/news_live.json data/registry/news_layers.json data/registry/news_big_weights.json data/registry/geo_ai.json data/registry/news_gist.json
+              git add data/news_open.json 2>/dev/null || true
               git diff --staged --quiet || git commit -m "data: 即時信息流 $(TZ=Asia/Taipei date '+%F %H:%M')（重併）"
               git push origin HEAD:main && exit 0
             fi

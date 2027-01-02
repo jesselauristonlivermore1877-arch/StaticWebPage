@@ -1,23 +1,23 @@
 {
  "date": "2027-01-01",
- "asof": "2027-01-01T12:38+00:00",
+ "asof": "2027-01-02T04:23+00:00",
  "rule": "PTT Stock 當天 ≥50 推（爆＝100）逐篇對 市場快訊／產業訊息（當天 00:00～隔天 12:00 台北每一版）／熱度榜前 10；三處都沒有＝red（只算 [新聞][情報][公告][轉錄][爆料]，心得、閒聊、標的、請益照列不標紅）。對到＝去分類標頭後二元字相似 ≥ 0.30，或同代號／公司名且相似 ≥ 0.15；產業訊息 rg ≤ 30 算前段",
  "sources": {
-  "ptt": "PTT Stock 翻 4 頁抓 33 篇；complete=True",
-  "flash_versions": 62,
+  "ptt": "PTT Stock 翻 5 頁抓 38 篇；complete=True",
+  "flash_versions": 94,
   "flash_history": true,
-  "news_versions": 35,
+  "news_versions": 52,
   "news_history": true,
   "heat": null,
   "heat_complete": null
  },
- "count": 2,
- "red": 1,
+ "count": 6,
+ "red": 2,
  "items": [
   {
    "title": "[情報] 世界主要股市年漲幅排行12/31",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798764935.A.22A.html",
-   "push": 56,
+   "push": 60,
    "flash": {
     "hit": false
    },
@@ -31,9 +31,83 @@
    "red": true
   },
   {
+   "title": "[新聞] AI網攻偷走數百萬人民幣！中國四大銀行急",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798771912.A.1CA.html",
+   "push": 54,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": true
+  },
+  {
+   "title": "[新聞] 星宇年終獎金一個月！年度調薪1500元",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798794402.A.5B7.html",
+   "push": 70,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "星宇航空年終揭曉！獎金一個月、調薪1,500元高雄直飛神戶、沖繩今首航",
+    "sim": 0.511,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[新聞] 才宣布漲價！路易莎最新AI餐點照遭轟「",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798810955.A.A42.html",
+   "push": 53,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": true,
+    "title": "才宣布漲價！路易莎最新AI餐點照遭轟「像一堆蟲卵」 業者回應了",
+    "sim": 0.762,
+    "rg": null,
+    "rk": null,
+    "front": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": true,
+   "red": false
+  },
+  {
+   "title": "[心得] 2026正五貪狗短線投機年報",
+   "url": "https://www.ptt.cc/bbs/Stock/M.1798813707.A.638.html",
+   "push": 100,
+   "flash": {
+    "hit": false
+   },
+   "news": {
+    "hit": false
+   },
+   "heat": {
+    "hit": false
+   },
+   "newsy": false,
+   "red": false
+  },
+  {
    "title": "[心得] 小資賠錢年報 （股版只有我賠錢嗎？）",
    "url": "https://www.ptt.cc/bbs/Stock/M.1798761525.A.6D0.html",
-   "push": 83,
+   "push": 91,
    "flash": {
     "hit": false
    },
