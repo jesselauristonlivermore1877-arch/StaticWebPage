@@ -1,0 +1,82 @@
+# health_watch.yml ─ 雲端看會員站與下單訊號中繼（Evans 2027-01-02：「先做雲端健康檢查」）
+#   平常由 W 每分鐘看（CustomerServiceANDSales tools/mutual_watch.py --side w）；W 凍住時這兩個壞了沒人知道 → 這支補上。
+#   只打公開的 /health，不登入、不帶金鑰、不改任何東西。壞了當場重試 3 次；W 有心跳時先讓 W 報，連 3 班還壞才補報。一次故障一則 TG、恢復一則。
+#   狀態 data/mutual_watch_site.json 只在有事時變動，平常不產生 commit。
+#   排程：GitHub 原生排程會漏 → 放進 sched_relay 白名單（每 10 分鐘醒一次）。cron 排在 :05，接力 :00 醒來才補得到每一班。
+name: 會員站與中繼健康檢查
+
+on:
+  schedule:
+    - cron: "5-55/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: health-watch
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: StaticWebPage
+          filter: blob:none
+          sparse-checkout: |
+            data/mutual_watch_site.json
+            docs/data/ops/local_W.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jesselauristonlivermore1877-arch/CustomerServiceANDSales
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          path: code
+          sparse-checkout: |
+            tools/mutual_watch.py
+            tools/tg_ledger.py
+          sparse-checkout-cone-mode: false
+      - name: 看會員站與中繼
+        id: look
+        continue-on-error: true      # 先讓狀態推上去，最後一步再亮紅
+        working-directory: code
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          GEA_TG_LEDGER_DIR: /tmp/tg_ledger
+        run: python3 tools/mutual_watch.py --side site --site ../StaticWebPage --send
+      - name: 有事才存狀態
+        if: ${{ !cancelled() }}
+        working-directory: StaticWebPage
+        run: |
+          [ -f data/mutual_watch_site.json ] || exit 0
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse data/mutual_watch_site.json
+          git diff --staged --quiet && { echo "沒有變動"; exit 0; }
+          git commit -qm "data: 會員站與中繼健康檢查狀態"
+          for i in 1 2 3 4; do
+            git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && { echo "✓ 已推上"; exit 0; }
+            git rebase --abort 2>/dev/null || true
+            sleep $((2 ** i))
+          done
+          exit 1
+      - name: TG 總帳入庫（E180-2）
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls /tmp/tg_ledger/*.jsonl >/dev/null 2>&1 || { echo "這班沒有送 TG"; exit 0; }
+          for f in /tmp/tg_ledger/*.jsonl; do
+            b=$(basename "$f" .jsonl); n="${b:0:10}_gha-health_watch-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${GITHUB_JOB}__${b:11}.jsonl"
+            gh api -X PUT "repos/${GITHUB_REPOSITORY}/contents/data/tg_ledger/$n" -f message="data: TG 警示總帳 $n" -f content="$(base64 -w0 "$f")" >/dev/null \
+              && echo "→ data/tg_ledger/$n" || echo "::warning::TG 總帳沒寫進去（$n，不影響這班）"
+          done
+      - name: 沒看完或 TG 沒送成 → 這班亮紅
+        if: ${{ !cancelled() && steps.look.outcome == 'failure' }}
+        run: |
+          echo "::error::健康檢查沒做完或 TG 沒送成（看「看會員站與中繼」那一步）"
+          exit 1

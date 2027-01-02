@@ -58,6 +58,7 @@ jobs:
                 "lock_data", "manuals",   # 01-01 總指揮：這兩支原生排程常被 GitHub 漏跑（lock_data 每小時一班，01-01 停了 7 小時）
                 "gh_cron", "macro_tags", "sec_daily", "google_trends", "video_heat",   # 01-01 E325 第三批：W 的備援班，都不看 event_name
                 "e309_day",   # 01-01 總指揮：「今天的事件鏈」W 的雲端備援，07:30 前一定要起跑
+                "health_watch",   # 01-03：會員站與中繼健康檢查，W 凍住時靠它通知
                 "member_backup"]   # 01-01 E325 第一批：會員站備援，開盤前 40 分鐘要待命（不看 event_name；沒開 MEMBER_BACKUP 時整班略過）
                   # 12-23 W（Muse 上午巡查）：us_capex 06:41 原生 schedule 晚 3～5 小時（12-23 10:53 才跑）、site_smoke 08:00 晚 4～6 小時，巡查時看成漏班；接力準時補跑。site_smoke 的 TG 全量日報仍只在原生 schedule 班發（EV==schedule），接力班只發新壞的   # 12-21 Muse：ptt_check 新上架、原生 schedule 晚 7 小時才觸發，接力補跑；日期依台北時間判斷、不看 event_name   # 12-21 Muse：weekly_ctx 週六班被取消沒人補、us_earnings 漏 3 班，兩支都不看 event_name 分支（us_earnings 的 --recheck 只在 :47 schedule 班跑，補跑班跳過 recheck、偵測照跑）   # 12-18【新】：原生排程從沒跑過，Muse 回報
           GRACE = dt.timedelta(minutes=8)
@@ -65,6 +66,7 @@ jobs:
           #   才過 5 分鐘（還在寬限內），:30／:00 醒來時「最近應跑」已換成下一班 → 永遠補不到，固定變 30 分鐘一班。寬限 4 分鐘 → 每小時 4 班、最長間隔 20 分鐘。
           GRACE_W = {"market_alert": dt.timedelta(minutes=4),
                      "gh_cron": dt.timedelta(minutes=4),       # E325：班在 :05、:15…，寬限 4 分鐘 → 每次醒來都叫得到
+                     "health_watch": dt.timedelta(minutes=1),   # 每 10 分鐘一班
                      "chips_today": dt.timedelta(minutes=1),   # E239：每 10 分鐘一班，寬限要比接力間隔短
                      # E205-14／18：公布當下、財報時段要快，寬限 1 分鐘（多跑一班無害：沒公布、沒新財報十幾秒就結束）
                      "macro_report": dt.timedelta(minutes=1), "us_earnings": dt.timedelta(minutes=1)}
