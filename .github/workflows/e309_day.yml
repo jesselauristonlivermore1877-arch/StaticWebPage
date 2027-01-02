@@ -43,6 +43,8 @@ jobs:
         with:
           ref: main
           path: StaticWebPage
+      - name: 接上最近 12 天的紀錄（新聞檔只留 72 小時，週末加連假要從舊版接回；檔案用到才下載）
+        run: git -C StaticWebPage fetch -q --shallow-since="$(date -u -d '12 days ago' +%F)" --filter=blob:none origin main
       - name: 取出程式 repo（唯讀）
         uses: actions/checkout@v4
         with:
