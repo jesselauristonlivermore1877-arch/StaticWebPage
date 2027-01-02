@@ -1,7 +1,7 @@
 {
- "asof": "2027-01-02T11:17:18.812324+00:00",
+ "asof": "2027-01-02T11:32:09.308656+00:00",
  "generated_by": "flash_poll (muse/m11)",
- "ref_time": "2027-01-02T11:17:16.520030+00:00",
+ "ref_time": "2027-01-02T11:32:05.913960+00:00",
  "sources": {
   "sec_edgar_8k": {
    "src": "sec_edgar_8k",
@@ -77,7 +77,7 @@
    "src": "udn_money",
    "status": "ok",
    "count": 138,
-   "new": 2,
+   "new": 3,
    "note": ""
   },
   "yahoo_tw_stock": {
@@ -106,7 +106,7 @@
    "status": "failed",
    "count": 0,
    "new": 0,
-   "note": "RuntimeError: 工商 W 中繼 1267 分鐘沒更新"
+   "note": "RuntimeError: 工商 W 中繼 1282 分鐘沒更新"
   },
   "whitehouse": {
    "src": "whitehouse",
@@ -164,7 +164,7 @@
    "id": "cnyes-api:6711862",
    "src": "cnyes_api",
    "ts_pub": "2027-01-02T10:59:30+00:00",
-   "ts_got": "2027-01-02T11:17:09.026218+00:00",
+   "ts_got": "2027-01-02T11:31:56.698911+00:00",
    "first_seen": "2027-01-02T11:01:48.777302+00:00",
    "title": "美以斬首行動失敗？伊朗外交部長：穆吉塔巴仍活著",
    "url": "https://news.cnyes.com/news/id/6711862",
@@ -172,75 +172,81 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 45.0,
+   "imp_decayed": 55.0,
    "tickers": [],
-   "dup_group_size": 1,
+   "dup_group_size": 14,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "udn_money:https://money.udn.com/money/story/5599/9976445",
-   "src": "udn_money",
-   "ts_pub": "2027-01-02T18:32:00+08:00",
-   "ts_got": "2027-01-02T11:17:14.433580+00:00",
-   "first_seen": "2027-01-02T10:47:04.359701+00:00",
-   "title": "美國再轟炸伊朗 為何選在這個時機？川普究竟圖的是什麼？",
-   "url": "https://money.udn.com/money/story/5599/9976445",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "出口管制／地緣政治",
-   "imp": 45.0,
-   "imp_decayed": 45.0,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "udn_money:https://money.udn.com/money/story/5599/9976464",
-   "src": "udn_money",
-   "ts_pub": "2027-01-02T19:00:00+08:00",
-   "ts_got": "2027-01-02T11:17:14.433580+00:00",
-   "first_seen": "2027-01-02T11:01:56.936989+00:00",
-   "title": "川普秀軍事打擊地圖　顯示伊朗27省159地點遇襲",
-   "url": "https://money.udn.com/money/story/5599/9976464",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "出口管制／地緣政治",
-   "imp": 45.0,
-   "imp_decayed": 45.0,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "udn_money:https://money.udn.com/money/story/5599/9976435",
-   "src": "udn_money",
-   "ts_pub": "2027-01-02T18:12:00+08:00",
-   "ts_got": "2027-01-02T11:17:14.433580+00:00",
-   "first_seen": "2027-01-02T10:17:03.068153+00:00",
-   "title": "以軍宣布空襲伊朗數百目標　正確認最高領袖是否身亡",
-   "url": "https://money.udn.com/money/story/5599/9976435",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "出口管制／地緣政治",
-   "imp": 45.0,
-   "imp_decayed": 44.9,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9976435",
+     "以軍宣布空襲伊朗數百目標　正確認最高領袖是否身亡"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9976090",
+     "伊朗最高領袖顧問賈立里命喪美以空襲　曾任核談判代表"
+    ],
+    [
+     "cnyes_api",
+     "https://news.cnyes.com/news/id/6711665",
+     "伊朗高層傳遭美以空襲身亡！最高領袖顧問、安全委員會副秘書喪命  穆吉塔巴生死未卜"
+    ],
+    [
+     "cnyes_api",
+     "https://news.cnyes.com/news/id/6711661",
+     "川普下令開新一輪空襲 以色列稱伊朗最高領袖身亡"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9975894",
+     "美以恢復大舉空襲伊朗　鎖定新任最高領袖穆吉塔巴"
+    ],
+    [
+     "newtalk_news",
+     "https://newtalk.tw/news/view/2027-01-02/1079912",
+     "美以發動｢真實聯盟行動｣空襲伊朗! 傳以色列斬首最高領袖、美打擊化武設施"
+    ],
+    [
+     "cnyes_api",
+     "https://news.cnyes.com/news/id/6711595",
+     "穆吉塔巴生死未卜！《紐時》：伊朗最高領袖疑似藏身地遭轟炸"
+    ],
+    [
+     "cnyes_api",
+     "https://news.cnyes.com/news/id/6711564",
+     "美以重啟空襲伊朗！以色列傳鎖定最高領袖穆吉塔巴展開「暗殺行動」"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9976462",
+     "伊朗最高領袖生死未卜　社群帳號突發文「祈求勝利」"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9975969",
+     "影／無意再與伊朗談！川普稱最高領袖恐已身亡 炸彈之母投彈畫面曝光"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9975972",
+     "沒興趣再談　川普：高機率已擊斃伊朗最高領袖"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9975688",
+     "Axios：以色列試圖暗殺伊朗最高領袖！其父不到1年前遭擊殺"
+    ]
+   ],
+   "n_src": 61,
+   "story": "伊朗×高層遇襲"
   },
   {
    "id": "yahoo_tw_stock:https://tw.stock.yahoo.com/news/%E6%99%B6%E5%9C%93%E4%BB%A3%E5%B7%A5%E6%AF%8F%E5%A2%9E10%E7%BE%8E%E5%85%83%E7%87%9F%E6%94%B6-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B3%BA%E8%B5%B09%E5%85%83-%E8%AD%B7%E5%9C%8B%E7%A5%9E%E5%B1%B1%E6%B5%B7%E6%94%BE%E5%90%8C%E8%A1%8C-%E5%A4%96%E5%AA%92%E6%8B%BF%E6%95%B8%E5%AD%97%E8%AA%AA%E8%A9%B1-024500609.html",
    "src": "yahoo_tw_stock",
    "ts_pub": "2027-01-02T02:45:00+00:00",
-   "ts_got": "2027-01-02T11:17:14.500300+00:00",
+   "ts_got": "2027-01-02T11:32:03.281775+00:00",
    "first_seen": "2027-01-02T02:51:56.933272+00:00",
    "title": "晶圓代工每增10美元營收「台積電賺走9元」！護國神山海放同行　外媒拿數字說話",
    "url": "https://tw.stock.yahoo.com/news/%E6%99%B6%E5%9C%93%E4%BB%A3%E5%B7%A5%E6%AF%8F%E5%A2%9E10%E7%BE%8E%E5%85%83%E7%87%9F%E6%94%B6-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B3%BA%E8%B5%B09%E5%85%83-%E8%AD%B7%E5%9C%8B%E7%A5%9E%E5%B1%B1%E6%B5%B7%E6%94%BE%E5%90%8C%E8%A1%8C-%E5%A4%96%E5%AA%92%E6%8B%BF%E6%95%B8%E5%AD%97%E8%AA%AA%E8%A9%B1-024500609.html",
@@ -248,7 +254,7 @@
    "market": "tw",
    "cat": "權值股月營收",
    "imp": 50.0,
-   "imp_decayed": 44.7,
+   "imp_decayed": 48.5,
    "tickers": [
     {
      "code": "2330",
@@ -256,48 +262,27 @@
      "market": "tw"
     }
    ],
-   "dup_group_size": 1,
+   "dup_group_size": 4,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "udn_money:https://money.udn.com/money/story/5599/9976399",
-   "src": "udn_money",
-   "ts_pub": "2027-01-02T17:38:00+08:00",
-   "ts_got": "2027-01-02T11:17:14.433580+00:00",
-   "first_seen": "2027-01-02T09:46:55.702302+00:00",
-   "title": "美國與以色列恢復大規模空襲 伊朗福爾多核設施遇襲",
-   "url": "https://money.udn.com/money/story/5599/9976399",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "出口管制／地緣政治",
-   "imp": 45.0,
-   "imp_decayed": 44.6,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "udn_money:https://money.udn.com/money/story/5599/9975151",
-   "src": "udn_money",
-   "ts_pub": "2027-01-02T15:01:00+08:00",
-   "ts_got": "2027-01-02T10:47:04.359701+00:00",
-   "first_seen": "2027-01-02T07:02:11.739816+00:00",
-   "title": "美國的櫥櫃和浴室櫃關稅將提高一倍至50%",
-   "url": "https://money.udn.com/money/story/5599/9975151",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "出口管制／地緣政治",
-   "imp": 45.0,
-   "imp_decayed": 42.9,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [
+    [
+     "cnyes_rss",
+     "https://news.cnyes.com/news/id/6711153",
+     "台積電稱霸晶圓代工市場！研調估2026年Q4全球每增10美元營收 就有9美元進帳台積電"
+    ],
+    [
+     "cnyes_api",
+     "https://news.cnyes.com/news/id/6711153",
+     "台積電稱霸晶圓代工市場！研調估2026年Q4全球每增10美元營收 就有9美元進帳台積電"
+    ],
+    [
+     "yahoo_tw_stock",
+     "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%A8%B1%E9%9C%B8%E6%99%B6%E5%9C%93%E4%BB%A3%E5%B7%A5%E5%B8%82%E5%A0%B4-%E7%A0%94%E8%AA%BF%E4%BC%B02026%E5%B9%B4q4%E5%85%A8%E7%90%83%E6%AF%8F%E5%A2%9E10%E7%BE%8E%E5%85%83%E7%87%9F%E6%94%B6-%E5%B0%B1%E6%9C%899%E7%BE%8E%E5%85%83%E9%80%B2%E5%B8%B3%E5%8F%B0%E7%A9%8D%E9%9B%BB-085014060.html",
+     "台積電稱霸晶圓代工市場！研調估2026年Q4全球每增10美元營收 就有9美元進帳台積電"
+    ]
+   ],
+   "n_src": 3
   },
   {
    "id": "udn_money:https://money.udn.com/money/story/5599/9976184",
@@ -311,128 +296,261 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 42.0,
+   "imp_decayed": 45.9,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 3
   },
   {
-   "id": "udn_money:https://money.udn.com/money/story/5603/9975780",
+   "id": "udn_money:https://money.udn.com/money/story/5599/9976445",
    "src": "udn_money",
-   "ts_pub": "2027-01-02T09:41:00+08:00",
-   "ts_got": "2027-01-02T05:57:10.234296+00:00",
-   "first_seen": "2027-01-02T01:42:15.307651+00:00",
-   "title": "陸國台辦主任宋濤：2027續促兩岸交流合作、堅決打擊台獨",
-   "url": "https://money.udn.com/money/story/5603/9975780",
+   "ts_pub": "2027-01-02T18:32:00+08:00",
+   "ts_got": "2027-01-02T11:32:02.883361+00:00",
+   "first_seen": "2027-01-02T10:47:04.359701+00:00",
+   "title": "美國再轟炸伊朗 為何選在這個時機？川普究竟圖的是什麼？",
+   "url": "https://money.udn.com/money/story/5599/9976445",
    "lang": "zh-Hant",
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 39.5,
+   "imp_decayed": 45.0,
    "tickers": [],
-   "dup_group_size": 1,
+   "dup_group_size": 43,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "cnyes-api:6707894",
-   "src": "cnyes_api",
-   "ts_pub": "2027-01-02T01:30:04+00:00",
-   "ts_got": "2027-01-02T11:17:09.026218+00:00",
-   "first_seen": "2027-01-02T01:31:57.455703+00:00",
-   "title": "2027年AI如何改變科技業徵才？ 初階程式設計師招募大減 為何資深人才需求仍穩",
-   "url": "https://news.cnyes.com/news/id/6707894",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "美股總經數據",
-   "imp": 40.0,
-   "imp_decayed": 35.0,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "cnyes-api:6711315",
-   "src": "cnyes_api",
-   "ts_pub": "2027-01-02T01:00:07+00:00",
-   "ts_got": "2027-01-02T11:17:09.026218+00:00",
-   "first_seen": "2027-01-02T01:01:58.541380+00:00",
-   "title": "大摩：AI晶片融資規模2027年看增135%至3500億美元！高盛估超越資料中心融資",
-   "url": "https://news.cnyes.com/news/id/6711315",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "產業／科技動態",
-   "imp": 40.0,
-   "imp_decayed": 34.8,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 2.0,
-   "dup_urls": []
-  },
-  {
-   "id": "udn_money:https://money.udn.com/money/story/5599/9975539",
-   "src": "udn_money",
-   "ts_pub": "2027-01-02T02:04:02+08:00",
-   "ts_got": "2027-01-02T00:17:01.044419+00:00",
-   "first_seen": "2027-01-01T18:06:58.402727+00:00",
-   "title": "美國對加拿大汽車關稅加碼至35% 引擎等零組件也納入課稅",
-   "url": "https://money.udn.com/money/story/5599/9975539",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "出口管制／地緣政治",
-   "imp": 45.0,
-   "imp_decayed": 34.7,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "cnyes-rss:https://news.cnyes.com/news/id/6711153",
-   "src": "cnyes_rss",
-   "ts_pub": "2027-01-01T16:50:14+08:00",
-   "ts_got": "2027-01-02T11:17:06.615255+00:00",
-   "first_seen": "2027-01-01T09:01:51.843869+00:00",
-   "title": "台積電稱霸晶圓代工市場！研調估2026年Q4全球每增10美元營收 就有9美元進帳台積電",
-   "url": "https://news.cnyes.com/news/id/6711153",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "權值股月營收",
-   "imp": 50.0,
-   "imp_decayed": 32.1,
-   "tickers": [
-    {
-     "code": "2330",
-     "name": "台積電",
-     "market": "tw"
-    }
+   "dup_urls": [
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9976399",
+     "美國與以色列恢復大規模空襲 伊朗福爾多核設施遇襲"
+    ],
+    [
+     "cnyes_api",
+     "https://news.cnyes.com/news/id/6711805",
+     "美情報首長：伊朗加速研發化武彈頭、追蹤川普行蹤！目標數月內開發出可發射的飛彈"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9976298",
+     "美以再攻德黑蘭引發報復　以色列稱伊朗發動新飛彈攻擊"
+    ],
+    [
+     "cnyes_api",
+     "https://news.cnyes.com/news/id/6711752",
+     "川普準備宣布勝利並撤軍？CNN分析：他視重啟伊朗戰事為「最後一擊」"
+    ],
+    [
+     "newtalk_news",
+     "https://newtalk.tw/news/view/2027-01-02/1079933",
+     "（影）美軍動用「炸彈之母」轟炸伊朗 美駐伊拉克大使館遭飛彈報復攻擊"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9976141",
+     "美以再度聯手空襲　伊朗籲聯合國安理會召開緊急會議"
+    ],
+    [
+     "cnyes_api",
+     "https://news.cnyes.com/news/id/6711677",
+     "伊朗發動反擊！發射30枚飛彈攻擊以色列、中東多國美軍基地遭襲"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9976047",
+     "美以恢復轟炸　伊朗媒體：福爾多核設施遭攻擊"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9975981",
+     "美以重啟伊朗戰爭 與去年開戰有何不同？美聯社盤點3大變數"
+    ],
+    [
+     "newtalk_news",
+     "https://newtalk.tw/news/view/2027-01-02/1079929",
+     "美B-1轟炸機突襲 B-2也待命 川普 : 打敗伊朗比達成協議容易 聲明全文曝光"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9975975",
+     "伊朗遇空襲後反擊　中東多國傳爆炸聲美升高旅行警示"
+    ],
+    [
+     "newtalk_news",
+     "https://newtalk.tw/news/view/2027-01-02/1079905",
+     "中東戰火再起！美以聯手空襲伊朗 德黑蘭、第2大城接連傳出爆炸"
+    ]
    ],
-   "dup_group_size": 3,
+   "n_src": 94,
+   "story": "伊朗×空襲"
+  },
+  {
+   "id": "udn_money:https://money.udn.com/money/story/5599/9976464",
+   "src": "udn_money",
+   "ts_pub": "2027-01-02T19:00:00+08:00",
+   "ts_got": "2027-01-02T11:32:02.883361+00:00",
+   "first_seen": "2027-01-02T11:01:56.936989+00:00",
+   "title": "川普秀軍事打擊地圖　顯示伊朗27省159地點遇襲",
+   "url": "https://money.udn.com/money/story/5599/9976464",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "出口管制／地緣政治",
+   "imp": 45.0,
+   "imp_decayed": 45.0,
+   "tickers": [],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [],
+   "n_src": 1
+  },
+  {
+   "id": "udn_money:https://money.udn.com/money/story/5599/9976318",
+   "src": "udn_money",
+   "ts_pub": "2027-01-02T16:12:00+08:00",
+   "ts_got": "2027-01-02T11:32:02.883361+00:00",
+   "first_seen": "2027-01-02T08:16:56.444552+00:00",
+   "title": "白宮解密情資為空襲辯護　控伊朗破壞陰謀遍及20國",
+   "url": "https://money.udn.com/money/story/5599/9976318",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "出口管制／地緣政治",
+   "imp": 45.0,
+   "imp_decayed": 43.5,
+   "tickers": [],
+   "dup_group_size": 5,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9976204",
+     "川普指伊朗研發霧化芬太尼武器　消息人士：始於美以首次空襲後"
+    ],
+    [
+     "cnyes_api",
+     "https://news.cnyes.com/news/id/6711593",
+     "為何重啟空襲伊朗？川普驚曝德黑蘭密謀暗殺自己、策劃化學武器攻擊"
+    ],
+    [
+     "newtalk_news",
+     "https://newtalk.tw/news/view/2027-01-02/1079964",
+     "白宮解密情資控伊朗破壞陰謀遍及20國 示警數週內恐具生化飛彈能力"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9976072",
+     "美解密情報：伊朗持續精進化學與生物戰選項"
+    ]
+   ],
+   "n_src": 29,
+   "story": "伊朗×情報與化武"
+  },
+  {
+   "id": "udn_money:https://money.udn.com/money/story/123398/9976074",
+   "src": "udn_money",
+   "ts_pub": "2027-01-02T12:21:00+08:00",
+   "ts_got": "2027-01-02T09:16:57.969187+00:00",
+   "first_seen": "2027-01-02T04:22:23.377960+00:00",
+   "title": "川普愛挑美股休市時放大招？從關稅戰到伊朗戰爭有跡可循",
+   "url": "https://money.udn.com/money/story/123398/9976074",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "出口管制／地緣政治",
+   "imp": 45.0,
+   "imp_decayed": 43.1,
+   "tickers": [],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [],
+   "n_src": 2
+  },
+  {
+   "id": "udn_money:https://money.udn.com/money/story/5599/9975151",
+   "src": "udn_money",
+   "ts_pub": "2027-01-02T15:01:00+08:00",
+   "ts_got": "2027-01-02T10:47:04.359701+00:00",
+   "first_seen": "2027-01-02T07:02:11.739816+00:00",
+   "title": "美國的櫥櫃和浴室櫃關稅將提高一倍至50%",
+   "url": "https://money.udn.com/money/story/5599/9975151",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "出口管制／地緣政治",
+   "imp": 45.0,
+   "imp_decayed": 42.8,
+   "tickers": [],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [],
+   "n_src": 1,
+   "story": "關稅×櫥櫃"
+  },
+  {
+   "id": "cnyes-api:6711672",
+   "src": "cnyes_api",
+   "ts_pub": "2027-01-02T06:05:45+00:00",
+   "ts_got": "2027-01-02T11:31:56.698911+00:00",
+   "first_seen": "2027-01-02T06:17:00.601620+00:00",
+   "title": "民主黨醞釀彈劾川普！對伊朗開戰引反彈、下周推法案限制白宮戰爭權力",
+   "url": "https://news.cnyes.com/news/id/6711672",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "出口管制／地緣政治",
+   "imp": 45.0,
+   "imp_decayed": 42.2,
+   "tickers": [],
+   "dup_group_size": 8,
    "low_relevance": false,
    "boost": 1.0,
    "dup_urls": [
     [
      "cnyes_api",
-     "https://news.cnyes.com/news/id/6711153"
+     "https://news.cnyes.com/news/id/6711659",
+     "趕在民主黨接掌國會前不到48小時空襲伊朗！川普：美國已給過多次「外交機會」　"
     ],
     [
-     "yahoo_tw_stock",
-     "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%A8%B1%E9%9C%B8%E6%99%B6%E5%9C%93%E4%BB%A3%E5%B7%A5%E5%B8%82%E5%A0%B4-%E7%A0%94%E8%AA%BF%E4%BC%B02026%E5%B9%B4q4%E5%85%A8%E7%90%83%E6%AF%8F%E5%A2%9E10%E7%BE%8E%E5%85%83%E7%87%9F%E6%94%B6-%E5%B0%B1%E6%9C%899%E7%BE%8E%E5%85%83%E9%80%B2%E5%B8%B3%E5%8F%B0%E7%A9%8D%E9%9B%BB-085014060.html"
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9976200",
+     "美再襲伊朗　民主黨接掌國會後擬限制川普動武"
+    ],
+    [
+     "newtalk_news",
+     "https://newtalk.tw/news/view/2027-01-02/1079926",
+     "川普再向伊朗開火！美民主黨掌國會倒數 誓言百小時內立法終結戰事"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9975879",
+     "川普為何挑此時再打伊朗？紐約郵報：趁民主黨掌國會前動手"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9975740",
+     "川普控伊朗策劃暗殺美官員　民主黨將推立法終結戰爭"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9975766",
+     "川普再攻伊朗！民主黨揚言下周初推動終戰立法 動用一切憲法手段遏制"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9975765",
+     "川普聯手以色列再轟伊朗 伊朗傳反攻美軍基地 民主黨揚言下周立法停戰"
     ]
-   ]
+   ],
+   "n_src": 30,
+   "story": "伊朗×國內政治"
   },
   {
    "id": "newtalk_news:https://newtalk.tw/news/view/2027-01-01/1079891",
    "src": "newtalk_news",
    "ts_pub": "2027-01-01T20:59:07+08:00",
-   "ts_got": "2027-01-02T11:17:15.774584+00:00",
+   "ts_got": "2027-01-02T11:32:05.104485+00:00",
    "first_seen": "2027-01-01T13:37:00.760296+00:00",
    "title": "專家認川普在台灣議題上玩火：真正動搖台海嚇阻的，不是空襲古巴，而是白宮的退讓訊號",
    "url": "https://newtalk.tw/news/view/2027-01-01/1079891",
@@ -440,12 +558,25 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 31.5,
+   "imp_decayed": 41.3,
    "tickers": [],
-   "dup_group_size": 1,
+   "dup_group_size": 3,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [
+    [
+     "newtalk_news",
+     "https://newtalk.tw/news/view/2027-01-02/1079948",
+     "這算攻擊性武器? 古巴軍工廠遭16炸彈攻擊稱無辜 展示防衛型小型無人機"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9975602",
+     "古巴首度帶國際媒體查看空襲現場　稱無人機僅供防禦"
+    ]
+   ],
+   "n_src": 12,
+   "story": "古巴×空襲"
   },
   {
    "id": "ctee_relay:https://www.ctee.com.tw/news/20270101700906-430701",
@@ -459,61 +590,174 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 31.3,
+   "imp_decayed": 41.2,
    "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "udn_money:https://money.udn.com/money/story/7307/9975316",
-   "src": "udn_money",
-   "ts_pub": "2027-01-01T19:54:00+08:00",
-   "ts_got": "2027-01-02T01:27:03.261839+00:00",
-   "first_seen": "2027-01-01T12:01:59.972143+00:00",
-   "title": "歐盟：反對片面改變台海現狀 中國近期活動恐危及區域穩定",
-   "url": "https://money.udn.com/money/story/7307/9975316",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "出口管制／地緣政治",
-   "imp": 45.0,
-   "imp_decayed": 30.8,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "cnyes-rss:https://news.cnyes.com/news/id/6711283",
-   "src": "cnyes_rss",
-   "ts_pub": "2027-01-02T09:40:06+08:00",
-   "ts_got": "2027-01-02T11:17:06.615255+00:00",
-   "first_seen": "2027-01-02T01:47:20.298411+00:00",
-   "title": "〈熱門股〉人形機器人夯！全球傳動12月大漲68% 外資持股比飆上19%",
-   "url": "https://news.cnyes.com/news/id/6711283",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "台股盤勢／個股異動",
-   "imp": 35.0,
-   "imp_decayed": 30.8,
-   "tickers": [
-    {
-     "code": "4540",
-     "name": "全球傳動",
-     "market": "tw"
-    }
-   ],
    "dup_group_size": 2,
    "low_relevance": false,
    "boost": 1.0,
    "dup_urls": [
     [
-     "cnyes_api",
-     "https://news.cnyes.com/news/id/6711283"
+     "udn_money",
+     "https://money.udn.com/money/story/7307/9975316",
+     "歐盟：反對片面改變台海現狀 中國近期活動恐危及區域穩定"
     ]
-   ]
+   ],
+   "n_src": 7,
+   "story": "台海×軍事活動"
+  },
+  {
+   "id": "udn_money:https://money.udn.com/money/story/5599/9976448",
+   "src": "udn_money",
+   "ts_pub": "2027-01-02T18:36:00+08:00",
+   "ts_got": "2027-01-02T11:32:02.883361+00:00",
+   "first_seen": "2027-01-02T10:47:04.359701+00:00",
+   "title": "油價飆升帶動法國電動車銷量　特斯拉與中國品牌搶市",
+   "url": "https://money.udn.com/money/story/5599/9976448",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "商品價格",
+   "imp": 30.0,
+   "imp_decayed": 40.0,
+   "tickers": [],
+   "dup_group_size": 9,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/122328/9976413",
+     "油價續凍漲 中油：下周汽、柴油價格維持不調整"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/122328/9976392",
+     "中東戰火再起 國際油價波動上揚！中油：下周汽、柴油價格維持不調整"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/122328/9976400",
+     "中油：下周國內油價不調整 美國庫存增加 卻因一事帶動國際油價上漲"
+    ],
+    [
+     "newtalk_news",
+     "https://newtalk.tw/news/view/2027-01-02/1079957",
+     "2027伊朗危機恐重演 「它」再搶先跳水? 專家示警美股恐遭油價與升息夾殺"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5612/9976248",
+     "川普再度空襲伊朗！油價應聲反彈 航空、貨櫃航運成本添變數"
+    ],
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5599/9976215",
+     "伊朗下令波灣港口禁油輪泊靠 揚言攻擊違令港口 國際油價恐再飆"
+    ],
+    [
+     "newtalk_news",
+     "https://newtalk.tw/news/view/2027-01-01/1079825",
+     "川普擬重啟對伊朗大規模軍事打擊！油價2026全年暴漲近5成創5年最大漲幅"
+    ],
+    [
+     "cna_aie",
+     "https://www.cna.com.tw/news/afe/202701010017.aspx",
+     "美伊戰爭推升油價 全年漲幅逾40%創2021年以來最大"
+    ]
+   ],
+   "n_src": 33,
+   "story": "油價"
+  },
+  {
+   "id": "udn_money:https://money.udn.com/money/story/5603/9975780",
+   "src": "udn_money",
+   "ts_pub": "2027-01-02T09:41:00+08:00",
+   "ts_got": "2027-01-02T05:57:10.234296+00:00",
+   "first_seen": "2027-01-02T01:42:15.307651+00:00",
+   "title": "陸國台辦主任宋濤：2027續促兩岸交流合作、堅決打擊台獨",
+   "url": "https://money.udn.com/money/story/5603/9975780",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "出口管制／地緣政治",
+   "imp": 45.0,
+   "imp_decayed": 39.4,
+   "tickers": [],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [],
+   "n_src": 1
+  },
+  {
+   "id": "cnyes-api:6711315",
+   "src": "cnyes_api",
+   "ts_pub": "2027-01-02T01:00:07+00:00",
+   "ts_got": "2027-01-02T11:31:56.698911+00:00",
+   "first_seen": "2027-01-02T01:01:58.541380+00:00",
+   "title": "大摩：AI晶片融資規模2027年看增135%至3500億美元！高盛估超越資料中心融資",
+   "url": "https://news.cnyes.com/news/id/6711315",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "產業／科技動態",
+   "imp": 40.0,
+   "imp_decayed": 36.6,
+   "tickers": [],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 2.0,
+   "dup_urls": [],
+   "n_src": 2
+  },
+  {
+   "id": "cnyes-api:6707894",
+   "src": "cnyes_api",
+   "ts_pub": "2027-01-02T01:30:04+00:00",
+   "ts_got": "2027-01-02T11:31:56.698911+00:00",
+   "first_seen": "2027-01-02T01:31:57.455703+00:00",
+   "title": "2027年AI如何改變科技業徵才？ 初階程式設計師招募大減 為何資深人才需求仍穩",
+   "url": "https://news.cnyes.com/news/id/6707894",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "美股總經數據",
+   "imp": 40.0,
+   "imp_decayed": 34.9,
+   "tickers": [],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [],
+   "n_src": 1
+  },
+  {
+   "id": "udn_money:https://money.udn.com/money/story/5599/9975539",
+   "src": "udn_money",
+   "ts_pub": "2027-01-02T02:04:02+08:00",
+   "ts_got": "2027-01-02T00:17:01.044419+00:00",
+   "first_seen": "2027-01-01T18:06:58.402727+00:00",
+   "title": "美國對加拿大汽車關稅加碼至35% 引擎等零組件也納入課稅",
+   "url": "https://money.udn.com/money/story/5599/9975539",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "出口管制／地緣政治",
+   "imp": 45.0,
+   "imp_decayed": 34.6,
+   "tickers": [],
+   "dup_group_size": 3,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [
+    [
+     "whitehouse",
+     "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/",
+     "Fact Sheet: President Donald J. Trump Takes Action to Bolster the American Automobile Sector By Increasing Tariffs on Canadian Passenger Vehicles and Core Automobile Parts"
+    ],
+    [
+     "newtalk_news",
+     "https://newtalk.tw/news/view/2027-01-01/1079819",
+     "美對加拿大汽車及零組件關稅將提高至35% 業界警告將造成「災難性」衝擊"
+    ]
+   ],
+   "n_src": 8,
+   "story": "關稅×加拿大"
   },
   {
    "id": "udn_money:https://money.udn.com/money/story/7307/9975308",
@@ -527,113 +771,19 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 30.6,
+   "imp_decayed": 32.5,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "udn_money:https://money.udn.com/money/story/5599/9976448",
-   "src": "udn_money",
-   "ts_pub": "2027-01-02T18:36:00+08:00",
-   "ts_got": "2027-01-02T11:17:14.433580+00:00",
-   "first_seen": "2027-01-02T10:47:04.359701+00:00",
-   "title": "油價飆升帶動法國電動車銷量　特斯拉與中國品牌搶市",
-   "url": "https://money.udn.com/money/story/5599/9976448",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "商品價格",
-   "imp": 30.0,
-   "imp_decayed": 30.0,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "udn_money:https://money.udn.com/money/story/122328/9976413",
-   "src": "udn_money",
-   "ts_pub": "2027-01-02T17:47:00+08:00",
-   "ts_got": "2027-01-02T11:17:14.433580+00:00",
-   "first_seen": "2027-01-02T10:02:03.901621+00:00",
-   "title": "油價續凍漲 中油：下周汽、柴油價格維持不調整",
-   "url": "https://money.udn.com/money/story/122328/9976413",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "商品價格",
-   "imp": 30.0,
-   "imp_decayed": 29.8,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "udn_money:https://money.udn.com/money/story/122328/9976392",
-   "src": "udn_money",
-   "ts_pub": "2027-01-02T17:31:00+08:00",
-   "ts_got": "2027-01-02T11:17:14.433580+00:00",
-   "first_seen": "2027-01-02T09:46:55.702302+00:00",
-   "title": "中東戰火再起 國際油價波動上揚！中油：下周汽、柴油價格維持不調整",
-   "url": "https://money.udn.com/money/story/122328/9976392",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "商品價格",
-   "imp": 30.0,
-   "imp_decayed": 29.7,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "udn_money:https://money.udn.com/money/story/122328/9976400",
-   "src": "udn_money",
-   "ts_pub": "2027-01-02T17:39:00+08:00",
-   "ts_got": "2027-01-02T11:17:14.433580+00:00",
-   "first_seen": "2027-01-02T09:46:55.702302+00:00",
-   "title": "中油：下周國內油價不調整 美國庫存增加 卻因一事帶動國際油價上漲",
-   "url": "https://money.udn.com/money/story/122328/9976400",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "商品價格",
-   "imp": 30.0,
-   "imp_decayed": 29.7,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "udn_money:https://money.udn.com/money/story/5616/9976096",
-   "src": "udn_money",
-   "ts_pub": "2027-01-02T12:37:52+08:00",
-   "ts_got": "2027-01-02T11:17:14.433580+00:00",
-   "first_seen": "2027-01-02T04:42:30.158243+00:00",
-   "title": "黃金、比特幣避險光環退燒 美元安全地位再受關注",
-   "url": "https://money.udn.com/money/story/5616/9976096",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "商品價格",
-   "imp": 30.0,
-   "imp_decayed": 27.6,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 2
   },
   {
    "id": "cnyes-api:6711278",
    "src": "cnyes_api",
    "ts_pub": "2027-01-01T12:10:05+00:00",
-   "ts_got": "2027-01-02T11:17:09.026218+00:00",
+   "ts_got": "2027-01-02T11:31:56.698911+00:00",
    "first_seen": "2027-01-01T12:16:55.834434+00:00",
    "title": "輝達投資的Starcloud太空資料中心獲FCC批准！最多可部署8.8萬顆運算衛星",
    "url": "https://news.cnyes.com/news/id/6711278",
@@ -641,12 +791,76 @@
    "market": "tw",
    "cat": "產業／科技動態",
    "imp": 40.0,
-   "imp_decayed": 27.5,
+   "imp_decayed": 31.4,
+   "tickers": [],
+   "dup_group_size": 3,
+   "low_relevance": false,
+   "boost": 2.0,
+   "dup_urls": [
+    [
+     "udn_money",
+     "https://money.udn.com/money/story/5612/9975492",
+     "美放行第二起太空資料中心計畫 輝達投資的Starcloud布局跨大步"
+    ],
+    [
+     "cnyes_api",
+     "https://news.cnyes.com/news/id/6711094",
+     "輝達力挺Starcloud獲FCC放行！擬營運最多8.8萬顆衛星 打造太空資料中心"
+    ]
+   ],
+   "n_src": 3
+  },
+  {
+   "id": "cnyes-rss:https://news.cnyes.com/news/id/6711283",
+   "src": "cnyes_rss",
+   "ts_pub": "2027-01-02T09:40:06+08:00",
+   "ts_got": "2027-01-02T11:31:53.423716+00:00",
+   "first_seen": "2027-01-02T01:47:20.298411+00:00",
+   "title": "〈熱門股〉人形機器人夯！全球傳動12月大漲68% 外資持股比飆上19%",
+   "url": "https://news.cnyes.com/news/id/6711283",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "台股盤勢／個股異動",
+   "imp": 35.0,
+   "imp_decayed": 30.6,
+   "tickers": [
+    {
+     "code": "4540",
+     "name": "全球傳動",
+     "market": "tw"
+    }
+   ],
+   "dup_group_size": 2,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [
+    [
+     "cnyes_api",
+     "https://news.cnyes.com/news/id/6711283",
+     "〈熱門股〉人形機器人夯！全球傳動12月大漲68% 外資持股比飆上19%"
+    ]
+   ],
+   "n_src": 1
+  },
+  {
+   "id": "udn_money:https://money.udn.com/money/story/5616/9976096",
+   "src": "udn_money",
+   "ts_pub": "2027-01-02T12:37:52+08:00",
+   "ts_got": "2027-01-02T11:32:02.883361+00:00",
+   "first_seen": "2027-01-02T04:42:30.158243+00:00",
+   "title": "黃金、比特幣避險光環退燒 美元安全地位再受關注",
+   "url": "https://money.udn.com/money/story/5616/9976096",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "商品價格",
+   "imp": 30.0,
+   "imp_decayed": 29.5,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
-   "boost": 2.0,
-   "dup_urls": []
+   "boost": 1.0,
+   "dup_urls": [],
+   "n_src": 2
   },
   {
    "id": "udn_money:https://money.udn.com/money/story/123398/9976054",
@@ -660,18 +874,63 @@
    "market": "tw",
    "cat": "商品價格",
    "imp": 30.0,
-   "imp_decayed": 27.4,
+   "imp_decayed": 29.3,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 2
+  },
+  {
+   "id": "intl_news:烏克蘭×停火談判",
+   "src": "intl_news",
+   "ts_pub": "2027-01-02T11:01:00+00:00",
+   "ts_got": "2027-01-02T11:32:07.740308+00:00",
+   "first_seen": null,
+   "title": "俄烏和談 最快1月再登場 - 中國時報- 翻爆",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQRnU1YlV6UE5jZTBRQ3VJZmM3YklHZ1NvRnJTRXVYQ0NzQmN5ME9HcGlMVXd2b0NmXzNDbjlkcFNzeWZRLUpLZUh1N3ZnQ0dNemt2QUxLZVFnMUNSNldKak52WnlBWUN2M1Q4N3pNR2wwaDVxeWgwODZQVWxGcmtYSlhNM1FHNjNk?oc=5",
+   "lang": "en",
+   "market": "global",
+   "cat": "未分類",
+   "imp": 28.0,
+   "imp_decayed": 28.0,
+   "tickers": [],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [],
+   "n_src": 13,
+   "story": "烏克蘭×停火談判",
+   "src_name": "中時新聞網"
+  },
+  {
+   "id": "intl_news:加薩×空襲",
+   "src": "intl_news",
+   "ts_pub": "2027-01-02T06:33:00+00:00",
+   "ts_got": "2027-01-02T11:32:07.740308+00:00",
+   "first_seen": null,
+   "title": "迎2027新年以色列照樣空襲加薩！攻擊釀20死…救護車司機一家7口罹難",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE84ZmUwSWxBNG1JMkp0dXc4SFg5Qm1YYjEyUTJwNnRJbzd1aWlqN3ZoVmlPWTFsMm1EUURLUWFzYmgyaEVtQlE5ctIBTEFVX3lxTE1vTnk0YlZzWUNqdlM0dlJLeWk5MGstTTBBV2FlRmRqUnBsNWNXcGxSN1FqZW11eDNBVXNFUDZCNl8tVEhWeXlzc0ttZlg?oc=5",
+   "lang": "en",
+   "market": "global",
+   "cat": "出口管制／地緣政治",
+   "imp": 26.4,
+   "imp_decayed": 26.4,
+   "tickers": [],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [],
+   "n_src": 12,
+   "story": "加薩×空襲",
+   "src_name": "三立新聞"
   },
   {
    "id": "cnyes-api:6711261",
    "src": "cnyes_api",
    "ts_pub": "2027-01-01T10:10:03+00:00",
-   "ts_got": "2027-01-02T11:17:09.026218+00:00",
+   "ts_got": "2027-01-02T11:31:56.698911+00:00",
    "first_seen": "2027-01-01T10:17:03.593218+00:00",
    "title": "馬斯克推出Grok 5跑分屠榜！22萬張輝達GPU僅花11天訓練、3.6兆參數下一代模型已開跑",
    "url": "https://news.cnyes.com/news/id/6711261",
@@ -679,18 +938,19 @@
    "market": "tw",
    "cat": "產業／科技動態",
    "imp": 40.0,
-   "imp_decayed": 26.4,
+   "imp_decayed": 26.3,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 2.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
   },
   {
    "id": "newtalk_news:https://newtalk.tw/news/view/2027-01-01/1079845",
    "src": "newtalk_news",
    "ts_pub": "2027-01-01T12:33:04+08:00",
-   "ts_got": "2027-01-02T11:17:15.774584+00:00",
+   "ts_got": "2027-01-02T11:32:05.104485+00:00",
    "first_seen": "2027-01-01T05:32:39.324008+00:00",
    "title": "（影）誰幹的? 川普剛稱「未決定動武」伊多地凌晨傳爆炸 美伊雙雙否認空襲",
    "url": "https://newtalk.tw/news/view/2027-01-01/1079845",
@@ -698,18 +958,19 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 26.2,
+   "imp_decayed": 26.0,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
   },
   {
    "id": "mops:202701011102:6621:1",
    "src": "mops_material",
    "ts_pub": "2027-01-01T03:02:00+00:00",
-   "ts_got": "2027-01-02T11:17:11.222306+00:00",
+   "ts_got": "2027-01-02T11:31:59.909874+00:00",
    "first_seen": "2027-01-01T03:06:54.897343+00:00",
    "title": "華宇藥（6621）公告本公司董事會決議解任董事長",
    "url": "https://mopsov.twse.com.tw/mops/web/t05st02",
@@ -717,7 +978,7 @@
    "market": "tw",
    "cat": "一般公司公告",
    "imp": 45.0,
-   "imp_decayed": 25.2,
+   "imp_decayed": 25.0,
    "tickers": [
     {
      "code": "6621",
@@ -728,13 +989,14 @@
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
   },
   {
    "id": "newtalk_news:https://newtalk.tw/news/view/2027-01-01/1079824",
    "src": "newtalk_news",
    "ts_pub": "2027-01-01T09:13:34+08:00",
-   "ts_got": "2027-01-02T11:17:15.774584+00:00",
+   "ts_got": "2027-01-02T11:32:05.104485+00:00",
    "first_seen": "2027-01-01T01:27:04.304737+00:00",
    "title": "破解中國出口管制  日本取得氧化釔的量是中方數據的10倍",
    "url": "https://newtalk.tw/news/view/2027-01-01/1079824",
@@ -742,18 +1004,19 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 24.0,
+   "imp_decayed": 23.9,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
   },
   {
    "id": "cnyes-api:6711115",
    "src": "cnyes_api",
    "ts_pub": "2027-01-01T05:10:19+00:00",
-   "ts_got": "2027-01-02T11:17:09.026218+00:00",
+   "ts_got": "2027-01-02T11:31:56.698911+00:00",
    "first_seen": "2027-01-01T05:12:04.725143+00:00",
    "title": "Anthropic工程主管公開道歉！隱私爭議連環爆、隱藏掃描程式遭控侵犯用戶隱私",
    "url": "https://news.cnyes.com/news/id/6711115",
@@ -761,37 +1024,19 @@
    "market": "tw",
    "cat": "產業／科技動態",
    "imp": 40.0,
-   "imp_decayed": 23.6,
+   "imp_decayed": 23.5,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 2.0,
-   "dup_urls": []
-  },
-  {
-   "id": "whitehouse:https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/",
-   "src": "whitehouse",
-   "ts_pub": "2026-12-31T21:36:33+00:00",
-   "ts_got": "2027-01-02T11:17:15.887236+00:00",
-   "first_seen": "2027-01-01T15:27:05.011892+00:00",
-   "title": "Fact Sheet: President Donald J. Trump Takes Action to Bolster the American Automobile Sector By Increasing Tariffs on Canadian Passenger Vehicles and Core Automobile Parts",
-   "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/",
-   "lang": "en",
-   "market": "us",
-   "cat": "出口管制／地緣政治",
-   "imp": 45.0,
-   "imp_decayed": 21.8,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
   },
   {
    "id": "whitehouse:https://www.whitehouse.gov/presidential-actions/2026/12/strengthening-actions-taken-to-adjust-imports-of-automobiles-and-their-parts-into-the-united-states/",
    "src": "whitehouse",
    "ts_pub": "2026-12-31T21:30:00+00:00",
-   "ts_got": "2027-01-02T11:17:15.887236+00:00",
+   "ts_got": "2027-01-02T11:32:05.142967+00:00",
    "first_seen": "2027-01-01T15:27:05.011892+00:00",
    "title": "Strengthening Actions Taken to Adjust Imports of Automobiles and Their Parts into the United States",
    "url": "https://www.whitehouse.gov/presidential-actions/2026/12/strengthening-actions-taken-to-adjust-imports-of-automobiles-and-their-parts-into-the-united-states/",
@@ -799,37 +1044,30 @@
    "market": "us",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 21.7,
+   "imp_decayed": 21.5,
    "tickers": [],
-   "dup_group_size": 1,
+   "dup_group_size": 3,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "whitehouse:https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-american-automotive-manufacturing-and-adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states/",
-   "src": "whitehouse",
-   "ts_pub": "2026-12-31T21:22:31+00:00",
-   "ts_got": "2027-01-02T11:17:15.887236+00:00",
-   "first_seen": "2027-01-01T15:27:05.011892+00:00",
-   "title": "Further Strengthening American Automotive Manufacturing and Adjusting Imports of Automobiles and Automobile Parts into the United States",
-   "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-american-automotive-manufacturing-and-adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states/",
-   "lang": "en",
-   "market": "us",
-   "cat": "出口管制／地緣政治",
-   "imp": 45.0,
-   "imp_decayed": 21.6,
-   "tickers": [],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [
+    [
+     "whitehouse",
+     "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-american-automotive-manufacturing-and-adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states/",
+     "Further Strengthening American Automotive Manufacturing and Adjusting Imports of Automobiles and Automobile Parts into the United States"
+    ],
+    [
+     "whitehouse",
+     "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+     "Further Strengthening Actions Taken to Adjust Imports of Copper into the United States"
+    ]
+   ],
+   "n_src": 1
   },
   {
    "id": "cnyes-api:6708585",
    "src": "cnyes_api",
    "ts_pub": "2026-12-31T15:30:06+00:00",
-   "ts_got": "2027-01-02T11:17:09.026218+00:00",
+   "ts_got": "2027-01-02T11:31:56.698911+00:00",
    "first_seen": "2026-12-31T15:31:52.715008+00:00",
    "title": "AI五巨頭2月赴美國會作證！安全規範愈嚴 為何可能更有利科技巨頭？",
    "url": "https://news.cnyes.com/news/id/6708585",
@@ -837,18 +1075,19 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 54.0,
-   "imp_decayed": 21.5,
+   "imp_decayed": 21.3,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.2,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
   },
   {
    "id": "cnyes-api:6710902",
    "src": "cnyes_api",
    "ts_pub": "2026-12-31T21:00:03+00:00",
-   "ts_got": "2027-01-02T11:17:09.026218+00:00",
+   "ts_got": "2027-01-02T11:31:56.698911+00:00",
    "first_seen": "2026-12-31T21:02:02.822903+00:00",
    "title": "習近平新年賀詞對台口氣轉軟！希望更多台灣同胞參與「兩岸和平發展」",
    "url": "https://news.cnyes.com/news/id/6710902",
@@ -856,42 +1095,19 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 21.4,
+   "imp_decayed": 21.2,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "cnyes-rss:https://news.cnyes.com/news/id/6711135",
-   "src": "cnyes_rss",
-   "ts_pub": "2027-01-01T13:23:32+08:00",
-   "ts_got": "2027-01-02T11:17:06.615255+00:00",
-   "first_seen": "2027-01-01T05:32:24.591614+00:00",
-   "title": "〈熱門股〉川湖本週強彈逾一成重振千金氣勢 拚2027上半年新平台放量",
-   "url": "https://news.cnyes.com/news/id/6711135",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "台股盤勢／個股異動",
-   "imp": 35.0,
-   "imp_decayed": 20.8,
-   "tickers": [],
-   "dup_group_size": 2,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": [
-    [
-     "cnyes_api",
-     "https://news.cnyes.com/news/id/6711135"
-    ]
-   ]
+   "dup_urls": [],
+   "n_src": 1
   },
   {
    "id": "cnyes-rss:https://news.cnyes.com/news/id/6710851",
    "src": "cnyes_rss",
    "ts_pub": "2027-01-01T13:20:03+08:00",
-   "ts_got": "2027-01-02T11:17:06.615255+00:00",
+   "ts_got": "2027-01-02T11:31:53.423716+00:00",
    "first_seen": "2027-01-01T05:26:48.584612+00:00",
    "title": "〈熱門股〉投信封關日加碼這三檔資安股 亮漲停燈醞釀元月行情",
    "url": "https://news.cnyes.com/news/id/6710851",
@@ -899,7 +1115,7 @@
    "market": "tw",
    "cat": "台股盤勢／個股異動",
    "imp": 35.0,
-   "imp_decayed": 20.7,
+   "imp_decayed": 20.6,
    "tickers": [],
    "dup_group_size": 2,
    "low_relevance": false,
@@ -907,15 +1123,43 @@
    "dup_urls": [
     [
      "cnyes_api",
-     "https://news.cnyes.com/news/id/6710851"
+     "https://news.cnyes.com/news/id/6710851",
+     "〈熱門股〉投信封關日加碼這三檔資安股 亮漲停燈醞釀元月行情"
     ]
-   ]
+   ],
+   "n_src": 1
+  },
+  {
+   "id": "cnyes-rss:https://news.cnyes.com/news/id/6711135",
+   "src": "cnyes_rss",
+   "ts_pub": "2027-01-01T13:23:32+08:00",
+   "ts_got": "2027-01-02T11:31:53.423716+00:00",
+   "first_seen": "2027-01-01T05:32:24.591614+00:00",
+   "title": "〈熱門股〉川湖本週強彈逾一成重振千金氣勢 拚2027上半年新平台放量",
+   "url": "https://news.cnyes.com/news/id/6711135",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "台股盤勢／個股異動",
+   "imp": 35.0,
+   "imp_decayed": 20.6,
+   "tickers": [],
+   "dup_group_size": 2,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [
+    [
+     "cnyes_api",
+     "https://news.cnyes.com/news/id/6711135",
+     "〈熱門股〉川湖本週強彈逾一成重振千金氣勢 拚2027上半年新平台放量"
+    ]
+   ],
+   "n_src": 1
   },
   {
    "id": "cnyes-api:6711082",
    "src": "cnyes_api",
    "ts_pub": "2027-01-01T03:17:25+00:00",
-   "ts_got": "2027-01-02T11:17:09.026218+00:00",
+   "ts_got": "2027-01-02T11:31:56.698911+00:00",
    "first_seen": "2027-01-01T03:21:49.584620+00:00",
    "title": "〈熱門股〉匯鑽科把握AI需求加速擴充泰.越新產能 股價周漲19.13%",
    "url": "https://news.cnyes.com/news/id/6711082",
@@ -923,7 +1167,7 @@
    "market": "tw",
    "cat": "台股盤勢／個股異動",
    "imp": 35.0,
-   "imp_decayed": 19.7,
+   "imp_decayed": 19.6,
    "tickers": [
     {
      "code": "8431",
@@ -934,13 +1178,14 @@
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
   },
   {
    "id": "cnyes-rss:https://news.cnyes.com/news/id/6710737",
    "src": "cnyes_rss",
    "ts_pub": "2027-01-01T09:10:04+08:00",
-   "ts_got": "2027-01-02T11:17:06.615255+00:00",
+   "ts_got": "2027-01-02T11:31:53.423716+00:00",
    "first_seen": "2027-01-01T01:16:45.005742+00:00",
    "title": "〈熱門股〉和碩伺服器、車用電子業務正面 周漲逾1成重返90元關卡",
    "url": "https://news.cnyes.com/news/id/6710737",
@@ -948,7 +1193,7 @@
    "market": "tw",
    "cat": "台股盤勢／個股異動",
    "imp": 35.0,
-   "imp_decayed": 18.7,
+   "imp_decayed": 18.6,
    "tickers": [],
    "dup_group_size": 2,
    "low_relevance": false,
@@ -956,15 +1201,17 @@
    "dup_urls": [
     [
      "cnyes_api",
-     "https://news.cnyes.com/news/id/6710737"
+     "https://news.cnyes.com/news/id/6710737",
+     "〈熱門股〉和碩伺服器、車用電子業務正面 周漲逾1成重返90元關卡"
     ]
-   ]
+   ],
+   "n_src": 1
   },
   {
    "id": "yahoo_tw_stock:https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BB%8A%E5%B9%B4%E7%8D%B2%E5%88%A9%E4%BC%B0%E5%A2%9E34-%E8%82%A1%E5%83%B9%E8%B7%8C%E8%BF%913%E6%88%90%E5%8F%8D%E8%80%8C%E6%9C%89%E5%90%B8%E5%BC%95%E5%8A%9B-%E7%BE%8E%E5%AA%92%E6%8F%AD%E4%BC%B0%E5%80%BC%E5%84%AA%E5%8B%A2-040500679.html",
    "src": "yahoo_tw_stock",
    "ts_pub": "2027-01-02T04:05:00+00:00",
-   "ts_got": "2027-01-02T11:17:14.500300+00:00",
+   "ts_got": "2027-01-02T11:32:03.281775+00:00",
    "first_seen": "2027-01-02T04:17:07.127927+00:00",
    "title": "台積電今年獲利估增34%！股價跌近3成反而有吸引力？美媒揭估值優勢",
    "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E4%BB%8A%E5%B9%B4%E7%8D%B2%E5%88%A9%E4%BC%B0%E5%A2%9E34-%E8%82%A1%E5%83%B9%E8%B7%8C%E8%BF%913%E6%88%90%E5%8F%8D%E8%80%8C%E6%9C%89%E5%90%B8%E5%BC%95%E5%8A%9B-%E7%BE%8E%E5%AA%92%E6%8F%AD%E4%BC%B0%E5%80%BC%E5%84%AA%E5%8B%A2-040500679.html",
@@ -972,7 +1219,7 @@
    "market": "tw",
    "cat": "一般公司公告",
    "imp": 20.0,
-   "imp_decayed": 18.3,
+   "imp_decayed": 18.2,
    "tickers": [
     {
      "code": "2330",
@@ -983,13 +1230,14 @@
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
   },
   {
    "id": "cnyes-api:6711652",
    "src": "cnyes_api",
    "ts_pub": "2027-01-02T03:01:22+00:00",
-   "ts_got": "2027-01-02T11:17:09.026218+00:00",
+   "ts_got": "2027-01-02T11:31:56.698911+00:00",
    "first_seen": "2027-01-02T03:01:55.262211+00:00",
    "title": "美軍正備戰或再襲古巴！川普政府施壓哈瓦那同意「一系列全面要求」",
    "url": "https://news.cnyes.com/news/id/6711652",
@@ -997,18 +1245,61 @@
    "market": "tw",
    "cat": "產業／科技動態",
    "imp": 20.0,
-   "imp_decayed": 18.0,
+   "imp_decayed": 17.9,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
+  },
+  {
+   "id": "intl_news:https://news.google.com/rss/articles/CBMinAFBVV95cUxQWWREVHl2T0poY3YxTzNENnpWV0hLQTNMZWVydEVZTHdPOU1BQ212SHdRX2VtTG05M0g2ajVGZ1pTVmZBUGtGOTRHdGpndHRFS0l4a29UUE04Skd1U29hY29lV09yOExvcWZQWEo4LTV5WEpabXBWeUNzbjE5TS1OeWVCb3NFWnRwTmFnQVpyN2VYT010Sm5IZ2lFbWo?oc=5",
+   "src": "intl_news",
+   "ts_pub": "2027-01-02T10:08:00+00:00",
+   "ts_got": "2027-01-02T11:32:07.740308+00:00",
+   "first_seen": null,
+   "title": "Nvidia Stock Investors Just Got Great News From Wall Street (Hint: Analysts Expect the Stock to Soar)",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWWREVHl2T0poY3YxTzNENnpWV0hLQTNMZWVydEVZTHdPOU1BQ212SHdRX2VtTG05M0g2ajVGZ1pTVmZBUGtGOTRHdGpndHRFS0l4a29UUE04Skd1U29hY29lV09yOExvcWZQWEo4LTV5WEpabXBWeUNzbjE5TS1OeWVCb3NFWnRwTmFnQVpyN2VYT010Sm5IZ2lFbWo?oc=5",
+   "lang": "en",
+   "market": "global",
+   "cat": "未分類",
+   "imp": 17.9,
+   "imp_decayed": 17.9,
+   "tickers": [],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [],
+   "n_src": 3,
+   "src_name": "Yahoo Finance"
+  },
+  {
+   "id": "intl_news:https://news.google.com/rss/articles/CBMivgFBVV95cUxQTXBQT050RkxLQkNpTmZJWmZSaTB0dFZyLWxtaFlUcU5WT0ZGMHlYaGxucVVycEdWN04wdXJvemh6SExzMVdQdFpQb1k0WmR3d1JjMEFzVTZTYVc2d2QtdTJzVlI5V29oQmdQdDVEVHVBeGpIb3U0a3gxRVlqekJtNVh5YndaaC1GZ1JHeWJhMGF5WWo1a0ZaRmxnWnY0S05xek1ibzJvM0l2QUVJN1FXMDlHNVZ3aGVHWFJjZU1B?oc=5",
+   "src": "intl_news",
+   "ts_pub": "2027-01-02T10:15:00+00:00",
+   "ts_got": "2027-01-02T11:32:07.740308+00:00",
+   "first_seen": null,
+   "title": "India's Modi urges restraint in the Middle East, warns of risks to energy security, trade",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTXBQT050RkxLQkNpTmZJWmZSaTB0dFZyLWxtaFlUcU5WT0ZGMHlYaGxucVVycEdWN04wdXJvemh6SExzMVdQdFpQb1k0WmR3d1JjMEFzVTZTYVc2d2QtdTJzVlI5V29oQmdQdDVEVHVBeGpIb3U0a3gxRVlqekJtNVh5YndaaC1GZ1JHeWJhMGF5WWo1a0ZaRmxnWnY0S05xek1ibzJvM0l2QUVJN1FXMDlHNVZ3aGVHWFJjZU1B?oc=5",
+   "lang": "en",
+   "market": "global",
+   "cat": "未分類",
+   "imp": 17.9,
+   "imp_decayed": 17.9,
+   "tickers": [],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [],
+   "n_src": 3,
+   "src_name": "路透"
   },
   {
    "id": "cnyes-api:6710281",
    "src": "cnyes_api",
    "ts_pub": "2027-01-02T02:00:08+00:00",
-   "ts_got": "2027-01-02T11:17:09.026218+00:00",
+   "ts_got": "2027-01-02T11:31:56.698911+00:00",
    "first_seen": "2027-01-02T02:02:11.696732+00:00",
    "title": "2027機器人＋邊緣AI產業深度研究：台股下一波成長商機與投資布局",
    "url": "https://news.cnyes.com/news/id/6710281",
@@ -1016,18 +1307,19 @@
    "market": "tw",
    "cat": "產業／科技動態",
    "imp": 20.0,
-   "imp_decayed": 17.7,
+   "imp_decayed": 17.6,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
   },
   {
    "id": "udn_money:https://money.udn.com/money/story/5613/9974890",
    "src": "udn_money",
    "ts_pub": "2027-01-01T13:03:24+08:00",
-   "ts_got": "2027-01-02T11:17:14.433580+00:00",
+   "ts_got": "2027-01-02T11:32:02.883361+00:00",
    "first_seen": "2027-01-01T05:07:12.915733+00:00",
    "title": "臺灣銀行跨行黃金存摺代幣化全流程上鏈 今年可望正式試辦",
    "url": "https://money.udn.com/money/story/5613/9974890",
@@ -1035,18 +1327,61 @@
    "market": "tw",
    "cat": "商品價格",
    "imp": 30.0,
-   "imp_decayed": 17.6,
+   "imp_decayed": 17.5,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
+  },
+  {
+   "id": "intl_news:https://news.google.com/rss/articles/CBMirgFBVV95cUxOZWJKUGZUa1dOT1NHaVEyV2QzOW9EVVU4cUxrR1k0S3FtTmd2MnRiUGQ1MTF5bkZLWlV1MS1OQXZqVFo5NEtHekNzZ1JyR3hWSF9aZ0oxV0FXaWVxb3JHNjd3VUtBLWhONURiZmU4dnpzdV9JSjZmdWwzaFQ5aHZuTHR1VzU1Rl9ETlJua0YwZ0pxakt0d09rTXJsOWt3ZTU1Q2VkdW53T19meTlTNXc?oc=5",
+   "src": "intl_news",
+   "ts_pub": "2027-01-02T08:40:00+00:00",
+   "ts_got": "2027-01-02T11:32:07.740308+00:00",
+   "first_seen": null,
+   "title": "Taiwan vice president visited Austria in rare 'cultural diplomacy' trip",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZWJKUGZUa1dOT1NHaVEyV2QzOW9EVVU4cUxrR1k0S3FtTmd2MnRiUGQ1MTF5bkZLWlV1MS1OQXZqVFo5NEtHekNzZ1JyR3hWSF9aZ0oxV0FXaWVxb3JHNjd3VUtBLWhONURiZmU4dnpzdV9JSjZmdWwzaFQ5aHZuTHR1VzU1Rl9ETlJua0YwZ0pxakt0d09rTXJsOWt3ZTU1Q2VkdW53T19meTlTNXc?oc=5",
+   "lang": "en",
+   "market": "global",
+   "cat": "未分類",
+   "imp": 17.5,
+   "imp_decayed": 17.5,
+   "tickers": [],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [],
+   "n_src": 3,
+   "src_name": "路透"
+  },
+  {
+   "id": "intl_news:https://news.google.com/rss/articles/CBMirwFBVV95cUxNR1VEVXhYQ0pFa1E2aDVfa3FCVHVobUZzZl9LMjRYLXYzcXFvcHJtV2RpakZDYW9CR1ZtWUl5X0xaelAwY084UndGMktQQjZ0U3hONm84amI3bGI2Q1ZmXy1tQUxTSExYSDktUmJEdFRHWE1ZczRSaFhMdXBwMjI4OFVUSUZkN01BWlJaaDlhRUpBb2tJRUtNQlZLNlBHNjZRNzliYkdEV0FtdExTMHk0?oc=5",
+   "src": "intl_news",
+   "ts_pub": "2027-01-02T08:40:00+00:00",
+   "ts_got": "2027-01-02T11:32:07.740308+00:00",
+   "first_seen": null,
+   "title": "Air travel disrupted across Middle East after renewed US-Iran hostilities",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNR1VEVXhYQ0pFa1E2aDVfa3FCVHVobUZzZl9LMjRYLXYzcXFvcHJtV2RpakZDYW9CR1ZtWUl5X0xaelAwY084UndGMktQQjZ0U3hONm84amI3bGI2Q1ZmXy1tQUxTSExYSDktUmJEdFRHWE1ZczRSaFhMdXBwMjI4OFVUSUZkN01BWlJaaDlhRUpBb2tJRUtNQlZLNlBHNjZRNzliYkdEV0FtdExTMHk0?oc=5",
+   "lang": "en",
+   "market": "global",
+   "cat": "未分類",
+   "imp": 17.5,
+   "imp_decayed": 17.5,
+   "tickers": [],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [],
+   "n_src": 3,
+   "src_name": "路透"
   },
   {
    "id": "mops:202612312258:7547:3",
    "src": "mops_material",
    "ts_pub": "2026-12-31T14:58:00+00:00",
-   "ts_got": "2027-01-02T11:17:11.222306+00:00",
+   "ts_got": "2027-01-02T11:31:59.909874+00:00",
    "first_seen": "2026-12-31T15:02:15.625413+00:00",
    "title": "碩網（7547）公告本公司發生資通安全事件",
    "url": "https://mopsov.twse.com.tw/mops/web/t05st02",
@@ -1054,7 +1389,7 @@
    "market": "tw",
    "cat": "一般公司公告",
    "imp": 45.0,
-   "imp_decayed": 17.5,
+   "imp_decayed": 17.4,
    "tickers": [
     {
      "code": "7547",
@@ -1065,13 +1400,34 @@
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
+  },
+  {
+   "id": "udn_money:https://money.udn.com/money/story/5599/9976265",
+   "src": "udn_money",
+   "ts_pub": "2027-01-02T15:07:36+08:00",
+   "ts_got": "2027-01-02T11:17:14.433580+00:00",
+   "first_seen": "2027-01-02T07:16:34.193313+00:00",
+   "title": "輝達風波後新法上路　美限制中國取得AI晶片",
+   "url": "https://money.udn.com/money/story/5599/9976265",
+   "lang": "zh-Hant",
+   "market": "tw",
+   "cat": "未分類",
+   "imp": 10.0,
+   "imp_decayed": 17.2,
+   "tickers": [],
+   "dup_group_size": 1,
+   "low_relevance": false,
+   "boost": 1.0,
+   "dup_urls": [],
+   "n_src": 3
   },
   {
    "id": "cnyes-api:6711085",
    "src": "cnyes_api",
    "ts_pub": "2027-01-02T00:00:03+00:00",
-   "ts_got": "2027-01-02T11:17:09.026218+00:00",
+   "ts_got": "2027-01-02T11:31:56.698911+00:00",
    "first_seen": "2027-01-02T00:01:55.311836+00:00",
    "title": "AppLovin漲勢有望延續！第四季躍居標普500最強個股、股價狂飆近70%",
    "url": "https://news.cnyes.com/news/id/6711085",
@@ -1079,18 +1435,19 @@
    "market": "tw",
    "cat": "產業／科技動態",
    "imp": 20.0,
-   "imp_decayed": 17.1,
+   "imp_decayed": 17.0,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
   },
   {
    "id": "newtalk_news:https://newtalk.tw/news/view/2027-01-01/1079842",
    "src": "newtalk_news",
    "ts_pub": "2027-01-01T11:33:38+08:00",
-   "ts_got": "2027-01-02T11:17:15.774584+00:00",
+   "ts_got": "2027-01-02T11:32:05.104485+00:00",
    "first_seen": "2027-01-01T03:57:08.890394+00:00",
    "title": "川普1/1起對進口精煉銅課徵15%關稅！全球短缺恐加劇 銅價一度暴漲19%",
    "url": "https://newtalk.tw/news/view/2027-01-01/1079842",
@@ -1098,18 +1455,26 @@
    "market": "tw",
    "cat": "商品價格",
    "imp": 30.0,
-   "imp_decayed": 17.0,
+   "imp_decayed": 16.9,
    "tickers": [],
-   "dup_group_size": 1,
+   "dup_group_size": 2,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [
+    [
+     "cna_aie",
+     "https://www.cna.com.tw/news/afe/202612313001.aspx",
+     "美對精煉銅課15%關稅元旦上路 倫敦銅價一度漲逾8%"
+    ]
+   ],
+   "n_src": 3,
+   "story": "關稅×銅"
   },
   {
    "id": "cna:202612310287",
    "src": "cna_aie",
    "ts_pub": "2026-12-31T19:34:00+08:00",
-   "ts_got": "2027-01-02T11:17:12.608856+00:00",
+   "ts_got": "2027-01-02T11:32:01.813216+00:00",
    "first_seen": "2026-12-31T11:47:22.262023+00:00",
    "title": "智邦獲確認不適用美出口管制 感謝台美協助釐清",
    "url": "https://www.cna.com.tw/news/afe/202612310287.aspx",
@@ -1117,43 +1482,19 @@
    "market": "tw",
    "cat": "出口管制／地緣政治",
    "imp": 45.0,
-   "imp_decayed": 15.4,
+   "imp_decayed": 15.2,
    "tickers": [],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
-  },
-  {
-   "id": "mops:202612311819:6622:1",
-   "src": "mops_material",
-   "ts_pub": "2026-12-31T10:19:00+00:00",
-   "ts_got": "2027-01-02T11:17:11.222306+00:00",
-   "first_seen": "2026-12-31T10:32:10.095797+00:00",
-   "title": "百聿數碼（6622）本公司因有重大訊息待公布，經櫃買中心同意自116年01月04日起暫停交易",
-   "url": "https://mopsov.twse.com.tw/mops/web/t05st02",
-   "lang": "zh-Hant",
-   "market": "tw",
-   "cat": "一般公司公告",
-   "imp": 45.0,
-   "imp_decayed": 14.6,
-   "tickers": [
-    {
-     "code": "6622",
-     "name": "百聿數碼",
-     "market": "tw"
-    }
-   ],
-   "dup_group_size": 1,
-   "low_relevance": false,
-   "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
   },
   {
    "id": "mops:202612311812:4127:1",
    "src": "mops_material",
    "ts_pub": "2026-12-31T10:12:00+00:00",
-   "ts_got": "2027-01-02T11:17:11.222306+00:00",
+   "ts_got": "2027-01-02T11:31:59.909874+00:00",
    "first_seen": "2026-12-31T10:17:02.535004+00:00",
    "title": "天良（4127）本公司因有重大訊息待公布，經櫃買中心同意自116年01月04日起暫停交易",
    "url": "https://mopsov.twse.com.tw/mops/web/t05st02",
@@ -1161,7 +1502,7 @@
    "market": "tw",
    "cat": "一般公司公告",
    "imp": 45.0,
-   "imp_decayed": 14.5,
+   "imp_decayed": 14.4,
    "tickers": [
     {
      "code": "4127",
@@ -1172,27 +1513,35 @@
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
   },
   {
-   "id": "cna:202701010017",
-   "src": "cna_aie",
-   "ts_pub": "2027-01-01T05:34:00+08:00",
-   "ts_got": "2027-01-02T11:17:12.608856+00:00",
-   "first_seen": "2026-12-31T21:46:41.403970+00:00",
-   "title": "美伊戰爭推升油價 全年漲幅逾40%創2021年以來最大",
-   "url": "https://www.cna.com.tw/news/afe/202701010017.aspx",
+   "id": "mops:202612311819:6622:1",
+   "src": "mops_material",
+   "ts_pub": "2026-12-31T10:19:00+00:00",
+   "ts_got": "2027-01-02T11:31:59.909874+00:00",
+   "first_seen": "2026-12-31T10:32:10.095797+00:00",
+   "title": "百聿數碼（6622）本公司因有重大訊息待公布，經櫃買中心同意自116年01月04日起暫停交易",
+   "url": "https://mopsov.twse.com.tw/mops/web/t05st02",
    "lang": "zh-Hant",
    "market": "tw",
-   "cat": "商品價格",
-   "imp": 30.0,
-   "imp_decayed": 14.5,
-   "tickers": [],
+   "cat": "一般公司公告",
+   "imp": 45.0,
+   "imp_decayed": 14.4,
+   "tickers": [
+    {
+     "code": "6622",
+     "name": "百聿數碼",
+     "market": "tw"
+    }
+   ],
    "dup_group_size": 1,
    "low_relevance": false,
    "boost": 1.0,
-   "dup_urls": []
+   "dup_urls": [],
+   "n_src": 1
   }
  ],
- "last_commit": "2027-01-02T11:17:18.812324+00:00"
+ "last_commit": "2027-01-02T11:32:09.308656+00:00"
 }
